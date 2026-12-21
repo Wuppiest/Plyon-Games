@@ -175,6 +175,10 @@ main{max-width:1180px;margin:auto;padding:12px 20px calc(64px + env(safe-area-in
 .con-screen>*{width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
 .con-led{position:absolute;left:92px;top:44px;width:4px;height:8px;background:#77cf6e}
 
+/* Leerer Platz, solange die Box draußen ist */
+.out>*{visibility:hidden;transition:none!important;transform:none!important}
+.out::before{content:"";position:absolute;bottom:20px;left:50%;width:132px;height:184px;margin-left:-66px;background:rgb(0 0 0/.42);box-shadow:inset 8px 0 rgb(0 0 0/.3),inset 0 8px rgb(0 0 0/.3)}
+
 /* Geöffnete Box */
 .detail{position:fixed;inset:0;z-index:8;overflow:hidden}
 .detail-bg{position:absolute;inset:0;background:rgb(5 7 15/.96);touch-action:none}
@@ -191,6 +195,7 @@ main{max-width:1180px;margin:auto;padding:12px 20px calc(64px + env(safe-area-in
 .lid>*{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 .lid-in{padding:12px 10px;background:var(--cream);color:#10131f;box-shadow:inset 0 0 0 4px var(--cat),inset -8px 0 rgb(0 0 0/.18)}
 .lid-out{position:absolute!important;transform:rotateY(180deg)}
+.lid-out .fav{right:-4px;top:6px}
 .lid dt{font:500 10px/14px Figtree,sans-serif;color:#575264}
 .lid dd{font:500 15px/17px Pixel,monospace;margin-bottom:12px}
 .sheet{flex:1 1 0;min-height:0;width:100%;max-width:520px;overflow-y:auto;overscroll-behavior:contain;padding:4px 6px calc(28px + env(safe-area-inset-bottom));scrollbar-width:thin;scrollbar-color:var(--line) transparent}

@@ -14,7 +14,7 @@ const fold = s => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
 
 let games = [], byId = new Map(), colorOf = new Map();
 let favs = store.get('favs'), recent = store.get('recent');
-let category = '', pick = null, spinning = false, current = null, lastBox = '';
+let category = '', pick = null, spinning = false, current = null, lastBox = '', favsChanged = false;
 
 function el(tag, props = {}, ...kids) {
   const n = Object.assign(document.createElement(tag), props);
@@ -187,7 +187,8 @@ async function route(from) {
   await closing;
   if (current || detail.game) return;
   const f = document.activeElement;
-  redraw(); // "Dein Regal" kann neu sein
+  // Die Box steht wieder an ihrem Platz. Neu sortiert wird das Regal erst beim nächsten Zeichnen, sonst taucht sofort eine zweite auf.
+  if (favsChanged) { favsChanged = false; redraw(); }
   if (lastBox && (f === document.body || !f?.isConnected)) [...document.querySelectorAll('.box')].findLast(b => b.dataset.id === lastBox)?.focus({ preventScroll: true });
 }
 function start(game) {
@@ -250,7 +251,7 @@ $('search').oninput = () => { render(); toShelves(touch.matches && $('search').v
 $('lever').onclick = spin;
 $('pick-play').onclick = () => pick && play(pick, $('pick-cover'));
 $('back').onclick = back;
-$('player-fav').onclick = () => { toggleFav(current); paintFav($('player-fav'), current); };
+$('player-fav').onclick = () => { toggleFav(current); paintFav($('player-fav'), current); favsChanged = true; };
 if (document.fullscreenEnabled) $('full').onclick = () => document.fullscreenElement ? document.exitFullscreen() : $('stage').requestFullscreen().then(() => $('stage').firstChild?.focus(), () => {});
 else $('full').hidden = true;
 addEventListener('hashchange', () => route());

@@ -21,7 +21,19 @@ export function boxFace(game, cover) {
 
 // color, cover(game), card(game): Farbe, Bild und Modul zum Spiel. onPlay(modul) und onClose() meldet die Box zurück.
 export function createDetail({ color, cover, card, onPlay, onClose }) {
-  let game = null, root = null, wrap, kase, lid, sheet, cart, from = null, anims = [];
+  let game = null, root = null, wrap, kase, lid, sheet, cart, from = null, anims = [], move = null, slots = [];
+
+  // Weg der Box: Platz im Regal, herausziehen, geschlossen in der Mitte, aufgeklappt. Rückwärts stellt er sie zurück.
+  function path(k) {
+    const r = from.getBoundingClientRect(), t = wrap.getBoundingClientRect(), s = r.width / W, x = r.left - t.left - W * s, y = r.top - t.top;
+    const pose = (x, y, z) => `translate(${x}px,${y}px) scale(${z})`; // die rechte Hälfte ist die geschlossene Box
+    return [
+      { transform: pose(x, y, s), easing: 'cubic-bezier(.3,0,.4,1)' },
+      { transform: pose(x - W * s * .06, y - H * s * .24, s * 1.06), offset: .22, easing: 'cubic-bezier(.4,0,.2,1)' },
+      { transform: pose(-W * k / 2, 0, k), offset: .58, easing: 'cubic-bezier(.4,0,.2,1)' },
+      { transform: pose(0, 0, k) },
+    ];
+  }
 
   function facts(g) {
     const bot = g.mp || g.category === 'Gegen den Bot';
@@ -81,6 +93,8 @@ export function createDetail({ color, cover, card, onPlay, onClose }) {
     game = g; from = source ?? null;
     cart = card(g); cart.onclick = () => onPlay(cart); cart.title = `${g.title} spielen`; cart.tabIndex = -1;
     const cov = el('div', { className: 'lid-out' }, ...boxFace(g, cover(g)));
+    const star = from?.parentNode.querySelector('.fav')?.cloneNode(true); // der Stern geht mit
+    if (star) { star.inert = true; cov.append(star); }
     lid = el('div', { className: 'lid' }, el('div', { className: 'lid-in' }, facts(g)), cov);
     kase = el('div', { className: 'case' }, el('div', { className: 'tray' }, cart), lid);
     wrap = el('div', { className: 'case-wrap' }, kase);
@@ -96,24 +110,21 @@ export function createDetail({ color, cover, card, onPlay, onClose }) {
     document.body.append(root);
     const k = size();
     if (from && !calm.matches && root.animate) {
-      const r = from.getBoundingClientRect(), t = wrap.getBoundingClientRect(), s = r.width / W;
-      const pose = (x, y, z) => `translate(${x}px,${y}px) scale(${z})`; // die rechte Hälfte ist die geschlossene Box
       anims = [
-        bg.animate({ opacity: [0, 1] }, { duration: 300, fill: 'both' }),
-        kase.animate([
-          { transform: pose(r.left - t.left - W * s, r.top - t.top, s), easing: 'cubic-bezier(.3,0,.2,1)' },
-          { transform: pose(-W * k / 2, 0, k), offset: .5, easing: 'cubic-bezier(.4,0,.2,1)' },
-          { transform: pose(0, 0, k) },
-        ], { duration: 860, fill: 'backwards' }),
-        lid.animate({ transform: ['rotateY(180deg)', 'rotateY(0deg)'] }, { duration: 460, delay: 400, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'backwards' }),
-        sheet.animate({ opacity: [0, 1], transform: ['translateY(24px)', 'none'] }, { duration: 300, delay: 560, easing: 'ease-out', fill: 'backwards' }),
+        // Das Regal bleibt kurz hell, damit man die Lücke sieht
+        bg.animate({ opacity: [0, 1] }, { duration: 420, delay: 240, fill: 'both' }),
+        move = kase.animate(path(k), { duration: 1100, fill: 'backwards' }),
+        lid.animate({ transform: ['rotateY(180deg)', 'rotateY(0deg)'] }, { duration: 480, delay: 600, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'backwards' }),
+        sheet.animate({ opacity: [0, 1], transform: ['translateY(24px)', 'none'] }, { duration: 300, delay: 800, easing: 'ease-out', fill: 'backwards' }),
       ];
-      from.classList.add('taken');
     }
+    // Solange die Box draußen ist, ist ihr Platz leer, auch wenn sie in zwei Regalen steht
+    slots = [...document.querySelectorAll('.box')].filter(b => b.dataset.id === g.id).map(b => b.parentNode);
+    slots.forEach(li => li.classList.add('out'));
     play.focus({ preventScroll: true });
   }
 
-  function drop() { root?.remove(); from?.classList.remove('taken'); root = game = null; anims = []; }
+  function drop() { root?.remove(); slots.forEach(li => li.classList.remove('out')); root = game = null; anims = slots = []; }
 
   // Zuklappen und zurück ins Regal: dieselbe Animation rückwärts
   async function hide(now) {
@@ -121,7 +132,8 @@ export function createDetail({ color, cover, card, onPlay, onClose }) {
     const mine = root; game = null;
     if (!now && anims.length && from?.isConnected) {
       root.inert = true;
-      anims.forEach(a => { a.effect.updateTiming({ fill: 'both' }); a.updatePlaybackRate(-1.7); a.play(); });
+      move.effect.setKeyframes(path(size())); // Platz neu messen, falls sich etwas verschoben hat
+      anims.forEach(a => { a.effect.updateTiming({ fill: 'both' }); a.updatePlaybackRate(-1.4); a.play(); });
       await Promise.all(anims.map(a => a.finished)).catch(() => {});
     }
     if (root === mine) drop();
