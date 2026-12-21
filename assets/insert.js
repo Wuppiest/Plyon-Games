@@ -30,13 +30,13 @@ function drawConsole(cv) {
 const box = (cls, ...kids) => { const d = document.createElement('div'); d.className = cls; d.append(...kids); return d; };
 
 // from: Element, an dem das Modul losfliegt, card: eigenes Modul-Element, cover: Bild für den Bildschirm.
-// Löst auf, wenn der Bildschirm alles verdeckt. Rückgabe: Funktion, die auf das Spiel überblendet.
+// clicked: Modul ist eingerastet, done: alles ist schwarz verdeckt, reveal(): das Spiel wird langsam hell.
 // Tippen oder eine Taste überspringt.
-export async function insert({ from, card, cover }) {
+export function insert({ from, card, cover }) {
   const r = from.getBoundingClientRect(), vw = innerWidth, vh = innerHeight;
   const cv = document.createElement('canvas'); drawConsole(cv);
   const screen = box('con-screen', cover), led = box('con-led'), body = box('con-body', cv, screen, led);
-  const slotCard = box('con-card', card), rig = box('con-rig', slotCard, body), root = box('insert', box('insert-bg'), rig);
+  const slotCard = box('con-card', card), rig = box('con-rig', slotCard, body), shade = box('insert-shade'), root = box('insert', box('insert-bg'), rig, shade);
   root.setAttribute('aria-hidden', 'true'); card.tabIndex = -1;
 
   const s = Math.min(1.5, vw / (W * U + 20), vh / 412);
@@ -50,7 +50,8 @@ export async function insert({ from, card, cover }) {
   const k0 = r.width / CARD_W / s, x0 = (r.left - left) / s, y0 = (r.top - top) / s;
   const pose = (x, y, k = 1, turn = 0) => `translate(${x}px,${y}px) rotate(${turn}deg) scale(${k})`;
   const anims = [
-    root.firstChild.animate({ opacity: [0, 1] }, { duration: 300, fill: 'both' }),
+    // Ab dem Einrasten ganz dicht, weil dahinter schon das Spiel lädt
+    root.firstChild.animate([{ opacity: 0 }, { opacity: .9, offset: .32 }, { opacity: .9, offset: .8 }, { opacity: 1 }], { duration: 940, fill: 'both' }),
     body.animate({ transform: [`translateY(${(vh - top) / s + 20}px)`, 'none'] }, { duration: 420, delay: 80, easing: 'cubic-bezier(.2,.9,.3,1)', fill: 'both' }),
     // Beim Flug liegt das Modul vor der Konsole, danach dahinter, also im Schlitz
     slotCard.animate({ zIndex: [2, 2] }, { duration: 560 }),
@@ -66,15 +67,17 @@ export async function insert({ from, card, cover }) {
     led.animate({ opacity: [0, 1] }, { duration: 1, delay: 960, fill: 'both' }),
     screen.firstChild.animate({ opacity: [0, .9, .2, 1] }, { duration: 220, delay: 1000, easing: 'steps(4)', fill: 'both' }),
     rig.animate({ transform: [home, at(vw / 2, vh / 2, full)] }, { duration: 420, delay: 1420, easing: 'cubic-bezier(.6,0,.8,.4)', fill: 'forwards' }),
+    shade.animate({ opacity: [0, 1] }, { duration: 260, delay: 1600, easing: 'ease-in', fill: 'both' }),
   ];
-  const skip = e => { if (e.repeat) return; e.preventDefault(); anims.forEach(a => a.finish()); };
+  const skip = e => { if (e.repeat) return; e.preventDefault(); e.stopPropagation(); anims.forEach(a => a.finish()); };
   root.onclick = skip;
   addEventListener('keydown', skip, true);
-  await Promise.all(anims.map(a => a.finished));
-  removeEventListener('keydown', skip, true);
-  root.onclick = null;
-  return () => {
-    root.style.pointerEvents = 'none';
-    root.animate({ opacity: [1, 0] }, { duration: 260, fill: 'forwards' }).finished.then(() => root.remove());
+  return {
+    clicked: led.getAnimations()[0].finished,
+    done: Promise.all(anims.map(a => a.finished)).then(() => { removeEventListener('keydown', skip, true); root.onclick = null; }),
+    reveal() {
+      root.style.pointerEvents = 'none';
+      root.animate({ opacity: [1, 0] }, { duration: 800, easing: 'ease-in-out', fill: 'forwards' }).finished.then(() => root.remove());
+    },
   };
 }

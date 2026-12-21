@@ -31,6 +31,10 @@ export function scan(root) {
   // Spiele ohne Touch-Steuerung, eine ID pro Zeile: bekommen auf dem Handy einen Hinweis
   const keysFile = join(root, 'games/nur-tastatur.txt');
   const keysOnly = new Set(existsSync(keysFile) ? readFileSync(keysFile, 'utf8').split(/\s+/) : []);
+  // Beschreibungen, eine Zeile je Spiel: "name: Text" oder "kategorie/name: Text"
+  const infoFile = join(root, 'games/infos.txt');
+  const infos = new Map((existsSync(infoFile) ? readFileSync(infoFile, 'utf8').split('\n') : [])
+    .map(l => l.match(/^([^#:\s][^:]*):\s*(.+)$/)).filter(Boolean).map(m => [m[1].trim(), m[2].trim()]));
   const list = dir => readdirSync(join(root, dir), { withFileTypes: true })
     .filter(e => !/^[._]/.test(e.name)).sort((a, b) => a.name.localeCompare(b.name));
 
@@ -39,11 +43,13 @@ export function scan(root) {
     const meta = readMeta(html);
     const cover = covers.find(c => existsSync(join(root, c)));
     const id = path.replace(/^games\//, '').replace(/\/index\.html?$/i, '').replace(/\.html?$/i, '');
+    const info = meta.info || infos.get(id) || infos.get(id.split('/').pop());
     games.push({
       id,
       title: GENERIC.test(meta.title) ? pretty(name) : meta.title,
       category: meta.category || (category ? label(category) : 'Sonstige'),
       path,
+      ...(info && { info }),
       ...(cover && { cover }),
       // Mehrspieler-Spiel, das auf eine Plyon-Gegenstelle wartet: der Player startet es im Computer-Modus
       // Mindestgröße, z. B. <meta name="plyon:size" content="600x620">: auf kleineren Schirmen verkleinert der Player das Spiel

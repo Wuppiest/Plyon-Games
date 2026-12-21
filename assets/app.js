@@ -1,4 +1,5 @@
 import { drawCover } from './cover.js';
+import { boxFace, createDetail } from './box.js';
 import { insert } from './insert.js';
 import { drawCabinet, startScene } from './scene.js';
 
@@ -13,7 +14,7 @@ const fold = s => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
 
 let games = [], byId = new Map(), colorOf = new Map();
 let favs = store.get('favs'), recent = store.get('recent');
-let category = '', pick = null, spinning = false, current = null, lastFocus = null;
+let category = '', pick = null, spinning = false, current = null, lastBox = '';
 
 function el(tag, props = {}, ...kids) {
   const n = Object.assign(document.createElement(tag), props);
@@ -40,15 +41,21 @@ function toggleFav(game) {
 }
 
 /* Regale */
+// Modul, liegt in der geöffneten Box und wandert in die Konsole
 function cart(game) {
-  const label = el('span', { className: 'cover' }, cover(game));
-  const btn = el('button', { className: 'cart', title: game.title, onclick: () => play(game, btn) }, label, el('span', { className: 'name', textContent: game.title }));
+  const c = el('button', { className: 'cart' }, el('span', { className: 'cover' }, cover(game)), el('span', { className: 'name', textContent: game.title }));
+  c.style.setProperty('--cat', colorOf.get(game.category));
+  return c;
+}
+function box(game) {
+  const btn = el('button', { className: 'box', title: game.title, onclick: () => go('#box=' + encodeURIComponent(game.id), btn) }, ...boxFace(game, cover(game)));
+  btn.dataset.id = game.id;
   const fav = el('button', { className: 'fav' });
   fav.dataset.fav = game.id;
   paintFav(fav, game);
   fav.onclick = () => {
     const shelf = fav.closest('.shelf').dataset.name;
-    toggleFav(game); render();
+    toggleFav(game); redraw();
     // Fokus behalten, weil die Regale neu gezeichnet werden
     [...document.querySelectorAll('.fav')].find(f => f.dataset.fav === game.id && f.closest('.shelf').dataset.name === shelf)?.focus({ preventScroll: true });
   };
@@ -63,7 +70,7 @@ function shelf(name, list, { note = list.length === 1 ? '1 Spiel' : `${list.leng
     el('h2', {}, name, el('span', { textContent: note }), ...(all && list.length > 2 ? [el('button', {
       className: 'more', textContent: 'Alle zeigen', ariaLabel: `Alle Spiele in ${name} zeigen`, onclick: () => { setCategory(all); toShelves(); },
     })] : [])),
-    el('ul', { className: 'row' }, ...list.map(cart)));
+    el('ul', { className: 'row' }, ...list.map(box)));
   s.dataset.name = name;
   return s;
 }
@@ -86,6 +93,15 @@ function render() {
     for (const c of colorOf.keys()) { const l = hits.filter(g => g.category === c); if (l.length) out.push(shelf(c, l, category ? {} : { strip: true, all: c })); }
   }
   $('shelves').replaceChildren(...out);
+}
+// Neu zeichnen, ohne dass das sichtbare Regal springt oder eine gewischte Reihe zurückläuft
+function redraw() {
+  const all = () => [...document.querySelectorAll('.shelf')], rows = new Map(all().map(s => [s.dataset.name, s.querySelector('.row').scrollLeft]));
+  const seen = all().find(s => s.getBoundingClientRect().bottom > innerHeight / 3), name = seen?.dataset.name, top = seen?.getBoundingClientRect().top;
+  render();
+  for (const s of all()) s.querySelector('.row').scrollLeft = rows.get(s.dataset.name) ?? 0;
+  const now = all().find(s => s.dataset.name === name);
+  if (now && scrollY) scrollBy(0, now.getBoundingClientRect().top - top);
 }
 function setCategory(c) {
   category = c;
@@ -125,54 +141,71 @@ async function spin() {
   $('pick-play').disabled = false; spinning = false;
 }
 
-/* Spiel: die Adresse #spiel=<id> lässt sich teilen, Zurück im Browser schliesst das Spiel */
-function open(game) { location.hash = 'spiel=' + encodeURIComponent(game.id); }
-// Mit Animation: das Modul wandert in die Konsole, dann startet das Spiel
+/* Box und Spiel haben eigene Adressen (#box=<id>, #spiel=<id>): lassen sich teilen, Zurück im Browser geht einen Schritt zurück */
+const detail = createDetail({ color: g => colorOf.get(g.category), cover, card: cart, onPlay: c => play(detail.game, c), onClose: () => inserting || back() });
+function go(hash, from) { history.pushState({ in: true }, '', hash); route(from); }
+function back() {
+  if (history.state?.in) return history.back();
+  history.replaceState(null, '', location.pathname + location.search); route();
+}
+// Mit Animation: das Modul wandert in die Konsole, dahinter lädt schon das Spiel
 let inserting = false;
 async function play(game, from) {
-  if (inserting || current) return;
-  if (calm.matches || !from.animate) return open(game);
+  if (inserting || current || !game) return;
+  const hash = '#spiel=' + encodeURIComponent(game.id);
+  if (calm.matches || !from.animate) return go(hash);
   inserting = true;
-  let reveal;
   try {
-    const li = cart(game), card = li.firstChild;
-    card.style.setProperty('--cat', colorOf.get(game.category));
-    const done = insert({ from, card, cover: cover(game) });
+    const run = insert({ from, card: cart(game), cover: cover(game) });
     if (from.matches('.cart')) from.classList.add('taken');
-    reveal = await done;
-  } catch (e) { console.error(e); document.querySelector('.insert')?.remove(); }
-  from.classList.remove('taken');
-  open(game);
-  // Erst aufblenden, wenn das Spiel geladen ist, bei großen Spielen spätestens nach 2,5 s
-  await new Promise(ok => {
-    setTimeout(ok, 2500);
-    addEventListener('hashchange', () => { const f = $('stage').firstChild; f ? f.addEventListener('load', ok) : ok(); }, { once: true });
-  });
-  reveal?.(); inserting = false;
+    await run.clicked;
+    go(hash);
+    await run.done;
+    await Promise.race([loaded, new Promise(ok => setTimeout(ok, 2500))]); // sehr große Spiele laden sichtbar zu Ende
+    run.reveal();
+  } catch (e) {
+    console.error(e); document.querySelector('.insert')?.remove();
+    if (!current) go(hash);
+  }
+  from.classList.remove('taken'); inserting = false;
 }
-function route() {
-  let id = '';
-  try { id = decodeURIComponent(location.hash.match(/^#spiel=(.+)/)?.[1] ?? ''); } catch { /* kaputter Link */ }
-  const game = byId.get(id) ?? null;
-  if (game === current) return;
-  const wasOpen = current; current = game;
-  $('player').hidden = !game; $('hall').inert = !!game;
+let loaded = null;
+async function route(from) {
+  let kind = '', id = '';
+  try { [, kind = '', id = ''] = location.hash.match(/^#(spiel|box)=(.+)/) ?? []; id = decodeURIComponent(id); } catch { /* kaputter Link */ }
+  const target = byId.get(id) ?? null, game = kind === 'spiel' ? target : null;
+  if (target) lastBox = id;
+  // Die Box bleibt hinter dem laufenden Spiel offen, damit man danach bewerten kann
+  let closing = null;
+  if (kind === 'box' && target) { if (detail.game !== target) detail.show(target, from instanceof Element ? from : null); }
+  else if (detail.game && detail.game !== game) closing = detail.hide(!!game);
+  $('hall').inert = !!target; detail.inert = !!game;
+  document.title = target ? `${target.title} | Plyon Games` : 'Plyon Games';
+  if (game !== current) start(game);
+  if (game) return;
+  if (detail.game) { if (!(from instanceof Element)) detail.focus(); return; }
+  await closing;
+  if (current || detail.game) return;
+  const f = document.activeElement;
+  redraw(); // "Dein Regal" kann neu sein
+  if (lastBox && (f === document.body || !f?.isConnected)) [...document.querySelectorAll('.box')].findLast(b => b.dataset.id === lastBox)?.focus({ preventScroll: true });
+}
+function start(game) {
+  current = game;
+  $('player').hidden = !game;
   document.body.classList.toggle('playing', !!game);
-  document.title = game ? `${game.title} | Plyon Games` : 'Plyon Games';
   if (!game) {
     $('stage').replaceChildren();
     if (document.fullscreenElement) document.exitFullscreen();
-    render(); lastFocus?.isConnected && lastFocus.focus({ preventScroll: true });
     return;
   }
-  if (!wasOpen) lastFocus = document.activeElement;
   recent = [game.id, ...recent.filter(i => i !== game.id)].slice(0, 6);
   store.set('recent', recent);
   $('player-title').textContent = game.title;
   paintFav($('player-fav'), game);
   const src = game.path.split('/').map(encodeURIComponent).join('/');
   const frame = el('iframe', { title: game.title, allow: 'fullscreen; autoplay; gamepad; accelerometer; gyroscope' });
-  frame.onload = () => { frame.focus(); tame(frame); };
+  loaded = new Promise(ok => { frame.onload = () => { if (!frame.src && !frame.srcdoc) return; frame.focus(); tame(frame); ok(); }; });
   if (game.mp) loadAlone(frame, src); else frame.src = src;
   $('stage').replaceChildren(frame);
   fit();
@@ -212,16 +245,17 @@ async function loadAlone(frame, src) {
 
 /* Start */
 drawCabinet($('cabinet'));
-startScene($('scene'), () => !!current || inserting);
+startScene($('scene'), () => !!current || inserting || !!detail.game);
 $('search').oninput = () => { render(); toShelves(touch.matches && $('search').value); }; // sonst verdeckt die Handy-Tastatur die Treffer
 $('lever').onclick = spin;
 $('pick-play').onclick = () => pick && play(pick, $('pick-cover'));
-$('back').onclick = () => { history.pushState(null, '', location.pathname + location.search); route(); };
+$('back').onclick = back;
 $('player-fav').onclick = () => { toggleFav(current); paintFav($('player-fav'), current); };
 if (document.fullscreenEnabled) $('full').onclick = () => document.fullscreenElement ? document.exitFullscreen() : $('stage').requestFullscreen().then(() => $('stage').firstChild?.focus(), () => {});
 else $('full').hidden = true;
-addEventListener('hashchange', route);
-addEventListener('popstate', route);
+addEventListener('hashchange', () => route());
+addEventListener('popstate', () => route());
+addEventListener('keydown', e => { if (e.key === 'Escape' && detail.game && !current && !inserting) back(); });
 new ResizeObserver(fit).observe($('stage'));
 
 try {

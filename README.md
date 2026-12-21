@@ -12,6 +12,8 @@ Datei in `games/<kategorie>/` legen und auf `main` pushen (oder auf GitHub hochl
 
 Der Name kommt aus dem `<title>` des Spiels, sonst aus dem Dateinamen.
 
+**Beschreibung (optional):** eine Zeile `meinspiel: Worum es geht` in `games/infos.txt`. Sie steht dann in der aufgeklappten Spielebox.
+
 **Handy (optional):** Spiele ohne Touch-Steuerung in `games/nur-tastatur.txt` eintragen, dann steht auf dem Handy „Nur Tastatur“ dabei. Wird ein Spiel auf dem Handy abgeschnitten, hilft `<meta name="plyon:size" content="400x560">` im Kopf der Datei.
 
 **Eigenes Cover (optional):** `games/arcade/snake.png` neben die Datei legen, bei Spielordnern `cover.png` in den Ordner. Ohne Bild entsteht automatisch ein Pixel-Cover.

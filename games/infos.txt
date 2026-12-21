@@ -1,0 +1,108 @@
+# Kurze Beschreibung je Spiel: Dateiname (oder kategorie/name): Text
+gipfelruf: Kletter mit Kiri vom Strand bis zum Gipfel. Teil dir die Kraft gut ein und pack deinen Rucksack klug.
+lichtgaertner: Bring das Licht zurück in den Wald. Sammle goldene Lichtsamen, pflanz sie ins Beet und öffne das Tor.
+riffretter: Tauch durchs Riff, räum es auf und nutz dein Sonar, bevor der Akku leer ist.
+tiefgrund: Grab dich mit deinem Bohrer bis zum Herz der Tiefe. Tank und Panzer im Blick behalten und rechtzeitig zurück zur Basis.
+wolkenwerft: Bau dein eigenes Luftschiff und erobere den Himmel. Flieg durch Ringe, liefere Pakete aus und rüste in der Werft auf.
+dummy-massaker: Sie waren nur Testpuppen, dann haben sie die Augen aufgemacht. Halle 3 gehört dir und deinen Waffen. Ab 16.
+vice-legacy: Erlebe die Geschichte von Kai und Elena auf Solara Island, einer offenen Insel mit Autos, Flugzeugen und Fahndungssternen.
+apple-worm: Der Klassiker mit dem hungrigen Wurm. Friss Äpfel, werde länger und beiß dir nicht in den Schwanz.
+ball-catcher: Fang die bunten Bälle und weich den Bomben aus. Du hast drei Leben.
+bubble-pop: Lass so viele Blasen platzen, wie du kannst, und knack deinen Highscore.
+erlkoenig: „Wer reitet so spät durch Nacht und Wind?“ Spring und duck dich durch den dunklen Wald und bring das Kind sicher heim.
+funkenbrecher: Schieß dich durch fünf Welten voller Störroboter. Bleib in Bewegung, sammle Verstärkungen und besieg die Bosse.
+kernschutz: Verteidige den Kern gegen Wellen von Drohnen. Er schießt von selbst, du zielst.
+kernschutz-2: Der Kern hält 100 Treffer aus. Ziel gut, rüste auf und schau, wie weit du kommst.
+midnight-line-1: Der Auftakt zu Midnight Line: Du bist nachts in einer U-Bahn unterwegs, in der etwas nicht stimmt.
+midnight-line-2: Die Fahrt geht weiter. Nachts an verfluchten Stationen ist nichts mehr normal.
+mirror: Ein Knopf, zwei Seiten: Teleportier dich an die gespiegelte Stelle, bevor dich etwas trifft.
+orbit: Steuere die Erde und weich den Kometen aus. Mit der Zeitlupe kommst du durch enge Lücken.
+quakflut: Hüpf, schnapp und schwimm! Als Frosch fängst du Fliegen, bevor die Sonne untergeht und die Flut kommt.
+quarry: Steine zerlegen mit Ball und Schläger, Level für Level. Drei Leben hast du.
+rocket-drift: Schub, Trägheit, überleben. Lenk deine Rakete durch die Tore, ohne die Kontrolle zu verlieren.
+shiny-diamond: Dreh mit einem Tipp die Schwerkraft um und halte gedrückt, um zu schweben.
+snake: Der Klassiker: Wisch deine Schlange zum Futter und fahr nicht gegen die Wand.
+sonar: Steuer dein U-Boot blind durch die Tiefe. Nur dein Sonar zeigt dir kurz, wo die Wände sind.
+stack: Leg Block auf Block, so genau du kannst. Wer daneben liegt, hat bald keinen Platz mehr.
+sturmsegler: Segle durch Wolkenwelten, sammle Kristalle und weich Möwen, Felsen und Gewittern aus. Am Ende wartet der Sturm.
+void: Kurv mit deinem Schiff durchs Nichts und schieß dich frei, bevor dich der Void verschluckt.
+ambossgrund: Zwei Schmieden teilen sich eine Mine. Leg die Gänge so, dass die Erzträger bei dir ankommen und nicht beim Gegner.
+bibergraben: Leite das Wasser von der Quelle in deinen Teich. Grab Gräben und versperr dem anderen Biber mit Dämmen den Weg.
+dachsbau: Der Winter kommt! Grab Tunnel durch den Hügel und bring mehr Vorräte in deinen Bau als der andere Dachs.
+faltfeld: Schieb ganze Reihen übers Brett und dreh die Sonne. Wer im Schatten eines Gegners steht, sitzt fest.
+gezeitenblatt: Kartenspiel zum Ablegen: gleiche Farbe oder gleiche Zahl. Mit Wende, Aussetzen und Wirbel ärgerst du die anderen.
+hafenkran: Dein Schiff braucht drei Farben in genau der richtigen Reihenfolge. Stapel die Container mit dem Kran klug um.
+huetchenjagd: Würfeln, laufen, rauswerfen! Bring als Erster alle vier Hütchen nach Hause.
+kaminkehrer: Kletter über die Dächer der Altstadt und mach mehr Schornsteine blitzsauber als dein Gegner.
+laternenfest: Heute ist Dorffest! Häng Laternen an die Pfähle und schaff die längste Lichterkette.
+leuchtturmwacht: Zwei Leuchttürme, eine dunkle Bucht. Leite die Schiffe mit deinem Licht sicher zu dir.
+moosmarsch: Zwei Völkchen, ein Farnwald voller Tau. Schick deine Wichte los und lenk sie klüger als dein Gegner.
+nachtzug-13: Ein Abteil, ein Revolver, ein Fremder mit Porzellangesicht. Wer verliert zuerst die Nerven?
+pilzpost: Zwei Briefträger im Pilzwald. Hol Briefe am Postpilz und stell als Erster fünf Stück zu.
+polarmix: Schieb bunte Kisten übers Eis in deine Luken. Gemischte Farben bringen mehr Punkte, wer zuerst acht hat, gewinnt.
+schach3d: Das klassische Schach auf einem 3D-Brett, mit Anleitung und einstellbarer Computer-Stärke.
+schollensprung: Spring mit deinem Pinguin und lass danach eine Eisscholle versinken. Wer nicht mehr springen kann, verliert.
+werbinich: Stell Ja-Nein-Fragen und klapp Monster um, bis nur noch eins übrig ist. Wer zuerst richtig rät, gewinnt.
+zahnwerk: Zwei Uhrmacher, ein Räderwerk. Setz deine Zahnräder und bau dein Muster vor dem anderen.
+climbup: Hüpf mit deinem Pogo-Stick über einen Berg aus geklautem Krempel bis ganz nach oben. Ein Fehler, und es geht abwärts.
+erntetakt: Rhythmusspiel zum Erntefest: Tipp genau mit der Trommel und füll die Körbe.
+fabelfutter: Schwarzer Humor in der Fabelwesen-Fabrik: oben rein, Dosen raus. Gib genug Dosen ab, bevor der Tag um ist.
+farbflut: Mal die Welt bunt, bevor die Grummel alles wieder wegwischen.
+manegenwurf: Der Zirkus hat zu, aber die Glocken hängen noch. Wirf Bälle über Trampoline und Kisten und läute sie alle.
+murmelwerk: Roll, spring und sammle dich mit deiner Murmel durch fünf Welten.
+ofenmaus: Du bist die Maus in der Backstube. Hol Teig, back ihn fertig und bedien die Kunden, bevor die drei Minuten um sind.
+plaetzchenwirbel: Ausstechen, backen, verzieren: Mach bis Feierabend so viele Plätzchen fertig, wie du kannst.
+smithy: Triff mit dem Hammer genau die glühende Zone. Je besser der Schlag, desto länger deine Combo.
+wabenpuck: Schnipp den Honig-Puck über die Waben und lass ihn langsam im Honigtopf landen.
+blutbasar: Auf dem Monstermarkt geht ein Mörder um. Such Spuren, befrag die Händler und klag den Richtigen an.
+flimmerflure: Gelbe Flure ohne Ende, und etwas ist mit dir hier drin. Sammle die Lichtsplitter und versteck dich im Dunkeln.
+hollow-toll: Angekettet vor einer Spielmaschine, während die Decke sinkt. Zieh den Hebel und bezahl deine Schuld.
+nachtlandung: Nachtschicht auf einem einsamen Flugplatz im Wald. Prüf die Papiere, denn nicht jeder Gast ist, wer er sagt.
+tiefschicht: Film in den U-Bahn-Schächten das Unheimliche und komm lebend wieder raus. Jedes Wesen hat seine eigenen Regeln.
+ride-the-bus: Das Kartenspiel in vier Runden. Setz dein Spielgeld, rate die nächste Karte und steig rechtzeitig aus.
+cipher: Die Wörter stehen verschlüsselt da. Finde unter vier Antworten die richtige, bevor es schwerer wird.
+echo: Schau dir die Reihenfolge an und wiederhol sie. Jede Runde wird sie länger.
+fold: Schiebepuzzle: Bring die Kacheln über das leere Feld in die richtige Reihenfolge.
+memory: Deck Karten auf und finde alle Paare in so wenigen Zügen wie möglich.
+nature-puzzle: Tausch die Puzzleteile, bis das Tierbild wieder stimmt.
+schrottgarten: Robo Rosti macht aus dem Schrottplatz einen Garten. Schieb jedes Schrottteil auf ein Beet.
+signal: Du sitzt an Station 7 und empfängst Morsezeichen. Entziffere das Wort, bevor die Zeit abläuft.
+static: Geister wandern durch die Funkfrequenzen. Dreh am Regler und fang in 90 Sekunden so viele wie möglich.
+thread: Führ den Faden mit ruhiger Hand durch die Nadeln und lass ihn nicht reißen.
+trainswitch: Stell die Weichen, damit jeder Zug auf dem richtigen Gleis landet.
+volt: Dreh die Leitungen, bis der Strom vom Generator zur Glühbirne fließt.
+wichtelglas: Kipp die Schneekugel, damit Pim zu den Geschenken rutscht. Sechs Gläser, vier Minuten.
+wortballon: Rate das Wort und halte deinen Ballon in der Luft. Jeder falsche Buchstabe lässt ihn sinken.
+zimmerpirsch: Nachts im Kinderzimmer schleicht Chamäleon Tupf an Aufzieh-Wächtern vorbei. Nimm die Farbe des Teppichs an.
+eis-racer: Kein Gas, keine Lenkung, nur ein Greifhaken: Schleuder dich auf deiner Eisscholle durch die Kart-Halle.
+rodelstern: Saus mit dem Schlitten ins Tal, mach Tricks in der Luft und sammle Sterne.
+shopping-drifters: Einkaufswagen mit Motor, keine Regeln. Drifte durch den Supermarkt und arbeite die Einkaufsliste ab.
+taxinight: Nachtschicht in Eichenau. Bring deine Fahrgäste ans Ziel und finde heraus, wer von ihnen kein Mensch ist.
+fly-a-plane: Flugsimulator mit offener Welt: 22 deutsche Flughäfen, Freiflug und Notfall-Aufgaben.
+fraktal-boerse: Start mit 1.000 € Spielgeld, kauf und verkauf 30 erfundene Aktien und mach ein Vermögen draus.
+kometenkurier: Pakete, Planeten, Schwerkraft. Bring die Lieferung mit wenig Sprit durchs All.
+patience-garden: Pflanz Samen, warte in Ruhe und ernte. Zwanzig Bäume warten auf deinen Garten.
+schienenbaron: Leg Schienen, kauf Loks und bring Waren und Fahrgäste über die Inseln, bis dir alles gehört.
+sporenstube: Koch Suppen für die Waldgäste. Im Teich liegt eine gespiegelte zweite Stube mit eigenen Zutaten und Gästen.
+wolkeninsel: Bau dir ein Inselreich über den Wolken, in dem sich die Wolkenwesen wohlfühlen.
+kronenfeste: Bau deine Festung aus und erobere Burg für Burg das ganze Reich.
+nebelwaechter: Bunte Nebelgeister ziehen auf. Bau Türme aus Licht und beschütz deinen Leuchtturm.
+world-conquerer: Setz deine Flagge auf die echte Weltkarte und erobere sie Pixel für Pixel. Mit Bündnissen und Verrat.
+garbenturm: Stapel Kisten zu Türmen. Je höher dein Turm, desto weiter siehst du und desto mehr erntest du.
+glasgarten: Drei Gärtner, ein Gewächshaus. Lass deine Blumen wachsen und schließ die Beete der anderen.
+heuhatz: 40 Sekunden Traktor fahren: Sammle Heuballen ein und bring sie rechtzeitig zur Scheune.
+lianenflug: Schwing dich 30 Sekunden von Liane zu Liane. Jeder Meter und jede Banane zählt.
+perlenspiegel: Bring Perlen durch eine gespiegelte Unterwasserstadt in deine Kuppel, ohne dass sie dir jemand klaut.
+sandschlund: Drei Käfer-Clans holen Sonnensteine, und in der Mitte wartet der hungrige Sandschlund.
+strudelstadt: Krabbe, Qualle und Seepferdchen auf Perlenjagd. Jeder Zug besteht aus Bewegen und Bauen.
+wuergranke: Ein verlassenes Gewächshaus, und aus der Erde kriecht die Brut. Lass deine Ranken mehr davon fressen als die anderen.
+brandungsritt: Reite die Wellen, sammle Muscheln und zeig den anderen Surfern, wie es geht.
+dachgebot: Biete klug um Bauteile und setz sie auf dein Dach. Wer baut das beste?
+dinohupf: Hüpf über den Lavasee von Stein zu Stein und bring die Eier sicher in dein Nest.
+folianten: Magnetische Bücher stoßen und ziehen sich. Schieb deine Folianten geschickt durch die Bibliothek.
+kadaverkante: Vier Banden auf einem Dach, und die Zombies klettern hoch. Plan deine Befehle und schubs alle über die Kante.
+nussflitzer: Flitz als Eichhörnchen durch den Herbstwald und sammle den größten Wintervorrat.
+schneewalze: Roll deinen Schneeball 25 Sekunden den Hang runter und mach ihn so groß wie möglich.
+skizzo: Einer malt, die anderen raten. Aber Vorsicht, die Tinte ist begrenzt.
+eisenbrut: Brüte eiserne Monster aus und lass sie durch die Rostwüste zur gegnerischen Brutmutter marschieren.
+porzellanmaske: Über dem Brett hängen Puppen an morschen Fäden. Lass sie auf die Figuren deines Gegners fallen.

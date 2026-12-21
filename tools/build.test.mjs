@@ -18,7 +18,8 @@ test('findet Spiele, Kategorien, Titel und Cover', () => {
   put('games/puzzle/kaputt/a.html'); put('games/puzzle/kaputt/b.html');
   put('games/zu-zweit/duell.html', "<title>Duell</title><script>parent.postMessage({type:'plyon:mp:ready'},'*')</script>");
   put('games/nur-tastatur.txt', 'arcade/snake\n');
-  put('games/lose.html');
+  put('games/infos.txt', '# Hinweis: nichts\nduell: Zwei gegen: alle\nlose: x\npuzzle/block: Klötze\n');
+  put('games/lose.html', '<meta name="plyon:info" content="Eigener Text">');
   put('games/ordner/index.html');
   const { games, warnings } = scan(root);
   const by = Object.fromEntries(games.map(g => [g.id, g]));
@@ -34,5 +35,8 @@ test('findet Spiele, Kategorien, Titel und Cover', () => {
   assert.equal(by['zu-zweit/duell'].category, 'Zu zweit');
   assert.equal(by['zu-zweit/duell'].mp, true);
   assert.equal(by['lose'].mp, undefined);
+  assert.equal(by['zu-zweit/duell'].info, 'Zwei gegen: alle');
+  assert.equal(by['lose'].info, 'Eigener Text');
+  assert.equal(by['puzzle/block'].info, 'Klötze');
   assert.equal(warnings.length, 1);
 });
