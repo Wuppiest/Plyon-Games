@@ -1,0 +1,14 @@
+{
+  "name": "plyon-server",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  // Datenbank steckt im Durable Object und entsteht beim ersten Veröffentlichen von selbst
+  "durable_objects": { "bindings": [{ "name": "STORE", "class_name": "Store" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Store"] }],
+  "vars": {
+    "SITE": "https://wuppiest.github.io",
+    "GAMES_URL": "https://wuppiest.github.io/Plyon-Games/games.json"
+  },
+  "keep_vars": true,
+  "observability": { "enabled": false }
+}

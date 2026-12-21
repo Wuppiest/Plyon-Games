@@ -1,0 +1,45 @@
+// Plyon-Server: Sterne und Kommentare. Läuft als Cloudflare Worker im kostenlosen Plan.
+import { Store } from './store.js';
+import ADMIN from './admin.js';
+export { Store };
+
+const JSON_HEAD = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' };
+const MAX_BODY = 4096;
+
+export default {
+  async fetch(req, env) {
+    const url = new URL(req.url), origin = req.headers.get('origin');
+    const cors = origin === env.SITE ? { 'access-control-allow-origin': origin, vary: 'origin' } : { vary: 'origin' };
+    const send = (status, body) => new Response(JSON.stringify(body), { status, headers: { ...JSON_HEAD, ...cors } });
+
+    if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: { ...cors,
+      'access-control-allow-methods': 'GET, PUT, POST, DELETE', 'access-control-allow-headers': 'authorization, content-type', 'access-control-max-age': '86400' } });
+    if (url.pathname === '/admin' && req.method === 'GET') return new Response(ADMIN, { headers: {
+      'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-frame-options': 'DENY', 'referrer-policy': 'no-referrer', 'x-robots-tag': 'noindex',
+      'content-security-policy': "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'" } });
+    if (!url.pathname.startsWith('/api/')) return send(404, { error: 'Nicht gefunden' });
+
+    // Schreiben darf nur unsere Seite (oder die Admin-Seite auf diesem Server)
+    if (req.method !== 'GET' && origin !== env.SITE && origin !== url.origin) return send(403, { error: 'Falsche Seite' });
+    let body = {};
+    if (req.method === 'PUT' || req.method === 'POST') {
+      if (Number(req.headers.get('content-length')) > MAX_BODY) return send(413, { error: 'Zu lang' });
+      const text = await req.text();
+      if (text.length > MAX_BODY) return send(413, { error: 'Zu lang' });
+      try { body = JSON.parse(text || '{}'); } catch { return send(400, { error: 'Kein gültiges JSON' }); }
+      if (!body || typeof body !== 'object') return send(400, { error: 'Kein gültiges JSON' });
+    }
+    const token = req.headers.get('authorization')?.match(/^Bearer (.{1,200})$/)?.[1] ?? '';
+    try {
+      const store = env.STORE.get(env.STORE.idFromName('main'), { locationHint: 'weur' });
+      const [status, out] = await store.handle({
+        method: req.method, path: url.pathname.slice(5), query: Object.fromEntries(url.searchParams), body, token,
+        ip: req.headers.get('cf-connecting-ip') ?? 'lokal',
+      });
+      return send(status, out);
+    } catch (e) {
+      console.error(e);
+      return send(503, { error: 'Der Server hat gerade ein Problem' });
+    }
+  },
+};

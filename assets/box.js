@@ -1,5 +1,5 @@
 // Geöffnete Spielebox: fliegt aus dem Regal, klappt auf und zeigt Infos, Modul, Sterne und Kommentare.
-import { LOCAL, addComment, getReview, removeComment, setStars } from './reviews.js';
+import { LOCAL, addComment, getName, getReview, removeComment, reportComment, setStars } from './reviews.js';
 
 const W = 132, H = 184; // eine Hälfte der Hülle, so groß wie die Box im Regal
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -43,39 +43,57 @@ export function createDetail({ color, cover, card, onPlay, onClose }) {
 
   function reviews(g) {
     const stars = el('div', { className: 'rate', role: 'group', ariaLabel: 'Deine Bewertung' });
-    const verdict = el('span', { className: 'verdict' }), status = el('p', { className: 'status', role: 'status' });
-    const list = el('ul', { className: 'comments' });
+    const verdict = el('span', { className: 'verdict' }), average = el('p', { className: 'average' }), status = el('p', { className: 'status', role: 'status' });
+    const list = el('ul', { className: 'comments' }), more = el('button', { type: 'button', className: 'btn small', textContent: 'Ältere zeigen', hidden: true });
+    const name = el('input', { id: 'nick', maxLength: 20, value: getName(), autocomplete: 'nickname', placeholder: 'Nicht dein echter Name' });
     const text = el('textarea', { id: 'comment', maxLength: 300, rows: 2, placeholder: 'Wie findest du das Spiel?' });
-    const send = el('button', { className: 'btn small', textContent: 'Speichern', type: 'submit', disabled: true });
+    const send = el('button', { className: 'btn small', textContent: LOCAL ? 'Speichern' : 'Abschicken', type: 'submit', disabled: true });
+    let busy = false;
     const run = async (job, done) => {
-      status.textContent = '';
-      try { paint(await job()); done?.(); } catch (e) { console.error(e); status.textContent = 'Das konnte dein Browser nicht speichern. Im privaten Modus geht das oft nicht.'; }
+      if (busy) return;
+      busy = true; check(); status.textContent = '';
+      try { const r = await job(); if (r) paint(r); done?.(); } catch (e) { console.error(e); status.textContent = e.message; }
+      busy = false; check();
     };
+    const check = () => { send.disabled = busy || !text.value.trim() || !LOCAL && !name.value.trim(); };
     const btns = [1, 2, 3, 4, 5].map(n => {
       const b = el('button', { type: 'button', innerHTML: STAR, ariaLabel: n === 1 ? '1 Stern' : `${n} Sterne` });
-      b.onclick = () => run(() => setStars(g.id, n)).then(() => {
+      b.onclick = () => {
+        light(n); // sofort zeigen, der Server braucht einen Moment
+        run(() => setStars(g.id, n)).then(() => light(mine));
         if (!calm.matches) btns.slice(0, n).forEach((x, i) => x.animate({ transform: ['none', 'translateY(-8px)', 'none'] }, { duration: 200, delay: i * 40, easing: 'steps(4)' }));
-      });
+      };
       return b;
     });
     stars.append(...btns);
-    function paint(r) {
-      btns.forEach((b, i) => { b.classList.toggle('on', i < r.stars); b.setAttribute('aria-pressed', i + 1 === r.stars); });
-      verdict.textContent = r.stars ? `${r.stars} von 5` : 'Noch nicht bewertet';
-      list.replaceChildren(...r.comments.map(c => el('li', {},
-        el('p', { textContent: c.text }),
-        el('time', { textContent: new Date(c.at).toLocaleDateString('de', { day: 'numeric', month: 'long', year: 'numeric' }) }),
-        el('button', { type: 'button', className: 'link', textContent: 'Löschen', onclick: () => run(() => removeComment(g.id, c.id), () => text.focus({ preventScroll: true })) }))));
+    let mine = 0;
+    function light(n) {
+      btns.forEach((b, i) => { b.classList.toggle('on', i < n); b.setAttribute('aria-pressed', i + 1 === n); });
+      verdict.textContent = n ? `${n} von 5` : 'Noch nicht bewertet';
     }
-    text.oninput = () => { send.disabled = !text.value.trim(); };
+    const entry = c => el('li', {},
+      ...(c.name ? [el('strong', { textContent: c.name })] : []),
+      el('p', { textContent: c.text }),
+      el('time', { textContent: new Date(c.at).toLocaleDateString('de', { day: 'numeric', month: 'long', year: 'numeric' }) }),
+      c.mine ? el('button', { type: 'button', className: 'link', textContent: 'Löschen', onclick: () => run(() => removeComment(g.id, c.id), () => text.focus({ preventScroll: true })) })
+        : el('button', { type: 'button', className: 'link', textContent: 'Melden', onclick: e => { const b = e.currentTarget; run(() => reportComment(c.id).then(() => null), () => { b.textContent = 'Gemeldet'; b.disabled = true; }); } }));
+    function paint(r, add) {
+      mine = r.stars; light(mine);
+      average.textContent = r.count ? `${r.average.toLocaleString('de')} von 5 Sternen, ${r.count === 1 ? '1 Bewertung' : `${r.count} Bewertungen`}` : 'Noch keine Bewertungen. Mach du den Anfang!';
+      if (!add) list.replaceChildren();
+      list.append(...r.comments.map(entry));
+      more.hidden = !r.more; more.onclick = () => run(async () => { paint(await getReview(g.id, r.comments.at(-1).id), true); });
+    }
+    text.oninput = name.oninput = check;
     const form = el('form', { onsubmit: e => {
       e.preventDefault();
-      const t = text.value.trim();
-      if (t) run(() => addComment(g.id, t), () => { text.value = ''; send.disabled = true; });
-    } }, el('label', { htmlFor: 'comment', textContent: 'Kommentar' }), text, send);
-    getReview(g.id).then(paint);
-    return el('section', { className: 'reviews' }, el('h3', { textContent: 'Deine Bewertung' }), el('div', { className: 'rate-row' }, stars, verdict), form, status, list,
-      ...(LOCAL ? [el('p', { className: 'local', textContent: 'Sterne und Kommentare siehst bisher nur du, auf diesem Gerät.' })] : []));
+      if (!send.disabled) run(() => addComment(g.id, text.value.trim(), name.value.trim()), () => { text.value = ''; });
+    } }, ...(LOCAL ? [] : [el('label', { htmlFor: 'nick', textContent: 'Spitzname' }), name]), el('label', { htmlFor: 'comment', textContent: 'Kommentar' }), text, send);
+    light(0); run(() => getReview(g.id));
+    const note = el('p', { className: 'local' }, LOCAL ? 'Sterne und Kommentare siehst bisher nur du, auf diesem Gerät.' : 'Kommentare sehen alle. Schreib nichts Privates rein. ');
+    if (!LOCAL) note.append(el('a', { href: 'datenschutz.html', textContent: 'Datenschutz' }));
+    return el('section', { className: 'reviews' }, ...(LOCAL ? [] : [el('h3', { textContent: 'Bewertungen' }), average]),
+      el('h3', { textContent: 'Deine Bewertung' }), el('div', { className: 'rate-row' }, stars, verdict), form, status, note, list, more);
   }
 
   function size() {
