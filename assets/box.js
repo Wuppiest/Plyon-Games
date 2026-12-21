@@ -21,12 +21,16 @@ export function boxFace(game, cover) {
 
 // color, cover(game), card(game): Farbe, Bild und Modul zum Spiel. onPlay(modul) und onClose() meldet die Box zurück.
 export function createDetail({ color, cover, card, onPlay, onClose }) {
-  let game = null, root = null, wrap, kase, lid, sheet, cart, from = null, anims = [], move = null, slots = [];
+  let game = null, root = null, wrap, kase, lid, sheet, cart, from = null, anims = [], slots = [];
 
-  // Weg der Box: Platz im Regal, herausziehen, geschlossen in der Mitte, aufgeklappt. Rückwärts stellt er sie zurück.
+  const pose = (x, y, z) => `translate(${x}px,${y}px) scale(${z})`; // die rechte Hälfte ist die geschlossene Box
+  function shelfPlace() {
+    const r = from.getBoundingClientRect(), t = wrap.getBoundingClientRect(), s = r.width / W;
+    return [r.left - t.left - W * s, r.top - t.top, s];
+  }
+  // Weg der Box: Platz im Regal, herausziehen, geschlossen in der Mitte, aufgeklappt
   function path(k) {
-    const r = from.getBoundingClientRect(), t = wrap.getBoundingClientRect(), s = r.width / W, x = r.left - t.left - W * s, y = r.top - t.top;
-    const pose = (x, y, z) => `translate(${x}px,${y}px) scale(${z})`; // die rechte Hälfte ist die geschlossene Box
+    const [x, y, s] = shelfPlace();
     return [
       { transform: pose(x, y, s), easing: 'cubic-bezier(.3,0,.4,1)' },
       { transform: pose(x - W * s * .06, y - H * s * .24, s * 1.06), offset: .22, easing: 'cubic-bezier(.4,0,.2,1)' },
@@ -131,7 +135,7 @@ export function createDetail({ color, cover, card, onPlay, onClose }) {
       anims = [
         // Das Regal bleibt kurz hell, damit man die Lücke sieht
         bg.animate({ opacity: [0, 1] }, { duration: 420, delay: 240, fill: 'both' }),
-        move = kase.animate(path(k), { duration: 1100, fill: 'backwards' }),
+        kase.animate(path(k), { duration: 1100, fill: 'backwards' }),
         lid.animate({ transform: ['rotateY(180deg)', 'rotateY(0deg)'] }, { duration: 480, delay: 600, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'backwards' }),
         sheet.animate({ opacity: [0, 1], transform: ['translateY(24px)', 'none'] }, { duration: 300, delay: 800, easing: 'ease-out', fill: 'backwards' }),
       ];
@@ -144,14 +148,23 @@ export function createDetail({ color, cover, card, onPlay, onClose }) {
 
   function drop() { root?.remove(); slots.forEach(li => { li.classList.remove('out'); for (const c of li.children) c.style.visibility = ''; }); root = game = null; anims = slots = []; }
 
-  // Zuklappen und zurück ins Regal: dieselbe Animation rückwärts
+  // Zuklappen und dabei in einem Zug zurück in die Lücke gleiten. Startet da, wo die Box gerade ist, auch mitten im Öffnen.
   async function hide(now) {
     if (!root) return;
     const mine = root; game = null;
     if (!now && anims.length && from?.isConnected) {
       root.inert = true;
-      move.effect.setKeyframes(path(size())); // Platz neu messen, falls sich etwas verschoben hat
-      anims.forEach(a => { a.effect.updateTiming({ fill: 'both' }); a.updatePlaybackRate(-1.4); a.play(); });
+      size();
+      const bg = root.firstChild, look = e => getComputedStyle(e), at = look(kase).transform, seen = look(sheet).opacity, dark = look(bg).opacity;
+      const angle = 180 * (1 - (anims[2].effect.getComputedTiming().progress ?? 1));
+      anims.forEach(a => a.cancel());
+      anims = [
+        sheet.animate({ opacity: [seen, 0] }, { duration: 140, easing: 'ease-out', fill: 'both' }),
+        root.lastChild.animate({ opacity: [1, 0] }, { duration: 140, fill: 'both' }),
+        lid.animate({ transform: [`rotateY(${angle}deg)`, 'rotateY(180deg)'] }, { duration: 360, easing: 'cubic-bezier(.4,0,.3,1)', fill: 'both' }),
+        kase.animate({ transform: [at, pose(...shelfPlace())] }, { duration: 560, delay: 90, easing: 'cubic-bezier(.45,0,.15,1)', fill: 'both' }),
+        bg.animate({ opacity: [dark, 0] }, { duration: 380, delay: 140, easing: 'ease-in-out', fill: 'both' }),
+      ];
       await Promise.all(anims.map(a => a.finished)).catch(() => {});
     }
     if (root === mine) drop();
