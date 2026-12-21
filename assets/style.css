@@ -217,7 +217,8 @@ main{max-width:1180px;margin:auto;padding:12px 20px calc(64px + env(safe-area-in
 .btn:disabled{filter:saturate(.3) brightness(.75);cursor:default}
 .status{color:#ff9d8f;margin-top:12px}.status:empty{display:none}
 .comments{list-style:none;padding:0;margin-top:18px}
-.comments li{padding:12px 0;border-top:2px solid var(--line)}
+.comments li{padding:12px 14px 4px;background:#0d1328}
+.comments li:nth-child(odd){background:#202a4d}
 .comments p{overflow-wrap:anywhere;white-space:pre-line}
 .link{border:0;background:none;color:var(--teal);font-size:15px;min-height:44px;padding:0 12px}
 .local{margin-top:14px}
