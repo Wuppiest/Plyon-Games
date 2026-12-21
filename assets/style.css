@@ -8,9 +8,10 @@
 }
 *{box-sizing:border-box;margin:0}
 [hidden]{display:none!important}
-html{background:var(--night);-webkit-text-size-adjust:100%}
+html{overscroll-behavior-y:none;background:var(--night);-webkit-text-size-adjust:100%}
 body{color:var(--cream);font:500 16px/1.5 Figtree,system-ui,sans-serif;min-height:100dvh}
-body.playing{overflow:hidden}
+html:has(.playing),body.playing{overflow:hidden;overscroll-behavior:none}
+.playing .player{touch-action:none}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 canvas,.crt img,.cover img{image-rendering:pixelated;display:block}
@@ -84,6 +85,10 @@ main{max-width:1180px;margin:auto;padding:12px 20px calc(64px + env(safe-area-in
 .star-edge{fill:var(--ink)}
 .star-in{fill:#5b678c}
 [aria-pressed=true]>svg .star-in{fill:var(--gold)}
+/* Handy: Hinweis auf Spielen ohne Touch */
+.keys{display:none;position:absolute;left:12px;right:12px;top:76px;height:20px;background:#05070fd9;color:var(--cream);font:600 12px/20px Figtree,sans-serif;text-align:center}
+@media (hover:none) and (pointer:coarse){.keys{display:block}}
+.more{display:none}
 .empty{margin-top:56px;text-align:center;color:var(--mute)}
 .empty strong{display:block;font:500 28px Pixel,monospace;color:var(--cream);margin-bottom:6px}
 .empty .btn{margin-top:22px;color:var(--cream)}
@@ -93,16 +98,54 @@ main{max-width:1180px;margin:auto;padding:12px 20px calc(64px + env(safe-area-in
 .player-bar{display:flex;align-items:center;gap:16px;background:var(--panel);border-bottom:4px solid var(--line);padding:calc(8px + env(safe-area-inset-top)) 12px 8px}
 .player-bar strong{flex:1;min-width:0;font:500 20px Pixel,monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .icon{padding:0 10px!important}
-.stage{flex:1;min-height:0}
+.player-bar svg{display:block;width:24px;height:24px;fill:currentColor}
+#back svg,#full svg{display:none}
+.stage{flex:1;min-width:0;min-height:0;overflow:hidden}
 .stage iframe{display:block;width:100%;height:100%;border:0;background:#fff}
 
 @media (min-width:701px){.filters{flex-wrap:wrap}}
-@media (max-width:700px){
-  .bar-in{flex-direction:column;align-items:stretch;gap:8px;padding:14px 16px 8px}
-  #search{flex:none;margin:0 4px}
-  .filters{margin:0 -16px;padding:6px 20px}
-  main{padding-inline:16px}
-  .row{padding:0}
+/* Kompakter Automat, passend zu "phone" in scene.js */
+@media (max-width:700px),(max-height:480px){
+  .cabinet{height:calc(var(--p)*89)}
+  #cabinet{height:calc(var(--p)*118);clip-path:inset(0 0 calc(var(--p)*29) 0)}
+  .cabinet::after{content:"";position:absolute;left:calc(var(--p)*3);width:calc(var(--p)*66);bottom:0;height:var(--p);background:#0a0a14}
+  .hint{display:none}
+  .marquee{font-size:18px}
+  #pick-play{font-size:20px;top:calc(var(--p)*66.5);height:calc(var(--p)*15)}
+  .lever{width:calc(var(--p)*16)}
 }
-@media (max-height:480px){.player-bar{padding-block:4px}.btn.small{min-height:32px}}
+@media (max-width:700px){
+  .bar-in{gap:12px;padding:10px 0 10px 20px}
+  #search{flex:0 0 112px;transition:none}
+  .filters{gap:14px;padding:6px 20px 6px 6px;flex:1}
+  .bar-in:has(#search:focus,#search:not(:placeholder-shown)){padding-right:20px}
+  .bar-in:has(#search:focus,#search:not(:placeholder-shown)) #search{flex:1}
+  .bar-in:has(#search:focus,#search:not(:placeholder-shown)) .filters{display:none}
+  main{padding:0 0 calc(48px + env(safe-area-inset-bottom))}
+  .shelf{margin-top:24px}
+  .shelf h2{font-size:26px;padding:0 16px}
+  .more{display:block;margin-left:auto;align-self:center;border:0;background:none;padding:0 0 0 12px;min-height:44px;font:600 15px Figtree,sans-serif;color:var(--teal);white-space:nowrap}
+  .shelf:not(.strip) .row{margin:0 12px;padding:0;grid-template-columns:repeat(auto-fill,minmax(136px,1fr))}
+  .strip .row{grid-template-columns:none;grid-template-rows:var(--h);grid-auto-flow:column;grid-auto-columns:142px;padding:0 11px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-left:11px;scrollbar-width:none}
+  .strip .row::-webkit-scrollbar{display:none}
+  .strip li{scroll-snap-align:start}
+}
+/* Handy quer: Leiste an die Seite, damit das Spiel die volle Höhe bekommt */
+.stage{padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+@media (max-width:480px){
+  .player-bar{gap:14px}
+  #full span,#back span{display:none}
+  #full svg,#back svg{display:block}
+  #full,#back{padding:0 8px}
+}
+@media (max-height:480px) and (orientation:landscape){
+  .player{flex-direction:row}
+  .player-bar{flex-direction:column;gap:16px;border:0;border-right:4px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 8px 10px calc(8px + env(safe-area-inset-left))}
+  .player-bar strong{display:none}
+  .player-bar .btn{padding:0 8px!important}
+  #full span,#back span{display:none}
+  #full svg,#back svg{display:block}
+  .stage{padding-left:0}
+  .bar{position:static}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}

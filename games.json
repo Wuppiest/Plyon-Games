@@ -16,13 +16,18 @@
   "id": "arcade/apple-worm",
   "title": "Apple Worm",
   "category": "Arcade",
-  "path": "games/arcade/apple-worm.html"
+  "path": "games/arcade/apple-worm.html",
+  "size": [
+   400,
+   560
+  ]
  },
  {
   "id": "arcade/ball-catcher",
   "title": "Ball Catcher",
   "category": "Arcade",
-  "path": "games/arcade/ball-catcher.html"
+  "path": "games/arcade/ball-catcher.html",
+  "keys": true
  },
  {
   "id": "zu-zweit/bibergraben",
@@ -54,13 +59,21 @@
   "id": "arcade/bubble-pop",
   "title": "Bubble Pop",
   "category": "Arcade",
-  "path": "games/arcade/bubble-pop.html"
+  "path": "games/arcade/bubble-pop.html",
+  "size": [
+   360,
+   520
+  ]
  },
  {
   "id": "puzzle/cipher",
   "title": "CIPHER",
   "category": "Puzzle",
-  "path": "games/puzzle/cipher.html"
+  "path": "games/puzzle/cipher.html",
+  "size": [
+   420,
+   690
+  ]
  },
  {
   "id": "geschick/climbup",
@@ -99,7 +112,8 @@
   "id": "arcade/rocket-drift",
   "title": "DRIFT",
   "category": "Arcade",
-  "path": "games/arcade/rocket-drift.html"
+  "path": "games/arcade/rocket-drift.html",
+  "keys": true
  },
  {
   "id": "action/dummy-massaker",
@@ -111,7 +125,11 @@
   "id": "puzzle/echo",
   "title": "ECHO",
   "category": "Puzzle",
-  "path": "games/puzzle/echo.html"
+  "path": "games/puzzle/echo.html",
+  "size": [
+   420,
+   560
+  ]
  },
  {
   "id": "rennen/eis-racer",
@@ -124,6 +142,10 @@
   "title": "Eisenbrut",
   "category": "Zu zweit",
   "path": "games/zu-zweit/eisenbrut.html",
+  "size": [
+   360,
+   540
+  ],
   "mp": true
  },
  {
@@ -179,7 +201,11 @@
   "id": "puzzle/fold",
   "title": "FOLD",
   "category": "Puzzle",
-  "path": "games/puzzle/fold.html"
+  "path": "games/puzzle/fold.html",
+  "size": [
+   440,
+   600
+  ]
  },
  {
   "id": "zu-viert/folianten",
@@ -399,19 +425,25 @@
   "id": "arcade/midnight-line-2",
   "title": "Midnight Line",
   "category": "Arcade",
-  "path": "games/arcade/midnight-line-2.html"
+  "path": "games/arcade/midnight-line-2.html",
+  "keys": true
  },
  {
   "id": "arcade/midnight-line-1",
   "title": "Midnight Line – Intro",
   "category": "Arcade",
-  "path": "games/arcade/midnight-line-1.html"
+  "path": "games/arcade/midnight-line-1.html",
+  "keys": true
  },
  {
   "id": "arcade/mirror",
   "title": "MIRROR",
   "category": "Arcade",
-  "path": "games/arcade/mirror.html"
+  "path": "games/arcade/mirror.html",
+  "size": [
+   420,
+   560
+  ]
  },
  {
   "id": "zu-zweit/moosmarsch",
@@ -431,7 +463,11 @@
   "id": "geschick/murmelwerk",
   "title": "Murmelwerk",
   "category": "Geschick",
-  "path": "games/geschick/murmelwerk.html"
+  "path": "games/geschick/murmelwerk.html",
+  "size": [
+   360,
+   540
+  ]
  },
  {
   "id": "horror/nachtlandung",
@@ -456,7 +492,8 @@
   "id": "puzzle/nature-puzzle",
   "title": "Nature Puzzle",
   "category": "Puzzle",
-  "path": "games/puzzle/nature-puzzle.html"
+  "path": "games/puzzle/nature-puzzle.html",
+  "keys": true
  },
  {
   "id": "strategie/nebelwaechter",
@@ -481,13 +518,21 @@
   "id": "arcade/orbit",
   "title": "ORBIT",
   "category": "Arcade",
-  "path": "games/arcade/orbit.html"
+  "path": "games/arcade/orbit.html",
+  "size": [
+   400,
+   560
+  ]
  },
  {
   "id": "simulation/patience-garden",
   "title": "Patience Garden",
   "category": "Simulation",
-  "path": "games/simulation/patience-garden.html"
+  "path": "games/simulation/patience-garden.html",
+  "size": [
+   400,
+   560
+  ]
  },
  {
   "id": "zu-dritt/perlenspiegel",
@@ -545,7 +590,8 @@
   "id": "arcade/quarry",
   "title": "Quarry",
   "category": "Arcade",
-  "path": "games/arcade/quarry.html"
+  "path": "games/arcade/quarry.html",
+  "keys": true
  },
  {
   "id": "karten/ride-the-bus",
@@ -622,7 +668,11 @@
   "id": "arcade/shiny-diamond",
   "title": "SHINY DIAMOND",
   "category": "Arcade",
-  "path": "games/arcade/shiny-diamond.html"
+  "path": "games/arcade/shiny-diamond.html",
+  "size": [
+   440,
+   600
+  ]
  },
  {
   "id": "rennen/shopping-drifters",
@@ -634,7 +684,11 @@
   "id": "puzzle/signal",
   "title": "SIGNAL",
   "category": "Puzzle",
-  "path": "games/puzzle/signal.html"
+  "path": "games/puzzle/signal.html",
+  "size": [
+   500,
+   600
+  ]
  },
  {
   "id": "zu-viert/skizzo",
@@ -647,7 +701,8 @@
   "id": "geschick/smithy",
   "title": "SMITHY",
   "category": "Geschick",
-  "path": "games/geschick/smithy.html"
+  "path": "games/geschick/smithy.html",
+  "keys": true
  },
  {
   "id": "arcade/snake",
@@ -659,7 +714,8 @@
   "id": "arcade/sonar",
   "title": "SONAR",
   "category": "Arcade",
-  "path": "games/arcade/sonar.html"
+  "path": "games/arcade/sonar.html",
+  "keys": true
  },
  {
   "id": "simulation/sporenstube",
@@ -671,13 +727,18 @@
   "id": "arcade/stack",
   "title": "STACK",
   "category": "Arcade",
-  "path": "games/arcade/stack.html"
+  "path": "games/arcade/stack.html",
+  "size": [
+   420,
+   690
+  ]
  },
  {
   "id": "puzzle/static",
   "title": "STATIC",
   "category": "Puzzle",
-  "path": "games/puzzle/static.html"
+  "path": "games/puzzle/static.html",
+  "keys": true
  },
  {
   "id": "zu-dritt/strudelstadt",
@@ -702,7 +763,11 @@
   "id": "puzzle/thread",
   "title": "THREAD",
   "category": "Puzzle",
-  "path": "games/puzzle/thread.html"
+  "path": "games/puzzle/thread.html",
+  "size": [
+   420,
+   560
+  ]
  },
  {
   "id": "abenteuer/tiefgrund",
@@ -720,7 +785,11 @@
   "id": "puzzle/trainswitch",
   "title": "TrainSwitch",
   "category": "Puzzle",
-  "path": "games/puzzle/trainswitch.html"
+  "path": "games/puzzle/trainswitch.html",
+  "size": [
+   600,
+   620
+  ]
  },
  {
   "id": "action/vice-legacy",
@@ -732,13 +801,18 @@
   "id": "arcade/void",
   "title": "VOID",
   "category": "Arcade",
-  "path": "games/arcade/void.html"
+  "path": "games/arcade/void.html",
+  "keys": true
  },
  {
   "id": "puzzle/volt",
   "title": "VOLT",
   "category": "Puzzle",
-  "path": "games/puzzle/volt.html"
+  "path": "games/puzzle/volt.html",
+  "size": [
+   420,
+   560
+  ]
  },
  {
   "id": "geschick/wabenpuck",

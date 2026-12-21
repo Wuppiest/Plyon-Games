@@ -6,6 +6,12 @@
 <title>Plyon Games</title>
 <meta name="description" content="Die Pixel-Spielhalle im Browser.">
 <meta name="theme-color" content="#0b1020">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Plyon Games">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='%23e8b84e' d='M1 0h6v8H1z'/%3E%3Cpath fill='%230b1020' d='M2 1h4v3H2z'/%3E%3Cpath fill='%236fe8d5' d='M3 2h2v1H3z'/%3E%3Cpath fill='%238a5a33' d='M2 5h1v1H2zM4 5h2v1H4z'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/pixelify.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
@@ -29,7 +35,7 @@
 
   <div class="bar">
     <div class="bar-in">
-      <input id="search" type="search" placeholder="Spiel suchen" aria-label="Spiel suchen" autocomplete="off" enterkeyhint="search">
+      <input id="search" type="search" placeholder="Suchen" aria-label="Spiel suchen" autocomplete="off" enterkeyhint="search">
       <div id="filters" class="filters" role="group" aria-label="Kategorie"></div>
     </div>
   </div>
@@ -39,10 +45,10 @@
 
 <div id="player" class="player" hidden>
   <div class="player-bar">
-    <button id="back" class="btn small">Zurück</button>
+    <button id="back" class="btn small" aria-label="Zurück"><svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 0h2v1H6v1H5v1H4v2h1v1h1v1h1v1H5V7H4V6H3V5H2V3h1V2h1V1h1z"/></svg><span>Zurück</span></button>
     <strong id="player-title"></strong>
     <button id="player-fav" class="btn small icon"></button>
-    <button id="full" class="btn small">Vollbild</button>
+    <button id="full" class="btn small" aria-label="Vollbild"><svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h3v1H1v2H0zM5 0h3v3H7V1H5zM0 5h1v2h2v1H0zM7 5h1v3H5V7h2z"/></svg><span>Vollbild</span></button>
   </div>
   <div id="stage" class="stage"></div>
 </div>

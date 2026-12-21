@@ -6,7 +6,7 @@ const GLYPH = {
   A: '01110 10001 10001 11111 10001 10001 10001', M: '10001 11011 10101 10101 10001 10001 10001',
   E: '11111 10000 10000 11110 10000 10000 11111', S: '01111 10000 10000 01110 00001 00001 11110',
 };
-const INK = '#0a0a14', TEAL = '#6fe8d5', GOLD = '#e8b84e', CAB_H = 118;
+const INK = '#0a0a14', TEAL = '#6fe8d5', GOLD = '#e8b84e', CAB_H = 118, CAB_LOW = 89; // auf dem Handy endet der Automat unter dem Pult
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const pen = g => (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), w, h); };
 const noise = i => { const s = Math.sin(i * 127.1) * 43758.5453; return s - Math.floor(s); };
@@ -34,7 +34,7 @@ export function drawCabinet(cv) {
 
 export function startScene(cv, isPaused) {
   const g = cv.getContext('2d'), p = pen(g), back = document.createElement('canvas');
-  let W = 0, H = 0, wide = false, floor = 0, machines = [], stars = [], visible = true, tick = 0;
+  let W = 0, H = 0, wide = false, small = null, floor = 0, machines = [], stars = [], visible = true, tick = 0;
 
   function word(text, x, y, s, color, core, lit) {
     [...text].forEach((ch, i) => {
@@ -65,16 +65,16 @@ export function startScene(cv, isPaused) {
   }
 
   function resize() {
-    const wpx = document.documentElement.clientWidth, unit = wpx < 350 ? 3 : 4;
+    const wpx = document.documentElement.clientWidth, phone = wpx <= 700 || innerHeight <= 480, unit = phone ? 3 : 4;
     const w = Math.ceil(wpx / unit);
-    if (w === W) return;
-    W = w; wide = W >= 150;
-    H = CAB_H + 5 + (wide ? 27 : 43);
+    if (w === W && phone === small) return;
+    W = w; small = phone; wide = W >= 150;
+    H = (phone ? CAB_LOW : CAB_H) + 5 + (wide ? 27 : 43);
     document.documentElement.style.setProperty('--p', unit + 'px');
     document.documentElement.style.setProperty('--hero-h', H);
     cv.width = back.width = W; cv.height = back.height = H;
     cv.style.width = W * unit + 'px';
-    floor = H - 26;
+    floor = H - (phone ? 14 : 26);
 
     const b = pen(back.getContext('2d'));
     // Wand

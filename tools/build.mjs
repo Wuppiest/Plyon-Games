@@ -28,6 +28,9 @@ export function readMeta(html) {
 
 export function scan(root) {
   const games = [], warnings = [];
+  // Spiele ohne Touch-Steuerung, eine ID pro Zeile: bekommen auf dem Handy einen Hinweis
+  const keysFile = join(root, 'games/nur-tastatur.txt');
+  const keysOnly = new Set(existsSync(keysFile) ? readFileSync(keysFile, 'utf8').split(/\s+/) : []);
   const list = dir => readdirSync(join(root, dir), { withFileTypes: true })
     .filter(e => !/^[._]/.test(e.name)).sort((a, b) => a.name.localeCompare(b.name));
 
@@ -35,13 +38,17 @@ export function scan(root) {
     const html = readFileSync(join(root, path), 'utf8');
     const meta = readMeta(html);
     const cover = covers.find(c => existsSync(join(root, c)));
+    const id = path.replace(/^games\//, '').replace(/\/index\.html?$/i, '').replace(/\.html?$/i, '');
     games.push({
-      id: path.replace(/^games\//, '').replace(/\/index\.html?$/i, '').replace(/\.html?$/i, ''),
+      id,
       title: GENERIC.test(meta.title) ? pretty(name) : meta.title,
       category: meta.category || (category ? label(category) : 'Sonstige'),
       path,
       ...(cover && { cover }),
       // Mehrspieler-Spiel, das auf eine Plyon-Gegenstelle wartet: der Player startet es im Computer-Modus
+      // Mindestgröße, z. B. <meta name="plyon:size" content="600x620">: auf kleineren Schirmen verkleinert der Player das Spiel
+      ...(/^\d+x\d+$/.test(meta.size) && { size: meta.size.split('x').map(Number) }),
+      ...(keysOnly.has(id) && { keys: true }),
       ...(html.includes('plyon:mp:') && { mp: true }),
     });
   };

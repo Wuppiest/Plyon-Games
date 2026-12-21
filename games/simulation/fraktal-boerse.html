@@ -213,6 +213,31 @@
   #notif.show { transform:translateY(0); opacity:1; }
   #notif.ok  { background:rgba(0,255,136,.1); border-color:var(--green); color:var(--green); }
   #notif.err { background:rgba(255,45,85,.1); border-color:var(--red);   color:var(--red); }
+  /* Handy */
+  @media (max-width:760px) {
+    #header { padding:10px 12px; position:static; }
+    #header-top { margin-bottom:8px; }
+    #stats-bar { grid-template-columns:1fr 1fr; }
+    .stat-block { padding:8px 10px; min-width:0; }
+    .stat-value { font-size:18px; }
+    #body-wrap { grid-template-columns:minmax(0,1fr); }
+    #stock-col { padding:14px 10px 24px; }
+    .stock-card { grid-template-columns:62px minmax(0,1fr) auto; gap:10px; padding:12px; }
+    .sc-sym { font-size:19px; }
+    .sc-pct { font-size:21px; }
+    #sidebar { position:static; height:auto; border-left:0; border-top:2px solid var(--border); order:-1; }
+    .sb-empty { display:none; }
+    #chart-overlay { overflow-y:auto; }
+    #co-topbar { padding:10px 12px; gap:10px; flex-wrap:wrap; }
+    #co-sym { font-size:20px; }
+    #co-name { font-size:16px; }
+    #co-pct { font-size:20px; }
+    #co-close { margin-left:0; min-height:44px; padding:8px 12px; }
+    #co-canvas-wrap { flex:1 0 220px; }
+    #co-bottom { grid-template-columns:minmax(0,1fr); padding:12px; gap:14px; }
+    .co-qbtn, .co-lev-btn { min-height:40px; min-width:44px; }
+    .co-extra-row { flex-wrap:wrap; }
+  }
 </style>
 </head>
 <body>

@@ -269,6 +269,14 @@
   @media (max-width: 760px) { .hud-card.wide { display: none; } .hud-big b { font-size: 30px; } }
   #fade { position: fixed; inset: 0; background: #000; opacity: 0; pointer-events: none; transition: opacity 1.2s; z-index: 15; }
   #fade.on { opacity: .82; }
+  @media (max-height: 760px), (max-width: 600px) {
+    #scr-main { margin: 0; padding: 14px 4vw; width: min(600px, 100vw); max-height: 100%; overflow-y: auto; gap: 12px; }
+    #scr-main .brand { margin-top: 0; }
+    #scr-main .brand .logo { width: 48px; height: 48px; border-radius: 15px; }
+    #scr-main .brand h1 { margin: 8px 0 4px; font-size: 38px; }
+    #scr-main .main-buttons { margin-top: 0; gap: 9px; }
+    #scr-main .big { padding: 11px 18px; font-size: 20px; flex: none; }
+  }
 </style>
 </head>
 <body>

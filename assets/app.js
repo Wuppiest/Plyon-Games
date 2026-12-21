@@ -51,13 +51,17 @@ function cart(game) {
     // Fokus behalten, weil die Regale neu gezeichnet werden
     [...document.querySelectorAll('.fav')].find(f => f.dataset.fav === game.id && f.closest('.shelf').dataset.name === shelf)?.focus({ preventScroll: true });
   };
+  if (game.keys) btn.append(el('span', { className: 'keys', textContent: 'Nur Tastatur' }));
   const li = el('li', {}, btn, fav);
   li.style.setProperty('--cat', colorOf.get(game.category));
   return li;
 }
-function shelf(name, list, note = list.length === 1 ? '1 Spiel' : `${list.length} Spiele`) {
-  const s = el('section', { className: 'shelf' },
-    el('h2', {}, name, el('span', { textContent: note })),
+// strip: auf dem Handy eine Reihe zum Wischen, all: Kategorie hinter dem Knopf "Alle zeigen"
+function shelf(name, list, { note = list.length === 1 ? '1 Spiel' : `${list.length} Spiele`, strip = false, all = '' } = {}) {
+  const s = el('section', { className: strip ? 'shelf strip' : 'shelf' },
+    el('h2', {}, name, el('span', { textContent: note }), ...(all && list.length > 2 ? [el('button', {
+      className: 'more', textContent: 'Alle zeigen', ariaLabel: `Alle Spiele in ${name} zeigen`, onclick: () => { setCategory(all); toShelves(); },
+    })] : [])),
     el('ul', { className: 'row' }, ...list.map(cart)));
   s.dataset.name = name;
   return s;
@@ -67,7 +71,7 @@ function message(title, text, btn) {
 }
 function render() {
   const q = fold($('search').value.trim()), out = [];
-  const hits = games.filter(g => (!category || g.category === category) && (!q || fold(g.title + ' ' + g.category).includes(q)));
+  const hits = games.filter(g => q ? fold(g.title + ' ' + g.category).includes(q) : !category || g.category === category);
   if (!games.length) out.push(message('Noch keine Spiele', 'Leg eine HTML-Datei in den Ordner games, dann steht sie hier im Regal.'));
   else if (!hits.length) out.push(message('Nichts gefunden', 'Dazu gibt es hier kein Spiel.', el('button', {
     className: 'btn', textContent: 'Alle Spiele zeigen', onclick: () => { $('search').value = ''; setCategory(''); $('search').focus(); },
@@ -76,26 +80,32 @@ function render() {
   else {
     if (!category) {
       const mine = [...new Set([...favs, ...recent])].map(i => byId.get(i)).filter(Boolean);
-      if (mine.length) out.push(shelf('Dein Regal', mine, 'Favoriten und zuletzt gespielt'));
+      if (mine.length) out.push(shelf('Dein Regal', mine, { note: 'Favoriten und zuletzt gespielt', strip: true }));
     }
-    for (const c of colorOf.keys()) { const l = hits.filter(g => g.category === c); if (l.length) out.push(shelf(c, l)); }
+    for (const c of colorOf.keys()) { const l = hits.filter(g => g.category === c); if (l.length) out.push(shelf(c, l, category ? {} : { strip: true, all: c })); }
   }
   $('shelves').replaceChildren(...out);
 }
 function setCategory(c) {
   category = c;
-  for (const b of $('filters').children) b.setAttribute('aria-pressed', b.dataset.cat === c);
+  const box = $('filters');
+  for (const b of box.children) {
+    b.setAttribute('aria-pressed', b.dataset.cat === c);
+    if (b.dataset.cat === c) box.scrollLeft = b.offsetLeft - box.offsetLeft - 20;
+  }
   render();
 }
 // Nach Filter oder Suche zum Regalanfang, falls man weiter unten steht
-function toShelves() {
+function toShelves(always) {
   const top = $('shelves').offsetTop - document.querySelector('.bar').offsetHeight;
-  if (scrollY > top) scrollTo(0, top);
+  if (always || scrollY > top) scrollTo(0, top);
 }
 
 /* Automat */
 function show(game) { $('pick-title').textContent = game.title; $('pick-cover').replaceChildren(cover(game)); }
-const other = not => { const l = games.filter(g => g !== not); return l[Math.random() * l.length | 0] ?? not; };
+// Der Automat schlägt auf Touch-Geräten nur Spiele vor, die dort auch gehen
+const touch = matchMedia('(hover: none) and (pointer: coarse)');
+const other = not => { const l = games.filter(g => g !== not && !(touch.matches && g.keys)); return l[Math.random() * l.length | 0] ?? not; };
 async function spin() {
   if (spinning || !games.length) return;
   spinning = true;
@@ -138,9 +148,32 @@ function route() {
   paintFav($('player-fav'), game);
   const src = game.path.split('/').map(encodeURIComponent).join('/');
   const frame = el('iframe', { title: game.title, allow: 'fullscreen; autoplay; gamepad; accelerometer; gyroscope' });
-  frame.onload = () => frame.focus();
+  frame.onload = () => { frame.focus(); tame(frame); };
   if (game.mp) loadAlone(frame, src); else frame.src = src;
   $('stage').replaceChildren(frame);
+  fit();
+}
+// Kleine Bühne: Das Spiel bekommt trotzdem seine Mindestgröße (plyon:size, sonst 430 px Höhe) und wird
+// dafür verkleinert. Sonst sind im Querformat Menüs und Startknöpfe abgeschnitten.
+function fit() {
+  const frame = $('stage').firstChild;
+  if (!frame || !frame.clientWidth) return;
+  const { style } = frame;
+  style.width = style.height = style.transform = '';
+  const [w, h] = current?.size ?? [0, touch.matches ? 430 : 0];
+  const s = Math.min(1, frame.clientWidth / w, frame.clientHeight / h);
+  if (s < 1) Object.assign(style, { width: 100 / s + '%', height: 100 / s + '%', transform: `scale(${s})`, transformOrigin: '0 0' });
+}
+// Auf Touch-Geräten im Spiel abschalten, was nur stört: Zoomen, Textmarkieren, Halten-Menü, Gummiband-Scrollen
+function tame(frame) {
+  if (!touch.matches) return;
+  try {
+    const d = frame.contentDocument, st = d.createElement('style');
+    st.textContent = 'html{touch-action:pan-x pan-y;overscroll-behavior:none;-webkit-text-size-adjust:100%}'
+      + 'body{overscroll-behavior:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}'
+      + 'body :not(input,textarea){-webkit-user-select:none;user-select:none}button{touch-action:manipulation}';
+    d.head.prepend(st);
+  } catch { /* Spiel hat auf eine fremde Seite gewechselt */ }
 }
 // Mehrspieler-Spiele warten im iframe auf eine Plyon-Gegenstelle. Mit parent = window halten sie sich
 // für direkt geöffnet und starten ihren eingebauten Modus gegen den Computer.
@@ -156,7 +189,7 @@ async function loadAlone(frame, src) {
 /* Start */
 drawCabinet($('cabinet'));
 startScene($('scene'), () => !!current);
-$('search').oninput = () => { render(); toShelves(); };
+$('search').oninput = () => { render(); toShelves(touch.matches && $('search').value); }; // sonst verdeckt die Handy-Tastatur die Treffer
 $('lever').onclick = spin;
 $('pick-play').onclick = () => pick && open(pick);
 $('back').onclick = () => { history.pushState(null, '', location.pathname + location.search); route(); };
@@ -165,6 +198,7 @@ if (document.fullscreenEnabled) $('full').onclick = () => document.fullscreenEle
 else $('full').hidden = true;
 addEventListener('hashchange', route);
 addEventListener('popstate', route);
+new ResizeObserver(fit).observe($('stage'));
 
 try {
   const res = await fetch('games.json', { cache: 'no-cache' });
