@@ -1,0 +1,32 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, dirname } from 'node:path';
+import { scan } from './build.mjs';
+
+test('findet Spiele, Kategorien, Titel und Cover', () => {
+  const root = mkdtempSync(join(tmpdir(), 'plyon-'));
+  const put = (p, s = '') => { mkdirSync(dirname(join(root, p)), { recursive: true }); writeFileSync(join(root, p), s); };
+  put('games/arcade/snake.html', '<title>Snake &amp; Co</title>');
+  put('games/arcade/snake.png');
+  put('games/arcade/mein-spiel.html', '<title>Document</title>');
+  put('games/puzzle/block/index.html', "<meta content='Knobeln' name='plyon:category'><title>Block</title>");
+  put('games/puzzle/block/cover.webp');
+  put('games/puzzle/block/hilfe.html');
+  put('games/puzzle/solo/solo.html', '<title>Solo</title>');
+  put('games/puzzle/kaputt/a.html'); put('games/puzzle/kaputt/b.html');
+  put('games/lose.html');
+  put('games/ordner/index.html');
+  const { games, warnings } = scan(root);
+  const by = Object.fromEntries(games.map(g => [g.id, g]));
+  assert.equal(games.length, 6);
+  assert.deepEqual(by['arcade/snake'], { id: 'arcade/snake', title: 'Snake & Co', category: 'Arcade', path: 'games/arcade/snake.html', cover: 'games/arcade/snake.png' });
+  assert.equal(by['arcade/mein-spiel'].title, 'Mein Spiel');
+  assert.equal(by['puzzle/block'].category, 'Knobeln');
+  assert.equal(by['puzzle/block'].cover, 'games/puzzle/block/cover.webp');
+  assert.equal(by['puzzle/solo/solo'].path, 'games/puzzle/solo/solo.html');
+  assert.equal(by['lose'].category, 'Sonstige');
+  assert.equal(by['ordner'].title, 'Ordner');
+  assert.equal(warnings.length, 1);
+});

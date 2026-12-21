@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Snake</title>
+<style>
+html,body{height:100%;margin:0;background:#0b1020;color:#f3e9d2;font:700 20px monospace;touch-action:none;user-select:none;-webkit-user-select:none;overflow:hidden}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+canvas{width:min(94vw,calc(100vh - 100px));image-rendering:pixelated;border:4px solid #2c3b69}
+</style></head><body><div id="s"></div><canvas id="c" width="160" height="160"></canvas><div id="m"></div>
+<script>
+const g=c.getContext('2d'),N=16,D={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0]};
+let snake,dir,queue,food,over=true,best=0;try{best=+localStorage.getItem('snake.best')||0}catch{}
+function place(){do food=[Math.random()*N|0,Math.random()*N|0];while(snake.some(p=>p[0]==food[0]&&p[1]==food[1]))}
+function reset(){snake=[[8,8],[7,8],[6,8]];dir=[1,0];queue=[];place()}
+function start(){reset();over=false;m.textContent='\u00a0'}
+function turn(d){if(over)return start();const l=queue.at(-1)||dir;if(l[0]+d[0]||l[1]+d[1])if(queue.length<2)queue.push(d)}
+function draw(){g.fillStyle='#101a33';g.fillRect(0,0,160,160);g.fillStyle='#d8453f';g.fillRect(food[0]*10+2,food[1]*10+2,6,6);
+snake.forEach((p,i)=>{g.fillStyle=i?'#4fae6a':'#8fe07a';g.fillRect(p[0]*10,p[1]*10,9,9)});s.textContent=`Punkte ${snake.length-3}  Rekord ${best}`}
+function step(){if(over)return;dir=queue.shift()||dir;const h=[snake[0][0]+dir[0],snake[0][1]+dir[1]],eat=h[0]==food[0]&&h[1]==food[1];if(!eat)snake.pop();
+if(h[0]<0||h[1]<0||h[0]>=N||h[1]>=N||snake.some(p=>p[0]==h[0]&&p[1]==h[1])){over=true;m.textContent='Vorbei. Tippen für neue Runde';return}
+snake.unshift(h);if(eat){best=Math.max(best,snake.length-3);try{localStorage.setItem('snake.best',best)}catch{}place()}draw()}
+addEventListener('keydown',e=>{const d=D[e.key];if(d){e.preventDefault();turn(d)}else if(over&&(e.key==' '||e.key=='Enter'))start()});
+let t;addEventListener('pointerdown',e=>t=[e.clientX,e.clientY]);
+addEventListener('pointerup',e=>{if(!t)return;const x=e.clientX-t[0],y=e.clientY-t[1];t=null;if(Math.hypot(x,y)<20){if(over)start();return}turn(Math.abs(x)>Math.abs(y)?[Math.sign(x),0]:[0,Math.sign(y)])});
+reset();draw();m.textContent='Tippen zum Starten, dann wischen';setInterval(step,130);
+</script></body></html>

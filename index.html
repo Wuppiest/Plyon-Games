@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plyon Games</title>
+<meta name="description" content="Die Pixel-Spielhalle im Browser.">
+<meta name="theme-color" content="#0b1020">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='%23e8b84e' d='M1 0h6v8H1z'/%3E%3Cpath fill='%230b1020' d='M2 1h4v3H2z'/%3E%3Cpath fill='%236fe8d5' d='M3 2h2v1H3z'/%3E%3Cpath fill='%238a5a33' d='M2 5h1v1H2zM4 5h2v1H4z'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/pixelify.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script type="module" src="assets/app.js"></script>
+</head>
+<body>
+<div id="hall">
+  <header class="hero">
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div class="scrim"></div>
+    <h1 class="sr">Plyon Games</h1>
+    <section class="cabinet" aria-label="Zufallsspiel">
+      <canvas id="cabinet" aria-hidden="true"></canvas>
+      <p id="pick-title" class="marquee" aria-live="polite"></p>
+      <div id="pick-cover" class="crt"></div>
+      <button id="pick-play" class="btn gold" disabled>Spielen</button>
+      <p class="hint">Hebel ziehen für ein<br>anderes Spiel</p>
+      <button id="lever" class="lever" aria-label="Anderes Spiel auswählen" disabled><i></i><b></b></button>
+    </section>
+  </header>
+
+  <div class="bar">
+    <div class="bar-in">
+      <input id="search" type="search" placeholder="Spiel suchen" aria-label="Spiel suchen" autocomplete="off" enterkeyhint="search">
+      <div id="filters" class="filters" role="group" aria-label="Kategorie"></div>
+    </div>
+  </div>
+
+  <main id="shelves"></main>
+</div>
+
+<div id="player" class="player" hidden>
+  <div class="player-bar">
+    <button id="back" class="btn small">Zurück</button>
+    <strong id="player-title"></strong>
+    <button id="player-fav" class="btn small icon"></button>
+    <button id="full" class="btn small">Vollbild</button>
+  </div>
+  <div id="stage" class="stage"></div>
+</div>
+</body>
+</html>
