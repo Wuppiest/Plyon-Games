@@ -149,3 +149,17 @@ main{max-width:1180px;margin:auto;padding:12px 20px calc(64px + env(safe-area-in
   .bar{position:static}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Spielstart: Modul in die Konsole */
+.insert{position:fixed;inset:0;z-index:20;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.insert-bg{position:absolute;inset:0;background:rgb(5 7 15/.88)}
+.con-rig,.con-body{position:absolute;left:0;top:0;width:352px;height:208px}
+.con-rig{transform-origin:0 0;will-change:transform}
+.con-body{z-index:1}
+.con-body>canvas{width:100%;height:100%}
+.con-card{position:absolute;left:0;top:0;width:132px;height:168px;z-index:0;transform-origin:0 0}
+.con-card .cart{transform:none}
+.con-screen{position:absolute;left:104px;top:44px;width:144px;height:108px;overflow:hidden;background:var(--ink)}
+.con-screen>*{width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
+.con-led{position:absolute;left:92px;top:44px;width:4px;height:8px;background:#77cf6e}
+.cart.taken{opacity:0}

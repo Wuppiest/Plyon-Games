@@ -1,4 +1,5 @@
 import { drawCover } from './cover.js';
+import { insert } from './insert.js';
 import { drawCabinet, startScene } from './scene.js';
 
 const $ = id => document.getElementById(id);
@@ -41,7 +42,7 @@ function toggleFav(game) {
 /* Regale */
 function cart(game) {
   const label = el('span', { className: 'cover' }, cover(game));
-  const btn = el('button', { className: 'cart', title: game.title, onclick: () => open(game) }, label, el('span', { className: 'name', textContent: game.title }));
+  const btn = el('button', { className: 'cart', title: game.title, onclick: () => play(game, btn) }, label, el('span', { className: 'name', textContent: game.title }));
   const fav = el('button', { className: 'fav' });
   fav.dataset.fav = game.id;
   paintFav(fav, game);
@@ -126,6 +127,29 @@ async function spin() {
 
 /* Spiel: die Adresse #spiel=<id> lässt sich teilen, Zurück im Browser schliesst das Spiel */
 function open(game) { location.hash = 'spiel=' + encodeURIComponent(game.id); }
+// Mit Animation: das Modul wandert in die Konsole, dann startet das Spiel
+let inserting = false;
+async function play(game, from) {
+  if (inserting || current) return;
+  if (calm.matches || !from.animate) return open(game);
+  inserting = true;
+  let reveal;
+  try {
+    const li = cart(game), card = li.firstChild;
+    card.style.setProperty('--cat', colorOf.get(game.category));
+    const done = insert({ from, card, cover: cover(game) });
+    if (from.matches('.cart')) from.classList.add('taken');
+    reveal = await done;
+  } catch (e) { console.error(e); document.querySelector('.insert')?.remove(); }
+  from.classList.remove('taken');
+  open(game);
+  // Erst aufblenden, wenn das Spiel geladen ist, bei großen Spielen spätestens nach 2,5 s
+  await new Promise(ok => {
+    setTimeout(ok, 2500);
+    addEventListener('hashchange', () => { const f = $('stage').firstChild; f ? f.addEventListener('load', ok) : ok(); }, { once: true });
+  });
+  reveal?.(); inserting = false;
+}
 function route() {
   let id = '';
   try { id = decodeURIComponent(location.hash.match(/^#spiel=(.+)/)?.[1] ?? ''); } catch { /* kaputter Link */ }
@@ -188,10 +212,10 @@ async function loadAlone(frame, src) {
 
 /* Start */
 drawCabinet($('cabinet'));
-startScene($('scene'), () => !!current);
+startScene($('scene'), () => !!current || inserting);
 $('search').oninput = () => { render(); toShelves(touch.matches && $('search').value); }; // sonst verdeckt die Handy-Tastatur die Treffer
 $('lever').onclick = spin;
-$('pick-play').onclick = () => pick && open(pick);
+$('pick-play').onclick = () => pick && play(pick, $('pick-cover'));
 $('back').onclick = () => { history.pushState(null, '', location.pathname + location.search); route(); };
 $('player-fav').onclick = () => { toggleFav(current); paintFav($('player-fav'), current); };
 if (document.fullscreenEnabled) $('full').onclick = () => document.fullscreenElement ? document.exitFullscreen() : $('stage').requestFullscreen().then(() => $('stage').firstChild?.focus(), () => {});
