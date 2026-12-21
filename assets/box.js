@@ -120,11 +120,11 @@ export function createDetail({ color, cover, card, onPlay, onClose }) {
     }
     // Solange die Box draußen ist, ist ihr Platz leer, auch wenn sie in zwei Regalen steht
     slots = [...document.querySelectorAll('.box')].filter(b => b.dataset.id === g.id).map(b => b.parentNode);
-    slots.forEach(li => li.classList.add('out'));
+    slots.forEach(li => { li.classList.add('out'); for (const c of li.children) c.style.visibility = 'hidden'; });
     play.focus({ preventScroll: true });
   }
 
-  function drop() { root?.remove(); slots.forEach(li => li.classList.remove('out')); root = game = null; anims = slots = []; }
+  function drop() { root?.remove(); slots.forEach(li => { li.classList.remove('out'); for (const c of li.children) c.style.visibility = ''; }); root = game = null; anims = slots = []; }
 
   // Zuklappen und zurück ins Regal: dieselbe Animation rückwärts
   async function hide(now) {
