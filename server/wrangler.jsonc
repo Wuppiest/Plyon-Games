@@ -1,5 +1,5 @@
 {
-  "name": "plyon-server",
+  "name": "plyon-games",
   "main": "src/index.js",
   "compatibility_date": "2026-12-01",
   // Datenbank steckt im Durable Object und entsteht beim ersten Veröffentlichen von selbst
