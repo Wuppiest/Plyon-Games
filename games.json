@@ -1,0 +1,74 @@
+[
+ {
+  "id": "geschick/climbup",
+  "title": "ClimbUP",
+  "category": "Geschick",
+  "path": "games/geschick/climbup.html"
+ },
+ {
+  "id": "action/dummy-massaker",
+  "title": "Dummy Massaker",
+  "category": "Action",
+  "path": "games/action/dummy-massaker.html"
+ },
+ {
+  "id": "rennen/eis-racer",
+  "title": "Eis-Racer",
+  "category": "Rennen",
+  "path": "games/rennen/eis-racer.html"
+ },
+ {
+  "id": "simulation/fly-a-plane",
+  "title": "Fly A Plane – Open World Flugsimulator",
+  "category": "Simulation",
+  "path": "games/simulation/fly-a-plane/index.html"
+ },
+ {
+  "id": "horror/hollow-toll",
+  "title": "Hollow Toll",
+  "category": "Horror",
+  "path": "games/horror/hollow-toll.html"
+ },
+ {
+  "id": "puzzle/memory",
+  "title": "Memory",
+  "category": "Puzzle",
+  "path": "games/puzzle/memory.html"
+ },
+ {
+  "id": "horror/nachtlandung",
+  "title": "NACHTLANDUNG",
+  "category": "Horror",
+  "path": "games/horror/nachtlandung.html"
+ },
+ {
+  "id": "rennen/shopping-drifters",
+  "title": "Shopping Drifters",
+  "category": "Rennen",
+  "path": "games/rennen/shopping-drifters.html"
+ },
+ {
+  "id": "arcade/snake",
+  "title": "Snake",
+  "category": "Arcade",
+  "path": "games/arcade/snake.html"
+ },
+ {
+  "id": "rennen/taxinight",
+  "title": "TaxiNight",
+  "category": "Rennen",
+  "path": "games/rennen/taxinight.html"
+ },
+ {
+  "id": "action/vice-legacy",
+  "title": "Vice Legacy – Solara Island",
+  "category": "Action",
+  "path": "games/action/vice-legacy/index.html"
+ },
+ {
+  "id": "strategie/world-conquerer",
+  "title": "World Conquerer",
+  "category": "Strategie",
+  "path": "games/strategie/world-conquerer.html"
+ }
+]
