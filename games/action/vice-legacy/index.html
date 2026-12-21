@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Vice Legacy – Solara Island</title>
+<link rel="stylesheet" href="css/game.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
+</head>
+<body>
+<div id="gameRoot"></div>
+
+<div id="hud" class="hidden">
+  <canvas id="compass" width="380" height="28"></canvas>
+  <div id="envBox"><span id="clock">--:--</span> · <span id="weatherName">Klar</span> · <span id="zoneName"></span></div>
+  <div id="fps"></div>
+  <div id="topLeft"><div id="helpBox"></div></div>
+  <div id="notify"></div>
+  <div id="topRight">
+    <div id="stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span></div>
+    <div id="money" class="tf">$0</div>
+    <div id="weaponBox"><span id="weaponName">Pistole</span><span id="ammo">12 / 96</span><span id="reloadTag"></span></div>
+    <div id="charBox"></div>
+  </div>
+  <div id="timerBox"></div>
+  <div id="radarWrap">
+    <canvas id="minimap" width="420" height="420"></canvas>
+    <div id="bars"><div class="bar"><div id="hpFill"></div></div><div class="bar"><div id="armorFill"></div></div></div>
+  </div>
+  <div id="speedo" class="hidden">
+    <div id="vehName"></div>
+    <div id="speedVal">0</div><div class="unit" id="speedUnit">km/h</div>
+    <div class="bar"><div id="vehHp"></div></div>
+    <div class="bar"><div id="nitroFill"></div></div>
+    <div id="radioName"></div>
+  </div>
+  <div id="flightHud" class="hidden">
+    <div id="fhName" style="font-size:13px;color:var(--cyan);letter-spacing:.12em"></div>
+    <div class="big" id="fhSpeed">0</div><div class="row">km/h · Fluggeschw.</div>
+    <div class="row">Höhe: <b id="fhAlt">0</b> m · Steigrate <b id="fhVs">0</b> m/s</div>
+    <div class="row">Schub: <b id="fhThr">0</b>% <span id="fhWarn" class="warn"></span></div>
+    <div class="bar"><div id="fhHp" style="background:linear-gradient(90deg,#c74a2f,#ffb03a)"></div></div>
+  </div>
+  <div id="horizon"></div>
+  <div id="objective"></div>
+  <div id="crosshair" class="small"></div>
+  <div id="hitmarker"></div>
+  <div id="waypointInd" class="hidden"><div class="dia"></div><span></span></div>
+  <div id="vignette"></div>
+  <div id="policeEdge"></div>
+  <div id="lockHint" class="hidden">Klicke ins Spielfeld, um die Maus zu fangen (oder mit gedrückter Maustaste ziehen)</div>
+  <button id="muteBtn" title="Ton an/aus (N)">🔊</button>
+</div>
+
+<div id="touch">
+  <div id="stickZone"><div id="stickBase"><div id="stickKnob"></div></div></div>
+  <div id="lookZone"></div>
+  <div class="tbtn big" data-t="fire" style="right:26px;bottom:120px">FEUER</div>
+  <div class="tbtn" data-t="aim" style="right:128px;bottom:150px">ZIELEN</div>
+  <div class="tbtn" data-t="Space" style="right:120px;bottom:40px">SPRUNG<br>BREMSE</div>
+  <div class="tbtn" data-t="ShiftLeft" style="right:30px;bottom:24px">SPRINT<br>BOOST</div>
+  <div class="tbtn" data-t="KeyF" style="right:210px;bottom:60px">EIN/<br>AUS</div>
+  <div class="tbtn small" data-t="KeyR" style="right:212px;bottom:150px">R</div>
+  <div class="tbtn small" data-t="KeyC" style="right:270px;bottom:120px">DUCK<br>RUNTER</div>
+  <div class="tbtn small" data-t="wheel" style="right:30px;bottom:220px">WAFFE</div>
+  <div class="tbtn small" data-t="KeyQ" style="right:90px;bottom:240px">Q</div>
+  <div class="tbtn small" data-t="KeyE2" style="right:150px;bottom:240px">E</div>
+  <div class="tbtn small" data-t="KeyH" style="right:270px;bottom:40px">HUPE</div>
+  <div class="tbtn small" data-t="KeyZ" style="left:250px;top:14px">FIGUR</div>
+  <div class="tbtn small" data-t="KeyK" style="left:306px;top:14px">KARTE</div>
+  <div class="tbtn small" data-t="KeyM" style="left:362px;top:14px">MISSION</div>
+  <div class="tbtn small" data-t="F2" style="left:418px;top:14px">ADMIN</div>
+  <div class="tbtn small" data-t="Escape" style="left:474px;top:14px">II</div>
+  <div class="tbtn small" data-t="KeyU" style="left:530px;top:14px">HANDY</div>
+</div>
+
+<div id="bigText"><h1></h1><p></p></div>
+<div id="switchOverlay"></div>
+<div id="flash"></div>
+
+<div id="menu" class="overlay hidden">
+  <div class="mm-shade"></div>
+  <div class="mm-fade" id="mmFade"></div>
+  <div class="mm-left">
+    <div class="mm-logo">
+      <span class="mm-l1">VICE</span><span class="mm-l2">LEGACY</span>
+      <span class="mm-sub"><i></i>SOLARA ISLAND<i></i></span>
+    </div>
+    <nav class="mm-nav" id="mmNav">
+      <button class="mm-item mm-primary" id="btnPlay"><span class="mm-t" id="playLabel">SPIELEN</span><small id="playSub">Starte deine Geschichte mit Kai &amp; Elena</small></button>
+      <button class="mm-item hidden" id="btnNew"><span class="mm-t">NEUES SPIEL</span></button>
+      <button class="mm-item" data-panel="opts"><span class="mm-t">EINSTELLUNGEN</span></button>
+      <button class="mm-item" data-panel="ctrl"><span class="mm-t">STEUERUNG</span></button>
+      <button class="mm-item" data-panel="credits"><span class="mm-t">CREDITS</span></button>
+      <button class="mm-item mm-small" id="btnFull"><span class="mm-t">⛶ VOLLBILD</span></button>
+    </nav>
+  </div>
+  <div class="mm-panel hidden" id="mmPanel">
+    <div class="mm-phead"><span id="mmPTitle">Einstellungen</span><button id="mmPClose" aria-label="Schließen">✕</button></div>
+    <div class="mm-pbody">
+      <div data-p="opts"><div class="opts" id="optsMenu"></div><p class="mm-note">Die Auflösung passt sich automatisch an, damit das Spiel flüssig bleibt.</p></div>
+      <div data-p="ctrl"><div class="controls" id="controlsMenu"></div></div>
+      <div data-p="credits" class="mm-credits">
+        <h4>Vice Legacy – Solara Island</h4>
+        <p>Spiel, Code &amp; Welt: <b>Wuppiest</b> · Engine: <b>three.js</b> (MIT)</p>
+        <p>3D-Modelle (Autos, Menschen, Frisuren, Bäume, Palmen, Felsen): <b>Quaternius</b> – CC0</p>
+        <p>Foto-Texturen (Asphalt, Gehweg, Putz, Fassaden, Dächer, Gras, Sand, Fels): <b>ambientCG</b> – CC0</p>
+        <p>Musik, Sounds, Himmel, Wasser &amp; Stadt werden live im Code erzeugt.</p>
+        <p class="mm-note">Vollständige Liste: CREDITS.md im Repository.</p>
+      </div>
+    </div>
+  </div>
+  <div class="mm-save" id="mmSave"></div>
+  <div class="mm-foot"><span id="mmShot">Downtown Solara</span><span>v5 · <span id="mmHint">Klicke auf SPIELEN</span></span></div>
+</div>
+
+<div id="pause" class="overlay hidden">
+  <div class="menuBox">
+    <div class="logo"><span class="l2" style="letter-spacing:.2em">PAUSE</span></div>
+    <div class="btnRow" style="margin-top:16px"><button class="big" id="btnResume">▶ WEITER</button></div>
+    <div class="btnRow">
+      <button class="mid" id="btnTime">☀ Tageszeit +3h</button>
+      <button class="mid" id="btnWeather">☁ Wetter</button>
+      <button class="mid" id="btnMissions">★ Missionen</button>
+      <button class="mid" id="btnMap">🗺 Karte</button>
+      <button class="mid" id="btnAdmin">🛠 Admin</button>
+      <button class="mid" id="btnMainMenu">⌂ Hauptmenü</button>
+    </div>
+    <h3 class="sec">Optionen</h3>
+    <div class="opts" id="optsPause"></div>
+    <h3 class="sec">Steuerung</h3>
+    <div class="controls" id="controlsPause"></div>
+  </div>
+</div>
+
+<div id="missionMenu" class="overlay hidden">
+  <div class="menuBox">
+    <div class="logo"><span class="l2" style="letter-spacing:.2em">MISSIONEN</span></div>
+    <div class="missionList" id="missionList"></div>
+    <div class="btnRow"><button class="mid" id="btnAbort">✖ Aktive Mission abbrechen</button><button class="mid" id="btnCloseMissions">Schließen (ESC)</button></div>
+  </div>
+</div>
+
+<div id="bigMap" class="hidden"><canvas id="bigMapCanvas" width="1400" height="1400"></canvas>
+  <div class="hint">Klick: Wegpunkt setzen · <b>Shift+Klick</b> oder Teleport-Modus: hinspringen<button id="mapTp">Teleport-Modus: AUS</button><button id="mapClose">Schließen (K / ESC)</button></div></div>
+<div id="admin" class="hidden"></div>
+
+<div id="diag"></div>
+<div id="fatal"></div>
+<div id="loading">VICE LEGACY<small id="loadMsg">Lade Engine …</small><div id="loadBar"><i id="loadFill"></i></div></div>
+<!-- Fehler-Grenze (klassisches Script: läuft auch, wenn das Modul scheitert) -->
+<script>
+(function(){
+  function esc(s){return String(s==null?'':s).replace(/[<>&]/g,function(c){return{'<':'&lt;','>':'&gt;','&':'&amp;'}[c];});}
+  window.__fatal=function(title,detail){
+    if(window.__fatalShown) return; window.__fatalShown=true;
+    var f=document.getElementById('fatal');
+    f.innerHTML='<div class="fbox"><h2>⚠ '+esc(title)+'</h2><pre>'+esc(detail)+'</pre><p>Tipps: Aktuellen Browser (Chrome, Edge, Firefox, Safari) verwenden, Hardwarebeschleunigung aktivieren und die Seite über die GitHub-Pages-Adresse öffnen (nicht als lokale Datei).</p><button onclick="location.reload()">Neu laden</button></div>';
+    f.style.display='flex'; var l=document.getElementById('loading'); if(l) l.style.display='none';
+  };
+  window.__diag=function(msg){
+    var d=document.getElementById('diag'); if(!d) return; d.style.display='block'; d.textContent='⚠ '+msg;
+    clearTimeout(window.__diagT); window.__diagT=setTimeout(function(){d.style.display='none';},7000);
+  };
+  window.addEventListener('error',function(e){
+    var m=(e.message||'Unbekannter Fehler')+(e.filename?' @ '+e.filename+':'+e.lineno:'');
+    if(!window.__booted) window.__fatal('Startfehler',m); else window.__diag(m);
+  });
+  window.addEventListener('unhandledrejection',function(e){
+    var r=e.reason; var m=r&&(r.stack||r.message)||String(r);
+    if(!window.__booted) window.__fatal('Startfehler',m); else window.__diag(m);
+  });
+  try{ var c=document.createElement('canvas'); var gl=c.getContext('webgl2')||c.getContext('webgl')||c.getContext('experimental-webgl'); if(!gl) throw new Error('Kein WebGL-Kontext verfügbar.'); }
+  catch(err){ window.__webglFail=String(err&&err.message||err); }
+  window.__loadWatch=function(){ clearTimeout(window.__lt); window.__lt=setTimeout(function(){ if(!window.__booted) window.__fatal('Zeitüberschreitung beim Laden','Das Spiel hat 60 s lang keinen Ladefortschritt gemeldet.\nBitte Internetverbindung prüfen und neu laden.'); },60000); }; window.__loadWatch();
+})();
+</script>
+<script type="module" src="js/boot.js"></script>
+</body>
+</html>
