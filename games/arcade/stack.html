@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STACK</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;800;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0a080f; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background: var(--bg);
+    display: flex; align-items: center; justify-content: center;
+    min-height: 100vh; overflow: hidden; user-select: none;
+    font-family: 'Share Tech Mono', monospace;
+    cursor: pointer;
+  }
+  #wrap { position: relative; }
+  canvas { display: block; }
+
+  #overlay {
+    position: absolute; inset: 0; z-index: 20;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    background: rgba(10,8,15,0.96);
+    cursor: pointer;
+  }
+  #overlay.hidden { display: none; }
+  .ov-title {
+    font-family: 'Montserrat', sans-serif; font-weight: 900;
+    font-size: 96px; letter-spacing: 14px; line-height: 1;
+    background: linear-gradient(180deg, #ffffff 0%, #a060ff 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 6px;
+    filter: drop-shadow(0 0 30px rgba(160,96,255,0.4));
+  }
+  .ov-sub { font-size: 9px; letter-spacing: 6px; color: #2a1a40; margin-bottom: 52px; text-transform: uppercase; }
+  .ov-scores { display: flex; gap: 60px; margin-bottom: 44px; }
+  .ov-stat { text-align: center; }
+  .ov-stat-lbl { font-size: 7px; letter-spacing: 4px; color: #2a1a40; text-transform: uppercase; margin-bottom: 6px; }
+  .ov-stat-val { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 52px; color: #c080ff; line-height: 1; }
+  .ov-stat-val.gold { color: #ffcc40; }
+  .ov-gameover { font-size: 9px; letter-spacing: 8px; color: #ff4060; margin-bottom: 28px; text-transform: uppercase; }
+  .ov-btn {
+    font-family: 'Montserrat', sans-serif; font-weight: 800;
+    font-size: 18px; letter-spacing: 8px; padding: 14px 52px;
+    background: transparent; border: 1px solid rgba(160,96,255,0.5);
+    color: #c080ff; cursor: pointer; transition: all 0.15s;
+    margin-bottom: 16px; text-transform: uppercase;
+  }
+  .ov-btn:hover { background: rgba(160,96,255,0.15); box-shadow: 0 0 24px rgba(160,96,255,0.3); }
+  .ov-hint { font-size: 8px; letter-spacing: 3px; color: #1a1025; text-transform: uppercase; }
+  .nb { font-size: 8px; letter-spacing: 4px; color: #ffcc40; margin-top: 5px; animation: nb 0.7s ease infinite alternate; }
+  @keyframes nb { from{opacity:0.3} to{opacity:1} }
+
+  #pause-screen {
+    display: none; position: absolute; inset: 0; z-index: 20;
+    background: rgba(10,8,15,0.88); backdrop-filter: blur(4px);
+    align-items: center; justify-content: center; flex-direction: column; gap: 10px;
+    cursor: default;
+  }
+  #pause-screen.show { display: flex; }
+  .pause-title { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 64px; color: #c080ff; letter-spacing: 8px; }
+  .pause-sub { font-size: 9px; letter-spacing: 5px; color: #2a1a40; text-transform: uppercase; }
+
+  #keys-screen {
+    display: none; position: absolute; inset: 0; z-index: 20;
+    background: rgba(10,8,15,0.94); backdrop-filter: blur(4px);
+    align-items: center; justify-content: center; flex-direction: column;
+    cursor: default;
+  }
+  #keys-screen.show { display: flex; }
+  .keys-title { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 30px; color: #c080ff; letter-spacing: 8px; margin-bottom: 28px; }
+  .key-row { display: flex; align-items: center; gap: 18px; margin-bottom: 12px; width: 300px; }
+  .key-badge { font-size: 10px; color: #0a080f; background: #c080ff; padding: 4px 12px; min-width: 80px; text-align: center; letter-spacing: 2px; flex-shrink: 0; }
+  .key-desc { font-size: 11px; letter-spacing: 2px; color: #2a1a40; }
+  .keys-close { font-size: 8px; letter-spacing: 3px; color: #1a1025; margin-top: 22px; text-transform: uppercase; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="c"></canvas>
+  <div id="pause-screen">
+    <div class="pause-title">PAUSE</div>
+    <div class="pause-sub">// h — weiter //</div>
+  </div>
+  <div id="keys-screen">
+    <div class="keys-title">STACK</div>
+    <div class="key-row"><div class="key-badge">SPACE</div><div class="key-desc">Block ablegen</div></div>
+    <div class="key-row"><div class="key-badge">KLICK</div><div class="key-desc">Block ablegen</div></div>
+    <div class="key-row"><div class="key-badge">H</div><div class="key-desc">Pause / Weiter</div></div>
+    <div class="key-row"><div class="key-badge">T</div><div class="key-desc">Tastenbelegung</div></div>
+    <div class="keys-close">// t drücken um zu schliessen //</div>
+  </div>
+  <div id="overlay">
+    <div class="ov-title">STACK</div>
+    <div class="ov-sub">// drop · align · survive //</div>
+    <div class="ov-scores" id="ov-scores" style="display:none">
+      <div class="ov-stat"><div class="ov-stat-lbl">Höhe</div><div class="ov-stat-val" id="ov-score">0</div></div>
+      <div class="ov-stat"><div class="ov-stat-lbl">Rekord</div><div class="ov-stat-val gold" id="ov-best-val">0</div><div class="nb" id="ov-nb" style="display:none">✦ Neuer Rekord ✦</div></div>
+    </div>
+    <div class="ov-gameover" id="ov-gameover" style="display:none">— Gefallen —</div>
+    <button class="ov-btn" onclick="startGame()">STARTEN</button>
+    <div class="ov-hint">Klick oder Space · lege den Block exakt ab</div>
+  </div>
+</div>
+<script>
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+const W = Math.max(280, Math.min(window.innerWidth, 420));
+const H = Math.max(520, Math.min(window.innerHeight - 10, 680));
+canvas.width = W; canvas.height = H;
+document.getElementById('wrap').style.width = W + 'px';
+document.getElementById('wrap').style.height = H + 'px';
+
+// ── AUDIO ─────────────────────────────────────────────────────────────────
+let AC=null;
+function ac(){if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();return AC;}
+function beep(f,f2,d,v,type='sine',delay=0){
+  try{const a=ac(),t=a.currentTime+delay,o=a.createOscillator(),g=a.createGain();
+  o.connect(g);g.connect(a.destination);o.type=type;
+  o.frequency.setValueAtTime(f,t);if(f2)o.frequency.linearRampToValueAtTime(f2,t+d);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+0.004);g.gain.linearRampToValueAtTime(0,t+d);
+  o.start(t);o.stop(t+d+0.02);}catch(e){}
+}
+const NOTES=[220,246,261,293,329,349,392,440,493,523,587,659];
+let noteIdx=0;
+const SFX={
+  place(perfect){
+    const f=NOTES[noteIdx%NOTES.length];
+    if(perfect){
+      beep(f*2,f*2,0.12,0.15,'triangle');
+      beep(f*4,f*4,0.08,0.08,'triangle',0.06);
+      noteIdx++;
+    } else {
+      beep(f,f*1.05,0.1,0.12,'triangle');
+      noteIdx++;
+    }
+  },
+  snip(){ beep(800,400,0.08,0.08,'sawtooth'); },
+  fall(){ beep(300,80,0.4,0.16,'sawtooth'); },
+  perfect(){ beep(1047,1318,0.15,0.18,'triangle'); beep(1318,1047,0.12,0.12,'triangle',0.12); },
+};
+
+// ── PARTICLES ─────────────────────────────────────────────────────────────
+let particles=[];
+function spark(x,y,color,n=10,spd=4){
+  for(let i=0;i<n;i++){
+    const a=Math.random()*Math.PI*2,s=spd*(0.3+Math.random());
+    particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-2,life:1,decay:0.04+Math.random()*0.04,r:2+Math.random()*3,color});
+  }
+}
+
+// ── CONFIG ────────────────────────────────────────────────────────────────
+const BLOCK_H = 22;
+const BASE_W  = W * 0.60;
+const VISIBLE_BLOCKS = Math.floor((H - 80) / BLOCK_H) + 2;
+const PERFECT_THRESH = 3; // pixels — counts as perfect
+
+// Color palette per level band
+const PALETTES=[
+  ['#ff4080','#ff6060','#ff8040'],
+  ['#ff8040','#ffaa20','#ffcc40'],
+  ['#40d0ff','#60b0ff','#8080ff'],
+  ['#80ff40','#40ffa0','#20e0c0'],
+  ['#c060ff','#8040ff','#ff40c0'],
+  ['#40ffff','#20c0ff','#4080ff'],
+];
+
+// ── STATE ─────────────────────────────────────────────────────────────────
+let state='menu',paused=false,keysOpen=false;
+let score=0,best=parseInt(localStorage.getItem('stack_best')||'0');
+let frameN=0,shakeF=0;
+
+let stack=[];    // placed blocks {x,w,level,color}
+let moving={};   // the sliding block
+let cameraY=0;   // how far we've scrolled up
+let dropping=false;
+let perfectStreak=0;
+let speedBonus=0;
+
+function getBlockSpeed(lvl){
+  return Math.min(5.5, 1.8 + lvl * 0.12 + speedBonus*0.15);
+}
+
+function getColor(lvl){
+  const p=PALETTES[Math.floor(lvl/8)%PALETTES.length];
+  return p[lvl%p.length];
+}
+
+function resetGame(){
+  score=0; frameN=0; shakeF=0; particles=[]; cameraY=0; dropping=false;
+  perfectStreak=0; speedBonus=0; noteIdx=0;
+
+  // Base block
+  stack=[{x:(W-BASE_W)/2, w:BASE_W, level:0, color:getColor(0)}];
+
+  spawnMoving();
+  document.getElementById('ov-gameover').style.display='none';
+}
+
+function startGame(){
+  resetGame();
+  state='playing'; paused=false; keysOpen=false;
+  document.getElementById('overlay').classList.add('hidden');
+  document.getElementById('pause-screen').classList.remove('show');
+  document.getElementById('keys-screen').classList.remove('show');
+}
+
+function spawnMoving(){
+  const top=stack[stack.length-1];
+  const lvl=stack.length;
+  const bw=top.w;
+  const color=getColor(lvl);
+  const spd=getBlockSpeed(lvl);
+  // Start from left or right alternately
+  const goRight=lvl%2===1;
+  const startX=goRight?-bw:W;
+  moving={
+    x:startX, w:bw, level:lvl, color,
+    vx: goRight?spd:-spd,
+    dir: goRight?1:-1,
+  };
+}
+
+function dropBlock(){
+  if(state!=='playing'||paused||dropping) return;
+  dropping=true;
+  const top=stack[stack.length-1];
+  const mx=moving.x, mw=moving.w;
+  const tx=top.x,     tw=top.w;
+
+  // Overlap
+  const overlapLeft=Math.max(mx,tx);
+  const overlapRight=Math.min(mx+mw,tx+tw);
+  const overlapW=overlapRight-overlapLeft;
+
+  if(overlapW<=0){
+    // Completely missed — fall
+    SFX.fall();
+    shakeF=16;
+    setTimeout(()=>die(),400);
+    return;
+  }
+
+  const diff=Math.abs(mx-tx);
+  const perfect=diff<=PERFECT_THRESH;
+
+  if(perfect){
+    // Perfect placement — keep exact same width and position as below
+    perfectStreak++;
+    speedBonus=Math.min(3,speedBonus+0.5);
+    SFX.perfect();
+    spark(tx+tw/2, blockScreenY(stack.length), moving.color, 18, 5);
+    stack.push({x:tx, w:tw, level:stack.length, color:moving.color});
+  } else {
+    perfectStreak=0;
+    speedBonus=Math.max(0,speedBonus-0.2);
+    SFX.place(false);
+    SFX.snip();
+    // Snip off the hanging part
+    const snipX=mx<tx ? (mx+mw) : tx; // start of cut piece
+    const snipW=(mx<tx)?(tx-mx):(mx+mw-(tx+tw));
+    spark(snipX, blockScreenY(stack.length), moving.color, 12, 4);
+    stack.push({x:overlapLeft, w:overlapW, level:stack.length, color:moving.color});
+  }
+
+  score=stack.length-1;
+  if(score>best){best=score;localStorage.setItem('stack_best',best);}
+
+  // Scroll camera up if tower is tall
+  const targetCam=(stack.length-VISIBLE_BLOCKS+3)*BLOCK_H;
+  if(targetCam>0) cameraY=targetCam;
+
+  dropping=false;
+  spawnMoving();
+}
+
+function die(){
+  state='dead';
+  document.getElementById('overlay').classList.remove('hidden');
+  document.getElementById('ov-gameover').style.display='block';
+  document.getElementById('ov-scores').style.display='flex';
+  document.getElementById('ov-score').textContent=score;
+  document.getElementById('ov-best-val').textContent=best;
+  document.getElementById('ov-nb').style.display=score>=best&&score>0?'block':'none';
+  document.querySelector('.ov-btn').textContent='NOCHMAL';
+}
+
+function blockScreenY(idx){
+  const rawY=H-60-(idx*BLOCK_H)+cameraY;
+  return rawY;
+}
+
+// ── UPDATE ────────────────────────────────────────────────────────────────
+function update(){
+  if(state!=='playing'||paused) return;
+  frameN++;
+  if(shakeF>0) shakeF--;
+
+  // Move sliding block
+  if(!dropping){
+    moving.x+=moving.vx;
+    // Bounce off edges (with some margin for block width)
+    if(moving.x>W){moving.x=W;moving.vx=-Math.abs(moving.vx);}
+    if(moving.x+moving.w<0){moving.x=-moving.w;moving.vx=Math.abs(moving.vx);}
+  }
+
+  // Particles
+  particles=particles.filter(p=>p.life>0);
+  particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vx*=0.92;p.vy*=0.92;p.vy+=0.08;p.life-=p.decay;});
+}
+
+// ── DRAW ─────────────────────────────────────────────────────────────────
+function drawBg(){
+  // Deep dark gradient
+  const bg=ctx.createLinearGradient(0,0,0,H);
+  bg.addColorStop(0,'#0a080f');
+  bg.addColorStop(0.5,'#0d0a16');
+  bg.addColorStop(1,'#0a080f');
+  ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
+
+  // Subtle vertical glow in center
+  const vg=ctx.createRadialGradient(W/2,H*0.6,0,W/2,H*0.6,W*0.7);
+  vg.addColorStop(0,'rgba(80,20,120,0.08)');
+  vg.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.fillStyle=vg; ctx.fillRect(0,0,W,H);
+}
+
+function drawBlock(x,y,w,color,alpha=1,glow=true){
+  if(y>H+BLOCK_H||y<-BLOCK_H) return;
+  ctx.save();
+  ctx.globalAlpha=alpha;
+  if(glow){ctx.shadowColor=color; ctx.shadowBlur=18;}
+
+  // Main block body
+  const grad=ctx.createLinearGradient(x,y,x,y+BLOCK_H);
+  grad.addColorStop(0,color+'ee');
+  grad.addColorStop(0.5,color+'cc');
+  grad.addColorStop(1,color+'88');
+  ctx.fillStyle=grad;
+  ctx.fillRect(x,y,w,BLOCK_H-2);
+
+  // Top shine
+  ctx.shadowBlur=0;
+  ctx.fillStyle='rgba(255,255,255,0.20)';
+  ctx.fillRect(x,y,w,4);
+
+  // Side highlight (left)
+  ctx.fillStyle='rgba(255,255,255,0.08)';
+  ctx.fillRect(x,y,3,BLOCK_H-2);
+
+  // Bottom edge glow
+  ctx.fillStyle=color+'66';
+  ctx.shadowColor=color; ctx.shadowBlur=10;
+  ctx.fillRect(x,y+BLOCK_H-3,w,2);
+  ctx.restore();
+}
+
+function drawMovingBlock(){
+  const y=blockScreenY(moving.level);
+  drawBlock(moving.x,y,moving.w,moving.color,1,true);
+
+  // Ghost guide line (shows alignment with block below)
+  const top=stack[stack.length-1];
+  const topY=blockScreenY(top.level);
+  ctx.save();
+  ctx.strokeStyle='rgba(255,255,255,0.06)';
+  ctx.lineWidth=1;
+  ctx.setLineDash([3,6]);
+  ctx.beginPath();ctx.moveTo(moving.x+moving.w/2,y);ctx.lineTo(moving.x+moving.w/2,topY);ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.restore();
+}
+
+function drawStack(){
+  // Only draw visible blocks
+  const startIdx=Math.max(0,stack.length-VISIBLE_BLOCKS-1);
+  for(let i=startIdx;i<stack.length;i++){
+    const b=stack[i];
+    const y=blockScreenY(i);
+    const alpha=i===0?0.4:1;
+    // Fade bottom blocks
+    const fadeAlpha=Math.min(1,Math.max(0.1,(y-20)/(H*0.15)));
+    drawBlock(b.x,y,b.w,b.color,alpha*fadeAlpha,i>stack.length-4);
+  }
+}
+
+function drawPerfectFlash(){
+  if(perfectStreak<1) return;
+  ctx.save();
+  ctx.globalAlpha=Math.min(0.3,perfectStreak*0.08)*0.5;
+  ctx.fillStyle='rgba(255,255,200,1)';
+  ctx.fillRect(0,0,W,H);
+  ctx.restore();
+}
+
+function drawHUD(){
+  // Score (top center)
+  ctx.font='bold 28px Montserrat,sans-serif'; ctx.textAlign='center';
+  ctx.fillStyle='rgba(192,128,255,0.9)';
+  ctx.shadowColor='#c080ff'; ctx.shadowBlur=12;
+  ctx.fillText(score, W/2, 36);
+  ctx.shadowBlur=0;
+  ctx.font='7px Share Tech Mono'; ctx.fillStyle='rgba(160,100,220,0.35)';
+  ctx.fillText('HÖHE', W/2, 50);
+
+  // Rekord
+  ctx.font='7px Share Tech Mono'; ctx.fillStyle='rgba(255,200,64,0.3)'; ctx.textAlign='right';
+  ctx.fillText('REC '+best, W-12, 28);
+
+  // Perfect streak indicator
+  if(perfectStreak>=2){
+    ctx.font='bold 11px Share Tech Mono'; ctx.textAlign='center';
+    ctx.fillStyle='rgba(255,240,100,0.7)';
+    ctx.shadowColor='#ffff40'; ctx.shadowBlur=8;
+    ctx.fillText('✦ PERFECT x'+perfectStreak, W/2, 62);
+    ctx.shadowBlur=0;
+  }
+
+  // Speed bar
+  const sbW=60, sbx=12, sby=16;
+  ctx.fillStyle='rgba(255,255,255,0.05)';
+  ctx.beginPath(); ctx.roundRect(sbx,sby,sbW,5,3); ctx.fill();
+  const spd=Math.min(1,(getBlockSpeed(score)-1.8)/3.7);
+  const spdCol=spd>0.7?'#ff4060':spd>0.4?'#ffcc30':'#c080ff';
+  ctx.fillStyle=spdCol; ctx.shadowColor=spdCol; ctx.shadowBlur=4;
+  ctx.beginPath(); ctx.roundRect(sbx,sby,sbW*spd,5,3); ctx.fill();
+  ctx.shadowBlur=0;
+  ctx.font='7px Share Tech Mono'; ctx.fillStyle='rgba(160,100,220,0.3)'; ctx.textAlign='left';
+  ctx.fillText('SPD', sbx, sby+14);
+}
+
+function drawParticles(){
+  particles.forEach(p=>{
+    ctx.save(); ctx.globalAlpha=Math.max(0,p.life);
+    ctx.fillStyle=p.color; ctx.shadowColor=p.color; ctx.shadowBlur=8;
+    ctx.beginPath(); ctx.arc(p.x,p.y,Math.max(0,p.r*p.life),0,Math.PI*2); ctx.fill();
+    ctx.restore();
+  });
+}
+
+function draw(){
+  ctx.save();
+  if(shakeF>0){ctx.translate((Math.random()-0.5)*shakeF*0.5,(Math.random()-0.5)*shakeF*0.5);shakeF--;}
+  drawBg();
+  if(state==='playing'||state==='dead'){
+    drawPerfectFlash();
+    drawStack();
+    if(state==='playing') drawMovingBlock();
+    drawParticles();
+    drawHUD();
+  }
+  ctx.restore();
+}
+
+// ── INPUT ─────────────────────────────────────────────────────────────────
+document.addEventListener('keydown',e=>{
+  if(e.code==='Space'){e.preventDefault();dropBlock();}
+  if(e.key==='h'||e.key==='H'){if(!keysOpen)togglePause();}
+  if(e.key==='t'||e.key==='T') toggleKeys();
+  if(e.key==='Enter'&&state==='dead') startGame();
+});
+canvas.addEventListener('click',()=>{if(state==='playing'&&!paused) dropBlock();});
+canvas.addEventListener('touchstart',e=>{e.preventDefault();if(state==='playing'&&!paused) dropBlock();},{passive:false});
+
+function togglePause(){
+  if(state!=='playing'&&state!=='paused') return;
+  paused=!paused;
+  document.getElementById('pause-screen').classList.toggle('show',paused);
+  beep(paused?300:500,paused?200:700,0.1,0.1,'sine');
+}
+function toggleKeys(){
+  keysOpen=!keysOpen;
+  document.getElementById('keys-screen').classList.toggle('show',keysOpen);
+  if(state==='playing'||state==='paused'){paused=keysOpen;document.getElementById('pause-screen').classList.remove('show');}
+  beep(keysOpen?660:440,keysOpen?880:330,0.08,0.09,'triangle');
+}
+
+function loop(){update();draw();requestAnimationFrame(loop);}
+loop();
+</script>
+</body>
+</html>

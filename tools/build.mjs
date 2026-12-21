@@ -10,6 +10,7 @@ const GENERIC = /^(document|untitled|index|game|spiel|title|test|)$/i;
 const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', auml: 'ä', ouml: 'ö', uuml: 'ü', Auml: 'Ä', Ouml: 'Ö', Uuml: 'Ü', szlig: 'ß' };
 
 const pretty = s => s.replace(/[-_]+/g, ' ').trim().replace(/(^|\s)\S/g, c => c.toUpperCase());
+const label = s => { const t = s.replace(/[-_]+/g, ' ').trim(); return t.charAt(0).toUpperCase() + t.slice(1); };
 const decode = s => s
   .replace(/&#(x?)([0-9a-f]+);/gi, (m, x, n) => { const c = parseInt(n, x ? 16 : 10); return c <= 0x10ffff ? String.fromCodePoint(c) : m; })
   .replace(/&(\w+);/g, (m, n) => ENT[n] ?? m).replace(/\s+/g, ' ').trim();
@@ -31,14 +32,17 @@ export function scan(root) {
     .filter(e => !/^[._]/.test(e.name)).sort((a, b) => a.name.localeCompare(b.name));
 
   const add = (path, name, category, covers) => {
-    const meta = readMeta(readFileSync(join(root, path), 'utf8'));
+    const html = readFileSync(join(root, path), 'utf8');
+    const meta = readMeta(html);
     const cover = covers.find(c => existsSync(join(root, c)));
     games.push({
       id: path.replace(/^games\//, '').replace(/\/index\.html?$/i, '').replace(/\.html?$/i, ''),
       title: GENERIC.test(meta.title) ? pretty(name) : meta.title,
-      category: meta.category || (category ? pretty(category) : 'Sonstige'),
+      category: meta.category || (category ? label(category) : 'Sonstige'),
       path,
       ...(cover && { cover }),
+      // Mehrspieler-Spiel, das auf eine Plyon-Gegenstelle wartet: der Player startet es im Computer-Modus
+      ...(html.includes('plyon:mp:') && { mp: true }),
     });
   };
   const addFile = (dir, file, category) => {

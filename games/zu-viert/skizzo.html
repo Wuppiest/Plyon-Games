@@ -1,0 +1,1518 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Skizzo</title>
+<style>
+:root{
+  --bg:#f4ecdf; --bg2:#efe3d0; --ink:#22284a; --soft:#6b6f86; --card:#fffaf2; --line:#e3d6c1;
+  --acc:#ff6b4a; --acc2:#2f6bff; --ok:#1fae66; --warn:#ffb020; --bad:#e8443a;
+  --p0:#ff6b4a; --p1:#2f9bff; --p2:#1fae66; --p3:#a25bff;
+  --r:16px; --side:330px; --vh:100vh;
+  font-family: ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold","Nunito","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);overscroll-behavior:none}
+body{background:radial-gradient(circle at 1px 1px,rgba(34,40,74,.09) 1.2px,transparent 1.4px) 0 0/22px 22px,var(--bg);touch-action:manipulation;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}
+input{font:inherit;user-select:text;-webkit-user-select:text}
+.hidden{display:none!important}
+
+#app{position:fixed;left:0;top:0;width:100%;height:var(--vh);display:flex;flex-direction:column}
+/* ---------- Kopfzeile ---------- */
+#top{flex:0 0 auto;height:60px;display:flex;align-items:center;gap:8px;padding:6px 10px;padding-top:max(6px,env(safe-area-inset-top))}
+.logo{display:flex;align-items:center;gap:6px;margin-right:4px;font-weight:900;font-size:22px;letter-spacing:.5px}
+.logo svg{width:34px;height:34px;flex:none}
+.logo .lt span{display:inline-block}
+.logo .lt span:nth-child(odd){transform:rotate(-6deg)} .logo .lt span:nth-child(even){transform:rotate(5deg) translateY(1px)}
+.chip{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:4px 10px;font-weight:800;font-size:14px;white-space:nowrap}
+#word{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+#wordLbl{font-size:11px;font-weight:800;color:var(--soft);text-transform:uppercase;letter-spacing:1px;height:13px}
+#wordIn{display:flex;gap:3px;align-items:flex-end;white-space:nowrap;font-weight:900;font-size:var(--wf,22px)}
+#wordIn .l{display:inline-flex;justify-content:center;min-width:.8em;border-bottom:3px solid var(--ink);line-height:1.1;padding:0 1px}
+#wordIn .l.sp{border:0;min-width:.5em}
+#wordIn .l.h{color:var(--acc2);animation:pop .5s}
+#wordIn .l.rv{animation:flip .55s both}
+#wordIn .msg{font-size:16px;font-weight:800;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#timer{position:relative;width:46px;height:46px;flex:none}
+#timer svg{width:46px;height:46px;transform:rotate(-90deg)}
+#timer circle{fill:none;stroke-width:5}
+#timer .tbg{stroke:var(--line)} #timer .tfg{stroke:var(--ok);stroke-linecap:round;transition:stroke-dashoffset .25s linear,stroke .3s}
+#timer b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:15px}
+#timer.low .tfg{stroke:var(--bad)} #timer.low b{color:var(--bad);animation:pulse 1s infinite}
+.ib{width:48px;height:48px;border-radius:14px;background:var(--card);border:2px solid var(--line);font-size:20px;font-weight:900;display:flex;align-items:center;justify-content:center;flex:none}
+.ib:active,.tb:active,.btn:active{transform:scale(.95)}
+
+/* ---------- Hauptbereich ---------- */
+#main{flex:1;min-height:0;display:grid;padding:0 10px 10px;gap:8px;
+  grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto minmax(0,1fr);
+  grid-template-areas:"guess" "stage" "players" "tools" "log"}
+body.land #main{grid-template-columns:minmax(0,1fr) var(--side);grid-template-rows:auto auto auto minmax(0,1fr);
+  grid-template-areas:"stage players" "stage guess" "stage tools" "stage log"}
+#guess{grid-area:guess;min-width:0} #players,#tools,#logbox,#stage{min-width:0} #stage{grid-area:stage} #players{grid-area:players} #tools{grid-area:tools} #logbox{grid-area:log}
+
+#stage{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0}
+#frame{position:relative;background:#fff;border-radius:12px;box-shadow:0 2px 0 var(--line),0 8px 24px rgba(34,40,74,.12);touch-action:none}
+#cv{position:absolute;inset:0;width:100%;height:100%;border-radius:12px;touch-action:none;display:block}
+#frame.malen #cv{cursor:crosshair}
+.tape{position:absolute;top:-9px;width:70px;height:20px;background:rgba(255,210,63,.7);border-radius:3px;pointer-events:none;z-index:2}
+.tape.a{left:18px;transform:rotate(-5deg)} .tape.b{right:18px;transform:rotate(4deg);background:rgba(91,192,235,.6)}
+#inkbar{display:flex;align-items:center;gap:8px;height:26px;margin-top:6px;font-size:13px;font-weight:800;color:var(--soft)}
+#inkbar svg{width:18px;height:22px;flex:none}
+#inkTrack{width:160px;height:12px;border-radius:999px;background:var(--bg2);border:2px solid var(--line);overflow:hidden}
+#inkFill{height:100%;width:100%;background:linear-gradient(90deg,#2f5bd3,#5bc0eb);border-radius:999px;transition:width .3s}
+#inkbar.leer #inkFill{background:var(--line)}
+
+/* Hinweise über dem Bild */
+.over{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:14px;border-radius:12px;z-index:3;text-align:center}
+#stageMsg{pointer-events:none;font-weight:800;font-size:18px;color:var(--soft)}
+#stageMsg .big{font-size:42px}
+#choose{background:rgba(255,250,242,.94)}
+#choose h2{margin:0;font-size:20px}
+#chooseCards{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:100%}
+.wcard{min-height:64px;min-width:130px;flex:1 1 130px;max-width:220px;border-radius:14px;background:#fff;border:3px solid var(--line);padding:8px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:19px;box-shadow:0 3px 0 var(--line);animation:rise .35s both}
+.wcard small{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1px}
+.wcard.d0 small{color:var(--ok)} .wcard.d1 small{color:#d08a00} .wcard.d2 small{color:var(--bad)}
+.wcard:hover{border-color:var(--acc2)}
+#chooseBar{width:min(320px,80%);height:8px;background:var(--bg2);border-radius:9px;overflow:hidden}
+#chooseBar i{display:block;height:100%;background:var(--acc);width:100%;transition:width .25s linear}
+#result{background:rgba(255,250,242,.95);animation:fade .3s}
+#result .lbl{font-size:13px;font-weight:800;color:var(--soft);text-transform:uppercase;letter-spacing:1px}
+#resWord{display:flex;gap:4px;font-size:clamp(24px,6vw,44px);font-weight:900;flex-wrap:wrap;justify-content:center}
+#resWord span{display:inline-block;animation:flip .6s both;color:var(--acc2)}
+#resWhy{font-weight:800}
+#resList{display:flex;flex-direction:column;gap:4px;min-width:min(280px,90%)}
+#resList div{display:flex;justify-content:space-between;gap:12px;font-weight:800;padding:4px 10px;border-radius:10px;background:#fff;animation:rise .4s both}
+#resList b{color:var(--ok)} #resList b.z{color:var(--soft)}
+
+/* Spieler */
+#players{display:flex;gap:6px}
+.pl{flex:1;min-width:0;display:flex;align-items:center;gap:6px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:4px 6px;height:48px;position:relative;transition:transform .2s}
+.pl .av{width:30px;height:30px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:15px}
+.pl .nm{flex:1;min-width:0;font-weight:800;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.1}
+.pl .nm small{display:block;font-size:10px;color:var(--soft)}
+.pl .sc{font-weight:900;font-size:15px}
+.pl .bd{position:absolute;top:-8px;right:-4px;font-size:15px}
+.pl.paint{border-color:var(--acc)} .pl.got{border-color:var(--ok);background:#effaf3} .pl.gone{opacity:.45}
+.pl.me .nm{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:2px}
+.pl .plus{position:absolute;left:50%;top:-4px;transform:translateX(-50%);font-weight:900;color:var(--ok);font-size:16px;animation:float 1.4s both;pointer-events:none}
+body.land #players{flex-direction:column}
+body.land .pl{flex:none}
+body:not(.land) .pl .nm small{display:none}
+
+/* Raten */
+#guess form{display:flex;gap:6px}
+#gin{flex:1;min-width:0;height:48px;border-radius:14px;border:2px solid var(--line);background:#fff;padding:0 14px;font-size:17px;font-weight:700;color:var(--ink);outline:none}
+#gin:focus{border-color:var(--acc2)}
+#gin:disabled{background:var(--bg2)}
+.btn{height:48px;min-width:48px;padding:0 16px;border-radius:14px;background:var(--acc);color:#fff;font-weight:900;font-size:16px;box-shadow:0 3px 0 #c94a30}
+.btn.blue{background:var(--acc2);box-shadow:0 3px 0 #1d4bc0}
+.btn.grey{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:0 3px 0 var(--line)}
+.btn:disabled{opacity:.5}
+
+/* Werkzeuge */
+#tools{display:flex;flex-direction:column;gap:6px}
+.row{display:flex;gap:5px;justify-content:space-between}
+.tb{flex:1;height:48px;min-width:0;border-radius:12px;background:var(--card);border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:20px}
+.tb.on{border-color:var(--acc2);background:#eaf0ff;box-shadow:inset 0 0 0 2px var(--acc2)}
+.tb .dot{border-radius:50%;background:var(--ink)}
+#colors{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.col{height:40px;border-radius:12px;border:2px solid rgba(0,0,0,.12)}
+.col.on{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--acc2)}
+#tools.off{opacity:.45;pointer-events:none}
+
+/* Verlauf */
+#logbox{display:flex;flex-direction:column;gap:6px;min-height:0}
+#log{flex:1;min-height:0;overflow-y:auto;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:6px 8px;font-size:14px;display:flex;flex-direction:column;gap:3px;user-select:text;-webkit-user-select:text}
+#log .e{padding:3px 8px;border-radius:9px;background:#fff;align-self:flex-start;max-width:100%;overflow-wrap:anywhere;animation:rise .25s}
+#log .e.ok{background:#e3f7ec;color:#11804a;font-weight:800}
+#log .e.sys{background:none;color:var(--soft);font-size:12px;font-weight:700;padding:1px 4px}
+#log .e.mine{background:#eaf0ff}
+#log .e.near{background:#fff3d6;color:#a46a00;font-weight:800}
+#log .e.rep{background:#fde8e6;color:#b02a20;font-weight:700}
+#bReport{height:48px;border-radius:14px;background:var(--card);border:2px solid var(--line);font-weight:800;font-size:14px;color:#b02a20}
+#bReport:disabled{opacity:.5}
+
+/* Toasts, Dialoge */
+#toasts{position:fixed;left:50%;top:70px;transform:translateX(-50%);display:flex;flex-direction:column;gap:6px;align-items:center;z-index:30;pointer-events:none}
+.toast{background:var(--ink);color:#fff;font-weight:800;padding:10px 18px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.2);animation:toast 2.2s both;font-size:16px;white-space:nowrap}
+.toast.ok{background:var(--ok)} .toast.near{background:var(--warn);color:#3a2800}
+.modal{position:fixed;inset:0;background:rgba(34,40,74,.45);display:flex;align-items:center;justify-content:center;z-index:40;padding:16px}
+.modal .card{background:var(--card);border-radius:20px;max-width:520px;width:100%;max-height:calc(var(--vh) - 32px);overflow:auto;padding:18px 20px;box-shadow:0 20px 50px rgba(0,0,0,.25);animation:rise .25s}
+.modal h2{margin:0 0 8px;font-size:22px}
+.modal p,.modal li{line-height:1.45}
+.modal ul{padding-left:20px;margin:6px 0}
+.modal .btns{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}
+.seg{display:flex;gap:6px;margin:6px 0 12px}
+.seg button{flex:1;height:48px;border-radius:12px;border:2px solid var(--line);background:#fff;font-weight:800}
+.seg button.on{border-color:var(--acc2);background:#eaf0ff}
+table.pts{border-collapse:collapse;width:100%;font-size:14px}
+table.pts td{padding:3px 6px;border-bottom:1px solid var(--line)}
+
+/* Siegerehrung */
+#final{position:fixed;inset:0;z-index:35;background:radial-gradient(circle at 50% 30%,#fff6e6,#f4ecdf 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px}
+#final h1{margin:0;font-size:clamp(28px,7vw,46px);font-weight:900}
+#podium{display:flex;align-items:flex-end;gap:10px}
+.pod{display:flex;flex-direction:column;align-items:center;gap:4px;width:clamp(86px,24vw,140px);animation:rise .6s both}
+.pod .av{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px;font-weight:900;border:4px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.15)}
+.pod .nm{font-weight:900;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pod .blk{width:100%;border-radius:12px 12px 4px 4px;display:flex;flex-direction:column;align-items:center;padding-top:8px;font-weight:900;color:#fff;font-size:26px}
+.pod .blk small{font-size:15px;opacity:.9}
+.pod.p1 .blk{height:150px;background:linear-gradient(#ffd23f,#f0a500)} .pod.p2 .blk{height:110px;background:linear-gradient(#cfd6e4,#98a2b6)} .pod.p3 .blk{height:80px;background:linear-gradient(#ffb27a,#d4733a)}
+.pod.p1{animation-delay:.6s} .pod.p2{animation-delay:.3s}
+#fourth{font-weight:800;color:var(--soft)}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:36}
+
+#boot{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-weight:800;color:var(--soft)}
+#boot .logo{font-size:40px;color:var(--ink)} #boot .logo svg{width:60px;height:60px}
+#testbar{position:fixed;left:10px;bottom:10px;z-index:45;background:var(--ink);color:#fff;border-radius:999px;padding:4px 4px 4px 14px;font-size:12px;font-weight:800;display:flex;gap:8px;align-items:center;opacity:.85}
+#testbar button{background:#fff;color:var(--ink);border-radius:999px;height:32px;padding:0 12px;font-weight:800}
+
+@keyframes pop{0%{transform:scale(.2)}60%{transform:scale(1.3)}100%{transform:scale(1)}}
+@keyframes flip{0%{transform:rotateX(90deg) translateY(-10px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes rise{0%{transform:translateY(12px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes fade{0%{opacity:0}100%{opacity:1}}
+@keyframes pulse{50%{transform:scale(1.18)}}
+@keyframes float{0%{opacity:0;transform:translate(-50%,6px)}15%{opacity:1}100%{opacity:0;transform:translate(-50%,-34px)}}
+@keyframes toast{0%{opacity:0;transform:translateY(-10px)}10%,80%{opacity:1;transform:none}100%{opacity:0}}
+body.gfx-low *,body.panic *{animation:none!important;transition:none!important}
+
+@media (max-width:520px){ .logo .lt{display:none} #top{gap:6px;padding-left:8px;padding-right:8px} .chip{padding:4px 8px;font-size:13px} }
+@media (max-height:520px){ #top{height:52px} .pl{height:38px} .tb{height:44px} .col{height:32px} }
+</style>
+</head>
+<body>
+<div id="app">
+  <header id="top">
+    <div class="logo" aria-label="Skizzo"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="15" width="26" height="10" rx="2" transform="rotate(-35 20 20)" fill="#ffd23f" stroke="#22284a" stroke-width="2.5"/><path d="M8.5 31.5l2-7 5 5z" fill="#22284a"/><rect x="26" y="5" width="6" height="10" rx="2" transform="rotate(-35 20 20)" fill="#ff7eb6" stroke="#22284a" stroke-width="2.5"/></svg><span class="lt"><span>S</span><span>k</span><span>i</span><span>z</span><span>z</span><span>o</span></span></div>
+    <div id="round" class="chip">Runde 1/3</div>
+    <div id="word"><div id="wordLbl"></div><div id="wordIn"></div></div>
+    <div id="timer"><svg viewBox="0 0 46 46"><circle class="tbg" cx="23" cy="23" r="19"/><circle id="tring" class="tfg" cx="23" cy="23" r="19" stroke-dasharray="119.4" stroke-dashoffset="0"/></svg><b id="tnum">–</b></div>
+    <button id="bHelp" class="ib" aria-label="So geht's">?</button>
+    <button id="bMenu" class="ib" aria-label="Ton und Grafik">⚙</button>
+  </header>
+  <main id="main">
+    <section id="guess"><form id="gform" autocomplete="off"><input id="gin" maxlength="32" placeholder="Was wird gemalt?" enterkeyhint="send" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="btn blue" id="gbtn">Raten</button></form></section>
+    <section id="stage">
+      <div id="frame"><div class="tape a"></div><div class="tape b"></div><canvas id="cv"></canvas>
+        <div id="stageMsg" class="over"></div>
+        <div id="choose" class="over hidden"><h2>Such dir ein Wort aus</h2><div id="chooseCards"></div><div id="chooseBar"><i></i></div></div>
+        <div id="result" class="over hidden"><div class="lbl">Das Wort war</div><div id="resWord"></div><div id="resWhy"></div><div id="resList"></div></div>
+      </div>
+      <div id="inkbar" title="Tinten-Tank: Je weniger Tinte der Maler braucht, desto mehr Bonus bekommt er."><svg viewBox="0 0 18 22"><path d="M6 1h6v4l3 3v12a1 1 0 01-1 1H4a1 1 0 01-1-1V8l3-3z" fill="#5bc0eb" stroke="#22284a" stroke-width="1.6"/></svg><span>Tinte</span><div id="inkTrack"><div id="inkFill"></div></div><span id="inkTxt">100 %</span></div>
+    </section>
+    <section id="players"></section>
+    <section id="tools">
+      <div class="row" id="toolRow">
+        <button class="tb" data-z="0" aria-label="Dünn"><span class="dot" style="width:6px;height:6px"></span></button>
+        <button class="tb on" data-z="1" aria-label="Mittel"><span class="dot" style="width:12px;height:12px"></span></button>
+        <button class="tb" data-z="2" aria-label="Dick"><span class="dot" style="width:20px;height:20px"></span></button>
+        <button class="tb" data-t="erase" aria-label="Radierer">🧽</button>
+        <button class="tb" data-t="fill" aria-label="Füll-Eimer">🪣</button>
+        <button class="tb" data-a="undo" aria-label="Rückgängig">↩️</button>
+        <button class="tb" data-a="clear" aria-label="Alles löschen">🗑️</button>
+      </div>
+      <div id="colors"></div>
+    </section>
+    <section id="logbox"><div id="log" aria-live="polite"></div><button id="bReport">🚩 Meldet: Buchstaben gemalt</button></section>
+  </main>
+</div>
+<div id="toasts"></div>
+<div id="dlg" class="modal hidden"><div class="card" id="dlgCard"></div></div>
+<div id="final" class="hidden"><h1>🏆 Siegerehrung</h1><div id="podium"></div><div id="fourth"></div><div id="finalBtns"></div></div>
+<canvas id="fx"></canvas>
+<div id="testbar" class="hidden">Testmodus · 3 Computer <button id="bTestNeu">Neu starten</button></div>
+<div id="boot"><div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="15" width="26" height="10" rx="2" transform="rotate(-35 20 20)" fill="#ffd23f" stroke="#22284a" stroke-width="2.5"/><path d="M8.5 31.5l2-7 5 5z" fill="#22284a"/><rect x="26" y="5" width="6" height="10" rx="2" transform="rotate(-35 20 20)" fill="#ff7eb6" stroke="#22284a" stroke-width="2.5"/></svg>Skizzo</div><div id="bootTxt">Warte auf Plyon …</div></div>
+<script>
+'use strict';
+// ===== Wortliste =====
+// Selbst geschrieben für Skizzo (keine fremde Quelle, keine fremde Lizenz).
+// Pro Thema drei Listen: [leicht, mittel, schwer]. Wörter durch Leerzeichen getrennt.
+const THEMEN = {
+  tiere: { name: 'Tiere', w: [
+    'Hund Katze Maus Pferd Kuh Schwein Fisch Vogel Ente Hase Schaf Ziege Huhn Bär Löwe Tiger Affe Elefant Giraffe Schlange Frosch Biene Spinne Schnecke Igel Eule Hai Wal Krokodil Zebra Pinguin Schmetterling Marienkäfer Krebs Delfin',
+    'Eichhörnchen Fledermaus Papagei Flamingo Känguru Koala Panda Nashorn Nilpferd Kamel Lama Hirsch Fuchs Wolf Dachs Maulwurf Biber Otter Robbe Qualle Seestern Tintenfisch Hummer Ameise Raupe Libelle Wespe Hummel Storch Schwan Pfau Specht Krähe Möwe Schildkröte Eidechse Hamster Meerschweinchen Kaninchen Esel',
+    'Chamäleon Faultier Gürteltier Ameisenbär Seepferdchen Kugelfisch Rochen Walross Pelikan Tukan Kolibri Strauß Gepard Leopard Hyäne Elch Rentier Yak Gorilla Waschbär Stinktier Skorpion Heuschrecke Glühwürmchen Kaulquappe Axolotl Narwal Erdmännchen Murmeltier Wildschwein'
+  ] },
+  essen: { name: 'Essen & Trinken', w: [
+    'Apfel Banane Birne Kirsche Erdbeere Zitrone Orange Traube Melone Ananas Karotte Tomate Gurke Kartoffel Brot Käse Ei Pizza Nudeln Kuchen Eis Keks Wurst Milch Saft Donut Honig Butter Bonbon Lolli Torte Brezel Pommes Burger Suppe',
+    'Pfannkuchen Waffel Muffin Croissant Popcorn Sandwich Hotdog Salat Paprika Zwiebel Knoblauch Brokkoli Mais Erbse Kürbis Aubergine Avocado Kokosnuss Pflaume Himbeere Blaubeere Wassermelone Schokolade Kakao Joghurt Müsli Spiegelei Würstchen Döner Taco Sushi Spaghetti Lasagne Limonade Erdnuss',
+    'Zuckerwatte Lebkuchenhaus Kaugummi Marmelade Senf Ketchup Obstsalat Smoothie Milchshake Eiswaffel Sahnetorte Käsekuchen Apfelstrudel Frühstück Picknick Fischstäbchen Grillspieß Bratwurst Kartoffelbrei Pausenbrot Studentenfutter Brotdose Salzstange Granatapfel Mango Kiwi Litschi Feige Dattel Zuckerstange'
+  ] },
+  schule: { name: 'Schule', w: [
+    'Buch Heft Stift Lineal Schere Kleber Tafel Kreide Ranzen Radiergummi Pinsel Globus Uhr Tisch Stuhl Brief Zettel Ordner Spitzer Mäppchen Füller Farbkasten Malblock Lehrer Schule Klingel Taschenrechner Bleistift',
+    'Mikroskop Zirkel Geodreieck Landkarte Atlas Wörterbuch Turnhalle Sportplatz Aula Schulhof Klassenzimmer Stundenplan Hausaufgaben Zeugnis Klassenfahrt Experiment Reagenzglas Magnet Batterie Glühbirne Skelett Computer Tablet Drucker Beamer Mensa Schließfach Tafelschwamm Pausenhof Wandtafel Textmarker',
+    'Mathematik Erdkunde Biologie Chemie Physik Geschichte Musikunterricht Kunstunterricht Sportunterricht Klassenarbeit Referat Zeitstrahl Weltkarte Bruchrechnung Dreieck Pyramide Würfel Zylinder Thermometer Lupe Kompass Sanduhr Abakus Schulbus Schultüte Elternabend Klassensprecher Hausmeister Bibliothek Vokabelheft'
+  ] },
+  zuhause: { name: 'Zuhause', w: [
+    'Bett Lampe Sofa Tür Fenster Teller Tasse Gabel Löffel Messer Topf Pfanne Kerze Schlüssel Spiegel Kissen Decke Teppich Vase Handy Fernseher Ball Puppe Teddy Bild Regal Schrank Dusche Badewanne Toilette Zahnbürste Seife Kamm Brille',
+    'Kühlschrank Waschmaschine Staubsauger Mikrowelle Toaster Wasserkocher Bügeleisen Föhn Wecker Kleiderbügel Wäscheklammer Gießkanne Mülleimer Besen Schaufel Eimer Leiter Hammer Nagel Schraube Säge Zange Taschenlampe Regenschirm Koffer Rucksack Geldbeutel Fernbedienung Kopfhörer Lautsprecher Steckdose Kabel Briefkasten Treppe Wäschekorb',
+    'Kronleuchter Hängematte Schaukelstuhl Kamin Bücherregal Etagenbett Duschvorhang Fußmatte Türklinke Schlüsselbund Nähmaschine Bohrmaschine Werkzeugkasten Rasenmäher Gartenzwerg Vogelhaus Hundehütte Briefmarke Bilderrahmen Kalender Kerzenständer Teekanne Eierbecher Salzstreuer Nudelholz Schneebesen Reibe Sieb Korkenzieher Thermoskanne'
+  ] },
+  natur: { name: 'Natur & Wetter', w: [
+    'Sonne Mond Stern Wolke Regen Schnee Blitz Regenbogen Baum Blume Gras Blatt Berg Meer See Fluss Insel Strand Sand Stein Feuer Tropfen Schneeflocke Pilz Tanne Kaktus Rose Tulpe Sonnenblume Welle Muschel Vulkan Wald Apfelbaum',
+    'Wasserfall Höhle Wüste Dschungel Gletscher Eisberg Tornado Gewitter Nebel Sonnenuntergang Sonnenaufgang Komet Planet Erde Palme Kastanie Eichel Tannenzapfen Löwenzahn Kleeblatt Brennnessel Moos Ast Wurzel Hügel Teich Pfütze Quelle Klippe Eiszapfen Schneemann Hagel Seerose Bambus Mondsichel',
+    'Polarlicht Sternschnuppe Sonnenfinsternis Erdbeben Lawine Überschwemmung Sandsturm Oase Lagune Korallenriff Mangrove Steppe Tundra Canyon Geysir Krater Milchstraße Galaxie Sternbild Jahreszeiten Herbstlaub Frühling Sommer Winter Herbst Morgentau Nordpol Äquator Vulkanausbruch Schwarzes_Loch'
+  ] },
+  sport: { name: 'Sport & Freizeit', w: [
+    'Fußball Tor Tennis Fahrrad Roller Skateboard Rutsche Schaukel Drachen Zelt Angel Ski Schlitten Pokal Medaille Trampolin Puzzle Spielkarte Gitarre Trommel Flöte Klavier Geige Kamera Basketball Volleyball Schach Kegel Bumerang Frisbee Springseil Boxhandschuh Helm Rollschuh Würfelspiel',
+    'Hockey Golf Baseball Tischtennis Badminton Bowling Surfbrett Kanu Segelboot Taucherbrille Schnorchel Schlittschuh Snowboard Kletterwand Hantel Stoppuhr Trillerpfeife Schiedsrichter Torwart Zuschauer Stadion Karussell Riesenrad Achterbahn Zirkus Zauberer Jongleur Lagerfeuer Picknickdecke Luftballon Seifenblase Sandburg Wasserpistole Hüpfburg Minigolf',
+    'Marathon Triathlon Siegerpodest Elfmeter Freistoß Fallschirm Bungeesprung Gleitschirm Heißluftballon Wildwasser Skisprung Eiskunstlauf Turmspringen Weitsprung Hochsprung Stabhochsprung Bogenschießen Fechten Ringen Judo Yoga Kopfstand Purzelbaum Handstand Brettspiel Videospiel Konzert Karaoke Kino Schatzsuche'
+  ] },
+  menschen: { name: 'Berufe & Menschen', w: [
+    'Arzt Koch Polizist Feuerwehrmann Bauer Pilot Lehrerin Maler Bäcker Clown König Königin Prinzessin Ritter Pirat Baby Oma Opa Familie Astronaut Detektiv Fischer Gärtner Friseur Zahnarzt Tierarzt Sänger Tänzer Sportler Prinz',
+    'Bauarbeiter Briefträger Kellner Mechaniker Elektriker Schreiner Kapitän Matrose Taucher Bergsteiger Fotograf Reporter Musiker Dirigent Schauspieler Pfleger Apotheker Busfahrer Lokführer Schornsteinfeger Imker Förster Wissenschaftler Erfinder Rettungsschwimmer Tierpfleger Schmied Hirte Zahnfee Cowboy',
+    'Archäologe Architekt Astronom Chirurg Dolmetscher Programmierer Ingenieur Richter Anwalt Bürgermeister Meteorologe Kassierer Verkäufer Floristin Hebamme Polarforscher Akrobat Bauchredner Pantomime Stuntman Schneider Goldschmied Uhrmacher Töpfer Bildhauer Dompteur Feuerspucker Zauberkünstler Tiefseetaucher Sternekoch'
+  ] },
+  technik: { name: 'Fahrzeuge & Technik', w: [
+    'Auto Bus Zug Flugzeug Schiff Boot Motorrad Rakete Hubschrauber Traktor Lastwagen Taxi Bagger Kran Ampel Roboter Radio Feuerwehrauto Krankenwagen Polizeiauto Straßenbahn U-Bahn Kutsche Lokomotive Tretroller Laptop Ufo Uhrwerk',
+    'Wohnmobil Müllauto Gabelstapler Planierraupe Betonmischer Segelflugzeug Zeppelin U-Boot Fähre Tanker Kreuzfahrtschiff Seilbahn Sessellift Rolltreppe Aufzug Tankstelle Parkhaus Satellit Teleskop Drohne Tastatur Joystick Spielkonsole Solarzelle Windrad Akku Ladekabel Fernglas Walkie-Talkie Navi Blitzer Glühlampe',
+    'Raumstation Mondlandung Marsrover Dampflok Rennwagen Monstertruck Oldtimer Doppeldecker Tandem Einrad Luftkissenboot Platine Mikrochip Barcode QR-Code Ladestation Elektroauto Navigationsgerät Radar Antenne Funkturm Staudamm Kraftwerk Förderband Schleuse Zugbrücke Containerschiff Abschleppwagen Raumschiff Seifenkiste'
+  ] },
+  koerper: { name: 'Körper & Kleidung', w: [
+    'Auge Nase Mund Ohr Hand Fuß Bein Arm Kopf Haare Zahn Herz Finger Daumen Bauch Hut Mütze Schal Handschuh Socke Schuh Stiefel Hose Rock Kleid Pullover Jacke Hemd T-Shirt Krone Gürtel Tasche Ring Kette',
+    'Zunge Lippen Augenbraue Wimpern Knie Ellbogen Schulter Nacken Bart Schnurrbart Zopf Locken Glatze Fußabdruck Fingerabdruck Gehirn Knochen Lunge Muskel Badeanzug Badehose Schlafanzug Bademantel Regenjacke Gummistiefel Sandale Flipflop Turnschuh Krawatte Fliege Halstuch Armband Ohrring Sonnenbrille Kappe',
+    'Gänsehaut Muskelkater Schluckauf Sommersprossen Grübchen Zahnspange Pflaster Gips Krücke Fieber Kostüm Ritterhelm Taucheranzug Raumanzug Regencape Hosenträger Strumpfhose Pantoffel Hausschuh Lederhose Dirndl Kimono Sombrero Perücke Schminke Rollkragen Reißverschluss Schnürsenkel Hosentasche Pferdeschwanz'
+  ] },
+  fantasie: { name: 'Fantasie & Feste', w: [
+    'Drache Einhorn Hexe Geist Monster Fee Engel Meerjungfrau Riese Zwerg Schatz Burg Schloss Zauberstab Geschenk Weihnachtsbaum Osterei Osterhase Party Feuerwerk Weihnachtsmann Glocke Konfetti Maske Schatzkiste Kobold Wunderkerze',
+    'Vampir Mumie Werwolf Alien Zaubertrank Kristallkugel Wunderlampe Flaschengeist Troll Phönix Greif Pegasus Sphinx Labyrinth Turm Thron Schwert Schild Rüstung Ritterburg Schatzkarte Geisterschloss Hexenbesen Spinnennetz Fasching Adventskranz Lebkuchenmann Wichtel Laterne Geburtstag Hochzeit Silvester Zauberhut Kürbislaterne Fliegender_Teppich',
+    'Zeitmaschine Zauberspruch Unsichtbarkeit Teleporter Gespenst Feenstaub Riesenkrake Seeungeheuer Yeti Dinosaurier Flugsaurier Mammut Säbelzahntiger Höhlenmensch Tarnkappe Schatzinsel Geisterbahn Spukhaus Halloween Ostern Weihnachten Karneval Laternenumzug Schneeballschlacht Wunschzettel Glückskeks Zaubershow Kristall Adventskalender Zauberlehrling'
+  ] },
+  orte: { name: 'Orte & Gebäude', w: [
+    'Haus Kirche Brücke Garten Spielplatz Zoo Bauernhof Stall Krankenhaus Bahnhof Flughafen Hafen Park Supermarkt Bäckerei Hotel Iglu Hütte Zaun Straße Stadt Dorf Leuchtturm Windmühle Museum Restaurant Schwimmbad Insel',
+    'Hochhaus Wolkenkratzer Baumhaus Sandkasten Tunnel Kreuzung Kreisverkehr Zebrastreifen Bushaltestelle Polizeistation Feuerwache Rathaus Marktplatz Brunnen Denkmal Campingplatz Freizeitpark Aquarium Sternwarte Burgruine Palast Tempel Kirchturm Gefängnis Bauernhaus Scheune Gewächshaus Wohnwagen Strandkorb Hängebrücke Pyramiden',
+    'Eiffelturm Freiheitsstatue Kolosseum Burggraben Tiefgarage Kläranlage Bergwerk Bohrinsel Autobahn Raststätte Grenze Hauptstadt Zeltlager Jugendherberge Sporthalle Wartezimmer Umkleidekabine Fußgängerzone Einkaufszentrum Flohmarkt Weihnachtsmarkt Jahrmarkt Kletterpark Skatepark Hundeschule Pferdekoppel Leuchtfeuer Wetterstation Mondbasis Unterwasserstadt'
+  ] },
+  tun: { name: 'Was man tut', w: [
+    'schlafen essen trinken lachen weinen laufen springen schwimmen tanzen singen lesen schreiben malen kochen winken klatschen werfen fangen duschen rufen',
+    'angeln klettern reiten zelten tauchen surfen jonglieren zaubern putzen bügeln gähnen niesen pfeifen flüstern schnarchen frieren schwitzen rennen kriechen fliegen segeln rudern graben pflanzen gießen backen',
+    'staubsaugen telefonieren fotografieren balancieren stolpern nachdenken träumen erschrecken verstecken suchen bremsen einkaufen aufräumen verlieren gewinnen umarmen applaudieren zielen'
+  ] }
+};
+
+// ===== Grundwerte =====
+const PAPER_W = 1600, PAPER_H = 1200;           // feste Zeichenfläche (4:3) – auf jedem Gerät gleich
+const FARBEN = ['#1f2333', '#8a8f9c', '#ffffff', '#e8443a', '#ff8c2b', '#ffd23f', '#3bb54a', '#5bc0eb', '#2f5bd3', '#8e4ec6', '#ff7eb6', '#8b5a2b'];
+const FARB_NAMEN = ['Schwarz', 'Grau', 'Weiß', 'Rot', 'Orange', 'Gelb', 'Grün', 'Hellblau', 'Blau', 'Lila', 'Rosa', 'Braun'];
+const GROESSEN = [7, 16, 34];                     // Stiftbreite in Papier-Pixeln
+const TINTE_GEWICHT = [0.5, 1, 2];                // dicker Stift braucht mehr Tinte
+const TINTE_TANK = 14, TINTE_EIMER = 0.8;         // Tank-Größe in "Bildbreiten Strich"; ein Eimer kostet 0,8
+const PLATZ_FAKTOR = [1, 0.85, 0.7, 0.6];         // 1., 2., 3. richtiger Rater
+const ERGEBNIS_MS = 6500;                          // so lange steht die Zug-Übersicht
+const PAKET_MAX = 3300;                            // Zeichen pro Mal-Paket (mit Hülle unter 4 KB)
+const SENDE_MS = 200;                              // Striche alle 200 ms schicken
+const STANDARD = { zeit: 80, runden: 3, wahl: 10, tipps: 2, thema: 'alle', stufe: 'normal' };
+
+// ===== Hilfsfunktionen =====
+const r3 = v => Math.round(Math.min(1, Math.max(0, v)) * 1000) / 1000;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const rund5 = v => Math.round(v / 5) * 5;
+const zufall = a => a[Math.floor(Math.random() * a.length)];
+function norm(s) {
+  return String(s).toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^a-z0-9]/g, '');
+}
+function muster(w) { return Array.from(w).map(ch => (ch === ' ' || ch === '-') ? ch : '_').join(''); }
+function abstand(a, b) {                           // Levenshtein: wie viele Buchstaben anders?
+  const m = a.length, n = b.length; if (Math.abs(m - n) > 2) return 9;
+  let prev = Array.from({ length: n + 1 }, (_, j) => j);
+  for (let i = 1; i <= m; i++) {
+    const cur = [i];
+    for (let j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    prev = cur;
+  }
+  return prev[n];
+}
+// Einfacher Schimpfwort-Filter für den Rate-Verlauf (verglichen wird ohne Leerzeichen/Umlaute)
+const SCHIMPF = ['arsch', 'scheis', 'scheiss', 'fick', 'fotze', 'hure', 'wichs', 'schlampe', 'missgeburt', 'spast', 'schwuchtel', 'nazi', 'hitler', 'titten', 'porno', 'kacke', 'bastard', 'penner', 'behindert', 'fuck', 'shit', 'bitch', 'nutte', 'vollidiot', 'drecksau', 'pisser', 'kanake'];
+function sauber(t) {
+  t = String(t).replace(/[\u0000-\u001f<>]/g, '').slice(0, 32);
+  const n = norm(t);
+  return SCHIMPF.some(s => n.includes(s)) ? '🙊 ***' : t;
+}
+function rangliste(sc) { return sc.map((s, i) => i).sort((a, b) => sc[b] - sc[a] || a - b); }
+
+// Wortliste aufbauen (doppelte Wörter fliegen raus)
+const WOERTER = [];
+(function () {
+  const seen = new Set();
+  for (const k in THEMEN) THEMEN[k].w.forEach((zeile, d) => zeile.split(' ').forEach(w => {
+    w = w.replace(/_/g, ' ').trim(); const n = norm(w);
+    if (w && !seen.has(n)) { seen.add(n); WOERTER.push({ w, d, th: k, n }); }
+  }));
+})();
+
+function einstellungen(s) {
+  const c = Object.assign({}, STANDARD);
+  if (!s || typeof s !== 'object') return c;
+  const zahl = (k, a, b) => { const v = Number(s[k]); if (Number.isFinite(v) && v >= a && v <= b) c[k] = Math.round(v); };
+  zahl('zeit', 15, 300); zahl('runden', 1, 10); zahl('wahl', 3, 30); zahl('tipps', 0, 3);
+  if (s.thema === 'alle' || THEMEN[s.thema]) c.thema = s.thema;
+  if (['leicht', 'normal', 'schwer'].includes(s.stufe)) c.stufe = s.stufe;
+  return c;
+}
+
+// ===== Zeichnung (das Bild als Liste von Strichen) =====
+// Ein Strich: {id, c (Farbe, -1 = Radierer), z (Größe 0-2), p:[x,y,x,y…] (0–1), len}
+// Ein Eimer:  {f:1, x, y, c}
+// Über das Netz gehen kleine "Marken" (Tokens):
+//   ['b',id,c,z,x,y] Strich beginnt · ['p',id,x,y,…] weitere Punkte · ['e',id] Strich fertig
+//   ['f',x,y,c] Eimer · ['u'] Rückgängig · ['x'] alles löschen
+class Zeichnung {
+  constructor() { this.ops = []; this.aktiv = new Map(); this.aus = []; this.nid = 1; this.r = null; this.q = []; this.qLast = 0; this.weich = true; this.cur = null; }
+  reset() { this.ops = []; this.aktiv.clear(); this.aus = []; this.nid = 1; this.q = []; this.cur = null; this.r && this.r.leeren(); }
+  // --- eigenes Malen ---
+  beginne(x, y, c, z) {
+    const s = { id: this.nid++, c, z, p: [r3(x), r3(y)], len: 0, sent: 2 };
+    this.aktiv.set(s.id, s); this.cur = s; this.aus.push(['b', s.id, c, z, s.p[0], s.p[1]]);
+    this.r && this.r.strich(s, 0);
+  }
+  weiter(x, y) {
+    const s = this.cur; if (!s) return;
+    x = r3(x); y = r3(y);
+    const n = s.p.length, dx = x - s.p[n - 2], dy = (y - s.p[n - 1]) * 0.75;
+    if (dx * dx + dy * dy < 0.0000065) return;    // winzige Bewegungen weglassen (Punkte vereinfachen)
+    s.p.push(x, y); s.len += Math.hypot(dx, dy);
+    this.r && this.r.strich(s, n);
+  }
+  ende() {
+    const s = this.cur; if (!s) return; this.cur = null;
+    this.punkteRaus(s); this.aus.push(['e', s.id]);
+    this.aktiv.delete(s.id); this.ops.push(s); this.r && this.r.strichEnde(s);
+  }
+  punkteRaus(s) { if (s.p.length > s.sent) { this.aus.push(['p', s.id].concat(s.p.slice(s.sent))); s.sent = s.p.length; } }
+  eimer(x, y, c) { const f = { f: 1, x: r3(x), y: r3(y), c }; this.ops.push(f); this.aus.push(['f', f.x, f.y, c]); this.r && this.r.eimer(f); }
+  zurueck() { if (this.cur || !this.ops.length) return false; this.ops.pop(); this.aus.push(['u']); this.r && this.r.neu(this); return true; }
+  loeschen() { if (this.cur) this.ende(); this.ops = []; this.aktiv.clear(); this.aus.push(['x']); this.r && this.r.neu(this); }
+  nimmAus() { if (this.cur) this.punkteRaus(this.cur); const o = this.aus; this.aus = []; return o; }
+  tinte() {                                       // 0 = Tank voll benutzt? nein: Anteil VERBRAUCHT (0–1)
+    let s = 0;
+    const st = o => o.f ? TINTE_EIMER : (o.c < 0 ? 0 : (o.len + 0.01) * TINTE_GEWICHT[o.z]);
+    for (const o of this.ops) s += st(o);
+    for (const o of this.aktiv.values()) s += st(o);
+    return Math.min(1, s / TINTE_TANK);
+  }
+  // Ganzes Bild als Marken (für Spieler, die neu dazukommen)
+  alsMarken() {
+    const t = [['x']];
+    const strich = (s, fertig) => { t.push(['b', s.id, s.c, s.z, s.p[0], s.p[1]]); if (s.p.length > 2) t.push(['p', s.id].concat(s.p.slice(2))); if (fertig) t.push(['e', s.id]); };
+    for (const o of this.ops) o.f ? t.push(['f', o.x, o.y, o.c]) : strich(o, true);
+    for (const o of this.aktiv.values()) strich(o, false);
+    return t;
+  }
+  // --- fremdes Malen (vom Maler) ---
+  empfange(marken, sofort) {
+    const at = [];
+    for (const m of marken) {
+      if (!Array.isArray(m)) continue;
+      if (m[0] === 'p') for (let i = 2; i + 1 < m.length; i += 2) at.push(['pt', m[1], m[i], m[i + 1]]);
+      else at.push(m);
+    }
+    if (sofort || !this.r || !this.weich) { at.forEach(a => this.tu(a)); return; }
+    const now = performance.now();
+    let base = Math.max(now, this.qLast);
+    if (base - now > 700) { this.q.forEach(e => this.tu(e.a)); this.q = []; base = now; }   // zu weit hinten: aufholen
+    at.forEach((a, i) => this.q.push({ at: base + 190 * (i + 1) / at.length, a }));
+    this.qLast = base + 190;
+  }
+  takt(now) { while (this.q.length && this.q[0].at <= now) this.tu(this.q.shift().a); }
+  tu(a) {
+    const num = v => typeof v === 'number' && isFinite(v);
+    const xy = v => num(v) ? r3(v) : 0;
+    switch (a[0]) {
+      case 'b': {
+        const c = Number.isInteger(a[2]) && a[2] >= -1 && a[2] < FARBEN.length ? a[2] : 0, z = Number.isInteger(a[3]) ? clamp(a[3], 0, 2) : 1;
+        const s = { id: a[1], c, z, p: [xy(a[4]), xy(a[5])], len: 0 }; this.aktiv.set(s.id, s); this.r && this.r.strich(s, 0); break;
+      }
+      case 'pt': {
+        const s = this.aktiv.get(a[1]); if (!s) break;
+        const n = s.p.length, x = xy(a[2]), y = xy(a[3]);
+        s.len += Math.hypot(x - s.p[n - 2], (y - s.p[n - 1]) * 0.75); s.p.push(x, y); this.r && this.r.strich(s, n); break;
+      }
+      case 'e': { const s = this.aktiv.get(a[1]); if (!s) break; this.aktiv.delete(a[1]); this.ops.push(s); this.r && this.r.strichEnde(s); break; }
+      case 'f': { const c = Number.isInteger(a[3]) && a[3] >= 0 && a[3] < FARBEN.length ? a[3] : 0; const f = { f: 1, x: xy(a[1]), y: xy(a[2]), c }; this.ops.push(f); this.r && this.r.eimer(f); break; }
+      case 'u': this.ops.pop(); this.r && this.r.neu(this); break;
+      case 'x': this.ops = []; this.aktiv.clear(); this.r && this.r.neu(this); break;
+    }
+  }
+}
+// Marken in Pakete unter PAKET_MAX Zeichen aufteilen
+function pakete(marken) {
+  const out = []; let cur = [], size = 2;
+  const add = m => { const l = JSON.stringify(m).length + 1; if (size + l > PAKET_MAX && cur.length) { out.push(cur); cur = []; size = 2; } cur.push(m); size += l; };
+  for (const m of marken) {
+    if (m[0] === 'p' && m.length > 402) { for (let i = 2; i < m.length; i += 400) add(['p', m[1]].concat(m.slice(i, i + 400))); }
+    else add(m);
+  }
+  if (cur.length) out.push(cur);
+  return out;
+}
+
+// ===== Das Spiel (läuft auf jedem Gerät einmal) =====
+// Jedes Gerät kennt den öffentlichen Stand (st). Der host führt den Ablauf.
+// Nur das Gerät des Malers kennt das geheime Wort (sec.word).
+const NUR_HOST = ['turn', 'go', 'end', 'fin', 'sync'];
+const NUR_MALER = ['pick', 'd', 'hint', 'ok', 'no', 'near', 'rev', 'pic'];
+class Spiel {
+  constructor(o) {
+    this.me = o.seat; this.names = o.names; this.n = o.names.length; this.host = o.host; this.net = o.net;
+    this.cfg = einstellungen(o.settings);
+    this.ev = {}; this.dr = new Zeichnung(); this.phase = 'wait'; this.cur = null; this.sec = null; this.H = null;
+    this.hallo = new Set(); this.letzterTipp = {}; this.timers = []; this.ht = null; this.tot = false; this.myOk = null; this.rank = null;
+    this.st = this.neuerStand();
+  }
+  on(k, f) { (this.ev[k] || (this.ev[k] = [])).push(f); }
+  emit(k, a) { (this.ev[k] || []).forEach(f => { try { f(a); } catch (e) { console.error(e); } }); }
+  neuerStand() { return { v: 1, n: this.n, cfg: Object.assign({}, this.cfg), t: 0, sc: Array(this.n).fill(0), dr: Array(this.n).fill(0), used: [], gone: [], fin: false, last: null }; }
+  get T() { return this.st.cfg.runden * this.n; }
+  isHost() { return this.me === this.host; }
+  weg(s) { return this.st.gone.includes(s); }
+  aktive() { const a = []; for (let s = 0; s < this.n; s++) if (!this.weg(s)) a.push(s); return a; }
+  spaeter(f, ms) { const id = setTimeout(() => { this.timers = this.timers.filter(x => x !== id); if (!this.tot) f(); }, ms); this.timers.push(id); return id; }
+  stopTimer() { this.timers.forEach(clearTimeout); this.timers = []; clearInterval(this.sendeUhr); this.sendeUhr = null; }
+  beenden() { this.tot = true; this.stopTimer(); clearTimeout(this.ht); clearTimeout(this.hWarte); }
+  // --- Senden ---
+  an(d, wer) { if (wer === this.me) this.empfang(this.me, d, true); else this.net.send(d, wer); }
+  alle(d) { this.net.send(d, 'all'); this.empfang(this.me, JSON.parse(JSON.stringify(d)), true); }
+  speichern() { if (this.isHost()) this.net.save(JSON.parse(JSON.stringify(this.st))); }
+
+  gueltig(s) {
+    const zahlen = (a, l) => Array.isArray(a) && a.length === l && a.every(v => typeof v === 'number' && isFinite(v));
+    return s && typeof s === 'object' && s.v === 1 && s.n === this.n && zahlen(s.sc, this.n) && zahlen(s.dr, this.n) &&
+      Array.isArray(s.used) && Array.isArray(s.gone) && Number.isInteger(s.t) && s.cfg && typeof s.cfg === 'object';
+  }
+  start(state) {
+    if (this.gueltig(state)) { this.st = JSON.parse(JSON.stringify(state)); this.st.cfg = einstellungen(this.st.cfg); }
+    this.emit('state');
+    if (this.st.fin) { this.phase = 'final'; this.rank = rangliste(this.st.sc); this.emit('final'); }
+    this.net.send({ k: 'hi' }, 'all');
+    if (this.isHost()) this.hStart();
+  }
+
+  // ================= HOST: führt den Ablauf =================
+  hStart() {
+    this.hallo.add(this.me);
+    if (this.st.fin) return;
+    this.hWarte = setTimeout(() => { this.hWarte = null; this.hZug(); }, 4000);   // spätestens nach 4 s geht es los
+    this.hAlleDa();
+  }
+  hAlleDa() {
+    if (!this.hWarte) return;
+    for (const s of this.aktive()) if (!this.hallo.has(s)) return;
+    clearTimeout(this.hWarte); this.hWarte = null;
+    this.ht = setTimeout(() => this.hZug(), 800);
+  }
+  hZug() {
+    if (this.tot) return;
+    clearTimeout(this.ht);
+    const st = this.st;
+    while (st.t < this.T && this.weg(st.t % this.n)) st.t++;          // wer weg ist, wird übersprungen
+    if (st.t >= this.T || this.aktive().length < 2) return this.hFertig();
+    const p = st.t % this.n, left = st.cfg.wahl * 1000;
+    this.H = { t: st.t, p, ok: [], pts: Array(this.n).fill(0), ink: null, reps: [], goAt: 0, dl: Date.now() + left, ended: false, picked: false };
+    this.alle({ k: 'turn', t: st.t, p, left, sc: st.sc });
+    this.ht = setTimeout(() => this.hEnde('stuck'), left + 6000);  // Maler meldet sich gar nicht
+  }
+  hLos() {
+    const H = this.H; clearTimeout(this.ht);
+    const ms = this.st.cfg.zeit * 1000; H.goAt = Date.now(); H.dl = H.goAt + ms;
+    this.alle({ k: 'go', t: H.t, left: ms });
+    this.ht = setTimeout(() => this.hEnde('time'), ms + 250);
+  }
+  hRichtig(s, ink) {
+    const H = this.H;
+    if (!H || H.ended || !H.goAt || s === H.p || H.ok.includes(s) || this.weg(s) || !(s >= 0 && s < this.n)) return;
+    const ms = this.st.cfg.zeit * 1000, rest = clamp((H.dl - Date.now()) / ms, 0, 1), platz = H.ok.length;
+    const pts = rund5((50 + 250 * rest) * PLATZ_FAKTOR[platz]);
+    H.pts[s] += pts; H.pts[H.p] += 50;
+    if (platz === 0) H.ink = clamp(Number(ink) || 0, 0, 1);
+    H.ok.push(s);
+    if (this.offeneRater().length === 0) { clearTimeout(this.ht); this.ht = setTimeout(() => this.hEnde('all'), 700); }
+  }
+  offeneRater() { return this.aktive().filter(s => s !== this.H.p && !this.H.ok.includes(s)); }
+  hEnde(why) {
+    const H = this.H; if (!H || H.ended || this.tot) return;
+    H.ended = true; clearTimeout(this.ht);
+    const st = this.st; let bonus = 0;
+    if (why === 'report' || why === 'gone' || why === 'stuck') H.pts[H.p] = 0;
+    else if (H.ok.length && H.ink !== null) { bonus = rund5(100 * (1 - H.ink)); H.pts[H.p] += bonus; }
+    for (let i = 0; i < this.n; i++) st.sc[i] += H.pts[i];
+    st.dr[H.p]++; st.t = H.t + 1;
+    st.last = { t: H.t, p: H.p, why, add: H.pts.slice(), bonus, ok: H.ok.slice() };
+    this.alle({ k: 'end', t: H.t, why, add: H.pts, bonus, st });
+    this.speichern();
+    this.ht = setTimeout(() => this.hZug(), ERGEBNIS_MS);
+  }
+  hFertig() {
+    clearTimeout(this.ht);
+    const st = this.st; st.fin = true; this.H = null;
+    const rank = rangliste(st.sc);
+    this.alle({ k: 'fin', st, rank });
+    this.speichern();
+    this.net.end(rank, st.sc.slice());
+  }
+  hPhase() {
+    if (this.st.fin) return 'final';
+    if (!this.H) return 'wait';
+    return this.H.ended ? 'result' : this.H.goAt ? 'draw' : 'choose';
+  }
+  hSync(an) {
+    const H = this.H, ph = this.hPhase();
+    const d = { k: 'sync', st: this.st, ph };
+    if (H) d.cur = { t: H.t, p: H.p, left: Math.max(0, H.dl - Date.now()), ok: H.ok, reps: H.reps };
+    this.an(d, an);
+  }
+  hUebernehmen() {                                 // der alte host ist weg – ich mache weiter
+    this.emit('sys', 'Du leitest jetzt das Spiel.');
+    if (this.st.fin) return;
+    this.H = null; this.speichern();
+    this.ht = setTimeout(() => this.hZug(), 1500);
+  }
+
+  // ================= Nachrichten von anderen =================
+  empfang(from, d, selbst) {
+    if (this.tot || !d || typeof d !== 'object' || typeof d.k !== 'string') return;
+    if (!selbst && from === this.me) return;       // eigenes Echo
+    if (!(from >= 0 && from < this.n)) return;
+    if (NUR_HOST.includes(d.k) && from !== this.host) return;
+    const c = this.cur;
+    if (NUR_MALER.includes(d.k) && (!c || from !== c.p || d.t !== c.t)) return;
+    switch (d.k) {
+      case 'hi':
+        if (this.isHost()) { this.hallo.add(from); if (this.hWarte) this.hAlleDa(); else this.hSync(from); }
+        break;
+      case 'turn': this.aufZug(d); break;
+      case 'pick': c.pat = String(d.pat || '').slice(0, 40); this.emit('pat'); if (this.isHost() && this.H && this.H.t === d.t && !this.H.picked && !this.H.ended) { this.H.picked = true; this.hLos(); } break;
+      case 'go': if (!c || c.t !== d.t) break; this.phase = 'draw'; c.dl = Date.now() + d.left; this.aufLos(); break;
+      case 'd': if (from !== this.me) { this.dr.empfange(Array.isArray(d.ops) ? d.ops : [], !!d.inst); c.ink = clamp(+d.ink || 0, 0, 1); this.emit('ink'); } break;
+      case 'pic':
+        if (from === this.me) break;
+        if (typeof d.pat === 'string') c.pat = d.pat.slice(0, 40);
+        if (d.hints && typeof d.hints === 'object') c.hints = d.hints;
+        this.dr.empfange(Array.isArray(d.ops) ? d.ops : [], true); c.ink = clamp(+d.ink || 0, 0, 1); this.emit('pat'); this.emit('ink'); break;
+      case 'hint': if (Number.isInteger(d.i) && typeof d.c === 'string') { c.hints[d.i] = d.c.slice(0, 1); this.emit('hint', d.i); } break;
+      case 'g': this.pruefe(from, d); break;
+      case 'ok':
+        if (d.s === this.me) this.myOk = this.myLast || '';
+        if (!c.ok.includes(d.s)) { c.ok.push(d.s); this.emit('ok', d.s); }
+        if (this.isHost()) this.hRichtig(d.s, d.ink);
+        break;
+      case 'no': if (d.s !== this.me) this.emit('no', { s: d.s, g: sauber(d.g) }); break;
+      case 'near': this.emit('near'); break;
+      case 'rep':
+        if (!c || d.t !== c.t || from === c.p || c.reps.includes(from)) break;
+        c.reps.push(from); this.emit('rep', from);
+        if (this.isHost() && this.H && this.H.t === d.t && !this.H.ended && this.H.goAt) {
+          if (!this.H.reps.includes(from)) this.H.reps.push(from);
+          const rater = this.aktive().filter(s => s !== this.H.p).length;
+          if (this.H.reps.length >= Math.min(2, rater)) this.hEnde('report');
+        }
+        break;
+      case 'end': this.aufEnde(d); break;
+      case 'rev':
+        if (typeof d.w !== 'string') break;
+        c.word = d.w.slice(0, 40);
+        if (!this.st.used.includes(c.word)) { this.st.used.push(c.word); if (this.st.used.length > 80) this.st.used.shift(); }
+        this.emit('rev');
+        if (this.isHost()) this.speichern();
+        break;
+      case 'fin':
+        if (this.gueltig(d.st)) this.st = d.st;
+        this.stopTimer(); this.phase = 'final'; this.rank = Array.isArray(d.rank) ? d.rank : rangliste(this.st.sc); this.emit('final'); break;
+      case 'sync': this.aufSync(d); break;
+      case 'need': if (c && this.me === c.p && d.t === c.t && this.sec && this.sec.word) this.schickBild(from); break;
+      case 'lost':
+        if (this.isHost() && this.H && !this.H.ended && d.t === this.H.t && from === this.H.p) { clearTimeout(this.ht); this.hZug(); }
+        break;
+    }
+  }
+  neuerZug(t, p, dl) {
+    this.cur = { t, p, dl, pat: null, hints: {}, ok: [], ink: 0, reps: [], word: null, why: null, add: null, bonus: 0 };
+    this.dr.reset(); this.sec = null; this.myOk = null; this.stopTimer();
+  }
+  aufZug(d) {
+    this.neuerZug(d.t, d.p, Date.now() + d.left);
+    this.phase = 'choose'; this.st.t = d.t;
+    if (Array.isArray(d.sc) && d.sc.length === this.n) this.st.sc = d.sc.slice();
+    if (this.me === d.p) {
+      this.sec = { choices: this.wortWahl(), word: null };
+      this.spaeter(() => { if (this.sec && !this.sec.word) this.waehle(Math.floor(Math.random() * 3)); }, Math.max(0, d.left - 400));
+    }
+    this.emit('turn');
+  }
+  aufLos() {
+    if (this.me === this.cur.p) {
+      this.sendeUhr = setInterval(() => this.sende(), SENDE_MS);
+      this.tippsPlanen();
+    }
+    this.emit('go');
+  }
+  aufEnde(d) {
+    if (this.cur && this.me === this.cur.p) { this.dr.ende(); this.sende(); }
+    this.stopTimer();
+    if (this.gueltig(d.st)) this.st = d.st;
+    this.phase = 'result';
+    if (!this.cur || this.cur.t !== d.t) this.neuerZug(d.t, d.st ? d.st.last.p : 0, Date.now());
+    const c = this.cur; c.why = d.why; c.add = d.add; c.bonus = d.bonus || 0;
+    this.emit('end');
+    if (this.me === c.p && this.sec && this.sec.word) this.alle({ k: 'rev', t: c.t, w: this.sec.word });
+  }
+  aufSync(d) {
+    if (this.gueltig(d.st)) this.st = d.st;
+    const ph = d.ph;
+    if (d.cur && (ph === 'choose' || ph === 'draw' || ph === 'result')) {
+      const same = this.cur && this.cur.t === d.cur.t;
+      if (!same) this.neuerZug(d.cur.t, d.cur.p, Date.now() + d.cur.left);
+      else this.cur.dl = Date.now() + d.cur.left;
+      if (Array.isArray(d.cur.ok)) this.cur.ok = d.cur.ok.slice();
+      if (Array.isArray(d.cur.reps)) this.cur.reps = d.cur.reps.slice();
+      this.phase = ph;
+      if (ph !== 'result' && this.me === d.cur.p && !(this.sec && this.sec.word)) {
+        if (!same) { this.net.send({ k: 'lost', t: d.cur.t }, this.host); }   // ich habe mein Wort verloren (neu geladen)
+      } else if (ph === 'draw' && this.me !== d.cur.p) this.net.send({ k: 'need', t: d.cur.t }, d.cur.p);
+    } else if (ph === 'final') { this.phase = 'final'; this.rank = rangliste(this.st.sc); this.emit('final'); return; }
+    this.emit('sync');
+  }
+  verlassen(seat) {                               // Plyon meldet: Spieler ist weg
+    if (seat === this.me || !(seat >= 0 && seat < this.n) || this.weg(seat)) return;
+    this.st.gone.push(seat); this.emit('left', seat);
+    if (seat === this.host) {
+      this.host = this.aktive()[0];
+      if (this.isHost()) this.hUebernehmen();
+      return;
+    }
+    if (!this.isHost()) return;
+    this.speichern();
+    const H = this.H; if (!H || H.ended) return;
+    if (seat === H.p || this.aktive().length < 2) this.hEnde('gone');
+    else if (H.goAt && this.offeneRater().length === 0) this.hEnde('all');
+  }
+
+  // ================= MALER =================
+  wortWahl() {
+    const benutzt = new Set(this.st.used.map(norm));
+    const th = this.st.cfg.thema;
+    const stufen = { leicht: [0, 0, 1], normal: [0, 1, 2], schwer: [1, 2, 2] }[this.st.cfg.stufe] || [0, 1, 2];
+    const res = [];
+    for (const d of stufen) {
+      const frei = w => w.d === d && !benutzt.has(w.n) && !res.includes(w);
+      let pool = WOERTER.filter(w => frei(w) && (th === 'alle' || w.th === th));
+      if (!pool.length) pool = WOERTER.filter(frei);
+      if (!pool.length) pool = WOERTER.filter(w => !res.includes(w));
+      res.push(zufall(pool));
+    }
+    return res;
+  }
+  waehle(i) { if (this.sec && this.sec.choices[i]) this.nimmWort(this.sec.choices[i].w); }
+  nimmWort(w) {
+    if (this.phase !== 'choose' || !this.sec || this.sec.word || this.me !== this.cur.p) return;
+    this.sec.word = w;
+    this.emit('picked');
+    this.alle({ k: 'pick', t: this.cur.t, pat: muster(w) });
+  }
+  tippsPlanen() {
+    const w = this.sec && this.sec.word; if (!w) return;
+    const stellen = Array.from(w).map((ch, i) => (ch === ' ' || ch === '-') ? -1 : i).filter(i => i >= 0);
+    const anzahl = Math.min(this.st.cfg.tipps, Math.floor((stellen.length - 1) / 3));
+    const zeiten = [[], [0.5], [0.5, 0.75], [0.4, 0.6, 0.8]][anzahl] || [];
+    const ms = this.cur.dl - Date.now(), gesamt = this.st.cfg.zeit * 1000;
+    zeiten.forEach(f => {
+      const wann = f * gesamt - (gesamt - ms);
+      this.spaeter(() => {
+        const frei = stellen.filter(i => this.cur.hints[i] === undefined);
+        if (!frei.length || this.phase !== 'draw') return;
+        const i = zufall(frei);
+        this.alle({ k: 'hint', t: this.cur.t, i, c: Array.from(w)[i] });
+      }, Math.max(0, wann));
+    });
+  }
+  pruefe(from, d) {
+    const c = this.cur, w = this.sec && this.sec.word;
+    if (this.me !== c.p || !w || this.phase !== 'draw' || d.t !== c.t || from === c.p || c.ok.includes(from) || this.weg(from)) return;
+    const jetzt = Date.now();
+    if (jetzt - (this.letzterTipp[from] || 0) < 450) return;  // zu schnell hintereinander – ignorieren
+    this.letzterTipp[from] = jetzt;
+    const g = String(d.g || '').slice(0, 32), gn = norm(g), wn = norm(w);
+    if (!gn) return;
+    if (gn === wn) { this.alle({ k: 'ok', t: c.t, s: from, ink: Math.round(this.dr.tinte() * 100) / 100 }); return; }
+    const knapp = wn.length >= 4 && abstand(gn, wn) <= (wn.length >= 9 ? 2 : 1);
+    if (knapp) this.an({ k: 'near', t: c.t }, from);
+    else this.alle({ k: 'no', t: c.t, s: from, g: sauber(g) });
+  }
+  sende() {
+    const m = this.dr.nimmAus(); if (!m.length || !this.cur) return;
+    const ink = Math.round(this.dr.tinte() * 100) / 100;
+    for (const ops of pakete(m)) this.net.send({ k: 'd', t: this.cur.t, ops, ink }, 'all');
+    this.emit('ink');
+  }
+  schickBild(an) {
+    const c = this.cur, ink = Math.round(this.dr.tinte() * 100) / 100;
+    const teile = pakete(this.dr.alsMarken());
+    teile.forEach((ops, i) => this.net.send(i === 0 ? { k: 'pic', t: c.t, pat: c.pat, hints: c.hints, ink, ops } : { k: 'd', t: c.t, ops, ink, inst: 1 }, an));
+  }
+  // Malen – benutzt von der Oberfläche und von den Computer-Spielern
+  darfMalen() { return this.phase === 'draw' && this.cur && this.me === this.cur.p; }
+  stiftAb(x, y, c, z) { if (!this.darfMalen()) return false; this.dr.beginne(x, y, c, z); return true; }
+  stiftZieh(x, y) { if (this.darfMalen()) this.dr.weiter(x, y); }
+  stiftAuf() { this.dr.ende(); this.emit('ink'); }
+  eimer(x, y, c) { if (this.darfMalen()) { this.dr.eimer(x, y, c); this.emit('ink'); } }
+  zurueck() { if (this.darfMalen() && this.dr.zurueck()) this.emit('ink'); }
+  allesWeg() { if (this.darfMalen()) { this.dr.loeschen(); this.emit('ink'); } }
+
+  // ================= RATER =================
+  darfRaten() { return this.phase === 'draw' && this.cur && this.me !== this.cur.p && !this.cur.ok.includes(this.me) && !this.weg(this.me); }
+  rate(text) {
+    text = String(text || '').trim().slice(0, 32);
+    if (!text || !this.darfRaten()) return false;
+    this.myLast = text;
+    this.an({ k: 'g', t: this.cur.t, g: text }, this.cur.p);
+    this.emit('mine', sauber(text));
+    return true;
+  }
+  melde() {
+    if (!this.darfRaten() && !(this.phase === 'draw' && this.me !== this.cur.p)) return;
+    if (this.cur.reps.includes(this.me)) return;
+    this.alle({ k: 'rep', t: this.cur.t });
+  }
+}
+
+// ===== Verbindung zu Plyon =====
+class PlyonNetz {
+  send(data, to) { parent.postMessage({ type: 'plyon:mp:send', data, to: to === undefined ? 'all' : to }, '*'); }
+  save(state) { parent.postMessage({ type: 'plyon:mp:save', state }, '*'); }
+  end(ranking, scores) { parent.postMessage({ type: 'plyon:mp:end', ranking, scores }, '*'); }
+}
+
+// ===== Papier: malt die Zeichnung auf eine feste Fläche (1600 × 1200) =====
+class Papier {
+  constructor() {
+    this.cv = document.createElement('canvas'); this.cv.width = PAPER_W; this.cv.height = PAPER_H;
+    this.g = this.cv.getContext('2d'); this.dirty = true; this.leeren();
+  }
+  leeren() { const g = this.g; g.fillStyle = '#fff'; g.fillRect(0, 0, PAPER_W, PAPER_H); this.dirty = true; }
+  stil(s) {
+    const g = this.g; g.lineCap = 'round'; g.lineJoin = 'round';
+    g.strokeStyle = g.fillStyle = s.c < 0 ? '#fff' : FARBEN[s.c];
+    g.lineWidth = s.c < 0 ? GROESSEN[s.z] * 1.6 : GROESSEN[s.z];
+  }
+  // Weiche Linien: Kurven durch die Mittelpunkte zwischen zwei Punkten
+  strich(s, ab) {
+    const g = this.g, p = s.p, W = PAPER_W, H = PAPER_H, n = p.length / 2;
+    this.stil(s);
+    const X = i => p[2 * i] * W, Y = i => p[2 * i + 1] * H, MX = i => (X(i) + X(i + 1)) / 2, MY = i => (Y(i) + Y(i + 1)) / 2;
+    for (let k = Math.max(0, ab / 2); k < n; k++) {
+      g.beginPath();
+      if (k === 0) { g.arc(X(0), Y(0), g.lineWidth / 2, 0, Math.PI * 2); g.fill(); continue; }
+      if (k === 1) { g.moveTo(X(0), Y(0)); g.lineTo(MX(0), MY(0)); }
+      else { g.moveTo(MX(k - 2), MY(k - 2)); g.quadraticCurveTo(X(k - 1), Y(k - 1), MX(k - 1), MY(k - 1)); }
+      g.stroke();
+    }
+    this.dirty = true;
+  }
+  strichEnde(s) {
+    const n = s.p.length / 2; if (n < 2) return;
+    const g = this.g, p = s.p, W = PAPER_W, H = PAPER_H;
+    this.stil(s); g.beginPath();
+    g.moveTo((p[2 * n - 4] + p[2 * n - 2]) / 2 * W, (p[2 * n - 3] + p[2 * n - 1]) / 2 * H);
+    g.lineTo(p[2 * n - 2] * W, p[2 * n - 1] * H); g.stroke(); this.dirty = true;
+  }
+  ganz(s, fertig) { this.strich(s, 0); if (fertig) this.strichEnde(s); }
+  eimer(f) {
+    const W = PAPER_W, H = PAPER_H, g = this.g;
+    const img = g.getImageData(0, 0, W, H), d = new Uint32Array(img.data.buffer);
+    const x0 = Math.min(W - 1, Math.floor(f.x * W)), y0 = Math.min(H - 1, Math.floor(f.y * H));
+    const hex = FARBEN[f.c], R = parseInt(hex.slice(1, 3), 16), G = parseInt(hex.slice(3, 5), 16), B = parseInt(hex.slice(5, 7), 16);
+    const neu = (255 << 24 | B << 16 | G << 8 | R) >>> 0;
+    const ziel = d[y0 * W + x0], tr = ziel & 255, tg = ziel >> 8 & 255, tb = ziel >> 16 & 255;
+    if (Math.abs(tr - R) + Math.abs(tg - G) + Math.abs(tb - B) < 10) return;
+    const passt = i => { const c = d[i]; return Math.abs((c & 255) - tr) + Math.abs((c >> 8 & 255) - tg) + Math.abs((c >> 16 & 255) - tb) < 100; };
+    const mark = new Uint8Array(W * H), stack = [x0, y0];
+    while (stack.length) {
+      const y = stack.pop(); let x = stack.pop(), i = y * W + x;
+      while (x >= 0 && !mark[i] && passt(i)) { x--; i--; }
+      x++; i++;
+      let oben = false, unten = false;
+      while (x < W && !mark[i] && passt(i)) {
+        mark[i] = 1;
+        if (y > 0) { const j = i - W; if (!mark[j] && passt(j)) { if (!oben) { stack.push(x, y - 1); oben = true; } } else oben = false; }
+        if (y < H - 1) { const j = i + W; if (!mark[j] && passt(j)) { if (!unten) { stack.push(x, y + 1); unten = true; } } else unten = false; }
+        x++; i++;
+      }
+    }
+    // 1 Pixel dazu, damit kein heller Rand an den weichen Linien bleibt
+    for (let i = 0; i < W * H; i++) if (mark[i]) {
+      d[i] = neu;
+      if (mark[i + 1] === 0) d[i + 1] = neu; if (i > 0 && mark[i - 1] === 0) d[i - 1] = neu;
+      if (mark[i + W] === 0) d[i + W] = neu; if (i >= W && mark[i - W] === 0) d[i - W] = neu;
+    }
+    g.putImageData(img, 0, 0); this.dirty = true;
+  }
+  neu(dr) {
+    this.leeren();
+    for (const o of dr.ops) o.f ? this.eimer(o) : this.ganz(o, true);
+    for (const o of dr.aktiv.values()) this.ganz(o, false);
+  }
+}
+
+// ===== Ton (Web Audio, startet erst nach dem ersten Tipp) =====
+const Ton = {
+  ctx: null, an: true, pause: false,
+  wecken() {
+    if (!this.ctx) { try { this.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { this.ctx = null; } }
+    if (this.ctx && this.ctx.state === 'suspended' && !this.pause) this.ctx.resume().catch(() => {});
+  },
+  ton(f, d, typ = 'sine', v = 0.14, wann = 0) {
+    const c = this.ctx; if (!this.an || this.pause || !c || c.state !== 'running') return;
+    const t = c.currentTime + wann, o = c.createOscillator(), g = c.createGain();
+    o.type = typ; o.frequency.setValueAtTime(f, t);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + d);
+    o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + d + 0.05);
+  },
+  richtig() { this.ton(660, 0.12, 'triangle'); this.ton(990, 0.25, 'triangle', 0.14, 0.1); },
+  andere() { this.ton(880, 0.1, 'triangle', 0.08); },
+  fast() { this.ton(520, 0.09); this.ton(600, 0.12, 'sine', 0.12, 0.09); },
+  knapp() { this.ton(440, 0.14, 'square', 0.05); this.ton(440, 0.14, 'square', 0.05, 0.22); },
+  tick() { this.ton(1250, 0.04, 'square', 0.025); },
+  ende() { [523, 659, 784].forEach((f, i) => this.ton(f, 0.35, 'triangle', 0.1, i * 0.09)); },
+  dran() { this.ton(587, 0.12, 'sine', 0.12); this.ton(880, 0.2, 'sine', 0.12, 0.12); },
+  sieg() { [523, 659, 784, 1046, 784, 1046].forEach((f, i) => this.ton(f, 0.3, 'triangle', 0.11, i * 0.14)); }
+};
+
+// ===== Speicher für Ton/Grafik (im iframe ohne allow-same-origin gibt es keinen, dann nur für jetzt) =====
+const Merk = {
+  get(k, d) { try { const v = localStorage.getItem('skizzo.' + k); return v === null ? d : v; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('skizzo.' + k, v); } catch (e) { } }
+};
+
+// ===== Effekte: Konfetti und Funken =====
+const Fx = {
+  cv: null, g: null, teile: [], laeuft: false, stufe: 2,
+  init() { this.cv = document.getElementById('fx'); this.g = this.cv.getContext('2d'); this.groesse(); },
+  groesse() { const d = Math.min(2, window.devicePixelRatio || 1); this.cv.width = innerWidth * d; this.cv.height = innerHeight * d; this.d = d; },
+  farben: ['#ff6b4a', '#ffd23f', '#2f6bff', '#1fae66', '#a25bff', '#ff7eb6', '#5bc0eb'],
+  funken(x, y, n) {
+    n = Math.round(n * [0, 0.5, 1][this.stufe]); if (!n) return;
+    for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, v = 2 + Math.random() * 5; this.teile.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 2, r: Math.random() * 6, vr: (Math.random() - .5) * .4, c: zufall(this.farben), s: 4 + Math.random() * 5, l: 50 + Math.random() * 30 }); }
+    this.los();
+  },
+  konfetti(n) {
+    n = Math.round(n * [0, 0.4, 1][this.stufe]); if (!n) return;
+    for (let i = 0; i < n; i++) this.teile.push({ x: Math.random() * innerWidth, y: -20 - Math.random() * innerHeight * 0.6, vx: (Math.random() - .5) * 2, vy: 1.5 + Math.random() * 2.5, r: Math.random() * 6, vr: (Math.random() - .5) * .3, c: zufall(this.farben), s: 6 + Math.random() * 6, l: 400, k: 1 });
+    this.los();
+  },
+  los() { if (!this.laeuft) { this.laeuft = true; requestAnimationFrame(() => this.schritt()); } },
+  schritt() {
+    const g = this.g, d = this.d;
+    if (document.body.classList.contains('panic')) { this.laeuft = false; return; }
+    g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, this.cv.width, this.cv.height); g.setTransform(d, 0, 0, d, 0, 0);
+    this.teile = this.teile.filter(p => p.l-- > 0 && p.y < innerHeight + 30);
+    for (const p of this.teile) {
+      p.x += p.vx; p.y += p.vy; p.vy += p.k ? 0.02 : 0.18; p.r += p.vr; if (p.k) p.vx += Math.sin(p.y / 30) * 0.05;
+      g.save(); g.translate(p.x, p.y); g.rotate(p.r); g.fillStyle = p.c; g.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); g.restore();
+    }
+    if (this.teile.length) requestAnimationFrame(() => this.schritt()); else this.laeuft = false;
+  }
+};
+
+// ===== Kleine Helfer für die Oberfläche =====
+const $ = id => document.getElementById(id);
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt; return e; };
+const SPIELER_FARBEN = ['var(--p0)', 'var(--p1)', 'var(--p2)', 'var(--p3)'];
+const gross = ch => ch === 'ß' ? 'ß' : ch.toUpperCase();
+
+function toast(text, art) {
+  const t = el('div', 'toast' + (art ? ' ' + art : ''), text);
+  $('toasts').appendChild(t); setTimeout(() => t.remove(), 2300);
+}
+// Eigener Dialog (alert/confirm gehen im Plyon-iframe nicht)
+function dialog(titel, inhalt, knoepfe) {
+  return new Promise(res => {
+    const card = $('dlgCard'); card.innerHTML = '';
+    card.appendChild(el('h2', '', titel));
+    if (typeof inhalt === 'string') card.appendChild(el('p', '', inhalt)); else card.appendChild(inhalt);
+    const b = el('div', 'btns');
+    (knoepfe || [{ t: 'OK', v: true }]).forEach(k => {
+      const x = el('button', 'btn ' + (k.cls || ''), k.t);
+      x.onclick = () => { $('dlg').classList.add('hidden'); res(k.v); };
+      b.appendChild(x);
+    });
+    card.appendChild(b);
+    $('dlg').classList.remove('hidden');
+    $('dlg').onclick = e => { if (e.target === $('dlg')) { $('dlg').classList.add('hidden'); res(null); } };
+  });
+}
+
+// ===== Die Ansicht (zeigt das Spiel eines Geräts) =====
+class Ansicht {
+  constructor() {
+    this.papier = new Papier(); this.cv = $('cv'); this.ctx = this.cv.getContext('2d');
+    this.g = null; this.farbe = 0; this.groesse = 1; this.werkzeug = 'pen'; this.pid = null; this.stift = false;
+    this.grafik = Merk.get('gfx', 'hoch'); Ton.an = Merk.get('ton', 'an') === 'an';
+    this.panik = false; this.letzteSek = -1; this.punkteAlt = null;
+    this.bauen(); this.grafikSetzen(this.grafik);
+    addEventListener('resize', () => this.layout());
+    if (window.visualViewport) visualViewport.addEventListener('resize', () => this.layout());
+    const wecken = () => Ton.wecken();
+    addEventListener('pointerdown', wecken, true); addEventListener('keydown', wecken, true);
+    this.layout();
+    setInterval(() => this.uhr(), 200);
+    requestAnimationFrame(t => this.bild(t));
+  }
+  bauen() {
+    const cols = $('colors');
+    FARBEN.forEach((f, i) => {
+      const b = el('button', 'col' + (i === 0 ? ' on' : '')); b.style.background = f; b.setAttribute('aria-label', FARB_NAMEN[i]);
+      b.onclick = () => { this.farbe = i; if (this.werkzeug === 'erase') this.werkzeug = 'pen'; this.werkzeugeZeigen(); };
+      cols.appendChild(b);
+    });
+    $('toolRow').querySelectorAll('.tb').forEach(b => b.onclick = () => {
+      if (b.dataset.z !== undefined) { this.groesse = +b.dataset.z; if (this.werkzeug === 'fill') this.werkzeug = 'pen'; }
+      else if (b.dataset.t) this.werkzeug = this.werkzeug === b.dataset.t ? 'pen' : b.dataset.t;
+      else if (b.dataset.a === 'undo') this.g && this.g.zurueck();
+      else if (b.dataset.a === 'clear') this.loeschenFragen();
+      this.werkzeugeZeigen();
+    });
+    $('gform').onsubmit = e => { e.preventDefault(); this.raten(); };
+    $('bReport').onclick = () => this.meldenFragen();
+    $('bHelp').onclick = () => this.hilfe();
+    $('bMenu').onclick = () => this.menue();
+    addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key === 'z' && this.g) { e.preventDefault(); this.g.zurueck(); } });
+    // Malen mit Finger, Apple Pencil und Maus
+    const cv = this.cv;
+    const pos = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; };
+    cv.addEventListener('pointerdown', e => {
+      if (!this.g || !this.g.darfMalen() || this.pid !== null) return;
+      if (e.pointerType === 'pen') this.stift = true;
+      if (e.pointerType === 'touch' && this.stift) return;   // Handballen ignorieren, wenn ein Stift benutzt wird
+      e.preventDefault();
+      const [x, y] = pos(e);
+      if (this.werkzeug === 'fill') { this.g.eimer(x, y, this.farbe); return; }
+      if (this.g.stiftAb(x, y, this.werkzeug === 'erase' ? -1 : this.farbe, this.groesse)) { this.pid = e.pointerId; try { cv.setPointerCapture(e.pointerId); } catch (_) { } }
+    });
+    cv.addEventListener('pointermove', e => {
+      if (e.pointerId !== this.pid) return; e.preventDefault();
+      const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+      for (const ev of (evs.length ? evs : [e])) { const [x, y] = pos(ev); this.g.stiftZieh(x, y); }
+    });
+    const auf = e => { if (e.pointerId !== this.pid) return; this.pid = null; this.g && this.g.stiftAuf(); };
+    cv.addEventListener('pointerup', auf); cv.addEventListener('pointercancel', auf);
+    cv.addEventListener('contextmenu', e => e.preventDefault());
+    $('frame').addEventListener('touchmove', e => e.preventDefault(), { passive: false });
+  }
+  verbinde(g) {
+    if (this.g) this.g.dr.r = null;
+    this.g = g; g.dr.r = this.papier; g.dr.weich = this.grafik !== 'niedrig'; this.papier.neu(g.dr);
+    $('log').innerHTML = ''; this.punkteAlt = null;
+    const on = (k, f) => g.on(k, a => { if (this.g === g) f(a); });
+    on('state', () => this.alles());
+    on('sync', () => { this.papier.neu(g.dr); this.alles(); });
+    on('turn', () => {
+      $('result').classList.add('hidden');
+      const c = g.cur, r = Math.floor(c.t / g.n) + 1;
+      if (c.t % g.n === 0 || !this.schonRunde || this.schonRunde !== r) { this.eintrag('sys', `Runde ${r} von ${g.st.cfg.runden}`); this.schonRunde = r; }
+      this.eintrag('sys', g.me === c.p ? 'Du bist dran mit Malen! ✏️' : `${g.names[c.p]} malt jetzt.`);
+      if (g.me === c.p) { Ton.dran(); this.werkzeug = 'pen'; }
+      this.alles();
+    });
+    on('picked', () => this.alles());
+    on('pat', () => this.wort());
+    on('go', () => { this.alles(); if (g.me !== g.cur.p && !matchMedia('(pointer:coarse)').matches) $('gin').focus(); });
+    on('hint', i => { this.wort(i); });
+    on('ink', () => this.tinte());
+    on('mine', t => this.eintrag('mine', 'Du: ' + t));
+    on('no', d => this.eintrag('', null, d.s, d.g));
+    on('near', () => { this.eintrag('near', `„${sauber(g.myLast || '')}“ ist fast richtig! 🔥`); toast('Fast! 🔥', 'near'); Ton.fast(); });
+    on('ok', s => {
+      if (s === g.me) { toast('Richtig! ✅', 'ok'); Ton.richtig(); this.eintrag('ok', 'Du hast es! ✅'); }
+      else { this.eintrag('ok', `${g.names[s]} hat's! ✅`); Ton.andere(); if (g.me === g.cur.p) toast(`${g.names[s]} hat's! ✅`, 'ok'); }
+      const chip = $('players').children[s];
+      if (chip) { const r = chip.getBoundingClientRect(); Fx.funken(r.left + r.width / 2, r.top + r.height / 2, s === g.me ? 40 : 16); }
+      this.alles();
+    });
+    on('rep', s => this.eintrag('rep', `🚩 ${g.names[s]} meldet: Buchstaben gemalt`));
+    on('end', () => { this.alles(); this.ergebnis(); Ton.ende(); });
+    on('rev', () => { this.ergebnisWort(); this.wort(); });
+    on('final', () => this.siegerehrung());
+    on('left', s => { this.eintrag('sys', `${g.names[s]} hat das Spiel verlassen.`); this.alles(); });
+    on('sys', t => this.eintrag('sys', t));
+    $('final').classList.add('hidden');
+    this.alles();
+  }
+  layout() {
+    const vv = window.visualViewport, vh = vv ? Math.min(innerHeight, vv.height) : innerHeight, vw = innerWidth;
+    document.documentElement.style.setProperty('--vh', vh + 'px');
+    if (vv && vv.offsetTop) window.scrollTo(0, 0);
+    const land = vw > vh * 1.05 && vw >= 600;
+    document.body.classList.toggle('land', land);
+    const side = Math.round(clamp(vw * 0.28, 290, 360));
+    document.documentElement.style.setProperty('--side', side + 'px');
+    const topH = $('top').offsetHeight, ink = 32, pad = 10;
+    let w, h;
+    const maler = this.g && this.g.cur && this.g.me === this.g.cur.p && this.g.phase !== 'final';
+    if (land) { w = vw - side - pad * 3; h = vh - topH - pad - ink; }
+    else {
+      w = vw - pad * 2;
+      const guessH = maler ? 0 : 56, playersH = 56, rest = maler ? 160 + 70 : 150;
+      h = vh - topH - pad - ink - guessH - playersH - rest;
+    }
+    h = Math.max(120, h);
+    if (w / h > 4 / 3) w = h * 4 / 3; else h = w * 3 / 4;
+    w = Math.floor(w); h = Math.floor(h);
+    const f = $('frame'); f.style.width = w + 'px'; f.style.height = h + 'px';
+    const dpr = Math.min(window.devicePixelRatio || 1, { niedrig: 1, mittel: 1.5, hoch: 2 }[this.grafik]);
+    this.cv.width = Math.round(w * dpr); this.cv.height = Math.round(h * dpr);
+    this.papier.dirty = true;
+    $('inkTrack').style.width = Math.max(80, Math.min(220, w - 180)) + 'px';
+    Fx.cv && Fx.groesse();
+    this.wort();
+  }
+  bild(t) {
+    requestAnimationFrame(x => this.bild(x));
+    if (this.panik || !this.g) return;
+    this.g.dr.takt(performance.now());
+    if (this.papier.dirty) {
+      this.papier.dirty = false;
+      const c = this.ctx; c.imageSmoothingEnabled = true; c.imageSmoothingQuality = 'high';
+      c.drawImage(this.papier.cv, 0, 0, this.cv.width, this.cv.height);
+    }
+  }
+  // ---------- alles neu zeichnen ----------
+  alles() {
+    const g = this.g; if (!g) return;
+    const c = g.cur, ph = g.phase, maler = c && g.me === c.p;
+    $('round').textContent = `Runde ${Math.min(g.st.cfg.runden, Math.floor(((c ? c.t : g.st.t)) / g.n) + 1)}/${g.st.cfg.runden}`;
+    // Rater oder Maler?
+    const zeigeTools = maler && (ph === 'choose' || ph === 'draw');
+    $('tools').classList.toggle('hidden', !zeigeTools);
+    $('tools').classList.toggle('off', ph !== 'draw');
+    $('guess').classList.toggle('hidden', !!zeigeTools);
+    $('frame').classList.toggle('malen', g.darfMalen());
+    const kann = g.darfRaten();
+    $('gin').disabled = !kann; $('gbtn').disabled = !kann;
+    $('gin').placeholder = ph === 'draw' && c && c.ok.includes(g.me) ? 'Richtig geraten! ✅' : maler ? 'Du malst gerade' : ph === 'draw' ? 'Was wird gemalt?' : 'Gleich geht es los …';
+    $('bReport').classList.toggle('hidden', !!maler || ph !== 'draw');
+    $('bReport').disabled = !!(c && c.reps.includes(g.me));
+    // Wortwahl
+    const ch = $('choose');
+    if (ph === 'choose' && maler && g.sec && !g.sec.word) {
+      if (ch.classList.contains('hidden')) {
+        const cards = $('chooseCards'); cards.innerHTML = '';
+        g.sec.choices.forEach((w, i) => {
+          const b = el('button', 'wcard d' + w.d); b.style.animationDelay = (i * 0.08) + 's';
+          b.appendChild(el('small', '', ['leicht', 'mittel', 'schwer'][w.d])); b.appendChild(document.createTextNode(w.w));
+          b.onclick = () => g.waehle(i); cards.appendChild(b);
+        });
+        ch.classList.remove('hidden');
+      }
+    } else ch.classList.add('hidden');
+    // Text auf dem Bild
+    const m = $('stageMsg'); m.innerHTML = '';
+    if (ph === 'wait') m.append(el('div', 'big', '✏️'), el('div', '', 'Gleich geht es los …'));
+    else if (ph === 'choose' && !maler) m.append(el('div', 'big', '🤔'), el('div', '', `${g.names[c.p]} sucht ein Wort aus …`));
+    else if (ph === 'choose' && maler && g.sec && g.sec.word) m.append(el('div', '', 'Los geht’s …'));
+    m.classList.toggle('hidden', !m.childNodes.length);
+    this.spieler(); this.wort(); this.tinte(); this.werkzeugeZeigen();
+    if (this.letztMaler !== maler) { this.letztMaler = maler; this.layout(); }
+  }
+  spieler() {
+    const g = this.g, c = g.cur, box = $('players');
+    const rang = rangliste(g.st.sc);
+    if (box.children.length !== g.n) { box.innerHTML = ''; for (let i = 0; i < g.n; i++) box.appendChild(el('div', 'pl')); }
+    for (let i = 0; i < g.n; i++) {
+      const d = box.children[i];
+      const paint = c && c.p === i && g.phase !== 'final' && g.phase !== 'wait', got = c && c.ok.includes(i) && g.phase !== 'final';
+      d.className = 'pl' + (paint ? ' paint' : '') + (got ? ' got' : '') + (g.weg(i) ? ' gone' : '') + (i === g.me ? ' me' : '');
+      d.innerHTML = '';
+      const av = el('div', 'av', (g.names[i] || '?').slice(0, 1).toUpperCase()); av.style.background = SPIELER_FARBEN[i];
+      const nm = el('div', 'nm', g.names[i]); nm.appendChild(el('small', '', g.weg(i) ? 'weg' : `Platz ${rang.indexOf(i) + 1}` + (i === g.me ? ' · du' : '')));
+      d.append(av, nm, el('div', 'sc', String(g.st.sc[i])));
+      if (paint) d.appendChild(el('div', 'bd', '✏️')); else if (got) d.appendChild(el('div', 'bd', '✅')); else if (g.weg(i)) d.appendChild(el('div', 'bd', '💤'));
+      d.title = g.names[i];
+    }
+  }
+  wort(neuI) {
+    const g = this.g; if (!g) return;
+    const c = g.cur, box = $('wordIn'), lbl = $('wordLbl'); box.innerHTML = ''; lbl.textContent = '';
+    const msg = t => box.appendChild(el('div', 'msg', t));
+    if (!c || g.phase === 'wait') { msg('Skizzo'); return; }
+    if (g.phase === 'final') { msg('Spiel vorbei'); return; }
+    const maler = g.me === c.p;
+    let text = null, mask = null, cls = '';
+    if (g.phase === 'result' && c.word) { text = c.word; cls = 'rv'; lbl.textContent = 'Das Wort war'; }
+    else if (maler && g.sec && g.sec.word) { text = g.sec.word; lbl.textContent = 'Dein Wort'; }
+    else if (g.myOk && g.phase === 'draw') { text = g.myOk; lbl.textContent = 'Richtig geraten ✅'; }
+    else if (c.pat) { mask = c.pat; lbl.textContent = `${Array.from(c.pat).filter(x => x === '_').length} Buchstaben`; }
+    if (text === null && mask === null) { msg(g.phase === 'choose' ? (maler ? 'Wähle dein Wort!' : `${g.names[c.p]} wählt …`) : ''); return; }
+    const zeichen = Array.from(text !== null ? text : mask);
+    zeichen.forEach((ch, i) => {
+      const sp = ch === ' ' || ch === '-';
+      let z = text !== null ? ch : (c.hints[i] !== undefined ? c.hints[i] : ' ');
+      const s = el('span', 'l' + (sp ? ' sp' : '') + (cls ? ' ' + cls : '') + (text === null && c.hints[i] !== undefined ? ' h' : ''), sp ? ch : gross(z));
+      if (cls) s.style.animationDelay = (i * 0.05) + 's';
+      if (text === null && c.hints[i] !== undefined && neuI !== i) s.style.animation = 'none';
+      box.appendChild(s);
+    });
+    // Schriftgröße an den Platz anpassen
+    const platz = $('word').clientWidth || 200;
+    const fs = clamp(Math.floor(platz / (zeichen.length * 1.05 + 1)), 11, 26);
+    box.style.setProperty('--wf', fs + 'px');
+  }
+  tinte() {
+    const g = this.g, c = g && g.cur;
+    const used = !c ? 0 : (g.me === c.p ? g.dr.tinte() : c.ink);
+    const rest = Math.round((1 - used) * 100);
+    $('inkFill').style.width = rest + '%';
+    $('inkbar').classList.toggle('leer', rest <= 0);
+    const maler = c && g.me === c.p && g.phase === 'draw';
+    $('inkTxt').textContent = rest <= 0 ? 'leer – kein Tinten-Bonus' : maler ? `${rest} % · Bonus jetzt +${rund5(rest)}` : `${rest} %`;
+  }
+  werkzeugeZeigen() {
+    $('toolRow').querySelectorAll('.tb').forEach(b => {
+      let on = false;
+      if (b.dataset.z !== undefined) on = this.werkzeug !== 'fill' && +b.dataset.z === this.groesse;
+      else if (b.dataset.t) on = this.werkzeug === b.dataset.t;
+      b.classList.toggle('on', on);
+    });
+    $('colors').querySelectorAll('.col').forEach((b, i) => b.classList.toggle('on', i === this.farbe && this.werkzeug !== 'erase'));
+  }
+  uhr() {
+    const g = this.g, c = g && g.cur, t = $('timer');
+    if (!c || !(g.phase === 'choose' || g.phase === 'draw')) { $('tnum').textContent = '–'; $('tring').style.strokeDashoffset = 0; t.classList.remove('low'); return; }
+    const left = Math.max(0, c.dl - Date.now()), sek = Math.ceil(left / 1000);
+    const total = (g.phase === 'draw' ? g.st.cfg.zeit : g.st.cfg.wahl) * 1000;
+    $('tnum').textContent = sek;
+    $('tring').style.strokeDashoffset = 119.4 * (1 - left / total);
+    const low = g.phase === 'draw' && sek <= 10;
+    t.classList.toggle('low', low);
+    if (g.phase === 'choose') $('chooseBar').firstChild.style.width = (100 * left / total) + '%';
+    if (sek !== this.letzteSek) {
+      this.letzteSek = sek;
+      if (g.phase === 'draw' && sek === 10) Ton.knapp();
+      else if (g.phase === 'draw' && sek <= 5 && sek > 0) Ton.tick();
+    }
+  }
+  eintrag(art, text, s, g) {
+    const log = $('log'), e = el('div', 'e' + (art ? ' ' + art : ''));
+    if (text !== null) e.textContent = text;
+    else { const b = el('b', '', this.g.names[s] + ': '); b.style.color = SPIELER_FARBEN[s]; e.append(b, document.createTextNode(g)); }
+    log.appendChild(e);
+    while (log.children.length > 80) log.firstChild.remove();
+    log.scrollTop = log.scrollHeight;
+  }
+  raten() {
+    const i = $('gin'), v = i.value;
+    if (this.g && this.g.rate(v)) i.value = '';
+  }
+  async meldenFragen() {
+    const ok = await dialog('Wirklich melden?', 'Melde nur, wenn der Maler Buchstaben, Zahlen oder Wörter malt. Melden es 2 Rater, endet der Zug ohne Punkte für den Maler.', [{ t: 'Abbrechen', v: false, cls: 'grey' }, { t: '🚩 Melden', v: true }]);
+    if (ok && this.g) this.g.melde(); this.alles();
+  }
+  async loeschenFragen() {
+    if (!this.g || !this.g.darfMalen()) return;
+    const ok = await dialog('Alles löschen?', 'Das ganze Bild wird weggewischt. Die Tinte bekommst du zurück.', [{ t: 'Nein', v: false, cls: 'grey' }, { t: 'Ja, löschen', v: true }]);
+    if (ok) this.g.allesWeg();
+  }
+  // ---------- Zug-Übersicht ----------
+  ergebnis() {
+    const g = this.g, c = g.cur, box = $('result');
+    box.classList.remove('hidden'); $('choose').classList.add('hidden');
+    const why = { all: 'Alle haben es erraten! 🎉', time: 'Die Zeit ist um! ⏰', report: '🚩 Gemeldet: Buchstaben gemalt – keine Punkte für den Maler', gone: `${g.names[c.p]} ist nicht mehr da.`, stuck: `${g.names[c.p]} hat sich nicht gemeldet.` }[c.why] || '';
+    $('resWhy').textContent = why;
+    this.ergebnisWort();
+    const list = $('resList'); list.innerHTML = '';
+    const add = c.add || [];
+    const order = rangliste(add);
+    order.forEach((s, i) => {
+      const r = el('div'); r.style.animationDelay = (0.3 + i * 0.12) + 's';
+      let name = g.names[s] + (s === c.p ? ' ✏️' : '');
+      if (s === c.p && c.bonus) name += ` (Tinten-Bonus +${c.bonus})`;
+      const b = el('b', add[s] ? '' : 'z', add[s] ? '+' + add[s] : '±0');
+      r.append(el('span', '', name), b); list.appendChild(r);
+    });
+    // "+120" über den Spielerkarten
+    const box2 = $('players');
+    add.forEach((v, s) => { if (v > 0 && box2.children[s]) { const p = el('div', 'plus', '+' + v); p.style.animationDelay = (0.2 + s * 0.1) + 's'; box2.children[s].appendChild(p); } });
+    const best = Math.max(0, ...add.filter((v, s) => s !== c.p));
+    if (add[g.me] >= 200 || best >= 250) Fx.konfetti(40);
+  }
+  ergebnisWort() {
+    const g = this.g, c = g.cur, w = $('resWord'); if (!c) return;
+    w.innerHTML = '';
+    const text = c.word || (g.me === c.p && g.sec && g.sec.word) || null;
+    if (!text) { w.appendChild(el('span', '', '…')); return; }
+    Array.from(text).forEach((ch, i) => { const s = el('span', '', ch === ' ' ? ' ' : gross(ch)); s.style.animationDelay = (i * 0.06) + 's'; w.appendChild(s); });
+  }
+  // ---------- Siegerehrung ----------
+  siegerehrung() {
+    const g = this.g, f = $('final'), pod = $('podium'), sc = g.st.sc;
+    $('dlg').classList.add('hidden');            // offene Fenster dürfen das Podest nicht verdecken
+    const rank = (g.rank && g.rank.length === g.n) ? g.rank : rangliste(sc);
+    pod.innerHTML = ''; $('fourth').textContent = '';
+    const platz = s => 1 + rank.filter(x => sc[x] > sc[s]).length;    // gleiche Punkte = gleicher Platz
+    [1, 0, 2].forEach(i => {
+      const s = rank[i]; if (s === undefined) return;
+      const p = platz(s), d = el('div', 'pod p' + (i + 1));
+      const av = el('div', 'av', g.names[s].slice(0, 1).toUpperCase()); av.style.background = SPIELER_FARBEN[s];
+      const blk = el('div', 'blk', ['🥇', '🥈', '🥉'][p - 1] || String(p)); blk.appendChild(el('small', '', sc[s] + ' P.'));
+      d.append(el('div', '', ''), av, el('div', 'nm', g.names[s] + (s === g.me ? ' (du)' : '')), blk); pod.appendChild(d);
+    });
+    if (rank[3] !== undefined) $('fourth').textContent = `${platz(rank[3])}. Platz: ${g.names[rank[3]]}${rank[3] === g.me ? ' (du)' : ''} · ${sc[rank[3]]} P.`;
+    f.classList.remove('hidden');
+    Fx.konfetti(160); Ton.sieg();
+  }
+  // ---------- Menüs ----------
+  hilfe() {
+    const c = this.g ? this.g.st.cfg : STANDARD, d = el('div');
+    d.innerHTML = `
+      <p><b>Einer malt, die anderen raten!</b> Es gibt ${c.runden} Runden. In jeder Runde malt jeder genau einmal.</p>
+      <ul>
+        <li><b>Maler:</b> Wähle in ${c.wahl} Sekunden eins von 3 Wörtern (leicht, mittel, schwer). Dann hast du ${c.zeit} Sekunden zum Malen.</li>
+        <li><b>Verboten:</b> Buchstaben, Zahlen oder Wörter malen. Rater können das mit 🚩 melden. Melden es 2, bekommt der Maler 0 Punkte.</li>
+        <li><b>Rater:</b> Tippe deine Vermutung ein. Groß/klein, Leerzeichen und ä/ae sind egal. Falsche Vermutungen sehen alle, richtige niemand. Bei „Fast!“ fehlt nur noch ein kleines Stück – das siehst nur du.</li>
+        <li><b>Tipps:</b> Mit der Zeit werden 1–2 Buchstaben aufgedeckt.</li>
+      </ul>
+      <p><b>🖋️ Der Tinten-Tank</b> (das Besondere an Skizzo): Der Maler hat einen Tank Tinte. Dicke Striche und der Eimer verbrauchen mehr. Je mehr Tinte noch übrig ist, wenn der Erste richtig rät, desto größer der <b>Tinten-Bonus (bis +100)</b>. Ist der Tank leer, darfst du weitermalen – nur ohne Bonus. Rückgängig und Löschen geben Tinte zurück, der Radierer kostet nichts.</p>
+      <table class="pts">
+        <tr><td>Rater, sofort richtig</td><td><b>bis 300</b></td></tr>
+        <tr><td>… später</td><td>weniger, mindestens 50</td></tr>
+        <tr><td>2. / 3. richtiger Rater</td><td>85 % / 70 %</td></tr>
+        <tr><td>Maler, pro richtigem Rater</td><td><b>50</b></td></tr>
+        <tr><td>Maler, Tinten-Bonus</td><td><b>bis 100</b></td></tr>
+      </table>`;
+    dialog("So geht's", d, [{ t: 'Los geht’s!', v: true, cls: 'blue' }]);
+  }
+  menue() {
+    const d = el('div');
+    const seg = (titel, werte, aktuell, setzen) => {
+      d.appendChild(el('b', '', titel));
+      const s = el('div', 'seg');
+      werte.forEach(([v, t]) => { const b = el('button', v === aktuell() ? 'on' : '', t); b.onclick = () => { setzen(v); [...s.children].forEach(x => x.classList.toggle('on', x === b)); }; s.appendChild(b); });
+      d.appendChild(s);
+    };
+    seg('Ton', [['an', '🔊 An'], ['aus', '🔇 Aus']], () => Ton.an ? 'an' : 'aus', v => { Ton.an = v === 'an'; Merk.set('ton', v); if (Ton.an) { Ton.wecken(); Ton.andere(); } });
+    seg('Grafik', [['niedrig', 'Niedrig'], ['mittel', 'Mittel'], ['hoch', 'Hoch']], () => this.grafik, v => this.grafikSetzen(v));
+    dialog('Einstellungen', d, [{ t: 'Fertig', v: true, cls: 'blue' }]);
+  }
+  grafikSetzen(v) {
+    this.grafik = v; Merk.set('gfx', v);
+    const wenig = v === 'niedrig' || matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.body.classList.toggle('gfx-low', wenig);
+    Fx.stufe = wenig ? 0 : v === 'mittel' ? 1 : 2;
+    if (this.g) this.g.dr.weich = v !== 'niedrig';
+    this.layout();
+  }
+  panikSetzen(on) {
+    this.panik = on; Ton.pause = on;
+    document.body.classList.toggle('panic', on);
+    if (Ton.ctx) { if (on) Ton.ctx.suspend().catch(() => {}); else Ton.ctx.resume().catch(() => {}); }
+    if (on) { Fx.teile = []; Fx.g && Fx.g.clearRect(0, 0, Fx.cv.width, Fx.cv.height); }
+    else this.papier.dirty = true;
+  }
+}
+
+// ===== Fertige Bilder für die Computer-Spieler (nur Testmodus) =====
+// Koordinaten 0–1. Ein Kreis muss in y um 4/3 gestreckt werden, weil das Bild 4:3 ist.
+const K = (cx, cy, r, a0 = 0, a1 = Math.PI * 2, n = 30) => { const p = []; for (let i = 0; i <= n; i++) { const a = a0 + (a1 - a0) * i / n; p.push(cx + Math.cos(a) * r, cy + Math.sin(a) * r * 4 / 3); } return p; };
+const E = (cx, cy, rx, ry, n = 30) => { const p = []; for (let i = 0; i <= n; i++) { const a = Math.PI * 2 * i / n; p.push(cx + Math.cos(a) * rx, cy + Math.sin(a) * ry); } return p; };
+const L = (...xy) => xy;
+const S = (c, z, p) => ({ c, z, p });
+const F = (x, y, c) => ({ f: 1, x, y, c });
+const BILDER = {
+  Sonne: () => [S(5, 1, K(.5, .45, .13)), F(.5, .45, 5), ...Array.from({ length: 8 }, (_, i) => { const a = i * Math.PI / 4; return S(4, 1, L(.5 + Math.cos(a) * .17, .45 + Math.sin(a) * .227, .5 + Math.cos(a) * .25, .45 + Math.sin(a) * .333)); })],
+  Haus: () => [S(0, 1, L(.3, .45, .7, .45, .7, .82, .3, .82, .3, .45)), S(3, 1, L(.26, .46, .5, .2, .74, .46)), S(0, 1, L(.45, .82, .45, .65, .55, .65, .55, .82)), S(0, 1, L(.35, .52, .42, .52, .42, .6, .35, .6, .35, .52)), F(.6, .7, 5), S(11, 2, L(.1, .84, .9, .84))],
+  Baum: () => [S(11, 1, L(.46, .85, .46, .55, .54, .55, .54, .85, .46, .85)), F(.5, .7, 11), S(6, 1, K(.5, .38, .18)), F(.5, .38, 6), S(6, 2, L(.15, .86, .85, .86))],
+  Fisch: () => [S(4, 1, E(.47, .5, .22, .17)), S(4, 1, L(.69, .5, .85, .36, .85, .64, .69, .5)), F(.45, .5, 4), S(0, 1, K(.34, .45, .015)), S(7, 0, K(.22, .3, .02)), S(7, 0, K(.18, .22, .015))],
+  Blume: () => [S(6, 2, L(.5, .45, .5, .88)), S(6, 1, L(.5, .7, .62, .62)), ...Array.from({ length: 6 }, (_, i) => { const a = i * Math.PI / 3; return S(10, 1, K(.5 + Math.cos(a) * .09, .38 + Math.sin(a) * .12, .055)); }), S(5, 1, K(.5, .38, .05)), F(.5, .38, 5)],
+  Auto: () => [S(3, 1, L(.15, .65, .15, .52, .3, .52, .38, .38, .62, .38, .72, .52, .85, .52, .85, .65, .15, .65)), F(.5, .58, 3), S(0, 2, K(.3, .67, .06)), S(0, 2, K(.7, .67, .06)), S(7, 1, L(.42, .42, .5, .42, .5, .5, .4, .5, .42, .42))],
+  Stern: () => { const p = []; for (let i = 0; i <= 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? .1 : .25; p.push(.5 + Math.cos(a) * r, .52 + Math.sin(a) * r * 4 / 3); } return [S(5, 1, p), F(.5, .52, 5)]; },
+  Mond: () => [S(0, 1, K(.5, .5, .22, Math.PI * .35, Math.PI * 1.65)), S(0, 1, K(.6, .5, .16, Math.PI * .6, Math.PI * 1.4)), S(5, 0, K(.78, .25, .02)), S(5, 0, K(.2, .2, .015))],
+  Herz: () => { const p = []; for (let i = 0; i <= 40; i++) { const t = i / 40 * Math.PI * 2; p.push(.5 + 16 * Math.pow(Math.sin(t), 3) * .014, .47 - (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * .018); } return [S(3, 1, p), F(.5, .5, 3)]; },
+  Apfel: () => [S(3, 1, K(.5, .55, .17)), F(.5, .55, 3), S(11, 2, L(.5, .34, .52, .24)), S(6, 1, L(.52, .3, .6, .24, .66, .28, .58, .33, .52, .3)), F(.59, .28, 6)],
+  Boot: () => [S(11, 1, L(.22, .62, .78, .62, .68, .76, .32, .76, .22, .62)), F(.5, .69, 11), S(0, 1, L(.5, .62, .5, .2)), S(3, 1, L(.5, .22, .72, .55, .5, .55)), F(.56, .48, 3), S(8, 1, L(.1, .82, .2, .79, .3, .82, .4, .79, .5, .82, .6, .79, .7, .82, .8, .79, .9, .82))],
+  Pilz: () => [S(3, 1, K(.5, .5, .25, Math.PI, Math.PI * 2).concat([.75, .5, .25, .5])), F(.5, .4, 3), S(2, 2, K(.42, .38, .02)), S(2, 2, K(.58, .42, .025)), S(0, 1, L(.43, .5, .43, .78, .57, .78, .57, .5))],
+  Schneemann: () => [S(0, 1, K(.5, .72, .15)), S(0, 1, K(.5, .43, .1)), S(0, 1, K(.5, .23, .07)), S(0, 2, K(.47, .21, .005)), S(0, 2, K(.53, .21, .005)), S(4, 1, L(.5, .24, .58, .25, .5, .26)), S(11, 1, L(.4, .43, .25, .33)), S(11, 1, L(.6, .43, .75, .33))],
+  Brille: () => [S(0, 2, K(.35, .5, .1)), S(0, 2, K(.65, .5, .1)), S(0, 2, L(.45, .48, .5, .45, .55, .48)), S(0, 1, L(.25, .48, .12, .4)), S(0, 1, L(.75, .48, .88, .4))],
+  Tasse: () => [S(8, 1, L(.33, .4, .33, .75, .62, .75, .62, .4)), F(.47, .6, 8), S(8, 1, K(.65, .57, .07, -Math.PI / 2, Math.PI / 2)), S(1, 0, L(.4, .35, .42, .28, .4, .22)), S(1, 0, L(.5, .35, .52, .28, .5, .2))],
+  Regenschirm: () => [S(9, 1, K(.5, .45, .3, Math.PI, Math.PI * 2).concat([.8, .45, .2, .45])), F(.5, .35, 9), S(0, 1, L(.5, .45, .5, .78, .47, .82, .43, .78))],
+  Wolke: () => [S(8, 1, K(.35, .5, .1, Math.PI * .5, Math.PI * 1.5)), S(8, 1, K(.47, .4, .12, Math.PI, Math.PI * 1.9)), S(8, 1, K(.63, .45, .1, Math.PI * 1.3, Math.PI * 2.4)), S(8, 1, L(.35, .633, .67, .633)), S(7, 0, L(.4, .7, .38, .78)), S(7, 0, L(.5, .7, .48, .78)), S(7, 0, L(.6, .7, .58, .78))],
+  Eis: () => [S(11, 1, L(.4, .5, .5, .88, .6, .5, .4, .5)), F(.5, .6, 11), S(10, 1, K(.5, .42, .1)), F(.5, .42, 10), S(3, 2, K(.5, .25, .015))],
+  Luftballon: () => [S(3, 1, E(.5, .35, .13, .2)), F(.5, .35, 3), S(0, 0, L(.5, .55, .47, .65, .53, .75, .49, .88))],
+  Schlange: () => { const p = []; for (let i = 0; i <= 40; i++) { const x = .12 + i / 40 * .72; p.push(x, .55 + Math.sin(i / 40 * Math.PI * 3) * .12); } return [S(6, 2, p), S(0, 2, K(.84, .55, .005)), S(3, 0, L(.86, .55, .92, .53, .9, .56, .92, .58))]; }
+};
+
+// ===== Computer-Spieler (Testmodus) =====
+class Bot {
+  constructor(g, bus) {
+    this.g = g; this.bus = bus; this.tm = []; this.tempo = g.st.cfg.zeit / 80;
+    g.on('turn', () => this.aufZug());
+    g.on('go', () => this.aufLos());
+    g.on('end', () => this.stop());
+    g.on('final', () => this.stop());
+    g.on('sync', () => { if (g.phase === 'draw' && g.me !== g.cur.p) this.raten(); });
+  }
+  spaeter(f, ms) { this.tm.push(setTimeout(() => { if (!this.g.tot) f(); }, ms)); }
+  stop() { this.tm.forEach(clearTimeout); this.tm = []; }
+  aufZug() {
+    this.stop(); const g = this.g; this.tempo = g.st.cfg.zeit / 80;
+    if (g.me !== g.cur.p) return;
+    this.spaeter(() => {
+      const benutzt = new Set(g.st.used.map(norm));
+      const frei = Object.keys(BILDER).filter(w => !benutzt.has(norm(w)));
+      if (frei.length) { this.bild = zufall(frei); g.nimmWort(this.bild); }
+      else { this.bild = null; g.waehle(0); }
+    }, Math.min(g.st.cfg.wahl * 600, 1200 + Math.random() * 2500));
+  }
+  aufLos() { const g = this.g; if (g.me === g.cur.p) this.malen(); else this.raten(); }
+  malen() {
+    const g = this.g, teile = this.bild ? BILDER[this.bild]() : [S(0, 1, K(.5, .5, .2))];
+    let t = 600 * this.tempo;
+    const schritt = Math.max(8, 28 * this.tempo);
+    for (const o of teile) {
+      if (o.f) { this.spaeter(() => g.eimer(o.x, o.y, o.c), t); t += 400 * this.tempo; continue; }
+      const p = o.p;
+      this.spaeter(() => g.stiftAb(p[0], p[1], o.c, o.z), t);
+      // Zwischenpunkte, damit es wie echtes Malen aussieht
+      for (let i = 2; i < p.length; i += 2) {
+        const x0 = p[i - 2], y0 = p[i - 1], x1 = p[i], y1 = p[i + 1], n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) / 0.02));
+        for (let k = 1; k <= n; k++) { const x = x0 + (x1 - x0) * k / n, y = y0 + (y1 - y0) * k / n; t += schritt; this.spaeter(() => g.stiftZieh(x, y), t); }
+      }
+      t += schritt; this.spaeter(() => g.stiftAuf(), t);
+      t += (250 + Math.random() * 400) * this.tempo;
+    }
+  }
+  raten() {
+    const g = this.g, gesamt = g.st.cfg.zeit * 1000;
+    const versuch = () => {
+      if (!g.darfRaten()) return;
+      const c = g.cur, frac = 1 - (c.dl - Date.now()) / gesamt;
+      const w = this.bus && this.bus.spicken(c.t);   // nur im Testmodus: der Computer "erkennt" das Bild
+      let tipp;
+      if (w && Math.random() < 0.06 + 0.5 * frac * frac) tipp = w;
+      else if (w && Math.random() < 0.1) tipp = w.slice(0, -1) + (w.slice(-1) === 'e' ? 'a' : 'e');   // Tippfehler → "Fast!"
+      else {
+        const pat = c.pat || '';
+        const passend = WOERTER.filter(x => x.w.length === pat.length && Object.keys(c.hints).every(i => x.w[i] === c.hints[i]));
+        tipp = (passend.length ? zufall(passend) : zufall(WOERTER)).w;
+      }
+      g.rate(Math.random() < 0.3 ? tipp.toLowerCase() : tipp);
+      this.spaeter(versuch, (2500 + Math.random() * 4500) * this.tempo);
+    };
+    this.spaeter(versuch, (2500 + Math.random() * 4000) * this.tempo);
+  }
+}
+
+// ===== Testmodus: 4 Spieler in einer Seite, Nachrichten mit kleiner Verzögerung =====
+class TestBus {
+  constructor() {
+    this.games = []; this.zeit = {}; this.stats = { pakete: 0, bytes: 0, max: 0, proZug: {} };
+    this.verstoesse = []; this.gespeichert = null; this.ende = null;
+  }
+  netz(seat) {
+    return {
+      send: (data, to) => this.schicke(seat, data, to),
+      save: st => { this.gespeichert = st; Merk.set('test', JSON.stringify(st)); },
+      end: (ranking, scores) => { this.ende = { ranking, scores }; }
+    };
+  }
+  schicke(von, data, to) {
+    const json = JSON.stringify(data), g = this.games[von];
+    const s = this.stats; s.pakete++; s.bytes += json.length; s.max = Math.max(s.max, json.length);
+    const t = g && g.cur ? g.cur.t : -1; s.proZug[t] = (s.proZug[t] || 0) + json.length;
+    const ziele = to === 'all' ? this.games.map((_, i) => i).filter(i => i !== von) : [to];
+    for (const z of ziele) {
+      const ziel = this.games[z]; if (!ziel) continue;
+      // Prüfung: Schickt der Maler das geheime Wort vor dem Aufdecken an einen Rater?
+      if (g && g.sec && g.sec.word && data.k !== 'rev' && json.toLowerCase().includes(g.sec.word.toLowerCase()))
+        this.verstoesse.push({ von, an: z, k: data.k, wort: g.sec.word });
+      const key = von + '>' + z, wann = Math.max(Date.now() + 30 + Math.random() * 90, (this.zeit[key] || 0) + 1);
+      this.zeit[key] = wann;
+      setTimeout(() => { const zz = this.games[z]; if (zz && !zz.tot) zz.empfang(von, JSON.parse(json)); }, wann - Date.now());
+    }
+  }
+  spicken(t) { for (const g of this.games) if (g && g.cur && g.cur.t === t && g.me === g.cur.p && g.sec) return g.sec.word; return null; }
+}
+
+let ansicht = null, spiel = null;
+function namen(n) {
+  const a = Array.isArray(n) ? n.slice(0, 4) : [];
+  while (a.length < 2) a.push('Spieler ' + (a.length + 1));
+  return a.map((x, i) => (typeof x === 'string' && x.trim() ? x.trim() : 'Spieler ' + (i + 1)).slice(0, 16));
+}
+function bootWeg() { $('boot').classList.add('hidden'); }
+
+function testStart() {
+  const bus = new TestBus();
+  const hash = new URLSearchParams(location.hash.slice(1));
+  const set = {}; ['zeit', 'runden', 'wahl', 'tipps', 'thema', 'stufe'].forEach(k => { if (hash.has(k)) set[k] = isNaN(+hash.get(k)) ? hash.get(k) : +hash.get(k); });
+  let alt = null; try { alt = JSON.parse(Merk.get('test', 'null')); } catch (e) { }
+  if (alt && alt.fin) alt = null;
+  const names = ['Du', 'Robo-Mia', 'Robo-Ben', 'Robo-Lea'], host = 1;
+  const mach = s => {
+    const g = new Spiel({ seat: s, names, host, net: bus.netz(s), settings: set });
+    bus.games[s] = g;
+    if (s > 0 || hash.has('auto')) new Bot(g, bus);
+    return g;
+  };
+  for (let s = 0; s < 4; s++) mach(s);
+  spiel = bus.games[0]; ansicht.verbinde(spiel);
+  $('testbar').classList.remove('hidden');
+  $('bTestNeu').onclick = () => { Merk.set('test', 'null'); bus.games.forEach(g => g.beenden()); testStart(); };
+  $('finalBtns').innerHTML = '';
+  const nb = el('button', 'btn blue', 'Neues Testspiel'); nb.onclick = () => $('bTestNeu').onclick(); $('finalBtns').appendChild(nb);
+  bootWeg();
+  bus.games.forEach(g => g.start(alt));
+  // Werkzeuge zum Testen (nur im Testmodus vorhanden)
+  window.__skizzo = {
+    bus, ansicht,
+    neuLaden(s) {                                 // ein Gerät "neu laden": vergisst alles bis auf den gespeicherten Stand
+      const old = bus.games[s]; old.beenden();
+      const host = old.host, g = mach(s); g.host = host;
+      if (s === 0) { spiel = g; ansicht.verbinde(g); }
+      g.start(bus.gespeichert);
+      return g;
+    },
+    verlassen(s) { bus.games[s].beenden(); bus.games[s] = null; bus.games.forEach(g => g && g.verlassen(s)); },
+    panik(on) { ansicht.panikSetzen(on); }
+  };
+  if (Merk.get('hilfe', '') !== 'ja') { Merk.set('hilfe', 'ja'); ansicht.hilfe(); }
+}
+
+function plyonStart(m) {
+  if (spiel) spiel.beenden();
+  const names = namen(m.names), seat = Number.isInteger(m.seat) && m.seat >= 0 && m.seat < names.length ? m.seat : 0;
+  const host = Number.isInteger(m.host) && m.host >= 0 && m.host < names.length ? m.host : 0;
+  spiel = new Spiel({ seat, names, host, net: new PlyonNetz(), settings: m.settings });
+  if (/(^|[#&])bot\b/.test(location.hash)) new Bot(spiel, null);   // nur für den Test mit nachgespieltem Plyon
+  ansicht.verbinde(spiel);
+  bootWeg();
+  spiel.start(m.state || null);
+  if (!spiel.st.fin && spiel.st.t === 0 && !m.state) ansicht.hilfe();
+}
+
+(function boot() {
+  Fx.init();
+  ansicht = new Ansicht();
+  addEventListener('resize', () => Fx.groesse());
+  const imRahmen = window.parent !== window;
+  if (imRahmen) {
+    addEventListener('message', e => {
+      if (e.source !== window.parent) return;
+      const m = e.data; if (!m || typeof m !== 'object') return;
+      switch (m.type) {
+        case 'plyon:mp:start': plyonStart(m); break;
+        case 'plyon:mp:msg': if (spiel) spiel.empfang(m.from, m.data); break;
+        case 'plyon:mp:left': if (spiel) spiel.verlassen(m.seat); break;
+        case 'plyon:panic': ansicht.panikSetzen(!!m.on); break;
+      }
+    });
+    parent.postMessage({ type: 'plyon:mp:ready' }, '*');
+  } else {
+    $('bootTxt').textContent = 'Kein Plyon gefunden – gleich startet der Testmodus …';
+    setTimeout(testStart, 1000);
+  }
+})();
+
+</script>
+</body>
+</html>

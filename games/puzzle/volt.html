@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VOLT</title>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #111318;
+    --panel: #181c24;
+    --border: #252c3a;
+    --yellow: #ffe040;
+    --yellow2: #cc9000;
+    --blue: #40a0ff;
+    --red: #ff4040;
+    --green: #40ff80;
+    --dim: #2a3048;
+    --text: #c8d8f0;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background: var(--bg);
+    display: flex; align-items: center; justify-content: center;
+    min-height: 100vh; overflow: hidden; user-select: none;
+    font-family: 'Share Tech Mono', monospace;
+  }
+  #wrap { position: relative; }
+  canvas { display: block; cursor: pointer; }
+
+  /* OVERLAY */
+  #overlay {
+    position: absolute; inset: 0; z-index: 20;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    background: rgba(17,19,24,0.97);
+  }
+  #overlay.hidden { display: none; }
+  .ov-title {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: 100px; color: var(--yellow);
+    letter-spacing: 10px; line-height: 1; margin-bottom: 4px;
+    text-shadow: 0 0 40px rgba(255,224,64,0.4), 0 0 80px rgba(255,224,64,0.2);
+  }
+  .ov-sub { font-size: 9px; letter-spacing: 6px; color: var(--dim); margin-bottom: 52px; text-transform: uppercase; }
+  .ov-scores { display: flex; gap: 60px; margin-bottom: 44px; }
+  .ov-stat { text-align: center; }
+  .ov-stat-lbl { font-size: 7px; letter-spacing: 4px; color: var(--dim); text-transform: uppercase; margin-bottom: 6px; }
+  .ov-stat-val { font-family: 'Black Han Sans', sans-serif; font-size: 52px; color: var(--yellow); line-height: 1; }
+  .ov-stat-val.best { color: #fff; }
+  .ov-gameover { font-size: 9px; letter-spacing: 8px; color: var(--red); margin-bottom: 28px; text-transform: uppercase; }
+  .ov-btn {
+    font-family: 'Black Han Sans', sans-serif; font-size: 20px;
+    letter-spacing: 6px; padding: 13px 50px;
+    background: transparent; border: 2px solid var(--yellow2);
+    color: var(--yellow); cursor: pointer; transition: all 0.15s;
+    margin-bottom: 14px; text-transform: uppercase;
+  }
+  .ov-btn:hover { background: rgba(255,224,64,0.12); box-shadow: 0 0 24px rgba(255,224,64,0.3); border-color: var(--yellow); }
+  .ov-hint { font-size: 8px; letter-spacing: 3px; color: var(--dim); text-transform: uppercase; }
+  .nb { font-size: 8px; letter-spacing: 4px; color: var(--yellow); margin-top: 5px; animation: nb 0.7s ease infinite alternate; }
+  @keyframes nb { from{opacity:0.3} to{opacity:1} }
+
+  #pause-screen {
+    display: none; position: absolute; inset: 0; z-index: 20;
+    background: rgba(17,19,24,0.90); backdrop-filter: blur(4px);
+    align-items: center; justify-content: center; flex-direction: column; gap: 10px;
+  }
+  #pause-screen.show { display: flex; }
+  .pause-title { font-family: 'Black Han Sans', sans-serif; font-size: 64px; color: var(--yellow); letter-spacing: 8px; text-shadow: 0 0 20px rgba(255,224,64,0.3); }
+  .pause-sub { font-size: 9px; letter-spacing: 5px; color: var(--dim); text-transform: uppercase; }
+
+  #keys-screen {
+    display: none; position: absolute; inset: 0; z-index: 20;
+    background: rgba(17,19,24,0.95); backdrop-filter: blur(4px);
+    align-items: center; justify-content: center; flex-direction: column;
+  }
+  #keys-screen.show { display: flex; }
+  .keys-title { font-family: 'Black Han Sans', sans-serif; font-size: 30px; color: var(--yellow); letter-spacing: 8px; margin-bottom: 28px; }
+  .key-row { display: flex; align-items: center; gap: 18px; margin-bottom: 12px; width: 300px; }
+  .key-badge { font-size: 10px; color: var(--bg); background: var(--yellow); padding: 4px 12px; min-width: 80px; text-align: center; letter-spacing: 2px; flex-shrink: 0; }
+  .key-desc { font-size: 11px; letter-spacing: 2px; color: var(--dim); }
+  .keys-close { font-size: 8px; letter-spacing: 3px; color: var(--dim); margin-top: 22px; text-transform: uppercase; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="c"></canvas>
+  <div id="pause-screen">
+    <div class="pause-title">PAUSE</div>
+    <div class="pause-sub">// h — weiter //</div>
+  </div>
+  <div id="keys-screen">
+    <div class="keys-title">VOLT</div>
+    <div class="key-row"><div class="key-badge">KLICK</div><div class="key-desc">Kachel drehen</div></div>
+    <div class="key-row"><div class="key-badge">H</div><div class="key-desc">Pause / Weiter</div></div>
+    <div class="key-row"><div class="key-badge">T</div><div class="key-desc">Tastenbelegung</div></div>
+    <div class="keys-close">// t drücken um zu schliessen //</div>
+  </div>
+  <div id="overlay">
+    <div class="ov-title">VOLT</div>
+    <div class="ov-sub">// drehe die leitungen · schließe den kreis //</div>
+    <div class="ov-scores" id="ov-scores" style="display:none">
+      <div class="ov-stat"><div class="ov-stat-lbl">Level</div><div class="ov-stat-val" id="ov-level">1</div></div>
+      <div class="ov-stat"><div class="ov-stat-lbl">Rekord</div><div class="ov-stat-val best" id="ov-best-val">0</div><div class="nb" id="ov-nb" style="display:none">✦ Neuer Rekord ✦</div></div>
+    </div>
+    <div class="ov-gameover" id="ov-gameover" style="display:none"></div>
+    <button class="ov-btn" onclick="startGame()">STROM AN</button>
+    <div class="ov-hint">Verbinde alle Kabel vom Generator zur Glühbirne</div>
+  </div>
+</div>
+
+<script>
+// ── CANVAS ───────────────────────────────────────────────────────────────
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+const SZ = Math.max(320, Math.min(window.innerWidth, window.innerHeight - 10, 580));
+canvas.width = canvas.height = SZ;
+document.getElementById('wrap').style.width = document.getElementById('wrap').style.height = SZ + 'px';
+
+// ── AUDIO ─────────────────────────────────────────────────────────────────
+let AC = null;
+function ac() { if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)(); return AC; }
+function beep(f, f2, d, v, type='sine', delay=0) {
+  try {
+    const a=ac(), t=a.currentTime+delay, o=a.createOscillator(), g=a.createGain();
+    o.connect(g); g.connect(a.destination); o.type=type;
+    o.frequency.setValueAtTime(f,t); if(f2) o.frequency.linearRampToValueAtTime(f2,t+d);
+    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+0.004); g.gain.linearRampToValueAtTime(0,t+d);
+    o.start(t); o.stop(t+d+0.02);
+  } catch(e) {}
+}
+const SFX = {
+  rotate()  { beep(300,400,0.06,0.08,'square'); },
+  connect() { beep(600,800,0.05,0.10,'triangle'); },
+  complete(){ [440,554,660,880].forEach((f,i)=>beep(f,f*1.1,0.12,0.14,'triangle',i*0.07)); },
+  fail()    { beep(200,100,0.3,0.14,'sawtooth'); },
+};
+
+// ── TILE SYSTEM ───────────────────────────────────────────────────────────
+// Directions: 0=N 1=E 2=S 3=W
+// Each tile has a set of connections (which sides it connects)
+// Types:
+//   'straight' : [N,S] rotated = [E,W]
+//   'elbow'    : [N,E] rotated various
+//   'tee'      : [N,E,S]
+//   'cross'    : [N,E,S,W]
+//   'dead'     : [N] (single end)
+//   'source'   : fixed, connects E
+//   'bulb'     : fixed, connects W
+
+const TILE_SHAPES = {
+  straight: [[0,2],[1,3]],           // 2 rotations
+  elbow:    [[0,1],[1,2],[2,3],[3,0]],// 4 rotations
+  tee:      [[0,1,2],[1,2,3],[2,3,0],[3,0,1]],// 4
+  cross:    [[0,1,2,3]],             // 1 (all same)
+  dead:     [[0],[1],[2],[3]],       // 4
+};
+
+// State per tile
+let state='menu', paused=false, keysOpen=false;
+let level=1, best=parseInt(localStorage.getItem('volt_best')||'0');
+let frameN=0;
+let grid=[], COLS=4, ROWS=4, CELL=0;
+let powered=new Set(); // set of tile indices that are powered
+let solved=false, solvedTimer=0;
+let clickAnim=[]; // {col,row,t}
+
+function getLevelConfig(lvl) {
+  if(lvl<=2)  return {cols:4,rows:4};
+  if(lvl<=5)  return {cols:5,rows:5};
+  if(lvl<=9)  return {cols:6,rows:6};
+  return {cols:7,rows:7};
+}
+
+function resetGame() {
+  level=1; solved=false; solvedTimer=0; frameN=0; clickAnim=[];
+}
+
+function startGame() {
+  resetGame();
+  state='playing'; paused=false; keysOpen=false;
+  document.getElementById('overlay').classList.add('hidden');
+  document.getElementById('pause-screen').classList.remove('show');
+  document.getElementById('keys-screen').classList.remove('show');
+  buildLevel();
+}
+
+// ── LEVEL BUILDER ─────────────────────────────────────────────────────────
+function buildLevel() {
+  solved=false; solvedTimer=0; clickAnim=[];
+  const cfg=getLevelConfig(level);
+  COLS=cfg.cols; ROWS=cfg.rows;
+  const PAD=36;
+  CELL=Math.floor((SZ-PAD*2)/Math.max(COLS,ROWS));
+
+  const srcRow=Math.floor(ROWS/2);
+  const bulbRow=Math.floor(ROWS/2);
+
+  // Keep regenerating until we get a verified solvable puzzle
+  let attempts=0;
+  while(attempts++<200) {
+    if(tryBuildLevel(srcRow, bulbRow)) return;
+  }
+  // Absolute fallback: L-shaped path guaranteed to work
+  buildLShapeLevel(srcRow, bulbRow);
+}
+
+function buildLShapeLevel(srcRow, bulbRow) {
+  grid=Array.from({length:ROWS},()=>Array.from({length:COLS},()=>({
+    type:'dead', rotation:Math.floor(Math.random()*4), fixed:false
+  })));
+  grid[srcRow][0]       = { type:'source', rotation:0, fixed:true };
+  grid[bulbRow][COLS-1] = { type:'bulb',   rotation:0, fixed:true };
+  const midRow = srcRow<ROWS/2 ? ROWS-1 : 0;
+  const path=[];
+  let r=srcRow;
+  while(r!==midRow){r+=srcRow<midRow?1:-1;path.push([r,1]);}
+  for(let c=2;c<COLS-1;c++) path.push([midRow,c]);
+  r=midRow;
+  while(r!==bulbRow){r+=midRow<bulbRow?1:-1;path.push([r,COLS-1]);}
+  const fullPath=[[srcRow,0],[srcRow,1],...path.slice(1),[bulbRow,COLS-1]];
+  for(let i=1;i<fullPath.length-1;i++){
+    const [fr,fc]=fullPath[i];
+    const dirs=getPathDirs(fullPath,i);
+    if(dirs.length<2) continue;
+    const type=getTileType(dirs);
+    const rot=getRotation(type,dirs);
+    if(rot===-1) continue;
+    grid[fr][fc]={ type, solRot:rot, rotation:rot, fixed:false };
+  }
+  for(let i=1;i<fullPath.length-1;i++){
+    const [fr,fc]=fullPath[i];
+    const tile=grid[fr][fc];
+    if(!tile.solRot && tile.solRot!==0) continue;
+    const shapes=TILE_SHAPES[tile.type];
+    const sol=new Set(shapes[tile.solRot%shapes.length]);
+    const bad=[];
+    for(let rot=0;rot<4;rot++){
+      const s=new Set(shapes[rot%shapes.length]);
+      if(!(sol.size===s.size&&[...sol].every(d=>s.has(d)))) bad.push(rot);
+    }
+    if(bad.length>0) tile.rotation=bad[Math.floor(Math.random()*bad.length)];
+  }
+  solved=false; updatePower();
+}
+
+function tryBuildLevel(srcRow, bulbRow) {
+  grid=Array.from({length:ROWS},()=>Array.from({length:COLS},()=>({
+    type:'straight', rotation:0, fixed:false
+  })));
+  grid[srcRow][0]       = { type:'source', rotation:0, fixed:true };
+  grid[bulbRow][COLS-1] = { type:'bulb',   rotation:0, fixed:true };
+
+  const minTurns = Math.min(2 + Math.floor(level/2), ROWS);
+  const path = generatePath(srcRow, 1, bulbRow, COLS-2, minTurns);
+  if(!path || path.length<1) return false;
+
+  const fullPath = [[srcRow,0], ...path, [bulbRow,COLS-1]];
+
+  // Validate no duplicate cells
+  const keys = fullPath.map(([r,c])=>r*100+c);
+  if(new Set(keys).size !== keys.length) return false;
+
+  const solutionTiles={};
+  for(let i=1; i<fullPath.length-1; i++){
+    const [r,c]=fullPath[i];
+    const dirs=getPathDirs(fullPath,i);
+    if(dirs.length<2) return false;
+    const type=getTileType(dirs);
+    const rot=getRotation(type,dirs);
+    if(rot===-1) return false;
+    solutionTiles[r*100+c]={ type, solRot:rot };
+  }
+
+  for(const [key,sol] of Object.entries(solutionTiles)){
+    const r=Math.floor(parseInt(key)/100), c=parseInt(key)%100;
+    grid[r][c]={ type:sol.type, solRot:sol.solRot, rotation:sol.solRot, fixed:false };
+  }
+
+  if(!isPowered(grid, ROWS, COLS)) return false;
+
+  // Fill decoy tiles — dead ends near source/bulb to prevent accidental paths
+  const pathSet=new Set(fullPath.map(([r,c])=>r*100+c));
+  for(let r=0;r<ROWS;r++) for(let c=0;c<COLS;c++){
+    if(pathSet.has(r*100+c)) continue;
+    const nearEdge=(c===0||c===1||c===COLS-1||c===COLS-2);
+    const types=nearEdge ? ['dead','dead','dead'] : ['straight','elbow','elbow','dead'];
+    const t=types[Math.floor(Math.random()*types.length)];
+    grid[r][c]={ type:t, rotation:Math.floor(Math.random()*4), fixed:false };
+  }
+
+  // Scramble path tiles to non-solution orientations
+  for(let i=1;i<fullPath.length-1;i++){
+    const [r,c]=fullPath[i];
+    const tile=grid[r][c];
+    const shapes=TILE_SHAPES[tile.type];
+    const solShape=new Set(shapes[tile.solRot%shapes.length]);
+    const badRots=[];
+    for(let rot=0;rot<4;rot++){
+      const shape=new Set(shapes[rot%shapes.length]);
+      const same=solShape.size===shape.size && [...solShape].every(d=>shape.has(d));
+      if(!same) badRots.push(rot);
+    }
+    if(badRots.length>0) tile.rotation=badRots[Math.floor(Math.random()*badRots.length)];
+  }
+
+  if(isPowered(grid, ROWS, COLS)) return false;
+
+  solved=false;
+  updatePower();
+  return true;
+}
+
+function generatePath(sr, sc, er, ec, minTurns) {
+  // Pure iterative DFS — no backtrack turn-counting bugs
+  // Run multiple attempts, keep one with enough turns
+  for(let attempt=0; attempt<40; attempt++){
+    const result = runWalk(sr, sc, er, ec);
+    if(result && countTurns(result) >= minTurns) return result;
+    if(result && attempt>30) return result; // accept any after many tries
+  }
+  return null;
+}
+
+function countTurns(path){
+  let turns=0, lastDir=-1;
+  for(let i=1;i<path.length;i++){
+    const dr=path[i][0]-path[i-1][0], dc=path[i][1]-path[i-1][1];
+    const d=dr<0?0:dr>0?2:dc>0?1:3;
+    if(lastDir!==-1&&d!==lastDir) turns++;
+    lastDir=d;
+  }
+  return turns;
+}
+
+function runWalk(sr, sc, er, ec){
+  const visited=Array.from({length:ROWS},()=>Array(COLS).fill(false));
+  const path=[[sr,sc]];
+  visited[sr][sc]=true;
+  let r=sr, c=sc;
+
+  for(let step=0; step<ROWS*COLS*4; step++){
+    if(r===er&&c===ec) return path;
+
+    const nbrs=[[r-1,c],[r+1,c],[r,c-1],[r,c+1]]
+      .filter(([nr,nc])=>nr>=0&&nr<ROWS&&nc>=0&&nc<COLS&&!visited[nr][nc]);
+
+    if(nbrs.length===0){
+      if(path.length<=1) return null;
+      visited[r][c]=false; path.pop(); [r,c]=path[path.length-1]; continue;
+    }
+
+    // Random weighted: mix of toward-goal and random exploration
+    const dist0=Math.abs(r-er)+Math.abs(c-ec);
+    const scored=nbrs.map(([nr,nc])=>({
+      nr,nc,
+      w: Math.random()<0.6 && Math.abs(nr-er)+Math.abs(nc-ec)<dist0 ? 3 : 1
+    }));
+    const total=scored.reduce((s,n)=>s+n.w,0);
+    let pick=Math.random()*total, chosen=scored[0];
+    for(const n of scored){pick-=n.w;if(pick<=0){chosen=n;break;}}
+    visited[chosen.nr][chosen.nc]=true;
+    path.push([chosen.nr,chosen.nc]);
+    r=chosen.nr; c=chosen.nc;
+  }
+  return r===er&&c===ec ? path : null;
+}
+
+
+function getPathDirs(path,i){
+  const [r,c]=path[i];
+  const dirs=[];
+  if(i>0){ const [pr,pc]=path[i-1]; if(pr<r)dirs.push(0);else if(pr>r)dirs.push(2);else if(pc<c)dirs.push(3);else dirs.push(1); }
+  if(i<path.length-1){ const [nr,nc]=path[i+1]; if(nr<r)dirs.push(0);else if(nr>r)dirs.push(2);else if(nc<c)dirs.push(3);else dirs.push(1); }
+  return [...new Set(dirs)].sort();
+}
+
+function getTileType(dirs){
+  if(dirs.length>=3) return 'tee';
+  if(dirs.length===2){
+    const s=[...dirs].sort((a,b)=>a-b);
+    if((s[0]===0&&s[1]===2)||(s[0]===1&&s[1]===3)) return 'straight';
+    return 'elbow';
+  }
+  return 'dead';
+}
+
+function getRotation(type, dirs){
+  const shapes=TILE_SHAPES[type];
+  if(!shapes) return -1;
+  for(let r=0;r<shapes.length;r++){
+    if(shapes[r].length===dirs.length&&dirs.every(d=>shapes[r].includes(d))) return r;
+  }
+  return -1;
+}
+
+// Get actual connection dirs for a tile at current rotation
+function getTileConnections(tile){
+  if(tile.type==='empty') return [];
+  if(tile.type==='source') return [1]; // connects East
+  if(tile.type==='bulb')   return [3]; // connects West
+  const shapes=TILE_SHAPES[tile.type];
+  const shape=shapes[tile.rotation%shapes.length];
+  return shape;
+}
+
+// ── POWER PROPAGATION ─────────────────────────────────────────────────────
+// Pure check — does NOT set solved, does NOT modify game state
+function isPowered(g, rows, cols) {
+  const seen=new Set();
+  const srcRow=Math.floor(rows/2);
+  const q=[[srcRow,0]];
+  seen.add(srcRow*cols+0);
+  const opp=[2,3,0,1];
+  while(q.length){
+    const [r,c]=q.shift();
+    for(const d of getTileConnections(g[r][c])){
+      const nr=r+(d===0?-1:d===2?1:0);
+      const nc=c+(d===1?1:d===3?-1:0);
+      if(nr<0||nr>=rows||nc<0||nc>=cols) continue;
+      const k=nr*cols+nc;
+      if(seen.has(k)) continue;
+      if(getTileConnections(g[nr][nc]).includes(opp[d])){ seen.add(k); q.push([nr,nc]); }
+    }
+  }
+  return seen.has(Math.floor(rows/2)*cols+(cols-1));
+}
+
+function updatePower(){
+  powered=new Set();
+  const srcRow=Math.floor(ROWS/2);
+  // BFS from source
+  const queue=[[srcRow,0]];
+  const key=(r,c)=>r*COLS+c;
+  powered.add(key(srcRow,0));
+
+  const opposite=[2,3,0,1];
+  while(queue.length){
+    const [r,c]=queue.shift();
+    const conns=getTileConnections(grid[r][c]);
+    for(const d of conns){
+      const nr=r+(d===0?-1:d===2?1:0);
+      const nc=c+(d===1?1:d===3?-1:0);
+      if(nr<0||nr>=ROWS||nc<0||nc>=COLS) continue;
+      if(powered.has(key(nr,nc))) continue;
+      const neighbor=grid[nr][nc];
+      const nConns=getTileConnections(neighbor);
+      if(nConns.includes(opposite[d])){
+        powered.add(key(nr,nc));
+        queue.push([nr,nc]);
+      }
+    }
+  }
+
+  const bulbRow=Math.floor(ROWS/2);
+  const bulbKey=key(bulbRow,COLS-1);
+  if(!solved && powered.has(bulbKey)){
+    solved=true; solvedTimer=90;
+    SFX.complete();
+    if(level>best){best=level;localStorage.setItem('volt_best',best);}
+  }
+}
+
+// ── CLICK ─────────────────────────────────────────────────────────────────
+canvas.addEventListener('click', e=>{
+  if(state!=='playing'||paused||solved) return;
+  const rect=canvas.getBoundingClientRect();
+  const mx=(e.clientX-rect.left)*(SZ/rect.width);
+  const my=(e.clientY-rect.top)*(SZ/rect.height);
+  const PAD=(SZ-COLS*CELL)/2;
+  const PADR=(SZ-ROWS*CELL)/2;
+  const col=Math.floor((mx-PAD)/CELL);
+  const row=Math.floor((my-PADR)/CELL);
+  if(col<0||col>=COLS||row<0||row>=ROWS) return;
+  const tile=grid[row][col];
+  if(tile.fixed) return;
+  tile.rotation=(tile.rotation+1)%4;
+  clickAnim.push({col,row,t:1});
+  SFX.rotate();
+  updatePower();
+  // Check connection sound
+  const k=row*COLS+col;
+  if(powered.has(k)) SFX.connect();
+});
+
+canvas.addEventListener('touchstart',e=>{
+  e.preventDefault();
+  const t=e.touches[0];
+  canvas.dispatchEvent(new MouseEvent('click',{clientX:t.clientX,clientY:t.clientY}));
+},{passive:false});
+
+// ── DRAW ─────────────────────────────────────────────────────────────────
+function drawTile(col, row, tile, isPowered, anim) {
+  const PAD=(SZ-COLS*CELL)/2;
+  const PADR=(SZ-ROWS*CELL)/2;
+  const x=PAD+col*CELL, y=PADR+row*CELL;
+  const cx=x+CELL/2, cy=y+CELL/2;
+  const cs=CELL*0.42; // connection stub size
+
+  ctx.save();
+
+  // Cell background
+  const isSource=tile.type==='source', isBulb=tile.type==='bulb';
+  ctx.fillStyle=isPowered?'rgba(255,200,0,0.06)':'rgba(24,28,36,0.8)';
+  if(isSource||isBulb) ctx.fillStyle=isPowered?'rgba(255,200,0,0.15)':'rgba(30,36,50,0.9)';
+  ctx.fillRect(x+1,y+1,CELL-2,CELL-2);
+
+  // Click ripple
+  if(anim>0){
+    ctx.strokeStyle=`rgba(255,224,64,${anim*0.5})`;
+    ctx.lineWidth=2;
+    ctx.beginPath(); ctx.rect(x+2,y+2,CELL-4,CELL-4); ctx.stroke();
+  }
+
+  // Draw connections (wires)
+  ctx.lineCap='round'; ctx.lineJoin='round';
+  const wireColor=isPowered?'#ffe040':'#2a3a5a';
+  const wireGlow=isPowered?'rgba(255,224,64,0.5)':'transparent';
+  const wireW=Math.max(3, CELL*0.14);
+
+  ctx.save();
+  ctx.translate(cx,cy);
+
+  const conns=getTileConnections(tile);
+  const offsets=[[0,-cs],[cs,0],[0,cs],[-cs,0]]; // N,E,S,W
+
+  // Wire glow
+  if(isPowered){
+    ctx.shadowColor='#ffe040'; ctx.shadowBlur=8;
+  }
+  ctx.strokeStyle=wireColor; ctx.lineWidth=wireW;
+  conns.forEach(d=>{
+    const [ox,oy]=offsets[d];
+    ctx.beginPath(); ctx.moveTo(0,0); ctx.lineTo(ox,oy); ctx.stroke();
+    // Dot at end
+    ctx.fillStyle=wireColor;
+    ctx.beginPath(); ctx.arc(ox,oy,wireW*0.4,0,Math.PI*2); ctx.fill();
+  });
+  ctx.shadowBlur=0;
+
+  // Center node
+  const nodeR=CELL*0.1;
+  ctx.fillStyle=isPowered?'#ffe040':'#2a3a5a';
+  if(isPowered){ctx.shadowColor='#ffe040';ctx.shadowBlur=10;}
+  ctx.beginPath(); ctx.arc(0,0,nodeR,0,Math.PI*2); ctx.fill();
+  ctx.shadowBlur=0;
+
+  // Source icon (battery/generator)
+  if(isSource){
+    ctx.shadowColor=isPowered?'#ffe040':'#aaa'; ctx.shadowBlur=isPowered?12:0;
+    ctx.strokeStyle=isPowered?'#ffe040':'#4a5a7a'; ctx.lineWidth=2.5;
+    // Lightning bolt
+    ctx.beginPath();
+    const s=CELL*0.13;
+    ctx.moveTo(s*0.4,-s*0.8); ctx.lineTo(-s*0.2,-s*0.1); ctx.lineTo(s*0.3,-s*0.1); ctx.lineTo(-s*0.4,s*0.8);
+    ctx.stroke();
+    ctx.shadowBlur=0;
+  }
+
+  // Bulb icon
+  if(isBulb){
+    const br=CELL*0.16;
+    ctx.shadowColor=isPowered?'#fff8a0':'#333'; ctx.shadowBlur=isPowered?20:0;
+    ctx.strokeStyle=isPowered?'#ffe040':'#3a4a6a'; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.arc(0,-br*0.1,br,0,Math.PI*2); ctx.stroke();
+    if(isPowered){
+      ctx.fillStyle='rgba(255,240,120,0.35)';
+      ctx.beginPath(); ctx.arc(0,-br*0.1,br*1.6,0,Math.PI*2); ctx.fill();
+    }
+    ctx.shadowBlur=0;
+  }
+
+  ctx.restore();
+
+  // Cell border
+  ctx.strokeStyle='rgba(37,44,58,0.8)'; ctx.lineWidth=1;
+  ctx.strokeRect(x+0.5,y+0.5,CELL-1,CELL-1);
+
+  ctx.restore();
+}
+
+function draw(){
+  ctx.fillStyle='#111318'; ctx.fillRect(0,0,SZ,SZ);
+
+  // Background grid texture
+  ctx.strokeStyle='rgba(255,255,255,0.02)'; ctx.lineWidth=1;
+  for(let x=0;x<SZ;x+=20){ ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,SZ);ctx.stroke(); }
+  for(let y=0;y<SZ;y+=20){ ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(SZ,y);ctx.stroke(); }
+
+  if(state==='playing'||state==='dead'){
+    const PAD=(SZ-COLS*CELL)/2;
+    const PADR=(SZ-ROWS*CELL)/2;
+
+    // Shadow under grid
+    ctx.fillStyle='rgba(0,0,0,0.4)';
+    ctx.fillRect(PAD+2,PADR+2,COLS*CELL,ROWS*CELL);
+
+    // Draw tiles
+    for(let r=0;r<ROWS;r++) for(let c=0;c<COLS;c++){
+      const tile=grid[r][c];
+      const isPow=powered.has(r*COLS+c);
+      const animEntry=clickAnim.find(a=>a.row===r&&a.col===c);
+      const animT=animEntry?animEntry.t:0;
+      drawTile(c,r,tile,isPow,animT);
+    }
+
+    // Level indicator
+    ctx.font='bold 13px Black Han Sans,sans-serif'; ctx.fillStyle='rgba(255,224,64,0.5)'; ctx.textAlign='left';
+    ctx.fillText('LEVEL '+level, 14, 24);
+    ctx.font='9px Share Tech Mono'; ctx.fillStyle='rgba(255,224,64,0.3)';
+    ctx.fillText('REC '+best, 14, 38);
+
+    // Solved overlay
+    if(solved){
+      const t=1-solvedTimer/90;
+      ctx.fillStyle=`rgba(255,224,64,${t*0.06})`;
+      ctx.fillRect(0,0,SZ,SZ);
+      ctx.font=`bold ${32+t*12}px Black Han Sans,sans-serif`;
+      ctx.fillStyle=`rgba(255,240,120,${t})`;
+      ctx.textAlign='center';
+      ctx.shadowColor='#ffe040'; ctx.shadowBlur=20;
+      ctx.fillText('STROM FLIESST!', SZ/2, SZ/2);
+      ctx.shadowBlur=0;
+      ctx.font='12px Share Tech Mono'; ctx.fillStyle=`rgba(255,255,255,${t*0.6})`;
+      ctx.fillText('nächstes level...', SZ/2, SZ/2+28);
+    }
+  }
+}
+
+// ── UPDATE ────────────────────────────────────────────────────────────────
+function update(){
+  if(state!=='playing'||paused) return;
+  frameN++;
+
+  // Decay click anims
+  clickAnim=clickAnim.filter(a=>a.t>0);
+  clickAnim.forEach(a=>a.t=Math.max(0,a.t-0.08));
+
+  // Solved → advance level
+  if(solved&&solvedTimer>0){
+    solvedTimer--;
+    if(solvedTimer<=0){ level++; buildLevel(); }
+  }
+}
+
+// ── PAUSE / KEYS ─────────────────────────────────────────────────────────
+document.addEventListener('keydown',e=>{
+  if(e.key==='h'||e.key==='H'){if(!keysOpen)togglePause();}
+  if(e.key==='t'||e.key==='T') toggleKeys();
+  if(e.key==='Enter'&&state==='dead') startGame();
+});
+function togglePause(){
+  if(state!=='playing'&&state!=='paused') return;
+  paused=!paused;
+  document.getElementById('pause-screen').classList.toggle('show',paused);
+  beep(paused?300:500,paused?200:700,0.1,0.1,'sine');
+}
+function toggleKeys(){
+  keysOpen=!keysOpen;
+  document.getElementById('keys-screen').classList.toggle('show',keysOpen);
+  if(state==='playing'||state==='paused'){paused=keysOpen;document.getElementById('pause-screen').classList.remove('show');}
+  beep(keysOpen?660:440,keysOpen?880:330,0.08,0.09,'triangle');
+}
+
+// ── LOOP ─────────────────────────────────────────────────────────────────
+function loop(){update();draw();requestAnimationFrame(loop);}
+document.getElementById('ov-best-val').textContent=best;
+loop();
+</script>
+</body>
+</html>

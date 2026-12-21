@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patience Garden</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background: #1a2e1a;
+    display: flex; align-items: center; justify-content: center;
+    min-height: 100vh; overflow: hidden; user-select: none;
+    font-family: 'Fredoka One', cursive;
+  }
+  #wrap { position: relative; }
+  canvas { display: block; cursor: default; }
+
+  /* FERTIG BUTTON */
+  #fertig-btn {
+    display: none;
+    position: absolute;
+    left: 50%; transform: translateX(-50%);
+    padding: 12px 36px;
+    background: #f0c030;
+    border: 3px solid #c89010;
+    border-radius: 50px;
+    font-family: 'Fredoka One', cursive;
+    font-size: 22px;
+    color: #3a2010;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(200,144,16,0.5);
+    transition: all 0.15s;
+    z-index: 10;
+    white-space: nowrap;
+  }
+  #fertig-btn:hover { background: #ffd040; transform: translateX(-50%) scale(1.05); }
+  #fertig-btn.show { display: block; }
+
+  /* OVERLAY */
+  #overlay {
+    position: absolute; inset: 0; z-index: 30;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    background: rgba(20,40,10,0.92);
+    backdrop-filter: blur(4px);
+  }
+  #overlay.hidden { display: none; }
+  .ov-title {
+    font-size: 80px; color: #90e050;
+    letter-spacing: 6px; line-height: 1;
+    text-shadow: 0 0 30px rgba(144,224,80,0.4), 0 4px 0 #3a6020;
+    margin-bottom: 8px;
+  }
+  .ov-sub { font-size: 14px; letter-spacing: 4px; color: #5a9040; margin-bottom: 48px; }
+  .ov-btn {
+    font-family: 'Fredoka One', cursive; font-size: 22px;
+    padding: 14px 52px; background: #6abe30; border: none;
+    border-radius: 50px; color: #1a3010; cursor: pointer;
+    box-shadow: 0 4px 0 #3a7010; transition: all 0.12s; margin-bottom: 16px;
+  }
+  .ov-btn:hover { background: #80d040; transform: translateY(-2px); box-shadow: 0 6px 0 #3a7010; }
+  .ov-hint { font-size: 11px; letter-spacing: 3px; color: #3a6028; text-transform: uppercase; }
+
+  #endscreen {
+    display: none; position: absolute; inset: 0; z-index: 40;
+    flex-direction: column; align-items: center; justify-content: center;
+    background: rgba(10,25,5,0.96); backdrop-filter: blur(8px);
+  }
+  #endscreen.show { display: flex; }
+  .end-badge { font-size: 80px; margin-bottom: 12px; animation: spin 3s ease-in-out infinite alternate; }
+  @keyframes spin { from{transform:rotate(-8deg) scale(1)} to{transform:rotate(8deg) scale(1.08)} }
+  .end-title { font-size: 52px; color: #f0e040; text-shadow: 0 0 30px rgba(240,224,64,0.5), 0 4px 0 #906000; margin-bottom: 8px; letter-spacing: 4px; }
+  .end-sub { font-size: 14px; letter-spacing: 4px; color: #90c050; margin-bottom: 32px; text-transform: uppercase; }
+  .end-trees { font-size: 28px; letter-spacing: 4px; margin-bottom: 28px; line-height: 1.8; text-align: center; max-width: 360px; }
+  .end-msg { font-size: 12px; letter-spacing: 5px; color: #4a7030; text-transform: uppercase; }
+
+  /* rest of existing styles */
+  #levelup {
+    display: none; position: absolute; inset: 0; z-index: 25;
+    align-items: center; justify-content: center; flex-direction: column;
+    background: rgba(20,40,10,0.80); backdrop-filter: blur(6px);
+  }
+  #levelup.show { display: flex; }
+  .lu-title { font-size: 52px; color: #f0c030; text-shadow: 0 0 20px rgba(240,192,48,0.5); margin-bottom: 12px; }
+  .lu-tree-name { font-size: 32px; color: #90e050; margin-bottom: 8px; }
+  .lu-icon { font-size: 64px; margin-bottom: 20px; }
+  .lu-desc { font-size: 13px; letter-spacing: 2px; color: #5a9040; margin-bottom: 36px; text-transform: uppercase; }
+  .lu-btn {
+    font-family: 'Fredoka One', cursive; font-size: 20px;
+    padding: 12px 44px; background: #f0c030; border: none;
+    border-radius: 50px; color: #3a2010; cursor: pointer;
+    box-shadow: 0 4px 0 #c89010; transition: all 0.12s;
+  }
+  .lu-btn:hover { background: #ffd040; transform: translateY(-2px); }
+
+  #endscreen {
+    display: none; position: absolute; inset: 0; z-index: 35;
+    align-items: center; justify-content: center; flex-direction: column;
+    background: linear-gradient(160deg, #1a3a10 0%, #0a2008 100%);
+  }
+  #endscreen.show { display: flex; }
+  .end-badge { font-size: 80px; margin-bottom: 12px; animation: spin 3s ease-in-out infinite alternate; }
+  @keyframes spin { from{transform:rotate(-8deg) scale(1)} to{transform:rotate(8deg) scale(1.08)} }
+  .end-title { font-size: 48px; color: #f0c030; text-shadow: 0 0 20px rgba(240,192,48,0.5); margin-bottom: 8px; }
+  .end-sub { font-size: 14px; letter-spacing: 3px; color: #70c040; margin-bottom: 20px; }
+  .end-trees { font-size: 24px; letter-spacing: 4px; margin-bottom: 20px; max-width: 380px; text-align: center; line-height: 1.6; }
+  .end-msg { font-size: 13px; letter-spacing: 4px; color: #4a8030; text-transform: uppercase; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="c"></canvas>
+  <button id="fertig-btn" onclick="onFertig()">🌳 Fertig! Ernten</button>
+
+  <div id="levelup">
+    <div class="lu-title">🎉 Neuer Baum!</div>
+    <div class="lu-icon" id="lu-icon">🍐</div>
+    <div class="lu-tree-name" id="lu-name">Birnbaum</div>
+    <div class="lu-desc" id="lu-desc">Wächst in 22 Minuten</div>
+    <button class="lu-btn" onclick="closeLevelUp()">Weiter pflanzen →</button>
+  </div>
+
+  <div id="endscreen">
+    <div class="end-badge">🏅</div>
+    <div class="end-title">Meister-Gärtner</div>
+    <div class="end-sub">Alle 20 Bäume gepflanzt &amp; geerntet</div>
+    <div class="end-trees" id="end-trees"></div>
+    <div class="end-msg">Dein Garten ist vollständig.</div>
+  </div>
+
+  <div id="overlay">
+    <div class="ov-title">Patience Garden</div>
+    <div class="ov-sub">// BAUM · ZIEHEN · WACHSEN //</div>
+    <button class="ov-btn" onclick="startGame()">Garten öffnen 🌱</button>
+    <div class="ov-hint">Samen in die Hotbar ziehen · auf Gras pflanzen</div>
+  </div>
+</div>
+
+<script>
+// ── SPEED ────────────────────────────────────────────────────────────────
+// 1 = Echtzeit — jeder Baum wächst in echter Zeit
+const SPEED = 1;
+
+// ── 20 BAUMTYPEN ─────────────────────────────────────────────────────────
+const TREES = [
+  { name:'Apfelbaum',    icon:'🍎', leaves:'#2d9c2d', dark:'#1a6a1a', fruit:'#e03030', trunk:'#7a4a28', growMins:20 },
+  { name:'Birnbaum',     icon:'🍐', leaves:'#4aac20', dark:'#2a7a10', fruit:'#d8d030', trunk:'#8a5a28', growMins:22 },
+  { name:'Kirschbaum',   icon:'🍒', leaves:'#1a8c3a', dark:'#0a5a20', fruit:'#c02030', trunk:'#5a3020', growMins:24 },
+  { name:'Pflaumenbaum', icon:'🫐', leaves:'#2a8c2a', dark:'#1a5a1a', fruit:'#8030b0', trunk:'#604030', growMins:26 },
+  { name:'Pfirsichbaum', icon:'🍑', leaves:'#3a9c2a', dark:'#1a6a1a', fruit:'#e87838', trunk:'#7a4a30', growMins:28 },
+  { name:'Mangobaum',    icon:'🥭', leaves:'#1a7020', dark:'#0a4a10', fruit:'#f09820', trunk:'#6a3820', growMins:30 },
+  { name:'Zitronenbaum', icon:'🍋', leaves:'#4aac20', dark:'#2a7a10', fruit:'#f0e020', trunk:'#7a5020', growMins:32 },
+  { name:'Orangenbaum',  icon:'🍊', leaves:'#2a8430', dark:'#1a5420', fruit:'#e86010', trunk:'#6a4020', growMins:34 },
+  { name:'Olivenbaum',   icon:'🫒', leaves:'#8aaa4a', dark:'#5a7a28', fruit:'#507030', trunk:'#7a7060', growMins:36 },
+  { name:'Feigenbaum',   icon:'💜', leaves:'#3a8c2a', dark:'#1a5a1a', fruit:'#8a3070', trunk:'#6a4a30', growMins:38 },
+  { name:'Walnussbaum',  icon:'🌰', leaves:'#4a7c2a', dark:'#2a5010', fruit:'#8a5a30', trunk:'#5a3820', growMins:40 },
+  { name:'Kastanie',     icon:'🌰', leaves:'#3a6c2a', dark:'#1a4410', fruit:'#7a4020', trunk:'#5a3020', growMins:42 },
+  { name:'Eiche',        icon:'🌳', leaves:'#2a7030', dark:'#1a4c1a', fruit:'#7a5a30', trunk:'#4a2a18', growMins:44 },
+  { name:'Buche',        icon:'🌲', leaves:'#3a9040', dark:'#1a5c20', fruit:'#8a6040', trunk:'#4a3020', growMins:46 },
+  { name:'Birke',        icon:'🌿', leaves:'#60b040', dark:'#3a7820', fruit:'#d0d0c0', trunk:'#d8d8c8', growMins:48 },
+  { name:'Ahorn',        icon:'🍁', leaves:'#d04030', dark:'#902010', fruit:'#c83020', trunk:'#6a4030', growMins:50 },
+  { name:'Kiefer',       icon:'🌲', leaves:'#1a6030', dark:'#0a3a18', fruit:'#6a4a20', trunk:'#5a3a20', growMins:52 },
+  { name:'Tanne',        icon:'🎄', leaves:'#0c4c1c', dark:'#062c10', fruit:'#4a3820', trunk:'#4a2a18', growMins:54 },
+  { name:'Zeder',        icon:'🌲', leaves:'#1a4c2a', dark:'#0a2c18', fruit:'#5a4a30', trunk:'#5a3a20', growMins:56 },
+  { name:'Mammutbaum',   icon:'🌳', leaves:'#2a5c30', dark:'#1a3820', fruit:'#6a5040', trunk:'#4a2a18', growMins:60 },
+];
+
+// ── CANVAS SETUP ─────────────────────────────────────────────────────────
+const canvas = document.getElementById('c');
+const ctx    = canvas.getContext('2d');
+const W = Math.max(400, Math.min(window.innerWidth, 800));
+const H = Math.max(360, Math.min(window.innerHeight - 10, 540));
+canvas.width = W; canvas.height = H;
+document.getElementById('wrap').style.width = W + 'px';
+document.getElementById('wrap').style.height = H + 'px';
+
+const GROUND_Y  = Math.floor(H * 0.60);  // grass/sky boundary
+const HOTBAR_H  = 80;
+const HOTBAR_Y  = H - HOTBAR_H;
+const SLOT_SIZE = 58;
+const SLOT_GAP  = 8;
+const SLOTS     = 5;
+const HOTBAR_X  = (W - (SLOTS * SLOT_SIZE + (SLOTS-1)*SLOT_GAP)) / 2;
+const TREE_X    = W / 2;
+const TREE_Y    = GROUND_Y;
+
+// ── AUDIO ─────────────────────────────────────────────────────────────────
+let AC = null;
+function ac() { if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)(); return AC; }
+function beep(f, f2, d, v, type='sine', delay=0) {
+  try {
+    const a=ac(), t=a.currentTime+delay, o=a.createOscillator(), g=a.createGain();
+    o.connect(g); g.connect(a.destination); o.type=type;
+    o.frequency.setValueAtTime(f,t); if(f2) o.frequency.linearRampToValueAtTime(f2,t+d);
+    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+0.004); g.gain.linearRampToValueAtTime(0,t+d);
+    o.start(t); o.stop(t+d+0.02);
+  } catch(e) {}
+}
+const SFX = {
+  plant()  { beep(300,500,0.1,0.10,'sine'); beep(500,700,0.08,0.07,'sine',0.08); },
+  grow()   { beep(440,660,0.1,0.10,'triangle'); },
+  rain()   { beep(800,1200,0.06,0.06,'triangle'); beep(1000,1400,0.05,0.04,'triangle',0.04); },
+  fertig() { [440,550,660,880,1100].forEach((f,i)=>beep(f,f*1.1,0.12,0.14,'triangle',i*0.07)); },
+  levelup(){ [330,440,550,660,880,1100].forEach((f,i)=>beep(f,f*1.1,0.1,0.15,'triangle',i*0.07)); },
+  squish() { beep(200,80,0.1,0.12,'sawtooth'); },
+};
+
+// ── PARTICLES ─────────────────────────────────────────────────────────────
+let particles = [];
+function spark(x,y,colors,n=10,spd=3) {
+  for(let i=0;i<n;i++){
+    const a=Math.random()*Math.PI*2, s=spd*(0.3+Math.random());
+    particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-spd*0.2,life:1,decay:0.03+Math.random()*0.03,r:2+Math.random()*4,color:colors[Math.floor(Math.random()*colors.length)]});
+  }
+}
+
+// ── STATE ─────────────────────────────────────────────────────────────────
+let state = 'menu';
+let inventory = [0, null, null, null, null]; // slot 0 = Apfelbaum
+let planted   = null; // { treeIdx, stage, gameMins, lastGrowMin }
+let clouds    = [];
+let pests     = [];
+let drag      = { active:false, slot:-1, x:0, y:0 };
+let pestTimer = 0;
+let frameN    = 0;
+let gameSeconds = 0; // total elapsed game-seconds
+
+// Cloud state
+let cloudGroupTimer = 0; // counts to 3 game-minutes between watering
+let cloudGroup = null;   // { x, phase, raining, rainFrames }
+const CLOUD_INTERVAL_SECS = 3 * 60; // 3 game-minutes in game-seconds
+
+// Fertig button position
+let fertBtnY = 80;
+
+function resetGame() {
+  inventory = [0, null, null, null, null];
+  planted = null; clouds = []; pests = []; particles = [];
+  drag = { active:false, slot:-1, x:0, y:0 };
+  pestTimer = 0; frameN = 0; gameSeconds = 0;
+  cloudGroupTimer = 0; cloudGroup = null;
+  document.getElementById('fertig-btn').classList.remove('show');
+}
+
+function startGame() {
+  resetGame();
+  state = 'playing';
+  document.getElementById('overlay').classList.add('hidden');
+}
+
+// ── DRAG & DROP ───────────────────────────────────────────────────────────
+canvas.addEventListener('mousedown', e => {
+  if (state !== 'playing') return;
+  const {x,y} = canvasPos(e);
+
+  // Click pest
+  for (let i=pests.length-1; i>=0; i--) {
+    const p = pests[i];
+    if (Math.hypot(x-p.x, y-p.y) < 16) {
+      pests.splice(i,1);
+      spark(p.x,p.y,['#90c030','#60a010','#c0e060'],8,3);
+      SFX.squish(); return;
+    }
+  }
+
+  // Start drag from hotbar
+  if (y > HOTBAR_Y) {
+    for (let s=0; s<SLOTS; s++) {
+      const sx = HOTBAR_X + s*(SLOT_SIZE+SLOT_GAP);
+      if (x >= sx && x <= sx+SLOT_SIZE && inventory[s] !== null) {
+        drag = { active:true, slot:s, x, y };
+        canvas.style.cursor = 'grabbing';
+        return;
+      }
+    }
+  }
+});
+
+canvas.addEventListener('mousemove', e => {
+  if (!drag.active) return;
+  const {x,y} = canvasPos(e);
+  drag.x = x; drag.y = y;
+});
+
+canvas.addEventListener('mouseup', e => {
+  if (!drag.active) return;
+  const {x,y} = canvasPos(e);
+  canvas.style.cursor = 'default';
+
+  // Valid drop zone: grass area, not too far from center, no tree planted
+  const inGrass = y >= GROUND_Y - 20 && y <= GROUND_Y + 40;
+  const inBounds = x >= W*0.15 && x <= W*0.85;
+
+  if (inGrass && inBounds && !planted) {
+    const treeIdx = inventory[drag.slot];
+    planted = {
+      treeIdx,
+      stage: 0,
+      gameMins: 0,
+      plantedAtSeconds: gameSeconds,
+      lastGrowMin: 0,
+      x: Math.max(W*0.2, Math.min(W*0.8, x)),
+    };
+    inventory[drag.slot] = null;
+    spark(planted.x, GROUND_Y, ['#7a5c3a','#a07848','#c8a060'],10,3);
+    SFX.plant();
+    fertBtnY = HOTBAR_Y - 60;
+  }
+  drag = { active:false, slot:-1, x:0, y:0 };
+});
+
+// Touch support
+canvas.addEventListener('touchstart', e => {
+  e.preventDefault();
+  const t = e.touches[0];
+  canvas.dispatchEvent(new MouseEvent('mousedown', {clientX:t.clientX,clientY:t.clientY}));
+},{passive:false});
+canvas.addEventListener('touchmove', e => {
+  e.preventDefault();
+  const t = e.touches[0];
+  canvas.dispatchEvent(new MouseEvent('mousemove', {clientX:t.clientX,clientY:t.clientY}));
+},{passive:false});
+canvas.addEventListener('touchend', e => {
+  e.preventDefault();
+  const t = e.changedTouches[0];
+  canvas.dispatchEvent(new MouseEvent('mouseup', {clientX:t.clientX,clientY:t.clientY}));
+},{passive:false});
+
+function canvasPos(e) {
+  const rect = canvas.getBoundingClientRect();
+  return {
+    x: (e.clientX - rect.left) * (W / rect.width),
+    y: (e.clientY - rect.top)  * (H / rect.height),
+  };
+}
+
+// ── FERTIG ────────────────────────────────────────────────────────────────
+function onFertig() {
+  if (!planted || planted.stage < 20) return;
+  const completedIdx = planted.treeIdx;
+  const nextIdx = completedIdx + 1;
+
+  document.getElementById('fertig-btn').classList.remove('show');
+  spark(planted.x, GROUND_Y - 80, [TREES[completedIdx].leaves, TREES[completedIdx].fruit, '#ffffff', '#f0e040'], 30, 7);
+  SFX.levelup();
+
+  planted = null;
+
+  if (nextIdx >= TREES.length) {
+    // All 20 trees done — show badge
+    state = 'end';
+    document.getElementById('end-trees').textContent = TREES.map(t => t.icon).join(' ');
+    document.getElementById('endscreen').classList.add('show');
+    return;
+  }
+
+  // Give next tree
+  const slot = inventory.findIndex(s => s === null);
+  if (slot !== -1) inventory[slot] = nextIdx;
+
+  document.getElementById('lu-icon').textContent  = TREES[nextIdx].icon;
+  document.getElementById('lu-name').textContent  = TREES[nextIdx].name;
+  document.getElementById('lu-desc').textContent  = `Wächst in ${TREES[nextIdx].growMins} Minuten`;
+  document.getElementById('levelup').classList.add('show');
+}
+
+function closeLevelUp() {
+  document.getElementById('levelup').classList.remove('show');
+}
+
+// ── CLOUD WATERING ────────────────────────────────────────────────────────
+function updateClouds() {
+  if (!planted || planted.stage >= 20) return;
+
+  cloudGroupTimer += SPEED / 60; // game-seconds per frame
+  if (cloudGroupTimer >= CLOUD_INTERVAL_SECS && !cloudGroup) {
+    cloudGroupTimer = 0;
+    cloudGroup = {
+      x: -120,
+      phase: 'coming',  // coming → raining → leaving
+      rainFrames: 0,
+    };
+  }
+
+  if (!cloudGroup) return;
+  const targetX = planted.x;
+
+  if (cloudGroup.phase === 'coming') {
+    cloudGroup.x += 1.5;
+    if (cloudGroup.x >= targetX) {
+      cloudGroup.phase = 'raining';
+      SFX.rain();
+    }
+  } else if (cloudGroup.phase === 'raining') {
+    cloudGroup.rainFrames++;
+    // Spawn rain particles
+    if (cloudGroup.rainFrames % 3 === 0) {
+      for (let i=0; i<3; i++) {
+        particles.push({
+          x: cloudGroup.x + (Math.random()-0.5)*80,
+          y: GROUND_Y - 210,
+          vx: 0, vy: 4+Math.random()*2,
+          life:1, decay:0.06, r:1.2, color:'#70b8e0',
+          isRain: true,
+        });
+      }
+    }
+    if (cloudGroup.rainFrames > 150) cloudGroup.phase = 'leaving';
+  } else if (cloudGroup.phase === 'leaving') {
+    cloudGroup.x += 1.5;
+    if (cloudGroup.x > W + 120) cloudGroup = null;
+  }
+}
+
+// ── PESTS ─────────────────────────────────────────────────────────────────
+function spawnPest() {
+  const side = Math.random() < 0.5 ? -1 : 1;
+  const startX = side === -1 ? -20 : W + 20;
+  pests.push({
+    x: startX, y: GROUND_Y + 8,
+    vx: side * (0.4 + Math.random()*0.4),
+    vy: 0, wobble: Math.random()*Math.PI*2,
+    type: Math.floor(Math.random()*3),
+    emerging: true, emergeTimer: 30,
+  });
+}
+
+// ── UPDATE ────────────────────────────────────────────────────────────────
+function update() {
+  if (state !== 'playing') return;
+  frameN++;
+  gameSeconds += SPEED / 60;
+
+  // Tree growth
+  if (planted && planted.stage < 20) {
+    planted.gameMins = (gameSeconds - planted.plantedAtSeconds) / 60;
+    const tree = TREES[planted.treeIdx];
+    const minsPerStage = tree.growMins / 20;
+    const expectedStage = Math.floor(planted.gameMins / minsPerStage);
+    if (expectedStage > planted.stage) {
+      planted.stage = Math.min(20, expectedStage);
+      spark(planted.x, GROUND_Y - planted.stage*4, [tree.leaves, tree.dark, '#c0ffa0'], 10, 4);
+      SFX.grow();
+      if (planted.stage >= 20) {
+        SFX.fertig();
+        document.getElementById('fertig-btn').classList.add('show');
+        const topY = GROUND_Y - getTreeHeight(20) - 40;
+        document.getElementById('fertig-btn').style.top = Math.max(60, topY) + 'px';
+      }
+    }
+  }
+
+  updateClouds();
+
+  // Pests
+  if (--pestTimer <= 0) { pestTimer = 220 + Math.floor(Math.random()*200); spawnPest(); }
+  pests.forEach(p => {
+    p.wobble += 0.08;
+    p.x += p.vx;
+    if (p.x < -40 || p.x > W+40) { pests.splice(pests.indexOf(p),1); return; }
+  });
+
+  // Particles
+  particles = particles.filter(p => p.life > 0);
+  particles.forEach(p => { p.x+=p.vx; p.y+=p.vy; p.vx*=0.93; if(!p.isRain)p.vy*=0.93; if(!p.isRain)p.vy-=0.06; p.life-=p.decay; });
+}
+
+// ── DRAW HELPERS ──────────────────────────────────────────────────────────
+function getTreeHeight(stage) { return Math.max(10, stage * 9); }
+
+function drawTree(tx, ty, stage, treeIdx) {
+  if (stage <= 0) {
+    // Seed bump
+    ctx.fillStyle = '#8a6030';
+    ctx.beginPath(); ctx.ellipse(tx, ty+2, 8, 5, 0, 0, Math.PI*2); ctx.fill();
+    return;
+  }
+
+  const tree = TREES[treeIdx];
+  const h = getTreeHeight(stage);
+  const trunkH = h * 0.55;
+  const crownR = Math.min(h * 0.65, 8 + stage * 4.5);
+  const trunkW = Math.max(3, stage * 0.9);
+
+  ctx.save();
+
+  // Trunk
+  ctx.fillStyle = tree.trunk;
+  ctx.strokeStyle = tree.trunk;
+  ctx.lineWidth = trunkW;
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(tx, ty);
+  ctx.quadraticCurveTo(tx + stage*0.5, ty - trunkH*0.5, tx, ty - trunkH);
+  ctx.stroke();
+
+  // Main branches (only from stage 5+)
+  if (stage >= 5) {
+    const bLen = crownR * 0.6;
+    ctx.lineWidth = Math.max(1.5, trunkW * 0.55);
+    [[-0.7, -0.5],[0.7, -0.5],[-0.5,-0.8],[0.5,-0.8]].forEach(([bx,by], i) => {
+      if (i > Math.floor((stage-5)/4)) return;
+      ctx.beginPath();
+      ctx.moveTo(tx, ty - trunkH * 0.7);
+      ctx.lineTo(tx + bx*bLen, ty - trunkH*0.7 + by*bLen*0.8);
+      ctx.stroke();
+    });
+  }
+
+  // Crown shadow (darker blobs behind)
+  if (stage >= 3) {
+    ctx.fillStyle = tree.dark;
+    const offsets = [[8, -4],[- 8,-6],[4,8],[-6,4],[0,-8]];
+    offsets.slice(0, Math.min(5, Math.ceil(stage/4))).forEach(([ox,oy]) => {
+      ctx.beginPath();
+      ctx.arc(tx + ox*(crownR/40), ty - trunkH + oy*(crownR/40), crownR*0.7, 0, Math.PI*2);
+      ctx.fill();
+    });
+
+    // Main crown
+    ctx.fillStyle = tree.leaves;
+    ctx.shadowColor = tree.leaves; ctx.shadowBlur = stage > 15 ? 12 : 0;
+    const crownPts = [
+      [0, -crownR], [crownR*0.7,-crownR*0.4],
+      [crownR*0.9, crownR*0.2], [0, crownR*0.4],
+      [-crownR*0.9, crownR*0.2],[-crownR*0.7,-crownR*0.4],
+    ];
+    ctx.beginPath();
+    crownPts.forEach(([px,py],i) => {
+      if(i===0) ctx.moveTo(tx+px, ty-trunkH+py);
+      else ctx.lineTo(tx+px, ty-trunkH+py);
+    });
+    ctx.closePath(); ctx.fill();
+
+    // Lighter highlight blob
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = tree.leaves;
+    ctx.globalAlpha = 0.8;
+    ctx.beginPath(); ctx.arc(tx - crownR*0.2, ty - trunkH - crownR*0.2, crownR*0.55, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(tx + crownR*0.3, ty - trunkH + crownR*0.1, crownR*0.45, 0, Math.PI*2); ctx.fill();
+    ctx.globalAlpha = 1;
+  }
+
+  // Fruits (stage 14+)
+  if (stage >= 14 && tree.fruit) {
+    const fruitR = Math.min(5, 2 + (stage-14)*0.4);
+    const fruitCount = Math.min(12, stage - 12);
+    for (let i=0; i<fruitCount; i++) {
+      const angle = (i/fruitCount)*Math.PI*2 + stage*0.1;
+      const dist  = crownR * (0.4 + (i%3)*0.18);
+      const fx = tx + Math.cos(angle)*dist;
+      const fy = ty - trunkH + Math.sin(angle)*dist*0.7;
+      ctx.fillStyle = tree.fruit;
+      ctx.shadowColor = tree.fruit; ctx.shadowBlur = 4;
+      ctx.beginPath(); ctx.arc(fx, fy, fruitR, 0, Math.PI*2); ctx.fill();
+      ctx.shadowBlur = 0;
+      // Fruit shine
+      ctx.fillStyle = 'rgba(255,255,255,0.4)';
+      ctx.beginPath(); ctx.arc(fx-fruitR*0.3, fy-fruitR*0.3, fruitR*0.35, 0, Math.PI*2); ctx.fill();
+    }
+  }
+
+  ctx.restore();
+}
+
+function drawCloud(cx, oy) {
+  ctx.save();
+  const isRaining = cloudGroup && cloudGroup.phase === 'raining' && cloudGroup.x === cx;
+  ctx.fillStyle = isRaining ? '#9ab8d8' : '#e8f4fc';
+  ctx.shadowColor = 'rgba(120,160,200,0.3)'; ctx.shadowBlur = 12;
+  // Main cloud body
+  [[0,-4,28],[25,-8,22],[-22,-6,20],[14,6,18],[-12,6,16],[0,4,22]].forEach(([ox,oy2,r]) => {
+    ctx.beginPath(); ctx.arc(cx+ox, oy+oy2, r, 0, Math.PI*2); ctx.fill();
+  });
+  ctx.shadowBlur = 0;
+  // Rain drops
+  if (cloudGroup && cloudGroup.phase === 'raining' && Math.abs(cloudGroup.x - cx) < 5) {
+    ctx.strokeStyle = '#70b8e0'; ctx.lineWidth = 2; ctx.lineCap = 'round';
+    for (let i=0; i<6; i++) {
+      const rx = cx - 30 + i*12;
+      const ry = oy + 12 + (frameN*3 + i*20) % 30;
+      ctx.globalAlpha = 0.6;
+      ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx-2, ry+8); ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  }
+  ctx.restore();
+}
+
+function drawPest(p) {
+  ctx.save();
+  ctx.translate(p.x, p.y);
+  if (p.vx < 0) ctx.scale(-1, 1);
+  p.wobble += 0;
+  const w = Math.sin(p.wobble) * 3;
+
+  if (p.type === 0) {
+    // Caterpillar
+    for (let i=0; i<5; i++) {
+      ctx.fillStyle = i%2===0 ? '#70c030' : '#90d840';
+      ctx.shadowColor = '#50a010'; ctx.shadowBlur = 3;
+      ctx.beginPath(); ctx.arc(-i*7+12+w*(i%2), 0, 5.5, 0, Math.PI*2); ctx.fill();
+    }
+    ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(14,-3,2.5,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='#222'; ctx.beginPath(); ctx.arc(15,-3,1.2,0,Math.PI*2); ctx.fill();
+  } else if (p.type === 1) {
+    // Snail
+    ctx.fillStyle='#c8a060'; ctx.shadowColor='#a07840'; ctx.shadowBlur=3;
+    ctx.beginPath(); ctx.ellipse(0,2,11,6,0,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='#d07830'; ctx.beginPath(); ctx.arc(-1,-3,9,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='#f09050'; ctx.beginPath(); ctx.arc(-1,-3,6,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='#c06020'; ctx.beginPath(); ctx.arc(-1,-3,2.5,0,Math.PI*2); ctx.fill();
+    // Antennae
+    ctx.strokeStyle='#c8a060'; ctx.lineWidth=1.2; ctx.shadowBlur=0;
+    ctx.beginPath(); ctx.moveTo(8,-2); ctx.lineTo(11,-8); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(8,-2); ctx.lineTo(14,-5); ctx.stroke();
+  } else {
+    // Beetle
+    ctx.fillStyle='#3060c0'; ctx.shadowColor='#1040a0'; ctx.shadowBlur=4;
+    ctx.beginPath(); ctx.ellipse(0,0,9,7,0,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='#2040a0'; ctx.beginPath(); ctx.moveTo(0,-7); ctx.lineTo(0,7); ctx.stroke();
+    ctx.fillStyle='rgba(255,255,255,0.2)'; ctx.beginPath(); ctx.ellipse(-3,-1,4,3,0.3,0,Math.PI*2); ctx.fill();
+    // Legs
+    ctx.strokeStyle='#2040a0'; ctx.lineWidth=1.2; ctx.shadowBlur=0;
+    for(let i=0;i<3;i++){ctx.beginPath();ctx.moveTo(-4,i*3-3);ctx.lineTo(-11+w,i*3-3+2);ctx.stroke();}
+    for(let i=0;i<3;i++){ctx.beginPath();ctx.moveTo(4,i*3-3);ctx.lineTo(11-w,i*3-3+2);ctx.stroke();}
+  }
+  ctx.shadowBlur=0;
+  ctx.restore();
+}
+
+// ── MAIN DRAW ─────────────────────────────────────────────────────────────
+function drawScene() {
+  // Sky
+  const sky = ctx.createLinearGradient(0,0,0,GROUND_Y);
+  sky.addColorStop(0,'#5ab0e8');
+  sky.addColorStop(0.7,'#a0d8f8');
+  sky.addColorStop(1,'#c8ecf0');
+  ctx.fillStyle = sky; ctx.fillRect(0,0,W,GROUND_Y);
+
+  // Sun
+  ctx.save();
+  ctx.fillStyle = '#ffe060';
+  ctx.shadowColor = '#ffaa00'; ctx.shadowBlur = 30;
+  ctx.beginPath(); ctx.arc(W*0.82, H*0.12, 30, 0, Math.PI*2); ctx.fill();
+  ctx.shadowBlur = 0;
+  ctx.restore();
+
+  // Background trees (decorative)
+  [[W*0.08,GROUND_Y,0.45,'#1a6a1a'],[W*0.18,GROUND_Y,0.55,'#2a7a2a'],[W*0.9,GROUND_Y,0.48,'#1a5a2a'],[W*0.78,GROUND_Y,0.6,'#2a6a1a']].forEach(([bx,by,sc,col])=>{
+    ctx.save(); ctx.scale(sc,sc);
+    ctx.fillStyle = col;
+    ctx.beginPath(); ctx.arc(bx/sc, (by-40)/sc, 22, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc((bx+10)/sc, (by-55)/sc, 18, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc((bx-8)/sc, (by-50)/sc, 16, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle='#5a3820'; ctx.fillRect(bx/sc-4, (by-24)/sc, 8, 24/sc);
+    ctx.restore();
+  });
+
+  // Ground / grass
+  const gnd = ctx.createLinearGradient(0, GROUND_Y, 0, GROUND_Y+50);
+  gnd.addColorStop(0,'#5ab830'); gnd.addColorStop(0.3,'#4aa020'); gnd.addColorStop(1,'#3a8818');
+  ctx.fillStyle = gnd; ctx.fillRect(0, GROUND_Y, W, 50);
+  // Grass blades
+  ctx.strokeStyle = '#4aac28'; ctx.lineWidth = 1.5; ctx.lineCap = 'round';
+  for (let i=0; i<60; i++) {
+    const gx = (i*37+11)%W;
+    const len = 6 + (i%4)*3;
+    const tilt = Math.sin(i*0.5+frameN*0.01)*2;
+    ctx.beginPath(); ctx.moveTo(gx, GROUND_Y+2); ctx.lineTo(gx+tilt, GROUND_Y+2-len); ctx.stroke();
+  }
+
+  // Soil (underground)
+  const soil = ctx.createLinearGradient(0, GROUND_Y+48, 0, HOTBAR_Y);
+  soil.addColorStop(0,'#6a4a28'); soil.addColorStop(1,'#4a3018');
+  ctx.fillStyle = soil; ctx.fillRect(0, GROUND_Y+48, W, HOTBAR_Y-(GROUND_Y+48));
+  // Soil texture
+  ctx.fillStyle='rgba(100,60,30,0.3)';
+  for(let i=0;i<40;i++){ctx.beginPath();ctx.arc((i*89+23)%W, GROUND_Y+54+(i%4)*10, 2.5, 0, Math.PI*2);ctx.fill();}
+
+  // Drop zone hint (if dragging)
+  if (drag.active && !planted) {
+    const xc = Math.max(W*0.2, Math.min(W*0.8, drag.x));
+    ctx.save();
+    ctx.strokeStyle = 'rgba(255,220,80,0.6)';
+    ctx.setLineDash([5,4]);
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(xc, GROUND_Y+8, 20, 0, Math.PI*2); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.restore();
+  }
+
+  // Planted tree
+  if (planted) drawTree(planted.x, GROUND_Y, planted.stage, planted.treeIdx);
+
+  // Cloud
+  if (cloudGroup) {
+    drawCloud(cloudGroup.x, GROUND_Y - 380);
+  }
+
+  // Pests (above ground)
+  pests.forEach(drawPest);
+
+  // Particles
+  particles.forEach(p => {
+    ctx.save(); ctx.globalAlpha=Math.max(0,p.life);
+    ctx.fillStyle=p.color; if(!p.isRain){ctx.shadowColor=p.color;ctx.shadowBlur=5;}
+    ctx.beginPath(); ctx.arc(p.x,p.y,Math.max(0,p.r*p.life),0,Math.PI*2); ctx.fill();
+    ctx.restore();
+  });
+
+  // Progress bar (if planted and not done)
+  if (planted && planted.stage < 20) {
+    const tree = TREES[planted.treeIdx];
+    const prog = planted.gameMins / tree.growMins;
+    const bw = 140, bh = 10;
+    const bx = planted.x - bw/2, by = GROUND_Y - getTreeHeight(planted.stage) - 28;
+    ctx.fillStyle='rgba(0,0,0,0.3)'; ctx.beginPath(); ctx.roundRect(bx,by,bw,bh,5); ctx.fill();
+    ctx.fillStyle = prog > 0.8 ? '#f0e040' : tree.leaves;
+    ctx.shadowColor = tree.leaves; ctx.shadowBlur = 4;
+    ctx.beginPath(); ctx.roundRect(bx,by,bw*Math.min(1,prog),bh,5); ctx.fill();
+    ctx.shadowBlur=0;
+    // Timer text
+    const minsLeft = Math.max(0, tree.growMins - planted.gameMins);
+    ctx.fillStyle='#fff'; ctx.font='bold 10px Share Tech Mono'; ctx.textAlign='center';
+    ctx.fillText(minsLeft.toFixed(1)+'min', planted.x, by-4);
+    // Stage label
+    ctx.fillStyle='rgba(255,255,255,0.7)'; ctx.font='9px Share Tech Mono';
+    ctx.fillText('Stufe '+planted.stage+'/20', planted.x, by+bh+14);
+  }
+
+  // Tree name label when done
+  if (planted && planted.stage >= 20) {
+    const tree = TREES[planted.treeIdx];
+    ctx.fillStyle = '#f0e040';
+    ctx.shadowColor = '#f0e040'; ctx.shadowBlur = 10;
+    ctx.font = 'bold 15px Fredoka One, cursive';
+    ctx.textAlign = 'center';
+    ctx.fillText(tree.icon + ' ' + tree.name + ' — Fertig!', planted.x, GROUND_Y - getTreeHeight(20) - 30);
+    ctx.shadowBlur = 0;
+  }
+
+  // Hotbar
+  drawHotbar();
+
+  // Dragged item
+  if (drag.active && inventory[drag.slot] !== null) {
+    const tIdx = inventory[drag.slot];
+    const tree = TREES[tIdx];
+    ctx.save();
+    ctx.globalAlpha = 0.85;
+    ctx.font = '28px serif'; ctx.textAlign='center';
+    ctx.fillText(tree.icon, drag.x, drag.y+8);
+    ctx.restore();
+  }
+
+  // Level bar at top
+  ctx.fillStyle='rgba(0,0,0,0.45)';
+  ctx.beginPath(); ctx.roundRect(W/2-120, 8, 240, 36, 10); ctx.fill();
+
+  const currentLevel = planted ? planted.treeIdx + 1 : (inventory.find(s=>s!==null) !== undefined ? (inventory.find(s=>s!==null)??0)+1 : 1);
+  const displayTree  = planted ? TREES[planted.treeIdx] : TREES[Math.min(19, (inventory.find(s=>s!==null)??0))];
+
+  ctx.textAlign='center';
+  ctx.font='bold 16px Fredoka One,cursive';
+  ctx.fillStyle='#f0e040';
+  ctx.shadowColor='rgba(240,224,64,0.4)'; ctx.shadowBlur=8;
+  ctx.fillText('Level ' + currentLevel + ' · ' + displayTree.icon + ' ' + displayTree.name, W/2, 32);
+  ctx.shadowBlur=0;
+}
+
+function drawHotbar() {
+  // Background
+  ctx.fillStyle='rgba(30,20,10,0.82)';
+  ctx.beginPath(); ctx.roundRect(0, HOTBAR_Y, W, HOTBAR_H, 0); ctx.fill();
+  ctx.fillStyle='rgba(80,60,30,0.4)';
+  ctx.fillRect(0, HOTBAR_Y, W, 2);
+
+  for (let s=0; s<SLOTS; s++) {
+    const sx = HOTBAR_X + s*(SLOT_SIZE+SLOT_GAP);
+    const sy = HOTBAR_Y + (HOTBAR_H-SLOT_SIZE)/2;
+
+    // Slot bg
+    const isActive = drag.slot === s && drag.active;
+    ctx.fillStyle = isActive ? 'rgba(240,192,48,0.25)' : 'rgba(60,45,25,0.7)';
+    ctx.strokeStyle = isActive ? 'rgba(240,192,48,0.8)' : 'rgba(120,90,50,0.6)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.roundRect(sx,sy,SLOT_SIZE,SLOT_SIZE,6); ctx.fill(); ctx.stroke();
+
+    // Slot number
+    ctx.font='8px Share Tech Mono'; ctx.fillStyle='rgba(150,120,70,0.6)'; ctx.textAlign='left';
+    ctx.fillText(s+1, sx+4, sy+11);
+
+    const item = inventory[s];
+    if (item !== null && !(isActive)) {
+      const tree = TREES[item];
+      // Seed icon
+      ctx.font='26px serif'; ctx.textAlign='center';
+      ctx.fillText(tree.icon, sx+SLOT_SIZE/2, sy+SLOT_SIZE/2+10);
+      // Tree name below icon
+      ctx.font='9px Fredoka One,cursive'; ctx.fillStyle='rgba(220,200,140,0.85)';
+      ctx.fillText(tree.name.split('baum')[0], sx+SLOT_SIZE/2, sy+SLOT_SIZE-6);
+    }
+  }
+
+  // Hint text
+  if (!planted && inventory.some(s=>s!==null)) {
+    ctx.font='11px Fredoka One,cursive'; ctx.fillStyle='rgba(200,180,100,0.55)'; ctx.textAlign='center';
+    ctx.fillText('Baum-Samen auf das Gras ziehen', W/2, HOTBAR_Y-10);
+  }
+}
+
+// ── LOOP ─────────────────────────────────────────────────────────────────
+function loop() {
+  update();
+  ctx.clearRect(0,0,W,H);
+  drawScene();
+  requestAnimationFrame(loop);
+}
+
+loop();
+</script>
+</body>
+</html>

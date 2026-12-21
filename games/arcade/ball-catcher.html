@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ball Catcher</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:      #04060f;
+    --neon1:   #00f5ff;
+    --neon2:   #ff006e;
+    --neon3:   #adff2f;
+    --neon4:   #ff9900;
+    --panel:   rgba(0,245,255,0.06);
+    --border:  rgba(0,245,255,0.18);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'Orbitron', monospace;
+    background: var(--bg);
+    color: var(--neon1);
+    height: 100dvh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    user-select: none;
+  }
+
+  /* scanlines overlay */
+  body::after {
+    content: '';
+    position: fixed; inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,.13) 2px,
+      rgba(0,0,0,.13) 4px
+    );
+    pointer-events: none;
+    z-index: 100;
+  }
+
+  /* subtle grid bg */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      linear-gradient(rgba(0,245,255,.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,245,255,.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── HUD ── */
+  #hud {
+    position: relative; z-index: 10;
+    display: flex; align-items: stretch; gap: 0;
+    width: 100%; max-width: 500px;
+    border-bottom: 1px solid var(--border);
+    background: var(--panel);
+  }
+  .hud-cell {
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    flex: 1; padding: 8px 4px;
+    border-right: 1px solid var(--border);
+  }
+  .hud-cell:last-child { border-right: none; }
+  .hud-lbl {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 7px; opacity: .55;
+    letter-spacing: .06em; margin-bottom: 4px;
+    text-transform: uppercase;
+  }
+  .hud-val {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 14px; line-height: 1;
+    text-shadow: 0 0 10px currentColor;
+  }
+  #scoreVal  { color: var(--neon3); }
+  #timerVal  { color: var(--neon1); font-variant-numeric: tabular-nums; }
+  #livesVal  { color: var(--neon2); letter-spacing: 3px; font-size: 12px; }
+  #hsVal     { color: var(--neon4); }
+
+  /* ── key hints ── */
+  #keyhints {
+    position: relative; z-index: 10;
+    display: flex; gap: 12px; padding: 4px 14px;
+    width: 100%; max-width: 500px;
+    background: rgba(0,0,0,.3);
+    border-bottom: 1px solid var(--border);
+    justify-content: flex-end;
+  }
+  .hint { font-size: 9px; opacity: .35; display: flex; align-items: center; gap: 4px; font-family: 'Orbitron', monospace; }
+  .hint kbd {
+    font-family: 'Press Start 2P', monospace; font-size: 8px;
+    background: rgba(0,245,255,.08); border: 1px solid rgba(0,245,255,.2);
+    border-radius: 3px; padding: 2px 5px;
+  }
+
+  /* ── arena ── */
+  #arena {
+    position: relative; z-index: 1;
+    flex: 1; width: 100%; max-width: 500px;
+    overflow: hidden;
+  }
+  #gameCanvas {
+    display: block; width: 100%; height: 100%;
+    cursor: none;
+  }
+
+  /* ── overlays ── */
+  .overlay {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 18px;
+    background: rgba(4,6,15,.92);
+    backdrop-filter: blur(4px);
+    z-index: 20; text-align: center; padding: 28px;
+    transition: opacity .3s;
+  }
+  .overlay.hidden { opacity: 0; pointer-events: none; }
+
+  .overlay h1 {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(20px, 6vw, 36px);
+    line-height: 1.4;
+    text-shadow: 0 0 20px var(--neon1), 0 0 40px var(--neon1);
+    color: var(--neon1);
+  }
+  .overlay .sub {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 9px; opacity: .6; line-height: 1.8;
+    max-width: 300px;
+  }
+  .overlay .big-score {
+    font-family: 'Press Start 2P', monospace;
+    font-size: clamp(28px, 9vw, 52px);
+    color: var(--neon3);
+    text-shadow: 0 0 20px var(--neon3);
+  }
+  .overlay .label-sm {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 8px; opacity: .5; margin-bottom: -10px;
+  }
+  .overlay .hs-val {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 18px; color: var(--neon4);
+    text-shadow: 0 0 14px var(--neon4);
+  }
+  .overlay .time-val {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 12px; color: var(--neon1); opacity: .7;
+  }
+
+  .btn {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 12px;
+    padding: 14px 32px;
+    border: 2px solid var(--neon1);
+    border-radius: 4px;
+    cursor: pointer;
+    background: rgba(0,245,255,.1);
+    color: var(--neon1);
+    text-shadow: 0 0 8px var(--neon1);
+    box-shadow: 0 0 16px rgba(0,245,255,.3), inset 0 0 16px rgba(0,245,255,.05);
+    transition: all .15s;
+    margin-top: 6px;
+  }
+  .btn:hover {
+    background: rgba(0,245,255,.22);
+    box-shadow: 0 0 28px rgba(0,245,255,.6), inset 0 0 20px rgba(0,245,255,.1);
+    transform: scale(1.04);
+  }
+
+  /* pause overlay */
+  #pauseOverlay {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 10px;
+    background: rgba(4,6,15,.8); backdrop-filter: blur(6px);
+    z-index: 18; pointer-events: none;
+    opacity: 0; transition: opacity .2s;
+  }
+  #pauseOverlay.visible { opacity: 1; pointer-events: auto; }
+  #pauseOverlay h2 {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 28px; color: var(--neon1);
+    text-shadow: 0 0 20px var(--neon1);
+  }
+  #pauseOverlay p {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 8px; opacity: .45;
+  }
+
+  /* flash */
+  #hitFlash {
+    position: absolute; inset: 0; pointer-events: none; z-index: 17; opacity: 0;
+  }
+  #hitFlash.red   { animation: flashFade .4s ease-out forwards; background: rgba(255,0,80,.2); }
+  #hitFlash.green { animation: flashFade .3s ease-out forwards; background: rgba(0,255,100,.1); }
+  @keyframes flashFade { 0%{opacity:1} 100%{opacity:0} }
+
+  /* floating score text */
+  .float-text {
+    position: fixed; pointer-events: none;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 14px; font-weight: 700;
+    animation: floatUp .7s ease-out forwards;
+    z-index: 200; text-shadow: 0 0 8px currentColor;
+  }
+  @keyframes floatUp {
+    0%   { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-52px) scale(1.2); opacity: 0; }
+  }
+
+  /* particle */
+  .particle {
+    position: fixed; border-radius: 50%; pointer-events: none;
+    animation: pFly var(--dur) ease-out forwards;
+  }
+  @keyframes pFly {
+    0%   { transform: translate(0,0) scale(1); opacity: 1; }
+    100% { transform: translate(var(--tx),var(--ty)) scale(0); opacity: 0; }
+  }
+
+  @keyframes shake {
+    0%,100%{transform:translateX(0)}
+    20%{transform:translateX(-8px)} 40%{transform:translateX(8px)}
+    60%{transform:translateX(-5px)} 80%{transform:translateX(5px)}
+  }
+</style>
+</head>
+<body>
+
+<!-- HUD -->
+<div id="hud">
+  <div class="hud-cell">
+    <div class="hud-lbl">Score</div>
+    <div class="hud-val" id="scoreVal">0</div>
+  </div>
+  <div class="hud-cell">
+    <div class="hud-lbl">Zeit</div>
+    <div class="hud-val" id="timerVal">0:00</div>
+  </div>
+  <div class="hud-cell">
+    <div class="hud-lbl">Leben</div>
+    <div class="hud-val" id="livesVal">♥♥♥</div>
+  </div>
+  <div class="hud-cell">
+    <div class="hud-lbl">Best</div>
+    <div class="hud-val" id="hsVal">0</div>
+  </div>
+</div>
+
+<div id="keyhints">
+  <span class="hint"><kbd>←→</kbd> bewegen</span>
+  <span class="hint"><kbd>H</kbd> pause</span>
+  <span class="hint"><kbd>T</kbd> tasten</span>
+</div>
+
+<!-- Arena -->
+<div id="arena">
+  <canvas id="gameCanvas"></canvas>
+  <div id="hitFlash"></div>
+
+  <div id="pauseOverlay">
+    <h2>PAUSE</h2>
+    <p>drücke H zum fortsetzen</p>
+  </div>
+
+  <!-- Start screen -->
+  <div class="overlay" id="startScreen">
+    <h1>BALL<br>CATCHER</h1>
+    <p class="sub">Fange bunte Bälle · Meide Bomben<br>3 Leben · So viele Punkte wie möglich</p>
+    <button class="btn" id="startBtn">START</button>
+  </div>
+
+  <!-- Game over screen -->
+  <div class="overlay hidden" id="gameOverScreen">
+    <h1>GAME<br>OVER</h1>
+    <div class="big-score" id="finalScore">0</div>
+    <div class="time-val" id="finalTime"></div>
+    <div class="label-sm">HIGHSCORE</div>
+    <div class="hs-val" id="hsOver">0</div>
+    <button class="btn" id="restartBtn">RETRY</button>
+  </div>
+
+  <!-- Keybind overlay -->
+  <div class="overlay hidden" id="keybindScreen">
+    <h1 style="font-size:clamp(16px,4vw,22px)">TASTEN</h1>
+    <div style="display:flex;flex-direction:column;gap:10px;width:280px;margin-top:4px">
+      <div style="display:flex;justify-content:space-between;align-items:center;background:rgba(0,245,255,.05);border:1px solid rgba(0,245,255,.1);border-radius:6px;padding:10px 14px">
+        <span style="font-family:'Press Start 2P',monospace;font-size:8px;opacity:.7">Spieler bewegen</span>
+        <span style="font-family:'Press Start 2P',monospace;font-size:8px;color:var(--neon1);background:rgba(0,245,255,.15);padding:4px 8px;border-radius:4px">← → / Maus</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;background:rgba(0,245,255,.05);border:1px solid rgba(0,245,255,.1);border-radius:6px;padding:10px 14px">
+        <span style="font-family:'Press Start 2P',monospace;font-size:8px;opacity:.7">Pausieren</span>
+        <span style="font-family:'Press Start 2P',monospace;font-size:8px;color:var(--neon1);background:rgba(0,245,255,.15);padding:4px 8px;border-radius:4px">H</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;background:rgba(0,245,255,.05);border:1px solid rgba(0,245,255,.1);border-radius:6px;padding:10px 14px">
+        <span style="font-family:'Press Start 2P',monospace;font-size:8px;opacity:.7">Tastenbelegung</span>
+        <span style="font-family:'Press Start 2P',monospace;font-size:8px;color:var(--neon1);background:rgba(0,245,255,.15);padding:4px 8px;border-radius:4px">T</span>
+      </div>
+    </div>
+    <p style="font-family:'Press Start 2P',monospace;font-size:7px;opacity:.3;margin-top:8px">T drücken zum schließen</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  const canvas       = document.getElementById('gameCanvas');
+  const ctx          = canvas.getContext('2d');
+  const arena        = document.getElementById('arena');
+  const pauseOverlay = document.getElementById('pauseOverlay');
+  const hitFlash     = document.getElementById('hitFlash');
+
+  // ── Audio ────────────────────────────────────────────────────────────────
+  let audioCtx = null;
+  function ac() {
+    if (!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)();
+    return audioCtx;
+  }
+  function tone(freq, type, vol, dur, freqEnd) {
+    try {
+      const a = ac(), o = a.createOscillator(), g = a.createGain(), t = a.currentTime;
+      o.type = type; o.frequency.setValueAtTime(freq, t);
+      if (freqEnd) o.frequency.exponentialRampToValueAtTime(freqEnd, t+dur);
+      g.gain.setValueAtTime(vol, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t+dur);
+      o.connect(g); g.connect(a.destination);
+      o.start(t); o.stop(t+dur+.01);
+    } catch(_) {}
+  }
+  function playCatch(pts) {
+    // higher pts = higher pitched catch sound
+    const f = 300 + pts * 18;
+    tone(f, 'sine', 0.3, 0.15, f*1.5);
+  }
+  function playMiss() {
+    tone(180,'triangle',0.4,0.25,80);
+    setTimeout(()=>tone(120,'triangle',0.3,0.2,60),120);
+  }
+  function playBombCatch() {
+    tone(120,'sawtooth',0.45,0.12,60);
+    setTimeout(()=>tone(80,'sawtooth',0.35,0.2,40),100);
+  }
+  function playGameOver() {
+    [440,370,300,200].forEach((f,i)=>setTimeout(()=>tone(f,'sine',0.28,0.22),i*180));
+  }
+
+  // ── Constants ────────────────────────────────────────────────────────────
+  const PADDLE_H      = 14;
+  const PADDLE_W_BASE = 90;
+  const BALL_R_MIN    = 10;
+  const BALL_R_MAX    = 18;
+  const BOMB_R        = 16;
+  const TARGET_FPS    = 60;
+  const RAMP_DURATION = 180; // 3 min to full difficulty
+
+  // Ball colour → points mapping
+  const BALL_TYPES = [
+    { color:'#00f5ff', glow:'#00f5ff', pts: 1  },  // cyan   – common
+    { color:'#adff2f', glow:'#adff2f', pts: 2  },  // lime
+    { color:'#ff9900', glow:'#ff9900', pts: 3  },  // orange
+    { color:'#ff006e', glow:'#ff006e', pts: 5  },  // pink   – rare
+    { color:'#c77dff', glow:'#c77dff', pts: 4  },  // purple
+    { color:'#ffffff', glow:'#e0e0ff', pts: 7  },  // white  – ultra rare
+  ];
+  // weights (higher = more frequent)
+  const BALL_WEIGHTS = [40, 28, 18, 6, 10, 3];
+
+  function pickBallType() {
+    const total = BALL_WEIGHTS.reduce((a,b)=>a+b, 0);
+    let r = Math.random()*total;
+    for (let i=0; i<BALL_WEIGHTS.length; i++) {
+      r -= BALL_WEIGHTS[i];
+      if (r <= 0) return BALL_TYPES[i];
+    }
+    return BALL_TYPES[0];
+  }
+
+  // ── State ────────────────────────────────────────────────────────────────
+  let objs=[], score=0, lives=3, hs=0;
+  let running=false, paused=false, keybindOpen=false;
+  let animId=null, lastTs=null;
+  let spawnTimer=0;          // counts up to next spawn (seconds)
+  let gameStartTime=0, pausedMs=0, pauseBegin=0;
+  let elapsedSecs=0;
+  let timerInterval=null;
+
+  // Paddle
+  let paddleX = 0;           // center x
+  let targetX = 0;           // mouse/key target
+  const keys  = { left:false, right:false };
+
+  // ── Resize ───────────────────────────────────────────────────────────────
+  function resize() {
+    canvas.width  = arena.clientWidth;
+    canvas.height = arena.clientHeight;
+    paddleX = canvas.width / 2;
+    targetX = paddleX;
+  }
+  resize();
+  new ResizeObserver(resize).observe(arena);
+
+  // ── Helpers ──────────────────────────────────────────────────────────────
+  function lerp(a,b,t){ return a+(b-a)*t; }
+  function gameElapsed(){ return (performance.now()-gameStartTime-pausedMs)/1000; }
+  function diffT(){ return Math.min(1, gameElapsed()/RAMP_DURATION); }
+
+  function currentSpawnInterval(){
+    // starts 1.4s, ramps down to 0.55s
+    return lerp(1.4, 0.55, diffT());
+  }
+  function currentFallSpeed(){
+    // px/sec: starts 160, ramps to 340
+    return lerp(160, 340, diffT());
+  }
+  function bombChance(){
+    // probability per spawn: starts 12%, ramps to 25%
+    return lerp(0.12, 0.25, diffT());
+  }
+  function fmtTime(s){
+    return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+  }
+
+  // ── Spawn ────────────────────────────────────────────────────────────────
+  // Returns estimated time (sec) until object o reaches the bottom
+  // ── Arrival-time helpers ────────────────────────────────────────────────
+  // Seconds until a LIVE object reaches the catch zone (accounts for current y)
+  function timeToArrival(o) {
+    const catchY = canvas.height - PADDLE_H - 8;
+    const dist   = catchY - o.y;
+    return dist > 0 ? dist / o.spd : 0;
+  }
+
+  // Seconds until a brand-new object (at y = -r) reaches the catch zone
+  function newArrival(r, spd) {
+    const catchY = canvas.height - PADDLE_H - 8;
+    return (catchY + r) / spd;           // travels from -r down to catchY
+  }
+
+  // Safe horizontal gap: player must be able to cross the whole screen in
+  // the time between two arrivals. If gap < threshold → too close in time.
+  const SAFE_GAP_SEC  = 0.42;            // anything closer than this = conflict
+  const MIN_HORIZ_PX  = PADDLE_W_BASE * 1.9; // also enforce pixel distance
+
+  function fairX(r, spd) {
+    const tNew = newArrival(r, spd);
+
+    // Every live object that will arrive within SAFE_GAP_SEC of the new one
+    const conflicts = objs
+      .filter(o => o.alive)
+      .filter(o => Math.abs(timeToArrival(o) - tNew) < SAFE_GAP_SEC)
+      .map(o => o.x);
+
+    if (conflicts.length === 0) {
+      // No conflicts – pick freely
+      return r + Math.random() * (canvas.width - 2 * r);
+    }
+
+    // Build a list of candidate X positions and score each by minimum distance
+    // from all conflict positions. Pick the best scoring one.
+    const STEPS = 40;
+    let bestX = r, bestScore = -1;
+    for (let i = 0; i <= STEPS; i++) {
+      const cand = r + (i / STEPS) * (canvas.width - 2 * r);
+      const minD = Math.min(...conflicts.map(cx => Math.abs(cand - cx)));
+      if (minD > bestScore) { bestScore = minD; bestX = cand; }
+    }
+
+    // If even the best position is too close, stagger the speed slightly so
+    // arrival times diverge (shift by ±0.15 of base speed)
+    if (bestScore < MIN_HORIZ_PX) {
+      // Return best anyway – at least maximally separated
+    }
+    return bestX;
+  }
+
+  function spawnObj() {
+    const isBomb = Math.random() < bombChance();
+    const r      = isBomb ? BOMB_R : lerp(BALL_R_MIN, BALL_R_MAX, Math.random());
+    const spd    = currentFallSpeed() * (0.95 + Math.random()*0.1);  // tight variation → predictable gaps
+    const x      = fairX(r, spd);
+
+    if (isBomb) {
+      objs.push({ x, y:-r, r, spd, type:'bomb', alive:true, wobT:0,
+                  wobAmp: 0.5+Math.random()*0.8, wobFreq:0.03+Math.random()*0.02, wobOff:Math.random()*Math.PI*2 });
+    } else {
+      const bt = pickBallType();
+      objs.push({ x, y:-r, r, spd, type:'ball', alive:true, wobT:0,
+                  wobAmp: 0.4+Math.random()*0.7, wobFreq:0.03+Math.random()*0.02, wobOff:Math.random()*Math.PI*2,
+                  color: bt.color, glow: bt.glow, pts: bt.pts });
+    }
+  }
+
+  // ── Draw ─────────────────────────────────────────────────────────────────
+  function drawPaddle() {
+    const W = PADDLE_W_BASE;
+    const H = PADDLE_H;
+    const x = paddleX - W/2;
+    const y = canvas.height - H - 8;
+
+    // glow
+    ctx.save();
+    ctx.shadowColor = '#00f5ff';
+    ctx.shadowBlur  = 18;
+
+    // body
+    const grad = ctx.createLinearGradient(x,y, x,y+H);
+    grad.addColorStop(0,'rgba(0,245,255,0.95)');
+    grad.addColorStop(1,'rgba(0,150,200,0.7)');
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.roundRect(x, y, W, H, H/2);
+    ctx.fill();
+
+    // highlight stripe
+    ctx.fillStyle = 'rgba(255,255,255,0.35)';
+    ctx.beginPath();
+    ctx.roundRect(x+6, y+2, W-12, 4, 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  function drawBall(o) {
+    ctx.save();
+    ctx.shadowColor = o.glow;
+    ctx.shadowBlur  = 16;
+
+    const grd = ctx.createRadialGradient(o.x-o.r*.3, o.y-o.r*.3, o.r*.1, o.x, o.y, o.r);
+    grd.addColorStop(0, o.color+'ff');
+    grd.addColorStop(0.6, o.color+'bb');
+    grd.addColorStop(1, o.color+'33');
+    ctx.beginPath(); ctx.arc(o.x, o.y, o.r, 0, Math.PI*2);
+    ctx.fillStyle = grd; ctx.fill();
+
+    // shine
+    const shine = ctx.createRadialGradient(o.x-o.r*.3, o.y-o.r*.3, 1, o.x-o.r*.3, o.y-o.r*.3, o.r*.5);
+    shine.addColorStop(0,'rgba(255,255,255,.6)');
+    shine.addColorStop(1,'rgba(255,255,255,0)');
+    ctx.beginPath(); ctx.arc(o.x-o.r*.2, o.y-o.r*.2, o.r*.4, 0, Math.PI*2);
+    ctx.fillStyle = shine; ctx.fill();
+
+    ctx.restore();
+  }
+
+  function drawBomb(o) {
+    ctx.save();
+    ctx.shadowColor = '#ff003c';
+    ctx.shadowBlur  = 20;
+
+    // body
+    ctx.beginPath(); ctx.arc(o.x, o.y, o.r, 0, Math.PI*2);
+    ctx.fillStyle = '#1a1a2e'; ctx.fill();
+    ctx.strokeStyle = '#ff003c'; ctx.lineWidth = 2.5; ctx.stroke();
+
+    // fuse
+    ctx.beginPath();
+    ctx.moveTo(o.x+o.r*.3, o.y-o.r*.7);
+    ctx.quadraticCurveTo(o.x+o.r*.8, o.y-o.r*1.2, o.x+o.r*.5, o.y-o.r*1.5);
+    ctx.strokeStyle = '#ff9900'; ctx.lineWidth = 2;
+    ctx.shadowColor = '#ff9900'; ctx.shadowBlur = 8;
+    ctx.stroke();
+
+    // skull emoji-ish: X eyes + grimace
+    ctx.shadowBlur = 0;
+    ctx.fillStyle  = '#ff003c';
+    ctx.font = `bold ${Math.round(o.r*1.1)}px monospace`;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('💣', o.x, o.y+1);
+
+    ctx.restore();
+  }
+
+  // ── Main loop ────────────────────────────────────────────────────────────
+  function loop(ts) {
+    if (!running) return;
+
+    if (paused) {
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      objs.forEach(o=>{ if(o.alive) o.type==='bomb'?drawBomb(o):drawBall(o); });
+      drawPaddle();
+      animId = requestAnimationFrame(loop);
+      return;
+    }
+
+    const dt = lastTs===null ? 1/TARGET_FPS : Math.min((ts-lastTs)/1000, 0.1);
+    lastTs = ts;
+
+    // ── Move paddle ──
+    const PADDLE_SPD = 520; // px/sec for keyboard
+    if (keys.left)  targetX -= PADDLE_SPD * dt;
+    if (keys.right) targetX += PADDLE_SPD * dt;
+    const hw = PADDLE_W_BASE/2;
+    targetX  = Math.max(hw, Math.min(canvas.width - hw, targetX));
+    // smooth follow
+    paddleX += (targetX - paddleX) * Math.min(1, dt * 22);
+
+    // ── Spawn ──
+    spawnTimer += dt;
+    if (spawnTimer >= currentSpawnInterval()) {
+      spawnTimer = 0;
+      spawnObj();
+    }
+
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    // ── Update & draw objects ──
+    const PY = canvas.height - PADDLE_H - 8; // paddle top y
+
+    for (let i = objs.length-1; i >= 0; i--) {
+      const o = objs[i];
+      if (!o.alive) { objs.splice(i,1); continue; }
+
+      o.wobT += dt * TARGET_FPS;
+      o.y    += o.spd * dt;
+      o.x    += Math.sin(o.wobT * o.wobFreq + o.wobOff) * o.wobAmp;
+      o.x     = Math.max(o.r, Math.min(canvas.width - o.r, o.x));
+
+      // ── Collision with paddle ──
+      if (o.y + o.r >= PY && o.y - o.r <= PY + PADDLE_H) {
+        if (o.x > paddleX - hw - o.r && o.x < paddleX + hw + o.r) {
+          o.alive = false;
+          if (o.type === 'ball') {
+            onCatch(o);
+          } else {
+            onBombCatch(o);
+          }
+          continue;
+        }
+      }
+
+      // ── Missed (fell past paddle) ──
+      if (o.y - o.r > canvas.height) {
+        o.alive = false;
+        if (o.type === 'ball') onMiss(o);
+        // bomb missed = no penalty
+        continue;
+      }
+
+      o.type === 'bomb' ? drawBomb(o) : drawBall(o);
+    }
+
+    drawPaddle();
+    animId = requestAnimationFrame(loop);
+  }
+
+  // ── Catch / miss handlers ─────────────────────────────────────────────────
+  function onCatch(o) {
+    score += o.pts;
+    if (score > hs) hs = score;
+    updateHUD();
+    playCatch(o.pts);
+    spawnParticles(o.x, o.y, o.color, false);
+    floatText(o.x, o.y, '+'+o.pts, o.color);
+    flash('green');
+  }
+
+  function onBombCatch(o) {
+    loseLife();
+    playBombCatch();
+    spawnParticles(o.x, o.y, '#ff003c', true);
+    floatText(o.x, o.y, '💥 -1', '#ff003c');
+  }
+
+  function onMiss(o) {
+    loseLife();
+    playMiss();
+    floatText(o.x, canvas.height - 30, 'MISS', '#ff006e');
+  }
+
+  // ── Life management ───────────────────────────────────────────────────────
+  function loseLife() {
+    if (!running) return;
+    lives--;
+    updateHUD();
+    shakeArena();
+    flash('red');
+    if (lives <= 0) endGame();
+  }
+
+  function shakeArena() {
+    arena.style.animation = 'none'; arena.offsetHeight;
+    arena.style.animation = 'shake .35s ease';
+  }
+
+  function flash(type) {
+    hitFlash.className = '';
+    hitFlash.offsetHeight;
+    hitFlash.className = type;
+    hitFlash.addEventListener('animationend', ()=>hitFlash.className='', {once:true});
+  }
+
+  // ── Particles ─────────────────────────────────────────────────────────────
+  function spawnParticles(x, y, col, isBomb) {
+    const rect = canvas.getBoundingClientRect();
+    const ax = rect.left + x, ay = rect.top + y;
+    const n = isBomb ? 14 : 10;
+    for (let i=0;i<n;i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      const angle = Math.random()*Math.PI*2;
+      const dist  = 20 + Math.random()*50;
+      const size  = 4 + Math.random()*7;
+      p.style.cssText = `left:${ax}px;top:${ay}px;width:${size}px;height:${size}px;`
+        +`background:${col};box-shadow:0 0 6px ${col};`
+        +`--tx:${Math.cos(angle)*dist}px;--ty:${Math.sin(angle)*dist}px;`
+        +`--dur:${.35+Math.random()*.35}s;`;
+      document.body.appendChild(p);
+      p.addEventListener('animationend',()=>p.remove());
+    }
+  }
+
+  function floatText(x, y, txt, col) {
+    const rect = canvas.getBoundingClientRect();
+    const el = document.createElement('div');
+    el.className = 'float-text';
+    el.style.left  = (rect.left + x) + 'px';
+    el.style.top   = (rect.top  + y) + 'px';
+    el.style.color = col;
+    el.textContent = txt;
+    document.body.appendChild(el);
+    el.addEventListener('animationend',()=>el.remove());
+  }
+
+  // ── HUD ───────────────────────────────────────────────────────────────────
+  function updateHUD() {
+    document.getElementById('scoreVal').textContent = score;
+    document.getElementById('hsVal').textContent    = hs;
+    document.getElementById('hsOver').textContent   = hs;
+    document.getElementById('finalScore').textContent = score;
+    const hearts = '♥'.repeat(Math.max(0,lives)) + '♡'.repeat(Math.max(0,3-lives));
+    document.getElementById('livesVal').textContent = hearts;
+  }
+
+  // ── Timer ─────────────────────────────────────────────────────────────────
+  function startTimer() {
+    clearInterval(timerInterval);
+    timerInterval = setInterval(()=>{
+      if (!running || paused) return;
+      elapsedSecs = Math.floor(gameElapsed());
+      document.getElementById('timerVal').textContent = fmtTime(elapsedSecs);
+    }, 200);
+  }
+
+  // ── Pause ─────────────────────────────────────────────────────────────────
+  function togglePause() {
+    if (!running) return;
+    paused = !paused;
+    pauseOverlay.classList.toggle('visible', paused);
+    if (paused) { pauseBegin = performance.now(); }
+    else        { pausedMs += performance.now()-pauseBegin; lastTs = null; }
+  }
+
+  // ── Keybind ───────────────────────────────────────────────────────────────
+  function toggleKeybind() {
+    keybindOpen = !keybindOpen;
+    document.getElementById('keybindScreen').classList.toggle('hidden', !keybindOpen);
+    if (keybindOpen && running && !paused)   togglePause();
+    else if (!keybindOpen && running && paused) togglePause();
+  }
+
+  // ── Game flow ──────────────────────────────────────────────────────────────
+  function startGame() {
+    objs=[]; score=0; lives=3; elapsedSecs=0;
+    paused=false; keybindOpen=false; lastTs=null;
+    pausedMs=0; pauseBegin=0; spawnTimer=0;
+    gameStartTime = performance.now();
+    paddleX = canvas.width/2;
+    targetX = paddleX;
+
+    document.getElementById('startScreen').classList.add('hidden');
+    document.getElementById('gameOverScreen').classList.add('hidden');
+    document.getElementById('keybindScreen').classList.add('hidden');
+    pauseOverlay.classList.remove('visible');
+    document.getElementById('timerVal').textContent = '0:00';
+    updateHUD();
+    running = true;
+    startTimer();
+    if (animId) cancelAnimationFrame(animId);
+    animId = requestAnimationFrame(loop);
+  }
+
+  function endGame() {
+    running=false; paused=false; keybindOpen=false;
+    clearInterval(timerInterval);
+    cancelAnimationFrame(animId);
+    pauseOverlay.classList.remove('visible');
+    playGameOver();
+    updateHUD();
+    document.getElementById('finalTime').textContent = '⏱ ' + fmtTime(elapsedSecs);
+    setTimeout(()=>
+      document.getElementById('gameOverScreen').classList.remove('hidden'), 700);
+  }
+
+  // ── Input ──────────────────────────────────────────────────────────────────
+  // Mouse / touch → move paddle target
+  // Mouse movement removed – keyboard only (← → / A D)
+
+  // Keyboard
+  document.addEventListener('keydown', e => {
+    const k = e.key.toLowerCase();
+    if (k==='arrowleft'  || k==='a') keys.left  = true;
+    if (k==='arrowright' || k==='d') keys.right = true;
+    if (k==='h' && !keybindOpen) togglePause();
+    if (k==='t') toggleKeybind();
+  });
+  document.addEventListener('keyup', e => {
+    const k = e.key.toLowerCase();
+    if (k==='arrowleft'  || k==='a') keys.left  = false;
+    if (k==='arrowright' || k==='d') keys.right = false;
+  });
+
+  // Page visibility
+  document.addEventListener('visibilitychange',()=>{
+    if (document.hidden && running && !paused) togglePause();
+  });
+
+  document.getElementById('startBtn').addEventListener('click',   startGame);
+  document.getElementById('restartBtn').addEventListener('click', startGame);
+
+  updateHUD();
+})();
+</script>
+</body>
+</html>

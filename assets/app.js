@@ -2,7 +2,7 @@ import { drawCover } from './cover.js';
 import { drawCabinet, startScene } from './scene.js';
 
 const $ = id => document.getElementById(id);
-const COLORS = ['#f0716a', '#5fb8f0', '#77cf6e', '#eab04a', '#ab95f5', '#f58f4f', '#4fcdb9', '#ee86bb', '#b9c65a', '#9fb0d6'];
+const COLORS = ['#f0716a', '#5fb8f0', '#77cf6e', '#eab04a', '#ab95f5', '#f58f4f', '#4fcdb9', '#ee86bb', '#b9c65a', '#9fb0d6', '#d88f6a', '#5fd3e6', '#d98be8', '#e6d36a'];
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const store = {
   get(k) { try { const v = JSON.parse(localStorage.getItem('plyon.' + k)); return Array.isArray(v) ? v : []; } catch { return []; } },
@@ -136,9 +136,21 @@ function route() {
   store.set('recent', recent);
   $('player-title').textContent = game.title;
   paintFav($('player-fav'), game);
-  const frame = el('iframe', { src: game.path.split('/').map(encodeURIComponent).join('/'), title: game.title, allow: 'fullscreen; autoplay; gamepad; accelerometer; gyroscope' });
+  const src = game.path.split('/').map(encodeURIComponent).join('/');
+  const frame = el('iframe', { title: game.title, allow: 'fullscreen; autoplay; gamepad; accelerometer; gyroscope' });
   frame.onload = () => frame.focus();
+  if (game.mp) loadAlone(frame, src); else frame.src = src;
   $('stage').replaceChildren(frame);
+}
+// Mehrspieler-Spiele warten im iframe auf eine Plyon-Gegenstelle. Mit parent = window halten sie sich
+// für direkt geöffnet und starten ihren eingebauten Modus gegen den Computer.
+async function loadAlone(frame, src) {
+  try {
+    const res = await fetch(src);
+    if (!res.ok) throw new Error(res.status);
+    const html = await res.text(), base = new URL(src, location.href).href;
+    frame.srcdoc = html.replace(/^\s*(<!doctype[^>]*>)?/i, m => `${m}<base href="${base}"><script>Object.defineProperty(window,'parent',{value:window})</script>`);
+  } catch (e) { console.error(e); frame.src = src; }
 }
 
 /* Start */

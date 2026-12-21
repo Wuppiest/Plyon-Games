@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ORBIT</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #04060f;
+    --blue: #4090ff;
+    --blue2: #2060cc;
+    --cyan: #60d8ff;
+    --cream: #d8eeff;
+    --red: #ff4040;
+    --green: #40ff90;
+    --text2: #2a4060;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background: var(--bg);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    min-height: 100vh;
+    font-family: 'Share Tech Mono', monospace;
+    overflow: hidden;
+    user-select: none;
+    cursor: none;
+  }
+  #overlay, #overlay *, #pause-screen, #pause-screen *, #keys-screen, #keys-screen * {
+    cursor: default;
+  }
+  .ov-btn { cursor: pointer !important; }
+  #wrap { position: relative; }
+  canvas { display: block; }
+
+  /* HUD */
+  #hud {
+    position: absolute; top: 0; left: 0; right: 0;
+    padding: 16px 22px;
+    display: flex; justify-content: space-between; align-items: flex-start;
+    pointer-events: none;
+  }
+  .hud-lbl { font-size: 8px; letter-spacing: 3px; color: var(--text2); text-transform: uppercase; margin-bottom: 2px; }
+  .hud-val { font-family: 'Cinzel', serif; font-size: 24px; font-weight: 700; color: var(--blue); line-height: 1; text-shadow: 0 0 16px rgba(64,144,255,0.5); }
+  .hud-val.best { color: #6080aa; }
+
+  /* OVERLAY */
+  #overlay {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    background: rgba(4,6,15,0.92);
+    backdrop-filter: blur(6px);
+  }
+  #overlay.hidden { display: none; }
+  .ov-title {
+    font-family: 'Cinzel', serif;
+    font-size: 72px; font-weight: 900;
+    color: var(--blue);
+    letter-spacing: 12px;
+    text-shadow: 0 0 40px rgba(64,144,255,0.6), 0 0 80px rgba(64,144,255,0.2);
+    margin-bottom: 6px;
+  }
+  .ov-sub { font-size: 10px; letter-spacing: 5px; color: var(--text2); margin-bottom: 48px; }
+  .ov-scores { display: flex; gap: 50px; margin-bottom: 44px; }
+  .ov-stat { text-align: center; }
+  .ov-stat-lbl { font-size: 8px; letter-spacing: 3px; color: var(--text2); margin-bottom: 8px; }
+  .ov-stat-val { font-family: 'Cinzel', serif; font-size: 36px; font-weight: 700; color: var(--blue); }
+  .ov-stat-val.best { color: #6080aa; }
+  .ov-gameover { font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 6px; color: var(--red); margin-bottom: 32px; text-shadow: 0 0 16px rgba(255,64,64,0.6); }
+  .ov-btn {
+    font-family: 'Cinzel', serif; font-size: 15px; font-weight: 700;
+    letter-spacing: 5px; padding: 14px 44px;
+    background: transparent; border: 2px solid var(--blue);
+    color: var(--blue); cursor: pointer; transition: all 0.15s; cursor: default;
+  }
+  .ov-btn:hover { background: var(--blue); color: var(--bg); box-shadow: 0 0 28px rgba(64,144,255,0.4); }
+  .ov-hint { font-size: 9px; letter-spacing: 3px; color: #1a2a40; margin-top: 18px; }
+  .new-best { font-size: 9px; letter-spacing: 4px; color: var(--green); margin-top: 6px; animation: nb 0.7s ease-in-out infinite alternate; }
+  @keyframes nb { from{opacity:0.4} to{opacity:1} }
+
+  /* PAUSE */
+  #pause-screen {
+    display: none; position: absolute; inset: 0;
+    background: rgba(4,6,15,0.82); backdrop-filter: blur(6px);
+    align-items: center; justify-content: center; flex-direction: column; gap: 12px;
+  }
+  #pause-screen.show { display: flex; }
+  .pause-title { font-family: 'Cinzel', serif; font-size: 48px; font-weight: 900; color: var(--blue); letter-spacing: 8px; text-shadow: 0 0 30px rgba(64,144,255,0.4); }
+  .pause-sub { font-size: 10px; letter-spacing: 4px; color: var(--text2); }
+
+  /* KEYS */
+  #keys-screen {
+    display: none; position: absolute; inset: 0;
+    background: rgba(4,6,15,0.90); backdrop-filter: blur(6px);
+    align-items: center; justify-content: center; flex-direction: column;
+  }
+  #keys-screen.show { display: flex; }
+  .keys-title { font-family: 'Cinzel', serif; font-size: 20px; font-weight: 700; color: var(--blue); letter-spacing: 6px; margin-bottom: 28px; text-shadow: 0 0 16px rgba(64,144,255,0.4); }
+  .key-row { display: flex; align-items: center; gap: 18px; margin-bottom: 14px; width: 320px; }
+  .key-badge { font-family: 'Cinzel', serif; font-size: 12px; font-weight: 700; color: var(--bg); background: var(--blue); padding: 5px 13px; min-width: 80px; text-align: center; letter-spacing: 2px; box-shadow: 0 0 12px rgba(64,144,255,0.3); flex-shrink: 0; }
+  .key-desc { font-size: 12px; letter-spacing: 2px; color: #3a6090; }
+  .keys-close { font-size: 9px; letter-spacing: 3px; color: #1a3050; margin-top: 24px; }
+
+  /* WAVE FLASH */
+  #wave-flash {
+    position: absolute; top: 45%; left: 50%; transform: translate(-50%,-50%);
+    font-family: 'Cinzel', serif; font-size: 16px; letter-spacing: 6px;
+    color: var(--cyan); pointer-events: none; opacity: 0;
+    text-shadow: 0 0 20px rgba(96,216,255,0.7);
+    transition: opacity 0.4s;
+  }
+  #wave-flash.show { opacity: 1; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="c"></canvas>
+
+  <div id="hud">
+    <div>
+      <div class="hud-lbl">Überlebt</div>
+      <div class="hud-val" id="h-score">0s</div>
+    </div>
+    <div style="text-align:center">
+      <div class="hud-lbl">Leben</div>
+      <div id="h-lives" style="padding-top:4px"></div>
+    </div>
+    <div style="text-align:right">
+      <div class="hud-lbl">Welle</div>
+      <div class="hud-val" id="h-wave" style="font-size:18px">1</div>
+      <div class="hud-lbl" style="margin-top:6px">Rekord</div>
+      <div class="hud-val best" id="h-best" style="font-size:16px">0s</div>
+    </div>
+  </div>
+
+  <div id="wave-flash"></div>
+
+  <div id="pause-screen">
+    <div class="pause-title">PAUSE</div>
+    <div class="pause-sub">// H — WEITER //</div>
+  </div>
+
+  <div id="keys-screen">
+    <div class="keys-title">ORBIT</div>
+    <div class="key-row"><div class="key-badge">← →</div><div class="key-desc">Erde links / rechts</div></div>
+    <div class="key-row"><div class="key-badge">A / D</div><div class="key-desc">Erde links / rechts</div></div>
+    <div class="key-row"><div class="key-badge">↑ ↓</div><div class="key-desc">Erde vor / zurück (begrenzt)</div></div>
+    <div class="key-row"><div class="key-badge">W / S</div><div class="key-desc">Erde vor / zurück (begrenzt)</div></div>
+    <div class="key-row"><div class="key-badge" style="background:#60d8ff;font-size:10px">KLICK halten</div><div class="key-desc">Zeitlupe (3× langsamer)</div></div>
+    <div class="key-row"><div class="key-badge">H</div><div class="key-desc">Pause / Weiter</div></div>
+    <div class="key-row"><div class="key-badge">T</div><div class="key-desc">Tastenbelegung</div></div>
+    <div class="keys-close">// T DRÜCKEN UM ZU SCHLIESSEN //</div>
+  </div>
+
+  <div id="overlay">
+    <div class="ov-title">ORBIT</div>
+    <div class="ov-sub">// WEICHE DEN KOMETEN AUS //</div>
+    <div class="ov-scores" id="ov-scores" style="display:none">
+      <div class="ov-stat"><div class="ov-stat-lbl">Überlebt</div><div class="ov-stat-val" id="ov-score">0s</div></div>
+      <div class="ov-stat"><div class="ov-stat-lbl">Rekord</div><div class="ov-stat-val best" id="ov-best-val">0s</div><div class="new-best" id="ov-newbest" style="display:none">✦ NEUER REKORD ✦</div></div>
+    </div>
+    <div class="ov-gameover" id="ov-gameover" style="display:none">— DIE ERDE IST ZERSTÖRT —</div>
+    <button class="ov-btn" id="ov-btn" onclick="startGame()">START</button>
+    <div class="ov-hint">← → oder A / D · H Pause · T Tasten</div>
+  </div>
+</div>
+
+<script>
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+const SZ = Math.max(300, Math.min(window.innerWidth, window.innerHeight - 20, 620));
+canvas.width = canvas.height = SZ;
+document.getElementById('wrap').style.width = document.getElementById('wrap').style.height = SZ + 'px';
+const CX = SZ/2, CY = SZ/2;
+
+// ── AUDIO ──
+let AC = null;
+function ac() { if (!AC) AC = new (window.AudioContext||window.webkitAudioContext)(); return AC; }
+function beep(f,f2,d,v,type='sine',delay=0) {
+  try {
+    const a=ac(),t=a.currentTime+delay,o=a.createOscillator(),g=a.createGain();
+    o.connect(g);g.connect(a.destination);o.type=type;
+    o.frequency.setValueAtTime(f,t);if(f2)o.frequency.linearRampToValueAtTime(f2,t+d);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+0.004);g.gain.linearRampToValueAtTime(0,t+d);
+    o.start(t);o.stop(t+d+0.02);
+  }catch(e){}
+}
+function boom(delay=0){
+  try{
+    const a=ac(),t=a.currentTime+delay;
+    const buf=a.createBuffer(1,a.sampleRate*0.4,a.sampleRate);
+    const d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+    const src=a.createBufferSource();src.buffer=buf;
+    const flt=a.createBiquadFilter();flt.type='lowpass';flt.frequency.value=400;
+    const g=a.createGain();g.gain.setValueAtTime(0.35,t);g.gain.linearRampToValueAtTime(0,t+0.4);
+    src.connect(flt);flt.connect(g);g.connect(a.destination);src.start(t);src.stop(t+0.45);
+  }catch(e){}
+}
+const SFX = {
+  die()  { boom(); beep(150,40,0.6,0.22,'sawtooth',0.04); beep(200,60,0.5,0.16,'sawtooth',0.15); },
+  near() { beep(600,400,0.06,0.06,'sine'); },
+  wave() { [330,440,550,660].forEach((f,i)=>beep(f,f*1.08,0.09,0.10,'triangle',i*0.07)); },
+  move() { beep(300,320,0.03,0.03,'sine'); },
+};
+
+const MAX_LIVES = 3;
+let lives = MAX_LIVES;
+let invincible = 0; // invincibility frames after being hit
+
+function updateLivesUI(){
+  let html='';
+  for(let i=0;i<MAX_LIVES;i++){
+    const active = i<lives;
+    html+=`<span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${active?'#4090ff':'#0a1830'};box-shadow:${active?'0 0 8px #4090ff':'none'};margin:0 3px"></span>`;
+  }
+  document.getElementById('h-lives').innerHTML=html;
+}
+let particles=[];
+function spark(x,y,color,n=14,spd=4){
+  for(let i=0;i<n;i++){
+    const a=(Math.PI*2/n)*i+Math.random()*0.5,s=spd*(0.4+Math.random());
+    particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,decay:0.025+Math.random()*0.03,r:1.5+Math.random()*3,color});
+  }
+}
+
+// ── STARS (static seed) ──
+const STARS = Array.from({length:120},(_,i)=>({
+  x:(i*137.5)%SZ, y:(i*97.3+40)%SZ,
+  r:0.4+(i%4)*0.4, phase:Math.random()*Math.PI*2
+}));
+
+// ── GAME STATE ──
+let state='menu', paused=false, keysOpen=false;
+let survivalFrames=0, wave=1;
+let best=parseInt(localStorage.getItem('orbit_best')||'0');
+let frameN=0, shakeF=0;
+let keys={};
+
+const ORBIT_R = SZ*0.30;
+const EARTH_R = SZ*0.028;
+const SUN_R   = SZ*0.055;
+
+let earth={}, comets=[], cometTimer=0, waveTick=0;
+let nearSoundCooldown=0;
+
+function resetGame(){
+  survivalFrames=0; wave=1; frameN=0; shakeF=0;
+  comets=[]; particles=[]; cometTimer=0; waveTick=0;
+  nearSoundCooldown=0; lives=MAX_LIVES; invincible=0;
+  earth={ angle:-Math.PI/2, speed:0.042, radialOffset:0 };
+  document.getElementById('h-score').textContent='0s';
+  document.getElementById('h-wave').textContent='1';
+  updateLivesUI();
+}
+
+function startGame(){
+  resetGame();
+  state='playing'; paused=false; keysOpen=false;
+  document.getElementById('overlay').classList.add('hidden');
+  document.getElementById('pause-screen').classList.remove('show');
+  document.getElementById('keys-screen').classList.remove('show');
+}
+
+// ── COMETS ──
+function spawnComet(){
+  // Spawn at random position on the rim, aim roughly toward the orbit path
+  const spawnAngle = Math.random()*Math.PI*2;
+  const spawnR = SZ*0.54;
+  const sx = CX+Math.cos(spawnAngle)*spawnR;
+  const sy = CY+Math.sin(spawnAngle)*spawnR;
+
+  // Target: a random point ON the orbit ring (not necessarily where earth is)
+  const targetAngle = Math.random()*Math.PI*2;
+  const tx = CX+Math.cos(targetAngle)*ORBIT_R;
+  const ty = CY+Math.sin(targetAngle)*ORBIT_R;
+
+  const dx=tx-sx, dy=ty-sy, dist=Math.sqrt(dx*dx+dy*dy);
+  const baseSpeed = (0.9+wave*0.1+Math.random()*0.4)*(SZ/600);
+  const isFast = Math.random()<0.15+wave*0.02;
+  const spd = isFast ? baseSpeed*1.7 : baseSpeed;
+  const r = isFast ? SZ*0.013 : (SZ*0.018+Math.random()*SZ*0.012);
+
+  comets.push({
+    x:sx, y:sy,
+    vx:(dx/dist)*spd, vy:(dy/dist)*spd,
+    r, isFast,
+    rot:Math.random()*Math.PI*2,
+    rotSpeed:(Math.random()-0.5)*0.08,
+    tail:[], tailLen: isFast?16:10,
+    dead:false,
+  });
+}
+
+function getCometInterval(){
+  return Math.max(16, 52-wave*3.5);
+}
+
+// ── UPDATE ──
+function update(){
+  if(state!=='playing'||paused) return;
+  frameN++; survivalFrames++;
+
+  // Earth movement — left/right along orbit, up/down = radial offset (limited)
+  const speedFactor = slowMo ? 1/3 : 1;
+  if(keys['ArrowLeft']||keys['a']||keys['A']) earth.angle -= earth.speed * speedFactor;
+  if(keys['ArrowRight']||keys['d']||keys['D']) earth.angle += earth.speed * speedFactor;
+
+  const RADIAL_LIMIT = SZ*0.10;
+  const RADIAL_SPEED = 2.2;
+  if(keys['ArrowUp']||keys['w']||keys['W']){
+    earth.radialOffset=Math.max(-RADIAL_LIMIT, earth.radialOffset-RADIAL_SPEED);
+  } else if(keys['ArrowDown']||keys['s']||keys['S']){
+    earth.radialOffset=Math.min(RADIAL_LIMIT, earth.radialOffset+RADIAL_SPEED);
+  } else {
+    earth.radialOffset*=0.88;
+    if(Math.abs(earth.radialOffset)<0.3) earth.radialOffset=0;
+  }
+  if(invincible>0) invincible--;
+
+  // Comet spawn
+  cometTimer--;
+  if(cometTimer<=0){ spawnComet(); cometTimer=getCometInterval(); }
+
+  const currentR = ORBIT_R + earth.radialOffset;
+  const ex=CX+Math.cos(earth.angle)*currentR;
+  const ey=CY+Math.sin(earth.angle)*currentR;
+
+  // Update comets
+  comets.forEach(c=>{
+    // Tail
+    c.tail.push({x:c.x,y:c.y});
+    if(c.tail.length>c.tailLen) c.tail.shift();
+
+    c.x+=c.vx; c.y+=c.vy;
+    c.rot+=c.rotSpeed;
+
+    // Off screen
+    const dx=c.x-CX, dy=c.y-CY;
+    if(Math.sqrt(dx*dx+dy*dy)>SZ*0.60) c.dead=true;
+
+    // Collision with earth
+    const edx=c.x-ex, edy=c.y-ey;
+    const edist=Math.sqrt(edx*edx+edy*edy);
+    if(edist<EARTH_R+c.r-2 && invincible<=0){
+      c.dead=true;
+      loseLife(ex,ey);
+    }
+
+    // Near miss sound
+    if(edist<EARTH_R+c.r+SZ*0.05 && nearSoundCooldown<=0){
+      SFX.near(); nearSoundCooldown=20;
+    }
+  });
+  nearSoundCooldown=Math.max(0,nearSoundCooldown-1);
+  comets=comets.filter(c=>!c.dead);
+
+  // Wave progression every ~10s
+  waveTick++;
+  if(waveTick>=600){
+    wave++;
+    waveTick=0;
+    earth.speed=Math.min(0.075,earth.speed+0.003);
+    document.getElementById('h-wave').textContent=wave;
+    SFX.wave();
+    showWaveFlash();
+  }
+
+  // Score
+  const sec=Math.floor(survivalFrames/60);
+  document.getElementById('h-score').textContent=sec+'s';
+
+  // Particles
+  particles=particles.filter(p=>p.life>0);
+  particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vx*=0.92;p.vy*=0.92;p.life-=p.decay;});
+}
+
+function loseLife(ex,ey){
+  lives--;
+  invincible=90; // ~1.5s invincibility
+  shakeF=14;
+  beep(200,100,0.18,0.18,'sawtooth');
+  spark(ex,ey,'#4090ff',16,6);
+  spark(ex,ey,'#ffffff',8,4);
+  updateLivesUI();
+  if(lives<=0) die();
+}
+
+function die(){
+  if(state==='dead') return;
+  state='dead';
+  SFX.die();
+  const currentR=ORBIT_R+earth.radialOffset;
+  const ex=CX+Math.cos(earth.angle)*currentR;
+  const ey=CY+Math.sin(earth.angle)*currentR;
+  spark(ex,ey,'#4090ff',28,8);
+  spark(ex,ey,'#60d8ff',14,5);
+  spark(ex,ey,'#ffffff',10,4);
+  shakeF=28;
+
+  const sec=Math.floor(survivalFrames/60);
+  if(sec>best){ best=sec; localStorage.setItem('orbit_best',best); }
+  document.getElementById('h-best').textContent=best+'s';
+
+  document.getElementById('overlay').classList.remove('hidden');
+  document.getElementById('ov-gameover').style.display='block';
+  document.getElementById('ov-scores').style.display='flex';
+  document.getElementById('ov-score').textContent=sec+'s';
+  document.getElementById('ov-best-val').textContent=best+'s';
+  document.getElementById('ov-newbest').style.display=sec>=best&&sec>0?'block':'none';
+  document.getElementById('ov-btn').textContent='NOCHMAL';
+}
+
+function showWaveFlash(){
+  const el=document.getElementById('wave-flash');
+  el.textContent='WELLE '+wave;
+  el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'),1400);
+}
+
+// ── PAUSE / KEYS ──
+function togglePause(){
+  if(state!=='playing'&&state!=='paused') return;
+  paused=!paused;
+  document.getElementById('pause-screen').classList.toggle('show',paused);
+  beep(paused?300:500,paused?200:700,0.1,0.1,'sine');
+}
+function toggleKeys(){
+  keysOpen=!keysOpen;
+  document.getElementById('keys-screen').classList.toggle('show',keysOpen);
+  if(state==='playing'||state==='paused'){
+    paused=keysOpen;
+    document.getElementById('pause-screen').classList.remove('show');
+  }
+  beep(keysOpen?660:440,keysOpen?880:330,0.08,0.09,'triangle');
+}
+
+document.addEventListener('keydown',e=>{
+  keys[e.key]=true;
+  if(e.key==='h'||e.key==='H'){ if(!keysOpen) togglePause(); }
+  if(e.key==='t'||e.key==='T'){ toggleKeys(); }
+  if(e.key==='Enter'&&state==='dead') startGame();
+});
+document.addEventListener('keyup',e=>{ keys[e.key]=false; });
+
+let slowMo = false;
+canvas.addEventListener('mousedown', e => { if(e.button===0) slowMo=true; });
+canvas.addEventListener('mouseup',   e => { if(e.button===0) slowMo=false; });
+canvas.addEventListener('mouseleave',()=> { slowMo=false; });
+canvas.addEventListener('touchstart',e=>{e.preventDefault();touchX=e.touches[0].clientX;},{passive:false});
+canvas.addEventListener('touchmove',e=>{
+  e.preventDefault();
+  const dx=e.touches[0].clientX-touchX;
+  if(dx<-8){keys['a']=true;keys['d']=false;}
+  else if(dx>8){keys['d']=true;keys['a']=false;}
+},{passive:false});
+canvas.addEventListener('touchend',()=>{keys['a']=false;keys['d']=false;touchX=null;});
+
+// ── DRAW ──
+function drawBg(){
+  ctx.fillStyle='#04060f';
+  ctx.fillRect(0,0,SZ,SZ);
+
+  // Stars
+  STARS.forEach((s,i)=>{
+    const twinkle=0.25+0.25*Math.sin(frameN*0.018+s.phase);
+    ctx.save();
+    ctx.globalAlpha=twinkle;
+    ctx.fillStyle='#b8d4ff';
+    ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();
+    ctx.restore();
+  });
+
+  // Vignette
+  const vig=ctx.createRadialGradient(CX,CY,Math.max(0,SZ*0.22),CX,CY,Math.max(1,SZ*0.52));
+  vig.addColorStop(0,'rgba(0,0,0,0)');
+  vig.addColorStop(1,'rgba(0,0,0,0.7)');
+  ctx.fillStyle=vig;ctx.fillRect(0,0,SZ,SZ);
+}
+
+function drawSun(){
+  // Outer corona rings
+  for(let i=3;i>=1;i--){
+    ctx.save();
+    ctx.globalAlpha=0.035*i;
+    ctx.fillStyle='#ffa030';
+    ctx.beginPath();ctx.arc(CX,CY,SUN_R*(1+i*0.55),0,Math.PI*2);ctx.fill();
+    ctx.restore();
+  }
+  // Pulse
+  const p=0.5+0.5*Math.sin(frameN*0.04);
+  ctx.save();
+  ctx.globalAlpha=p*0.2;
+  ctx.strokeStyle='#ffcc60';ctx.lineWidth=2;
+  ctx.shadowColor='#ffaa30';ctx.shadowBlur=10;
+  ctx.beginPath();ctx.arc(CX,CY,SUN_R*(1.25+p*0.2),0,Math.PI*2);ctx.stroke();
+  ctx.restore();
+  // Core
+  const g=ctx.createRadialGradient(CX,CY,0,CX,CY,SUN_R);
+  g.addColorStop(0,'#fffce8');g.addColorStop(0.45,'#ffd050');g.addColorStop(1,'#c06010');
+  ctx.save();
+  ctx.shadowColor='#ffa030';ctx.shadowBlur=32;
+  ctx.fillStyle=g;
+  ctx.beginPath();ctx.arc(CX,CY,SUN_R,0,Math.PI*2);ctx.fill();
+  ctx.restore();
+
+  // Orbit ring (dashed)
+  ctx.save();
+  ctx.strokeStyle='rgba(64,144,255,0.10)';
+  ctx.lineWidth=1;ctx.setLineDash([4,10]);
+  ctx.beginPath();ctx.arc(CX,CY,ORBIT_R,0,Math.PI*2);ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.restore();
+}
+
+function drawEarth(){
+  const currentR=ORBIT_R+earth.radialOffset;
+  const ex=CX+Math.cos(earth.angle)*currentR;
+  const ey=CY+Math.sin(earth.angle)*currentR;
+
+  // Draw inner/outer orbit limit rings (faint)
+  ctx.save();
+  ctx.strokeStyle='rgba(64,144,255,0.06)';
+  ctx.lineWidth=1; ctx.setLineDash([2,8]);
+  ctx.beginPath(); ctx.arc(CX,CY,ORBIT_R+SZ*0.10,0,Math.PI*2); ctx.stroke();
+  ctx.beginPath(); ctx.arc(CX,CY,ORBIT_R-SZ*0.10,0,Math.PI*2); ctx.stroke();
+  ctx.setLineDash([]); ctx.restore();
+
+  // Invincibility flicker
+  if(invincible>0 && Math.floor(invincible/6)%2===0) return;
+
+  // Slow-mo indicator ring
+  if(slowMo){
+    ctx.save();
+    ctx.strokeStyle='rgba(96,216,255,0.5)';
+    ctx.lineWidth=2; ctx.setLineDash([3,4]);
+    ctx.shadowColor='#60d8ff'; ctx.shadowBlur=10;
+    ctx.beginPath(); ctx.arc(ex,ey,EARTH_R*2.2,0,Math.PI*2); ctx.stroke();
+    ctx.setLineDash([]); ctx.restore();
+  }
+
+  // Atmosphere glow
+  ctx.save();
+  ctx.shadowColor='#4090ff';ctx.shadowBlur=20;
+  const ag=ctx.createRadialGradient(ex,ey,EARTH_R*0.5,ex,ey,EARTH_R*1.7);
+  ag.addColorStop(0,'rgba(64,144,255,0.2)');
+  ag.addColorStop(1,'rgba(64,144,255,0)');
+  ctx.fillStyle=ag;
+  ctx.beginPath();ctx.arc(ex,ey,EARTH_R*1.7,0,Math.PI*2);ctx.fill();
+  ctx.restore();
+
+  // Earth body
+  ctx.save();
+  ctx.translate(ex,ey);
+  ctx.rotate(frameN*0.008);
+  // Base ocean
+  const eg=ctx.createRadialGradient(-EARTH_R*0.3,-EARTH_R*0.3,0,0,0,EARTH_R);
+  eg.addColorStop(0,'#80c0ff');
+  eg.addColorStop(0.5,'#2060cc');
+  eg.addColorStop(1,'#0a2050');
+  ctx.shadowColor='#4090ff';ctx.shadowBlur=16;
+  ctx.fillStyle=eg;
+  ctx.beginPath();ctx.arc(0,0,EARTH_R,0,Math.PI*2);ctx.fill();
+  // Land patches (fixed polygons that rotate with earth)
+  ctx.fillStyle='rgba(50,160,80,0.75)';
+  ctx.shadowBlur=0;
+  const patches=[
+    {px:-EARTH_R*0.2,py:-EARTH_R*0.3,w:EARTH_R*0.55,h:EARTH_R*0.38},
+    {px: EARTH_R*0.1,py: EARTH_R*0.1,w:EARTH_R*0.40,h:EARTH_R*0.30},
+    {px:-EARTH_R*0.5,py: EARTH_R*0.15,w:EARTH_R*0.28,h:EARTH_R*0.22},
+  ];
+  ctx.save();
+  ctx.beginPath();ctx.arc(0,0,EARTH_R,0,Math.PI*2);ctx.clip();
+  patches.forEach(p=>{
+    ctx.beginPath();ctx.ellipse(p.px,p.py,p.w/2,p.h/2,p.px*0.3,0,Math.PI*2);ctx.fill();
+  });
+  ctx.restore();
+  // Shine
+  const sh=ctx.createRadialGradient(-EARTH_R*0.35,-EARTH_R*0.35,0,-EARTH_R*0.2,-EARTH_R*0.2,EARTH_R*0.9);
+  sh.addColorStop(0,'rgba(255,255,255,0.18)');sh.addColorStop(0.5,'rgba(255,255,255,0.04)');sh.addColorStop(1,'rgba(255,255,255,0)');
+  ctx.fillStyle=sh;ctx.beginPath();ctx.arc(0,0,EARTH_R,0,Math.PI*2);ctx.fill();
+  ctx.restore();
+}
+
+function drawComet(c){
+  // Tail
+  for(let i=0;i<c.tail.length;i++){
+    const t=i/c.tail.length;
+    ctx.save();
+    ctx.globalAlpha=t*0.55;
+    ctx.strokeStyle=c.isFast?'#ff9050':'#c8b090';
+    ctx.lineWidth=Math.max(0.5,t*c.r*1.4);
+    ctx.shadowColor=c.isFast?'#ff7030':'#d0a060';ctx.shadowBlur=8;
+    if(i>0){
+      ctx.beginPath();
+      ctx.moveTo(c.tail[i-1].x,c.tail[i-1].y);
+      ctx.lineTo(c.tail[i].x,c.tail[i].y);
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+  // Rock body
+  ctx.save();
+  ctx.translate(c.x,c.y);ctx.rotate(c.rot);
+  const cg=ctx.createRadialGradient(-c.r*0.3,-c.r*0.3,0,0,0,c.r);
+  cg.addColorStop(0,c.isFast?'#ffb080':'#d0c0a0');
+  cg.addColorStop(1,c.isFast?'#804020':'#504030');
+  ctx.shadowColor=c.isFast?'#ff8040':'#c09060';ctx.shadowBlur=12;
+  ctx.fillStyle=cg;
+  // Slightly irregular polygon
+  ctx.beginPath();
+  const pts=6;
+  for(let i=0;i<pts;i++){
+    const a=(Math.PI*2/pts)*i;
+    const jr=c.r*(0.75+0.25*((i*3+c.rot*10)%1));
+    i===0?ctx.moveTo(Math.cos(a)*jr,Math.sin(a)*jr):ctx.lineTo(Math.cos(a)*jr,Math.sin(a)*jr);
+  }
+  ctx.closePath();ctx.fill();
+  ctx.restore();
+}
+
+function drawParticles(){
+  particles.forEach(p=>{
+    ctx.save();
+    ctx.globalAlpha=Math.max(0,p.life);
+    ctx.fillStyle=p.color;ctx.shadowColor=p.color;ctx.shadowBlur=8;
+    ctx.beginPath();ctx.arc(p.x,p.y,Math.max(0,p.r*p.life),0,Math.PI*2);ctx.fill();
+    ctx.restore();
+  });
+}
+
+function draw(){
+  ctx.save();
+  if(shakeF>0){
+    const s=shakeF*0.65;
+    ctx.translate((Math.random()-0.5)*s,(Math.random()-0.5)*s);
+    shakeF--;
+  }
+  drawBg();
+  drawSun();
+  if(state==='playing'||state==='dead'){
+    comets.forEach(drawComet);
+    drawEarth();
+  }
+  drawParticles();
+  ctx.restore();
+}
+
+// ── LOOP ──
+function loop(){
+  update();
+  draw();
+  requestAnimationFrame(loop);
+}
+
+document.getElementById('h-best').textContent=best+'s';
+loop();
+</script>
+</body>
+</html>

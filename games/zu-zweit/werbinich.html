@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Wer bin ich?</title>
+<style>
+:root{--bg0:#1d1640;--bg1:#2c1f5c;--card:#fff8ec;--ink:#2a2140;--soft:#8a7fb0;--acc:#ffb703;--yes:#3ccf7a;--no:#ff5d6c;--line:rgba(255,255,255,.12)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:radial-gradient(120% 80% at 50% 0%,var(--bg1),var(--bg0));color:#fff;font:16px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;cursor:pointer;border:0}
+#app{position:fixed;inset:0;display:grid;grid-template-rows:auto 1fr auto;gap:8px;padding:max(8px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom))}
+/* Kopf */
+#top{display:flex;align-items:center;gap:8px;min-height:48px}
+.pl{flex:1;display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:14px;background:rgba(255,255,255,.06);border:2px solid transparent;min-width:0}
+.pl.on{border-color:var(--acc);background:rgba(255,183,3,.12)}
+.pl b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl small{color:#cfc6ef;font-size:12px;display:block}
+.pl .clk{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:700}
+.vs{font-weight:800;color:var(--acc)}
+#menuBtn{width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.1);font-size:22px}
+/* Mitte */
+#mid{display:grid;grid-template-columns:1fr;gap:10px;min-height:0}
+#board{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;align-content:center;justify-content:center;min-height:0;overflow:hidden}
+#board .cd{aspect-ratio:auto}
+.cd{position:relative;aspect-ratio:5/6;border-radius:12px;background:var(--card);box-shadow:0 3px 0 rgba(0,0,0,.25);overflow:hidden;transition:transform .35s,filter .35s,opacity .35s;padding:0}
+.cd svg{width:100%;height:82%;display:block}
+.cd span{display:block;height:18%;font-size:clamp(9px,1.6vw,13px);font-weight:700;color:var(--ink);text-align:center;line-height:1.3}
+.cd.down{transform:rotateY(180deg) scale(.92);filter:grayscale(1) brightness(.45);opacity:.55}
+.cd.down::after{content:"✕";position:absolute;inset:0;display:grid;place-items:center;font-size:34px;color:#fff;transform:rotateY(180deg)}
+.cd.pick{outline:4px solid var(--acc);outline-offset:-4px}
+.cd.win{outline:4px solid var(--yes);outline-offset:-4px;animation:pop .6s ease}
+@keyframes pop{50%{transform:scale(1.12)}}
+#side{display:flex;flex-direction:column;gap:8px;min-height:0}
+#mine{display:flex;gap:10px;align-items:center;padding:8px;border-radius:14px;background:rgba(255,255,255,.07)}
+#mine .cd{width:62px;flex:none;pointer-events:none}
+#mine small{color:#cfc6ef}
+#log{flex:1;overflow:auto;display:flex;flex-direction:column;gap:6px;padding:2px;min-height:60px;max-height:28vh}
+.lg{padding:7px 10px;border-radius:12px;background:rgba(255,255,255,.06);font-size:14px}
+.lg.me{background:rgba(255,183,3,.1)}
+.yes{color:var(--yes);font-weight:800}.no{color:var(--no);font-weight:800}
+/* Unten */
+#bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#status{flex:1 1 100%;text-align:center;font-weight:700;min-height:22px}
+.btn{min-height:48px;padding:0 16px;border-radius:14px;background:rgba(255,255,255,.12);font-weight:700;flex:1}
+.btn.main{background:var(--acc);color:#2a1b00}
+.btn:disabled{opacity:.4;cursor:default}
+/* Fenster */
+.scr{position:fixed;inset:0;display:none;place-items:center;background:rgba(10,6,30,.78);z-index:10;padding:16px}
+.scr.show{display:grid}
+.box{width:min(520px,100%);max-height:92vh;overflow:auto;background:linear-gradient(170deg,#3a2a78,#241a50);border:2px solid rgba(255,255,255,.15);border-radius:22px;padding:20px;text-align:center}
+.box h1{margin:0 0 4px;font-size:clamp(30px,9vw,46px);color:var(--acc);text-shadow:0 3px 0 #7a4a00}
+.box h2{margin:0 0 10px}
+.box p{color:#e2dcf7;margin:8px 0}
+.qs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.qs button{min-height:48px;padding:6px 10px;border-radius:12px;background:rgba(255,255,255,.1);text-align:left;font-size:15px}
+.qs button.used{opacity:.45}
+.qs button .sw{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px}
+.row{display:flex;gap:8px;margin-top:12px}
+.how{display:grid;gap:8px;text-align:left;margin:12px 0}
+.how div{display:flex;gap:10px;align-items:flex-start}
+.how b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#2a1b00;display:grid;place-items:center}
+.toggle{display:flex;gap:8px;justify-content:center;margin-top:10px}
+.toggle button{min-height:44px;padding:0 14px;border-radius:12px;background:rgba(255,255,255,.1)}
+.toggle button.on{background:var(--acc);color:#2a1b00}
+#toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:#fff;color:var(--ink);padding:10px 16px;border-radius:14px;font-weight:700;z-index:20;opacity:0;transition:opacity .25s;pointer-events:none;max-width:90vw;text-align:center}
+#toast.show{opacity:1}
+#bubble{position:fixed;left:50%;top:38%;transform:translate(-50%,-50%) scale(.7);background:#fff;color:var(--ink);padding:16px 20px;border-radius:20px;font-weight:800;font-size:20px;z-index:15;opacity:0;transition:all .3s;pointer-events:none;max-width:86vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+#bubble.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#testTag{position:fixed;left:50%;transform:translateX(-50%);top:2px;font-size:11px;background:#ff5d6c;padding:2px 8px;border-radius:8px;display:none;z-index:5}
+/* Hochkant: Brett oben, Rest darunter */
+@media (orientation:portrait){#mid{grid-template-rows:minmax(0,1fr) auto}}
+@media (orientation:portrait) and (max-width:600px){.cd span{font-size:10px}#log{max-height:13vh}#mine{padding:6px}#mine .cd{width:44px}.btn{padding:0 10px}}
+@media (orientation:landscape){#mid{grid-template-columns:minmax(0,1fr) minmax(220px,30%)}#log{max-height:none}}
+@media (prefers-reduced-motion:reduce){.cd,.cd.win{transition:none;animation:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="top">
+    <div class="pl" id="p0"><div><b id="n0">Du</b><small id="s0"></small></div><span class="clk" id="c0"></span></div>
+    <span class="vs">?</span>
+    <div class="pl" id="p1"><div><b id="n1">Gegner</b><small id="s1"></small></div><span class="clk" id="c1"></span></div>
+    <button id="menuBtn" aria-label="Menü">☰</button>
+  </div>
+  <div id="mid">
+    <div id="board"></div>
+    <div id="side">
+      <div id="mine"><div class="cd" id="myCard"></div><div><small>Deine geheime Figur</small><br><b id="myName">…</b></div></div>
+      <div id="log"></div>
+    </div>
+  </div>
+  <div id="bar">
+    <div id="status">Lade …</div>
+    <button class="btn main" id="bAsk">❓ Frage stellen</button>
+    <button class="btn" id="bGuess">🎯 Raten</button>
+    <button class="btn" id="bAuto" title="Alle Figuren umklappen, die nicht mehr passen">🪄 Umklappen</button>
+  </div>
+</div>
+
+<div id="scrStart" class="scr show"><div class="box">
+  <h1>Wer bin ich?</h1>
+  <p>Jeder von euch bekommt eine <b>geheime Figur</b> aus der Monster-Bande. Wer zuerst die Figur des anderen errät, gewinnt!</p>
+  <div class="how">
+    <div><b>1</b><span>Stell eine Ja/Nein-Frage, z. B. „Trägt deine Figur einen Hut?“. Das Gerät deines Gegners antwortet automatisch und ehrlich.</span></div>
+    <div><b>2</b><span>Tippe Figuren an, die nicht mehr passen – sie klappen um. „🪄 Umklappen“ macht das für dich.</span></div>
+    <div><b>3</b><span>Bist du sicher? „🎯 Raten“, Figur antippen, bestätigen. Richtig = gewonnen. Falsch = verloren!</span></div>
+  </div>
+  <p id="startInfo"></p>
+  <div class="row"><button class="btn main" id="bStart">Los geht's</button></div>
+</div></div>
+
+<div id="scrAsk" class="scr"><div class="box">
+  <h2>Welche Frage stellst du?</h2>
+  <div class="qs" id="qs"></div>
+  <div class="row"><button class="btn" data-close>Abbrechen</button></div>
+</div></div>
+
+<div id="scrConfirm" class="scr"><div class="box">
+  <h2 id="cfT"></h2><p id="cfP"></p>
+  <div class="row"><button class="btn" data-close>Abbrechen</button><button class="btn main" id="cfOk">Ja</button></div>
+</div></div>
+
+<div id="scrMenu" class="scr"><div class="box">
+  <h2>Menü</h2>
+  <div class="toggle"><button id="tSound">🔊 Ton an</button></div>
+  <div class="toggle" id="tGfx"><button data-g="niedrig">Niedrig</button><button data-g="mittel">Mittel</button><button data-g="hoch">Hoch</button></div>
+  <div class="row"><button class="btn" id="bHelp">So geht's</button><button class="btn" id="bResign">🏳️ Aufgeben</button></div>
+  <div class="row"><button class="btn main" data-close>Weiter</button></div>
+</div></div>
+
+<div id="scrEnd" class="scr"><div class="box">
+  <h1 id="endT"></h1><p id="endP"></p>
+  <div id="endCards" style="display:flex;gap:16px;justify-content:center;margin:10px 0"></div>
+  <p id="endCheck"></p>
+  <div class="row"><button class="btn main" id="bAgain">Nochmal</button><button class="btn" data-close>Brett ansehen</button></div>
+</div></div>
+
+<div id="toast"></div>
+<div id="bubble"></div>
+<div id="testTag">TESTMODUS</div>
+
+<script>
+'use strict';
+/* ==========================================================
+   Wer bin ich? – exklusives Duell für Plyon (Zug um Zug, 2 Geräte)
+   Ein Zug = Frage des Gegners beantworten (automatisch) + eigene Frage stellen oder raten.
+   Die geheime Figur steht NIE offen im Spielstand: nur ein Prüfwert (Hash aus Figur + Zufallswort).
+   Am Ende deckt das antwortende Gerät seine Figur auf – dann prüfen beide, ob alle Antworten ehrlich waren.
+   ========================================================== */
+const $ = id => document.getElementById(id);
+const B = ['hut', 'brille', 'hoerner', 'zaehne', 'flecken', 'eckig', 'haare'];
+const RAW = [["Bobo","gruen",3,1,0,0,0,0,0,1],["Fiffi","lila",1,1,0,0,1,0,0,1],["Grummel","lila",2,0,1,0,0,0,0,0],["Kiki","lila",1,1,1,1,1,1,1,0],["Lulu","blau",3,0,1,1,1,0,1,0],["Mampf","blau",1,1,1,1,1,0,1,1],["Nuschel","gruen",1,1,0,1,0,1,0,0],["Pips","blau",1,1,1,0,1,0,1,0],["Quatsch","lila",3,0,1,0,0,0,1,1],["Rumms","gruen",2,0,0,1,0,1,1,0],["Schnuff","blau",2,1,0,1,1,0,0,0],["Tobi","rot",1,0,1,1,0,1,1,0],["Ulli","rot",2,0,0,1,0,1,1,0],["Wuschel","lila",2,0,1,0,1,0,0,1],["Zappel","rot",1,0,0,0,1,1,1,1],["Blubb","rot",3,0,0,1,0,0,0,0],["Knurz","lila",2,1,0,0,0,0,1,1],["Mimi","rot",1,1,1,0,1,1,0,1],["Purzel","gruen",3,0,1,0,0,0,1,0],["Schlotz","blau",3,1,0,1,0,1,0,1],["Trudi","gruen",2,0,1,1,1,1,0,1],["Wombel","blau",3,1,0,0,1,1,1,1],["Zisch","rot",1,1,0,0,0,1,0,1],["Hops","gruen",3,0,1,0,1,1,0,1]];
+const DECK = RAW.map((r, i) => { const c = { id: i, name: r[0], f: r[1], a: r[2] }; B.forEach((k, j) => c[k] = !!r[3 + j]); return c; });
+const COL = { rot: ['#ff6b6b', '#c92a2a'], blau: ['#4dabf7', '#1864ab'], gruen: ['#69db7c', '#2b8a3e'], lila: ['#b197fc', '#6741d9'] };
+const FARBNAME = { rot: 'rot', blau: 'blau', gruen: 'grün', lila: 'lila' };
+const Q = [
+  ['f:rot', 'Ist deine Figur rot?'], ['f:blau', 'Ist deine Figur blau?'], ['f:gruen', 'Ist deine Figur grün?'], ['f:lila', 'Ist deine Figur lila?'],
+  ['a:1', 'Hat sie genau 1 Auge?'], ['a:2', 'Hat sie genau 2 Augen?'], ['a:3', 'Hat sie genau 3 Augen?'],
+  ['hut', 'Trägt sie einen Hut?'], ['brille', 'Trägt sie eine Brille?'], ['hoerner', 'Hat sie Hörner?'], ['zaehne', 'Zeigt sie ihre Zähne?'],
+  ['flecken', 'Hat sie Flecken?'], ['eckig', 'Ist sie eckig?'], ['haare', 'Hat sie Haare?'],
+];
+const QTEXT = Object.fromEntries(Q);
+const ans = (c, k) => k.startsWith('f:') ? c.f === k.slice(2) : k.startsWith('a:') ? c.a === +k.slice(2) : !!c[k];
+
+/* ---------- Monster zeichnen (SVG aus Code) ---------- */
+function monster(c) {
+  const [l, d] = COL[c.f];
+  const body = c.eckig ? `<rect x="18" y="30" width="64" height="62" rx="12" fill="${l}" stroke="${d}" stroke-width="3"/>` : `<ellipse cx="50" cy="62" rx="33" ry="32" fill="${l}" stroke="${d}" stroke-width="3"/>`;
+  const ex = c.a === 1 ? [50] : c.a === 2 ? [38, 62] : [32, 50, 68];
+  const eyes = ex.map(x => `<circle cx="${x}" cy="56" r="${c.a === 1 ? 10 : 7.5}" fill="#fff" stroke="${d}" stroke-width="2"/><circle cx="${x + 1.5}" cy="57" r="${c.a === 1 ? 4.5 : 3.4}" fill="#2a2140"/>`).join('');
+  const glasses = c.brille ? (c.a === 1 ? `<circle cx="50" cy="56" r="14" fill="none" stroke="#2a2140" stroke-width="3"/><path d="M36 54 L22 50 M64 54 L78 50" stroke="#2a2140" stroke-width="3"/>`
+    : `<g fill="none" stroke="#2a2140" stroke-width="3">${ex.map(x => `<circle cx="${x}" cy="56" r="10"/>`).join('')}<path d="M${ex[0] - 10} 54 L${ex[0] - 18} 50 M${ex[ex.length - 1] + 10} 54 L${ex[ex.length - 1] + 18} 50"/></g>`) : '';
+  const mouth = c.zaehne ? `<path d="M36 76 Q50 88 64 76 Z" fill="#7a1530" stroke="${d}" stroke-width="2"/><path d="M41 77 l3 5 l3 -5 M53 77 l3 5 l3 -5" fill="#fff"/>` : `<path d="M38 77 Q50 85 62 77" fill="none" stroke="${d}" stroke-width="3" stroke-linecap="round"/>`;
+  const spots = c.flecken ? `<g fill="${d}" opacity=".35"><circle cx="30" cy="70" r="4"/><circle cx="72" cy="74" r="5"/><circle cx="64" cy="40" r="3"/><circle cx="34" cy="44" r="3"/></g>` : '';
+  const horns = c.hoerner ? `<path d="M30 ${c.eckig ? 34 : 38} L22 16 L40 ${c.eckig ? 31 : 33} Z M70 ${c.eckig ? 34 : 38} L78 16 L60 ${c.eckig ? 31 : 33} Z" fill="#fff3bf" stroke="#a07000" stroke-width="2" stroke-linejoin="round"/>` : '';
+  const hair = c.haare ? `<path d="M38 ${c.eckig ? 32 : 32} q4 -14 8 -2 q4 -14 8 -2 q4 -14 8 0" fill="none" stroke="#3b2a1a" stroke-width="4" stroke-linecap="round"/>` : '';
+  const hat = c.hut ? `<g><rect x="30" y="${c.eckig ? 24 : 26}" width="40" height="6" rx="3" fill="#2a2140"/><rect x="38" y="${c.eckig ? 8 : 10}" width="24" height="18" rx="3" fill="#2a2140"/><rect x="38" y="${c.eckig ? 20 : 22}" width="24" height="4" fill="#ffb703"/></g>` : '';
+  return `<svg viewBox="0 0 100 100" aria-hidden="true">${horns}${body}${spots}${hair}${eyes}${glasses}${mouth}${hat}</svg>`;
+}
+const cardHtml = c => `${monster(c)}<span>${c.name}</span>`;
+
+/* ---------- Prüfwert (Hash) und Zufall ---------- */
+function hash(str) {   // cyrb53 – reicht hier: das Zufallswort ist geheim
+  let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+  for (let i = 0; i < str.length; i++) { const ch = str.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
+}
+function rnd(n) { try { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; } catch (e) { return Math.floor(Math.random() * n); } }
+const salt = () => Array.from({ length: 4 }, () => rnd(0x7fffffff).toString(36)).join('');
+const commit = (id, s) => hash(id + '|' + s + '|wbi');
+
+/* ---------- Speicher: geheime Figur (über den Prüfwert gefunden), Ton, Grafik ---------- */
+const MEM = {};   // falls localStorage nicht geht: wenigstens bis zum Neuladen merken
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem('wbi_' + k); return v == null ? (k in MEM ? MEM[k] : d) : JSON.parse(v); } catch (e) { return k in MEM ? MEM[k] : d; } },
+  set(k, v) { MEM[k] = v; try { localStorage.setItem('wbi_' + k, JSON.stringify(v)); } catch (e) { /* egal */ } },
+};
+function newSecret() {
+  const id = rnd(24), s = salt(), h = commit(id, s);
+  const all = LS.get('sec', {}); all[h] = { id, s, t: Date.now() };
+  const keys = Object.keys(all).sort((a, b) => all[b].t - all[a].t).slice(0, 40);   // nur die letzten Partien behalten
+  LS.set('sec', Object.fromEntries(keys.map(k => [k, all[k]])));
+  return h;
+}
+const secretOf = h => h ? LS.get('sec', {})[h] || null : null;
+
+/* ---------- Ton ---------- */
+let AC = null, soundOn = LS.get('snd', true);
+function beep(f, d = .12, type = 'sine', v = .15) {
+  if (!soundOn || G.panic) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    const o = AC.createOscillator(), g = AC.createGain();
+    o.type = type; o.frequency.value = f; g.gain.setValueAtTime(v, AC.currentTime); g.gain.exponentialRampToValueAtTime(.001, AC.currentTime + d);
+    o.connect(g); g.connect(AC.destination); o.start(); o.stop(AC.currentTime + d);
+  } catch (e) { /* kein Ton */ }
+}
+const SND = { flip: () => beep(520, .08, 'triangle'), yes: () => { beep(660); setTimeout(() => beep(880), 110); }, no: () => { beep(300, .2, 'sawtooth', .08); }, win: () => [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => beep(f, .18), i * 120)), lose: () => [392, 330, 262].forEach((f, i) => setTimeout(() => beep(f, .22, 'triangle'), i * 160)), ask: () => beep(740, .1, 'square', .06) };
+
+/* ---------- Spielzustand ---------- */
+// state = {g, v, n, t, c:[h0,h1], q:{by,k}|{by,guess}|null, log:[{by,k|guess,a}], f:[[...],[...]], e:{w,why,rv:{s,id,salt}}|null}
+const G = { seat: 0, names: ['Du', 'Gegner'], st: null, turn: 0, ver: 0, status: 'play', clock: null, panic: false, test: false, mode: null, flips: [], pickGuess: false, sel: null, inPlyon: false, settings: {} };
+
+function valid(s) {
+  try {
+    if (!s || typeof s !== 'object' || s.g !== 'werbinich' || s.v !== 1) return false;
+    if (JSON.stringify(s).length > 20000) return false;
+    if (!Array.isArray(s.c) || s.c.length !== 2 || !Array.isArray(s.log) || !Array.isArray(s.f) || s.f.length !== 2) return false;
+    if (![0, 1].includes(s.t)) return false;
+    if (s.q && (![0, 1].includes(s.q.by) || (s.q.k == null && s.q.guess == null) || (s.q.k != null && !QTEXT[s.q.k]) || (s.q.guess != null && !(s.q.guess >= 0 && s.q.guess < 24)))) return false;
+    for (const l of s.log) if (![0, 1].includes(l.by) || typeof l.a !== 'boolean' || (l.k != null && !QTEXT[l.k])) return false;
+    for (const f of s.f) if (!Array.isArray(f) || f.some(x => !(x >= 0 && x < 24))) return false;
+    return true;
+  } catch (e) { return false; }
+}
+const fresh = () => ({ g: 'werbinich', v: 1, n: 0, t: 0, c: [null, null], q: null, log: [], f: [[], []], e: null });
+
+/** Mein Zug beginnt: offene Frage des Gegners automatisch beantworten. Gibt ggf. ein Spielende zurück. */
+function answerPending(s, me) {
+  if (!s.q || s.q.by === me) return null;
+  const sec = secretOf(s.c[me]);
+  if (!sec) return null;
+  const mine = DECK[sec.id];
+  if (s.q.guess != null) {
+    const right = s.q.guess === sec.id;
+    s.log.push({ by: s.q.by, guess: s.q.guess, a: right });
+    s.q = null;
+    s.e = { w: right ? 1 - me : me, why: right ? `${G.names[1 - me]} hat ${mine.name} erraten` : `${G.names[1 - me]} hat falsch geraten`, rv: { s: me, id: sec.id, salt: sec.s } };
+    return s.e;
+  }
+  s.log.push({ by: s.q.by, k: s.q.k, a: ans(mine, s.q.k) });
+  s.q = null;
+  return null;
+}
+
+/** Was ich über die Figur des Gegners weiß → welche Karten noch passen */
+function candidates(s, me) {
+  return DECK.filter(c => s.log.every(l => l.by !== me || (l.k != null ? ans(c, l.k) === l.a : l.a ? c.id === l.guess : c.id !== l.guess)));
+}
+
+/* ---------- Anzeige ---------- */
+let toastT = 0;
+function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 2400); }
+let bubT = 0;
+function bubble(html, ms = 1800) { const el = $('bubble'); el.innerHTML = html; el.classList.add('show'); clearTimeout(bubT); bubT = setTimeout(() => el.classList.remove('show'), ms); }
+const show = id => $(id).classList.add('show');
+const hide = id => $(id).classList.remove('show');
+
+/** Karten so groß wie möglich, ohne dass etwas abgeschnitten wird (4, 6 oder 8 Spalten) */
+function fit() {
+  const b = $('board'), W = b.clientWidth, H = b.clientHeight, gap = W < 500 ? 5 : 6;
+  if (!W || !H) return;
+  let best = null;
+  for (const cols of [3, 4, 6, 8, 12]) {
+    const rows = Math.ceil(24 / cols);
+    const cw = Math.min((W - gap * (cols - 1)) / cols, ((H - gap * (rows - 1)) / rows) / 1.2);
+    if (!best || cw > best.cw) best = { cols, cw };
+  }
+  const cw = Math.floor(best.cw);
+  b.style.gap = gap + 'px';
+  b.style.gridTemplateColumns = `repeat(${best.cols}, ${cw}px)`;
+  b.style.gridAutoRows = Math.floor(cw * 1.2) + 'px';
+}
+addEventListener('resize', () => requestAnimationFrame(fit));
+function buildBoard() {
+  $('board').innerHTML = DECK.map(c => `<button class="cd" data-id="${c.id}" aria-label="${c.name}">${cardHtml(c)}</button>`).join('');
+}
+function myTurn() { return G.status === 'play' && G.turn === G.seat && G.st && !G.st.e; }
+
+function render() {
+  const s = G.st, me = G.seat;
+  $('n0').textContent = G.names[me] === 'Du' ? 'Du' : G.names[me] + ' (du)';
+  $('n1').textContent = G.names[1 - me];
+  $('p0').classList.toggle('on', G.status === 'play' && G.turn === me);
+  $('p1').classList.toggle('on', G.status === 'play' && G.turn !== me);
+  const flips = new Set(G.flips);
+  document.querySelectorAll('#board .cd').forEach(el => {
+    const id = +el.dataset.id;
+    el.classList.toggle('down', flips.has(id));
+    el.classList.toggle('pick', G.pickGuess && G.sel === id);
+  });
+  const sec = s && secretOf(s.c[me]);
+  $('myCard').innerHTML = sec ? cardHtml(DECK[sec.id]) : '<svg viewBox="0 0 100 100"><text x="50" y="62" font-size="48" text-anchor="middle" fill="#8a7fb0">?</text></svg>';
+  $('myName').textContent = sec ? DECK[sec.id].name : (s && s.c[me] ? 'Auf diesem Gerät nicht gefunden' : 'kommt bei deinem ersten Zug');
+  const mine = s ? s.log.filter(l => l.by === me).length : 0, theirs = s ? s.log.filter(l => l.by !== me).length : 0;
+  $('s0').textContent = `${mine} Fragen · ${s ? candidates(s, me).length : 24} passen noch`;
+  $('s1').textContent = `${theirs} Fragen`;
+  $('log').innerHTML = s ? s.log.slice().reverse().map(l => {
+    const who = l.by === me ? 'Du' : G.names[1 - me];
+    const q = l.k != null ? QTEXT[l.k] : `Ist es ${DECK[l.guess].name}?`;
+    return `<div class="lg ${l.by === me ? 'me' : ''}"><b>${who}:</b> ${q} → <span class="${l.a ? 'yes' : 'no'}">${l.a ? 'Ja' : 'Nein'}</span></div>`;
+  }).join('') || '<div class="lg">Noch keine Fragen. Wer dran ist, fragt zuerst.</div>' : '';
+  const mt = myTurn();
+  $('bAsk').disabled = !mt || G.pickGuess;
+  $('bGuess').disabled = !mt;
+  $('bGuess').textContent = G.pickGuess ? '✖ Doch nicht raten' : '🎯 Raten';
+  $('bAuto').disabled = !s || !s.log.some(l => l.by === me);
+  let st;
+  if (!s) st = 'Warte auf den Start …';
+  else if (s.e) st = s.e.w === me ? '🏆 Du hast gewonnen!' : s.e.w == null ? 'Unentschieden' : '😵 Verloren';
+  else if (G.status !== 'play') st = 'Die Partie ist vorbei.';
+  else if (mt) st = G.pickGuess ? '🎯 Tippe die Figur an, die du raten willst' : 'Du bist dran: Frage stellen oder raten';
+  else st = `${G.names[1 - me]} ist dran …`;
+  $('status').textContent = st;
+  renderClock();
+  fit();
+}
+function fmtMs(ms) { ms = Math.max(0, ms); const s = Math.ceil(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+let clockBase = 0;
+function renderClock() {
+  const c = G.clock && G.clock.left;
+  if (!c) { $('c0').textContent = ''; $('c1').textContent = ''; return; }
+  const run = Date.now() - clockBase, l = c.slice();
+  if (G.status === 'play' && !(G.st && G.st.e)) l[G.turn] -= run;
+  $('c0').textContent = fmtMs(l[G.seat]); $('c1').textContent = fmtMs(l[1 - G.seat]);
+}
+setInterval(renderClock, 500);
+
+/* ---------- Züge ---------- */
+function flipsSave() { if (G.st) { const h = G.st.c[G.seat] || 'x'; const all = LS.get('flips', {}); all[h] = G.flips; LS.set('flips', Object.fromEntries(Object.entries(all).slice(-30))); } }
+function flipsLoad() {
+  const s = G.st; if (!s) return;
+  const h = s.c[G.seat] || 'x', local = LS.get('flips', {})[h];
+  G.flips = Array.isArray(local) ? local : (s.f[G.seat] || []).slice();
+}
+
+/** Zug fertig: Spielstand an Plyon (oder an den Testgegner) schicken */
+function sendMove(s, ended) {
+  s.n++;
+  s.f[G.seat] = G.flips.slice(0, 24);
+  const next = 1 - G.seat;
+  s.t = next;
+  G.st = s; G.turn = next;
+  const msg = { type: 'plyon:mp:move', state: s, turn: next, ver: G.ver };
+  G.ver++;
+  out(msg);
+  if (ended) out({ type: 'plyon:mp:end', state: s, winner: ended.w, reason: ended.why });
+  render();
+  if (ended) finish();
+}
+
+function startMyTurn(bubbleDelay = 0) {
+  if (!myTurn()) return;
+  const s = G.st;
+  if (!s.c[G.seat]) s.c[G.seat] = newSecret();   // eigene Figur zuerst festlegen (auch wenn der Gegner angefangen hat)
+  const before = s.log.length;
+  const end = answerPending(s, G.seat);
+  if (end) { setTimeout(() => sendMove(s, end), bubbleDelay); return; }
+  if (s.log.length > before) {
+    const l = s.log[s.log.length - 1];
+    setTimeout(() => bubble(`${G.names[1 - G.seat]} fragt:<br>„${QTEXT[l.k]}“<br><span class="${l.a ? 'yes' : 'no'}">Deine Antwort: ${l.a ? 'Ja' : 'Nein'}</span>`, 2600), bubbleDelay);
+  }
+  render();
+}
+
+function ask(k) {
+  if (!myTurn() || (G.st.q && G.st.q.by !== G.seat)) return;
+  const s = JSON.parse(JSON.stringify(G.st));
+  if (!s.c[G.seat]) return toast('Deine Figur fehlt noch.');
+  s.q = { by: G.seat, k };
+  SND.ask();
+  hide('scrAsk');
+  bubble(`Du fragst:<br>„${QTEXT[k]}“`, 1400);
+  sendMove(s, null);
+}
+function guess(id) {
+  if (!myTurn() || (G.st.q && G.st.q.by !== G.seat)) return;
+  const s = JSON.parse(JSON.stringify(G.st));
+  s.q = { by: G.seat, guess: id };
+  G.pickGuess = false; G.sel = null;
+  bubble(`Du rätst:<br>„Ist es ${DECK[id].name}?“`, 1400);
+  sendMove(s, null);
+}
+
+function autoFlip() {
+  const ok = new Set(candidates(G.st, G.seat).map(c => c.id));
+  const add = DECK.filter(c => !ok.has(c.id) && !G.flips.includes(c.id)).map(c => c.id);
+  if (!add.length) return toast('Es passen noch alle Figuren, die offen sind.');
+  add.forEach((id, i) => setTimeout(() => { G.flips.push(id); SND.flip(); render(); if (i === add.length - 1) flipsSave(); }, i * 70));
+}
+
+/* ---------- Spielende ---------- */
+function finish() {
+  const s = G.st; if (!s || !s.e) return;
+  const me = G.seat, won = s.e.w === me;
+  setTimeout(() => {
+    $('endT').textContent = won ? 'Gewonnen!' : s.e.w == null ? 'Unentschieden' : 'Verloren';
+    $('endP').textContent = s.e.why || '';
+    const rv = s.e.rv;
+    const mineSec = secretOf(s.c[me]);
+    const cards = [];
+    if (mineSec) cards.push(['Deine Figur', DECK[mineSec.id]]);
+    if (rv && rv.s !== me && DECK[rv.id]) cards.push([`Figur von ${G.names[1 - me]}`, DECK[rv.id]]);
+    $('endCards').innerHTML = cards.map(([t, c]) => `<div style="width:96px"><small>${t}</small><div class="cd" style="margin-top:4px">${cardHtml(c)}</div></div>`).join('');
+    // Ehrlich? Prüfwert und alle Antworten der aufgedeckten Figur nachrechnen
+    let check = '';
+    if (rv && rv.s !== me) {
+      const okHash = commit(rv.id, rv.salt) === s.c[rv.s];
+      const okAns = s.log.every(l => l.by === rv.s || (l.k != null ? ans(DECK[rv.id], l.k) === l.a : (l.guess === rv.id) === l.a));
+      check = okHash && okAns ? '✔ Alle Antworten waren ehrlich.' : '⚠️ Achtung: Die Antworten passen nicht zur aufgedeckten Figur!';
+    }
+    $('endCheck').textContent = check;
+    $('bAgain').style.display = G.test ? '' : 'none';
+    show('scrEnd');
+    won ? SND.win() : SND.lose();
+    if (rv && rv.s !== me) document.querySelector(`#board .cd[data-id="${rv.id}"]`)?.classList.add('win');
+  }, 900);
+}
+
+/* ---------- Verbindung zu Plyon ---------- */
+function out(m) {
+  if (G.test) return Test.recv(m);
+  try { parent.postMessage(m, '*'); } catch (e) { /* egal */ }
+}
+function onStart(d) {
+  G.inPlyon = true;
+  G.seat = d.seat === 1 ? 1 : 0;
+  G.names = Array.isArray(d.names) ? d.names.map(n => String(n || '').slice(0, 20) || 'Spieler') : ['Du', 'Gegner'];
+  G.settings = d.settings || {};
+  apply(d, true);
+}
+function apply(d, first) {
+  if (d.state != null && !valid(d.state)) { toast('Ungültiger Spielstand – wird ignoriert.'); return; }
+  const prevLog = G.st ? G.st.log.length : 0;
+  G.st = d.state ? JSON.parse(JSON.stringify(d.state)) : null;
+  G.turn = d.turn === 1 ? 1 : 0;
+  G.ver = typeof d.ver === 'number' ? d.ver : G.ver;
+  G.status = d.status === 'done' ? 'done' : 'play';
+  G.clock = d.clock || null; clockBase = Date.now();
+  if (!G.st) {
+    if (G.seat === 0 && G.turn === 0 && G.status === 'play') { G.st = fresh(); G.st.c[0] = newSecret(); }
+  }
+  if (G.st && G.st.f) flipsLoad();
+  hide('scrStart');
+  if (G.st && !first && G.st.log.length > prevLog) {
+    const l = G.st.log[G.st.log.length - 1];
+    if (l.by === G.seat) { (l.a ? SND.yes : SND.no)(); bubble(`${l.k != null ? '„' + QTEXT[l.k] + '“' : 'Ist es ' + DECK[l.guess].name + '?'}<br><span class="${l.a ? 'yes' : 'no'}">${G.names[1 - G.seat]}: ${l.a ? 'Ja!' : 'Nein!'}</span>`, 2200); }
+  }
+  render();
+  if (G.st && G.st.e) finish();
+  else if (myTurn()) startMyTurn(first ? 200 : 2300);   // Frage des Gegners sofort beantworten (die Sprechblase kommt nach der Antwort auf meine Frage)
+}
+addEventListener('message', e => {
+  const d = e.data;
+  if (!d || typeof d.type !== 'string') return;
+  if (d.type === 'plyon:panic') { G.panic = !!d.on; try { AC && (G.panic ? AC.suspend() : AC.resume()); } catch (x) { /* egal */ } return; }
+  if (G.test) return;
+  if (d.type === 'plyon:mp:start') onStart(d);
+  else if (d.type === 'plyon:mp:update') apply(d, false);
+  else if (d.type === 'plyon:mp:error') { toast(String(d.text || 'Der Zug ging nicht.')); }
+});
+
+/* ---------- Testmodus: ohne Plyon gegen den Computer ---------- */
+const Test = {
+  sec: null, st: null,
+  start() {
+    G.test = true; $('testTag').style.display = 'block';
+    G.seat = rnd(2); G.names = G.seat === 0 ? ['Du', 'Computer'] : ['Computer', 'Du'];
+    const id = rnd(24), s = salt();
+    this.sec = { id, s };
+    const st = fresh();
+    st.c[1 - G.seat] = commit(id, s);
+    G.ver = 0; G.status = 'play'; G.clock = null; G.flips = [];
+    $('startInfo').textContent = G.seat === 0 ? 'Du fängst an.' : 'Der Computer fängt an.';
+    if (G.seat === 0) { st.c[0] = newSecret(); G.st = st; G.turn = 0; render(); setTimeout(startMyTurn, 100); }
+    else { G.st = st; G.turn = 1; render(); setTimeout(() => this.cpu(), 900); }
+  },
+  recv(m) {
+    if (m.type === 'plyon:mp:move') { this.st = JSON.parse(JSON.stringify(m.state)); if (!this.st.e) setTimeout(() => this.cpu(), 1300); }
+    if (m.type === 'plyon:mp:resign') { G.st.e = { w: 1 - G.seat, why: 'Du hast aufgegeben' }; G.status = 'done'; render(); finish(); }
+  },
+  /** Computer: Frage ehrlich beantworten, dann klug fragen – oder raten, wenn nur noch eine Figur passt */
+  cpu() {
+    const s = JSON.parse(JSON.stringify(G.st)), me = 1 - G.seat;
+    if (s.q && s.q.by !== me) {
+      if (s.q.guess != null) {
+        const right = s.q.guess === this.sec.id;
+        s.log.push({ by: s.q.by, guess: s.q.guess, a: right }); s.q = null;
+        s.e = { w: right ? G.seat : me, why: right ? `Du hast ${DECK[this.sec.id].name} erraten` : 'Du hast falsch geraten', rv: { s: me, id: this.sec.id, salt: this.sec.s } };
+        return this.done(s);
+      }
+      s.log.push({ by: s.q.by, k: s.q.k, a: ans(DECK[this.sec.id], s.q.k) }); s.q = null;
+    }
+    const cand = candidates(s, me);
+    if (cand.length === 1) s.q = { by: me, guess: cand[0].id };
+    else {
+      const asked = new Set(s.log.filter(l => l.by === me).map(l => l.k));
+      let best = Q.map(([k]) => k).filter(k => !asked.has(k)).map(k => [k, Math.abs(cand.filter(c => ans(c, k)).length - cand.length / 2)]).filter(([k]) => { const y = cand.filter(c => ans(c, k)).length; return y > 0 && y < cand.length; });
+      best.sort((a, b) => a[1] - b[1]);
+      if (!best.length) s.q = { by: me, guess: cand[rnd(cand.length)].id };
+      else s.q = { by: me, k: (rnd(10) < 7 ? best[0] : best[rnd(Math.min(3, best.length))])[0] };   // meistens die beste Frage
+    }
+    s.n++; s.t = G.seat;
+    this.done(s, G.seat);
+  },
+  done(s, turn) {
+    G.ver++;
+    apply({ state: s, turn: turn == null ? G.turn : turn, ver: G.ver, status: s.e ? 'done' : 'play', clock: null }, false);
+  },
+};
+
+/* ---------- Bedienung ---------- */
+function buildQs() {
+  const asked = new Set((G.st ? G.st.log : []).filter(l => l.by === G.seat).map(l => l.k));
+  $('qs').innerHTML = Q.map(([k, t]) => `<button data-k="${k}" class="${asked.has(k) ? 'used' : ''}">${k.startsWith('f:') ? `<i class="sw" style="background:${COL[k.slice(2)][0]}"></i>` : ''}${t}</button>`).join('');
+}
+$('board').addEventListener('click', e => {
+  const el = e.target.closest('.cd'); if (!el || !G.st) return;
+  const id = +el.dataset.id;
+  if (G.pickGuess) {
+    G.sel = id; render();
+    $('cfT').textContent = `Ist es ${DECK[id].name}?`;
+    $('cfP').textContent = 'Wenn du richtig rätst, gewinnst du. Wenn nicht, hast du verloren!';
+    $('cfOk').onclick = () => { hide('scrConfirm'); guess(id); };
+    show('scrConfirm');
+    return;
+  }
+  const i = G.flips.indexOf(id);
+  i >= 0 ? G.flips.splice(i, 1) : G.flips.push(id);
+  SND.flip(); flipsSave(); render();
+});
+$('bAsk').onclick = () => { buildQs(); show('scrAsk'); };
+$('qs').addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) ask(b.dataset.k); });
+$('bGuess').onclick = () => { G.pickGuess = !G.pickGuess; G.sel = null; render(); };
+$('bAuto').onclick = autoFlip;
+$('menuBtn').onclick = () => show('scrMenu');
+$('bHelp').onclick = () => { hide('scrMenu'); show('scrStart'); };
+$('bStart').onclick = () => { hide('scrStart'); try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); AC.resume(); } catch (e) { /* egal */ } };
+$('bResign').onclick = () => {
+  hide('scrMenu');
+  if (!myTurn() && !(G.status === 'play' && G.st && !G.st.e)) return;
+  $('cfT').textContent = 'Wirklich aufgeben?'; $('cfP').textContent = 'Dann gewinnt dein Gegner.';
+  $('cfOk').onclick = () => { hide('scrConfirm'); out({ type: 'plyon:mp:resign' }); };
+  show('scrConfirm');
+};
+$('bAgain').onclick = () => { hide('scrEnd'); document.querySelectorAll('.cd.win').forEach(x => x.classList.remove('win')); if (G.test) Test.start(); };
+document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => { b.closest('.scr').classList.remove('show'); if (G.pickGuess && b.closest('#scrConfirm')) { G.sel = null; render(); } });
+function syncMenu() { $('tSound').textContent = soundOn ? '🔊 Ton an' : '🔇 Ton aus'; const gf = LS.get('gfx', 'hoch'); document.querySelectorAll('#tGfx button').forEach(b => b.classList.toggle('on', b.dataset.g === gf)); document.body.style.setProperty('--anim', gf === 'niedrig' ? '0s' : ''); }
+$('tSound').onclick = () => { soundOn = !soundOn; LS.set('snd', soundOn); syncMenu(); };
+$('tGfx').onclick = e => { const b = e.target.closest('[data-g]'); if (b) { LS.set('gfx', b.dataset.g); syncMenu(); } };
+addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.scr.show').forEach(x => x.id !== 'scrStart' && x.classList.remove('show')); });
+document.addEventListener('visibilitychange', () => { try { AC && (document.hidden ? AC.suspend() : AC.resume()); } catch (e) { /* egal */ } });
+
+buildBoard(); syncMenu(); render(); fit(); setTimeout(fit, 300);
+// In Plyon kommt „start“ von Plyon. Ohne Plyon (Datei direkt geöffnet) nach 1 Sekunde: Testmodus gegen den Computer.
+try { parent.postMessage({ type: 'plyon:mp:ready' }, '*'); } catch (e) { /* egal */ }
+if (parent === window) setTimeout(() => { if (!G.inPlyon) { Test.start(); render(); } }, 1000);
+else $('startInfo').textContent = 'Warte auf Plyon …';
+</script>
+</body>
+</html>

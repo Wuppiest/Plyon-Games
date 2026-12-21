@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FOLD</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html,body{width:100%;height:100%;overflow:hidden;background:#111;font-family:'DM Mono',monospace;color:#eee;display:flex;align-items:center;justify-content:center;}
+#wrap{display:flex;flex-direction:column;align-items:center;gap:14px;}
+#hud{display:flex;gap:28px;align-items:baseline;}
+.lbl{font-size:9px;letter-spacing:4px;color:#444;text-transform:uppercase;}
+.val{font-size:26px;font-family:'Bebas Neue',sans-serif;letter-spacing:2px;color:#eee;margin-left:5px;}
+#mainRow{display:flex;gap:20px;align-items:center;}
+#puzzleBox{position:relative;cursor:pointer;}
+#gc{display:block;}
+#previewBox{display:flex;flex-direction:column;align-items:center;gap:5px;}
+#pv{display:block;border:1px solid #2a2a2a;}
+#pvLbl{font-size:8px;letter-spacing:3px;color:#333;}
+#foot{font-size:9px;letter-spacing:2px;color:#2a2a2a;}
+.ov{position:fixed;top:0;left:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(10,10,10,0.95);z-index:20;}
+.ov.off{display:none;}
+h1{font-family:'Bebas Neue',sans-serif;font-size:88px;letter-spacing:8px;color:#eee;line-height:1;margin-bottom:4px;}
+.sub{font-size:9px;letter-spacing:7px;color:#333;margin-bottom:26px;}
+.desc{font-size:12px;color:#555;line-height:2.3;text-align:center;max-width:380px;margin-bottom:26px;border:1px solid #1e1e1e;padding:14px 22px;}
+.desc b{color:#eee;}
+.obtn{font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:4px;color:#111;background:#eee;border:none;padding:12px 40px;cursor:pointer;}
+.obtn:hover{background:#fff;}
+.sbig{font-family:'Bebas Neue',sans-serif;font-size:72px;color:#eee;line-height:1;margin-bottom:5px;}
+.sg{font-size:9px;letter-spacing:5px;color:#333;margin-bottom:22px;}
+.kb{width:320px;}
+#keysOv h2,#pauseOv h2{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:4px;margin-bottom:16px;text-align:center;}
+.kr{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #1a1a1a;font-size:11px;}
+.kr .k{color:#eee;}.kr .d{color:#444;}
+.khint{font-size:9px;color:#1e1e1e;margin-top:12px;text-align:center;letter-spacing:3px;}
+#pauseOv p{font-size:9px;color:#333;margin-top:10px;letter-spacing:3px;}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <div id="hud">
+    <span class="lbl">Level</span><span class="val" id="hLevel">1</span>
+    <span class="lbl">Raster</span><span class="val" id="hGrid">2×2</span>
+    <span class="lbl">Züge</span><span class="val" id="hMoves">0</span>
+  </div>
+  <div id="mainRow">
+    <div id="puzzleBox"><canvas id="gc"></canvas></div>
+    <div id="previewBox">
+      <canvas id="pv" width="100" height="100"></canvas>
+      <div id="pvLbl">ZIEL</div>
+    </div>
+  </div>
+  <div id="foot">KLICK neben dem Loch · PFEILE · R=MISCHEN · H=PAUSE · T=TASTEN</div>
+</div>
+
+<div id="startOv" class="ov">
+  <h1>FOLD</h1>
+  <div class="sub">Schiebe-Puzzle</div>
+  <div class="desc">
+    Schiebe Kacheln in die richtige Reihenfolge.<br>
+    Klicke auf eine Kachel <b>neben dem leeren Feld</b>.<br>
+    Jedes Level wird <b>ein Feld größer</b>.<br>
+    2×2 → 3×3 → 4×4 → 5×5 → ...
+  </div>
+  <button class="obtn" id="startBtn">LOS</button>
+</div>
+
+<div id="winOv" class="ov off">
+  <h1>GELÖST</h1>
+  <div class="sub">Puzzle komplett</div>
+  <div class="sbig" id="winMoves"></div>
+  <div class="sg" id="winGrade"></div>
+  <button class="obtn" id="winBtn">WEITER ›</button>
+</div>
+
+<div id="keysOv" class="ov off">
+  <div class="kb">
+    <h2>STEUERUNG</h2>
+    <div class="kr"><span class="k">KLICK auf Kachel</span><span class="d">Schieben (wenn neben Loch)</span></div>
+    <div class="kr"><span class="k">PFEILTASTEN</span><span class="d">Kachel ins Loch schieben</span></div>
+    <div class="kr"><span class="k">R</span><span class="d">Neu mischen</span></div>
+    <div class="kr"><span class="k">H</span><span class="d">Pause</span></div>
+    <div class="kr"><span class="k">T</span><span class="d">Diese Übersicht</span></div>
+    <div class="khint">T ZUM SCHLIESSEN</div>
+  </div>
+</div>
+
+<div id="pauseOv" class="ov off">
+  <h2>PAUSE</h2>
+  <p>H ZUM WEITERMACHEN</p>
+</div>
+
+<script>
+/* ── Audio ── */
+var AC=new(window.AudioContext||window.webkitAudioContext)();
+function resumeAC(){if(AC.state==="suspended")AC.resume();}
+function beep(f,d,v){
+  try{
+    var o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime;
+    o.connect(g);g.connect(AC.destination);o.type="sine";o.frequency.value=f;
+    g.gain.setValueAtTime(0.001,t);g.gain.linearRampToValueAtTime(v,t+0.008);
+    g.gain.exponentialRampToValueAtTime(0.001,t+d);o.start(t);o.stop(t+d+0.05);
+  }catch(e){}
+}
+var SFX={
+  slide:function(){beep(280+Math.random()*80,0.07,0.1);},
+  bad:  function(){beep(180,0.1,0.08);},
+  win:  function(){[523,659,784,1047,1319].forEach(function(f,i){setTimeout(function(){beep(f,0.2,0.15);},i*75);});}
+};
+
+/* ── Animal image sources — using picsum with fixed seeds for cute animals ── */
+var ANIMALS=[
+  {name:"FUCHS",     src:"https://images.unsplash.com/photo-1474511320723-9a56873867b5?w=400&q=80"},
+  {name:"PANDA",     src:"https://images.unsplash.com/photo-1564349683136-77e08dba1ef7?w=400&q=80"},
+  {name:"PINGUIN",   src:"https://images.unsplash.com/photo-1551986782-d0169b3f8fa7?w=400&q=80"},
+  {name:"LÖWE",      src:"https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=400&q=80"},
+  {name:"ELEFANT",   src:"https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?w=400&q=80"},
+  {name:"TIGER",     src:"https://images.unsplash.com/photo-1561731216-c3a4d99437d5?w=400&q=80"},
+  {name:"EULE",      src:"https://images.unsplash.com/photo-1543549049-9fbf4f78c1e3?w=400&q=80"},
+  {name:"DELFIN",    src:"https://images.unsplash.com/photo-1607153333879-c174d265f1d2?w=400&q=80"},
+];
+
+/* ── State ── */
+var state="start",prevState="playing";
+var levelIdx=0,N=2,moves=0;
+var grid=[],emptyR=0,emptyC=0;
+var TILE=0,PW=0;
+var tileImg=null; // offscreen canvas with the animal image pre-sliced
+
+/* ── Canvas setup ── */
+var cv=document.getElementById("gc"),ctx=cv.getContext("2d");
+var pv=document.getElementById("pv"),pvCtx=pv.getContext("2d");
+
+/* ── Compute layout ── */
+function computeLayout(){
+  var maxPW=Math.min(window.innerWidth*0.62,window.innerHeight*0.65,520);
+  TILE=Math.max(60,Math.floor(maxPW/N));
+  PW=TILE*N;
+  cv.width=PW;cv.height=PW;
+  cv.style.width=PW+"px";cv.style.height=PW+"px";
+}
+
+/* ── Build grid (solved order) ── */
+function buildGrid(){
+  grid=[];
+  for(var r=0;r<N;r++){grid.push([]);for(var c=0;c<N;c++)grid[r].push(r*N+c);}
+  // empty = last cell (value N*N-1)
+  emptyR=N-1;emptyC=N-1;
+}
+
+/* ── Shuffle via random valid moves ── */
+function doShuffle(){
+  var reps=N*N*40+300;
+  for(var k=0;k<reps;k++){
+    var cands=[];
+    if(emptyR>0)cands.push([emptyR-1,emptyC]);
+    if(emptyR<N-1)cands.push([emptyR+1,emptyC]);
+    if(emptyC>0)cands.push([emptyR,emptyC-1]);
+    if(emptyC<N-1)cands.push([emptyR,emptyC+1]);
+    var pick=cands[Math.floor(Math.random()*cands.length)];
+    swapWithEmpty(pick[0],pick[1]);
+  }
+}
+
+function swapWithEmpty(r,c){
+  grid[emptyR][emptyC]=grid[r][c];
+  grid[r][c]=N*N-1;
+  emptyR=r;emptyC=c;
+}
+
+/* ── Solved check ── */
+function isSolved(){
+  for(var r=0;r<N;r++)for(var c=0;c<N;c++)if(grid[r][c]!==r*N+c)return false;
+  return true;
+}
+
+/* ── Try slide tile at r,c ── */
+function trySlide(r,c){
+  if(r<0||r>=N||c<0||c>=N)return false;
+  var dr=Math.abs(r-emptyR),dc=Math.abs(c-emptyC);
+  if(dr+dc!==1)return false;
+  swapWithEmpty(r,c);
+  moves++;
+  document.getElementById("hMoves").textContent=moves;
+  SFX.slide();
+  return true;
+}
+
+/* ── Draw ── */
+function drawPuzzle(){
+  ctx.clearRect(0,0,PW,PW);
+  for(var r=0;r<N;r++){
+    for(var c=0;c<N;c++){
+      var val=grid[r][c];
+      var x=c*TILE,y=r*TILE;
+      if(val===N*N-1){
+        // empty hole
+        ctx.fillStyle="#0a0a0a";
+        ctx.fillRect(x,y,TILE,TILE);
+        // subtle border
+        ctx.strokeStyle="#1e1e1e";ctx.lineWidth=1;
+        ctx.strokeRect(x+0.5,y+0.5,TILE-1,TILE-1);
+      } else {
+        var sr=Math.floor(val/N),sc=val%N;
+        if(tileImg){
+          // draw from offscreen image canvas
+          ctx.drawImage(tileImg,sc*TILE,sr*TILE,TILE,TILE,x,y,TILE,TILE);
+        } else {
+          // colored fallback
+          var hue=Math.floor(val/(N*N-1)*300);
+          ctx.fillStyle="hsl("+hue+",50%,35%)";
+          ctx.fillRect(x+1,y+1,TILE-2,TILE-2);
+          ctx.fillStyle="rgba(255,255,255,0.8)";
+          ctx.font="bold "+Math.floor(TILE*0.38)+"px 'DM Mono'";
+          ctx.textAlign="center";ctx.textBaseline="middle";
+          ctx.fillText(val+1,x+TILE/2,y+TILE/2);
+        }
+        // tile border
+        ctx.strokeStyle="rgba(0,0,0,0.5)";ctx.lineWidth=1.5;
+        ctx.strokeRect(x+0.75,y+0.75,TILE-1.5,TILE-1.5);
+        // small number badge
+        if(TILE>=80&&tileImg){
+          ctx.fillStyle="rgba(0,0,0,0.5)";ctx.fillRect(x+2,y+TILE-16,18,14);
+          ctx.fillStyle="rgba(255,255,255,0.85)";ctx.font="9px 'DM Mono'";
+          ctx.textAlign="center";ctx.textBaseline="middle";
+          ctx.fillText(val+1,x+11,y+TILE-9);
+        }
+      }
+    }
+  }
+}
+
+function drawPreview(){
+  pvCtx.clearRect(0,0,100,100);
+  if(tileImg){
+    pvCtx.drawImage(tileImg,0,0,PW,PW,0,0,100,100);
+  } else {
+    var ts=Math.floor(100/N);
+    for(var r=0;r<N;r++)for(var c=0;c<N;c++){
+      var hue=Math.floor((r*N+c)/(N*N-1)*300);
+      pvCtx.fillStyle="hsl("+hue+",50%,35%)";
+      pvCtx.fillRect(c*ts+1,r*ts+1,ts-2,ts-2);
+    }
+  }
+  // grid lines
+  pvCtx.strokeStyle="rgba(255,255,255,0.12)";pvCtx.lineWidth=0.5;
+  var ts2=100/N;
+  for(var i=1;i<N;i++){
+    pvCtx.beginPath();pvCtx.moveTo(i*ts2,0);pvCtx.lineTo(i*ts2,100);pvCtx.stroke();
+    pvCtx.beginPath();pvCtx.moveTo(0,i*ts2);pvCtx.lineTo(100,i*ts2);pvCtx.stroke();
+  }
+}
+
+/* ── Load image into offscreen canvas ── */
+function loadAnimalImage(animal,cb){
+  var img=new Image();
+  img.crossOrigin="anonymous";
+  img.onload=function(){
+    var off=document.createElement("canvas");
+    off.width=PW;off.height=PW;
+    var octx=off.getContext("2d");
+    // draw square crop
+    var sz=Math.min(img.naturalWidth,img.naturalHeight);
+    var ox=(img.naturalWidth-sz)/2,oy=(img.naturalHeight-sz)/2;
+    octx.drawImage(img,ox,oy,sz,sz,0,0,PW,PW);
+    tileImg=off;
+    cb(true);
+  };
+  img.onerror=function(){tileImg=null;cb(false);};
+  img.src=animal.src;
+}
+
+/* ── Init level ── */
+function initLevel(idx){
+  levelIdx=idx;
+  N=Math.min(idx+2,7); // 2x2 up to 7x7
+  moves=0;
+  computeLayout();
+  buildGrid();
+  var animal=ANIMALS[idx%ANIMALS.length];
+  document.getElementById("hLevel").textContent=idx+1;
+  document.getElementById("hGrid").textContent=N+"×"+N;
+  document.getElementById("hMoves").textContent=0;
+  // show colored tiles immediately while image loads
+  tileImg=null;
+  doShuffle();
+  drawPuzzle();
+  drawPreview();
+  // then try to load image
+  loadAnimalImage(animal,function(ok){
+    if(ok){drawPuzzle();drawPreview();}
+  });
+}
+
+/* ── Win ── */
+function doWin(){
+  state="win";SFX.win();
+  // show solved image fully
+  buildGrid();drawPuzzle();
+  var par=N*N*3;
+  var gr=moves<=par?"Perfekt":moves<=par*2?"Sehr gut":"Gut";
+  document.getElementById("winMoves").textContent=moves+" Züge";
+  document.getElementById("winGrade").textContent=gr+" · "+N+"×"+N+" Puzzle";
+  setTimeout(function(){document.getElementById("winOv").classList.remove("off");},400);
+}
+
+/* ── Click ── */
+cv.addEventListener("click",function(e){
+  if(state!=="playing")return;
+  resumeAC();
+  var rect=cv.getBoundingClientRect();
+  // account for any CSS scaling
+  var scaleX=PW/rect.width,scaleY=PW/rect.height;
+  var mx=(e.clientX-rect.left)*scaleX;
+  var my=(e.clientY-rect.top)*scaleY;
+  var c=Math.floor(mx/TILE),r=Math.floor(my/TILE);
+  if(trySlide(r,c)){
+    drawPuzzle();
+    if(isSolved())doWin();
+  } else {
+    SFX.bad();
+  }
+});
+
+/* ── Keyboard ── */
+document.addEventListener("keydown",function(e){
+  resumeAC();
+  if(e.key==="t"||e.key==="T"){e.preventDefault();
+    if(state==="keys"){state=prevState;document.getElementById("keysOv").classList.add("off");}
+    else if(state==="playing"||state==="paused"){prevState=state;state="keys";document.getElementById("keysOv").classList.remove("off");}
+    return;}
+  if(e.key==="h"||e.key==="H"){e.preventDefault();
+    if(state==="playing"){state="paused";document.getElementById("pauseOv").classList.remove("off");}
+    else if(state==="paused"){state="playing";document.getElementById("pauseOv").classList.add("off");}
+    return;}
+  if(state!=="playing")return;
+  if(e.key==="r"||e.key==="R"){
+    moves=0;document.getElementById("hMoves").textContent=0;
+    buildGrid();doShuffle();drawPuzzle();return;
+  }
+  // arrow keys: push tile FROM direction INTO empty
+  var map={"ArrowUp":[emptyR+1,emptyC],"ArrowDown":[emptyR-1,emptyC],"ArrowLeft":[emptyR,emptyC+1],"ArrowRight":[emptyR,emptyC-1]};
+  if(map[e.key]){
+    e.preventDefault();
+    var pos=map[e.key];
+    if(trySlide(pos[0],pos[1])){drawPuzzle();if(isSolved())doWin();}
+  }
+});
+
+/* ── Buttons ── */
+document.getElementById("startBtn").addEventListener("click",function(){
+  resumeAC();document.getElementById("startOv").classList.add("off");
+  initLevel(0);state="playing";
+});
+document.getElementById("winBtn").addEventListener("click",function(){
+  resumeAC();document.getElementById("winOv").classList.add("off");
+  initLevel(levelIdx+1);state="playing";
+});
+</script>
+</body>
+</html>

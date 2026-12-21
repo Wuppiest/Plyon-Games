@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Wortballon</title>
+<style>
+:root{
+  --ink:#24324a; --ink2:#5a6b85; --card:#ffffffee; --line:#d7e2f0;
+  --accent:#ff7a59; --accent2:#ffb347; --ok:#2fb36d; --no:#9aa3ad; --gold:#ffc83d;
+  --key:#ffffff; --keyInk:#24324a; --keyShadow:#c5d3e6; --kbdBg:#ffffff55;
+  --kw:44px; --kh:48px; --tile:48px; --gap:6px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+html,body{margin:0;height:100%;overflow:hidden;background:#9fd3f5;color:var(--ink);
+  font-family:ui-rounded,"SF Pro Rounded","Nunito","Segoe UI Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;touch-action:manipulation}
+#bg{position:fixed;inset:0;width:100%;height:100%;display:block}
+#app{position:fixed;inset:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.screen{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;padding:10px 12px}
+.screen.on{display:flex}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+.btn{background:linear-gradient(#ff8f6b,#ff6a4d);color:#fff;font-weight:800;font-size:19px;border-radius:18px;padding:12px 22px;min-height:48px;
+  box-shadow:0 4px 0 #d9502f,0 8px 18px #0002;transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #d9502f}
+.btn.blue{background:linear-gradient(#64b5ff,#3d8ff0);box-shadow:0 4px 0 #2a6fc2,0 8px 18px #0002}
+.btn.green{background:linear-gradient(#4fd18b,#2fb36d);box-shadow:0 4px 0 #23885a,0 8px 18px #0002}
+.btn.white{background:#fff;color:var(--ink);box-shadow:0 4px 0 #c8d6e8,0 8px 18px #0001}
+.btn.small{font-size:16px;padding:8px 14px;min-height:44px;border-radius:14px}
+.btn[disabled]{filter:grayscale(1);opacity:.55}
+.icon{width:46px;height:46px;border-radius:14px;background:#fffd;font-size:22px;box-shadow:0 3px 0 #c8d6e8;display:inline-flex;align-items:center;justify-content:center}
+.icon:active{transform:translateY(2px)}
+.pill{background:#fffd;border-radius:999px;padding:6px 12px;font-weight:800;box-shadow:0 2px 0 #c8d6e8;white-space:nowrap;font-size:16px}
+.panel{background:var(--card);border-radius:24px;box-shadow:0 10px 30px #0002;padding:16px;width:min(560px,100%)}
+h1,h2,h3{margin:0}
+/* Start */
+#start{justify-content:space-between}
+.topRow{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.title{font-size:clamp(40px,10vw,72px);font-weight:900;letter-spacing:1px;color:#fff;text-shadow:0 4px 0 #ff7a59,0 8px 0 #d9502f22,0 10px 24px #0003;text-align:center;line-height:1}
+.sub{color:#fff;font-weight:700;text-shadow:0 2px 6px #0004;text-align:center;margin-top:6px}
+.spot{flex:1;width:100%;min-height:80px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(560px,100%)}
+.mode{background:#fffe;border-radius:20px;padding:12px;text-align:left;box-shadow:0 4px 0 #c8d6e8,0 8px 18px #0001;min-height:74px;display:flex;gap:10px;align-items:center}
+.mode:active{transform:translateY(3px)}
+.mode b{display:block;font-size:18px}
+.mode small{color:var(--ink2);font-size:13px;line-height:1.2;display:block}
+.mode .em{font-size:32px}
+.mode.big{grid-column:span 2;background:linear-gradient(#fff,#fff4ec)}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+/* Karte */
+.head{width:100%;display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.head h2{flex:1;color:#fff;text-shadow:0 2px 6px #0004;font-size:24px}
+.scroll{flex:1;overflow:auto;width:100%;-webkit-overflow-scrolling:touch;padding-bottom:10px}
+.islands{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;width:min(900px,100%);margin:0 auto}
+.isl{background:#fffe;border-radius:22px;padding:12px 10px;text-align:center;box-shadow:0 4px 0 #c8d6e8;position:relative}
+.isl .em{font-size:40px;display:block}
+.isl b{display:block;font-size:16px;margin:4px 0}
+.isl small{color:var(--ink2)}
+.isl.locked{opacity:.6;filter:grayscale(.7)}
+.isl .lock{position:absolute;top:8px;right:10px;font-size:18px}
+.levels{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:min(480px,100%);margin:0 auto}
+.lvl{aspect-ratio:1;background:#fff;border-radius:18px;box-shadow:0 4px 0 #c8d6e8;font-weight:900;font-size:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60px}
+.lvl small{font-size:13px;letter-spacing:-1px;color:var(--gold);text-shadow:0 1px 0 #b8860b55}
+.lvl.locked{opacity:.45}
+.lvl.next{background:linear-gradient(#fff,#ffe6da);outline:3px solid var(--accent)}
+/* Spiel */
+#game{padding:6px 8px 8px}
+.bar{width:100%;display:flex;align-items:center;gap:8px}
+.bar .info{flex:1;min-width:0;text-align:center;color:#fff;font-weight:800;text-shadow:0 2px 4px #0005;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lives{display:flex;gap:3px;justify-content:center;margin-top:4px;flex-wrap:wrap}
+.lives i{width:12px;height:15px;border-radius:50% 50% 45% 45%;background:#ff6a4d;box-shadow:inset -2px -2px 0 #0002;display:block;transition:all .3s}
+.lives i.gone{background:#ffffff66;transform:scale(.7)}
+#scene{flex:1;width:100%;min-height:90px}
+.hint{min-height:28px;display:flex;align-items:center;justify-content:center;gap:6px;color:#fff;font-weight:700;text-shadow:0 1px 4px #0006;text-align:center;font-size:15px;padding:0 6px;line-height:1.2}
+.hint .txt{background:#24324acc;border-radius:12px;padding:4px 10px;text-shadow:none}
+.word{display:flex;flex-direction:column;align-items:center;gap:6px;margin:4px 0 6px;perspective:600px}
+.wrow{display:flex;gap:4px}
+.tile{width:var(--tile);height:calc(var(--tile)*1.18);position:relative}
+.tile .in{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.tile .f,.tile .b{position:absolute;inset:0;border-radius:calc(var(--tile)*.2);display:flex;align-items:center;justify-content:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;font-weight:900;font-size:calc(var(--tile)*.62)}
+.tile .f{background:#ffffffd9;box-shadow:inset 0 -4px 0 #c8d6e8}
+.tile .b{background:#fff;transform:rotateX(180deg);box-shadow:inset 0 -4px 0 #9fe0bb;color:var(--ink)}
+.tile.open .in{transform:rotateX(180deg)}
+.tile.miss .b{background:#ffe9e0;color:#d9502f;box-shadow:inset 0 -4px 0 #f5b9a4}
+.word.win .tile .b{background:#e6fff0}
+.shake{animation:shake .45s}
+@keyframes shake{20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+.helps{display:flex;gap:6px;justify-content:center;margin-bottom:6px;flex-wrap:wrap}
+.help{background:#fffe;border-radius:14px;min-height:44px;padding:4px 10px;box-shadow:0 3px 0 #c8d6e8;display:flex;align-items:center;gap:5px;font-weight:800;font-size:14px}
+.help .c{color:#b8860b;font-size:13px}
+.help[disabled]{opacity:.45}
+.help:active{transform:translateY(2px)}
+.kbd{display:grid;grid-template-columns:repeat(var(--cols),var(--kw));gap:var(--gap);justify-content:center;padding:4px;border-radius:18px;background:var(--kbdBg)}
+.key{width:var(--kw);height:var(--kh);border-radius:12px;background:var(--key);color:var(--keyInk);font-weight:900;font-size:calc(var(--kh)*.46);
+  box-shadow:0 4px 0 var(--keyShadow);display:flex;align-items:center;justify-content:center;transition:background .2s,color .2s,transform .06s;padding:0}
+.key:active{transform:translateY(3px);box-shadow:0 1px 0 var(--keyShadow)}
+.key.ok{background:var(--ok)!important;color:#fff!important;box-shadow:0 4px 0 #23885a!important}
+.key.no{background:#b8c0c9!important;color:#eef1f4!important;box-shadow:0 2px 0 #9aa3ad!important;transform:translateY(2px)}
+.key.grey{background:#d5dbe1!important;color:#a8b1bb!important;box-shadow:none!important;outline:2px dashed #b8c0c9;outline-offset:-4px}
+body[data-kbd=holz]{--key:#e8c39e;--keyInk:#5b3a1e;--keyShadow:#b98a5c;--kbdBg:#8b5a2b55}
+body[data-kbd=pastell]{--key:#fbe3ff;--keyInk:#6b3d7a;--keyShadow:#d9b4e3;--kbdBg:#ffffff66}
+body[data-kbd=neon]{--key:#1b1f3b;--keyInk:#5ff2ff;--keyShadow:#ff3fd8;--kbdBg:#0d102899}
+body[data-kbd=kreide]{--key:#2f4a3e;--keyInk:#f4f1e6;--keyShadow:#1d3028;--kbdBg:#2f4a3e88}
+/* Dialoge */
+.modal{position:fixed;inset:0;background:#1b2a4466;display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+.modal.on{display:flex;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.modal .panel{max-height:100%;display:flex;flex-direction:column;animation:pop .3s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(.85)}}
+.modal h2{text-align:center;font-size:26px;margin-bottom:8px}
+.modal p{margin:6px 0;line-height:1.4;text-align:center}
+.modal .body{overflow:auto;-webkit-overflow-scrolling:touch}
+.stars{font-size:46px;text-align:center;letter-spacing:4px;margin:4px 0}
+.stars span{display:inline-block;filter:grayscale(1);opacity:.3;transition:all .3s}
+.stars span.on{filter:none;opacity:1;animation:starpop .5s cubic-bezier(.3,1.8,.5,1) both}
+@keyframes starpop{from{transform:scale(0) rotate(-90deg)}}
+.big{font-size:30px;font-weight:900;text-align:center;letter-spacing:2px}
+.how li{margin:6px 0;line-height:1.35}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:10px}
+.tab{background:#fff;border-radius:999px;padding:8px 14px;font-weight:800;box-shadow:0 2px 0 #c8d6e8;min-height:40px}
+.tab.on{background:var(--accent);color:#fff;box-shadow:0 2px 0 #d9502f}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.item{background:#fff;border-radius:18px;padding:8px;text-align:center;box-shadow:0 3px 0 #c8d6e8;display:flex;flex-direction:column;align-items:center;gap:4px;min-height:130px;justify-content:space-between}
+.item canvas{width:80px;height:80px}
+.item .em{font-size:40px;line-height:80px}
+.item b{font-size:14px}
+.item.sel{outline:3px solid var(--ok)}
+.item .p{font-size:13px;font-weight:800;color:#b8860b}
+.item.badge.off{opacity:.45;filter:grayscale(1)}
+.item small{font-size:12px;color:var(--ink2);line-height:1.2}
+.stat{display:grid;grid-template-columns:1fr auto;gap:8px 16px;font-size:17px}
+.stat b{text-align:right}
+#toast{position:fixed;left:50%;top:12px;transform:translate(-50%,-150%);background:#24324aee;color:#fff;padding:10px 18px;border-radius:16px;font-weight:800;z-index:30;transition:transform .35s cubic-bezier(.3,1.5,.5,1);max-width:90%;text-align:center}
+#toast.on{transform:translate(-50%,0)}
+.timer{font-variant-numeric:tabular-nums}
+.timer.low{color:#ffe14d}
+.opt{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin:6px 0}
+.seg{display:inline-flex;background:#e8eef6;border-radius:14px;padding:3px}
+.seg button{padding:8px 12px;border-radius:11px;font-weight:800;min-height:40px;background:transparent}
+.seg button.on{background:#fff;box-shadow:0 2px 0 #c8d6e8}
+</style>
+</head>
+<body data-kbd="standard">
+<canvas id="bg"></canvas>
+<div id="app">
+
+  <!-- Startbildschirm -->
+  <section class="screen on" id="start">
+    <div class="topRow">
+      <span class="pill" id="sCoins">🪙 0</span>
+      <span class="row" style="gap:6px">
+        <button class="icon" id="sSound" aria-label="Ton">🔊</button>
+        <button class="icon" id="sGfx" aria-label="Grafik">✨</button>
+      </span>
+    </div>
+    <div style="margin-top:4px">
+      <div class="title">Wortballon</div>
+      <div class="sub">Rate das Wort – und halte deinen Ballon in der Luft!</div>
+    </div>
+    <div class="spot balloonSpot" id="startSpot"></div>
+    <div class="modes">
+      <button class="mode big" data-go="reise"><span class="em">🗺️</span><span><b>Reise</b><small id="reiseInfo">Flieg von Insel zu Insel</small></span></button>
+      <button class="mode" data-go="tag"><span class="em">📅</span><span><b>Tageswort</b><small id="tagInfo">Ein Wort für alle</small></span></button>
+      <button class="mode" data-go="zeit"><span class="em">⏱️</span><span><b>Zeitjagd</b><small id="zeitInfo">Viele Wörter, wenig Zeit</small></span></button>
+      <button class="mode" data-go="endlos"><span class="em">♾️</span><span><b>Endlos</b><small id="endInfo">Wie weit kommst du?</small></span></button>
+      <button class="mode" data-go="shop"><span class="em">🎁</span><span><b>Sammlung</b><small>Ballons, Piloten, Abzeichen</small></span></button>
+    </div>
+    <div class="row" style="margin:10px 0 4px">
+      <button class="btn white small" data-go="how">❓ So geht's</button>
+      <button class="btn white small" data-go="stats">📊 Statistik</button>
+    </div>
+  </section>
+
+  <!-- Inselkarte -->
+  <section class="screen" id="map">
+    <div class="head"><button class="icon" data-go="home">⬅️</button><h2>Die Wolkeninseln</h2><span class="pill" id="mStars">⭐ 0</span></div>
+    <div class="scroll"><div class="islands" id="islands"></div></div>
+  </section>
+
+  <!-- Level einer Insel -->
+  <section class="screen" id="lvls">
+    <div class="head"><button class="icon" data-go="map">⬅️</button><h2 id="lTitle">Insel</h2><span class="pill" id="lStars">⭐ 0</span></div>
+    <div class="scroll"><p class="sub" id="lThemes" style="margin:0 0 12px"></p><div class="levels" id="levels"></div></div>
+  </section>
+
+  <!-- Spiel -->
+  <section class="screen" id="game">
+    <div class="bar">
+      <button class="icon" id="gPause" aria-label="Pause">⏸️</button>
+      <div class="info"><div id="gInfo">Reise</div><div class="lives" id="lives"></div></div>
+      <span class="pill" id="gCoins">🪙 0</span>
+    </div>
+    <div id="scene" class="balloonSpot"></div>
+    <div class="hint" id="hint"></div>
+    <div class="word" id="word"></div>
+    <div class="helps" id="helps">
+      <button class="help" data-h="buchstabe">🔍 <span>Buchstabe</span> <span class="c" data-c="buchstabe"></span></button>
+      <button class="help" data-h="ausgrauen">🧹 <span>Ausgrauen</span> <span class="c" data-c="ausgrauen"></span></button>
+      <button class="help" data-h="hinweis">💡 <span>Hinweis</span> <span class="c" data-c="hinweis"></span></button>
+      <button class="help" data-h="zurueck">🎈 <span>Luft</span> <span class="c" data-c="zurueck"></span></button>
+    </div>
+    <div class="kbd" id="kbd"></div>
+  </section>
+</div>
+
+<div class="modal" id="modal"><div class="panel" id="mPanel"></div></div>
+<div id="toast"></div>
+
+<script>
+"use strict";
+// ================= Daten =================
+const THEMEN = [{"id":"tiere","name":"Tiere","emoji":"🐘","farbe":"#f4a259","w":["Hund|Bester Freund des Menschen","Katze|Schnurrt gern auf dem Sofa","Elefant|Ein Tier mit Rüssel","Giraffe|Hat den längsten Hals","Löwe|König der Tiere","Tiger|Große Katze mit Streifen","Zebra|Pferd mit Streifen","Affe|Klettert und isst Bananen","Bär|Mag Honig und hält Winterschlaf","Wolf|Heult den Mond an","Fuchs|Schlau, mit rotem Fell","Hase|Lange Ohren, hoppelt","Igel|Hat Stacheln","Maus|Klein, piepst, mag Käse","Pferd|Man kann darauf reiten","Kuh|Gibt Milch","Schaf|Gibt Wolle","Ziege|Meckert und klettert","Schwein|Rosa und grunzt","Huhn|Legt Eier","Ente|Quakt im Teich","Gans|Großer weißer Wasservogel","Eule|Nachtvogel mit großen Augen","Adler|Großer Greifvogel","Papagei|Bunter Vogel, der sprechen kann","Pinguin|Vogel, der nicht fliegt, aber schwimmt","Delfin|Kluges Meerestier, das springt","Wal|Größtes Tier der Welt","Hai|Fisch mit spitzer Rückenflosse","Krokodil|Echse mit großem Maul","Schildkröte|Trägt ihr Haus auf dem Rücken","Schlange|Hat keine Beine","Frosch|Quakt und springt","Biene|Macht Honig","Ameise|Klein und sehr stark","Spinne|Hat acht Beine","Schmetterling|War vorher eine Raupe","Marienkäfer|Rot mit schwarzen Punkten","Schnecke|Sehr langsam, mit Häuschen","Känguru|Hüpft und hat einen Beutel","Koala|Schläft auf Eukalyptus","Panda|Schwarz-weiß, frisst Bambus","Nashorn|Hat ein Horn auf der Nase","Nilpferd|Lebt im Fluss, sehr schwer","Kamel|Hat Höcker","Lama|Spuckt manchmal","Hirsch|Hat ein Geweih","Reh|Scheues Waldtier","Eichhörnchen|Sammelt Nüsse","Maulwurf|Gräbt unter der Erde","Fledermaus|Fliegt nachts, hängt kopfüber","Hamster|Stopft Futter in die Backen","Meerschweinchen|Beliebtes kleines Haustier","Kaninchen|Haustier mit langen Ohren","Wellensittich|Kleiner bunter Vogel im Käfig","Goldfisch|Schwimmt im Aquarium","Krake|Hat acht Arme","Qualle|Durchsichtig im Meer","Seestern|Ein Stern im Meer","Robbe|Liegt am Strand im Norden","Eisbär|Weißer Bär","Elch|Großer Hirsch aus Skandinavien","Storch|Klappert mit dem Schnabel","Flamingo|Rosa Vogel auf einem Bein","Pfau|Schlägt ein Rad","Gorilla|Größter Menschenaffe","Gepard|Schnellstes Landtier","Leopard|Große Katze mit Flecken","Dachs|Schwarz-weißer Kopf, gräbt Bauten","Otter|Spielt gern im Wasser","Biber|Baut Dämme","Specht|Klopft an Bäume","Möwe|Vogel am Meer","Taube|Vogel in der Stadt","Spatz|Kleiner brauner Vogel","Faultier|Sehr langsam, hängt im Baum","Chamäleon|Wechselt die Farbe","Libelle|Fliegt über den Teich","Regenwurm|Lebt in der Erde","Esel|Macht I-A","Hummel|Dicke pelzige Biene","Waschbär|Hat eine Maske im Gesicht","Uhu|Größte Eule","Pony|Kleines Pferd"]},{"id":"natur","name":"Natur","emoji":"🌳","farbe":"#7bc67b","w":["Baum|Hat Stamm und Krone","Blume|Blüht im Garten","Wald|Viele Bäume zusammen","Wiese|Grüne Fläche mit Gras","Berg|Sehr hoch, hat einen Gipfel","Fluss|Fließt ins Meer","See|Wasser, umgeben von Land","Meer|Großes Salzwasser","Insel|Land im Wasser","Strand|Sand am Meer","Wüste|Trocken, viel Sand","Höhle|Loch im Berg","Wasserfall|Wasser stürzt herab","Vulkan|Spuckt Lava","Gletscher|Riesiges Eis im Gebirge","Tal|Zwischen zwei Bergen","Hügel|Kleiner Berg","Stein|Harter Brocken","Sand|Am Strand und in der Wüste","Erde|Unser Planet und der Boden","Gras|Wächst auf der Wiese","Moos|Grüner Teppich im Wald","Pilz|Wächst im Wald, nicht jeder ist essbar","Farn|Alte Pflanze mit Wedeln","Eiche|Baum mit Eicheln","Buche|Häufiger Laubbaum","Tanne|Nadelbaum zu Weihnachten","Birke|Baum mit weißer Rinde","Kastanie|Braune glänzende Frucht","Rose|Blume mit Dornen","Tulpe|Frühlingsblume aus Holland","Sonnenblume|Gelb, dreht sich zur Sonne","Gänseblümchen|Kleine weiße Wiesenblume","Löwenzahn|Wird zur Pusteblume","Kaktus|Pflanze mit Stacheln","Blatt|Grün am Ast","Ast|Arm vom Baum","Rinde|Haut vom Baum","Knospe|Daraus wird eine Blüte","Samen|Daraus wächst eine Pflanze","Teich|Kleiner See","Bach|Kleiner Fluss","Quelle|Hier beginnt ein Fluss","Sumpf|Nasser, weicher Boden","Moor|Feuchtes Land mit Torf","Dschungel|Dichter Regenwald","Steppe|Weites Grasland","Küste|Wo Land und Meer sich treffen","Klippe|Steile Felswand am Meer","Welle|Bewegung im Meer","Muschel|Am Strand zu finden","Koralle|Bunt im Riff","Feder|Kommt vom Vogel","Nest|Zuhause vom Vogel","Frühling|Jahreszeit mit Blüten","Sommer|Wärmste Jahreszeit","Herbst|Die Blätter fallen","Winter|Kalt, mit Schnee","Morgen|Anfang des Tages","Abend|Ende des Tages","Kompost|Hier wird Abfall zu Erde","Garten|Grün am Haus","Hecke|Wand aus Büschen","Busch|Kleiner als ein Baum","Kiesel|Kleiner runder Stein","Felsen|Großer Stein","Schlucht|Tiefes enges Tal","Lagune|Flaches Wasser hinter einem Riff","Oase|Wasser in der Wüste","Ufer|Rand vom Fluss","Efeu|Kletterpflanze an Mauern","Brennnessel|Pflanze, die auf der Haut brennt"]},{"id":"essen","name":"Essen","emoji":"🍎","farbe":"#ef6f6c","w":["Apfel|Rund, rot oder grün","Banane|Gelb und krumm","Birne|Obst, sieht aus wie eine Glühbirne","Orange|Saftige Zitrusfrucht","Zitrone|Sehr sauer","Erdbeere|Rote Frucht mit Kernchen außen","Kirsche|Klein, rot, mit Stein","Traube|Wächst am Weinstock","Ananas|Tropisch, mit Krone","Melone|Groß und saftig im Sommer","Kiwi|Braun außen, grün innen","Pfirsich|Frucht mit pelziger Haut","Pflaume|Lila mit Stein","Himbeere|Rote weiche Beere","Heidelbeere|Kleine blaue Beere","Mango|Süße tropische Frucht","Kartoffel|Wächst unter der Erde","Karotte|Orange, Hasen mögen sie","Tomate|Rot, für Ketchup","Gurke|Grün und lang","Paprika|Rot, gelb oder grün","Zwiebel|Bringt zum Weinen","Knoblauch|Riecht sehr stark","Salat|Grüne Blätter in der Schüssel","Brokkoli|Kleine grüne Bäumchen","Erbse|Klein, rund und grün","Bohne|Wächst in einer Hülse","Mais|Gelbe Körner am Kolben","Kürbis|Groß und orange im Herbst","Brot|Kommt vom Bäcker","Brötchen|Kleines Brot zum Frühstück","Brezel|Gebäck mit Knoten","Butter|Wird aus Sahne gemacht","Käse|Aus Milch, mit oder ohne Löcher","Milch|Weiß, von der Kuh","Joghurt|Aus Milch, im Becher","Quark|Weiß, gut zum Backen","Honig|Kommt von der Biene","Marmelade|Aus Obst, aufs Brot","Nudel|Aus Italien, gibt es in vielen Formen","Spaghetti|Lange dünne Nudeln","Pizza|Rund und mit Belag","Reis|Kleine Körner, oft aus Asien","Suppe|Isst man mit dem Löffel","Pfannkuchen|Flach aus der Pfanne","Waffel|Mit Gittermuster","Kuchen|Gibt es zum Geburtstag","Torte|Kuchen mit Sahne","Keks|Kleines Gebäck","Schokolade|Süß, aus Kakao","Eis|Kalt und süß im Sommer","Bonbon|Süßigkeit zum Lutschen","Gummibär|Bunte Süßigkeit zum Kauen","Popcorn|Knabbert man im Kino","Pommes|Mit Ketchup oder Mayo","Burger|Brötchen mit Bratling","Würstchen|Gibt es beim Grillen","Müsli|Zum Frühstück mit Milch","Salz|Weiß und würzt","Pfeffer|Schwarz und scharf","Zucker|Macht süß","Mehl|Braucht man zum Backen","Saft|Aus Obst gepresst","Wasser|Ohne geht es nicht","Kakao|Warme Schokomilch","Tee|Aus Blättern aufgebrüht","Limonade|Süßes Sprudelgetränk","Senf|Gelb, zur Wurst","Ketchup|Rote Soße aus Tomaten","Lasagne|Nudelplatten in Schichten","Sushi|Reis und Fisch aus Japan","Döner|Steckt im Fladenbrot","Avocado|Grün, für Guacamole","Rosine|Getrocknete Traube","Nuss|Hat eine harte Schale","Erdnuss|Daraus macht man Erdnussbutter","Spinat|Grünes Blattgemüse","Radieschen|Klein, rot und scharf","Zucchini|Sieht aus wie eine Gurke","Aubergine|Lila Gemüse","Lauch|Langes Gemüse für Suppe","Frühstück|Erste Mahlzeit am Tag","Pudding|Süße Nachspeise aus Milch"]},{"id":"schule","name":"Schule","emoji":"🎒","farbe":"#5b8def","w":["Schule|Hier lernt man","Lehrer|Unterrichtet die Klasse","Klasse|Gruppe von Schülern","Tafel|Daran wird geschrieben","Kreide|Schreibt auf der Tafel","Heft|Zum Reinschreiben","Buch|Hat viele Seiten","Bleistift|Aus Holz, mit Mine","Kuli|Kurz für Kugelschreiber","Füller|Schreibt mit Tinte","Radiergummi|Macht Fehler weg","Lineal|Zum Linienziehen","Schere|Schneidet Papier","Kleber|Klebt Papier zusammen","Spitzer|Macht Stifte spitz","Ranzen|Schultasche für den Rücken","Rucksack|Trägt man auf dem Rücken","Mäppchen|Hier wohnen die Stifte","Pause|Zeit zum Ausruhen","Hausaufgabe|Lernen zu Hause","Prüfung|Hier wird Wissen getestet","Zeugnis|Gibt es am Ende des Schuljahres","Note|Eins bis Sechs","Ferien|Keine Schule","Stundenplan|Zeigt, wann welches Fach ist","Klassenzimmer|Raum zum Lernen","Turnhalle|Hier ist Sportunterricht","Pausenhof|Hier ist man in der Pause","Mensa|Hier gibt es Mittagessen","Bibliothek|Viele Bücher zum Ausleihen","Direktor|Leitet die Schule","Hausmeister|Repariert alles in der Schule","Schüler|Lernt in der Schule","Referat|Vortrag vor der Klasse","Diktat|Text, den man mitschreibt","Aufsatz|Selbst geschriebener Text","Vokabel|Wort in einer Fremdsprache","Grammatik|Regeln der Sprache","Rechnen|Plus und minus","Lesen|Macht man mit Büchern","Schreiben|Mit Stift und Papier","Zirkel|Zum Kreisezeichnen","Taschenrechner|Rechnet für dich","Geodreieck|Dreieck zum Messen von Winkeln","Ordner|Sammelt viele Blätter","Block|Papier zum Abreißen","Kalender|Zeigt die Tage","Atlas|Buch mit Landkarten","Globus|Die Erde als Kugel","Wörterbuch|Hier stehen viele Wörter","Klassenfahrt|Reise mit der Klasse","Wandertag|Ausflug mit der Schule","Projekt|Gemeinsame Aufgabe","Gruppenarbeit|Zusammen lernen","Klingel|Läutet zur Pause","Stuhl|Darauf sitzt man","Tisch|Darauf liegen die Hefte","Fach|Zum Beispiel Mathe oder Deutsch","Unterricht|Zeit zum Lernen","Kunst|Fach mit Malen","Deutsch|Fach mit Sprache und Lesen","Religion|Fach über Glauben","Ethik|Fach über Gut und Richtig","Informatik|Fach mit Computern","Elternabend|Treffen der Eltern in der Schule","Schulbus|Bringt Kinder zur Schule","Klassensprecher|Vertritt die Klasse","Wasserfarbe|Malt man mit dem Pinsel","Pinsel|Zum Malen","Tinte|Steckt im Füller","Schulhof|Platz vor der Schule","Lernen|Macht klug"]},{"id":"sport","name":"Sport","emoji":"⚽","farbe":"#3fb6a8","w":["Fußball|Elf gegen elf","Basketball|Ball in den Korb","Handball|Mit der Hand ins Tor","Volleyball|Ball über das Netz","Tennis|Mit Schläger und gelbem Ball","Tischtennis|Kleiner Ball auf grüner Platte","Badminton|Spiel mit dem Federball","Schwimmen|Sport im Wasser","Tauchen|Unter Wasser","Reiten|Sport auf dem Pferd","Turnen|Am Barren und am Reck","Leichtathletik|Laufen, Springen, Werfen","Marathon|Sehr langer Lauf","Sprint|Schneller kurzer Lauf","Weitsprung|Weit in die Sandgrube","Hochsprung|Über eine Latte springen","Skifahren|Im Schnee den Berg hinab","Snowboard|Ein Brett im Schnee","Schlittschuh|Zum Eislaufen","Eishockey|Puck auf dem Eis","Golf|Kleiner Ball ins Loch","Rudern|Im Boot mit Rudern","Segeln|Mit dem Wind übers Wasser","Surfen|Auf den Wellen reiten","Klettern|An der Wand nach oben","Radfahren|Auf zwei Rädern unterwegs","Skateboard|Brett mit Rollen","Judo|Kampfsport aus Japan","Karate|Kampfsport mit bunten Gürteln","Fechten|Sport mit Degen und Maske","Bogenschießen|Pfeil ins Ziel","Yoga|Dehnen und entspannen","Tanzen|Bewegung zur Musik","Gymnastik|Übungen für den Körper","Tor|Hier soll der Ball rein","Torwart|Hält die Bälle","Schiedsrichter|Pfeift das Spiel","Trainer|Bereitet das Team vor","Mannschaft|Das Team","Pokal|Gibt es für den Sieger","Medaille|Gold, Silber oder Bronze","Olympia|Größte Sportspiele der Welt","Stadion|Hier spielen große Teams","Trikot|Shirt der Mannschaft","Elfmeter|Strafstoß im Fußball","Abseits|Regel im Fußball","Halbzeit|Pause in der Mitte des Spiels","Verlängerung|Wenn es unentschieden steht","Rekord|Beste Leistung aller Zeiten","Sieger|Hat gewonnen","Wettkampf|Hier tritt man gegeneinander an","Training|Üben für den Sport","Fitness|Gesund und stark sein","Hantel|Gewicht zum Stemmen","Trampolin|Hier springt man hoch","Seilspringen|Hüpfen über ein Seil","Rollschuh|Schuh mit Rollen","Kanu|Kleines Boot zum Paddeln","Triathlon|Schwimmen, Radfahren, Laufen","Biathlon|Skilanglauf und Zielscheiben","Rugby|Mit eierförmigem Ball","Baseball|Mit Schläger und Handschuh","Hockey|Mit Schläger auf dem Rasen","Wasserball|Ballspiel im Becken","Staffel|Läufer geben einen Stab weiter","Ziellinie|Hier endet das Rennen","Startschuss|Hier beginnt das Rennen","Fan|Jubelt für sein Team","Kapitän|Anführer der Mannschaft","Sportschuh|Zum Laufen","Federball|Fliegt beim Badminton","Joggen|Locker laufen","Turnier|Viele Spiele bis zum Sieger","Spielfeld|Hier wird gespielt"]},{"id":"laender","name":"Länder","emoji":"🌍","farbe":"#e9b949","w":["Deutschland|Hauptstadt Berlin","Österreich|Hauptstadt Wien","Schweiz|Hauptstadt Bern","Frankreich|Hauptstadt Paris","Italien|Hat die Form eines Stiefels","Spanien|Hauptstadt Madrid","Portugal|Hauptstadt Lissabon","England|Hier liegt London","Irland|Die grüne Insel","Schottland|Land der Dudelsäcke","Niederlande|Land der Windmühlen","Belgien|Hauptstadt Brüssel","Dänemark|Nördlicher Nachbar Deutschlands","Schweden|Hauptstadt Stockholm","Norwegen|Land der Fjorde","Finnland|Land der tausend Seen","Island|Insel mit Geysiren","Polen|Hauptstadt Warschau","Tschechien|Hauptstadt Prag","Ungarn|Hauptstadt Budapest","Griechenland|Hier begann Olympia","Türkei|Hauptstadt Ankara","Kroatien|Land an der Adria","Rumänien|Hauptstadt Bukarest","Ukraine|Hauptstadt Kiew","Russland|Größtes Land der Erde","China|Hat eine sehr lange Mauer","Japan|Land der aufgehenden Sonne","Korea|Halbinsel in Ostasien","Indien|Land des Taj Mahal","Thailand|Hauptstadt Bangkok","Vietnam|Hauptstadt Hanoi","Indonesien|Land mit tausenden Inseln","Australien|Land der Kängurus","Neuseeland|Land der Kiwi-Vögel","Kanada|Hat ein Ahornblatt in der Flagge","Mexiko|Hier gibt es Tacos und Pyramiden","Brasilien|Land des Karnevals in Rio","Argentinien|Land des Tangos","Chile|Sehr langes, schmales Land","Peru|Land von Machu Picchu","Kolumbien|Bekannt für Kaffee","Kuba|Insel in der Karibik","Ägypten|Land der Pyramiden","Marokko|Land in Nordafrika","Kenia|Land der Safaris","Nigeria|Land mit den meisten Menschen in Afrika","Südafrika|Ganz im Süden Afrikas","Ghana|Land in Westafrika","Äthiopien|Land in Ostafrika","Tansania|Hier steht der Kilimandscharo","Madagaskar|Große Insel vor Afrika","Iran|Früher hieß es Persien","Israel|Land am Mittelmeer","Jordanien|Hier liegt die Felsenstadt Petra","Mongolei|Land der Steppen und Jurten","Nepal|Hier steht der Mount Everest","Pakistan|Nachbar von Indien","Philippinen|Inselstaat in Asien","Singapur|Stadtstaat in Asien","Luxemburg|Kleines Land, Nachbar Deutschlands","Liechtenstein|Kleines Land zwischen Schweiz und Österreich","Monaco|Winziges Land am Mittelmeer","Malta|Inselstaat im Mittelmeer","Zypern|Insel im östlichen Mittelmeer","Bulgarien|Hauptstadt Sofia","Serbien|Hauptstadt Belgrad","Slowenien|Hauptstadt Ljubljana","Slowakei|Hauptstadt Bratislava","Litauen|Baltisches Land, Hauptstadt Vilnius","Lettland|Baltisches Land, Hauptstadt Riga","Estland|Nördlichstes baltisches Land","Albanien|Hauptstadt Tirana","Jamaika|Insel des Reggae","Venezuela|Hier ist der höchste Wasserfall der Welt","Bolivien|Land in den Anden"]},{"id":"berufe","name":"Berufe","emoji":"🧑‍🔧","farbe":"#b07cd6","w":["Arzt|Hilft, wenn man krank ist","Bäcker|Backt Brot","Koch|Kocht im Restaurant","Polizist|Sorgt für Sicherheit","Feuerwehrfrau|Löscht Feuer","Pilot|Fliegt das Flugzeug","Tierarzt|Hilft kranken Tieren","Zahnarzt|Kümmert sich um die Zähne","Friseur|Schneidet Haare","Gärtner|Pflegt Pflanzen","Bauer|Hat einen Hof mit Tieren","Mechaniker|Repariert Autos","Elektriker|Verlegt Kabel","Maler|Streicht Wände","Tischler|Baut Möbel aus Holz","Maurer|Baut Mauern","Dachdecker|Arbeitet auf dem Dach","Klempner|Repariert Rohre","Architekt|Plant Häuser","Ingenieur|Entwickelt Technik","Programmierer|Schreibt Software","Journalist|Schreibt für die Zeitung","Fotograf|Macht Bilder","Schauspieler|Spielt im Film","Sänger|Singt Lieder","Musiker|Spielt ein Instrument","Tänzer|Tanzt auf der Bühne","Autor|Schreibt Bücher","Richter|Entscheidet vor Gericht","Anwalt|Hilft vor Gericht","Verkäufer|Arbeitet im Laden","Kassierer|Sitzt an der Kasse","Kellner|Bringt das Essen","Busfahrer|Fährt den Bus","Lokführer|Fährt den Zug","Postbote|Bringt Briefe","Astronaut|Fliegt ins All","Forscher|Erforscht Neues","Erzieher|Arbeitet im Kindergarten","Krankenpfleger|Pflegt im Krankenhaus","Apotheker|Verkauft Medizin","Metzger|Verkauft Fleisch und Wurst","Konditor|Macht Torten","Optiker|Macht Brillen","Bibliothekar|Arbeitet in der Bibliothek","Förster|Kümmert sich um den Wald","Fischer|Fängt Fische","Imker|Hält Bienen","Schneider|Näht Kleidung","Goldschmied|Macht Schmuck","Zauberer|Zeigt Tricks","Clown|Bringt im Zirkus zum Lachen","Detektiv|Löst knifflige Fälle","Bürgermeister|Leitet die Stadt","Tierpfleger|Arbeitet im Zoo","Hebamme|Hilft bei Geburten","Sanitäter|Fährt im Krankenwagen mit","Schornsteinfeger|Bringt Glück, schwarz gekleidet","Uhrmacher|Repariert Uhren","Schmied|Arbeitet am Amboss","Winzer|Macht Wein aus Trauben","Dolmetscher|Übersetzt beim Sprechen","Übersetzer|Überträgt Texte in andere Sprachen","Designer|Gestaltet Dinge schön","Erfinder|Denkt sich Neues aus","Professor|Lehrt an der Uni","Moderator|Führt durch die Sendung","Archäologe|Gräbt nach alten Dingen","Florist|Bindet Blumensträuße","Notarzt|Kommt im Notfall","Matrose|Arbeitet auf dem Schiff","Pfleger|Kümmert sich um Kranke","Physiotherapeut|Hilft bei Muskelschmerzen","Gärtnerei|Hier arbeiten Gärtner"]},{"id":"technik","name":"Technik","emoji":"💻","farbe":"#6c8ea6","w":["Computer|Rechner auf dem Tisch","Laptop|Tragbarer Computer","Tablet|Flacher Bildschirm zum Tippen","Handy|Telefon für die Hosentasche","Smartphone|Kluges Handy","Tastatur|Hat viele Tasten","Computermaus|Damit klickt man am PC","Bildschirm|Zeigt das Bild","Drucker|Bringt Text aufs Papier","Kamera|Macht Fotos","Fernseher|Zeigt Filme und Sendungen","Radio|Spielt Musik und Nachrichten","Kopfhörer|Musik nur für dich","Lautsprecher|Macht Töne laut","Mikrofon|Nimmt die Stimme auf","Akku|Speichert Strom im Gerät","Batterie|Kleiner Stromspeicher","Kabel|Leitet Strom","Stecker|Kommt in die Steckdose","Steckdose|Hier kommt Strom raus","Internet|Weltweites Netz","Webseite|Seite im Internet","Passwort|Geheimes Wort zum Einloggen","Roboter|Maschine, die Aufgaben erledigt","Drohne|Fliegt ferngesteuert","Satellit|Kreist um die Erde","Rakete|Fliegt ins All","Motor|Treibt das Auto an","Maschine|Gerät, das Arbeit macht","Werkzeug|Hammer oder Zange","Hammer|Schlägt Nägel ein","Schraube|Hält Dinge zusammen","Nagel|Wird in die Wand geschlagen","Zange|Greift fest zu","Säge|Schneidet Holz","Bohrmaschine|Macht Löcher","Schraubenzieher|Dreht Schrauben","Leiter|Damit kommt man nach oben","Glühbirne|Macht Licht","Taschenlampe|Licht für unterwegs","Uhr|Zeigt die Zeit","Wecker|Klingelt am Morgen","Kühlschrank|Hält Essen kalt","Herd|Hier wird gekocht","Mikrowelle|Macht Essen schnell warm","Toaster|Macht Brot knusprig","Waschmaschine|Wäscht Kleidung","Staubsauger|Saugt den Boden","Föhn|Trocknet die Haare","Spielkonsole|Zum Videospielen","Joystick|Steuerknüppel","Solarzelle|Macht Strom aus Sonnenlicht","Windrad|Macht Strom aus Wind","Magnet|Zieht Eisen an","Sensor|Misst etwas automatisch","Chip|Kleines Gehirn im Gerät","Programm|Software auf dem Computer","App|Programm auf dem Handy","Videospiel|Spiel auf dem Bildschirm","Download|Etwas aus dem Internet laden","Bluetooth|Funk für Kopfhörer","Server|Großer Computer im Netz","Algorithmus|Schritt-für-Schritt-Anleitung","Pixel|Winziger Bildpunkt","Ladekabel|Lädt das Handy auf","Fernbedienung|Steuert den Fernseher","Navi|Zeigt den Weg im Auto","Zahnrad|Rad mit Zacken","Schalter|Macht Licht an und aus","Antenne|Empfängt Signale","Thermometer|Misst die Temperatur","Teleskop|Damit schaut man Sterne an","Mikroskop|Macht Winziges groß","Lupe|Vergrößerungsglas","Tastenkürzel|Schnelle Tastenkombination","Emoji|Kleines Bild in Nachrichten"]},{"id":"haushalt","name":"Zuhause","emoji":"🏠","farbe":"#d98e73","w":["Haus|Darin wohnt man","Wohnung|Zuhause im Mehrfamilienhaus","Zimmer|Raum im Haus","Küche|Hier wird gekocht","Bad|Hier duscht man","Schlafzimmer|Hier schläft man","Wohnzimmer|Hier sitzt man gemütlich","Keller|Unter dem Haus","Dachboden|Ganz oben unterm Dach","Balkon|Draußen an der Wohnung","Treppe|Führt nach oben","Fenster|Aus Glas, zum Rausgucken","Tür|Damit geht man hinein","Schlüssel|Öffnet die Tür","Sofa|Bequem zum Sitzen","Sessel|Bequemer Stuhl mit Lehnen","Bett|Hier schläft man","Kissen|Weich unter dem Kopf","Decke|Wärmt im Bett","Schrank|Hier hängt Kleidung","Regal|Hier stehen Bücher","Lampe|Macht Licht","Teppich|Liegt auf dem Boden","Vorhang|Hängt am Fenster","Spiegel|Zeigt dein Bild","Dusche|Wasser von oben","Badewanne|Zum Baden","Toilette|Das stille Örtchen","Waschbecken|Hier wäscht man die Hände","Handtuch|Zum Abtrocknen","Seife|Macht sauber","Zahnbürste|Putzt die Zähne","Zahnpasta|Kommt auf die Zahnbürste","Kamm|Für die Haare","Teller|Darauf liegt das Essen","Tasse|Für Tee oder Kakao","Glas|Zum Trinken","Gabel|Hat Zinken","Messer|Damit schneidet man","Löffel|Für die Suppe","Topf|Zum Kochen","Pfanne|Zum Braten","Schüssel|Für Müsli","Besen|Zum Fegen","Eimer|Trägt Wasser","Müll|Kommt in die Tonne","Mülleimer|Hier kommt Abfall hinein","Wäsche|Kleidung zum Waschen","Bügeleisen|Macht Kleidung glatt","Heizung|Macht die Wohnung warm","Garage|Hier steht das Auto","Briefkasten|Hier kommt die Post an","Türklingel|Klingelt an der Haustür","Zimmerpflanze|Grün in der Wohnung","Bilderrahmen|Hält ein Foto","Nachttisch|Steht neben dem Bett","Kommode|Möbel mit Schubladen","Schublade|Zieht man heraus","Hocker|Stuhl ohne Lehne","Tischdecke|Liegt auf dem Tisch","Serviette|Zum Mundabwischen","Kerze|Brennt mit kleiner Flamme","Vase|Für Blumen","Gießkanne|Gießt die Blumen","Wäscheklammer|Hält Wäsche fest","Kochlöffel|Zum Umrühren","Backofen|Hier backt der Kuchen","Spülmaschine|Wäscht das Geschirr","Geschirr|Teller und Tassen","Nachbar|Wohnt nebenan","Familie|Eltern und Kinder","Geschwister|Bruder und Schwester","Oma|Mutter von Mama oder Papa","Opa|Vater von Mama oder Papa","Haustier|Lebt mit dir zu Hause"]},{"id":"kleidung","name":"Kleidung","emoji":"👕","farbe":"#e57aa6","w":["Hose|Hat zwei Beine","Jeans|Blaue Hose aus festem Stoff","Hemd|Mit Knöpfen und Kragen","Bluse|Feines Oberteil","Pullover|Warm, oft aus Wolle","Jacke|Zieht man draußen an","Mantel|Lange Jacke","Kleid|Ein Teil von oben bis unten","Rock|Wie eine Hose ohne Beine","Socke|Am Fuß im Schuh","Schuh|Trägt man am Fuß","Stiefel|Hoher Schuh","Sandale|Offener Sommerschuh","Turnschuh|Für den Sport","Hausschuh|Für drinnen","Mütze|Wärmt den Kopf","Hut|Hat eine Krempe","Kappe|Mit Schirm vorne","Schal|Um den Hals","Handschuh|Wärmt die Hand","Gürtel|Hält die Hose","Krawatte|Um den Hals am Hemd","Schlafanzug|Zum Schlafen","Badeanzug|Zum Schwimmen","Badehose|Zum Schwimmen für Jungs","Unterhose|Ganz unten drunter","Unterhemd|Unter dem Hemd","Kapuze|Am Pulli, für den Kopf","Knopf|Macht die Jacke zu","Reißverschluss|Ratsch, und zu","Tasche|Zum Tragen","Brille|Hilft beim Sehen","Sonnenbrille|Schützt vor der Sonne","Armbanduhr|Uhr am Handgelenk","Kette|Schmuck am Hals","Ring|Schmuck am Finger","Armband|Schmuck am Arm","Ohrring|Schmuck am Ohr","Regenjacke|Hält dich trocken","Gummistiefel|Für Pfützen","Weste|Jacke ohne Ärmel","Ärmel|Hülle für den Arm","Kragen|Am Hals vom Hemd","Strumpfhose|Dünne Hose für die Beine","Leggings|Enge Hose","Shorts|Kurze Hose","Trainingsanzug|Für den Sport","Anzug|Hose und Jacke, schick","Kostüm|Zum Verkleiden","Uniform|Gleiche Kleidung für alle","Schürze|Schützt beim Kochen","Stirnband|Um den Kopf","Haarspange|Hält die Haare","Halstuch|Kleiner Schal","Poncho|Umhang mit Loch für den Kopf","Umhang|Mantel ohne Ärmel","Krone|Trägt der König","Schleife|Gebundenes Band","Faden|Zum Nähen","Nadel|Damit wird genäht","Wolle|Zum Stricken","Stoff|Daraus wird Kleidung genäht","Baumwolle|Natürlicher Stoff aus Pflanzen","Seide|Glatter, feiner Stoff","Leder|Für Schuhe und Gürtel","Mode|Was gerade angesagt ist","Größe|Steht auf dem Etikett","Kleiderbügel|Daran hängt die Jacke","Pantoffel|Gemütlicher Hausschuh","Fleecejacke|Kuschelige Jacke","Kittel|Trägt man im Labor","Socken|Gibt es immer im Paar"]},{"id":"verkehr","name":"Unterwegs","emoji":"🚲","farbe":"#58a4b0","w":["Auto|Hat vier Räder","Fahrrad|Hat zwei Räder und Pedale","Roller|Mit einem Fuß anschubsen","Motorrad|Zwei Räder und ein Motor","Bus|Viele fahren mit","Zug|Fährt auf Schienen","Straßenbahn|Fährt auf Schienen durch die Stadt","Bahnhof|Hier halten Züge","Flugzeug|Fliegt am Himmel","Hubschrauber|Hat Rotoren","Schiff|Fährt auf dem Meer","Boot|Kleines Schiff","Fähre|Bringt Autos übers Wasser","Taxi|Fährt dich gegen Geld","Lastwagen|Transportiert Waren","Traktor|Fährt auf dem Feld","Krankenwagen|Fährt mit Blaulicht ins Krankenhaus","Feuerwehrauto|Rot mit Leiter","Polizeiauto|Mit Blaulicht und Sirene","Ampel|Rot, gelb, grün","Zebrastreifen|Hier darf man über die Straße","Straße|Hier fahren Autos","Autobahn|Schnelle Straße","Kreuzung|Wo sich Straßen treffen","Brücke|Führt über den Fluss","Tunnel|Führt durch den Berg","Flughafen|Hier starten Flugzeuge","Hafen|Hier legen Schiffe an","Haltestelle|Hier hält der Bus","Fahrkarte|Ticket zum Mitfahren","Koffer|Für die Reise","Reise|Unterwegs in die Ferne","Urlaub|Freie Zeit, oft verreist","Landkarte|Zeigt den Weg","Kompass|Zeigt nach Norden","Helm|Schützt den Kopf","Reifen|Aus Gummi am Rad","Lenkrad|Zum Lenken im Auto","Bremse|Macht langsamer","Fahrradklingel|Bimmelt am Lenker","Tankstelle|Hier tankt man","Parkplatz|Hier steht das Auto","Fußgänger|Geht zu Fuß","Gehweg|Weg für Fußgänger","Radweg|Weg für Fahrräder","Verkehrsschild|Zeigt die Regeln an","Stau|Autos stehen still","Kreisverkehr|Man fährt im Kreis","Seilbahn|Fährt den Berg hinauf","Heißluftballon|Fliegt mit heißer Luft","Segelboot|Fährt mit dem Wind","Kutsche|Wird von Pferden gezogen","Wohnmobil|Haus auf Rädern","Zelt|Schlafen im Freien","Campingplatz|Hier steht das Zelt","Hotel|Hier übernachtet man im Urlaub","Reisepass|Ausweis für Reisen","Grenze|Hier beginnt ein anderes Land","Gepäck|Alles, was man mitnimmt","Rolltreppe|Treppe, die fährt","Aufzug|Fährt hoch und runter","Gleis|Hier fährt der Zug","Lokomotive|Zieht den Zug","Waggon|Wagen vom Zug","Anker|Hält das Schiff fest","Leuchtturm|Zeigt Schiffen den Weg","Ruder|Lenkt das Boot","Pedal|Tritt man beim Rad","Sicherheitsgurt|Anschnallen im Auto","Kindersitz|Sitz fürs Kind im Auto","Schienen|Darauf fährt der Zug","Fahrplan|Zeigt, wann der Bus kommt"]},{"id":"musik","name":"Musik & Kunst","emoji":"🎵","farbe":"#d36fa0","w":["Gitarre|Hat sechs Saiten","Klavier|Schwarze und weiße Tasten","Geige|Spielt man mit einem Bogen","Trommel|Bumm, bumm","Flöte|Blasinstrument mit Löchern","Trompete|Laut und aus Blech","Posaune|Hat einen Zug zum Schieben","Harfe|Viele Saiten in einem Rahmen","Cello|Große Geige zwischen den Knien","Saxofon|Gebogen, oft im Jazz","Schlagzeug|Viele Trommeln und Becken","Keyboard|Elektrisches Klavier","Xylofon|Klangplatten aus Holz","Mundharmonika|Klein, für den Mund","Akkordeon|Auch Ziehharmonika genannt","Triangel|Dreieck, das klingt","Orchester|Viele Musiker zusammen","Band|Musikgruppe","Chor|Viele singen zusammen","Konzert|Musik live erleben","Lied|Wird gesungen","Melodie|Tonfolge eines Liedes","Rhythmus|Der Takt der Musik","Takt|Gibt den Rhythmus vor","Notenschlüssel|Steht am Anfang der Noten","Dirigent|Leitet das Orchester","Bühne|Hier wird aufgetreten","Applaus|Klatschen am Ende","Karaoke|Mitsingen zur Musik","Oper|Gesungenes Theater","Theater|Hier wird gespielt","Musical|Theater mit Liedern","Ballett|Tanz auf Zehenspitzen","Zirkus|Clowns und Akrobaten","Gemälde|Gemaltes Bild","Farbe|Rot, Blau oder Gelb","Leinwand|Darauf wird gemalt","Staffelei|Hält die Leinwand","Skulptur|Kunstwerk aus Stein oder Holz","Statue|Steinfigur","Museum|Hier hängt Kunst","Galerie|Hier werden Bilder gezeigt","Zeichnung|Mit Bleistift gemalt","Comic|Geschichte in Bildern","Foto|Mit der Kamera gemacht","Film|Läuft im Kino","Kino|Großer Bildschirm und Popcorn","Regisseur|Macht den Film","Drehbuch|Text zum Film","Kunstwerk|Etwas Kunstvolles","Collage|Bild aus Schnipseln","Ton|Daraus formt man Töpfe","Töpfern|Gefäße aus Ton machen","Basteln|Mit Schere und Kleber","Origami|Papierfalten aus Japan","Mosaik|Bild aus kleinen Steinchen","Graffiti|Bunte Bilder an Wänden","Palette|Hier mischt man Farben","Buntstift|Malt in Farbe","Hörspiel|Geschichte zum Hören","Podcast|Sendung zum Anhören","Hit|Sehr beliebtes Lied","Album|Sammlung von Liedern","Playlist|Liste mit Liedern","Lautstärke|Laut oder leise","Echo|Ruft zurück","Pianist|Spielt Klavier","Gitarrist|Spielt Gitarre","Rapper|Spricht im Rhythmus","Tanzschule|Hier lernt man tanzen","Marionette|Puppe an Fäden","Maske|Bedeckt das Gesicht","Musik|Lieder und Klänge"]},{"id":"koerper","name":"Körper","emoji":"🫀","farbe":"#e88b7d","w":["Kopf|Ganz oben am Körper","Haar|Wächst auf dem Kopf","Auge|Damit sieht man","Ohr|Damit hört man","Nase|Damit riecht man","Mund|Damit isst man","Zahn|Beißt und kaut","Zunge|Damit schmeckt man","Lippe|Rot am Mund","Wange|Wird rot, wenn man sich schämt","Kinn|Unter dem Mund","Stirn|Über den Augen","Hals|Zwischen Kopf und Körper","Schulter|Oben am Arm","Arm|Daran ist die Hand","Ellbogen|Gelenk am Arm","Hand|Hat fünf Finger","Finger|Fünf an jeder Hand","Daumen|Der dicke Finger","Fingernagel|Wächst am Finger","Bauch|Hier landet das Essen","Rücken|Hinten am Körper","Bein|Damit läuft man","Knie|Gelenk am Bein","Fuß|Ganz unten am Bein","Zeh|Gehört zum Fuß","Ferse|Hinten am Fuß","Herz|Pumpt das Blut","Lunge|Zum Atmen","Magen|Verdaut das Essen","Leber|Großes Organ im Bauch","Niere|Filtert das Blut","Gehirn|Damit denkt man","Knochen|Gerüst im Körper","Muskel|Macht stark","Haut|Hülle des Körpers","Blut|Rot in den Adern","Ader|Darin fließt Blut","Skelett|Alle Knochen zusammen","Schädel|Knochen am Kopf","Rippe|Schützt das Herz","Wirbelsäule|Hält den Rücken gerade","Augenbraue|Haare über dem Auge","Wimper|Haar am Augenlid","Bauchnabel|Mitte vom Bauch","Handgelenk|Zwischen Hand und Arm","Knöchel|Gelenk am Fuß","Hüfte|Seite unter dem Bauch","Po|Darauf sitzt man","Atem|Luft rein und raus","Puls|Den fühlt man am Handgelenk","Gesundheit|Wenn man nicht krank ist","Schnupfen|Die Nase läuft","Husten|Kratzen im Hals","Fieber|Hohe Körpertemperatur","Pflaster|Klebt auf der Wunde","Verband|Wird um die Wunde gewickelt","Krankenhaus|Hier wird man wieder gesund","Medizin|Hilft beim Gesundwerden","Vitamin|Steckt im Obst","Schlaf|Erholt den Körper","Traum|Erlebt man im Schlaf","Lachen|Hahaha","Gähnen|Macht man, wenn man müde ist","Niesen|Hatschi","Sommersprosse|Kleiner Punkt auf der Haut","Grübchen|Kleine Mulde beim Lächeln","Gesicht|Augen, Nase, Mund","Faust|Geballte Hand","Spucke|Ist im Mund","Träne|Kommt beim Weinen","Gänsehaut|Bekommt man, wenn man friert"]},{"id":"weltall","name":"Weltall & Wetter","emoji":"🌦️","farbe":"#7a86d6","w":["Sonne|Unser Stern","Mond|Leuchtet nachts","Stern|Funkelt am Himmel","Planet|Kreist um einen Stern","Merkur|Planet am nächsten zur Sonne","Venus|Zweiter Planet von der Sonne","Mars|Der rote Planet","Jupiter|Größter Planet","Saturn|Planet mit großen Ringen","Uranus|Siebter Planet","Neptun|Achter Planet","Komet|Hat einen leuchtenden Schweif","Asteroid|Felsbrocken im All","Galaxie|Riesige Sternensammlung","Milchstraße|Unsere Galaxie","Sternbild|Bild aus Sternen","Raumschiff|Fliegt durchs All","Raumstation|Wohnung im All","Weltall|Unendlich groß","Universum|Alles, was es gibt","Meteor|Leuchtspur am Himmel","Sternschnuppe|Da darf man sich etwas wünschen","Mondfinsternis|Der Mond wird dunkel","Krater|Loch auf dem Mond","Umlaufbahn|Weg um einen Planeten","Außerirdischer|Wesen von einem anderen Planeten","Ufo|Unbekanntes Flugobjekt","Wetter|Sonne, Regen oder Schnee","Regen|Tropfen vom Himmel","Schnee|Weiß und kalt","Hagel|Eiskörner vom Himmel","Gewitter|Blitz und Donner","Blitz|Grelles Licht am Himmel","Donner|Lautes Grollen","Wolke|Weiß am Himmel","Nebel|Man sieht kaum etwas","Wind|Bewegte Luft","Sturm|Sehr starker Wind","Orkan|Noch stärker als ein Sturm","Tornado|Wirbelsturm","Regenbogen|Bunter Bogen am Himmel","Sonnenschein|Wenn die Sonne scheint","Frost|Wenn es friert","Eiszapfen|Hängt im Winter vom Dach","Schneeflocke|Keine gleicht der anderen","Schneemann|Wird aus Schnee gebaut","Pfütze|Da kann man hineinspringen","Tau|Tropfen am Morgen auf dem Gras","Hitze|Wenn es sehr warm ist","Kälte|Wenn es sehr kalt ist","Temperatur|Wird in Grad gemessen","Wettervorhersage|Sagt das Wetter voraus","Regenschirm|Hält dich trocken","Glatteis|Rutschige Straße im Winter","Dürre|Lange kein Regen","Monsun|Starker Regen in Asien","Himmel|Blau über uns","Horizont|Wo Himmel und Erde sich treffen","Sonnenaufgang|Morgens geht sie auf","Sonnenuntergang|Abends geht sie unter","Vollmond|Ganz runder Mond","Halbmond|Halber Mond","Nordlicht|Grünes Leuchten am Himmel","Polarstern|Zeigt nach Norden","Lichtjahr|Strecke, die Licht in einem Jahr schafft","Mondlandung|Erste Menschen auf dem Mond","Sonnensystem|Die Sonne und ihre Planeten","Sternwarte|Hier beobachtet man Sterne","Windstille|Kein Lüftchen weht","Brise|Leichter Wind","Raumanzug|Kleidung für Astronauten","Schwerelosigkeit|Man schwebt im All"]},{"id":"bio","name":"Biologie","emoji":"🧬","farbe":"#5cb85c","w":["Zelle|Kleinster Baustein des Lebens","Zellkern|Steuerzentrale der Zelle","Bakterie|Winziges Lebewesen","Virus|Kann krank machen","Fotosynthese|Pflanzen machen Zucker aus Licht","Chlorophyll|Macht Blätter grün","Organ|Zum Beispiel Herz oder Lunge","Organismus|Ein Lebewesen","Lebewesen|Lebt und wächst","Säugetier|Trinkt als Baby Milch","Reptil|Echse oder Schlange","Amphibie|Lebt im Wasser und an Land","Insekt|Hat sechs Beine","Wirbeltier|Hat eine Wirbelsäule","Pflanzenfresser|Frisst nur Pflanzen","Fleischfresser|Frisst andere Tiere","Allesfresser|Frisst fast alles","Nahrungskette|Zeigt, wer wen frisst","Ökosystem|Lebensraum mit allem darin","Lebensraum|Wo ein Tier lebt","Evolution|Langsame Entwicklung der Arten","Gen|Trägt Erbinformation","Erbgut|Der Bauplan eines Lebewesens","Chromosom|Paket aus Erbgut","Verdauung|Essen wird zerlegt","Atmung|Luft rein, Luft raus","Kreislauf|Blut fließt im Kreis","Nervensystem|Leitet Signale im Körper","Hormon|Botenstoff im Körper","Immunsystem|Wehrt Krankheiten ab","Impfung|Schützt vor Krankheiten","Antikörper|Hilft gegen Krankheitserreger","Larve|Junges Insekt","Raupe|Wird zum Schmetterling","Puppe|Hülle der Raupe vor der Verwandlung","Kaulquappe|Wird zum Frosch","Metamorphose|Verwandlung im Tierleben","Bestäubung|Biene trägt Pollen von Blüte zu Blüte","Pollen|Blütenstaub","Blüte|Bunter Teil der Pflanze","Frucht|Enthält Samen","Keimling|Junge Pflanze","Stängel|Trägt die Blüte","Wurzel|Hält die Pflanze im Boden","Laubbaum|Wirft im Herbst die Blätter ab","Nadelbaum|Hat Nadeln statt Blätter","Artenvielfalt|Viele verschiedene Lebewesen","Aussterben|Eine Art gibt es dann nicht mehr","Naturschutz|Schützt die Natur","Mikroorganismus|Winzig, nur im Mikroskop zu sehen","Parasit|Lebt auf Kosten anderer","Symbiose|Zusammenleben zum Vorteil beider","Instinkt|Angeborenes Verhalten","Winterschlaf|Manche Tiere verschlafen den Winter","Vogelzug|Vögel fliegen in den Süden","Tarnung|Unsichtbar durch Farbe","Kiemen|Damit atmen Fische","Flosse|Damit schwimmt der Fisch","Schuppe|Plättchen auf der Fischhaut","Fell|Haarkleid vom Tier","Gefieder|Federkleid vom Vogel","Schnabel|Mund vom Vogel","Panzer|Harte Hülle der Schildkröte","Embryo|Ganz frühes Baby im Bauch","Nährstoff|Wichtig im Essen","Eiweiß|Baustein für Muskeln","Kohlenhydrat|Gibt Energie, steckt in Nudeln","Fett|Speichert Energie","Sinnesorgan|Auge, Ohr oder Nase","Zellwand|Hülle der Pflanzenzelle","Biologie|Lehre vom Leben","Biotop|Kleiner Lebensraum","Population|Alle Tiere einer Art an einem Ort","Pflanze|Wächst aus einem Samen"]},{"id":"erdkunde","name":"Erdkunde","emoji":"🗺️","farbe":"#c9a227","w":["Kontinent|Erdteil wie Afrika","Europa|Unser Kontinent","Asien|Größter Kontinent","Afrika|Kontinent mit der Sahara","Amerika|Doppelkontinent im Westen","Antarktis|Eiskontinent am Südpol","Ozean|Riesiges Meer","Atlantik|Ozean zwischen Europa und Amerika","Pazifik|Größter Ozean","Äquator|Teilt die Erde in Nord und Süd","Nordpol|Ganz oben auf der Erde","Südpol|Ganz unten auf der Erde","Breitengrad|Linie parallel zum Äquator","Längengrad|Linie von Pol zu Pol","Hauptstadt|Wichtigste Stadt eines Landes","Großstadt|Stadt mit über 100000 Menschen","Dorf|Kleiner Ort","Einwohner|Wohnt an einem Ort","Bevölkerung|Alle Menschen eines Landes","Klima|Wetter über viele Jahre","Klimawandel|Die Erde wird wärmer","Regenwald|Tropischer Wald mit viel Regen","Savanne|Grasland in Afrika","Tundra|Kaltes Land im hohen Norden","Gebirge|Viele Berge zusammen","Alpen|Großes Gebirge in Europa","Himalaya|Höchstes Gebirge der Welt","Rhein|Fluss durch Köln","Donau|Fluss durch Wien","Elbe|Fluss durch Hamburg","Nil|Längster Fluss Afrikas","Amazonas|Riesiger Fluss in Südamerika","Sahara|Größte heiße Wüste","Halbinsel|Fast ganz von Wasser umgeben","Mündung|Wo der Fluss ins Meer fließt","Delta|Mündung mit vielen Armen","Fjord|Meeresarm zwischen steilen Bergen","Ebbe|Das Wasser geht zurück","Flut|Das Wasser kommt zurück","Gezeiten|Ebbe und Flut","Erdbeben|Die Erde wackelt","Tsunami|Riesige Welle nach einem Seebeben","Lava|Heißes flüssiges Gestein","Magma|Geschmolzenes Gestein im Erdinneren","Erdkern|Mitte der Erde","Erdkruste|Äußere Schicht der Erde","Erdplatte|Großes Stück der Erdkruste","Maßstab|Verhältnis auf der Karte","Legende|Erklärt die Zeichen auf der Karte","Himmelsrichtung|Norden, Süden, Osten, Westen","Norden|Oben auf der Karte","Süden|Unten auf der Karte","Osten|Hier geht die Sonne auf","Westen|Hier geht die Sonne unter","Zeitzone|Gebiet mit gleicher Uhrzeit","Landwirtschaft|Felder und Tiere","Industrie|Fabriken und Produktion","Rohstoff|Zum Beispiel Holz, Öl oder Erz","Hafenstadt|Stadt mit einem Hafen","Bundesland|Teil von Deutschland","Hamburg|Stadt mit großem Hafen an der Elbe","München|Hauptstadt von Bayern","Berlin|Hauptstadt Deutschlands","Köln|Stadt mit großem Dom","Nordsee|Meer mit Wattenmeer","Ostsee|Meer im Nordosten Deutschlands","Wattenmeer|Meeresboden, den man bei Ebbe sieht","Grundwasser|Wasser unter der Erde","Erosion|Abtragung durch Wind und Wasser","Plateau|Hochebene","Archipel|Gruppe von Inseln","Meeresspiegel|Höhe null","Weltkarte|Zeigt die ganze Erde"]},{"id":"geschichte","name":"Geschichte","emoji":"🏛️","farbe":"#a67c52","w":["Ritter|Trug eine Rüstung","Burg|Hier wohnte der Ritter","Schloss|Hier wohnte der König","König|Herrscher mit Krone","Königin|Herrscherin mit Krone","Kaiser|Herrscher über ein großes Reich","Prinzessin|Tochter vom König","Mittelalter|Die Zeit der Ritter","Steinzeit|Werkzeuge aus Stein","Höhlenmalerei|Bilder an Höhlenwänden","Pyramide|Grabmal der Pharaonen","Pharao|Herrscher im alten Ägypten","Mumie|Eingewickelt im alten Ägypten","Hieroglyphe|Bilderschrift der Ägypter","Römer|Bauten Straßen und Wasserleitungen","Aquädukt|Römische Wasserleitung","Kolosseum|Große Arena in Rom","Wikinger|Seefahrer aus dem Norden","Langschiff|Boot der Wikinger","Entdecker|Findet neue Länder","Kolumbus|Segelte 1492 nach Amerika","Seefahrer|Fährt über die Meere","Erfindung|Etwas Neues, das sich jemand ausgedacht hat","Buchdruck|Gutenbergs große Erfindung","Gutenberg|Erfand den Buchdruck","Dampfmaschine|Startete das Zeitalter der Fabriken","Industrialisierung|Zeit, als die Fabriken kamen","Revolution|Großer Umbruch","Demokratie|Das Volk bestimmt","Monarchie|Ein König regiert","Republik|Staat ohne König","Verfassung|Wichtigstes Gesetz eines Staates","Grundgesetz|Verfassung Deutschlands","Wahl|Hier entscheidet das Volk","Parlament|Hier werden Gesetze beschlossen","Mauerfall|Geschah 1989 in Berlin","Wiedervereinigung|1990 in Deutschland","Urkunde|Wichtiges Schriftstück","Chronik|Bericht über vergangene Zeiten","Jahrhundert|Hundert Jahre","Jahrtausend|Tausend Jahre","Epoche|Zeitabschnitt","Antike|Zeit der alten Griechen und Römer","Neuzeit|Kommt nach dem Mittelalter","Renaissance|Wiedergeburt der Kunst","Faustkeil|Werkzeug der Steinzeit","Feuerstein|Damit machte man Funken","Sammler|Suchte Beeren in der Steinzeit","Bronzezeit|Kam nach der Steinzeit","Eisenzeit|Zeit des Eisens","Kloster|Hier lebten Mönche","Mönch|Lebt im Kloster","Handschrift|Von Hand geschrieben","Pergament|Altes Schreibmaterial aus Tierhaut","Papyrus|Papier der alten Ägypter","Rüstung|Metallkleidung des Ritters","Wappen|Zeichen einer Familie","Zugbrücke|Brücke zur Burg","Burggraben|Wasser um die Burg","Marktplatz|Mitte der alten Stadt","Händler|Verkauft Waren","Seidenstraße|Alter Handelsweg nach China","Archiv|Lager für alte Dokumente","Ausgrabung|Hier sucht man nach Altem","Fossil|Versteinerter Rest aus der Urzeit","Dinosaurier|Lebte vor Millionen Jahren","Mammut|Elefant der Eiszeit","Eiszeit|Als vieles vereist war","Tempel|Haus der Götter","Philosoph|Denker wie Sokrates","Zeitleiste|Zeigt Ereignisse der Reihe nach","Denkmal|Erinnert an etwas","Fürst|Adliger Herrscher","Adel|Grafen und Fürsten","Zeitreise|Gibt es nur in Geschichten"]},{"id":"englisch","name":"Englisch","emoji":"🇬🇧","farbe":"#4a78c2","w":["Apple|Englisch: Apfel","House|Englisch: Haus","Dog|Englisch: Hund","Cat|Englisch: Katze","Water|Englisch: Wasser","School|Englisch: Schule","Friend|Englisch: Freund","Family|Englisch: Familie","Mother|Englisch: Mutter","Father|Englisch: Vater","Sister|Englisch: Schwester","Brother|Englisch: Bruder","Happy|Englisch: glücklich","Yellow|Englisch: gelb","Green|Englisch: grün","Black|Englisch: schwarz","White|Englisch: weiß","Purple|Englisch: lila","Kitchen|Englisch: Küche","Window|Englisch: Fenster","Garden|Englisch: Garten","Teacher|Englisch: Lehrer","Pencil|Englisch: Bleistift","Book|Englisch: Buch","Ruler|Englisch: Lineal","Homework|Englisch: Hausaufgabe","Monday|Englisch: Montag","Tuesday|Englisch: Dienstag","Wednesday|Englisch: Mittwoch","Thursday|Englisch: Donnerstag","Friday|Englisch: Freitag","Saturday|Englisch: Samstag","Sunday|Englisch: Sonntag","January|Englisch: Januar","February|Englisch: Februar","Summer|Englisch: Sommer","Weather|Englisch: Wetter","Rain|Englisch: Regen","Snow|Englisch: Schnee","Cloud|Englisch: Wolke","Tree|Englisch: Baum","Flower|Englisch: Blume","Bird|Englisch: Vogel","Horse|Englisch: Pferd","Chicken|Englisch: Huhn","Rabbit|Englisch: Kaninchen","Mouse|Englisch: Maus","Monkey|Englisch: Affe","Bread|Englisch: Brot","Cheese|Englisch: Käse","Milk|Englisch: Milch","Breakfast|Englisch: Frühstück","Dinner|Englisch: Abendessen","Birthday|Englisch: Geburtstag","Present|Englisch: Geschenk","Holiday|Englisch: Ferien","Beach|Englisch: Strand","Mountain|Englisch: Berg","River|Englisch: Fluss","Country|Englisch: Land","City|Englisch: Stadt","Street|Englisch: Straße","Car|Englisch: Auto","Train|Englisch: Zug","Airplane|Englisch: Flugzeug","Bicycle|Englisch: Fahrrad","Doctor|Englisch: Arzt","Chair|Englisch: Stuhl","Table|Englisch: Tisch","Door|Englisch: Tür","Clock|Englisch: Uhr","Shoe|Englisch: Schuh","Jacket|Englisch: Jacke","Trousers|Englisch: Hose","Dress|Englisch: Kleid","Hungry|Englisch: hungrig","Thirsty|Englisch: durstig","Tired|Englisch: müde","Beautiful|Englisch: schön","Strong|Englisch: stark","Quick|Englisch: schnell","Slow|Englisch: langsam","Answer|Englisch: Antwort","Question|Englisch: Frage","Library|Englisch: Bibliothek","Number|Englisch: Zahl","Morning|Englisch: Morgen","Evening|Englisch: Abend","Night|Englisch: Nacht","Welcome|Englisch: Willkommen","Butterfly|Englisch: Schmetterling","Elephant|Englisch: Elefant"]},{"id":"physik","name":"Physik","emoji":"🔭","farbe":"#3d9fd6","w":["Energie|Fähigkeit, Arbeit zu verrichten","Kraft|Wird in Newton gemessen","Schwerkraft|Lässt Dinge nach unten fallen","Geschwindigkeit|Wie schnell etwas ist","Beschleunigung|Etwas wird schneller","Masse|Wird in Kilogramm gemessen","Gewicht|Kraft durch die Schwerkraft","Volumen|Wie viel Raum etwas einnimmt","Dichte|Masse pro Volumen","Druck|Kraft auf eine Fläche","Strom|Fließt durch Kabel","Spannung|Wird in Volt gemessen","Widerstand|Bremst den Strom","Stromkreis|Geschlossener Weg für Strom","Isolator|Leitet keinen Strom","Magnetfeld|Unsichtbar um einen Magneten","Elektron|Negativ geladenes Teilchen","Atom|Winziger Baustein aller Stoffe","Proton|Positiv geladen im Atomkern","Neutron|Ungeladen im Atomkern","Licht|Schneller geht es nicht","Schatten|Wo kein Licht hinkommt","Spiegelung|Licht wird zurückgeworfen","Brechung|Licht knickt beim Übergang ins Wasser","Linse|Bündelt das Licht","Prisma|Zerlegt Licht in Regenbogenfarben","Schall|Töne, die durch die Luft wandern","Frequenz|Schwingungen pro Sekunde","Schwingung|Hin und her","Ultraschall|Zu hoch zum Hören","Wärme|Energie, die man fühlen kann","Celsius|Temperatur-Einheit","Kelvin|Temperatur ab dem absoluten Nullpunkt","Hebel|Macht schweres Heben leichter","Flaschenzug|Hebt schwere Lasten mit Seilen","Reibung|Bremst jede Bewegung","Trägheit|Ein Körper will bleiben, wie er ist","Impuls|Masse mal Geschwindigkeit","Pendel|Schwingt hin und her","Watt|Einheit der Leistung","Volt|Einheit der Spannung","Ampere|Einheit der Stromstärke","Joule|Einheit der Energie","Newton|Physiker und Einheit der Kraft","Einstein|Erfand die Relativitätstheorie","Meter|Einheit der Länge","Sekunde|Einheit der Zeit","Kilogramm|Einheit der Masse","Leistung|Arbeit pro Zeit","Generator|Macht aus Bewegung Strom","Transformator|Ändert die Spannung","Kraftwerk|Erzeugt Strom","Solarenergie|Energie aus der Sonne","Windenergie|Energie aus dem Wind","Wasserkraft|Energie aus fließendem Wasser","Atomkern|Mitte vom Atom","Radioaktivität|Strahlung aus Atomkernen","Vakuum|Raum ganz ohne Luft","Aggregatzustand|Fest, flüssig oder gasförmig","Schmelzen|Fest wird flüssig","Verdampfen|Flüssig wird gasförmig","Gefrieren|Flüssig wird fest","Kondensation|Dampf wird wieder zu Wasser","Experiment|Versuch, um etwas herauszufinden","Messung|Man bestimmt einen Wert","Laser|Stark gebündeltes Licht","Röntgen|Strahlen, die durch den Körper gehen","Auftrieb|Lässt Schiffe schwimmen","Elektrizität|Anderes Wort für Strom","Rotation|Drehung um eine Achse","Schwerpunkt|Hier ist ein Körper im Gleichgewicht","Optik|Lehre vom Licht"]},{"id":"chemie","name":"Chemie","emoji":"⚗️","farbe":"#9c6ade","w":["Wasserstoff|Leichtestes Element mit dem Zeichen H","Sauerstoff|Brauchen wir zum Atmen","Stickstoff|Häufigstes Gas in der Luft","Kohlenstoff|Steckt in Diamant und Kohle","Helium|Lässt Ballons schweben","Eisen|Metall, das rosten kann","Kupfer|Rötliches Metall in Kabeln","Gold|Glänzendes gelbes Edelmetall","Silber|Edelmetall, Platz zwei","Aluminium|Leichtes Metall für Folie","Natrium|Steckt im Kochsalz","Chlor|Riecht im Schwimmbad","Kalzium|Macht Knochen stark","Magnesium|Brennt hell und weiß","Schwefel|Gelb, riecht nach faulen Eiern","Quecksilber|Flüssiges Metall","Blei|Schweres graues Metall","Zink|Metall, das vor Rost schützt","Neon|Edelgas in Leuchtreklamen","Element|Grundstoff der Chemie","Periodensystem|Tabelle aller Elemente","Molekül|Mehrere Atome verbunden","Verbindung|Stoffe chemisch vereint","Reaktion|Stoffe verändern sich","Säure|Sauer wie Zitronensaft","Base|Gegenteil von Säure","Lauge|Seifige Lösung, Gegenteil von Säure","Lösung|Stoff in Wasser gelöst","Gemisch|Verschiedene Stoffe zusammen","Kristall|Regelmäßig geformter fester Stoff","Labor|Hier wird experimentiert","Reagenzglas|Schmales Glasröhrchen","Bunsenbrenner|Gasflamme im Labor","Schutzbrille|Schützt die Augen im Labor","Pipette|Tropft ganz genau","Becherglas|Glas mit Messstrichen","Erlenmeyerkolben|Kegelförmiges Laborglas","Waage|Misst das Gewicht","Filter|Trennt Festes von Flüssigem","Destillation|Trennung durch Verdampfen","Verbrennung|Reaktion mit Sauerstoff und Flamme","Oxidation|Reaktion mit Sauerstoff","Rost|Rotbraun auf altem Eisen","Katalysator|Beschleunigt eine Reaktion","Formel|Kurzschrift wie H₂O","Metall|Glänzt und leitet Strom","Edelgas|Reagiert fast nie","Kohlendioxid|Atmen wir aus","Ozon|Schützt vor UV-Strahlung","Plastik|Anderes Wort für Kunststoff","Kunststoff|Wird aus Erdöl gemacht","Erdöl|Schwarzer Rohstoff aus der Tiefe","Erdgas|Brennbares Gas aus der Erde","Diamant|Härtester natürlicher Stoff","Graphit|Steckt im Bleistift","Ion|Geladenes Teilchen","Elektrolyse|Zerlegung durch Strom","Indikator|Zeigt Säure durch Farbe","Neutral|Weder sauer noch basisch","Essig|Saure Flüssigkeit für Salat","Backpulver|Lässt Kuchen aufgehen","Hefe|Lässt Teig aufgehen","Stärke|Steckt in Kartoffeln","Lösungsmittel|Löst andere Stoffe auf","Dampf|Wasser als Gas","Legierung|Mischung von Metallen","Bronze|Kupfer und Zinn zusammen","Messing|Kupfer und Zink zusammen","Zinn|Weiches silbriges Metall","Titan|Leichtes, sehr festes Metall","Platin|Sehr wertvolles Metall","Chemiker|Forscht mit Stoffen","Schaum|Viele kleine Bläschen"]},{"id":"mathe","name":"Mathe","emoji":"➗","farbe":"#e07a3f","w":["Zahl|Eins, zwei, drei","Ziffer|Zeichen von 0 bis 9","Plus|Zeichen fürs Addieren","Minus|Zeichen fürs Subtrahieren","Addition|Zusammenzählen","Subtraktion|Abziehen","Multiplikation|Malnehmen","Division|Teilen","Summe|Ergebnis beim Plusrechnen","Differenz|Ergebnis beim Minusrechnen","Produkt|Ergebnis beim Malnehmen","Quotient|Ergebnis beim Teilen","Bruch|Zum Beispiel ein Halb oder ein Viertel","Nenner|Steht unter dem Bruchstrich","Zähler|Steht über dem Bruchstrich","Dezimalzahl|Zahl mit Komma","Prozent|Anteil von hundert","Gleichung|Hat ein Gleichheitszeichen","Variable|Platzhalter wie x","Dreieck|Hat drei Ecken","Viereck|Hat vier Ecken","Quadrat|Vier gleich lange Seiten","Rechteck|Zwei lange und zwei kurze Seiten","Kreis|Rund und ohne Ecken","Kugel|Runder Körper wie ein Ball","Würfel|Hat sechs gleiche Flächen","Quader|Wie ein Schuhkarton","Zylinder|Wie eine Dose","Kegel|Wie eine Eistüte","Fünfeck|Hat fünf Ecken","Sechseck|Wie eine Bienenwabe","Winkel|Wird in Grad gemessen","Senkrechte|Steht im rechten Winkel","Parallele|Linien, die sich nie treffen","Gerade|Unendlich lange Linie","Strecke|Linie mit Anfang und Ende","Punkt|Kleinster Ort in der Geometrie","Fläche|Länge mal Breite","Umfang|Weg einmal um die Figur","Radius|Halber Durchmesser","Durchmesser|Quer durch den Kreis","Diagonale|Verbindet gegenüberliegende Ecken","Symmetrie|Beide Seiten sind spiegelgleich","Achse|Linie im Koordinatensystem","Koordinate|Gibt die Lage eines Punktes an","Diagramm|Zeigt Zahlen als Bild","Tabelle|Zahlen in Zeilen und Spalten","Statistik|Auswertung von Daten","Durchschnitt|Der Mittelwert","Wahrscheinlichkeit|Chance, dass etwas passiert","Primzahl|Nur durch 1 und sich selbst teilbar","Quadratzahl|Eine Zahl mal sich selbst","Potenz|Rechnen mit Hochzahl","Million|Tausend mal tausend","Milliarde|Tausend Millionen","Null|Gar nichts","Hundert|Zehn mal zehn","Tausend|Zehn mal hundert","Dutzend|Zwölf Stück","Paar|Zwei, die zusammengehören","Hälfte|Ein Halb","Viertel|Ein Teil von vieren","Drittel|Ein Teil von dreien","Einmaleins|Malreihen von 1 bis 10","Kopfrechnen|Rechnen ohne Zettel","Schätzen|Ungefähr bestimmen","Runden|Auf eine glatte Zahl bringen","Ergebnis|Das, was herauskommt","Rechenweg|Zeigt, wie man zum Ergebnis kommt","Geometrie|Lehre von den Formen","Algebra|Rechnen mit Buchstaben","Unendlich|Hört nie auf","Negativ|Kleiner als null","Mathematik|Langes Wort für Mathe"]},{"id":"freizeit","name":"Freizeit","emoji":"🎲","farbe":"#f08a5d","w":["Spielplatz|Mit Rutsche und Schaukel","Schaukel|Schwingt hin und her","Rutsche|Hier rutscht man herunter","Sandkasten|Hier baut man Sandburgen","Wippe|Rauf und runter zu zweit","Drachen|Steigt im Herbstwind","Puzzle|Viele Teile zum Zusammensetzen","Brettspiel|Spiel mit Figuren und Spielbrett","Kartenspiel|Spiel mit Karten","Schach|Spiel mit König und Dame","Mühle|Brettspiel mit neun Steinen","Domino|Steine mit Punkten","Murmel|Kleine Glaskugel","Kreisel|Dreht sich auf der Spitze","Jojo|Rollt am Faden auf und ab","Ball|Rund zum Spielen","Seifenblase|Schillert und platzt","Bauklotz|Zum Türmebauen","Kuscheltier|Weich zum Kuscheln","Teddy|Kuschelbär","Verstecken|Einer sucht, alle anderen verstecken sich","Fangen|Einer jagt die anderen","Picknick|Essen auf der Decke draußen","Ausflug|Kleine Reise für einen Tag","Freibad|Schwimmbad draußen","Schwimmbad|Hier kann man schwimmen","Zoo|Hier sieht man viele Tiere","Freizeitpark|Hier gibt es Achterbahnen","Achterbahn|Rauf, runter und kreischen","Riesenrad|Großes Rad auf dem Jahrmarkt","Karussell|Dreht sich im Kreis","Jahrmarkt|Fest mit Buden und Fahrgeschäften","Zuckerwatte|Rosa und klebrig","Geburtstag|Einmal im Jahr wird gefeiert","Party|Feier mit Freunden","Geschenk|Mit Schleife verpackt","Luftballon|Mit Luft gefüllt","Konfetti|Bunte Papierschnipsel","Weihnachten|Fest im Dezember","Ostern|Fest mit bunten Eiern","Silvester|Letzter Tag im Jahr","Karneval|Fasching mit Kostümen","Halloween|Kürbisse und Verkleidung","Lagerfeuer|Feuer beim Zelten","Stockbrot|Teig am Stock über dem Feuer","Wanderung|Lange Tour zu Fuß","Angeln|Fische fangen mit der Rute","Hobby|Was man gern in der Freizeit macht","Sammeln|Zum Beispiel Steine oder Karten","Briefmarke|Kommt auf den Brief","Fotoalbum|Hier kleben die Fotos","Tagebuch|Hier schreibt man Geheimnisse auf","Rätsel|Muss man lösen","Witz|Bringt zum Lachen","Freund|Mit ihm spielt man","Freundin|Mit ihr spielt man","Übernachtung|Schlafen bei Freunden","Kissenschlacht|Mit Kissen werfen","Schneeballschlacht|Im Winter mit Schnee werfen","Schlitten|Fährt den Hügel herunter","Iglu|Haus aus Schnee","Sandburg|Wird am Strand gebaut","Baumhaus|Ein Haus im Baum","Hängematte|Schaukelt zwischen zwei Bäumen","Zeitschrift|Heft mit Geschichten und Bildern","Spielzeug|Damit spielt man","Ponyhof|Hof mit Ponys","Minigolf|Golf mit lustigen Hindernissen","Bowling|Kugel gegen Kegel","Flohmarkt|Hier verkauft man alte Sachen","Tretboot|Boot mit Pedalen","Wochenende|Samstag und Sonntag","Langeweile|Wenn nichts los ist"]}];
+const SCHUL = ['schule','bio','erdkunde','geschichte','englisch','physik','chemie','mathe'];
+const ALPHA = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜß'];
+const INSELN = [
+  {n:'Wolkenwiese',e:'🌼',t:['tiere','essen'],h:200},
+  {n:'Schulinsel',e:'📚',t:['schule','haushalt'],h:215},
+  {n:'Sportgipfel',e:'🏅',t:['sport','kleidung'],h:170},
+  {n:'Weltenhafen',e:'⚓',t:['laender','verkehr'],h:195},
+  {n:'Waldinsel',e:'🌲',t:['natur','koerper'],h:130},
+  {n:'Werkstattfelsen',e:'⚙️',t:['technik','berufe'],h:30},
+  {n:'Klanginsel',e:'🎶',t:['musik','freizeit'],h:320},
+  {n:'Sternenwarte',e:'🔭',t:['weltall','mathe'],h:240},
+  {n:'Lebensgarten',e:'🧬',t:['bio','erdkunde'],h:100},
+  {n:'Zeitinsel',e:'⏳',t:['geschichte','englisch'],h:30},
+  {n:'Labor-Lagune',e:'🧪',t:['physik','chemie'],h:280},
+  {n:'Meistergipfel',e:'👑',t:null,h:45},
+];
+const LEVELS = 12, UNLOCK_NEXT = 8;
+const PREIS = {buchstabe:30, ausgrauen:50, hinweis:15, zurueck:35};
+const BALLONS = [
+  {id:'klassik',n:'Klassik',c:['#ef5b5b','#ffd166'],p:0},
+  {id:'himmel',n:'Himmel',c:['#4ea8de','#ffffff'],p:60},
+  {id:'honig',n:'Honig',c:['#f4a261','#ffe08a'],p:80},
+  {id:'melone',n:'Melone',c:['#2a9d8f','#8ecf6a'],p:100},
+  {id:'erdbeere',n:'Erdbeere',c:['#e63946','#f05a66'],p:120,d:'seeds'},
+  {id:'planet',n:'Planet',c:['#7b5ea7','#9d7cd8'],p:150,d:'ring'},
+  {id:'nacht',n:'Sternennacht',c:['#1d3557','#2c5282'],p:200,d:'stars'},
+  {id:'regenbogen',n:'Regenbogen',c:['#ef476f','#f78c6b','#ffd166','#06d6a0','#118ab2','#7b5ea7'],p:250},
+];
+const PILOTEN = [
+  {id:'fuchs',n:'Fuchs Fino',p:0},{id:'pinguin',n:'Pinguin Pia',p:80},{id:'katze',n:'Katze Kiki',p:80},
+  {id:'frosch',n:'Frosch Flo',p:120},{id:'panda',n:'Panda Pan',p:150},
+];
+const TASTEN = [
+  {id:'standard',n:'Wolke',p:0,c:['#fff','#24324a']},{id:'holz',n:'Holz',p:80,c:['#e8c39e','#5b3a1e']},
+  {id:'pastell',n:'Pastell',p:80,c:['#fbe3ff','#6b3d7a']},{id:'kreide',n:'Kreidetafel',p:120,c:['#2f4a3e','#f4f1e6']},
+  {id:'neon',n:'Neon',p:150,c:['#1b1f3b','#5ff2ff']},
+];
+const THEMA_PREIS = 150;
+const ABZEICHEN = [
+  {id:'w1',e:'🌱',n:'Erster Flug',t:'Löse dein erstes Wort',f:s=>s.solved>=1},
+  {id:'w10',e:'🎈',n:'Abgehoben',t:'Löse 10 Wörter',f:s=>s.solved>=10},
+  {id:'w50',e:'☁️',n:'Wolkenreiter',t:'Löse 50 Wörter',f:s=>s.solved>=50},
+  {id:'w100',e:'🌈',n:'Himmelsstürmer',t:'Löse 100 Wörter',f:s=>s.solved>=100},
+  {id:'w500',e:'🚀',n:'Wortgenie',t:'Löse 500 Wörter',f:s=>s.solved>=500},
+  {id:'p10',e:'💎',n:'Fehlerlos',t:'10 Wörter ohne Fehler',f:s=>s.perfect>=10},
+  {id:'p50',e:'👑',n:'Meisterhaft',t:'50 Wörter ohne Fehler',f:s=>s.perfect>=50},
+  {id:'s10',e:'🔥',n:'Heiße Serie',t:'10 Wörter am Stück gelöst',f:s=>s.bestStreak>=10},
+  {id:'s25',e:'⚡',n:'Unaufhaltsam',t:'25 Wörter am Stück gelöst',f:s=>s.bestStreak>=25},
+  {id:'d3',e:'📅',n:'Dranbleiber',t:'3 Tage Tageswort am Stück',f:(s,S)=>S.daily.best>=3},
+  {id:'d7',e:'🗓️',n:'Wochenheld',t:'7 Tage Tageswort am Stück',f:(s,S)=>S.daily.best>=7},
+  {id:'z10',e:'⏱️',n:'Blitzschnell',t:'10 Wörter in einer Zeitjagd',f:s=>s.bestZeit>=10},
+  {id:'e15',e:'♾️',n:'Ausdauer',t:'15 Wörter im Endlos-Modus',f:s=>s.bestEndlos>=15},
+  {id:'i1',e:'🏝️',n:'Inselhüpfer',t:'Schaffe alle Level einer Insel',f:(s,S)=>islandsDone(S)>=1},
+  {id:'i12',e:'🗺️',n:'Weltenbummler',t:'Schaffe alle Inseln',f:(s,S)=>islandsDone(S)>=INSELN.length},
+  {id:'st100',e:'⭐',n:'Sternensammler',t:'Sammle 100 Sterne',f:(s,S)=>totalStars(S)>=100},
+  {id:'um25',e:'🔠',n:'Pünktchen-Profi',t:'25 Wörter mit Ä, Ö, Ü oder ß',f:s=>s.umlaut>=25},
+  {id:'lang',e:'🐍',n:'Langwort',t:'Löse ein Wort mit 14+ Buchstaben',f:s=>s.long>=1},
+  {id:'alle',e:'🎓',n:'Allwissend',t:'Löse Wörter aus allen Themen',f:s=>THEMEN.every(t=>(s.theme[t.id]||0)>0)},
+  {id:'shop',e:'🛍️',n:'Sammler',t:'Besitze 5 Extras',f:(s,S)=>S.owned.balloon.length+S.owned.pilot.length+S.owned.kbd.length>=8},
+];
+
+// ================= Einstellungen (von Plyon) =================
+const CFG = {fehler:8, schwierigkeit:'normal', themen:'alle', zeitjagd:120, hilfen:true, tageswort:true, startmuenzen:100};
+function applySettings(s){
+  if(!s||typeof s!=='object') return;
+  const n = parseInt(s.fehler); if(n>=3&&n<=12) CFG.fehler=n;
+  if(['leicht','normal','schwer'].includes(s.schwierigkeit)) CFG.schwierigkeit=s.schwierigkeit;
+  if(typeof s.themen==='string'||Array.isArray(s.themen)) CFG.themen=s.themen;
+  const z = parseInt(s.zeitjagd); if(z>=30&&z<=600) CFG.zeitjagd=z;
+  if(typeof s.hilfen==='boolean') CFG.hilfen=s.hilfen;
+  if(typeof s.tageswort==='boolean') CFG.tageswort=s.tageswort;
+  const m = parseInt(s.startmuenzen); if(m>=0&&m<=10000) CFG.startmuenzen=m;
+  buildPools(); refreshAll();
+}
+function allowedThemes(){
+  let ids = THEMEN.map(t=>t.id), c = CFG.themen;
+  if(c==='schulfaecher') ids = ids.filter(i=>SCHUL.includes(i));
+  else if(c==='alltag') ids = ids.filter(i=>!SCHUL.includes(i));
+  else if(Array.isArray(c)){ const f = ids.filter(i=>c.includes(i)); if(f.length) ids=f; }
+  return ids;
+}
+
+// ================= Wörter =================
+const RARE = new Set([...'QXYJCVÄÖÜß']);
+function up(s){ let r=''; for(const ch of s) r += ch==='ß'?'ß':ch.toUpperCase(); return r; }
+const WORDS = {}; const BYTHEME = {};
+THEMEN.forEach(t=>{
+  BYTHEME[t.id] = t.w.map((line,i)=>{
+    const [raw,hint] = line.split('|'); const w = up(raw);
+    const L=[...w]; const uniq=new Set(L).size; let rare=0; L.forEach(c=>{if(RARE.has(c))rare++;});
+    const o = {id:t.id+':'+i, raw, w, hint, theme:t.id, d: L.length + uniq*0.6 + rare*1.3 + (t.id==='englisch'?1:0)};
+    WORDS[o.id]=o; return o;
+  }).sort((a,b)=>a.d-b.d);
+});
+let ALLOWED = [];
+function buildPools(){ ALLOWED = allowedThemes(); }
+function poolFor(ids){ const p=[]; ids.forEach(i=>{ if(BYTHEME[i]) p.push(...BYTHEME[i]); }); return p.sort((a,b)=>a.d-b.d); }
+function rnd(n){ return Math.floor(Math.random()*n); }
+function pickWord(ids, p, spread){
+  ids = ids.filter(i=>ALLOWED.includes(i)); if(!ids.length) ids = ALLOWED;
+  const pool = poolFor(ids), n = pool.length;
+  const recent = new Set(S.recent.slice(-Math.min(600, Math.floor(n*0.75))));
+  p = Math.max(0,Math.min(1,p)); spread = spread||0.14;
+  for(let w=spread; w<=1.01; w+=0.12){
+    const a=Math.max(0,Math.floor((p-w)*n)), b=Math.min(n,Math.ceil((p+w)*n));
+    const c=[]; for(let i=a;i<b;i++) if(!recent.has(pool[i].id)) c.push(pool[i]);
+    if(c.length) return c[rnd(c.length)];
+  }
+  return pool[rnd(n)];
+}
+function diffShift(){ return CFG.schwierigkeit==='leicht'?-0.2:CFG.schwierigkeit==='schwer'?0.2:0; }
+
+// ================= Speichern =================
+const KEY='save';
+function freshSave(){ return {game:'wortballon',v:1,coins:CFG.startmuenzen,sound:true,gfx:'mittel',stars:{},recent:[],
+  stats:{solved:0,played:0,perfect:0,streak:0,bestStreak:0,bestZeit:0,bestEndlos:0,theme:{},umlaut:0,long:0,helps:0,lost:0},
+  daily:{last:'',streak:0,best:0,won:false,word:''},
+  owned:{balloon:['klassik'],pilot:['fuchs'],kbd:['standard'],themes:[]},sel:{balloon:'klassik',pilot:'fuchs',kbd:'standard'},
+  badges:{},seenHow:false}; }
+let S = freshSave();
+function load(){
+  try{ const raw = localStorage.getItem(KEY); if(!raw) return; const d = JSON.parse(raw); if(!d||d.game!=='wortballon') return; const f = freshSave();
+    for(const k in f){ if(d[k]!==undefined){ if(f[k]&&typeof f[k]==='object'&&!Array.isArray(f[k])) S[k]=Object.assign(f[k],d[k]); else S[k]=d[k]; } }
+  }catch(e){}
+}
+function save(){
+  try{ if(S.recent.length>700) S.recent=S.recent.slice(-700); localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){}
+}
+function totalStars(s){ let t=0; for(const k in s.stars) t+=s.stars[k]; return t; }
+function islandStars(i){ let t=0,c=0; for(let j=0;j<LEVELS;j++){ const v=S.stars[i+'-'+j]||0; t+=v; if(v) c++; } return {t,c}; }
+function islandsDone(s){ let n=0; for(let i=0;i<INSELN.length;i++){ let ok=true; for(let j=0;j<LEVELS;j++) if(!s.stars[i+'-'+j]) ok=false; if(ok) n++; } return n; }
+function islandThemes(i){ const t = INSELN[i].t; return t? t.filter(x=>ALLOWED.includes(x)) : ALLOWED.slice(); }
+function visibleIslands(){ return INSELN.map((x,i)=>i).filter(i=>islandThemes(i).length); }
+function islandUnlocked(i){ const v = visibleIslands(); const k = v.indexOf(i); if(k<=0) return k===0; return islandStars(v[k-1]).c>=UNLOCK_NEXT; }
+function themeUnlocked(id){ if(S.owned.themes.includes(id)) return true; return visibleIslands().some(i=>islandUnlocked(i)&&INSELN[i].t&&INSELN[i].t.includes(id)); }
+
+// ================= Hilfsfunktionen =================
+const $ = s=>document.querySelector(s);
+const $$ = s=>[...document.querySelectorAll(s)];
+function el(tag, cls, html){ const e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+let toastT=0;
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('on'),2200); }
+function dayKey(d){ d=d||new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function dayNum(d){ d=d||new Date(); return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5); }
+function themeOf(id){ return THEMEN.find(t=>t.id===id); }
+function addCoins(n){ S.coins=Math.max(0,S.coins+n); updateCoins(); }
+function updateCoins(){ $('#sCoins').textContent='🪙 '+S.coins; $('#gCoins').textContent='🪙 '+S.coins; }
+
+// ================= Sound (Web Audio) =================
+let AC=null, master=null, musicGain=null, musicTimer=0, musicStep=0;
+function initAudio(){
+  if(AC){ if(AC.state==='suspended'&&!PAUSED) AC.resume(); return; }
+  try{ AC = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ return; }
+  master = AC.createGain(); master.gain.value = S.sound?0.7:0; master.connect(AC.destination);
+  musicGain = AC.createGain(); musicGain.gain.value = 0.32; musicGain.connect(master);
+  startMusic();
+}
+function setSound(on){ S.sound=on; if(master) master.gain.setTargetAtTime(on?0.7:0, AC.currentTime, 0.05); save(); refreshOpts(); }
+function tone(f, dur, type, vol, when, slide, dest){
+  if(!AC||!S.sound||PAUSED) return; const t=AC.currentTime+(when||0);
+  const o=AC.createOscillator(), g=AC.createGain(); o.type=type||'sine'; o.frequency.setValueAtTime(f,t);
+  if(slide) o.frequency.exponentialRampToValueAtTime(Math.max(30,f*slide), t+dur);
+  g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol||0.2, t+0.012); g.gain.exponentialRampToValueAtTime(0.0001, t+dur);
+  o.connect(g); g.connect(dest||master); o.start(t); o.stop(t+dur+0.05);
+}
+function noise(dur, vol, f0, f1){
+  if(!AC||!S.sound||PAUSED) return; const t=AC.currentTime;
+  const len=Math.floor(AC.sampleRate*dur), b=AC.createBuffer(1,len,AC.sampleRate), d=b.getChannelData(0);
+  for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*(1-i/len);
+  const s=AC.createBufferSource(); s.buffer=b; const bp=AC.createBiquadFilter(); bp.type='bandpass'; bp.Q.value=1.2;
+  bp.frequency.setValueAtTime(f0,t); bp.frequency.exponentialRampToValueAtTime(f1,t+dur);
+  const g=AC.createGain(); g.gain.value=vol; s.connect(bp); bp.connect(g); g.connect(master); s.start(t);
+}
+const SFX = {
+  tap(){ tone(880,0.05,'triangle',0.06); },
+  good(){ tone(660,0.12,'triangle',0.16); tone(990,0.18,'sine',0.14,0.07); },
+  bad(){ noise(0.35,0.22,1800,300); tone(220,0.3,'sine',0.12,0,0.6); },
+  win(){ [523,659,784,1047].forEach((f,i)=>tone(f,0.28,'triangle',0.15,i*0.09)); tone(1568,0.5,'sine',0.06,0.36); },
+  lose(){ [392,330,262].forEach((f,i)=>tone(f,0.35,'sine',0.13,i*0.16)); },
+  coin(){ tone(1320,0.08,'square',0.05); tone(1760,0.14,'square',0.05,0.06); },
+  star(i){ tone(880*Math.pow(1.25,i),0.2,'triangle',0.12); },
+  whoosh(){ noise(0.4,0.12,400,2400); },
+};
+// sanfte Hintergrundmusik: Pentatonik, Akkorde wechseln alle 2 Takte
+const PENTA=[0,2,4,7,9,12,14,16], CHORDS=[[0,4,7],[-3,0,4],[-7,-3,0],[-5,-1,2]];
+function startMusic(){
+  if(musicTimer) return;
+  let next = AC.currentTime+0.1;
+  musicTimer = setInterval(()=>{
+    if(!AC||PAUSED||!S.sound||document.hidden) { next = AC?AC.currentTime+0.1:0; return; }
+    while(next < AC.currentTime+0.4){
+      const beat = 0.42, step = musicStep++, chord = CHORDS[Math.floor(step/16)%4], base=261.6;
+      const w = next-AC.currentTime;
+      if(step%8===0) chord.forEach(n=>tone(base*Math.pow(2,(n-12)/12),beat*7,'sine',0.05,w,0,musicGain));
+      if(step%2===0 && Math.random()<0.7){ const n=PENTA[(step*3+Math.floor(step/5))%PENTA.length]+chord[0];
+        tone(base*Math.pow(2,n/12),beat*1.6,'triangle',0.035,w,0,musicGain); }
+      next += beat;
+    }
+  }, 120);
+}
+
+// ================= Grafik (Canvas) =================
+const cv = $('#bg'); let cx = cv.getContext('2d');
+let W=0,H=0,DPR=1, PAUSED=false, rafId=0, lastT=0, lastDraw=0, T=0;
+let clouds=[], parts=[], skyHue=200;
+const B = {y:0, ty:0, def:0, tdef:0, rise:0, trise:0, lost:false, mood:'', flame:1, tflame:1, shake:0};
+function gfxLevel(){ return S.gfx==='niedrig'?0:S.gfx==='hoch'?2:1; }
+function resize(){
+  DPR = gfxLevel()===0?1:Math.min(window.devicePixelRatio||1, gfxLevel()===2?2:1.5);
+  W=innerWidth; H=innerHeight; cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR);
+  makeClouds(); layout(); kick(true);
+}
+function makeClouds(){
+  const n = [5,9,14][gfxLevel()]; clouds=[];
+  for(let i=0;i<n;i++){ const layer=i%3; clouds.push({x:Math.random()*W, y:Math.random()*H*0.85, s:(0.5+Math.random()*0.8)*(0.6+layer*0.35)*Math.min(1.3,W/600+0.5), v:(4+layer*6), layer}); }
+}
+function cloudShape(x,y,s,alpha){
+  cx.globalAlpha=alpha; cx.fillStyle='#fff'; cx.beginPath();
+  cx.arc(x,y,26*s,0,7); cx.arc(x+28*s,y-12*s,32*s,0,7); cx.arc(x+62*s,y,24*s,0,7); cx.arc(x+30*s,y+8*s,26*s,0,7);
+  cx.fill(); cx.globalAlpha=1;
+}
+function spotRect(){
+  const spots = $$('.screen.on .balloonSpot'); if(!spots.length) return null;
+  const r = spots[0].getBoundingClientRect(); return r.height>40?r:null;
+}
+function drawSky(){
+  const g=cx.createLinearGradient(0,0,0,H);
+  g.addColorStop(0,`hsl(${skyHue},75%,62%)`); g.addColorStop(0.6,`hsl(${skyHue+15},70%,80%)`); g.addColorStop(1,`hsl(${skyHue+40},70%,90%)`);
+  cx.fillStyle=g; cx.fillRect(0,0,W,H);
+  // Sonne
+  const sx=W*0.82, sy=Math.min(H*0.14,110);
+  if(gfxLevel()>0){ const sg=cx.createRadialGradient(sx,sy,10,sx,sy,120); sg.addColorStop(0,'#fff8d6'); sg.addColorStop(1,'#fff8d600'); cx.fillStyle=sg; cx.fillRect(sx-120,sy-120,240,240); }
+  cx.fillStyle='#fff3b0'; cx.beginPath(); cx.arc(sx,sy,34,0,7); cx.fill();
+  // ferne Inseln
+  for(let i=0;i<3;i++){
+    const ix = (W*(0.15+i*0.35) + (gfxLevel()>0? Math.sin(T*0.1+i)*6:0)), iy = H*(0.32+i*0.13), s=0.6+i*0.25;
+    cx.fillStyle=`hsla(${skyHue+60},35%,55%,0.35)`; cx.beginPath(); cx.ellipse(ix,iy,60*s,14*s,0,0,7); cx.fill();
+    cx.beginPath(); cx.moveTo(ix-55*s,iy); cx.quadraticCurveTo(ix,iy+50*s,ix+55*s,iy); cx.fill();
+  }
+  clouds.forEach(c=>cloudShape(c.x,c.y,c.s,0.35+c.layer*0.2));
+}
+function envelope(x,y,R,sy){
+  cx.beginPath(); cx.moveTo(x, y+R*1.25*sy);
+  cx.bezierCurveTo(x-R*0.35,y+R*1.05*sy, x-R*1.05,y+R*0.55*sy, x-R,y-R*0.05*sy);
+  cx.bezierCurveTo(x-R*0.98,y-R*1.15*sy, x+R*0.98,y-R*1.15*sy, x+R,y-R*0.05*sy);
+  cx.bezierCurveTo(x+R*1.05,y+R*0.55*sy, x+R*0.35,y+R*1.05*sy, x, y+R*1.25*sy); cx.closePath();
+}
+function drawBalloon(x,y,R,skin,pilot,opt){
+  opt=opt||{}; const sy=1-(opt.def||0)*0.22, sk=BALLONS.find(b=>b.id===skin)||BALLONS[0];
+  const by = y+R*1.55; // Korb
+  // Seile
+  cx.strokeStyle='#7a5230'; cx.lineWidth=Math.max(1,R*0.025);
+  cx.beginPath(); cx.moveTo(x-R*0.3,y+R*1.12*sy); cx.lineTo(x-R*0.26,by); cx.moveTo(x+R*0.3,y+R*1.12*sy); cx.lineTo(x+R*0.26,by); cx.stroke();
+  // Flamme
+  const fl = (opt.flame==null?1:opt.flame);
+  if(fl>0.02){ const fh=R*0.35*fl*(1+Math.sin(T*18)*0.12*(gfxLevel()?1:0));
+    cx.fillStyle='#ffb347'; cx.beginPath(); cx.moveTo(x-R*0.08,by-R*0.02); cx.quadraticCurveTo(x,by-fh*1.6,x+R*0.08,by-R*0.02); cx.fill();
+    cx.fillStyle='#fff2a8'; cx.beginPath(); cx.moveTo(x-R*0.04,by-R*0.02); cx.quadraticCurveTo(x,by-fh,x+R*0.04,by-R*0.02); cx.fill(); }
+  // Hülle mit Streifen
+  cx.save(); envelope(x,y,R,sy); cx.clip();
+  const cols=sk.c, n=Math.max(6,cols.length*2);
+  for(let k=0;k<n;k++){ const rx=R*1.1*(1-k/n); cx.fillStyle=cols[k%cols.length]; cx.beginPath(); cx.ellipse(x,y+R*0.1,rx,R*1.4,0,0,7); cx.fill(); }
+  if(sk.d==='seeds'){ cx.fillStyle='#ffe9a8'; for(let i=0;i<22;i++){ const a=i*2.4, r=R*0.85*Math.sqrt((i+1)/22); cx.beginPath(); cx.ellipse(x+Math.cos(a)*r,y+Math.sin(a)*r*0.9*sy,R*0.035,R*0.055,a,0,7); cx.fill(); } }
+  if(sk.d==='stars'){ cx.fillStyle='#fff6c2'; for(let i=0;i<14;i++){ const a=i*2.1, r=R*0.8*Math.sqrt((i+1)/14); star(x+Math.cos(a)*r,y+Math.sin(a)*r*sy,R*0.07); } }
+  // Glanz
+  const hg=cx.createRadialGradient(x-R*0.4,y-R*0.5*sy,R*0.05,x-R*0.3,y-R*0.4*sy,R*0.8); hg.addColorStop(0,'#ffffff88'); hg.addColorStop(1,'#ffffff00');
+  cx.fillStyle=hg; cx.fillRect(x-R*1.2,y-R*1.4,R*2.4,R*2.8);
+  const sh=cx.createLinearGradient(x-R,0,x+R,0); sh.addColorStop(0.55,'#0000'); sh.addColorStop(1,'#0003'); cx.fillStyle=sh; cx.fillRect(x-R*1.2,y-R*1.4,R*2.4,R*2.8);
+  cx.restore();
+  if(sk.d==='seeds'){ cx.fillStyle='#3a9d4a'; for(let i=-2;i<=2;i++){ cx.beginPath(); cx.ellipse(x+i*R*0.16,y-R*1.02*sy,R*0.12,R*0.06,i*0.4,0,7); cx.fill(); } }
+  if(sk.d==='ring'){ cx.strokeStyle='#ffd166'; cx.lineWidth=R*0.07; cx.beginPath(); cx.ellipse(x,y+R*0.05,R*1.3,R*0.22,-0.15,0.05,Math.PI-0.05); cx.stroke(); }
+  // Mund der Hülle
+  cx.fillStyle='#8a5a33'; rr(x-R*0.3,y+R*1.08*sy,R*0.6,R*0.1,R*0.04); cx.fill();
+  // Pilot
+  drawPilot(x, by-R*0.02, R*0.34, pilot, opt.mood);
+  // Korb
+  cx.fillStyle='#b7793f'; rr(x-R*0.32,by,R*0.64,R*0.42,R*0.08); cx.fill();
+  cx.strokeStyle='#8a5a2b'; cx.lineWidth=Math.max(1,R*0.03);
+  for(let i=1;i<4;i++){ cx.beginPath(); cx.moveTo(x-R*0.32+i*R*0.16,by+R*0.04); cx.lineTo(x-R*0.32+i*R*0.16,by+R*0.4); cx.stroke(); }
+  cx.fillStyle='#d4945a'; rr(x-R*0.36,by-R*0.03,R*0.72,R*0.1,R*0.05); cx.fill();
+}
+function rr(x,y,w,h,r){ cx.beginPath(); cx.moveTo(x+r,y); cx.arcTo(x+w,y,x+w,y+h,r); cx.arcTo(x+w,y+h,x,y+h,r); cx.arcTo(x,y+h,x,y,r); cx.arcTo(x,y,x+w,y,r); cx.closePath(); }
+function star(x,y,r){ cx.beginPath(); for(let i=0;i<10;i++){ const a=i*Math.PI/5-Math.PI/2, q=i%2?r*0.45:r; cx.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q); } cx.fill(); }
+function drawPilot(x,y,s,type,mood){
+  const C={fuchs:['#f28c38','#fff'],pinguin:['#2b2d42','#fff'],katze:['#9aa5b1','#e9edf1'],frosch:['#5cc15c','#d6f5c6'],panda:['#fff','#fff']}[type]||['#f28c38','#fff'];
+  const hy=y-s*0.55;
+  // Ohren
+  cx.fillStyle=type==='panda'?'#2b2d42':C[0];
+  if(type==='fuchs'||type==='katze'){ for(const d of [-1,1]){ cx.beginPath(); cx.moveTo(x+d*s*0.75,hy-s*0.2); cx.lineTo(x+d*s*0.55,hy-s*1.05); cx.lineTo(x+d*s*0.15,hy-s*0.6); cx.fill(); } }
+  if(type==='panda'){ for(const d of [-1,1]){ cx.beginPath(); cx.arc(x+d*s*0.62,hy-s*0.62,s*0.28,0,7); cx.fill(); } }
+  if(type==='frosch'){ for(const d of [-1,1]){ cx.fillStyle=C[0]; cx.beginPath(); cx.arc(x+d*s*0.42,hy-s*0.62,s*0.32,0,7); cx.fill(); } }
+  // Kopf
+  cx.fillStyle=C[0]; cx.beginPath(); cx.ellipse(x,hy,s*0.85,s*0.75,0,0,7); cx.fill();
+  cx.fillStyle=C[1];
+  if(type==='fuchs'){ cx.beginPath(); cx.ellipse(x,hy+s*0.25,s*0.5,s*0.4,0,0,7); cx.fill(); }
+  if(type==='pinguin'){ cx.beginPath(); cx.ellipse(x,hy+s*0.12,s*0.62,s*0.55,0,0,7); cx.fill(); }
+  if(type==='katze'||type==='frosch'){ cx.beginPath(); cx.ellipse(x,hy+s*0.3,s*0.45,s*0.3,0,0,7); cx.fill(); }
+  if(type==='panda'){ cx.fillStyle='#2b2d42'; for(const d of [-1,1]){ cx.beginPath(); cx.ellipse(x+d*s*0.32,hy-s*0.05,s*0.2,s*0.26,d*0.5,0,7); cx.fill(); } }
+  // Augen
+  const blink = (Math.sin(T*1.3)>0.985);
+  for(const d of [-1,1]){
+    const ex = x+d*s*(type==='frosch'?0.42:0.32), ey = type==='frosch'? hy-s*0.62 : hy-s*0.05;
+    if(type==='frosch'){ cx.fillStyle='#fff'; cx.beginPath(); cx.arc(ex,ey,s*0.2,0,7); cx.fill(); }
+    cx.fillStyle=type==='panda'?'#fff':'#1d2433';
+    if(blink||mood==='happy'){ cx.strokeStyle=cx.fillStyle; cx.lineWidth=s*0.08; cx.beginPath(); cx.arc(ex,ey+s*0.04,s*0.1,Math.PI*1.1,Math.PI*1.9); cx.stroke(); }
+    else { cx.beginPath(); cx.arc(ex,ey,s*0.1,0,7); cx.fill(); }
+  }
+  // Nase / Schnabel / Mund
+  if(type==='pinguin'){ cx.fillStyle='#ff9f1c'; cx.beginPath(); cx.moveTo(x-s*0.14,hy+s*0.15); cx.lineTo(x+s*0.14,hy+s*0.15); cx.lineTo(x,hy+s*0.38); cx.fill(); }
+  else { cx.fillStyle='#1d2433'; cx.beginPath(); cx.ellipse(x,hy+s*0.17,s*0.1,s*0.07,0,0,7); cx.fill(); }
+  cx.strokeStyle='#1d2433'; cx.lineWidth=s*0.07; cx.beginPath();
+  if(mood==='oh'){ cx.arc(x,hy+s*0.42,s*0.08,0,7); } else { cx.arc(x,hy+s*0.28,s*0.16,0.2*Math.PI,0.8*Math.PI); }
+  cx.stroke();
+  // Wangen
+  cx.fillStyle='#ff7a8a66'; for(const d of [-1,1]){ cx.beginPath(); cx.arc(x+d*s*0.55,hy+s*0.25,s*0.12,0,7); cx.fill(); }
+}
+function drawCloudSea(r, y){
+  const s=Math.max(0.7,r.width/500);
+  cx.fillStyle='#ffffffee';
+  for(let x=r.left-20; x<r.right+40; x+=46*s){ const o=Math.sin(x*0.05+T*0.6*(gfxLevel()?1:0))*4; cx.beginPath(); cx.arc(x,y+o,30*s,0,7); cx.fill(); }
+  cx.fillRect(r.left-30,y+4,r.width+60,40*s);
+}
+function draw(){
+  cx.setTransform(DPR,0,0,DPR,0,0);
+  drawSky();
+  const r = spotRect();
+  if(r){
+    const R = Math.max(26, Math.min(r.height*0.24, r.width*0.2, 110));
+    const top = r.top + R*1.25, bottom = r.bottom - R*2.05;
+    const range = Math.max(0, bottom-top);
+    const seaY = r.bottom - R*0.15;
+    const bob = gfxLevel()? Math.sin(T*1.6)*R*0.06 : 0;
+    let y = top + range*B.y + bob - B.rise*(r.bottom+R*3);
+    if(B.lost) y = seaY - R*1.95 + bob*0.3;
+    const x = r.left + r.width/2 + Math.sin(T*0.7)*R*0.08*(gfxLevel()?1:0) + Math.sin(B.shake*40)*B.shake*R*0.4;
+    if(document.getElementById('game').classList.contains('on')) drawCloudSea(r, seaY);
+    drawBalloon(x,y,R,S.sel.balloon,S.sel.pilot,{def:B.def,flame:B.flame,mood:B.mood});
+    if(B.lost){ bubble(x+R*0.7,y+R*0.9,'Nochmal!', R); }
+  }
+  // Partikel
+  parts.forEach(p=>{ cx.save(); cx.translate(p.x,p.y); cx.rotate(p.a); cx.globalAlpha=Math.min(1,p.life*2); cx.fillStyle=p.c;
+    if(p.k) { cx.font=`${p.s*2}px sans-serif`; cx.fillText(p.k,0,0); } else cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2); cx.restore(); });
+  cx.globalAlpha=1;
+}
+function bubble(x,y,txt,R){
+  cx.font=`800 ${Math.max(14,R*0.28)}px ui-rounded,system-ui,sans-serif`;
+  const w=cx.measureText(txt).width+20, h=Math.max(28,R*0.45);
+  cx.fillStyle='#fff'; rr(x,y-h,w,h,h/2); cx.fill();
+  cx.beginPath(); cx.moveTo(x+8,y-4); cx.lineTo(x-6,y+8); cx.lineTo(x+20,y-2); cx.fill();
+  cx.fillStyle='#24324a'; cx.textBaseline='middle'; cx.fillText(txt,x+10,y-h/2+1);
+}
+function confetti(n){
+  const r=spotRect()||{left:0,top:0,width:W,height:H};
+  const cols=['#ff6a4d','#ffd166','#06d6a0','#118ab2','#ef476f','#9d7cd8','#fff'];
+  n = Math.round(n*[0.35,1,1.6][gfxLevel()]);
+  for(let i=0;i<n;i++){ const a=Math.random()*Math.PI*2, v=150+Math.random()*350;
+    parts.push({x:r.left+r.width/2,y:r.top+r.height*0.45,vx:Math.cos(a)*v,vy:Math.sin(a)*v-220,a:Math.random()*6,va:(Math.random()-0.5)*12,s:6+Math.random()*7,c:cols[i%cols.length],life:1.4+Math.random()*0.8,k:i%9===0?'⭐':''}); }
+  kick();
+}
+function update(dt){
+  T+=dt;
+  const k=1-Math.pow(0.002,dt);
+  B.y+=(B.ty-B.y)*k; B.def+=(B.tdef-B.def)*k; B.flame+=(B.tflame-B.flame)*k;
+  B.rise+=(B.trise-B.rise)*(1-Math.pow(0.15,dt)); B.shake=Math.max(0,B.shake-dt*1.6);
+  if(gfxLevel()>0) clouds.forEach(c=>{ c.x+=c.v*dt; if(c.x>W+60) { c.x=-140; c.y=Math.random()*H*0.85; } });
+  for(const p of parts){ p.vy+=520*dt; p.vx*=0.99; p.x+=p.vx*dt; p.y+=p.vy*dt; p.a+=p.va*dt; p.life-=dt; }
+  parts = parts.filter(p=>p.life>0 && p.y<H+40);
+}
+function busy(){ return Math.abs(B.y-B.ty)>0.002||Math.abs(B.def-B.tdef)>0.003||Math.abs(B.rise-B.trise)>0.002||Math.abs(B.flame-B.tflame)>0.01||B.shake>0||parts.length>0; }
+function frame(t){
+  rafId=0; if(PAUSED||document.hidden){ lastT=0; return; }
+  const dt=lastT?Math.min(0.05,(t-lastT)/1000):0.016; lastT=t; update(dt);
+  const ambient = gfxLevel()>0, active = busy();
+  if(active || ambient){
+    if(gfxLevel()===2 || active || t-lastDraw>32){ draw(); lastDraw=t; }
+    rafId=requestAnimationFrame(frame);
+  } else { draw(); lastT=0; }
+}
+function kick(force){ if(force&&!rafId){ cx.setTransform(DPR,0,0,DPR,0,0); } if(!rafId && !PAUSED && !document.hidden) rafId=requestAnimationFrame(frame); }
+
+// ================= Bildschirme =================
+let CUR='start';
+function show(id){
+  $$('.screen').forEach(s=>s.classList.toggle('on', s.id===id)); CUR=id;
+  if(id!=='game'){ B.lost=false; B.ty=0.15; B.tdef=0; B.tflame=1; B.trise=0; B.rise=0; B.mood='happy'; skyHue = id==='start'?200:205; }
+  layout(); kick();
+}
+function refreshAll(){ updateCoins(); refreshStart(); refreshOpts(); if(CUR==='map') renderMap(); }
+function refreshStart(){
+  const v=visibleIslands(); let done=0; v.forEach(i=>{ done+=islandStars(i).c; });
+  $('#reiseInfo').textContent = `⭐ ${totalStars(S)} Sterne · ${done}/${v.length*LEVELS} Level`;
+  const today=dayKey();
+  $('#tagInfo').textContent = !CFG.tageswort? 'Gerade nicht verfügbar' : S.daily.last===today ? (S.daily.won?'✅ Geschafft! Serie: '+S.daily.streak:'Morgen gibt es ein neues') : '🔥 Serie: '+currentDailyStreak();
+  $('#zeitInfo').textContent = 'Rekord: '+S.stats.bestZeit+' Wörter';
+  $('#endInfo').textContent = 'Rekord: '+S.stats.bestEndlos+' Wörter';
+  $('[data-go=tag]').disabled = !CFG.tageswort;
+}
+function currentDailyStreak(){ const y=new Date(); y.setDate(y.getDate()-1); return (S.daily.last===dayKey()||S.daily.last===dayKey(y))&&S.daily.won? S.daily.streak : 0; }
+function refreshOpts(){ $('#sSound').textContent = S.sound?'🔊':'🔇'; $('#sGfx').textContent = ['🌙','✨','🌟'][gfxLevel()]; }
+
+// ---- Karte ----
+function renderMap(){
+  const box=$('#islands'); box.innerHTML=''; $('#mStars').textContent='⭐ '+totalStars(S);
+  visibleIslands().forEach(i=>{
+    const I=INSELN[i], st=islandStars(i), un=islandUnlocked(i);
+    const th = islandThemes(i).map(t=>themeOf(t).emoji).join(' ');
+    const b=el('button','isl'+(un?'':' locked'),`${un?'':'<span class="lock">🔒</span>'}<span class="em">${I.e}</span><b>${I.n}</b><small>${I.t?th:'Alle Themen'}</small><br><small>⭐ ${st.t}/${LEVELS*3}</small>`);
+    b.onclick=()=>{ SFX.tap(); if(!un){ toast(`Schaffe ${UNLOCK_NEXT} Level der Insel davor 🙂`); return; } openIsland(i); };
+    box.appendChild(b);
+  });
+}
+let ISL=0;
+function openIsland(i){
+  ISL=i; const I=INSELN[i]; $('#lTitle').textContent=I.e+' '+I.n; $('#lStars').textContent='⭐ '+islandStars(i).t;
+  $('#lThemes').textContent = 'Themen: '+islandThemes(i).map(t=>themeOf(t).emoji+' '+themeOf(t).name).join(' · ');
+  const box=$('#levels'); box.innerHTML=''; let nextSet=false;
+  for(let j=0;j<LEVELS;j++){
+    const s=S.stars[i+'-'+j]||0, un = j===0 || S.stars[i+'-'+(j-1)];
+    const isNext = un && !s && !nextSet; if(isNext) nextSet=true;
+    const b=el('button','lvl'+(un?'':' locked')+(isNext?' next':''), `${un?j+1:'🔒'}<small>${'★'.repeat(s)}${'☆'.repeat(3-s)}</small>`);
+    b.onclick=()=>{ SFX.tap(); if(!un){ toast('Schaffe zuerst das Level davor'); return; } startGame({mode:'reise',island:i,level:j}); };
+    box.appendChild(b);
+  }
+  skyHue=I.h; show('lvls');
+}
+
+// ================= Spiel =================
+let G=null, timerI=0;
+function startGame(o){
+  setPaused(false);
+  G = {mode:o.mode, island:o.island, level:o.level, count:0, time:CFG.zeitjagd, themes:o.themes, lastTick:0};
+  if(o.mode==='reise') skyHue=INSELN[o.island].h;
+  else if(o.mode==='tag') skyHue=260; else if(o.mode==='zeit') skyHue=185; else skyHue=215;
+  show('game'); nextWord(); if(G.mode==='zeit') startTimer();
+}
+function nextWord(){
+  let w;
+  if(G.mode==='reise'){ const p=G.island/11*0.45 + G.level/11*0.5 + diffShift(); w=pickWord(islandThemes(G.island), p); }
+  else if(G.mode==='tag'){ w=dailyWord(); }
+  else if(G.mode==='zeit'){ w=pickWord(G.themes, 0.08+Math.random()*0.45+diffShift(), 0.2); }
+  else { w=pickWord(G.themes, 0.04+Math.min(0.9,G.count*0.035)+diffShift(), 0.1); }
+  if(G.mode!=='tag'){ S.recent.push(w.id); }
+  Object.assign(G,{w, L:[...w.w], got:new Set(), wrong:new Set(), grey:new Set(), fails:0, done:false, hint:false, helped:false, greyed:false});
+  B.lost=false; B.ty=0; B.tdef=0; B.tflame=1; B.trise=0; B.rise=0; B.mood='';
+  renderWord(); renderKbd(); renderHelps(); renderInfo(); renderLives(); layout(); kick();
+}
+function dailyWord(){
+  const pool = poolFor(ALLOWED).filter((w,i,a)=>i>a.length*0.15&&i<a.length*0.75).sort((a,b)=>a.id<b.id?-1:1);
+  let h = Math.imul(dayNum(),2654435761)>>>0; h = (h ^ (h>>>15))>>>0; h = Math.imul(h,2246822519)>>>0; h = (h ^ (h>>>13))>>>0;
+  return pool[h % pool.length];
+}
+function renderInfo(){
+  let t='';
+  if(G.mode==='reise') t=`${INSELN[G.island].e} ${INSELN[G.island].n} · Level ${G.level+1}`;
+  else if(G.mode==='tag') t='📅 Tageswort';
+  else if(G.mode==='zeit') { const s=Math.ceil(G.time); t=`⏱️ <span class="timer${s<=15?' low':''}">${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}</span> · ${G.count} Wörter`; }
+  else t=`♾️ Endlos · ${G.count} geschafft`;
+  $('#gInfo').innerHTML=t;
+  const th=themeOf(G.w.theme);
+  $('#hint').innerHTML = `<span>${th.emoji} ${esc(th.name)} · ${G.L.length} Buchstaben</span>` + (G.hint?` <span class="txt">💡 ${esc(G.w.hint)}</span>`:'');
+}
+function renderLives(){
+  const box=$('#lives'); box.innerHTML='';
+  for(let i=0;i<CFG.fehler;i++){ const e=el('i', i>=CFG.fehler-G.fails?'gone':''); box.appendChild(e); }
+}
+function renderWord(){
+  const box=$('#word'); box.innerHTML=''; box.classList.remove('win');
+  const n=G.L.length, rows = splitRows(n);
+  let k=0;
+  rows.forEach(len=>{ const r=el('div','wrow'); for(let i=0;i<len;i++,k++){ const t=el('div','tile',`<div class="in"><div class="f"></div><div class="b">${G.L[k]}</div></div>`); t.dataset.i=k; r.appendChild(t);} box.appendChild(r); });
+}
+function splitRows(n){ const w=Math.min(innerWidth-24,900); const one=Math.floor((w-(n-1)*4)/n); return (one<30&&n>8)?[Math.ceil(n/2),Math.floor(n/2)]:[n]; }
+function renderKbd(){
+  const box=$('#kbd'); box.innerHTML='';
+  ALPHA.forEach(ch=>{ const b=el('button','key',ch); b.dataset.l=ch;
+    b.addEventListener('pointerdown',e=>{ e.preventDefault(); guess(ch); });
+    box.appendChild(b); });
+}
+function keyEl(ch){ return $(`#kbd .key[data-l="${ch}"]`); }
+function renderHelps(){
+  $('#helps').style.display = CFG.hilfen?'flex':'none';
+  $$('.help').forEach(b=>{ const h=b.dataset.h; b.querySelector('.c').textContent='🪙'+PREIS[h];
+    let ok = !G.done && S.coins>=PREIS[h];
+    if(h==='hinweis'&&G.hint) ok=false; if(h==='ausgrauen'&&G.greyed) ok=false; if(h==='zurueck'&&G.fails===0) ok=false;
+    b.disabled=!ok; });
+}
+function openTile(i, miss, delay){
+  const t=$(`#word .tile[data-i="${i}"]`); if(!t||t.classList.contains('open')) return;
+  if(miss) t.classList.add('miss'); t.querySelector('.in').style.transitionDelay=(delay||0)+'s'; t.classList.add('open');
+}
+function guess(ch, free){
+  initAudio();
+  if(!G||G.done||CUR!=='game'||PAUSED||$('#modal').classList.contains('on')) return;
+  if(G.got.has(ch)||G.wrong.has(ch)||(G.grey.has(ch)&&!free)) return;
+  if(G.L.includes(ch)){
+    G.got.add(ch); keyEl(ch).classList.add('ok'); let d=0;
+    G.L.forEach((c,i)=>{ if(c===ch){ openTile(i,false,d); d+=0.08; } });
+    SFX.good();
+    if(G.L.every(c=>G.got.has(c))) win();
+  } else {
+    G.wrong.add(ch); keyEl(ch).classList.add('no'); G.fails++;
+    SFX.bad(); B.shake=0.45; const w=$('#word'); w.classList.remove('shake'); void w.offsetWidth; w.classList.add('shake');
+    B.ty = Math.min(1, G.fails/CFG.fehler); B.tdef = G.fails/CFG.fehler; B.tflame = 1-G.fails/CFG.fehler; B.mood = 'oh';
+    setTimeout(()=>{ if(G&&!G.done) B.mood=''; },600);
+    renderLives();
+    if(G.fails>=CFG.fehler) lose();
+  }
+  renderHelps(); kick();
+}
+function useHelp(h){
+  initAudio();
+  if(!G||G.done||PAUSED||S.coins<PREIS[h]) return;
+  if(h==='buchstabe'){ const left=[...new Set(G.L)].filter(c=>!G.got.has(c)); if(!left.length) return; addCoins(-PREIS[h]); SFX.coin(); G.helped=true; S.stats.helps++; guess(left[rnd(left.length)], true); return; }
+  if(h==='hinweis'){ if(G.hint) return; G.hint=true; }
+  if(h==='ausgrauen'){ if(G.greyed) return; G.greyed=true; ALPHA.forEach(c=>{ if(!G.L.includes(c)&&!G.wrong.has(c)){ G.grey.add(c); keyEl(c).classList.add('grey'); } }); }
+  if(h==='zurueck'){ if(!G.fails) return; G.fails--; B.ty=G.fails/CFG.fehler; B.tdef=G.fails/CFG.fehler; B.tflame=1-G.fails/CFG.fehler; renderLives(); SFX.whoosh(); }
+  addCoins(-PREIS[h]); SFX.coin(); G.helped=true; S.stats.helps++;
+  renderInfo(); renderHelps(); kick();
+}
+function starsFor(f){ return f===0?3 : f<=Math.max(1,Math.round(CFG.fehler/4))?2 : 1; }
+function win(){
+  G.done=true; const st=S.stats, stars=starsFor(G.fails);
+  st.solved++; st.played++; st.streak++; st.bestStreak=Math.max(st.bestStreak,st.streak);
+  if(G.fails===0) st.perfect++; st.theme[G.w.theme]=(st.theme[G.w.theme]||0)+1;
+  if(/[ÄÖÜß]/.test(G.w.w)) st.umlaut++; if(G.L.length>=14) st.long++;
+  $('#word').classList.add('win'); B.trise=1; B.mood='happy'; B.tflame=1.3;
+  SFX.win(); confetti(70); setTimeout(()=>SFX.whoosh(),300);
+  let coins=0, extra='';
+  if(G.mode==='reise'){ const k=G.island+'-'+G.level, old=S.stars[k]||0; coins = 5+stars*5 + (old?0:10); if(stars>old) S.stars[k]=stars; }
+  else if(G.mode==='tag'){ coins=40; const y=new Date(); y.setDate(y.getDate()-1);
+    S.daily.streak = (S.daily.last===dayKey(y)&&S.daily.won)? S.daily.streak+1 : 1; S.daily.best=Math.max(S.daily.best,S.daily.streak);
+    S.daily.last=dayKey(); S.daily.won=true; S.daily.word=G.w.w; }
+  else if(G.mode==='zeit'){ coins=4; G.count++; G.time=Math.min(G.time+3, CFG.zeitjagd+60); extra='+3 s'; }
+  else { coins=3+Math.min(12,G.count); G.count++; }
+  addCoins(coins); checkBadges(); save(); renderHelps();
+  if(G.mode==='zeit'||G.mode==='endlos'){ toast(`+${coins} 🪙 ${extra}`); renderInfo(); setTimeout(()=>{ if(G&&CUR==='game') nextWord(); }, 1100); return; }
+  setTimeout(()=>resultDialog(true,stars,coins), 1100);
+}
+function lose(){
+  G.done=true; const st=S.stats; st.played++; st.lost++; st.streak=0;
+  G.L.forEach((c,i)=>{ if(!G.got.has(c)) openTile(i,true,0.05*i); });
+  B.lost=true; B.mood='oh'; B.tflame=0; SFX.lose();
+  if(G.mode==='tag'){ S.daily.last=dayKey(); S.daily.won=false; S.daily.streak=0; S.daily.word=G.w.w; }
+  if(G.mode==='endlos'){ st.bestEndlos=Math.max(st.bestEndlos,G.count); }
+  checkBadges(); save(); renderHelps(); kick();
+  if(G.mode==='zeit'){ setTimeout(()=>{ if(G&&CUR==='game'&&G.time>0) nextWord(); }, 1500); return; }
+  setTimeout(()=>resultDialog(false,0,0), 1400);
+}
+function startTimer(){
+  clearInterval(timerI); G.lastTick=performance.now();
+  timerI=setInterval(()=>{
+    if(!G||G.mode!=='zeit'){ clearInterval(timerI); return; }
+    const now=performance.now(), dt=(now-G.lastTick)/1000; G.lastTick=now;
+    if(PAUSED||document.hidden||CUR!=='game'||$('#modal').classList.contains('on')) return;
+    G.time-=dt; if(G.time<=10&&Math.ceil(G.time)!==Math.ceil(G.time+dt)) tone(1000,0.05,'square',0.04);
+    if(G.time<=0){ G.time=0; clearInterval(timerI); G.done=true; endZeit(); }
+    renderInfo();
+  }, 200);
+}
+function endZeit(){
+  const st=S.stats, rec = G.count>st.bestZeit; st.bestZeit=Math.max(st.bestZeit,G.count);
+  const coins = G.count>=5? 10:0; addCoins(coins); checkBadges(); save(); SFX.win(); if(G.count) confetti(40);
+  dialog(`<h2>⏱️ Zeit ist um!</h2><div class="big">${G.count} Wörter</div><p>${rec&&G.count?'🎉 Neuer Rekord!':'Rekord: '+st.bestZeit+' Wörter'}</p>${coins?`<p>Bonus: +${coins} 🪙</p>`:''}`,
+    [['Nochmal','green',()=>startGame({mode:'zeit',themes:G.themes})],['Menü','white',()=>show('start')]]);
+}
+
+// ================= Dialoge =================
+function dialog(html, buttons, opts){
+  const p=$('#mPanel'); p.innerHTML=`<div class="body">${html}</div>`;
+  if(buttons&&buttons.length){ const r=el('div','row'); r.style.marginTop='12px';
+    buttons.forEach(([t,c,f],i)=>{ const b=el('button','btn '+(c||'')+' small',t); b.onclick=()=>{ SFX.tap(); closeDialog(); f&&f(); }; if(i===0) b.dataset.primary='1'; r.appendChild(b); });
+    p.appendChild(r); }
+  $('#modal').classList.add('on'); $('#modal').onclick = (opts&&opts.closable)? (e=>{ if(e.target.id==='modal') closeDialog(); }) : null;
+}
+function closeDialog(){ $('#modal').classList.remove('on'); }
+function resultDialog(won, stars, coins){
+  const w=G.w, th=themeOf(w.theme);
+  if(G.mode==='endlos' && !won){
+    const st=S.stats;
+    dialog(`<h2>Gelandet!</h2><p>Das Wort war</p><div class="big">${w.w}</div><p>💡 ${esc(w.hint)}</p><div class="big">♾️ ${G.count} Wörter</div><p>${G.count>=st.bestEndlos&&G.count?'🎉 Neuer Rekord!':'Rekord: '+st.bestEndlos}</p>`,
+      [['Nochmal','green',()=>startGame({mode:'endlos',themes:G.themes})],['Menü','white',()=>show('start')]]); return;
+  }
+  if(G.mode==='tag'){
+    dialog(`<h2>${won?'Super gemacht!':'Knapp daneben!'}</h2><p>Das Tageswort war</p><div class="big">${w.w}</div><p>${th.emoji} ${esc(w.hint)}</p>
+      ${won?`<div class="stars">${starHtml(stars)}</div><p>🔥 Serie: <b>${S.daily.streak} ${S.daily.streak===1?'Tag':'Tage am Stück'}</b> · +${coins} 🪙</p>`:'<p>Morgen gibt es ein neues Tageswort. Deine Serie startet neu – du schaffst das!</p>'}`,
+      [['Weiter','green',()=>show('start')]]); playStars(stars); return;
+  }
+  // Reise
+  const i=G.island, j=G.level, nextOk = won && j<LEVELS-1;
+  const btns=[];
+  if(won && j<LEVELS-1) btns.push(['Weiter ▶','green',()=>startGame({mode:'reise',island:i,level:j+1})]);
+  if(won && j===LEVELS-1){ btns.push(['Zur Karte','green',()=>{ show('map'); renderMap(); }]); }
+  if(!won) btns.push(['Nochmal','green',()=>startGame({mode:'reise',island:i,level:j})]);
+  btns.push([won?'Nochmal':'Karte','white',()=> won? startGame({mode:'reise',island:i,level:j}) : openIsland(i)]);
+  const unlockMsg = won && islandStars(i).c===UNLOCK_NEXT && visibleIslands().indexOf(i)<visibleIslands().length-1 ? '<p>🏝️ <b>Neue Insel freigeschaltet!</b></p>':'';
+  dialog(won? `<h2>Geschafft!</h2><div class="stars">${starHtml(stars)}</div><div class="big">${w.w}</div><p>${th.emoji} ${esc(w.hint)}</p><p>+${coins} 🪙</p>${unlockMsg}`
+            : `<h2>Sanft gelandet!</h2><p>Das Wort war</p><div class="big">${w.w}</div><p>${th.emoji} ${esc(w.hint)}</p><p>Kein Problem – probier ein neues Wort!</p>`, btns);
+  if(won) playStars(stars); void nextOk;
+}
+function starHtml(n){ return [0,1,2].map(i=>`<span class="${i<n?'on':''}" style="animation-delay:${0.15+i*0.25}s">⭐</span>`).join(''); }
+function playStars(n){ for(let i=0;i<n;i++) setTimeout(()=>SFX.star(i), 150+i*250); }
+function checkBadges(){
+  ABZEICHEN.forEach(a=>{ if(!S.badges[a.id] && a.f(S.stats,S)){ S.badges[a.id]=dayKey(); S.coins+=50; setTimeout(()=>{ toast(`${a.e} Abzeichen: ${a.n}! +50 🪙`); SFX.coin(); updateCoins(); }, 1600); } });
+}
+function pauseMenu(){
+  if(!G) return;
+  const gfx=['niedrig','mittel','hoch'];
+  dialog(`<h2>⏸️ Pause</h2><p>Dein Ballon wartet geduldig auf dich.</p>
+    <div class="opt">Ton <span class="seg"><button data-s="1" class="${S.sound?'on':''}">An</button><button data-s="0" class="${S.sound?'':'on'}">Aus</button></span></div>
+    <div class="opt">Grafik <span class="seg">${gfx.map(g=>`<button data-g="${g}" class="${S.gfx===g?'on':''}">${g[0].toUpperCase()+g.slice(1)}</button>`).join('')}</span></div>`,
+    [['Weiter','green',()=>{ setPaused(false); }], [G.mode==='reise'?'Zur Insel':'Aufhören','white',()=>{ setPaused(false); quitGame(); }]]);
+  wireOpts();
+}
+function wireOpts(){
+  $$('#mPanel [data-s]').forEach(b=>b.onclick=()=>{ initAudio(); setSound(b.dataset.s==='1'); $$('#mPanel [data-s]').forEach(x=>x.classList.toggle('on',x===b)); });
+  $$('#mPanel [data-g]').forEach(b=>b.onclick=()=>{ S.gfx=b.dataset.g; save(); resize(); refreshOpts(); $$('#mPanel [data-g]').forEach(x=>x.classList.toggle('on',x===b)); });
+}
+function quitGame(){
+  clearInterval(timerI);
+  if(G&&G.mode==='zeit'&&!G.done&&G.count){ S.stats.bestZeit=Math.max(S.stats.bestZeit,G.count); save(); }
+  if(G&&G.mode==='endlos'&&G.count){ S.stats.bestEndlos=Math.max(S.stats.bestEndlos,G.count); checkBadges(); save(); }
+  const g=G; G=null;
+  if(g&&g.mode==='reise') openIsland(g.island); else { show('start'); refreshStart(); }
+}
+let PANIC=false;
+function setPaused(p){ if(!p&&PANIC) return; PAUSED=p; if(AC){ p?AC.suspend():(S.sound&&AC.resume()); } if(!p){ lastT=0; kick(); } }
+function howDialog(){
+  dialog(`<h2>🎈 So geht's</h2><ul class="how">
+    <li>Ein Wort ist versteckt. Tippe Buchstaben auf der Tastatur.</li>
+    <li><b style="color:#2fb36d">Grün</b> = richtig, der Buchstabe klappt auf. <b style="color:#8a939d">Grau</b> = nicht im Wort.</li>
+    <li>Bei jedem falschen Buchstaben sinkt dein Ballon ein Stück. Sind alle Luftpunkte weg, landet er sanft auf den Wolken.</li>
+    <li>Wenig Fehler = mehr ⭐. Für Wörter bekommst du 🪙 Münzen.</li>
+    <li>Mit Münzen kaufst du Hilfen: 🔍 Buchstabe zeigen, 🧹 falsche Buchstaben ausgrauen, 💡 Hinweis, 🎈 einen Fehler zurückholen.</li>
+    <li>Ä, Ö, Ü und ß sind eigene Buchstaben. Am PC geht auch die echte Tastatur.</li>
+    <li><b>Reise:</b> Insel für Insel. <b>Tageswort:</b> jeden Tag eins. <b>Zeitjagd:</b> so viele wie möglich. <b>Endlos:</b> bis ein Wort nicht klappt.</li>
+    <li>In der <b>Sammlung</b> gibt es neue Ballons, Piloten, Tastaturen, Themen und Abzeichen.</li></ul>`,
+    [["Los geht's!",'green',()=>{ S.seenHow=true; save(); }]], {closable:true});
+}
+function statsDialog(){
+  const st=S.stats; let fav='–', m=0; for(const k in st.theme) if(st.theme[k]>m){ m=st.theme[k]; fav=themeOf(k)?themeOf(k).emoji+' '+themeOf(k).name:'–'; }
+  const rate = st.played? Math.round(st.solved/st.played*100):0;
+  dialog(`<h2>📊 Statistik</h2><div class="stat">
+    <span>Gelöste Wörter</span><b>${st.solved}</b><span>Gespielt</span><b>${st.played} (${rate} %)</b>
+    <span>Ohne Fehler</span><b>${st.perfect}</b><span>Beste Serie</span><b>${st.bestStreak}</b><span>Aktuelle Serie</span><b>${st.streak}</b>
+    <span>Tageswort-Serie</span><b>${currentDailyStreak()} (best: ${S.daily.best})</b><span>Zeitjagd-Rekord</span><b>${st.bestZeit}</b>
+    <span>Endlos-Rekord</span><b>${st.bestEndlos}</b><span>Sterne</span><b>${totalStars(S)}</b><span>Lieblingsthema</span><b>${fav}</b>
+    <span>Abzeichen</span><b>${Object.keys(S.badges).length}/${ABZEICHEN.length}</b></div>`, [['Schließen','white']], {closable:true});
+}
+function themePicker(mode){
+  const opts = ALLOWED.map(id=>themeOf(id));
+  const html = `<h2>${mode==='zeit'?'⏱️ Zeitjagd':'♾️ Endlos'}</h2><p>Wähle ein Themen-Paket.</p><div class="items" id="tp">
+    <button class="item" data-t="*"><span class="em">🌍</span><b>Alle freigeschalteten</b><span class="p"> </span></button>
+    ${opts.map(t=>{ const un=themeUnlocked(t.id); return `<button class="item${un?'':' badge off'}" data-t="${t.id}"><span class="em">${t.emoji}</span><b>${esc(t.name)}</b><span class="p">${un?t.w.length+' Wörter':'🔒 🪙'+THEMA_PREIS}</span></button>`; }).join('')}</div>`;
+  dialog(html, [['Zurück','white']], {closable:true});
+  $$('#tp .item').forEach(b=>b.onclick=()=>{
+    SFX.tap(); const t=b.dataset.t;
+    if(t==='*'){ const ids=ALLOWED.filter(themeUnlocked); closeDialog(); startGame({mode, themes: ids.length?ids:islandThemes(visibleIslands()[0])}); return; }
+    if(themeUnlocked(t)){ closeDialog(); startGame({mode, themes:[t]}); return; }
+    buy(`Themen-Paket ${themeOf(t).emoji} ${themeOf(t).name}`, THEMA_PREIS, ()=>{ S.owned.themes.push(t); }, ()=>themePicker(mode));
+  });
+}
+function buy(name, price, ok, back){
+  if(S.coins<price){ dialog(`<h2>Noch nicht genug 🪙</h2><p>${esc(name)} kostet ${price} Münzen. Du hast ${S.coins}.</p><p>Löse weiter Wörter, dann klappt's bald!</p>`,[['OK','green',back]]); return; }
+  dialog(`<h2>Kaufen?</h2><p>${esc(name)}</p><div class="big">🪙 ${price}</div><p>Du hast ${S.coins} Münzen.</p>`,
+    [['Ja, kaufen','green',()=>{ addCoins(-price); ok(); SFX.coin(); checkBadges(); save(); toast('🎉 Neu freigeschaltet!'); back&&back(); }],['Nein','white',back]]);
+}
+// ---- Sammlung ----
+let shopTab='balloon';
+function shopDialog(){
+  const tabs=[['balloon','🎈 Ballons'],['pilot','🦊 Piloten'],['kbd','⌨️ Tastatur'],['themes','📚 Themen'],['badges','🏅 Abzeichen']];
+  let items='';
+  if(shopTab==='balloon') items=BALLONS.map(b=>itemHtml('balloon',b,`<canvas data-b="${b.id}" width="160" height="160"></canvas>`)).join('');
+  if(shopTab==='pilot') items=PILOTEN.map(b=>itemHtml('pilot',b,`<canvas data-p="${b.id}" width="160" height="160"></canvas>`)).join('');
+  if(shopTab==='kbd') items=TASTEN.map(b=>itemHtml('kbd',b,`<span class="em"><span style="display:inline-block;background:${b.c[0]};color:${b.c[1]};border-radius:12px;width:56px;height:56px;line-height:56px;font-weight:900;font-size:28px;box-shadow:0 3px 0 #0002">Ä</span></span>`)).join('');
+  if(shopTab==='themes') items=ALLOWED.map(id=>{ const t=themeOf(id), un=themeUnlocked(id);
+    return `<button class="item" data-buy="theme:${id}"><span class="em">${t.emoji}</span><b>${esc(t.name)}</b><span class="p">${un?'✅ '+t.w.length+' Wörter':'🪙 '+THEMA_PREIS}</span></button>`; }).join('');
+  if(shopTab==='badges') items=ABZEICHEN.map(a=>`<div class="item badge${S.badges[a.id]?'':' off'}"><span class="em">${a.e}</span><b>${a.n}</b><small>${a.t}</small></div>`).join('');
+  dialog(`<h2>🎁 Sammlung</h2><p>🪙 ${S.coins} Münzen</p><div class="tabs">${tabs.map(([k,n])=>`<button class="tab${k===shopTab?' on':''}" data-tab="${k}">${n}</button>`).join('')}</div><div class="items">${items}</div>`,
+    [['Fertig','green',()=>refreshStart()]], {closable:true});
+  $$('#mPanel [data-tab]').forEach(b=>b.onclick=()=>{ SFX.tap(); shopTab=b.dataset.tab; shopDialog(); });
+  $$('#mPanel canvas[data-b]').forEach(c=>preview(c,c.dataset.b,S.sel.pilot));
+  $$('#mPanel canvas[data-p]').forEach(c=>preview(c,S.sel.balloon,c.dataset.p,true));
+  $$('#mPanel [data-buy]').forEach(b=>b.onclick=()=>{
+    SFX.tap(); const [kind,id]=b.dataset.buy.split(':');
+    if(kind==='theme'){ if(themeUnlocked(id)) return; buy('Themen-Paket '+themeOf(id).name, THEMA_PREIS, ()=>S.owned.themes.push(id), shopDialog); return; }
+    const list = kind==='balloon'?BALLONS:kind==='pilot'?PILOTEN:TASTEN, it=list.find(x=>x.id===id);
+    if(S.owned[kind].includes(id)){ S.sel[kind]=id; applyKbd(); save(); kick(); shopDialog(); return; }
+    buy(it.n, it.p, ()=>{ S.owned[kind].push(id); S.sel[kind]=id; applyKbd(); kick(); }, shopDialog);
+  });
+}
+function itemHtml(kind,it,pic){
+  const own=S.owned[kind].includes(it.id), sel=S.sel[kind]===it.id;
+  return `<button class="item${sel?' sel':''}" data-buy="${kind}:${it.id}">${pic}<b>${esc(it.n)}</b><span class="p">${sel?'✅ Ausgewählt':own?'Auswählen':'🪙 '+it.p}</span></button>`;
+}
+function preview(c, skin, pilot, face){
+  // kurz auf die Vorschau-Leinwand zeichnen
+  const old=cx; cx=c.getContext('2d'); cx.clearRect(0,0,160,160);
+  if(face) drawPilot(80,118,62,pilot,'happy'); else drawBalloon(80,58,40,skin,pilot,{});
+  cx=old;
+}
+function applyKbd(){ document.body.dataset.kbd=S.sel.kbd; }
+
+// ================= Layout =================
+function layout(){
+  const w=innerWidth, h=innerHeight, cols = w>=640?10:8, gap = w<400?4:6;
+  const kbW=Math.min(w-16, cols*68);
+  let kw=Math.floor((kbW-(cols-1)*gap-8)/cols); kw=Math.max(36,Math.min(66,kw));
+  const rows=Math.ceil(ALPHA.length/cols);
+  let kh=Math.round(Math.min(58, Math.max(44, h*0.068))); if(h<560) kh=44;
+  const st=document.documentElement.style;
+  st.setProperty('--cols',cols); st.setProperty('--kw',Math.max(44,kw)+'px'); st.setProperty('--kh',kh+'px'); st.setProperty('--gap',gap+'px');
+  if(kw<44){ st.setProperty('--kw','44px'); }
+  if(G&&G.L&&CUR==='game'){
+    const n=G.L.length, rws=splitRows(n), per=Math.max(...rws), maxW=Math.min(w-24,900);
+    let t=Math.floor((maxW-(per-1)*4)/per); const hMax=Math.max(30,Math.floor(h*0.075)); t=Math.max(18,Math.min(58,t,hMax));
+    st.setProperty('--tile',t+'px');
+    if($('#word').children.length!==rws.length) { renderWord(); G.L.forEach((c,i)=>{ if(G.got.has(c)) { const tl=$(`#word .tile[data-i="${i}"]`); tl.querySelector('.in').style.transition='none'; tl.classList.add('open'); } else if(G.done){ openTile(i,true,0);} }); if(G.done&&G.L.every(c=>G.got.has(c))) $('#word').classList.add('win'); }
+  }
+  void rows;
+}
+
+// ================= Eingaben =================
+document.addEventListener('pointerdown', ()=>initAudio(), {capture:true});
+document.addEventListener('keydown', e=>{
+  initAudio();
+  if(e.key==='Escape'){ if($('#modal').classList.contains('on')) { if(CUR==='game'&&G&&PAUSED){ closeDialog(); setPaused(false);} else if($('#modal').onclick) closeDialog(); } else if(CUR==='game'&&G&&!G.done){ setPaused(true); pauseMenu(); } return; }
+  if(e.key==='Enter'){ const b=$('#mPanel [data-primary]'); if($('#modal').classList.contains('on')&&b){ e.preventDefault(); b.click(); } return; }
+  if(e.ctrlKey||e.metaKey||e.altKey||e.key.length!==1) return;
+  let k=e.key; k = k==='ß'?'ß':k.toUpperCase();
+  if(ALPHA.includes(k)){ e.preventDefault(); guess(k); }
+});
+$$('[data-go]').forEach(b=>b.addEventListener('click',()=>{
+  SFX.tap(); const g=b.dataset.go;
+  if(g==='home'){ show('start'); refreshStart(); }
+  if(g==='reise'||g==='map'){ renderMap(); show('map'); }
+  if(g==='tag') startDaily();
+  if(g==='zeit') themePicker('zeit');
+  if(g==='endlos') themePicker('endlos');
+  if(g==='shop') shopDialog();
+  if(g==='how') howDialog();
+  if(g==='stats') statsDialog();
+}));
+$$('.help').forEach(b=>b.addEventListener('click',()=>useHelp(b.dataset.h)));
+$('#gPause').addEventListener('click',()=>{ SFX.tap(); setPaused(true); pauseMenu(); });
+$('#sSound').addEventListener('click',()=>{ initAudio(); setSound(!S.sound); SFX.tap(); });
+$('#sGfx').addEventListener('click',()=>{ S.gfx = S.gfx==='niedrig'?'mittel':S.gfx==='mittel'?'hoch':'niedrig'; save(); resize(); refreshOpts(); toast('Grafik: '+S.gfx[0].toUpperCase()+S.gfx.slice(1)); });
+function startDaily(){
+  if(!CFG.tageswort) return;
+  if(S.daily.last===dayKey()){
+    dialog(`<h2>📅 Tageswort</h2><p>Heute hast du schon gespielt${S.daily.won?' und gewonnen! 🎉':'.'}</p><div class="big">${esc(S.daily.word)}</div><p>🔥 Serie: ${currentDailyStreak()}</p><p>Morgen gibt es ein neues Wort – für alle dasselbe.</p>`,[['OK','green']],{closable:true}); return;
+  }
+  startGame({mode:'tag'});
+}
+addEventListener('resize', ()=>resize());
+addEventListener('orientationchange', ()=>setTimeout(resize,50));
+document.addEventListener('visibilitychange', ()=>{
+  if(document.hidden){ if(AC) AC.suspend(); if(CUR==='game'&&G&&!G.done&&!PAUSED){ setPaused(true); pauseMenu(); } }
+  else { if(AC&&S.sound&&!PAUSED) AC.resume(); lastT=0; kick(); }
+});
+addEventListener('message', e=>{
+  const d=e.data; if(!d||typeof d!=='object') return;
+  if(d.type==='plyon:settings') applySettings(d.settings);
+  if(d.type==='plyon:panic'){
+    if(d.on){ setPaused(true); PANIC=true; if(rafId){ cancelAnimationFrame(rafId); rafId=0; } if(CUR==='game'&&G&&!G.done) pauseMenu(); }
+    else { PANIC=false; if(!(CUR==='game'&&G&&!G.done&&$('#modal').classList.contains('on'))) setPaused(false); }
+  }
+});
+
+// ================= Start =================
+load(); buildPools(); applyKbd(); resize(); refreshAll(); show('start');
+if(!S.seenHow) setTimeout(howDialog, 400);
+window.__wb = {S, G:()=>G, WORDS, THEMEN, CFG, pickWord, guess, dailyWord, startGame, applySettings, ALLOWED:()=>ALLOWED};
+</script>
+</body>
+</html>

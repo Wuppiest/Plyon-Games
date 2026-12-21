@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quarry</title>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  background:#0d0d1a;
+  display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  min-height:100vh;
+  font-family:'Silkscreen',monospace; color:#ccc;
+}
+#hud {
+  display:flex; justify-content:space-between;
+  width:480px; margin-bottom:10px;
+  font-size:12px; color:#888;
+}
+#gameCanvas {
+  border:2px solid #2a2a44; border-radius:4px;
+  display:block; background:#0a0a14;
+}
+#canvasWrap { position:relative; }
+
+/* shared overlay base */
+.ov {
+  position:absolute; top:0; left:0;
+  width:480px; height:420px;
+  display:flex; align-items:center; justify-content:center;
+  background:rgba(8,8,18,0.93);
+  border-radius:4px;
+}
+.ov.off { display:none; }
+
+/* main overlay */
+#mBox { text-align:center; padding:0 40px; width:100%; }
+#mBox h1 { font-size:40px; color:#7b8cff; margin-bottom:18px; letter-spacing:4px; }
+#mBox p  { font-size:14px; color:#666; margin-bottom:34px; line-height:2.2; }
+#mBtn {
+  background:#7b8cff; color:#0a0a14;
+  border:none; border-radius:4px;
+  padding:14px 44px;
+  font-family:'Silkscreen',monospace; font-size:15px;
+  cursor:pointer; transition:background .15s;
+}
+#mBtn:hover { background:#aab4ff; }
+
+/* keys overlay */
+#kBox { width:300px; }
+#kBox h2 { font-size:22px; color:#7b8cff; margin-bottom:24px; letter-spacing:2px; }
+.kr { display:flex; justify-content:space-between; margin-bottom:14px; font-size:13px; }
+.kr .k { color:#aab4ff; }
+.kr .d { color:#666; }
+#kBox small { display:block; font-size:11px; color:#444; margin-top:24px; text-align:center; }
+
+/* pause overlay */
+#pBox { text-align:center; }
+#pBox h2 { font-size:44px; color:#ffd166; letter-spacing:6px; }
+#pBox p  { font-size:13px; color:#555; margin-top:16px; }
+</style>
+</head>
+<body>
+
+<div id="hud">
+  <span>PUNKTE: <span id="elScore">0</span></span>
+  <span>LEVEL: <span id="elLevel">1</span></span>
+  <span>LEBEN: <span id="elLives">&#9829;&#9829;&#9829;</span></span>
+</div>
+
+<div id="canvasWrap">
+  <canvas id="gameCanvas" width="480" height="420"></canvas>
+
+  <div id="mainOv" class="ov">
+    <div id="mBox">
+      <h1 id="mTitle">QUARRY</h1>
+      <p id="mText">Pfeiltasten / A &middot; D zum Bewegen<br>T &rarr; Tastenbelegung &nbsp;&nbsp; H &rarr; Pause</p>
+      <button id="mBtn">START</button>
+    </div>
+  </div>
+
+  <div id="keysOv" class="ov off">
+    <div id="kBox">
+      <h2>TASTENBELEGUNG</h2>
+      <div class="kr"><span class="k">&larr; / A</span><span class="d">Paddle links</span></div>
+      <div class="kr"><span class="k">&rarr; / D</span><span class="d">Paddle rechts</span></div>
+      <div class="kr"><span class="k">H</span><span class="d">Pause an/aus</span></div>
+      <div class="kr"><span class="k">T</span><span class="d">Diese &Uuml;bersicht</span></div>
+      <small>T dr&uuml;cken zum Schlie&szlig;en</small>
+    </div>
+  </div>
+
+  <div id="pauseOv" class="ov off">
+    <div id="pBox">
+      <h2>PAUSE</h2>
+      <p>H dr&uuml;cken zum Weiterspielen</p>
+    </div>
+  </div>
+</div>
+
+<script>
+var canvas     = document.getElementById("gameCanvas");
+var ctx        = canvas.getContext("2d");
+var elScore    = document.getElementById("elScore");
+var elLevel    = document.getElementById("elLevel");
+var elLives    = document.getElementById("elLives");
+var mainOv     = document.getElementById("mainOv");
+var mTitle     = document.getElementById("mTitle");
+var mText      = document.getElementById("mText");
+var mBtn       = document.getElementById("mBtn");
+var keysOv     = document.getElementById("keysOv");
+var pauseOv    = document.getElementById("pauseOv");
+
+var W = 480, H = 420;
+var COLS=10, ROWS=5, BW=42, BH=14, BGAP=3, OX=9, OY=40;
+var ROW_C = ["#ff4e6a","#ff8c42","#ffd166","#06d6a0","#4fc3f7"];
+var ROW_H = ["#ff7b8e","#ffaa72","#ffe199","#5fefca","#a1e3fa"];
+
+var state="start", prevState="playing";
+var score=0, lives=3, level=1;
+var ball={}, paddle={}, bricks=[];
+var keys={};
+
+/* ── Audio ── */
+var AC = new (window.AudioContext || window.webkitAudioContext)();
+function resumeAC(){ if(AC.state==="suspended") AC.resume(); }
+
+function beep(freq,type,dur,vol){
+  var o=AC.createOscillator(), g=AC.createGain();
+  o.connect(g); g.connect(AC.destination);
+  o.type=type; o.frequency.value=freq;
+  g.gain.setValueAtTime(vol, AC.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.0001, AC.currentTime+dur);
+  o.start(); o.stop(AC.currentTime+dur);
+}
+function noise(dur,vol){
+  var buf=AC.createBuffer(1,AC.sampleRate*dur,AC.sampleRate);
+  var d=buf.getChannelData(0);
+  for(var i=0;i<d.length;i++) d[i]=Math.random()*2-1;
+  var s=AC.createBufferSource(), g=AC.createGain();
+  s.buffer=buf; s.connect(g); g.connect(AC.destination);
+  g.gain.setValueAtTime(vol,AC.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.0001,AC.currentTime+dur);
+  s.start(); s.stop(AC.currentTime+dur);
+}
+var SFX={
+  wall:     function(){ beep(300,"sine",    0.06,0.12); },
+  paddle:   function(){ beep(220,"square",  0.08,0.18); },
+  hit:      function(){ beep(440,"square",  0.07,0.15); },
+  brk:      function(){ beep(600,"sawtooth",0.12,0.20); beep(300,"square",0.10,0.10); },
+  die:      function(){ beep(180,"sawtooth",0.30,0.28); noise(0.25,0.08); },
+  gameover: function(){
+    [400,320,240,180].forEach(function(f,i){
+      var o=AC.createOscillator(),g=AC.createGain();
+      o.connect(g); g.connect(AC.destination);
+      o.type="sawtooth"; o.frequency.value=f;
+      var t=AC.currentTime+i*0.18;
+      g.gain.setValueAtTime(0.22,t);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+0.20);
+      o.start(t); o.stop(t+0.20);
+    });
+  },
+  win: function(){
+    [523,659,784,1047].forEach(function(f,i){
+      var o=AC.createOscillator(),g=AC.createGain();
+      o.connect(g); g.connect(AC.destination);
+      o.type="square"; o.frequency.value=f;
+      var t=AC.currentTime+i*0.12;
+      g.gain.setValueAtTime(0.18,t);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+0.15);
+      o.start(t); o.stop(t+0.15);
+    });
+  }
+};
+
+/* ── Overlay helpers ── */
+function showMain(title,text,btn){
+  mTitle.textContent=title;
+  mText.innerHTML=text;
+  mBtn.textContent=btn;
+  mainOv.classList.remove("off");
+}
+function hideMain(){ mainOv.classList.add("off"); }
+
+function updateHUD(){
+  elScore.textContent=score;
+  elLevel.textContent=level;
+  var h=""; for(var i=0;i<lives;i++) h+="\u2665";
+  elLives.textContent=h;
+}
+
+/* ── Game init ── */
+function brickHp(row){
+  if(level===1) return 1;
+  if(level===2) return row<2?2:1;
+  if(level===3) return row<2?3:2;
+  return 3;
+}
+function brickColor(b){
+  if(b.hp===b.maxHp) return ROW_C[b.row%5];
+  if(b.hp===1) return "#cc3344";
+  return "#e07820";
+}
+function brickHL(b){
+  if(b.hp===b.maxHp) return ROW_H[b.row%5];
+  if(b.hp===1) return "#ff6677";
+  return "#ffaa44";
+}
+function ballSpeed(){ return 2.8+(level-1)*0.35; }
+
+function resetBall(){
+  var s=ballSpeed();
+  ball={x:W/2,y:H-80,vx:s,vy:-s,r:7};
+}
+function resetPaddle(){
+  var pw=Math.max(50,80-(level-1)*5);
+  paddle={x:W/2-pw/2,y:H-30,w:pw,h:10,speed:6};
+}
+function buildBricks(){
+  bricks=[];
+  for(var r=0;r<ROWS;r++){
+    for(var c=0;c<COLS;c++){
+      var hp=brickHp(r);
+      bricks.push({x:OX+c*(BW+BGAP),y:OY+r*(BH+BGAP),alive:true,row:r,hp:hp,maxHp:hp,flash:0});
+    }
+  }
+}
+function initGame(full){
+  if(full){ score=0; lives=3; level=1; }
+  resetPaddle(); resetBall(); buildBricks(); updateHUD();
+}
+
+/* ── Button click ── */
+mBtn.addEventListener("click", function(){
+  resumeAC();
+  if(state==="start"||state==="gameover"){
+    hideMain(); initGame(true); state="playing";
+  } else if(state==="levelwin"){
+    hideMain(); level++; resetPaddle(); resetBall(); buildBricks(); updateHUD(); state="playing";
+  } else if(state==="dead"){
+    hideMain(); resetPaddle(); resetBall(); state="playing";
+  }
+});
+
+/* ── Keyboard ── */
+document.addEventListener("keydown", function(e){
+  resumeAC();
+  keys[e.code]=true;
+
+  if(e.key==="t"||e.key==="T"){
+    e.preventDefault();
+    if(state==="keys"){
+      state=prevState;
+      keysOv.classList.add("off");
+    } else if(state==="playing"||state==="paused"){
+      prevState=state; state="keys";
+      keysOv.classList.remove("off");
+    }
+    return;
+  }
+  if(e.key==="h"||e.key==="H"){
+    e.preventDefault();
+    if(state==="playing"){
+      state="paused"; pauseOv.classList.remove("off");
+    } else if(state==="paused"){
+      state="playing"; pauseOv.classList.add("off");
+    }
+  }
+});
+document.addEventListener("keyup",function(e){ keys[e.code]=false; });
+
+/* ── Update ── */
+function update(){
+  if(state!=="playing") return;
+
+  if(keys["ArrowLeft"] ||keys["KeyA"]) paddle.x=Math.max(0,        paddle.x-paddle.speed);
+  if(keys["ArrowRight"]||keys["KeyD"]) paddle.x=Math.min(W-paddle.w,paddle.x+paddle.speed);
+
+  ball.x+=ball.vx; ball.y+=ball.vy;
+
+  if(ball.x-ball.r<0){ ball.x=ball.r; ball.vx=Math.abs(ball.vx); SFX.wall(); }
+  if(ball.x+ball.r>W){ ball.x=W-ball.r; ball.vx=-Math.abs(ball.vx); SFX.wall(); }
+  if(ball.y-ball.r<0){ ball.y=ball.r; ball.vy=Math.abs(ball.vy); SFX.wall(); }
+
+  if(ball.vy>0 &&
+     ball.y+ball.r>paddle.y && ball.y+ball.r<paddle.y+paddle.h+10 &&
+     ball.x>paddle.x-4 && ball.x<paddle.x+paddle.w+4){
+    var rel=(ball.x-(paddle.x+paddle.w/2))/(paddle.w/2);
+    var spd=Math.sqrt(ball.vx*ball.vx+ball.vy*ball.vy);
+    ball.vx=rel*spd*1.1; ball.vy=-Math.abs(ball.vy); ball.y=paddle.y-ball.r;
+    SFX.paddle();
+  }
+
+  if(ball.y-ball.r>H){
+    lives--; updateHUD();
+    if(lives<=0){
+      SFX.gameover(); state="gameover";
+      showMain("GAME OVER","Punkte: "+score+"<br>Level erreicht: "+level,"NEUSTART");
+    } else {
+      SFX.die(); state="dead";
+      showMain("BALL VERLOREN","Noch "+lives+" Leben &uuml;brig","WEITER");
+    }
+    return;
+  }
+
+  for(var i=0;i<bricks.length;i++){
+    var b=bricks[i];
+    if(!b.alive) continue;
+    if(b.flash>0) b.flash--;
+    if(ball.x+ball.r>b.x && ball.x-ball.r<b.x+BW &&
+       ball.y+ball.r>b.y && ball.y-ball.r<b.y+BH){
+      b.hp--; b.flash=6;
+      if(b.hp<=0){ b.alive=false; score+=(ROWS-b.row)*10*level; SFX.brk(); }
+      else { score+=2; SFX.hit(); }
+      var oL=(ball.x+ball.r)-b.x, oR=(b.x+BW)-(ball.x-ball.r);
+      var oT=(ball.y+ball.r)-b.y, oB=(b.y+BH)-(ball.y-ball.r);
+      if(Math.min(oL,oR)<Math.min(oT,oB)) ball.vx*=-1; else ball.vy*=-1;
+      break;
+    }
+  }
+
+  updateHUD();
+
+  var alive=0;
+  for(var j=0;j<bricks.length;j++) if(bricks[j].alive) alive++;
+  if(alive===0){
+    SFX.win(); state="levelwin";
+    showMain("LEVEL "+level+" GESCHAFFT!","Punkte: "+score,"WEITER \u2192");
+  }
+}
+
+/* ── Render ── */
+function drawBrick(b){
+  var fl=b.flash>0&&b.flash%2===0;
+  ctx.fillStyle=fl?"#ffffff":brickColor(b);
+  ctx.beginPath(); ctx.roundRect(b.x,b.y,BW,BH,3); ctx.fill();
+  if(!fl){ ctx.fillStyle=brickHL(b); ctx.fillRect(b.x+3,b.y+2,BW-6,3); }
+  if(b.maxHp>1){
+    for(var i=0;i<b.maxHp;i++){
+      ctx.fillStyle=i<b.hp?"rgba(255,255,255,0.9)":"rgba(0,0,0,0.45)";
+      ctx.beginPath();
+      ctx.arc(b.x+BW/2-(b.maxHp-1)*5+i*10, b.y+BH-4, 2.2, 0, Math.PI*2);
+      ctx.fill();
+    }
+  }
+}
+
+function render(){
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle="rgba(255,255,255,0.012)";
+  for(var i=0;i<H;i+=20) ctx.fillRect(0,i,W,1);
+
+  for(var j=0;j<bricks.length;j++) if(bricks[j].alive) drawBrick(bricks[j]);
+
+  ctx.fillStyle="#7b8cff";
+  ctx.beginPath(); ctx.roundRect(paddle.x,paddle.y,paddle.w,paddle.h,5); ctx.fill();
+  ctx.fillStyle="#aab4ff";
+  ctx.fillRect(paddle.x+6,paddle.y+2,paddle.w-12,3);
+
+  var g=ctx.createRadialGradient(ball.x-2,ball.y-2,1,ball.x,ball.y,ball.r);
+  g.addColorStop(0,"#fff"); g.addColorStop(0.5,"#c8d8ff"); g.addColorStop(1,"#7b8cff");
+  ctx.fillStyle=g;
+  ctx.beginPath(); ctx.arc(ball.x,ball.y,ball.r,0,Math.PI*2); ctx.fill();
+}
+
+function loop(){ update(); render(); requestAnimationFrame(loop); }
+
+initGame(true);
+render();
+loop();
+</script>
+</body>
+</html>

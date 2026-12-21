@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CIPHER</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Teko:wght@300;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:    #080c08;
+    --bg2:   #0c120c;
+    --green: #00ff41;
+    --green2:#00c830;
+    --dim:   #0a2a0a;
+    --dim2:  #1a4a1a;
+    --red:   #ff3020;
+    --gold:  #ffe040;
+    --text:  #80c880;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background: var(--bg);
+    display: flex; align-items: center; justify-content: center;
+    min-height: 100vh; overflow: hidden; user-select: none;
+    font-family: 'Share Tech Mono', monospace;
+  }
+  #wrap { position: relative; }
+  canvas { display: block; }
+
+  /* CSS rain behind canvas */
+  #rain-bg {
+    position: absolute; inset: 0; z-index: 0;
+    overflow: hidden; pointer-events: none;
+  }
+  #rain-canvas { display: block; }
+
+  #game-ui {
+    position: absolute; inset: 0; z-index: 5;
+    display: flex; flex-direction: column;
+    align-items: center; padding-top: 16px;
+    pointer-events: none;
+  }
+  #hud { display: flex; justify-content: space-between; width: 100%; padding: 0 18px; margin-bottom: 12px; }
+  .hud-b {}
+  .hud-lbl { font-size: 7px; letter-spacing: 3px; color: var(--dim2); text-transform: uppercase; margin-bottom: 2px; }
+  .hud-val { font-family: 'Teko', sans-serif; font-size: 28px; font-weight: 600; color: var(--green); line-height: 1; text-shadow: 0 0 10px var(--green2); }
+  .hud-val.gold { color: var(--gold); text-shadow: 0 0 10px rgba(255,224,64,0.4); }
+
+  /* Timer bar */
+  #timer-wrap { width: 100%; padding: 0 18px; margin-bottom: 20px; }
+  #timer-bar { height: 4px; background: var(--dim); border-radius: 2px; overflow: hidden; }
+  #timer-fill { height: 100%; background: var(--green); box-shadow: 0 0 8px var(--green2); transition: background 0.3s; border-radius: 2px; }
+
+  /* Cipher display */
+  #cipher-area {
+    flex: 1; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    width: 100%; padding: 0 20px;
+  }
+  #cipher-label { font-size: 9px; letter-spacing: 4px; color: var(--dim2); text-transform: uppercase; margin-bottom: 14px; }
+  #cipher-word {
+    font-family: 'Teko', sans-serif; font-size: 56px; font-weight: 700;
+    color: var(--green); letter-spacing: 8px; text-align: center;
+    text-shadow: 0 0 20px var(--green2), 0 0 40px rgba(0,200,48,0.2);
+    transition: all 0.1s;
+    min-height: 70px;
+  }
+  #cipher-word.wrong { color: var(--red); text-shadow: 0 0 20px rgba(255,48,32,0.5); animation: shake 0.3s ease; }
+  #cipher-word.correct { color: var(--gold); text-shadow: 0 0 20px rgba(255,224,64,0.5); }
+  @keyframes shake { 0%{transform:translateX(0)} 20%{transform:translateX(-8px)} 40%{transform:translateX(8px)} 60%{transform:translateX(-5px)} 80%{transform:translateX(5px)} 100%{transform:translateX(0)} }
+
+  #static-hint { font-size: 9px; letter-spacing: 4px; color: var(--dim2); margin-top: 8px; text-transform: uppercase; }
+
+  #hint-area { margin-top: 6px; min-height: 18px; }
+  #hint-text { font-size: 11px; letter-spacing: 2px; color: var(--dim2); text-align: center; transition: color 0.2s; }
+  #hint-text.active { color: var(--text); }
+
+  /* Answer buttons */
+  #answers {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 10px; width: 100%; padding: 0 18px;
+    margin-bottom: 20px;
+    pointer-events: all;
+  }
+  .ans-btn {
+    font-family: 'Teko', sans-serif; font-size: 18px; font-weight: 600;
+    letter-spacing: 1px; padding: 12px 8px;
+    background: rgba(0,255,65,0.04);
+    border: 1px solid rgba(0,255,65,0.15);
+    color: var(--text); cursor: pointer;
+    transition: all 0.12s; text-align: center;
+    position: relative; overflow: hidden;
+    text-transform: uppercase;
+    word-break: break-word; line-height: 1.2;
+  }
+  .ans-btn:hover { background: rgba(0,255,65,0.10); border-color: var(--green2); color: var(--green); }
+  .ans-btn.correct-flash { background: rgba(0,255,65,0.25); border-color: var(--green); color: var(--green); box-shadow: 0 0 16px rgba(0,255,65,0.3); }
+  .ans-btn.wrong-flash { background: rgba(255,48,32,0.15); border-color: var(--red); color: var(--red); }
+
+  /* OVERLAY */
+  #overlay {
+    position: absolute; inset: 0; z-index: 20;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    background: rgba(8,12,8,0.96);
+    pointer-events: all; cursor: default;
+  }
+  #overlay.hidden { display: none; }
+  .ov-title {
+    font-family: 'Teko', sans-serif; font-weight: 700;
+    font-size: 100px; color: var(--green);
+    letter-spacing: 12px; line-height: 1;
+    text-shadow: 0 0 40px var(--green2), 0 0 80px rgba(0,200,48,0.2);
+    margin-bottom: 4px;
+  }
+  .ov-sub { font-size: 9px; letter-spacing: 6px; color: var(--dim2); margin-bottom: 48px; text-transform: uppercase; }
+  .ov-scores { display: flex; gap: 60px; margin-bottom: 42px; }
+  .ov-stat { text-align: center; }
+  .ov-stat-lbl { font-size: 7px; letter-spacing: 4px; color: var(--dim2); text-transform: uppercase; margin-bottom: 6px; }
+  .ov-stat-val { font-family: 'Teko', sans-serif; font-weight: 700; font-size: 52px; color: var(--green); line-height: 1; }
+  .ov-stat-val.gold { color: var(--gold); }
+  .ov-gameover { font-size: 9px; letter-spacing: 6px; color: var(--red); margin-bottom: 28px; text-transform: uppercase; }
+  .ov-btn {
+    font-family: 'Teko', sans-serif; font-weight: 700; font-size: 22px;
+    letter-spacing: 6px; padding: 13px 50px;
+    background: transparent; border: 1px solid var(--green2);
+    color: var(--green); cursor: pointer; transition: all 0.15s;
+    margin-bottom: 14px; text-transform: uppercase;
+  }
+  .ov-btn:hover { background: rgba(0,255,65,0.1); box-shadow: 0 0 20px rgba(0,200,48,0.3); }
+  .ov-hint { font-size: 8px; letter-spacing: 3px; color: var(--dim2); text-transform: uppercase; }
+  .nb { font-size: 8px; letter-spacing: 4px; color: var(--gold); margin-top: 5px; animation: nb 0.7s ease infinite alternate; }
+  @keyframes nb { from{opacity:0.3} to{opacity:1} }
+
+  #pause-screen {
+    display: none; position: absolute; inset: 0; z-index: 20;
+    background: rgba(8,12,8,0.90); backdrop-filter: blur(4px);
+    align-items: center; justify-content: center; flex-direction: column; gap: 10px;
+    cursor: default;
+  }
+  #pause-screen.show { display: flex; }
+  .pause-title { font-family: 'Teko', sans-serif; font-weight: 700; font-size: 64px; color: var(--green); letter-spacing: 8px; }
+  .pause-sub { font-size: 9px; letter-spacing: 5px; color: var(--dim2); text-transform: uppercase; }
+
+  #keys-screen {
+    display: none; position: absolute; inset: 0; z-index: 20;
+    background: rgba(8,12,8,0.94); backdrop-filter: blur(4px);
+    align-items: center; justify-content: center; flex-direction: column;
+    cursor: default;
+  }
+  #keys-screen.show { display: flex; }
+  .keys-title { font-family: 'Teko', sans-serif; font-weight: 700; font-size: 32px; color: var(--green); letter-spacing: 8px; margin-bottom: 26px; }
+  .key-row { display: flex; align-items: center; gap: 18px; margin-bottom: 12px; width: 300px; }
+  .key-badge { font-size: 10px; color: var(--bg); background: var(--green); padding: 4px 12px; min-width: 80px; text-align: center; letter-spacing: 2px; flex-shrink: 0; }
+  .key-desc { font-size: 11px; letter-spacing: 2px; color: var(--dim2); }
+  .keys-close { font-size: 8px; letter-spacing: 3px; color: var(--dim2); margin-top: 20px; text-transform: uppercase; }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <!-- Matrix rain background -->
+  <canvas id="rain-canvas"></canvas>
+
+  <div id="game-ui">
+    <div id="hud">
+      <div class="hud-b">
+        <div class="hud-lbl">Score</div>
+        <div class="hud-val" id="h-score">0</div>
+      </div>
+      <div class="hud-b" style="text-align:center">
+        <div class="hud-lbl">Level</div>
+        <div class="hud-val" id="h-level">1</div>
+      </div>
+      <div class="hud-b" style="text-align:right">
+        <div class="hud-lbl">Rekord</div>
+        <div class="hud-val gold" id="h-best">0</div>
+      </div>
+    </div>
+
+    <div id="timer-wrap">
+      <div id="timer-bar"><div id="timer-fill" style="width:100%"></div></div>
+    </div>
+
+    <div id="cipher-area">
+      <div id="cipher-label">// ENTSCHLÜSSLE //</div>
+      <div id="cipher-word">????</div>
+      <div id="static-hint">↩ rückwärts lesen</div>
+      <div id="hint-area"><div id="hint-text"></div></div>
+    </div>
+
+    <div id="answers">
+      <button class="ans-btn" id="btn0" onclick="answer(0)"></button>
+      <button class="ans-btn" id="btn1" onclick="answer(1)"></button>
+      <button class="ans-btn" id="btn2" onclick="answer(2)"></button>
+      <button class="ans-btn" id="btn3" onclick="answer(3)"></button>
+    </div>
+  </div>
+
+  <div id="pause-screen">
+    <div class="pause-title">PAUSE</div>
+    <div class="pause-sub">// h — weiter //</div>
+  </div>
+  <div id="keys-screen">
+    <div class="keys-title">CIPHER</div>
+    <div class="key-row"><div class="key-badge">1 2 3 4</div><div class="key-desc">Antwort wählen</div></div>
+    <div class="key-row"><div class="key-badge">H</div><div class="key-desc">Pause / Weiter</div></div>
+    <div class="key-row"><div class="key-badge">T</div><div class="key-desc">Tastenbelegung</div></div>
+    <div class="keys-close">// t drücken um zu schliessen //</div>
+  </div>
+  <div id="overlay">
+    <div class="ov-title">CIPHER</div>
+    <div class="ov-sub">// decode · crack · survive //</div>
+    <div class="ov-scores" id="ov-scores" style="display:none">
+      <div class="ov-stat"><div class="ov-stat-lbl">Score</div><div class="ov-stat-val" id="ov-score">0</div></div>
+      <div class="ov-stat"><div class="ov-stat-lbl">Rekord</div><div class="ov-stat-val gold" id="ov-best-val">0</div><div class="nb" id="ov-nb" style="display:none">✦ Neuer Rekord ✦</div></div>
+    </div>
+    <div class="ov-gameover" id="ov-gameover" style="display:none">— Entschlüsselung fehlgeschlagen —</div>
+    <button class="ov-btn" onclick="startGame()">ZUGANG ANFORDERN</button>
+    <div class="ov-hint">Entschlüssle das Wort · wähle die richtige Bedeutung</div>
+  </div>
+</div>
+
+<script>
+// ── CANVAS SETUP ───────────────────────────────────────────────────────────
+const W = Math.max(300, Math.min(window.innerWidth, 420));
+const H = Math.max(500, Math.min(window.innerHeight - 10, 680));
+const rainCanvas = document.getElementById('rain-canvas');
+rainCanvas.width = W; rainCanvas.height = H;
+document.getElementById('wrap').style.width = W + 'px';
+document.getElementById('wrap').style.height = H + 'px';
+
+// ── MATRIX RAIN ────────────────────────────────────────────────────────────
+const rCtx = rainCanvas.getContext('2d');
+const COLS_RAIN = Math.floor(W / 14);
+const drops = Array.from({length: COLS_RAIN}, () => Math.random() * -H/14);
+const RAIN_CHARS = 'アイウエオカキクケコサシスセソタチツテトナニヌネノ0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ#@$%&*';
+
+function drawRain() {
+  rCtx.fillStyle = 'rgba(8,12,8,0.05)';
+  rCtx.fillRect(0, 0, W, H);
+  rCtx.font = '12px Share Tech Mono';
+  drops.forEach((y, i) => {
+    const ch = RAIN_CHARS[Math.floor(Math.random() * RAIN_CHARS.length)];
+    const alpha = Math.random() < 0.1 ? 1 : 0.3;
+    rCtx.fillStyle = `rgba(0,200,48,${alpha})`;
+    rCtx.fillText(ch, i * 14 + 2, y * 14);
+    if (y * 14 > H && Math.random() > 0.975) drops[i] = 0;
+    drops[i] += 0.5;
+  });
+}
+
+setInterval(drawRain, 60);
+
+// ── AUDIO ──────────────────────────────────────────────────────────────────
+let AC=null;
+function ac(){if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();return AC;}
+function beep(f,f2,d,v,type='sine',delay=0){
+  try{const a=ac(),t=a.currentTime+delay,o=a.createOscillator(),g=a.createGain();
+  o.connect(g);g.connect(a.destination);o.type=type;
+  o.frequency.setValueAtTime(f,t);if(f2)o.frequency.linearRampToValueAtTime(f2,t+d);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+0.004);g.gain.linearRampToValueAtTime(0,t+d);
+  o.start(t);o.stop(t+d+0.02);}catch(e){}
+}
+const SFX = {
+  correct(){ beep(660,880,0.1,0.12,'triangle'); beep(880,1100,0.08,0.09,'triangle',0.08); },
+  wrong()  { beep(200,120,0.2,0.14,'sawtooth'); },
+  tick()   { beep(400,380,0.04,0.05,'sine'); },
+  level()  { [440,554,660,880].forEach((f,i)=>beep(f,f*1.1,0.1,0.12,'triangle',i*0.07)); },
+  die()    { beep(250,80,0.5,0.16,'sawtooth'); },
+};
+
+// ── CIPHER SYSTEM ──────────────────────────────────────────────────────────
+// Caesar cipher levels: shift increases each level
+// Also: ROT13, keyboard shift, reverse, Morse hint
+
+const WORD_POOL = [
+  ['HAUS','Gebäude zum Wohnen'],
+  ['BAUM','Pflanze mit Stamm'],
+  ['LICHT','Helligkeit'],
+  ['WASSER','Flüssigkeit zum Trinken'],
+  ['FEUER','Flamme und Wärme'],
+  ['STEIN','Hartes Mineral'],
+  ['WIND','Bewegte Luft'],
+  ['NACHT','Zeit der Dunkelheit'],
+  ['STERN','Leuchtkörper am Himmel'],
+  ['WOLKE','Wasserdampf in der Luft'],
+  ['MESSER','Schneidewerkzeug'],
+  ['SPIEGEL','Reflektierende Fläche'],
+  ['ANKER','Schiffsbremse'],
+  ['TURM','Hohes Bauwerk'],
+  ['NEBEL','Dichter Dunst'],
+  ['STURM','Starker Wind'],
+  ['KETTE','Verbundene Glieder'],
+  ['MAUER','Schützende Wand'],
+  ['FLUSS','Fließendes Gewässer'],
+  ['BERG','Erhebung im Gelände'],
+  ['TAL','Vertiefung zwischen Bergen'],
+  ['SEE','Stehendes Gewässer'],
+  ['INSEL','Land umgeben von Wasser'],
+  ['WALD','Großes Baumgebiet'],
+  ['WIESE','Grüne Grasfläche'],
+  ['SAND','Feines Gestein am Strand'],
+  ['EIS','Gefrorenes Wasser'],
+  ['SCHNEE','Weißer Niederschlag'],
+  ['REGEN','Wassertropfen vom Himmel'],
+  ['BLITZ','Elektrischer Lichtblitz'],
+  ['DONNER','Lärm nach dem Blitz'],
+  ['SONNE','Unser Zentralstern'],
+  ['MOND','Trabant der Erde'],
+  ['BREMSE','Verlangsamungsvorrichtung'],
+  ['HELM','Schutz für den Kopf'],
+  ['SCHILD','Schutzvorrichtung'],
+  ['SCHWERT','Klingenwaffe'],
+  ['FACKEL','Tragbares Feuer'],
+  ['KERZE','Wachslichtquelle'],
+  ['FENSTER','Öffnung in der Wand'],
+  ['TREPPE','Stufen zum Aufstieg'],
+  ['KELLER','Unterirdischer Raum'],
+  ['DACH','Obere Abdeckung eines Hauses'],
+  ['GARTEN','Bepflanzter Außenbereich'],
+  ['ZAUN','Begrenzung eines Geländes'],
+  ['TOR','Großes Eingangstor'],
+  ['BRUNNEN','Wasserquelle im Boden'],
+  ['MARKT','Ort des Handels'],
+  ['ADLER','Großer Greifvogel'],
+  ['WOLF','Wildtier aus der Hundefamilie'],
+  ['FUCHS','Listiges Wildtier'],
+  ['RABE','Schwarzer Vogel'],
+  ['SCHLANGE','Reptil ohne Beine'],
+  ['SPINNE','Achtbeiniges Tier'],
+  ['DRACHEN','Mythisches Feuertier'],
+  ['HELD','Mutiger Kämpfer'],
+  ['MASKE','Gesichtsverkleidung'],
+  ['KARTE','Navigationshilfe'],
+  ['KOMPASS','Richtungsanzeiger'],
+  ['SCHATZ','Verborgener Reichtum'],
+  ['RÄTSEL','Geistiges Problem'],
+  ['SCHLÜSSEL','Öffner eines Schlosses'],
+  ['BROT','Gebackene Speise'],
+  ['MILCH','Weißes Getränk'],
+  ['APFEL','Rote oder grüne Frucht'],
+  ['TISCH','Möbel zum Essen'],
+  ['STUHL','Möbel zum Sitzen'],
+  ['BETT','Möbel zum Schlafen'],
+  ['TÜTE','Behälter aus Papier'],
+  ['TASCHE','Behälter zum Tragen'],
+  ['BUCH','Gedrucktes Werk'],
+  ['BRIEF','Geschriebene Nachricht'],
+  ['BRILLE','Sehhilfe'],
+  ['UHRZEIT','Zeitanzeige'],
+  ['HUND','Treues Haustier'],
+  ['KATZE','Unabhängiges Haustier'],
+  ['PFERD','Reitbares Tier'],
+  ['KUH','Nutztier auf dem Bauernhof'],
+  ['SCHAF','Wolltragendes Tier'],
+  ['HUHN','Federvieh'],
+  ['FISCH','Schwimmendes Tier'],
+  ['VOGEL','Gefiertes Flugtier'],
+  ['BLUME','Buntes Gewächs'],
+  ['GRAS','Grüner Bodenbelag'],
+  ['PILZ','Gewächs im Wald'],
+  ['WURZEL','Unterirdischer Pflanzenteil'],
+  ['RINDE','Baumhaut'],
+  ['BLATT','Grüner Pflanzenteil'],
+  ['SCHULE','Ort des Lernens'],
+  ['LEHRER','Person die unterrichtet'],
+  ['KÜCHE','Raum zum Kochen'],
+  ['BAD','Raum zum Waschen'],
+  ['BRÜCKE','Verbindungsbauwerk'],
+  ['STRASSE','Fahrbahn für Autos'],
+  ['DORF','Kleiner Ort'],
+  ['BURG','Mittelalterliche Festung'],
+  ['KIRCHE','Religiöses Gebäude'],
+  ['TURM','Hohes Gebäude'],
+  ['KAMIN','Feuerstelle im Haus'],
+  ['KERKER','Unterirdisches Gefängnis'],
+  ['WACHE','Bewaffneter Wächter'],
+  ['HAMMER','Schlagwerkzeug'],
+  ['NAGEL','Metallspitze zum Befestigen'],
+];
+
+// Cipher methods per level band
+function caesarShift(word, n) {
+  return word.split('').map(c => {
+    const code = c.charCodeAt(0);
+    if (code >= 65 && code <= 90) return String.fromCharCode((code-65+n)%26+65);
+    return c;
+  }).join('');
+}
+
+function reverseWord(word) { return word.split('').reverse().join(''); }
+
+function morseify(word) {
+  const M={'A':'.-','B':'-...','C':'-.-.','D':'-..','E':'.','F':'..-.','G':'--.','H':'....','I':'..','J':'.---','K':'-.-','L':'.-..','M':'--','N':'-.','O':'---','P':'.--.','Q':'--.-','R':'.-.','S':'...','T':'-','U':'..-','V':'...-','W':'.--','X':'-..-','Y':'-.--','Z':'--..'};
+  return word.split('').map(c=>M[c]||'?').join(' ');
+}
+
+function keyboardShift(word) {
+  const K = {'Q':'W','W':'E','E':'R','R':'T','T':'Y','Y':'U','U':'I','I':'O','O':'P','P':'Q','A':'S','S':'D','D':'F','F':'G','G':'H','H':'J','J':'K','K':'L','L':'A','Z':'X','X':'C','C':'V','V':'B','B':'N','N':'M','M':'Z'};
+  return word.split('').map(c=>K[c]||c).join('');
+}
+
+function getLevelCipher(lvl) {
+  return {name:'RÜCKWÄRTS', fn:reverseWord, hint:'Lese das Wort rückwärts'};
+}
+
+// ── GAME STATE ─────────────────────────────────────────────────────────────
+let state='menu', paused=false, keysOpen=false;
+let score=0, level=1, best=parseInt(localStorage.getItem('cipher_best')||'0');
+let frameN=0;
+let timeLeft=0, maxTime=0;
+let currentWord='', currentMeaning='', encryptedWord='';
+let answers=[], correctIdx=0;
+let animTimer=0, hintShown=false, hintTimer=0;
+let correctStreak=0;
+let wrongFlashIdx=-1, wrongFlashTimer=0;
+let usedWords=new Set(); // track used words to avoid repeats
+
+function getTimeLimit(lvl) { return Math.max(6, 14 - lvl * 0.6); } // seconds
+
+function resetGame(){
+  score=0; level=1; frameN=0; correctStreak=0;
+  wrongFlashIdx=-1; wrongFlashTimer=0; usedWords=new Set();
+  document.getElementById('h-score').textContent='0';
+  document.getElementById('h-level').textContent='1';
+}
+
+function startGame(){
+  resetGame();
+  state='playing'; paused=false; keysOpen=false;
+  document.getElementById('overlay').classList.add('hidden');
+  document.getElementById('pause-screen').classList.remove('show');
+  document.getElementById('keys-screen').classList.remove('show');
+  nextQuestion();
+}
+
+function nextQuestion(){
+  animTimer=0; hintShown=false; hintTimer=0;
+  document.getElementById('hint-text').textContent='';
+  document.getElementById('hint-text').classList.remove('active');
+
+  // Pick unused word (reset if all used)
+  if(usedWords.size>=WORD_POOL.length) usedWords=new Set();
+  const available=WORD_POOL.filter(([w])=>!usedWords.has(w));
+  const pool=shuffle([...available]);
+  const [word, meaning] = pool[0];
+  usedWords.add(word);
+  currentWord=word; currentMeaning=meaning;
+
+  // Encrypt
+  const cipher=getLevelCipher(level);
+  encryptedWord=cipher.fn(word);
+
+  // Build answer choices
+  const wrongMeanings=pool.slice(1,4).map(([,m])=>m);
+  answers=shuffle([meaning,...wrongMeanings]);
+  correctIdx=answers.indexOf(meaning);
+
+  // Render encrypted word with scan animation
+  document.getElementById('cipher-label').textContent='// '+cipher.name+' //';
+  startScanAnimation(encryptedWord);
+
+  // Set answers
+  for(let i=0;i<4;i++){
+    const btn=document.getElementById('btn'+i);
+    btn.textContent=answers[i];
+    btn.className='ans-btn';
+    btn.disabled=false;
+  }
+
+  // Timer
+  const t=getTimeLimit(level);
+  maxTime=t; timeLeft=t;
+  startTimer();
+}
+
+let timerInterval=null;
+function startTimer(){
+  clearInterval(timerInterval);
+  timerInterval=setInterval(()=>{
+    if(state!=='playing'||paused) return;
+    timeLeft-=0.05;
+    const pct=Math.max(0,timeLeft/maxTime);
+    const fill=document.getElementById('timer-fill');
+    fill.style.width=(pct*100)+'%';
+    fill.style.background=pct<0.25?'#ff3020':pct<0.5?'#ff9020':'#00ff41';
+    fill.style.boxShadow=`0 0 8px ${pct<0.25?'#ff3020':pct<0.5?'#ff9020':'#00c830'}`;
+    if(pct<=0.3&&Math.random()<0.08) SFX.tick();
+    if(timeLeft<=0){ clearInterval(timerInterval); timeout(); }
+  },50);
+}
+
+let scanInterval=null;
+function startScanAnimation(finalWord){
+  const el=document.getElementById('cipher-word');
+  el.className='';
+  let frame=0;
+  const total=18;
+  clearInterval(scanInterval);
+  scanInterval=setInterval(()=>{
+    frame++;
+    const revealed=Math.floor((frame/total)*finalWord.length);
+    const scanned=finalWord.slice(0,revealed);
+    const noise=finalWord.slice(revealed).split('').map(()=>RAIN_CHARS[Math.floor(Math.random()*36)]).join('');
+    el.textContent=scanned+noise;
+    if(frame>=total){ el.textContent=finalWord; clearInterval(scanInterval); }
+  },40);
+}
+
+function answer(idx){
+  if(state!=='playing'||paused) return;
+  clearInterval(timerInterval);
+  clearInterval(scanInterval);
+
+  const isCorrect=idx===correctIdx;
+  const btn=document.getElementById('btn'+idx);
+  if(isCorrect){
+    btn.classList.add('correct-flash');
+    document.getElementById('cipher-word').className='correct';
+    document.getElementById('cipher-word').textContent=currentWord;
+    SFX.correct();
+    correctStreak++;
+    const bonus=Math.floor(timeLeft*10)+correctStreak*5;
+    score+=bonus;
+    document.getElementById('h-score').textContent=score;
+    if(score>best){best=score;localStorage.setItem('cipher_best',best);document.getElementById('h-best').textContent=best;}
+
+    // Level up every 5 correct
+    if(correctStreak>0&&correctStreak%5===0){
+      level++;
+      document.getElementById('h-level').textContent=level;
+      SFX.level();
+    }
+    setTimeout(()=>nextQuestion(),700);
+  } else {
+    btn.classList.add('wrong-flash');
+    document.getElementById('btn'+correctIdx).classList.add('correct-flash');
+    document.getElementById('cipher-word').className='wrong';
+    SFX.wrong();
+    correctStreak=0;
+    setTimeout(()=>die(),900);
+  }
+
+  // Disable all
+  for(let i=0;i<4;i++) document.getElementById('btn'+i).disabled=true;
+}
+
+function timeout(){
+  SFX.wrong();
+  document.getElementById('cipher-word').className='wrong';
+  document.getElementById('btn'+correctIdx).classList.add('correct-flash');
+  for(let i=0;i<4;i++) document.getElementById('btn'+i).disabled=true;
+  correctStreak=0;
+  setTimeout(()=>die(),900);
+}
+
+function die(){
+  clearInterval(timerInterval); clearInterval(scanInterval);
+  state='dead'; SFX.die();
+  document.getElementById('overlay').classList.remove('hidden');
+  document.getElementById('ov-gameover').style.display='block';
+  document.getElementById('ov-scores').style.display='flex';
+  document.getElementById('ov-score').textContent=score;
+  document.getElementById('ov-best-val').textContent=best;
+  document.getElementById('ov-nb').style.display=score>=best&&score>0?'block':'none';
+  document.querySelector('.ov-btn').textContent='NOCHMAL';
+}
+
+function shuffle(arr){ return arr.sort(()=>Math.random()-0.5); }
+
+// ── INPUT ──────────────────────────────────────────────────────────────────
+document.addEventListener('keydown',e=>{
+  if(e.key==='h'||e.key==='H'){if(!keysOpen)togglePause();}
+  if(e.key==='t'||e.key==='T') toggleKeys();
+  if(e.key==='Enter'&&state==='dead') startGame();
+  if(state==='playing'&&!paused){
+    if(e.key==='1') answer(0);
+    if(e.key==='2') answer(1);
+    if(e.key==='3') answer(2);
+    if(e.key==='4') answer(3);
+  }
+});
+
+function togglePause(){
+  if(state!=='playing'&&state!=='paused') return;
+  paused=!paused;
+  document.getElementById('pause-screen').classList.toggle('show',paused);
+  if(paused) clearInterval(timerInterval); else startTimer();
+  beep(paused?300:500,paused?200:700,0.1,0.1,'sine');
+}
+function toggleKeys(){
+  keysOpen=!keysOpen;
+  document.getElementById('keys-screen').classList.toggle('show',keysOpen);
+  if(state==='playing'||state==='paused'){paused=keysOpen;document.getElementById('pause-screen').classList.remove('show');if(!keysOpen)startTimer();}
+  beep(keysOpen?660:440,keysOpen?880:330,0.08,0.09,'triangle');
+}
+
+// Init
+document.getElementById('h-best').textContent=best;
+</script>
+</body>
+</html>

@@ -1,9 +1,105 @@
 [
  {
+  "id": "zu-zweit/ambossgrund",
+  "title": "Ambossgrund",
+  "category": "Zu zweit",
+  "path": "games/zu-zweit/ambossgrund.html",
+  "mp": true
+ },
+ {
+  "id": "gegen-den-Bot/ambossgrund",
+  "title": "Ambossgrund Solo",
+  "category": "Gegen den Bot",
+  "path": "games/gegen-den-Bot/ambossgrund.html"
+ },
+ {
+  "id": "arcade/apple-worm",
+  "title": "Apple Worm",
+  "category": "Arcade",
+  "path": "games/arcade/apple-worm.html"
+ },
+ {
+  "id": "arcade/ball-catcher",
+  "title": "Ball Catcher",
+  "category": "Arcade",
+  "path": "games/arcade/ball-catcher.html"
+ },
+ {
+  "id": "zu-zweit/bibergraben",
+  "title": "Bibergraben",
+  "category": "Zu zweit",
+  "path": "games/zu-zweit/bibergraben.html",
+  "mp": true
+ },
+ {
+  "id": "gegen-den-Bot/bibergraben",
+  "title": "Bibergraben Solo",
+  "category": "Gegen den Bot",
+  "path": "games/gegen-den-Bot/bibergraben.html"
+ },
+ {
+  "id": "horror/blutbasar",
+  "title": "Blutbasar",
+  "category": "Horror",
+  "path": "games/horror/blutbasar.html"
+ },
+ {
+  "id": "zu-viert/brandungsritt",
+  "title": "Brandungsritt",
+  "category": "Zu viert",
+  "path": "games/zu-viert/brandungsritt.html",
+  "mp": true
+ },
+ {
+  "id": "arcade/bubble-pop",
+  "title": "Bubble Pop",
+  "category": "Arcade",
+  "path": "games/arcade/bubble-pop.html"
+ },
+ {
+  "id": "puzzle/cipher",
+  "title": "CIPHER",
+  "category": "Puzzle",
+  "path": "games/puzzle/cipher.html"
+ },
+ {
   "id": "geschick/climbup",
   "title": "ClimbUP",
   "category": "Geschick",
   "path": "games/geschick/climbup.html"
+ },
+ {
+  "id": "zu-viert/dachgebot",
+  "title": "Dachgebot",
+  "category": "Zu viert",
+  "path": "games/zu-viert/dachgebot.html",
+  "mp": true
+ },
+ {
+  "id": "zu-zweit/dachsbau",
+  "title": "Dachsbau",
+  "category": "Zu zweit",
+  "path": "games/zu-zweit/dachsbau.html",
+  "mp": true
+ },
+ {
+  "id": "gegen-den-Bot/dachsbau",
+  "title": "Dachsbau Solo",
+  "category": "Gegen den Bot",
+  "path": "games/gegen-den-Bot/dachsbau.html"
+ },
+ {
+  "id": "zu-viert/dinohupf",
+  "title": "Dinohupf",
+  "category": "Zu viert",
+  "path": "games/zu-viert/dinohupf.html",
+  "mp": true
+ },
+ {
+  "id": "arcade/rocket-drift",
+  "title": "DRIFT",
+  "category": "Arcade",
+  "path": "games/arcade/rocket-drift.html"
  },
  {
   "id": "action/dummy-massaker",
@@ -12,10 +108,66 @@
   "path": "games/action/dummy-massaker.html"
  },
  {
+  "id": "puzzle/echo",
+  "title": "ECHO",
+  "category": "Puzzle",
+  "path": "games/puzzle/echo.html"
+ },
+ {
   "id": "rennen/eis-racer",
   "title": "Eis-Racer",
   "category": "Rennen",
   "path": "games/rennen/eis-racer.html"
+ },
+ {
+  "id": "zu-zweit/eisenbrut",
+  "title": "Eisenbrut",
+  "category": "Zu zweit",
+  "path": "games/zu-zweit/eisenbrut.html",
+  "mp": true
+ },
+ {
+  "id": "arcade/erlkoenig",
+  "title": "Erlkönig",
+  "category": "Arcade",
+  "path": "games/arcade/erlkoenig.html"
+ },
+ {
+  "id": "geschick/erntetakt",
+  "title": "Erntetakt",
+  "category": "Geschick",
+  "path": "games/geschick/erntetakt.html"
+ },
+ {
+  "id": "geschick/fabelfutter",
+  "title": "Fabelfutter",
+  "category": "Geschick",
+  "path": "games/geschick/fabelfutter.html"
+ },
+ {
+  "id": "zu-zweit/faltfeld",
+  "title": "Faltfeld",
+  "category": "Zu zweit",
+  "path": "games/zu-zweit/faltfeld.html",
+  "mp": true
+ },
+ {
+  "id": "gegen-den-Bot/faltfeld",
+  "title": "Faltfeld Solo",
+  "category": "Gegen den Bot",
+  "path": "games/gegen-den-Bot/faltfeld.html"
+ },
+ {
+  "id": "geschick/farbflut",
+  "title": "Farbflut",
+  "category": "Geschick",
+  "path": "games/geschick/farbflut.html"
+ },
+ {
+  "id": "horror/flimmerflure",
+  "title": "Flimmerflure",
+  "category": "Horror",
+  "path": "games/horror/flimmerflure.html"
  },
  {
   "id": "simulation/fly-a-plane",
@@ -24,10 +176,218 @@
   "path": "games/simulation/fly-a-plane/index.html"
  },
  {
+  "id": "puzzle/fold",
+  "title": "FOLD",
+  "category": "Puzzle",
+  "path": "games/puzzle/fold.html"
+ },
+ {
+  "id": "zu-viert/folianten",
+  "title": "Folianten",
+  "category": "Zu viert",
+  "path": "games/zu-viert/folianten.html",
+  "mp": true
+ },
+ {
+  "id": "simulation/fraktal-boerse",
+  "title": "FRAKTAL",
+  "category": "Simulation",
+  "path": "games/simulation/fraktal-boerse.html"
+ },
+ {
+  "id": "arcade/funkenbrecher",
+  "title": "Funkenbrecher",
+  "category": "Arcade",
+  "path": "games/arcade/funkenbrecher.html"
+ },
+ {
+  "id": "zu-dritt/garbenturm",
+  "title": "Garbenturm",
+  "category": "Zu dritt",
+  "path": "games/zu-dritt/garbenturm.html",
+  "mp": true
+ },
+ {
+  "id": "zu-dritt/gezeitenblatt",
+  "title": "Gezeitenblatt",
+  "category": "Zu dritt",
+  "path": "games/zu-dritt/gezeitenblatt.html",
+  "mp": true
+ },
+ {
+  "id": "zu-viert/gezeitenblatt",
+  "title": "Gezeitenblatt",
+  "category": "Zu viert",
+  "path": "games/zu-viert/gezeitenblatt.html",
+  "mp": true
+ },
+ {
+  "id": "zu-zweit/gezeitenblatt",
+  "title": "Gezeitenblatt",
+  "category": "Zu zweit",
+  "path": "games/zu-zweit/gezeitenblatt.html",
+  "mp": true
+ },
+ {
+  "id": "gegen-den-Bot/gezeitenblatt",
+  "title": "Gezeitenblatt Solo",
+  "category": "Gegen den Bot",
+  "path": "games/gegen-den-Bot/gezeitenblatt.html"
+ },
+ {
+  "id": "abenteuer/gipfelruf",
+  "title": "Gipfelruf",
+  "category": "Abenteuer",
+  "path": "games/abenteuer/gipfelruf.html"
+ },
+ {
+  "id": "zu-dritt/glasgarten",
+  "title": "Glasgarten",
+  "category": "Zu dritt",
+  "path": "games/zu-dritt/glasgarten.html",
+  "mp": true
+ },
+ {
+  "id": "zu-zweit/hafenkran",
+  "title": "Hafenkran",
+  "category": "Zu zweit",
+  "path": "games/zu-zweit/hafenkran.html",
+  "mp": true
+ },
+ {
+  "id": "gegen-den-Bot/hafenkran",
+  "title": "Hafenkran Solo",
+  "category": "Gegen den Bot",
+  "path": "games/gegen-den-Bot/hafenkran.html"
+ },
+ {
+  "id": "zu-dritt/heuhatz",
+  "title": "Heuhatz",
+  "category": "Zu dritt",
+  "path": "games/zu-dritt/heuhatz.html",
+  "mp": true
+ },
+ {
   "id": "horror/hollow-toll",
   "title": "Hollow Toll",
   "category": "Horror",
   "path": "games/horror/hollow-toll.html"
+ },
+ {
+  "id": "gegen-den-Bot/huetchenjagd",
+  "title": "Hütchenjagd Solo",
+  "category": "Gegen den Bot",
+  "path": "games/gegen-den-Bot/huetchenjagd.html"
+ },
+ {
+  "id": "zu-dritt/huetchenjagd",
+  "title": "Hütchenjagd zu dritt",
+  "category": "Zu dritt",
+  "path": "games/zu-dritt/huetchenjagd.html",
+  "mp": true
+ },
+ {
+  "id": "zu-viert/huetchenjagd",
+  "title": "Hütchenjagd zu viert",
+  "category": "Zu viert",
+  "path": "games/zu-viert/huetchenjagd.html",
+  "mp": true
+ },
+ {
+  "id": "zu-zweit/huetchenjagd",
+  "title": "Hütchenjagd zu zweit",
+  "category": "Zu zweit",
+  "path": "games/zu-zweit/huetchenjagd.html",
+  "mp": true
+ },
+ {
+  "id": "zu-viert/kadaverkante",
+  "title": "Kadaverkante",
+  "category": "Zu viert",
+  "path": "games/zu-viert/kadaverkante.html",
+  "mp": true
+ },
+ {
+  "id": "zu-zweit/kaminkehrer",
+  "title": "Kaminkehrer",
+  "category": "Zu zweit",
+  "path": "games/zu-zweit/kaminkehrer.html",
+  "mp": true
+ },
+ {
+  "id": "gegen-den-Bot/kaminkehrer",
+  "title": "Kaminkehrer Solo",
+  "category": "Gegen den Bot",
+  "path": "games/gegen-den-Bot/kaminkehrer.html"
+ },
+ {
+  "id": "arcade/kernschutz",
+  "title": "Kernschutz",
+  "category": "Arcade",
+  "path": "games/arcade/kernschutz.html"
+ },
+ {
+  "id": "arcade/kernschutz-2",
+  "title": "Kernschutz 2",
+  "category": "Arcade",
+  "path": "games/arcade/kernschutz-2.html"
+ },
+ {
+  "id": "simulation/kometenkurier",
+  "title": "Kometenkurier",
+  "category": "Simulation",
+  "path": "games/simulation/kometenkurier.html"
+ },
+ {
+  "id": "strategie/kronenfeste",
+  "title": "Kronenfeste",
+  "category": "Strategie",
+  "path": "games/strategie/kronenfeste.html"
+ },
+ {
+  "id": "zu-zweit/laternenfest",
+  "title": "Laternenfest",
+  "category": "Zu zweit",
+  "path": "games/zu-zweit/laternenfest.html",
+  "mp": true
+ },
+ {
+  "id": "gegen-den-Bot/laternenfest",
+  "title": "Laternenfest Solo",
+  "category": "Gegen den Bot",
+  "path": "games/gegen-den-Bot/laternenfest.html"
+ },
+ {
+  "id": "zu-zweit/leuchtturmwacht",
+  "title": "Leuchtturmwacht",
+  "category": "Zu zweit",
+  "path": "games/zu-zweit/leuchtturmwacht.html",
+  "mp": true
+ },
+ {
+  "id": "gegen-den-Bot/leuchtturmwacht",
+  "title": "Leuchtturmwacht Solo",
+  "category": "Gegen den Bot",
+  "path": "games/gegen-den-Bot/leuchtturmwacht.html"
+ },
+ {
+  "id": "zu-dritt/lianenflug",
+  "title": "Lianenflug",
+  "category": "Zu dritt",
+  "path": "games/zu-dritt/lianenflug.html",
+  "mp": true
+ },
+ {
+  "id": "abenteuer/lichtgaertner",
+  "title": "Lichtgärtner",
+  "category": "Abenteuer",
+  "path": "games/abenteuer/lichtgaertner.html"
+ },
+ {
+  "id": "geschick/manegenwurf",
+  "title": "Manegenwurf",
+  "category": "Geschick",
+  "path": "games/geschick/manegenwurf.html"
  },
  {
   "id": "puzzle/memory",
@@ -36,10 +396,233 @@
   "path": "games/puzzle/memory.html"
  },
  {
+  "id": "arcade/midnight-line-2",
+  "title": "Midnight Line",
+  "category": "Arcade",
+  "path": "games/arcade/midnight-line-2.html"
+ },
+ {
+  "id": "arcade/midnight-line-1",
+  "title": "Midnight Line – Intro",
+  "category": "Arcade",
+  "path": "games/arcade/midnight-line-1.html"
+ },
+ {
+  "id": "arcade/mirror",
+  "title": "MIRROR",
+  "category": "Arcade",
+  "path": "games/arcade/mirror.html"
+ },
+ {
+  "id": "zu-zweit/moosmarsch",
+  "title": "Moosmarsch",
+  "category": "Zu zweit",
+  "path": "games/zu-zweit/moosmarsch.html",
+  "mp": true
+ },
+ {
+  "id": "gegen-den-Bot/moosmarsch",
+  "title": "Moosmarsch Solo",
+  "category": "Gegen den Bot",
+  "path": "games/gegen-den-Bot/moosmarsch.html",
+  "mp": true
+ },
+ {
+  "id": "geschick/murmelwerk",
+  "title": "Murmelwerk",
+  "category": "Geschick",
+  "path": "games/geschick/murmelwerk.html"
+ },
+ {
   "id": "horror/nachtlandung",
   "title": "NACHTLANDUNG",
   "category": "Horror",
   "path": "games/horror/nachtlandung.html"
+ },
+ {
+  "id": "zu-zweit/nachtzug-13",
+  "title": "Nachtzug 13",
+  "category": "Zu zweit",
+  "path": "games/zu-zweit/nachtzug-13.html",
+  "mp": true
+ },
+ {
+  "id": "gegen-den-Bot/nachtzug-13",
+  "title": "Nachtzug 13 Solo",
+  "category": "Gegen den Bot",
+  "path": "games/gegen-den-Bot/nachtzug-13.html"
+ },
+ {
+  "id": "puzzle/nature-puzzle",
+  "title": "Nature Puzzle",
+  "category": "Puzzle",
+  "path": "games/puzzle/nature-puzzle.html"
+ },
+ {
+  "id": "strategie/nebelwaechter",
+  "title": "Nebelwächter",
+  "category": "Strategie",
+  "path": "games/strategie/nebelwaechter.html"
+ },
+ {
+  "id": "zu-viert/nussflitzer",
+  "title": "Nussflitzer",
+  "category": "Zu viert",
+  "path": "games/zu-viert/nussflitzer.html",
+  "mp": true
+ },
+ {
+  "id": "geschick/ofenmaus",
+  "title": "Ofenmaus",
+  "category": "Geschick",
+  "path": "games/geschick/ofenmaus.html"
+ },
+ {
+  "id": "arcade/orbit",
+  "title": "ORBIT",
+  "category": "Arcade",
+  "path": "games/arcade/orbit.html"
+ },
+ {
+  "id": "simulation/patience-garden",
+  "title": "Patience Garden",
+  "category": "Simulation",
+  "path": "games/simulation/patience-garden.html"
+ },
+ {
+  "id": "zu-dritt/perlenspiegel",
+  "title": "Perlenspiegel",
+  "category": "Zu dritt",
+  "path": "games/zu-dritt/perlenspiegel.html",
+  "mp": true
+ },
+ {
+  "id": "zu-zweit/pilzpost",
+  "title": "Pilzpost",
+  "category": "Zu zweit",
+  "path": "games/zu-zweit/pilzpost.html",
+  "mp": true
+ },
+ {
+  "id": "gegen-den-Bot/pilzpost",
+  "title": "Pilzpost Solo",
+  "category": "Gegen den Bot",
+  "path": "games/gegen-den-Bot/pilzpost.html"
+ },
+ {
+  "id": "geschick/plaetzchenwirbel",
+  "title": "Plätzchenwirbel",
+  "category": "Geschick",
+  "path": "games/geschick/plaetzchenwirbel.html"
+ },
+ {
+  "id": "zu-zweit/polarmix",
+  "title": "Polarmix",
+  "category": "Zu zweit",
+  "path": "games/zu-zweit/polarmix.html",
+  "mp": true
+ },
+ {
+  "id": "gegen-den-Bot/polarmix",
+  "title": "Polarmix Solo",
+  "category": "Gegen den Bot",
+  "path": "games/gegen-den-Bot/polarmix.html"
+ },
+ {
+  "id": "zu-zweit/porzellanmaske",
+  "title": "Porzellanmaske",
+  "category": "Zu zweit",
+  "path": "games/zu-zweit/porzellanmaske.html",
+  "mp": true
+ },
+ {
+  "id": "arcade/quakflut",
+  "title": "Quakflut",
+  "category": "Arcade",
+  "path": "games/arcade/quakflut.html"
+ },
+ {
+  "id": "arcade/quarry",
+  "title": "Quarry",
+  "category": "Arcade",
+  "path": "games/arcade/quarry.html"
+ },
+ {
+  "id": "karten/ride-the-bus",
+  "title": "Ride the Bus",
+  "category": "Karten",
+  "path": "games/karten/ride-the-bus.html"
+ },
+ {
+  "id": "abenteuer/riffretter",
+  "title": "Riffretter",
+  "category": "Abenteuer",
+  "path": "games/abenteuer/riffretter.html"
+ },
+ {
+  "id": "rennen/rodelstern",
+  "title": "Rodelstern",
+  "category": "Rennen",
+  "path": "games/rennen/rodelstern.html"
+ },
+ {
+  "id": "zu-dritt/sandschlund",
+  "title": "Sandschlund",
+  "category": "Zu dritt",
+  "path": "games/zu-dritt/sandschlund.html",
+  "mp": true
+ },
+ {
+  "id": "zu-zweit/schach3d",
+  "title": "Schach 3D",
+  "category": "Zu zweit",
+  "path": "games/zu-zweit/schach3d.html",
+  "mp": true
+ },
+ {
+  "id": "gegen-den-Bot/schach3d",
+  "title": "Schach 3D Solo",
+  "category": "Gegen den Bot",
+  "path": "games/gegen-den-Bot/schach3d.html"
+ },
+ {
+  "id": "simulation/schienenbaron",
+  "title": "Schienenbaron",
+  "category": "Simulation",
+  "path": "games/simulation/schienenbaron.html"
+ },
+ {
+  "id": "zu-viert/schneewalze",
+  "title": "Schneewalze",
+  "category": "Zu viert",
+  "path": "games/zu-viert/schneewalze.html",
+  "mp": true
+ },
+ {
+  "id": "zu-zweit/schollensprung",
+  "title": "Schollensprung",
+  "category": "Zu zweit",
+  "path": "games/zu-zweit/schollensprung.html",
+  "mp": true
+ },
+ {
+  "id": "gegen-den-Bot/schollensprung",
+  "title": "Schollensprung Solo",
+  "category": "Gegen den Bot",
+  "path": "games/gegen-den-Bot/schollensprung.html",
+  "mp": true
+ },
+ {
+  "id": "puzzle/schrottgarten",
+  "title": "Schrottgarten",
+  "category": "Puzzle",
+  "path": "games/puzzle/schrottgarten.html"
+ },
+ {
+  "id": "arcade/shiny-diamond",
+  "title": "SHINY DIAMOND",
+  "category": "Arcade",
+  "path": "games/arcade/shiny-diamond.html"
  },
  {
   "id": "rennen/shopping-drifters",
@@ -48,10 +631,66 @@
   "path": "games/rennen/shopping-drifters.html"
  },
  {
+  "id": "puzzle/signal",
+  "title": "SIGNAL",
+  "category": "Puzzle",
+  "path": "games/puzzle/signal.html"
+ },
+ {
+  "id": "zu-viert/skizzo",
+  "title": "Skizzo",
+  "category": "Zu viert",
+  "path": "games/zu-viert/skizzo.html",
+  "mp": true
+ },
+ {
+  "id": "geschick/smithy",
+  "title": "SMITHY",
+  "category": "Geschick",
+  "path": "games/geschick/smithy.html"
+ },
+ {
   "id": "arcade/snake",
   "title": "Snake",
   "category": "Arcade",
   "path": "games/arcade/snake.html"
+ },
+ {
+  "id": "arcade/sonar",
+  "title": "SONAR",
+  "category": "Arcade",
+  "path": "games/arcade/sonar.html"
+ },
+ {
+  "id": "simulation/sporenstube",
+  "title": "Sporenstube",
+  "category": "Simulation",
+  "path": "games/simulation/sporenstube.html"
+ },
+ {
+  "id": "arcade/stack",
+  "title": "STACK",
+  "category": "Arcade",
+  "path": "games/arcade/stack.html"
+ },
+ {
+  "id": "puzzle/static",
+  "title": "STATIC",
+  "category": "Puzzle",
+  "path": "games/puzzle/static.html"
+ },
+ {
+  "id": "zu-dritt/strudelstadt",
+  "title": "Strudelstadt",
+  "category": "Zu dritt",
+  "path": "games/zu-dritt/strudelstadt.html",
+  "mp": true
+ },
+ {
+  "id": "arcade/sturmsegler",
+  "title": "Sturmsegler",
+  "category": "Arcade",
+  "path": "games/arcade/sturmsegler.html"
  },
  {
   "id": "rennen/taxinight",
@@ -60,15 +699,121 @@
   "path": "games/rennen/taxinight.html"
  },
  {
+  "id": "puzzle/thread",
+  "title": "THREAD",
+  "category": "Puzzle",
+  "path": "games/puzzle/thread.html"
+ },
+ {
+  "id": "abenteuer/tiefgrund",
+  "title": "Tiefgrund",
+  "category": "Abenteuer",
+  "path": "games/abenteuer/tiefgrund.html"
+ },
+ {
+  "id": "horror/tiefschicht",
+  "title": "Tiefschicht",
+  "category": "Horror",
+  "path": "games/horror/tiefschicht.html"
+ },
+ {
+  "id": "puzzle/trainswitch",
+  "title": "TrainSwitch",
+  "category": "Puzzle",
+  "path": "games/puzzle/trainswitch.html"
+ },
+ {
   "id": "action/vice-legacy",
   "title": "Vice Legacy – Solara Island",
   "category": "Action",
   "path": "games/action/vice-legacy/index.html"
  },
  {
+  "id": "arcade/void",
+  "title": "VOID",
+  "category": "Arcade",
+  "path": "games/arcade/void.html"
+ },
+ {
+  "id": "puzzle/volt",
+  "title": "VOLT",
+  "category": "Puzzle",
+  "path": "games/puzzle/volt.html"
+ },
+ {
+  "id": "geschick/wabenpuck",
+  "title": "Wabenpuck",
+  "category": "Geschick",
+  "path": "games/geschick/wabenpuck.html"
+ },
+ {
+  "id": "zu-zweit/werbinich",
+  "title": "Wer bin ich?",
+  "category": "Zu zweit",
+  "path": "games/zu-zweit/werbinich.html",
+  "mp": true
+ },
+ {
+  "id": "gegen-den-Bot/werbinich",
+  "title": "Wer bin ich? Solo",
+  "category": "Gegen den Bot",
+  "path": "games/gegen-den-Bot/werbinich.html"
+ },
+ {
+  "id": "puzzle/wichtelglas",
+  "title": "Wichtelglas",
+  "category": "Puzzle",
+  "path": "games/puzzle/wichtelglas.html"
+ },
+ {
+  "id": "simulation/wolkeninsel",
+  "title": "Wolkeninsel",
+  "category": "Simulation",
+  "path": "games/simulation/wolkeninsel.html"
+ },
+ {
+  "id": "abenteuer/wolkenwerft",
+  "title": "Wolkenwerft",
+  "category": "Abenteuer",
+  "path": "games/abenteuer/wolkenwerft.html"
+ },
+ {
   "id": "strategie/world-conquerer",
   "title": "World Conquerer",
   "category": "Strategie",
   "path": "games/strategie/world-conquerer.html"
+ },
+ {
+  "id": "puzzle/wortballon",
+  "title": "Wortballon",
+  "category": "Puzzle",
+  "path": "games/puzzle/wortballon.html"
+ },
+ {
+  "id": "zu-dritt/wuergranke",
+  "title": "Würgranke",
+  "category": "Zu dritt",
+  "path": "games/zu-dritt/wuergranke.html",
+  "mp": true
+ },
+ {
+  "id": "zu-zweit/zahnwerk",
+  "title": "Zahnwerk",
+  "category": "Zu zweit",
+  "path": "games/zu-zweit/zahnwerk.html",
+  "mp": true
+ },
+ {
+  "id": "gegen-den-Bot/zahnwerk",
+  "title": "Zahnwerk Solo",
+  "category": "Gegen den Bot",
+  "path": "games/gegen-den-Bot/zahnwerk.html",
+  "mp": true
+ },
+ {
+  "id": "puzzle/zimmerpirsch",
+  "title": "Zimmerpirsch",
+  "category": "Puzzle",
+  "path": "games/puzzle/zimmerpirsch.html"
  }
 ]

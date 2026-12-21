@@ -96,6 +96,7 @@ main{max-width:1180px;margin:auto;padding:12px 20px calc(64px + env(safe-area-in
 .stage{flex:1;min-height:0}
 .stage iframe{display:block;width:100%;height:100%;border:0;background:#fff}
 
+@media (min-width:701px){.filters{flex-wrap:wrap}}
 @media (max-width:700px){
   .bar-in{flex-direction:column;align-items:stretch;gap:8px;padding:14px 16px 8px}
   #search{flex:none;margin:0 4px}

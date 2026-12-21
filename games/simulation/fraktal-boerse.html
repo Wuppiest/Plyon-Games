@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FRAKTAL</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow+Condensed:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:     #07090d;
+    --bg2:    #0d1117;
+    --bg3:    #131b24;
+    --panel:  #101820;
+    --border: #1c2a38;
+    --accent: #00cfff;
+    --green:  #00ff88;
+    --green2: #00b865;
+    --red:    #ff2d55;
+    --red2:   #cc2244;
+    --gold:   #ffc140;
+    --text:   #c8d8e8;
+    --text2:  #4a6a88;
+    --mono:   'Share Tech Mono', monospace;
+    --sans:   'Barlow Condensed', sans-serif;
+    --hh: 160px;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--text); font-family:var(--sans); min-height:100vh; overflow-x:hidden; }
+
+  /* ── HEADER ── */
+  #header {
+    position:sticky; top:0; z-index:100;
+    background:var(--bg2); border-bottom:2px solid var(--border);
+    padding:14px 24px 12px;
+  }
+  #header-top { display:flex; align-items:center; gap:16px; margin-bottom:12px; }
+  #logo { font-family:var(--mono); font-size:22px; color:var(--accent); letter-spacing:6px; line-height:1; }
+  #logo small { display:block; font-size:9px; color:var(--text2); letter-spacing:3px; margin-top:2px; }
+  .market-live { font-family:var(--mono); font-size:10px; padding:4px 12px; border:1px solid var(--green2); color:var(--green); letter-spacing:2px; margin-left:auto; }
+  .market-live::before { content:'● '; animation:blink 1s infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.2} }
+
+  #stats-bar { display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--border); border:1px solid var(--border); margin-bottom:12px; }
+  .stat-block { background:var(--panel); padding:10px 16px; }
+  .stat-label { font-family:var(--mono); font-size:9px; color:var(--text2); letter-spacing:2px; text-transform:uppercase; margin-bottom:3px; }
+  .stat-value { font-family:var(--mono); font-size:22px; font-weight:bold; line-height:1; }
+
+  #countdown-row { display:flex; align-items:center; gap:12px; }
+  #cd-label { font-family:var(--mono); font-size:10px; color:var(--text2); letter-spacing:2px; white-space:nowrap; }
+  #cd-num { font-family:var(--mono); font-size:16px; color:var(--accent); min-width:28px; text-align:right; }
+  #pb-wrap { flex:1; height:5px; background:var(--bg3); border:1px solid var(--border); overflow:hidden; }
+  #pb { height:100%; background:var(--accent); width:100%; transition:width 1s linear; }
+
+  /* ── BODY ── */
+  #body-wrap { display:grid; grid-template-columns:1fr 290px; min-height:calc(100vh - var(--hh)); align-items:start; }
+
+  /* ── STOCK LIST ── */
+  #stock-col { padding:20px 18px 60px; }
+  .section-head { font-family:var(--mono); font-size:9px; letter-spacing:4px; color:var(--text2); text-transform:uppercase; border-bottom:1px solid var(--border); padding-bottom:7px; margin-bottom:14px; }
+
+  .stock-card {
+    background:var(--panel); border:1px solid var(--border); border-left:5px solid transparent;
+    margin-bottom:8px; cursor:pointer; transition:all .15s;
+    display:grid; grid-template-columns:100px 1fr auto;
+    align-items:center; gap:16px; padding:16px 20px;
+    user-select:none;
+  }
+  .stock-card:hover { border-color:var(--accent); border-left-color:var(--accent); background:#111d28; }
+  .stock-card.owned { border-left-color:var(--green2); }
+  .stock-card.flash-up { background:#091a10; }
+  .stock-card.flash-dn { background:#1a0910; }
+
+  .sc-sym { font-family:var(--mono); font-size:26px; color:var(--accent); font-weight:bold; }
+  .sc-name { font-size:17px; font-weight:700; line-height:1; margin-bottom:4px; }
+  .sc-meta { display:flex; gap:6px; flex-wrap:wrap; align-items:center; }
+  .sc-sector { font-family:var(--mono); font-size:9px; color:var(--text2); letter-spacing:2px; padding:2px 6px; border:1px solid var(--border); }
+  .sc-vol { font-family:var(--mono); font-size:9px; letter-spacing:1px; padding:2px 6px; }
+  .sc-vol.v-low  { color:#4aa878; border:1px solid #1e4030; }
+  .sc-vol.v-med  { color:var(--gold); border:1px solid #4a3800; }
+  .sc-vol.v-high { color:#ff8844; border:1px solid #4a2400; }
+  .sc-vol.v-xtm  { color:var(--red); border:1px solid var(--red2); }
+  .sc-invest-badge { font-family:var(--mono); font-size:10px; color:var(--green); margin-top:3px; }
+
+  .sc-right { text-align:right; }
+  .sc-pct { font-family:var(--mono); font-size:32px; font-weight:bold; line-height:1; }
+  .sc-pct.up { color:var(--green); }
+  .sc-pct.dn { color:var(--red); }
+  .sc-pct.zero { color:var(--text2); }
+  .sc-val { font-family:var(--mono); font-size:12px; color:var(--text2); margin-top:3px; }
+  .sc-val span { color:var(--text); }
+
+  /* ── SIDEBAR ── */
+  #sidebar {
+    border-left:1px solid var(--border); background:var(--bg2);
+    position:sticky; top:var(--hh); height:calc(100vh - var(--hh));
+    overflow-y:auto; display:flex; flex-direction:column;
+  }
+  #sidebar::-webkit-scrollbar { width:3px; }
+  #sidebar::-webkit-scrollbar-thumb { background:var(--border); }
+  .sb-head { padding:14px 14px 9px; border-bottom:1px solid var(--border); flex-shrink:0; }
+  .sb-title { font-family:var(--mono); font-size:9px; letter-spacing:3px; color:var(--text2); text-transform:uppercase; }
+  .sb-summary { padding:10px 14px; border-bottom:1px solid var(--border); flex-shrink:0; }
+  .sb-row { display:flex; justify-content:space-between; align-items:baseline; padding:3px 0; }
+  .sb-lbl { font-family:var(--mono); font-size:9px; color:var(--text2); letter-spacing:1px; }
+  .sb-val { font-family:var(--mono); font-size:14px; }
+  .sb-positions { flex:1; padding:8px 10px; }
+  .sb-empty { font-family:var(--mono); font-size:10px; color:var(--text2); text-align:center; padding:30px 10px; letter-spacing:1px; line-height:2; }
+  .sb-card {
+    background:var(--panel); border:1px solid var(--border); border-left:3px solid var(--green2);
+    padding:9px 11px; margin-bottom:6px; cursor:pointer; transition:border-color .1s;
+  }
+  .sb-card:hover { border-color:var(--accent); border-left-color:var(--accent); }
+  .sb-card-top { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:4px; }
+  .sb-card-sym { font-family:var(--mono); font-size:15px; color:var(--accent); }
+  .sb-card-val { font-family:var(--mono); font-size:15px; }
+  .sb-card-bot { display:flex; justify-content:space-between; }
+  .sb-card-inv { font-family:var(--mono); font-size:10px; color:var(--text2); }
+  .sb-card-pnl { font-family:var(--mono); font-size:10px; }
+  .sb-card-pnl.up { color:var(--green); }
+  .sb-card-pnl.dn { color:var(--red); }
+
+  /* ── CHART OVERLAY ── */
+  #chart-overlay {
+    display:none; position:fixed; inset:0; z-index:500;
+    background:var(--bg); flex-direction:column;
+  }
+  #chart-overlay.open { display:flex; }
+
+  #co-topbar {
+    background:var(--bg2); border-bottom:2px solid var(--border);
+    padding:14px 24px; display:flex; align-items:center; gap:20px; flex-shrink:0;
+  }
+  #co-sym { font-family:var(--mono); font-size:28px; color:var(--accent); letter-spacing:3px; }
+  #co-name { font-size:20px; font-weight:700; color:var(--text); }
+  #co-badges { display:flex; gap:8px; }
+  #co-pct { font-family:var(--mono); font-size:30px; font-weight:bold; margin-left:auto; }
+  #co-pct.up { color:var(--green); }
+  #co-pct.dn { color:var(--red); }
+  #co-pct.zero { color:var(--text2); }
+  #co-close {
+    background:transparent; border:1px solid var(--border); color:var(--text2);
+    font-family:var(--mono); font-size:12px; padding:8px 18px; cursor:pointer; letter-spacing:2px;
+    transition:all .12s; margin-left:12px;
+  }
+  #co-close:hover { border-color:var(--red); color:var(--red); }
+
+  #co-canvas-wrap { flex:1; min-height:0; position:relative; }
+  #chart-canvas { display:block; width:100%; height:100%; }
+
+  #co-bottom {
+    background:var(--bg2); border-top:2px solid var(--border);
+    padding:16px 24px; flex-shrink:0;
+    display:grid; grid-template-columns:1fr 1fr; gap:24px;
+  }
+
+  /* Left: trade form */
+  .co-form-label { font-family:var(--mono); font-size:9px; color:var(--text2); letter-spacing:2px; text-transform:uppercase; margin-bottom:7px; }
+  .co-input-wrap { display:flex; align-items:center; border:1px solid var(--border); background:var(--bg3); }
+  .co-eur { font-family:var(--mono); font-size:20px; color:var(--text2); padding:9px 13px; border-right:1px solid var(--border); }
+  .co-input { flex:1; background:transparent; border:none; outline:none; font-family:var(--mono); font-size:22px; color:var(--text); padding:9px 13px; width:0; }
+  .co-qbtns { display:flex; gap:5px; margin:8px 0; flex-wrap:wrap; }
+  .co-qbtn { font-family:var(--mono); font-size:11px; padding:4px 10px; border:1px solid var(--border); background:var(--bg3); color:var(--text2); cursor:pointer; transition:all .1s; }
+  .co-qbtn:hover { border-color:var(--accent); color:var(--accent); }
+  .co-trade-btns { display:flex; gap:8px; }
+  .co-buy, .co-sell {
+    flex:1; padding:12px; font-family:var(--sans); font-size:20px; font-weight:900;
+    letter-spacing:3px; text-transform:uppercase; cursor:pointer; border:2px solid; transition:all .12s; text-align:center;
+  }
+  .co-buy  { background:rgba(0,255,136,.08); border-color:var(--green2); color:var(--green); }
+  .co-buy:hover  { background:var(--green); color:var(--bg); }
+  .co-sell { background:rgba(255,45,85,.08); border-color:var(--red2); color:var(--red); }
+  .co-sell:hover { background:var(--red); color:var(--bg); }
+  .co-msg { font-family:var(--mono); font-size:11px; padding:5px 8px; margin-top:6px; min-height:22px; }
+  .co-msg.ok  { color:var(--green); background:rgba(0,255,136,.06); border:1px solid #1a4030; }
+  .co-msg.err { color:var(--red);   background:rgba(255,45,85,.06);  border:1px solid #4a1020; }
+
+  /* Right: position info */
+  #co-pos-info { font-family:var(--mono); font-size:12px; }
+  .co-pos-head { font-size:9px; letter-spacing:3px; color:var(--text2); text-transform:uppercase; margin-bottom:10px; border-bottom:1px solid var(--border); padding-bottom:6px; }
+  .co-pos-summary { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-bottom:10px; }
+  .co-pos-stat { background:var(--bg3); padding:8px 10px; border:1px solid var(--border); }
+  .co-pos-stat-lbl { font-size:9px; color:var(--text2); letter-spacing:1px; margin-bottom:3px; }
+  .co-pos-stat-val { font-size:16px; }
+  .co-entries { }
+  .co-entry { display:flex; justify-content:space-between; padding:5px 8px; border:1px solid var(--border); margin-bottom:4px; border-left:3px solid; background:var(--bg3); }
+  .co-entry-left { }
+  .co-entry-amt { font-size:14px; color:var(--text); }
+  .co-entry-meta { font-size:10px; color:var(--text2); }
+  .co-entry-right { text-align:right; }
+  .co-entry-cur { font-size:14px; }
+  .co-entry-pnl { font-size:10px; }
+  .co-entry-pnl.up { color:var(--green); }
+  .co-entry-pnl.dn { color:var(--red); }
+
+  /* LEVERAGE + AUTO-SELL */
+  .co-extra-row { display:flex; gap:12px; margin-bottom:8px; align-items:flex-end; flex-wrap:wrap; }
+  .co-extra-block { display:flex; flex-direction:column; gap:4px; }
+  .co-extra-label { font-family:var(--mono); font-size:9px; color:var(--text2); letter-spacing:2px; text-transform:uppercase; }
+  .co-lev-btns { display:flex; gap:4px; }
+  .co-lev-btn { font-family:var(--mono); font-size:13px; padding:5px 12px; border:1px solid var(--border); background:var(--bg3); color:var(--text2); cursor:pointer; transition:all .1s; }
+  .co-lev-btn.active { border-color:var(--gold); color:var(--gold); background:rgba(255,193,64,.1); }
+  .co-as-wrap { display:flex; align-items:center; border:1px solid var(--border); background:var(--bg3); }
+  .co-as-input { background:transparent; border:none; outline:none; font-family:var(--mono); font-size:15px; color:var(--text); padding:5px 8px; width:68px; }
+  .co-as-unit  { font-family:var(--mono); font-size:12px; color:var(--text2); padding:5px 8px; border-left:1px solid var(--border); }
+  .co-ab-wrap  { display:flex; align-items:center; border:1px solid var(--border); background:var(--bg3); }
+  .co-ab-input { background:transparent; border:none; outline:none; font-family:var(--mono); font-size:15px; color:var(--text); padding:5px 8px; width:60px; }
+  .co-ab-unit  { font-family:var(--mono); font-size:12px; color:var(--text2); padding:5px 8px; border-left:1px solid var(--border); }
+  .co-ab-eur   { font-family:var(--mono); font-size:12px; color:var(--text2); padding:5px 8px; border-left:1px solid var(--border); }
+  .co-ab-amt   { background:transparent; border:none; outline:none; font-family:var(--mono); font-size:15px; color:var(--text); padding:5px 8px; width:60px; border-left:1px solid var(--border); }
+
+  /* NOTIFY */
+  #notif { position:fixed; bottom:24px; right:24px; font-family:var(--mono); font-size:13px; padding:12px 20px; border:1px solid; z-index:999; transform:translateY(70px); opacity:0; transition:all .25s; pointer-events:none; }
+  #notif.show { transform:translateY(0); opacity:1; }
+  #notif.ok  { background:rgba(0,255,136,.1); border-color:var(--green); color:var(--green); }
+  #notif.err { background:rgba(255,45,85,.1); border-color:var(--red);   color:var(--red); }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div id="header">
+  <div id="header-top">
+    <div id="logo">FRAKTAL<small>BÖRSEN SIMULATOR</small></div>
+    <div class="market-live">MARKT AKTIV</div>
+  </div>
+  <div id="stats-bar">
+    <div class="stat-block"><div class="stat-label">Kontostand</div><div class="stat-value" id="h-cash" style="color:var(--gold)">€1.000,00</div></div>
+    <div class="stat-block"><div class="stat-label">Portfoliowert</div><div class="stat-value" id="h-port">€0,00</div></div>
+    <div class="stat-block"><div class="stat-label">Gesamtvermögen</div><div class="stat-value" id="h-total">€1.000,00</div></div>
+    <div class="stat-block"><div class="stat-label">Gewinn / Verlust</div><div class="stat-value" id="h-pnl">€0,00</div></div>
+  </div>
+  <div id="countdown-row">
+    <div id="cd-label">NÄCHSTE AKTUALISIERUNG IN</div>
+    <div id="cd-num">30</div>
+    <div id="pb-wrap"><div id="pb"></div></div>
+  </div>
+</div>
+
+<div id="notif"></div>
+
+<!-- BODY -->
+<div id="body-wrap">
+  <div id="stock-col">
+    <div class="section-head">// 30 AKTIEN — AUF KARTE KLICKEN FÜR CHART</div>
+    <div id="stock-list"></div>
+  </div>
+  <div id="sidebar">
+    <div class="sb-head"><div class="sb-title">// Meine Positionen</div></div>
+    <div class="sb-summary">
+      <div class="sb-row"><span class="sb-lbl">KAPITAL</span><span class="sb-val" id="sb-cash" style="color:var(--gold)">€1.000,00</span></div>
+      <div class="sb-row"><span class="sb-lbl">INVESTIERT</span><span class="sb-val" id="sb-portval">€0,00</span></div>
+      <div class="sb-row"><span class="sb-lbl">GESAMT P&amp;L</span><span class="sb-val" id="sb-pnl">€0,00</span></div>
+      <div class="sb-row"><span class="sb-lbl">REALISIERT</span><span class="sb-val" id="sb-rpnl">€0,00</span></div>
+    </div>
+    <div class="sb-positions" id="sb-positions">
+      <div class="sb-empty" id="sb-empty">// NOCH KEINE<br>POSITIONEN</div>
+    </div>
+  </div>
+</div>
+
+<!-- CHART OVERLAY -->
+<div id="chart-overlay">
+  <div id="co-topbar">
+    <div id="co-sym">—</div>
+    <div>
+      <div id="co-name">—</div>
+      <div id="co-badges" style="display:flex;gap:6px;margin-top:4px"></div>
+    </div>
+    <div id="co-pct" class="zero">+0,00%</div>
+    <button id="co-close" onclick="closeChart()">✕ SCHLIESSEN</button>
+  </div>
+  <div id="co-canvas-wrap">
+    <canvas id="chart-canvas"></canvas>
+  </div>
+  <div id="co-bottom">
+    <!-- Left: trade form -->
+    <div>
+      <div class="co-form-label">BETRAG INVESTIEREN / VERKAUFEN</div>
+      <div class="co-input-wrap">
+        <div class="co-eur">€</div>
+        <input class="co-input" type="number" id="co-inp" min="0.01" step="0.01" placeholder="0,00">
+      </div>
+      <div class="co-qbtns">
+        <button class="co-qbtn" onclick="coSetAmt(10)">€10</button>
+        <button class="co-qbtn" onclick="coSetAmt(50)">€50</button>
+        <button class="co-qbtn" onclick="coSetAmt(100)">€100</button>
+        <button class="co-qbtn" onclick="coSetAmt(250)">€250</button>
+        <button class="co-qbtn" onclick="coMaxBuy()">MAX KAUFEN</button>
+      </div>
+      <div class="co-extra-row">
+        <div class="co-extra-block">
+          <div class="co-extra-label">HEBEL</div>
+          <div class="co-lev-btns">
+            <button class="co-lev-btn active" id="lev-1" onclick="setLev(1)">1×</button>
+            <button class="co-lev-btn"        id="lev-2" onclick="setLev(2)">2×</button>
+            <button class="co-lev-btn"        id="lev-3" onclick="setLev(3)">3×</button>
+            <button class="co-lev-btn"        id="lev-4" onclick="setLev(4)">4×</button>
+          </div>
+        </div>
+        <div class="co-extra-block">
+          <div class="co-extra-label">AUTO-SELL AB</div>
+          <div class="co-as-wrap">
+            <input class="co-as-input" type="number" id="co-as" placeholder="" step="0.5" oninput="onSettingsInput()">
+            <div class="co-as-unit">%</div>
+          </div>
+        </div>
+        <div class="co-extra-block">
+          <div class="co-extra-label">AUTO-BUY BEI</div>
+          <div class="co-ab-wrap">
+            <input class="co-ab-input" type="number" id="co-ab-pct" placeholder="" step="0.5" oninput="onSettingsInput()">
+            <div class="co-ab-unit">%</div>
+            <div class="co-ab-eur">€</div>
+            <input class="co-ab-amt" type="number" id="co-ab-amt" placeholder="" step="1" min="1">
+          </div>
+        </div>
+      </div>
+      <div class="co-trade-btns">
+        <button class="co-buy"  onclick="coBuy()">▲ KAUFEN</button>
+        <button class="co-sell" onclick="coSell()">▼ VERKAUFEN</button>
+      </div>
+      <div class="co-msg" id="co-msg"></div>
+    </div>
+    <!-- Right: position details -->
+    <div id="co-pos-info">
+      <div class="co-pos-head">// MEINE POSITION</div>
+      <div class="co-pos-summary" id="co-pos-summary">
+        <div class="co-pos-stat"><div class="co-pos-stat-lbl">INVESTIERT</div><div class="co-pos-stat-val" id="cop-orig">€0,00</div></div>
+        <div class="co-pos-stat"><div class="co-pos-stat-lbl">AKTUELL</div><div class="co-pos-stat-val" id="cop-cur">€0,00</div></div>
+        <div class="co-pos-stat"><div class="co-pos-stat-lbl">P&amp;L</div><div class="co-pos-stat-val" id="cop-pnl">€0,00</div></div>
+      </div>
+      <div id="co-entries"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────────────────
+const STOCK_DATA = [
+  ['ZYNQ','ZynqCore Technologies',   2, 'Technologie'],
+  ['NVCX','NovaCortex AI',           3, 'Technologie'],
+  ['PHTN','Phantom Systems AG',      2, 'Technologie'],
+  ['VLTX','Voltex Networks',         2, 'Technologie'],
+  ['CRYO','CryoLogic Labs',          1, 'Technologie'],
+  ['DUSK','Dusk Protocol Inc.',      1, 'Finanzen'],
+  ['COBR','Cobren Capital',          1, 'Finanzen'],
+  ['GLDX','Goldex Trust',            0, 'Finanzen'],
+  ['FRNK','Frankfort Group',         1, 'Finanzen'],
+  ['APEX','Apex Ventures',           1, 'Finanzen'],
+  ['FUSE','Fusion Grid AG',          0, 'Energie'],
+  ['LMNX','Luminex Solar',           0, 'Energie'],
+  ['DRKT','Darktech Resources',      1, 'Energie'],
+  ['STMR','Steamrock Energy',        0, 'Energie'],
+  ['ARCT','Arctic Power Corp.',      0, 'Energie'],
+  ['GNXR','Genexar Biosciences',     1, 'Gesundheit'],
+  ['CRSN','Creson Pharma',           2, 'Gesundheit'],
+  ['MTRX','Metrix Health',           1, 'Gesundheit'],
+  ['ZELL','Zellwerk AG',             0, 'Gesundheit'],
+  ['VITA','VitaCore Laboratories',   2, 'Gesundheit'],
+  ['LXBR','LuxBrand International',  0, 'Konsum'],
+  ['RNDM','Rendom Retail',           0, 'Konsum'],
+  ['BRVX','Bravex Beverages',        0, 'Konsum'],
+  ['NVRD','Nevrad Automotive',       1, 'Konsum'],
+  ['PEKX','Pekax Fashion Group',     0, 'Konsum'],
+  ['VOID','VoidStrike Inc.',         3, 'Spekulativ'],
+  ['KABM','KaboomCoin Corp.',        3, 'Spekulativ'],
+  ['BLZR','Blazer Token Ltd.',       3, 'Spekulativ'],
+  ['WARP','Warp Factor GmbH',        3, 'Spekulativ'],
+  ['XPLD','Xplode Dynamics',         3, 'Spekulativ'],
+];
+
+const VOL_DELTA = [1.0, 1.8, 2.5, 3.0]; // max % change per round
+const VOL_LABEL = ['STABIL','MODERAT','AKTIV','EXTREM'];
+const VOL_CLS   = ['v-low','v-low','v-med','v-high','v-xtm'];
+// Entry colors for buy-in markers
+const ENTRY_COLORS = ['#ffc140','#44ddff','#cc88ff','#ff8844','#ff6699','#88ffcc'];
+
+// Per-stock settings: autoSellPct (absolute cumPct threshold), autoBuyPct, autoBuyAmt
+let stockSettings = {};
+function getSettings(sym) {
+  if (!stockSettings[sym]) stockSettings[sym] = { autoSellPct: null, autoBuyPct: null, autoBuyAmt: null };
+  return stockSettings[sym];
+}
+
+// ── DOWNFALL SYSTEM ──────────────────────────────────────────────────────
+// One stock gradually collapses over ~12 rounds, then recovers, then another one follows
+const ALL_SYMS = STOCK_DATA.map(x => x[0]);
+function pickRandom(exclude = []) {
+  const pool = ALL_SYMS.filter(s => !exclude.includes(s));
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+// State machine per downfall event
+// phase: 'waiting' | 'falling' | 'recovering' | 'done'
+let downfall = {
+  sym: pickRandom(),
+  phase: 'waiting',
+  // Start after 72–120 rounds (12–20 min at 10s)
+  startRound: Math.floor(Math.random() * 49) + 72,
+  fallRoundsLeft: 0,
+  targetPct: -(Math.random() * 10 + 52), // -52% to -62%
+  recoverPhaseRound: 0,
+  prevSym: null,
+};
+
+// Global round counter
+let globalRound = 0;
+
+let cash = 1000;
+let realizedPnL = 0;
+const INITIAL = 1000;
+let chartSym = null;
+
+// Stock: { sym, name, vol, sector, cumPct, history: [0,...], round: 0 }
+let stocks = STOCK_DATA.map(([sym,name,vol,sector]) => ({
+  sym, name, vol, sector, cumPct: 0, history: [0], round: 0,
+  crashIn: Math.floor(Math.random() * 18) + 8  // crash nach 8–25 Runden Investition
+}));
+
+// Holdings: { sym: { entries: [{id,amount,buyInPct,buyInRound,color}], roundsHeld: 0 } }
+let holdings = {};
+let entryCounter = 0;
+
+// ── FORMAT ──────────────────────────────────────────────────────────────
+function fmt(n, dec=2) {
+  const abs = Math.abs(n).toFixed(dec).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  return (n < 0 ? '-' : '') + '€' + abs;
+}
+function fmtPct(n) {
+  return (n >= 0 ? '+' : '') + n.toFixed(2).replace('.', ',') + '%';
+}
+function cc(n) { return n > 0 ? 'up' : (n < 0 ? 'dn' : 'zero'); }
+
+// ── PRICE UPDATE ─────────────────────────────────────────────────────────
+function updatePrices() {
+  globalRound++;
+
+  // ── DOWNFALL STATE MACHINE ──
+  const ds = downfall;
+  const dsStock = stocks.find(x => x.sym === ds.sym);
+
+  if (ds.phase === 'waiting' && globalRound >= ds.startRound) {
+    ds.phase = 'falling';
+    ds.fallRoundsLeft = 12;
+    notify(`⚠️ ${ds.sym} zeigt ungewöhnliche Bewegungen…`, 'err');
+    SFX.warning();
+  }
+
+  if (ds.phase === 'falling' && dsStock) {
+    // Spread the fall over 12 rounds
+    const stepPct = (ds.targetPct - dsStock.cumPct) / ds.fallRoundsLeft;
+    dsStock.cumPct += stepPct + (Math.random() * 1.2 - 0.6); // small noise
+    dsStock.round++;
+    dsStock.history.push(dsStock.cumPct);
+    ds.fallRoundsLeft--;
+    if (ds.fallRoundsLeft <= 0) {
+      ds.phase = 'recovering';
+      ds.recoverPhaseRound = globalRound;
+      notify(`💥 KOLLAPS: ${ds.sym} hat -57% erreicht – beginnt zu erholen`, 'err');
+      SFX.collapse();
+    }
+    // Skip normal update for this stock
+  } else if (ds.phase === 'recovering' && dsStock) {
+    // Quick recovery: +3–5% per round until back near 0%
+    const recoveryStep = Math.random() * 2.5 + 2.5;
+    dsStock.cumPct = Math.min(dsStock.cumPct + recoveryStep, 2);
+    dsStock.round++;
+    dsStock.history.push(dsStock.cumPct);
+    if (dsStock.cumPct >= -5) {
+      ds.phase = 'done';
+      // Schedule next downfall in ~60 rounds (~10 min)
+      downfall = {
+        sym: pickRandom([ds.sym]),
+        phase: 'waiting',
+        startRound: globalRound + Math.floor(Math.random() * 20) + 50,
+        fallRoundsLeft: 0,
+        targetPct: -(Math.random() * 10 + 52),
+        recoverPhaseRound: 0,
+        prevSym: ds.sym,
+      };
+      notify(`📈 ${ds.sym} erholt sich`, 'ok');
+      SFX.recover();
+    }
+    // Skip normal update for this stock
+  }
+
+  // Normal update for all other stocks
+  stocks.forEach(s => {
+    // Skip downfall stock if it was already updated above
+    if (s.sym === ds.sym && (ds.phase === 'falling' || ds.phase === 'recovering')) return;
+
+    const pos = holdings[s.sym];
+    let drift = 0;
+    let crashed = false;
+    if (pos && pos.entries.length > 0) {
+      pos.roundsHeld++;
+      if (pos.roundsHeld >= s.crashIn) {
+        const crashDelta = -(Math.random() * 20 + 15);
+        s.cumPct += crashDelta;
+        s.round++;
+        s.history.push(s.cumPct);
+        pos.roundsHeld = 0;
+        s.crashIn = Math.floor(Math.random() * 18) + 8;
+        crashed = true;
+      } else {
+        drift = Math.min(pos.roundsHeld * 0.06, 1.5);
+      }
+    }
+    if (!crashed) {
+      const maxDelta = VOL_DELTA[s.vol];
+      const rand = (Math.random() * maxDelta * 2) - maxDelta;
+      s.cumPct += rand + drift;
+      s.round++;
+      s.history.push(s.cumPct);
+    }
+  });
+}
+
+// ── POSITION HELPERS ─────────────────────────────────────────────────────
+function entryCurrentVal(s, e) {
+  const lev = e.leverage || 1;
+  const rawChange = (s.cumPct - e.buyInPct) / 100;
+  return e.amount * (1 + lev * rawChange);
+}
+function posCurrentVal(sym) {
+  const s = stocks.find(x => x.sym === sym);
+  const pos = holdings[sym];
+  if (!pos) return 0;
+  return pos.entries.reduce((sum, e) => sum + entryCurrentVal(s, e), 0);
+}
+function posOrigVal(sym) {
+  const pos = holdings[sym];
+  if (!pos) return 0;
+  return pos.entries.reduce((sum, e) => sum + e.amount, 0);
+}
+function getPortVal() {
+  return Object.keys(holdings).reduce((sum, sym) => sum + posCurrentVal(sym), 0);
+}
+
+// ── TRADE ────────────────────────────────────────────────────────────────
+let currentLev = 1;
+function setLev(n) {
+  currentLev = n;
+  [1,2,3,4].forEach(i => {
+    const btn = document.getElementById('lev-'+i);
+    if (btn) btn.classList.toggle('active', i === n);
+  });
+}
+
+function coSetAmt(v) { document.getElementById('co-inp').value = v; }
+function coMaxBuy()  { document.getElementById('co-inp').value = cash.toFixed(2); }
+
+function showCoMsg(msg, type) {
+  const el = document.getElementById('co-msg');
+  el.textContent = '// ' + msg; el.className = 'co-msg ' + type;
+  setTimeout(() => { el.textContent = ''; el.className = 'co-msg'; }, 3000);
+}
+
+function coBuy() {
+  const sym = chartSym;
+  const s = stocks.find(x => x.sym === sym);
+  const amt = parseFloat(document.getElementById('co-inp').value) || 0;
+  if (amt < 0.01) { showCoMsg('Ungültiger Betrag', 'err'); return; }
+  if (amt > cash)  { showCoMsg('Nicht genug Kapital', 'err'); return; }
+
+  // Save auto-sell / auto-buy from inputs to per-stock settings
+  const asVal  = parseFloat(document.getElementById('co-as').value);
+  const abPct  = parseFloat(document.getElementById('co-ab-pct').value);
+  const abAmt  = parseFloat(document.getElementById('co-ab-amt').value);
+  const ss = getSettings(sym);
+  if (!isNaN(asVal)) ss.autoSellPct = asVal;
+  if (!isNaN(abPct)) ss.autoBuyPct  = abPct;
+  if (!isNaN(abAmt) && abAmt > 0) ss.autoBuyAmt = abAmt;
+
+  cash -= amt;
+  if (!holdings[sym]) holdings[sym] = { entries: [], roundsHeld: 0 };
+  const colorIdx = holdings[sym].entries.length % ENTRY_COLORS.length;
+  holdings[sym].entries.push({
+    id: ++entryCounter,
+    amount: amt,
+    buyInPct: s.cumPct,
+    buyInRound: s.history.length - 1,
+    color: ENTRY_COLORS[colorIdx],
+    leverage: currentLev,
+  });
+  const levStr = currentLev > 1 ? ` · ${currentLev}× Hebel` : '';
+  showCoMsg(`${fmt(amt)} investiert bei ${fmtPct(s.cumPct)}${levStr}`, 'ok');
+  notify(`▲ KAUF ${sym}: ${fmt(amt)}${levStr}`, 'ok');
+  SFX.buy();
+  renderAll(); drawChart();
+}
+
+function coSell() {
+  const sym = chartSym;
+  const curVal = posCurrentVal(sym);
+  const origVal = posOrigVal(sym);
+  if (curVal < 0.01) { showCoMsg('Keine Position vorhanden', 'err'); return; }
+
+  // Alles verkaufen
+  const s = stocks.find(x => x.sym === sym);
+  realizedPnL += curVal - origVal;
+  cash += curVal;
+  delete holdings[sym];
+
+  showCoMsg(`Alles verkauft – ${fmt(curVal)} erhalten`, 'ok');
+  notify(`▼ VERKAUF ${sym}: ${fmt(curVal)} erhalten`, 'ok');
+  SFX.sell();
+  renderAll(); drawChart();
+}
+
+function onSettingsInput() {
+  // Save live values to stockSettings immediately so lines persist
+  if (!chartSym) return;
+  const ss = getSettings(chartSym);
+  const asVal = parseFloat(document.getElementById('co-as').value);
+  const abPct = parseFloat(document.getElementById('co-ab-pct').value);
+  const abAmt = parseFloat(document.getElementById('co-ab-amt').value);
+  ss.autoSellPct = isNaN(asVal) ? null : asVal;
+  ss.autoBuyPct  = isNaN(abPct) ? null : abPct;
+  if (!isNaN(abAmt) && abAmt > 0) ss.autoBuyAmt = abAmt;
+  drawChart();
+}
+
+// ── CHART ────────────────────────────────────────────────────────────────
+function openChart(sym) {
+  chartSym = sym;
+  document.getElementById('chart-overlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  // Reset leverage to 1× on every chart open
+  setLev(1);
+  // Populate inputs from existing settings
+  const ss = stockSettings[sym] || {};
+  const asEl = document.getElementById('co-as');
+  const abPctEl = document.getElementById('co-ab-pct');
+  const abAmtEl = document.getElementById('co-ab-amt');
+  asEl.value    = ss.autoSellPct != null ? ss.autoSellPct : '';
+  abPctEl.value = ss.autoBuyPct  != null ? ss.autoBuyPct  : '';
+  abAmtEl.value = ss.autoBuyAmt  != null ? ss.autoBuyAmt  : '';
+  updateChartOverlay();
+  requestAnimationFrame(() => { resizeChart(); drawChart(); });
+}
+
+function closeChart() {
+  document.getElementById('chart-overlay').classList.remove('open');
+  document.body.style.overflow = '';
+  chartSym = null;
+}
+
+function resizeChart() {
+  const wrap = document.getElementById('co-canvas-wrap');
+  const canvas = document.getElementById('chart-canvas');
+  canvas.width  = wrap.clientWidth;
+  canvas.height = wrap.clientHeight;
+}
+
+function updateChartOverlay() {
+  if (!chartSym) return;
+  const s = stocks.find(x => x.sym === chartSym);
+  document.getElementById('co-sym').textContent  = s.sym;
+  document.getElementById('co-name').textContent = s.name;
+  const pctEl = document.getElementById('co-pct');
+  pctEl.textContent = fmtPct(s.cumPct);
+  pctEl.className = cc(s.cumPct);
+
+  // Badges
+  const bd = document.getElementById('co-badges');
+  bd.innerHTML = `<span class="sc-sector">${s.sector}</span><span class="sc-vol ${VOL_CLS[s.vol]}">${VOL_LABEL[s.vol]}</span>`;
+
+  // Position info
+  const pos = holdings[chartSym];
+  const orig = posOrigVal(chartSym);
+  const cur  = posCurrentVal(chartSym);
+  const pnl  = cur - orig;
+
+  document.getElementById('cop-orig').textContent = fmt(orig);
+  const curEl = document.getElementById('cop-cur');
+  curEl.textContent = fmt(cur); curEl.style.color = cur >= orig ? 'var(--green)' : 'var(--red)';
+  const pnlEl = document.getElementById('cop-pnl');
+  pnlEl.textContent = (pnl >= 0 ? '+' : '') + fmt(pnl);
+  pnlEl.style.color = pnl >= 0 ? 'var(--green)' : 'var(--red)';
+
+  // Entry list
+  const el = document.getElementById('co-entries');
+  if (!pos || pos.entries.length === 0) {
+    el.innerHTML = '<div style="font-family:var(--mono);font-size:10px;color:var(--text2);padding:8px 0">// keine Käufe</div>';
+    return;
+  }
+  el.innerHTML = pos.entries.map(e => {
+    const eVal = entryCurrentVal(s, e);
+    const ePnl = eVal - e.amount;
+    const ePct = ((eVal - e.amount) / e.amount) * 100;
+    const levStr = e.leverage > 1 ? ` · ${e.leverage}× Hebel` : '';
+    return `<div class="co-entry" style="border-left-color:${e.color}">
+      <div class="co-entry-left">
+        <div class="co-entry-amt">${fmt(e.amount)}</div>
+        <div class="co-entry-meta">Einstieg: ${fmtPct(e.buyInPct)}${levStr}</div>
+      </div>
+      <div class="co-entry-right">
+        <div class="co-entry-cur" style="color:${eVal>=e.amount?'var(--green)':'var(--red)'}">${fmt(eVal)}</div>
+        <div class="co-entry-pnl ${cc(ePnl)}">${ePnl>=0?'+':''}${fmt(ePnl)} (${fmtPct(ePct)})</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function drawChart() {
+  if (!chartSym) return;
+  const canvas = document.getElementById('chart-canvas');
+  if (!canvas || canvas.width === 0) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+
+  const s = stocks.find(x => x.sym === chartSym);
+  const hist = s.history;
+  const pos  = holdings[chartSym];
+
+  const pad = { top: 32, right: pos && pos.entries.length > 0 ? 80 : 30, bottom: 36, left: 64 };
+  const pw = W - pad.left - pad.right;
+  const ph = H - pad.top  - pad.bottom;
+
+  // Compute y range – include AS/AB threshold values
+  const ss = stockSettings[chartSym] || {};
+  const vals = [...hist];
+  if (pos) pos.entries.forEach(e => vals.push(e.buyInPct));
+  if (ss.autoSellPct != null) vals.push(ss.autoSellPct);
+  if (ss.autoBuyPct  != null) vals.push(ss.autoBuyPct);
+  // Also include live input values
+  const liveAS  = parseFloat(document.getElementById('co-as')?.value);
+  const liveAB  = parseFloat(document.getElementById('co-ab-pct')?.value);
+  if (!isNaN(liveAS)) vals.push(liveAS);
+  if (!isNaN(liveAB)) vals.push(liveAB);
+  let minY = Math.min(...vals, -0.5);
+  let maxY = Math.max(...vals,  0.5);
+  const rng = maxY - minY;
+  minY -= rng * 0.12; maxY += rng * 0.12;
+
+  const xOf = i => pad.left + (hist.length <= 1 ? pw/2 : (i / (hist.length - 1)) * pw);
+  const yOf = v => pad.top + ph - ((v - minY) / (maxY - minY)) * ph;
+
+  // Grid lines
+  ctx.font = '10px Share Tech Mono';
+  for (let gi = 0; gi <= 5; gi++) {
+    const gv = minY + (maxY - minY) * (gi / 5);
+    const gy = yOf(gv);
+    ctx.strokeStyle = '#151f2b'; ctx.lineWidth = 1; ctx.setLineDash([]);
+    ctx.beginPath(); ctx.moveTo(pad.left, gy); ctx.lineTo(W - pad.right, gy); ctx.stroke();
+    ctx.fillStyle = '#3a5a78'; ctx.textAlign = 'right';
+    ctx.fillText(fmtPct(gv), pad.left - 6, gy + 4);
+  }
+
+  // Zero line
+  const y0 = yOf(0);
+  ctx.strokeStyle = '#2a4060'; ctx.lineWidth = 1.5; ctx.setLineDash([]);
+  ctx.beginPath(); ctx.moveTo(pad.left, y0); ctx.lineTo(W - pad.right, y0); ctx.stroke();
+  ctx.fillStyle = '#4a7a99'; ctx.textAlign = 'right';
+  ctx.fillText('0,00%', pad.left - 6, y0 + 4);
+
+  // Buy-in horizontal dashed lines
+  if (pos) {
+    pos.entries.forEach(e => {
+      const ey = yOf(e.buyInPct);
+      ctx.strokeStyle = e.color; ctx.lineWidth = 1; ctx.setLineDash([5, 4]);
+      ctx.globalAlpha = 0.45;
+      ctx.beginPath(); ctx.moveTo(pad.left, ey); ctx.lineTo(W - pad.right, ey); ctx.stroke();
+      ctx.globalAlpha = 1; ctx.setLineDash([]);
+      ctx.fillStyle = e.color; ctx.textAlign = 'left'; ctx.font = '9px Share Tech Mono';
+      ctx.fillText(fmtPct(e.buyInPct), W - pad.right + 5, ey + 3);
+    });
+  }
+
+  // AUTO-SELL line (green dashed) – from stockSettings or live input
+  const asThreshold = ss.autoSellPct != null ? ss.autoSellPct : (isNaN(liveAS) ? null : liveAS);
+  if (asThreshold != null) {
+    const asy = yOf(asThreshold);
+    ctx.strokeStyle = '#00ff88'; ctx.lineWidth = 1.5; ctx.setLineDash([4, 3]);
+    ctx.globalAlpha = 0.8;
+    ctx.beginPath(); ctx.moveTo(pad.left, asy); ctx.lineTo(W - pad.right, asy); ctx.stroke();
+    ctx.globalAlpha = 1; ctx.setLineDash([]);
+    ctx.fillStyle = '#00ff88'; ctx.textAlign = 'left'; ctx.font = 'bold 9px Share Tech Mono';
+    ctx.fillText('SELL ' + fmtPct(asThreshold), W - pad.right + 5, asy - 2);
+  }
+
+  // AUTO-BUY line (red dashed) – from stockSettings or live input
+  const abThreshold = ss.autoBuyPct != null ? ss.autoBuyPct : (isNaN(liveAB) ? null : liveAB);
+  if (abThreshold != null) {
+    const aby = yOf(abThreshold);
+    ctx.strokeStyle = '#ff2d55'; ctx.lineWidth = 1.5; ctx.setLineDash([4, 3]);
+    ctx.globalAlpha = 0.8;
+    ctx.beginPath(); ctx.moveTo(pad.left, aby); ctx.lineTo(W - pad.right, aby); ctx.stroke();
+    ctx.globalAlpha = 1; ctx.setLineDash([]);
+    ctx.fillStyle = '#ff2d55'; ctx.textAlign = 'left'; ctx.font = 'bold 9px Share Tech Mono';
+    ctx.fillText('BUY ' + fmtPct(abThreshold), W - pad.right + 5, aby + 10);
+  }
+
+  // Main line
+  if (hist.length >= 2) {
+    const isUp = hist[hist.length - 1] >= 0;
+    const lineCol = isUp ? '#00ff88' : '#ff2d55';
+
+    // Area gradient
+    const gy0 = yOf(0);
+    const grad = ctx.createLinearGradient(0, isUp ? yOf(maxY) : yOf(minY), 0, gy0);
+    grad.addColorStop(0, isUp ? 'rgba(0,255,136,0.18)' : 'rgba(255,45,85,0.18)');
+    grad.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.beginPath();
+    hist.forEach((v, i) => {
+      const x = xOf(i), y = yOf(v);
+      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    });
+    ctx.lineTo(xOf(hist.length - 1), gy0);
+    ctx.lineTo(xOf(0), gy0);
+    ctx.closePath();
+    ctx.fillStyle = grad; ctx.fill();
+
+    // Line
+    ctx.beginPath();
+    hist.forEach((v, i) => {
+      const x = xOf(i), y = yOf(v);
+      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    });
+    ctx.strokeStyle = lineCol; ctx.lineWidth = 2.5; ctx.setLineDash([]); ctx.stroke();
+
+    // Current dot
+    const cx = xOf(hist.length - 1), cy = yOf(hist[hist.length - 1]);
+    ctx.shadowColor = lineCol; ctx.shadowBlur = 12;
+    ctx.beginPath(); ctx.arc(cx, cy, 5, 0, Math.PI * 2);
+    ctx.fillStyle = lineCol; ctx.fill();
+    ctx.shadowBlur = 0;
+  }
+
+  // Buy-in dots
+  if (pos) {
+    pos.entries.forEach(e => {
+      const x = xOf(e.buyInRound);
+      const y = yOf(e.buyInPct);
+      ctx.shadowColor = e.color; ctx.shadowBlur = 14;
+      ctx.beginPath(); ctx.arc(x, y, 7, 0, Math.PI * 2);
+      ctx.fillStyle = e.color; ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.strokeStyle = '#07090d'; ctx.lineWidth = 2; ctx.stroke();
+      // Amount + leverage label
+      ctx.fillStyle = e.color;
+      ctx.font = 'bold 11px Share Tech Mono';
+      ctx.textAlign = 'left';
+      const levStr = e.leverage > 1 ? ` ${e.leverage}×` : '';
+      ctx.fillText(fmt(e.amount) + levStr, x + 10, y - 8);
+    });
+  }
+
+  // X-axis: round labels
+  ctx.fillStyle = '#2a4060'; ctx.font = '9px Share Tech Mono'; ctx.textAlign = 'center';
+  const stepX = Math.max(1, Math.floor(hist.length / 8));
+  for (let i = 0; i < hist.length; i += stepX) {
+    ctx.fillText('R' + i, xOf(i), H - pad.bottom + 16);
+  }
+  ctx.fillText('R' + (hist.length - 1), xOf(hist.length - 1), H - pad.bottom + 16);
+}
+
+// ── RENDER ───────────────────────────────────────────────────────────────
+function buildCards() {
+  const list = document.getElementById('stock-list');
+  list.innerHTML = '';
+  stocks.forEach(s => {
+    const d = document.createElement('div');
+    d.className = 'stock-card';
+    d.id = 'card-' + s.sym;
+    d.onclick = () => openChart(s.sym);
+    d.innerHTML = `
+      <div class="sc-sym">${s.sym}</div>
+      <div>
+        <div class="sc-name">${s.name}</div>
+        <div class="sc-meta">
+          <span class="sc-sector">${s.sector}</span>
+          <span class="sc-vol ${VOL_CLS[s.vol]}">${VOL_LABEL[s.vol]}</span>
+        </div>
+        <div class="sc-invest-badge" id="badge-${s.sym}"></div>
+      </div>
+      <div class="sc-right">
+        <div class="sc-pct zero" id="pct-${s.sym}">+0,00%</div>
+        <div class="sc-val" id="val-${s.sym}"></div>
+      </div>`;
+    list.appendChild(d);
+  });
+}
+
+function updateCards() {
+  stocks.forEach(s => {
+    const pctEl  = document.getElementById('pct-'  + s.sym);
+    const valEl  = document.getElementById('val-'  + s.sym);
+    const badge  = document.getElementById('badge-' + s.sym);
+    const card   = document.getElementById('card-' + s.sym);
+    if (!pctEl) return;
+
+    pctEl.textContent = fmtPct(s.cumPct);
+    pctEl.className = 'sc-pct ' + cc(s.cumPct);
+
+    if (Math.abs(s.history.length > 1 ? s.history[s.history.length-1] - s.history[s.history.length-2] : 0) > 0.001) {
+      const diff = s.history[s.history.length-1] - s.history[s.history.length-2];
+      card.classList.add(diff >= 0 ? 'flash-up' : 'flash-dn');
+      setTimeout(() => card.classList.remove('flash-up', 'flash-dn'), 700);
+    }
+
+    const cur = posCurrentVal(s.sym);
+    const orig = posOrigVal(s.sym);
+    if (cur > 0.001) {
+      card.classList.add('owned');
+      badge.textContent = fmt(orig) + ' investiert';
+      valEl.innerHTML = '<span>' + fmt(cur) + '</span> aktuell';
+      valEl.style.color = cur >= orig ? 'var(--green)' : 'var(--red)';
+    } else {
+      card.classList.remove('owned');
+      badge.textContent = '';
+      valEl.innerHTML = '';
+    }
+  });
+}
+
+function updateHeader() {
+  const pv = getPortVal(); const total = cash + pv; const pnl = total - INITIAL;
+  document.getElementById('h-cash').textContent  = fmt(cash);
+  document.getElementById('h-port').textContent  = fmt(pv);
+  document.getElementById('h-total').textContent = fmt(total);
+  const el = document.getElementById('h-pnl');
+  el.textContent = (pnl >= 0 ? '+' : '') + fmt(pnl);
+  el.style.color  = pnl >= 0 ? 'var(--green)' : 'var(--red)';
+}
+
+function updateSidebar() {
+  const pv = getPortVal(); const total = cash + pv; const pnl = total - INITIAL;
+  document.getElementById('sb-cash').textContent = fmt(cash);
+  document.getElementById('sb-portval').textContent = fmt(pv);
+  const pnlEl = document.getElementById('sb-pnl');
+  pnlEl.textContent = (pnl >= 0 ? '+' : '') + fmt(pnl);
+  pnlEl.style.color = pnl >= 0 ? 'var(--green)' : 'var(--red)';
+  const rEl = document.getElementById('sb-rpnl');
+  rEl.textContent = (realizedPnL >= 0 ? '+' : '') + fmt(realizedPnL);
+  rEl.style.color = realizedPnL >= 0 ? 'var(--green)' : 'var(--red)';
+
+  const pos = document.getElementById('sb-positions');
+  const empty = document.getElementById('sb-empty');
+  const owned = Object.keys(holdings).filter(sym => holdings[sym].entries.length > 0);
+
+  [...pos.querySelectorAll('.sb-card')].forEach(el => el.remove());
+
+  if (owned.length === 0) { empty.style.display = 'block'; return; }
+  empty.style.display = 'none';
+
+  owned.forEach(sym => {
+    const s = stocks.find(x => x.sym === sym);
+    const cur  = posCurrentVal(sym);
+    const orig = posOrigVal(sym);
+    const p    = cur - orig;
+    const pct  = orig > 0 ? ((cur - orig) / orig) * 100 : 0;
+    const card = document.createElement('div');
+    card.className = 'sb-card';
+    card.innerHTML = `
+      <div class="sb-card-top">
+        <span class="sb-card-sym">${sym}</span>
+        <span class="sb-card-val" style="color:${cur>=orig?'var(--green)':'var(--red)'}">${fmt(cur)}</span>
+      </div>
+      <div class="sb-card-bot">
+        <span class="sb-card-inv">${fmt(orig)} invest. · ${fmtPct(s.cumPct)}</span>
+        <span class="sb-card-pnl ${cc(p)}">${p>=0?'+':''}${fmt(p)} (${fmtPct(pct)})</span>
+      </div>`;
+    card.onclick = () => openChart(sym);
+    pos.appendChild(card);
+  });
+}
+
+function checkAutoActions() {
+  stocks.forEach(s => {
+    const ss = stockSettings[s.sym];
+    if (!ss) return;
+
+    // AUTO-SELL: trigger when cumPct crosses the threshold
+    if (ss.autoSellPct != null && holdings[s.sym] && holdings[s.sym].entries.length > 0) {
+      if (s.cumPct >= ss.autoSellPct) {
+        const curVal  = posCurrentVal(s.sym);
+        const origVal = posOrigVal(s.sym);
+        realizedPnL += curVal - origVal;
+        cash += curVal;
+        delete holdings[s.sym];
+        notify(`⚡ AUTO-SELL ${s.sym}: ${fmt(curVal)} erhalten (Ziel: ${fmtPct(ss.autoSellPct)} erreicht)`, 'ok');
+        SFX.autoSell();
+      }
+    }
+
+    // AUTO-BUY: trigger when cumPct drops to or below the threshold
+    if (ss.autoBuyPct != null && ss.autoBuyAmt > 0) {
+      if (s.cumPct <= ss.autoBuyPct && cash >= ss.autoBuyAmt) {
+        const amt = Math.min(ss.autoBuyAmt, cash);
+        cash -= amt;
+        if (!holdings[s.sym]) holdings[s.sym] = { entries: [], roundsHeld: 0 };
+        const colorIdx = holdings[s.sym].entries.length % ENTRY_COLORS.length;
+        holdings[s.sym].entries.push({
+          id: ++entryCounter,
+          amount: amt,
+          buyInPct: s.cumPct,
+          buyInRound: s.history.length - 1,
+          color: ENTRY_COLORS[colorIdx],
+          leverage: 1,
+        });
+        // Reset trigger so it doesn't fire every round
+        ss.autoBuyPct = null;
+        notify(`⚡ AUTO-BUY ${s.sym}: ${fmt(amt)} gekauft bei ${fmtPct(s.cumPct)}`, 'ok');
+        SFX.autoBuy();
+      }
+    }
+  });
+}
+
+function renderAll() {
+  checkAutoActions();
+  updateCards();
+  updateHeader();
+  updateSidebar();
+  if (chartSym) { updateChartOverlay(); drawChart(); }
+}
+
+// ── COUNTDOWN ────────────────────────────────────────────────────────────
+const INTERVAL = 10; let countdown = INTERVAL;
+function tick() {
+  countdown--;
+  if (countdown <= 0) {
+    updatePrices();
+    SFX.tick();
+    renderAll();
+    countdown = INTERVAL;
+  }
+  document.getElementById('cd-num').textContent = countdown;
+  document.getElementById('pb').style.width = (countdown / INTERVAL * 100) + '%';
+}
+
+// ── NOTIFY ───────────────────────────────────────────────────────────────
+let nTimer;
+function notify(msg, type) {
+  clearTimeout(nTimer);
+  const n = document.getElementById('notif');
+  n.textContent = msg; n.className = 'show ' + type;
+  nTimer = setTimeout(() => n.classList.remove('show'), 3000);
+}
+
+// ── RESIZE HANDLER ───────────────────────────────────────────────────────
+window.addEventListener('resize', () => {
+  if (chartSym) { resizeChart(); drawChart(); }
+});
+
+// ── SOUND ENGINE (Web Audio API) ─────────────────────────────────────────
+let audioCtx = null;
+function getAudio() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  return audioCtx;
+}
+
+function playTone({ type='sine', freq=440, freq2=null, duration=0.18, vol=0.18, attack=0.005, decay=0.05, sustain=0.6, release=0.1, delay=0 }) {
+  try {
+    const ac = getAudio();
+    const t = ac.currentTime + delay;
+    const osc = ac.createOscillator();
+    const gain = ac.createGain();
+    osc.connect(gain); gain.connect(ac.destination);
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, t);
+    if (freq2) osc.frequency.linearRampToValueAtTime(freq2, t + duration);
+    gain.gain.setValueAtTime(0, t);
+    gain.gain.linearRampToValueAtTime(vol, t + attack);
+    gain.gain.setValueAtTime(vol * sustain, t + attack + decay);
+    gain.gain.linearRampToValueAtTime(0, t + duration + release);
+    osc.start(t); osc.stop(t + duration + release + 0.01);
+  } catch(e) {}
+}
+
+function playNoise({ duration=0.1, vol=0.08, freq=800, q=1, delay=0 }) {
+  try {
+    const ac = getAudio();
+    const t = ac.currentTime + delay;
+    const bufLen = ac.sampleRate * (duration + 0.05);
+    const buf = ac.createBuffer(1, bufLen, ac.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < bufLen; i++) data[i] = Math.random() * 2 - 1;
+    const src = ac.createBufferSource();
+    src.buffer = buf;
+    const filter = ac.createBiquadFilter();
+    filter.type = 'bandpass'; filter.frequency.value = freq; filter.Q.value = q;
+    const gain = ac.createGain();
+    src.connect(filter); filter.connect(gain); gain.connect(ac.destination);
+    gain.gain.setValueAtTime(vol, t);
+    gain.gain.linearRampToValueAtTime(0, t + duration);
+    src.start(t); src.stop(t + duration + 0.05);
+  } catch(e) {}
+}
+
+const SFX = {
+  click() {
+    // Soft UI tap
+    playTone({ type:'sine', freq:880, freq2:780, duration:0.06, vol:0.10, attack:0.002, decay:0.01, release:0.04 });
+  },
+  buy() {
+    // Rising two-tone chime
+    playTone({ type:'triangle', freq:440, freq2:660, duration:0.12, vol:0.22, attack:0.008 });
+    playTone({ type:'triangle', freq:660, freq2:880, duration:0.12, vol:0.18, attack:0.008, delay:0.1 });
+  },
+  sell() {
+    // Falling tone
+    playTone({ type:'triangle', freq:520, freq2:320, duration:0.15, vol:0.22, attack:0.005 });
+    playTone({ type:'triangle', freq:340, freq2:220, duration:0.12, vol:0.14, attack:0.005, delay:0.12 });
+  },
+  autoBuy() {
+    // Quick double-beep up
+    playTone({ type:'square', freq:600, duration:0.07, vol:0.12, attack:0.003, decay:0.02 });
+    playTone({ type:'square', freq:800, duration:0.07, vol:0.12, attack:0.003, decay:0.02, delay:0.1 });
+  },
+  autoSell() {
+    // Quick double-beep down
+    playTone({ type:'square', freq:700, duration:0.07, vol:0.12, attack:0.003, decay:0.02 });
+    playTone({ type:'square', freq:480, duration:0.07, vol:0.12, attack:0.003, decay:0.02, delay:0.1 });
+  },
+  tick() {
+    // Subtle clock tick on each price update
+    playNoise({ duration:0.03, vol:0.04, freq:2400, q:3 });
+  },
+  warning() {
+    // Low rumble + dissonant tone for crash warning
+    playTone({ type:'sawtooth', freq:120, freq2:90, duration:0.5, vol:0.14, attack:0.02, release:0.3 });
+    playTone({ type:'sawtooth', freq:127, freq2:95, duration:0.5, vol:0.10, attack:0.02, release:0.3, delay:0.01 });
+  },
+  collapse() {
+    // Dramatic downward sweep + noise burst
+    playTone({ type:'sawtooth', freq:320, freq2:60, duration:0.7, vol:0.25, attack:0.01, decay:0.1, release:0.4 });
+    playNoise({ duration:0.25, vol:0.15, freq:200, q:0.5, delay:0.1 });
+    playTone({ type:'sine', freq:80, duration:0.8, vol:0.20, attack:0.02, release:0.5, delay:0.2 });
+  },
+  recover() {
+    // Soft ascending arpeggio
+    [330, 440, 550, 660].forEach((f, i) => {
+      playTone({ type:'sine', freq:f, duration:0.14, vol:0.14, attack:0.01, release:0.1, delay:i*0.08 });
+    });
+  },
+};
+
+// ── INIT ─────────────────────────────────────────────────────────────────
+// Global UI click sound – fires on every button in the game
+document.addEventListener('click', e => {
+  if (e.target.closest('button, .stock-card, .sb-card')) SFX.click();
+}, true);
+
+buildCards();
+renderAll();
+setInterval(tick, 1000);
+</script>
+</body>
+</html>
