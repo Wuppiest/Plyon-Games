@@ -31,7 +31,15 @@ jobs:
         with:
           path: .
           name: github-pages-${{ github.run_attempt }} # eigener Name, sonst scheitert ein erneuter Versuch
+      # GitHub findet das frisch hochgeladene Paket manchmal nicht sofort, deshalb ein zweiter Versuch
       - id: deploy
+        uses: actions/deploy-pages@v4
+        continue-on-error: true
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}
+      - if: steps.deploy.outcome == 'failure'
+        run: sleep 20
+      - if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
         with:
           artifact_name: github-pages-${{ github.run_attempt }}
