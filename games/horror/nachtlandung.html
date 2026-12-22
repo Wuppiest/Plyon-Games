@@ -31,6 +31,9 @@ button{font-family:inherit;cursor:pointer}
 #cross{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:rgba(255,255,255,.75);box-shadow:0 0 3px #000}
 #cross.on{width:10px;height:10px;margin:-5px 0 0 -5px;background:var(--yel)}
 #prompt{position:absolute;left:50%;top:calc(50% + 22px);transform:translateX(-50%);font-size:22px;line-height:30px;width:30px;height:30px;text-align:center;font-weight:bold;color:#1a1408;background:var(--yel);border:2px solid #fff3c0;border-radius:4px;text-shadow:none;font-family:Arial,sans-serif;font-size:19px;box-shadow:0 3px 0 #6a5418,0 0 12px rgba(255,210,60,.35)}
+#wp{position:absolute;transform:translate(-50%,-100%);color:var(--yel);font-size:20px;text-align:center;white-space:nowrap;pointer-events:none}
+#wp span{background:rgba(0,0,0,.6);padding:2px 8px}
+#wp b{display:block;font-size:18px;line-height:20px}
 #prompt.lock{background:rgba(0,0,0,.6);color:#fff;border-color:#888;box-shadow:none}
 #hotbar{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:6px}
 .slot{width:64px;height:64px;background:var(--bg);border:2px solid #333;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:15px;color:var(--dim);position:relative}
@@ -183,6 +186,7 @@ input[type=range]{width:220px;accent-color:#c2362f}
   <div id="objective"></div>
   <div id="notifs"></div>
   <div id="cross"></div>
+  <div id="wp" class="hide"></div>
   <div id="prompt" class="hide"></div>
   <div id="held"></div>
   <div id="hotbar"></div>
@@ -308,6 +312,7 @@ const L = {
       pc: 'Schalte den PC an der Theke ein (E).', booking: 'Nimm in SkyRest die erste Buchung an.',
       prep: 'Mach das Gästezimmer bereit:', tools: 'Besen & Müllsäcke stehen neben dem Lagerregal in deinem Zimmer.',
       wait: 'Warte auf deinen Gast (Ankunft {0}).', serve: 'Bediene den Gast an der Theke.', key: 'Gib dem Gast den Schlüssel – Schlüsselbrett hinter dir.',
+      pickup: 'Bestellung abholen: Waldmarkt in Kiefernbach, rotes Schild ABHOLUNG.', unload: 'Kisten von der Ladefläche holen und ins Lagerregal bringen.',
       free: 'Freie Zeit: Vorräte im Waldmarkt bestellen (PC), mit dem Pickup abholen.', sleep: 'Ab 21:00 kannst du schlafen gehen.',
       hunt: 'Finde das Ding. Nimm den Schläger (2). Taschenlampe: F.', clean: 'Beseitige die Spuren: Müllsack (4) + Besen (3).',
       checkout: 'Gast reist heute ab.', idle: 'Prüfe SkyRest für neue Buchungen.'
@@ -341,6 +346,7 @@ const L = {
     noBooking: 'Keine Buchung.', needKey: 'Du hast den Schlüssel noch nicht.', roomNotReadyWarn: 'Das Zimmer war nicht fertig!',
     deliverOk: 'Geliefert. Der Gast bedankt sich.', serviceT: 'Zimmerservice: {0}', serviceLate: 'Zimmerservice zu spät.',
     cessna: 'Die alte Cessna 172. Motor tot, Propeller gebrochen, Reifen platt. Eine Reparatur würde ein Vermögen kosten … irgendwann.',
+    pickupWord: 'ABHOLUNG', pickupSub: 'HIER KLINGELN', shopSub: 'LEBENSMITTEL · GETRÄNKE · HAUSHALT', openHours1: 'GEÖFFNET', openHours2: '7 – 20 UHR', ringBell: 'BITTE KLINGELN', noticeT: 'KIEFERNBACH AKTUELL', wpPickup: 'Abholung', wpHome: 'Flugplatz',
     shopSign: 'WALDMARKT', fieldSign: 'FLUGPLATZ TANNENGRUND', townSign: 'KIEFERNBACH', townAir: 'Flugplatz Kiefernbach (geschlossen)',
     welcome: 'Willkommen in Tannengrund.', closed: 'Geschlossen.',
   },
@@ -373,6 +379,7 @@ const L = {
       pc: 'Switch on the PC at the desk (E).', booking: 'Accept the first booking in SkyRest.',
       prep: 'Get the guest room ready:', tools: 'Broom & trash bags are next to the storage shelf in your room.',
       wait: 'Wait for your guest (arrival {0}).', serve: 'Serve the guest at the desk.', key: 'Give the guest the key – key board behind you.',
+      pickup: 'Collect your order: Waldmarkt in Kiefernbach, red PICK-UP sign.', unload: 'Get the crates off the truck bed and store them on the shelf.',
       free: 'Free time: order supplies at Waldmarkt (PC), pick them up with the truck.', sleep: 'From 9pm you can go to bed.',
       hunt: 'Find the thing. Take the bat (2). Flashlight: F.', clean: 'Remove the evidence: trash bag (4) + broom (3).',
       checkout: 'Guest checks out today.', idle: 'Check SkyRest for new bookings.'
@@ -401,6 +408,7 @@ const L = {
     noBooking: 'No booking.', needKey: 'You don\'t have the key yet.', roomNotReadyWarn: 'The room wasn\'t ready!',
     deliverOk: 'Delivered. The guest thanks you.', serviceT: 'Room service: {0}', serviceLate: 'Room service too late.',
     cessna: 'The old Cessna 172. Engine dead, propeller broken, flat tyre. Repairing it would cost a fortune … some day.',
+    pickupWord: 'PICK-UP', pickupSub: 'RING HERE', shopSub: 'GROCERIES · DRINKS · HOUSEHOLD', openHours1: 'OPEN', openHours2: '7am – 8pm', ringBell: 'PLEASE RING', noticeT: 'KIEFERNBACH NEWS', wpPickup: 'Pick-up', wpHome: 'Airfield',
     shopSign: 'WALDMARKT', fieldSign: 'TANNENGRUND AIRFIELD', townSign: 'KIEFERNBACH', townAir: 'Kiefernbach airstrip (closed)',
     welcome: 'Welcome to Tannengrund.', closed: 'Closed.',
   }
@@ -1276,7 +1284,7 @@ function buildHouse() {
   const root = new THREE.Group(); scene.add(root);
   // floors
   const fl = (x0, z0, x1, z1, m, ts = 2) => M(planeUV(x1 - x0, z1 - z0, ts), m, (x0 + x1) / 2, 0.04, (z0 + z1) / 2, root, -Math.PI / 2);
-  fl(-7, -6, 1, 6, MAT.floor); fl(1, 0, 7, 6, MAT.floor); fl(1, -6, 7, 0, mat(0xc8b8a0, { map: TX.floor })); fl(4.2, -6, 7, -3.2, MAT.floorTile, 0.8);
+  fl(-7, -6, 1, 6, MAT.floor); fl(1, 0, 7, 6, MAT.floor); { const gm = mat(0xc8b8a0, { map: TX.floor }); fl(1, -6, 4.2, 0, gm); fl(4.2, -3.2, 7, 0, gm); } fl(4.2, -6, 7, -3.2, MAT.floorTile, 0.8);
   // foundation & ceiling
   M(box(14.4, 0.5, 12.4), MAT.concrete, 0, -0.215, 0, root);
   M(planeUV(14, 12, 1.2), MAT.ceiling, 0, WH, 0, root, Math.PI / 2);
@@ -1418,7 +1426,7 @@ function buildOwnRoom() {
   DYN.bagRoll = fBagRoll(5.6, 0.15, 0.3, scene); DYN.bagRoll.children.forEach(c => c.userData.keep = true);
   hitBox(5.6, 0.2, 0.3, 0.35, 0.3, 0.3, I(() => !S.tools.bag ? t('pBags') : null, () => pickupTool('bag'))).userData.target = DYN.bagRoll;
   // mini fridge
-  const mfr = fFridge(6.55, 0.4, 0, scene, true); addCol(6.2, 0.1, 6.9, 0.75);
+  const mfr = fFridge(6.55, 0.4, 0, scene, true); DYN.mFridge = mfr; addCol(6.2, 0.1, 6.9, 0.75);
   hitBox(6.55, 0.45, 0.45, 0.6, 0.9, 0.6, I(() => HELD.kind === 'crate' ? t('pStore') : (HELD.kind === 'drinks' || HELD.kind === 'snacks') ? t('pPutBack') : t('pMiniFridge'), () => useMiniFridge())).userData.target = mfr;
   // cat cushion
   M(cyl(0.42, 0.45, 0.12, 12), mat('#7a2a3a', { flat: true }), 1.85, 0.06, 5.25, g); M(new THREE.TorusGeometry(0.4, 0.08, 5, 12), mat('#8a3a4a', { flat: true }), 1.85, 0.13, 5.25, g, Math.PI / 2);
@@ -1438,8 +1446,8 @@ function buildGuestRoom() {
   fNightstand(6.65, -0.45, -Math.PI / 2, g); fLamp(6.65, 0.55, -0.45, g);
   fWardrobe(1.65, -0.35, 0, g); addCol(1.1, -0.65, 2.2, -0.05);
   const gfr = fFridge(1.5, -5.55, Math.PI / 2, scene); addCol(1.15, -5.9, 1.85, -5.2);
-  DYN.gFridgeItems = G(1.5, 0, -5.55, scene);
-  hitBox(1.55, 0.75, -5.55, 0.65, 1.5, 0.65, I(() => (HELD.kind === 'drinks' || HELD.kind === 'snacks') ? t('pFridge') : t('pFridgeLook'), () => fillFridge())).userData.target = [gfr, DYN.gFridgeItems];
+  DYN.gFridge = gfr; DYN.gFridgeItems = gfr.userData.items;
+  hitBox(1.55, 0.75, -5.55, 0.65, 1.5, 0.65, I(() => (HELD.kind === 'drinks' || HELD.kind === 'snacks') ? t('pFridge') : t('pFridgeLook'), () => fillFridge())).userData.target = gfr;
   fRug(3.2, -2.2, 1.6, 2.4, g);
   // comfort upgrades (hidden until bought)
   DYN.comfort1 = new THREE.Group(); scene.add(DYN.comfort1); fPoster(3.2, 1.7, -0.12, Math.PI, DYN.comfort1, posterTex('map'), 1.0, 0.7); fPlant(3.9, -5.5, DYN.comfort1, 0.9); fChair(2.2, -4.6, 0.8, DYN.comfort1);
@@ -1500,7 +1508,7 @@ function inClearing(x, z, m = 0) {
   if (x > -32 - m && x < 50 + m && z > -40 - m && z < 22 + m) return true;              // house / apron / hangar
   if (x > RUNWAY.x0 - 70 - m && x < RUNWAY.x1 + 70 + m && z > RUNWAY.z - 22 - m && z < RUNWAY.z + 24 + m) return true; // runway strip
   if (Math.abs(z - RUNWAY.z) < 14 + m && Math.abs(x) < 520) return true;                // approach corridor (low trees removed)
-  if (Math.hypot(x - TOWN.x, z - TOWN.z) < 85 + m) return true;
+  if (Math.hypot(x - TOWN.x, z - TOWN.z) < 100 + m) return true;
   if (x > -140 - m && x < -60 + m && z > 960 - m && z < 1060 + m) return true;         // town strip
   return false;
 }
@@ -1571,14 +1579,14 @@ function ribbon(points, width, y, m, ts = 6) {
     const dx = q.x - o.x, dz = q.z - o.z, l = Math.hypot(dx, dz) || 1; const nx = -dz / l, nz = dx / l;
     if (i > 0) acc += Math.hypot(p.x - points[i - 1].x, p.z - points[i - 1].z);
     pos.push(p.x + nx * width / 2, y, p.z + nz * width / 2, p.x - nx * width / 2, y, p.z - nz * width / 2); uv.push(0, acc / ts, width / ts, acc / ts);
-    if (i < points.length - 1) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+    if (i < points.length - 1) { const a = i * 2; idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); }
   }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
   const mesh = new THREE.Mesh(g, m); scene.add(mesh); return mesh;
 }
 function buildGround() {
   const gr = new THREE.Group(); scene.add(gr);
-  const ground = M(planeUV(1600, 1700, 7), MAT.forest, 0, 0, 430, scene, -Math.PI / 2);
+  const ground = M(planeUV(1600, 1700, 7), MAT.forest, 0, -0.03, 430, scene, -Math.PI / 2);
   const grass = (x0, z0, x1, z1) => M(planeUV(x1 - x0, z1 - z0, 6), MAT.grass, (x0 + x1) / 2, 0.015, (z0 + z1) / 2, gr, -Math.PI / 2);
   grass(-34, -44, 52, 24); grass(RUNWAY.x0 - 72, RUNWAY.z - 24, RUNWAY.x1 + 72, RUNWAY.z + 26);
   // runway
@@ -1603,11 +1611,11 @@ function buildGround() {
   // road
   const curve = new THREE.CatmullRomCurve3(ROAD.map(p => V3(p[0], 0, p[1])), false, 'catmullrom', 0.3);
   const pts = curve.getSpacedPoints(Math.floor(curve.getLength() / 3)); pts.forEach(p => ROADPTS.push(p));
-  ribbon(pts, 10, 0.022, MAT.dirt, 4); ribbon(pts, 6.6, 0.03, MAT.asphalt, 7);
-  const dashPts = []; for (let i = 0; i < pts.length; i++) if (i % 4 < 2) dashPts.push(pts[i]);
+  ribbon(pts, 10, 0.024, MAT.dirt, 4); ribbon(pts, 6.6, 0.03, MAT.asphalt, 7);
   // road edge posts
   const pg = new THREE.Group(); scene.add(pg);
   for (let i = 10; i < pts.length - 10; i += 9) { const p = pts[i], q = pts[i + 1]; const a = Math.atan2(q.x - p.x, q.z - p.z); for (const s of [-1, 1]) { const ox = Math.cos(a) * 4.2 * s, oz = -Math.sin(a) * 4.2 * s; M(box(0.12, 1.0, 0.12), MAT.offwhite, p.x + ox, 0.5, p.z + oz, pg); M(box(0.13, 0.2, 0.13), MAT.dark, p.x + ox, 0.85, p.z + oz, pg); M(box(0.05, 0.1, 0.14), mat('#ff6020', { e: '#ff4000', ei: 0.4 }), p.x + ox, 0.82, p.z + oz, pg); } }
+  for (let i = 5; i < pts.length - 2; i += 3) { const p = pts[i], q = pts[i + 1]; M(box(0.14, 0.01, 1.9), mat('#b8b4a0'), p.x, 0.034, p.z, pg, 0, Math.atan2(q.x - p.x, q.z - p.z)); }
   // power poles along the first part of the road
   for (let i = 6; i < 90; i += 13) { const p = pts[i]; M(cyl(0.12, 0.16, 8, 6), MAT.wood, p.x + 5.5, 4, p.z, pg); M(box(1.6, 0.12, 0.12), MAT.wood, p.x + 5.5, 7.6, p.z, pg); }
   bake(pg);
@@ -1627,10 +1635,10 @@ function buildOutdoors() {
   for (let i = 0; i < 18; i++) M(cyl(0.12, 0.12, 0.9, 6), MAT.bark, -9.3 + (i % 6) * 0.25 - 0.6, 0.12 + Math.floor(i / 6) * 0.22, -3.2, g, 0, 0, Math.PI / 2);
   M(cyl(0.3, 0.32, 0.5, 8), MAT.bark, -9.5, 0.25, -4.6, g); addCol(-10.2, -3.6, -8.4, -2.8);
   // mailbox & entrance sign
-  M(box(0.08, 1.1, 0.08), MAT.wood, 2.5, 0.55, 15.5, g); M(rbox(0.3, 0.3, 0.5, 0.08), mat('#c8a030'), 2.5, 1.2, 15.5, g);
+  M(box(0.08, 1.1, 0.08), MAT.wood, 4.2, 0.55, 15.5, g); M(rbox(0.3, 0.3, 0.5, 0.08), mat('#c8a030'), 4.2, 1.2, 15.5, g);
   const es = textTex([t('fieldSign'), '✈  0,2 km'], { w: 512, h: 128, bg: '#203a28', fg: '#e8e0c0', font: 'bold 28px Georgia', border: '#c8b070' });
-  for (const x of [-6.6, -3.4]) M(box(0.12, 2.2, 0.12), MAT.wood, x, 1.1, 17, g);
-  M(box(3.6, 1.0, 0.08), MAT.wood, -5, 1.8, 16.95, g); M(new THREE.PlaneGeometry(3.4, 0.85), mat(0xffffff, { map: es }), -5, 1.8, 17.0, g);
+  for (const x of [-12.2, -9.0]) { M(box(0.12, 2.2, 0.12), MAT.wood, x, 1.1, 17, g); addCirc(x, 17, 0.1); }
+  M(box(3.6, 1.0, 0.08), MAT.wood, -10.6, 1.8, 16.95, g); M(new THREE.PlaneGeometry(3.4, 0.85), mat(0xffffff, { map: es }), -10.6, 1.8, 17.07, g);
   // fuel station (inactive, for later)
   const ft = G(14, 0, -10.5, g); M(cyl(1.1, 1.1, 4.2, 12), mat('#c8c0a8', { map: TX.paintMetal }), 0, 1.6, 0, ft, 0, 0, Math.PI / 2); for (const s of [-1, 1]) M(box(0.3, 0.6, 1.6), MAT.dark, s * 1.4, 0.3, 0, ft);
   const avg = textTex(['AVGAS 100LL'], { w: 256, h: 48, bg: '#c8c0a8', fg: '#a02020', font: 'bold 30px Arial' }); M(new THREE.PlaneGeometry(2.2, 0.42), mat(0xffffff, { map: avg }), 0, 1.7, 1.12, ft);
@@ -1642,7 +1650,11 @@ function buildOutdoors() {
   // benches & picnic table behind house
   fBench(4, -8.5, 0, g); addCol(3.2, -8.8, 4.8, -8.2);
   // fence around parking
-  for (let x = -12; x <= 6; x += 2) { M(box(0.1, 1.0, 0.1), MAT.wood, x, 0.5, 17.6, g); if (x < 6) M(box(2, 0.08, 0.05), MAT.wood, x + 1, 0.75, 17.6, g); }
+  for (const [a, b] of [[-14, -8.4], [2.4, 8]]) { // open where the road leaves the yard
+    for (let i = 0; i <= 3; i++) M(box(0.1, 1.0, 0.1), MAT.wood, a + (b - a) * i / 3, 0.5, 17.6, g);
+    for (const y of [0.42, 0.78]) M(box(b - a, 0.08, 0.05), MAT.wood, (a + b) / 2, y, 17.6, g);
+    addCol(a, 17.55, b, 17.65);
+  }
   // runway lights (upgrade) – hidden until bought
   DYN.rwLights = new THREE.Group(); scene.add(DYN.rwLights);
   const rl = mat('#fff0c0', { basic: true });
@@ -1701,61 +1713,6 @@ function buildHangar() {
   hitBox(cx - 1, 1.4, cz - 0.5, 3, 2.4, 6, I(() => t('pCessna'), () => lookCessna())).userData.target = c.root;
   const hl = new THREE.PointLight(0xfff0d0, 3, 16, 1.2); hl.position.set(cx, H - 0.5, cz); scene.add(hl); LIGHTS.hangar = { l: hl, base: 3, on: true, bulbs: [] };
   LIGHTS.hangar.bulbs.push(M(sph(0.15, 6, 4), new THREE.MeshBasicMaterial({ color: 0xfff0d0 }), cx, H - 0.6, cz, scene));
-}
-
-/* ---------------------------------------------------------------- town */
-function buildTown() {
-  const g = new THREE.Group(); scene.add(g); const TX0 = TOWN.x, TZ = TOWN.z;
-  M(planeUV(110, 110, 6), MAT.asphalt, TX0, 0.025, TZ + 10, g, -Math.PI / 2);
-  const house = (x, z, w, d, ry, c, roofC = '#4a2a22') => {
-    const h = G(x, 0, z, g, ry); M(boxUV(w, 3.2, d, 2), mat(c, { map: TX.siding }), 0, 1.6, 0, h);
-    const run = d / 2 + 0.4, rise = 2.2, sl = Math.atan2(rise, run), len = Math.hypot(run, rise);
-    for (const s of [-1, 1]) M(boxUV(w + 0.8, 0.14, len, 2), mat(roofC, { map: TX.shingles }), 0, 3.2 + rise / 2, s * run / 2, h, s * sl);
-    const tri = new THREE.Shape(); tri.moveTo(-d / 2, 0); tri.lineTo(d / 2, 0); tri.lineTo(0, rise); const tg = new THREE.ShapeGeometry(tri);
-    for (const s of [-1, 1]) M(tg, mat(c, { side: THREE.DoubleSide }), s * w / 2, 3.2, 0, h, 0, Math.PI / 2);
-    for (let i = 0; i < Math.floor(w / 2.5); i++) { const wx = -w / 2 + 1.4 + i * 2.5; const lit = srand() < 0.5; M(box(0.9, 1.0, 0.1), lit ? mat('#ffd890', { basic: true }) : MAT.glassDark, wx, 1.7, d / 2 + 0.02, h); M(box(1.0, 0.08, 0.15), MAT.woodL, wx, 1.15, d / 2 + 0.05, h); }
-    M(box(1.0, 2.1, 0.1), MAT.wood, w / 2 - 1.0, 1.05, d / 2 + 0.03, h);
-    // collider (axis aligned approximation)
-    const c2 = Math.abs(Math.sin(ry)) > 0.5; const hw = c2 ? d / 2 : w / 2, hd = c2 ? w / 2 : d / 2; addCol(x - hw, z - hd, x + hw, z + hd);
-  };
-  // the shop
-  const sx = TX0 + 16, sz = TZ - 6; const shop = G(sx, 0, sz, g, -Math.PI / 2);
-  M(boxUV(14, 4, 10, 2), mat('#d8cfb8', { map: TX.plaster }), 0, 2, 0, shop); M(box(14.6, 0.4, 10.6), MAT.dark, 0, 4.1, 0, shop);
-  M(box(14, 0.08, 2.5), mat('#2a5a3a'), 0, 3.2, 6.2, shop, 0.2); for (const x of [-6.8, 6.8]) M(box(0.12, 3.2, 0.12), MAT.dark, x, 1.6, 7.3, shop);
-  const st = textTex([t('shopSign')], { w: 512, h: 96, bg: '#2a5a3a', fg: '#f0e8c8', font: 'bold 64px Georgia' }); M(new THREE.PlaneGeometry(7, 1.3), mat(0xffffff, { map: st, e: '#1a2a1a' }), 0, 4.95, 5.02, shop); M(box(7.2, 1.4, 0.1), MAT.dark, 0, 4.95, 4.98, shop);
-  M(box(5, 2.2, 0.1), mat('#ffe0a0', { basic: true }), -3, 1.6, 5.02, shop); M(box(5.2, 2.4, 0.08), MAT.dark, -3, 1.6, 5.0, shop);
-  M(box(1.6, 2.2, 0.1), MAT.glassDark, 3.5, 1.1, 5.02, shop);
-  // pickup window
-  const pwin = G(sx, 0, sz, scene, -Math.PI / 2); M(box(2.2, 1.2, 0.1), mat('#ffe8b0', { basic: true }), 1.0, 1.6, 5.03, pwin); M(rbox(2.4, 0.1, 0.6, 0.02), MAT.woodL, 1.0, 1.0, 5.25, pwin); M(box(2.4, 0.08, 0.14), MAT.dark, 1.0, 2.24, 5.05, pwin); for (const s2 of [-1, 1]) M(box(0.08, 1.3, 0.14), MAT.dark, 1.0 + s2 * 1.14, 1.6, 5.05, pwin);
-  const pu = textTex(['ABHOLUNG / PICK-UP'], { w: 256, h: 40, bg: '#a02a20', fg: '#fff', font: 'bold 24px Arial' }); M(new THREE.PlaneGeometry(2.2, 0.34), mat(0xffffff, { map: pu }), 1.0, 2.45, 5.06, shop);
-  addCol(sx - 5, sz - 7, sx + 5, sz + 7);
-  hitBox(sx - 5.2, 1.2, sz - 1.0, 0.8, 1.6, 2.6, I(() => isShopOpen() ? t('pPickup') : t('pShopClosed'), () => collectOrders())).userData.target = pwin;
-  DYN.shopPickupPos = V3(sx - 6.5, 0, sz - 1);
-  DYN.shopkeeper = makeHuman({ g: 'f', skin: 0, hair: 5, hairStyle: 3, shirt: '#3a6a4a', glasses: 1 }); DYN.shopkeeper.root.position.set(sx - 4.6, -0.15, sz - 1.0); DYN.shopkeeper.root.rotation.y = -Math.PI / 2; scene.add(DYN.shopkeeper.root);
-  const shl = new THREE.PointLight(0xffd8a0, 4, 18, 1.2); shl.position.set(sx - 7, 3, sz); scene.add(shl); LIGHTS.shop = { l: shl, base: 4, on: true, bulbs: [] };
-  // houses around
-  house(TX0 - 22, TZ - 18, 9, 7, Math.PI / 2, '#b8a890'); house(TX0 - 24, TZ + 8, 8, 7, Math.PI / 2, '#a8b0a0', '#2a3a4a'); house(TX0 - 20, TZ + 34, 10, 7, Math.PI / 2, '#c8b8a0');
-  house(TX0 + 18, TZ + 22, 9, 7, -Math.PI / 2, '#a89a88', '#3a2a2a'); house(TX0 + 4, TZ + 48, 11, 8, 0, '#b0a898');
-  // church tower
-  const ch = G(TX0 + 22, 0, TZ + 46, g); M(boxUV(5, 11, 5, 2), mat('#c8c0b0', { map: TX.plaster }), 0, 5.5, 0, ch); M(cone(3.8, 6, 4), mat('#3a4a3a', { flat: true }), 0, 14, 0, ch, 0, Math.PI / 4); addCol(TX0 + 19.5, TZ + 43.5, TX0 + 24.5, TZ + 48.5);
-  const clk = textTex(['XII'], { w: 64, h: 64, bg: '#e8e0d0', fg: '#222', font: 'bold 20px Georgia' }); M(new THREE.CircleGeometry(0.9, 12), mat(0xffffff, { map: clk }), 0, 8.5, -2.52, ch, 0, Math.PI);
-  // gas station (closed)
-  const gs = G(TX0 - 14, 0, TZ - 40, g); M(box(10, 0.4, 6), mat('#d8d0c0'), 0, 4.2, 0, gs); for (const x of [-4, 4]) M(box(0.3, 4.2, 0.3), MAT.offwhite, x, 2.1, 0, gs); for (const x of [-1.5, 1.5]) { M(rbox(0.6, 1.6, 0.4, 0.05), mat('#c03020'), x, 0.8, 0, gs); addCol(TX0 - 14 + x - 0.3, TZ - 40.2, TX0 - 14 + x + 0.3, TZ - 39.8); }
-  const cl = textTex(['GESCHLOSSEN'], { w: 256, h: 48, bg: '#e8e0c0', fg: '#a02020', font: 'bold 32px Arial' }); M(new THREE.PlaneGeometry(2, 0.38), mat(0xffffff, { map: cl }), 0, 1.4, 0.22, gs);
-  // phone booth, lamps, bench, parked car
-  const pb = G(TX0 - 8, 0, TZ + 16, g); M(rbox(1, 2.3, 1, 0.05), mat('#d8b020', { flat: true }), 0, 1.15, 0, pb); M(box(0.8, 1.4, 1.02), MAT.glassDark, 0, 1.3, 0, pb); addCol(TX0 - 8.5, TZ + 15.5, TX0 - 7.5, TZ + 16.5);
-  for (const [x, z] of [[-8, -20], [8, -20], [-8, 4], [8, 4], [-8, 28], [8, 30]]) { M(cyl(0.07, 0.1, 5, 6), MAT.dark, TX0 + x, 2.5, TZ + z, g); M(box(0.8, 0.08, 0.1), MAT.dark, TX0 + x + (x < 0 ? 0.35 : -0.35), 5, TZ + z, g); M(sph(0.14, 5, 4), mat('#ffe0a0', { basic: true }), TX0 + x + (x < 0 ? 0.7 : -0.7), 4.85, TZ + z, g); }
-  fBench(TX0 + 9, TZ - 18, -Math.PI / 2, g);
-  const car = G(TX0 - 9, 0, TZ - 4, g, 0.1); M(rbox(1.7, 0.7, 4, 0.15), mat('#3a5a8a', { map: TX.paintMetal }), 0, 0.7, 0, car); M(rbox(1.5, 0.6, 2.0, 0.15), MAT.glassDark, 0, 1.3, -0.2, car); for (const s of [-1, 1]) for (const e of [-1, 1]) M(cyl(0.32, 0.32, 0.2, 10), MAT.rubber, s * 0.8, 0.32, e * 1.3, car, 0, 0, Math.PI / 2); addCol(TX0 - 10, TZ - 6, TX0 - 8, TZ - 2);
-  // town sign
-  const ts = textTex([t('townSign')], { w: 256, h: 96, bg: '#e8c830', fg: '#111', font: 'bold 44px Arial', border: '#111' });
-  M(box(0.1, 2.4, 0.1), MAT.grey, 6.5, 1.2, 900, g); M(box(2.3, 0.9, 0.06), MAT.grey, 6.5, 2.0, 899.95, g); M(new THREE.PlaneGeometry(2.2, 0.8), mat(0xffffff, { map: ts }), 6.5, 2.0, 899.9, g, 0, Math.PI);
-  // closed airstrip of the town (for the future)
-  M(planeUV(70, 14, 6), MAT.grass, -100, 0.02, 1010, g, -Math.PI / 2); M(planeUV(60, 8, 8), MAT.asphalt, -100, 0.03, 1010, g, -Math.PI / 2);
-  for (let x = -130; x <= -70; x += 3) M(box(0.08, 1.2, 0.08), MAT.grey, x, 0.6, 1002, g); M(box(60, 0.05, 0.05), MAT.grey, -100, 1.1, 1002, g);
-  const as = textTex([t('townAir')], { w: 512, h: 64, bg: '#e8e0c8', fg: '#333', font: 'bold 28px Arial' }); M(new THREE.PlaneGeometry(4, 0.5), mat(0xffffff, { map: as, side: THREE.DoubleSide }), -70, 1.6, 1001.8, g);
-  addCol(-131, 1001.8, -69, 1002.2);
-  bake(g);
 }
 
 /* ---------------------------------------------------------------- sky */
@@ -2055,18 +2012,34 @@ function fBagRoll(x, y, z, p) { const g = G(x, y, z, p); const rm = mat('#151517
   M(jitter(new THREE.PlaneGeometry(0.22, 0.14, 3, 3), 0.01), mat('#1a1a1c', { side: THREE.DoubleSide }), 0, -0.07, 0.072, g, 0.1);
   M(box(0.08, 0.02, 0.003), mat('#d8c070'), 0, 0.02, 0.0705, g);
   return g; }
-function fFridge(x, z, ry, p, small = false) { propTextures();
-  const g = G(x, 0, z, p, ry); const h = small ? 0.85 : 1.45; const wm = mat('#e6e2d4', { flat: true });
-  M(rbox(0.6, h - 0.04, 0.56, 0.03), wm, 0, h / 2 + 0.02, -0.02, g);
-  M(rbox(0.58, h - 0.08, 0.05, 0.02), wm, 0, h / 2 + 0.03, 0.27, g);
-  M(box(0.6, 0.006, 0.02), mat('#9a968a'), 0, h - 0.03, 0.26, g); if (!small) M(box(0.56, 0.01, 0.055), mat('#9a968a'), 0, h * 0.68, 0.27, g);
-  M(rbox(0.025, small ? 0.26 : 0.42, 0.035, 0.012), MAT.chrome, 0.24, h * (small ? 0.62 : 0.5), 0.31, g);
-  M(new THREE.PlaneGeometry(0.14, 0.026), mat(0xffffff, { map: PTX.badge }), -0.15, h - 0.1, 0.296, g);
-  for (let i = 0; i < 5; i++) M(box(0.44, 0.008, 0.01), mat('#3a3a38'), 0, 0.03 + i * 0.012, 0.29, g);
-  for (const s of [-1, 1]) for (const e of [-1, 1]) M(cyl(0.02, 0.02, 0.02, 6), MAT.dark, s * 0.25, 0.01, e * 0.22, g);
-  if (small) { M(rbox(0.62, 0.03, 0.58, 0.01), MAT.wood, 0, h + 0.015, 0, g); M(box(0.2, 0.06, 0.08), mat('#7a3a2a'), -0.1, h + 0.06, 0, g); }
-  if (!small) M(box(0.06, 0.06, 0.005), mat('#c83a2a'), -0.18, h * 0.85, 0.297, g);
+function fFridge(x, z, ry, p, small = false) { propTextures(); // hollow cabinet, hinged door (local +x side), shelves inside
+  const g = G(x, 0, z, p, ry); const h = small ? 0.85 : 1.45; const wm = mat('#e6e2d4', { flat: true }), inn = mat('#dfe4e2', { e: '#5a625e' }), y0 = 0.09, ih = h - y0;
+  for (const s of [-1, 1]) M(box(0.04, ih, 0.54), wm, s * 0.28, y0 + ih / 2, -0.03, g);
+  M(box(0.6, ih, 0.04), wm, 0, y0 + ih / 2, -0.29, g); M(box(0.6, 0.04, 0.54), wm, 0, h - 0.02, -0.03, g); M(box(0.6, 0.07, 0.52), mat('#3a3a38'), 0, 0.055, -0.04, g); M(box(0.52, 0.03, 0.5), inn, 0, y0 + 0.015, -0.03, g);
+  M(box(0.52, ih - 0.05, 0.01), inn, 0, y0 + ih / 2, -0.262, g); for (const s of [-1, 1]) M(box(0.01, ih - 0.05, 0.5), inn, s * 0.256, y0 + ih / 2, -0.02, g);
+  const lv = small ? [0.45] : [0.48, 0.84, 1.16]; for (const y of lv) { M(box(0.5, 0.012, 0.44), mat('#b8c8c8', { e: '#303838' }), 0, y, -0.04, g); M(box(0.5, 0.02, 0.012), MAT.chrome, 0, y, 0.18, g); }
+  M(box(0.12, 0.03, 0.06), mat('#fff4d0', { basic: true }), 0, h - 0.055, -0.1, g);
+  for (const s of [-1, 1]) for (const e of [-1, 1]) M(cyl(0.02, 0.02, 0.03, 6), MAT.dark, s * 0.25, 0.012, e * 0.22, g);
+  const d = G(0.3, 0, 0.245, g); // door
+  M(rbox(0.598, ih, 0.05, 0.018), wm, -0.3, y0 + ih / 2, 0.028, d); M(box(0.5, ih - 0.08, 0.012), inn, -0.3, y0 + ih / 2, -0.002, d);
+  if (!small) M(box(0.56, 0.01, 0.054), mat('#9a968a'), -0.3, h * 0.7, 0.028, d);
+  for (const y of small ? [0.3] : [0.35, 0.75]) M(box(0.46, 0.05, 0.05), mat('#c8d0ce', { e: '#303838' }), -0.3, y, -0.03, d);
+  const hy = h * (small ? 0.62 : 0.5), hl = small ? 0.22 : 0.38; M(rbox(0.025, hl, 0.025, 0.01), MAT.chrome, -0.54, hy, 0.085, d); for (const s of [-1, 1]) M(box(0.02, 0.02, 0.04), MAT.chrome, -0.54, hy + s * hl * 0.42, 0.065, d);
+  M(new THREE.PlaneGeometry(0.14, 0.026), mat(0xffffff, { map: PTX.badge }), -0.4, h - 0.1, 0.0545, d);
+  if (!small) { M(box(0.05, 0.05, 0.008), mat('#c83a2a'), -0.2, h * 0.84, 0.056, d); M(box(0.1, 0.13, 0.003), mat('#f0ead0'), -0.2, h * 0.79, 0.0545, d); }
+  if (small) { M(rbox(0.62, 0.03, 0.58, 0.01), MAT.wood, 0, h + 0.015, 0, g); }
+  g.userData.door = d; g.userData.items = G(0, 0, 0, g); g.userData.items.visible = false; g.userData.open = 0; g.userData.lv = small ? [0.12, 0.456] : [0.846, 0.486];
   return g; }
+function fBottle(i, p) { const g = G(0, 0, 0, p); const c = ['#2f6a3a', '#a03a2a', '#c89a30', '#3a5a8a'][i % 4];
+  M(lathe([[0, 0], [0.03, 0], [0.032, 0.01], [0.032, 0.13], [0.013, 0.18], [0.013, 0.215], [0, 0.215]], 9), mat(c), 0, 0, 0, g); M(cyl(0.0335, 0.0335, 0.055, 9), mat('#efe6cc'), 0, 0.075, 0, g); M(cyl(0.016, 0.016, 0.014, 8), MAT.chrome, 0, 0.218, 0, g); return g; }
+function fSnack(i, p) { const g = G(0, 0, 0, p); const c = ['#d8a030', '#3a5aa0', '#b83a3a', '#4a8a4a'][i % 4];
+  M(rbox(0.1, 0.15, 0.045, 0.018), mat(c, { flat: true }), 0, 0.078, 0, g); for (const y of [0.006, 0.152]) M(box(0.104, 0.012, 0.012), mat('#d8d8d0'), 0, y, 0, g); M(box(0.07, 0.05, 0.004), mat('#f4ecd0'), 0, 0.085, 0.023, g); return g; }
+function fillFridgeModel(fr, drinks, snacks) { const it = fr.userData.items, [a, b] = fr.userData.lv; it.clear();
+  for (let i = 0; i < Math.min(drinks, 8); i++) fBottle(i, it).position.set(-0.18 + (i % 4) * 0.12, a, 0.09 - Math.floor(i / 4) * 0.14);
+  for (let i = 0; i < Math.min(snacks, 8); i++) fSnack(i, it).position.set(-0.18 + (i % 4) * 0.12, b, 0.08 - Math.floor(i / 4) * 0.12); }
+function openFridge(fr) { if (fr.userData.open <= 0) AU.noiseHit({ dur: 0.12, f: 260, q: 1, gain: 0.2, wet: 0.2, small: true }); fr.userData.open = 3.5; }
+function updateFridges(dt) { for (const fr of [DYN.gFridge, DYN.mFridge]) { const u = fr.userData; if (u.open > 0) { u.open -= dt; if (u.open <= 0) AU.noiseHit({ dur: 0.15, f: 160, q: 1, gain: 0.25, wet: 0.2, small: true }); }
+  u.door.rotation.y = damp(u.door.rotation.y, u.open > 0 ? 1.5 : 0, 7, dt); if (u.open <= 0 && u.door.rotation.y < 0.01) u.door.rotation.y = 0; u.items.visible = u.door.rotation.y > 0; } }
 function fLamp(x, y, z, p) { const g = G(x, y, z, p);
   M(lathe([[0, 0], [0.08, 0], [0.085, 0.012], [0.06, 0.03], [0.02, 0.04], [0, 0.04]], 10), mat('#6a4a2a', { flat: true }), 0, 0, 0, g);
   M(cyl(0.01, 0.01, 0.26, 6), MAT.chrome, 0, 0.17, 0, g); M(sph(0.03, 6, 5), MAT.bulb, 0, 0.32, 0, g);
@@ -2109,6 +2082,291 @@ function fCrate(p) { const g = G(0, 0, 0, p); const tape = mat('#c8a868'), cb = 
   M(box(0.61, 0.003, 0.07), tape, 0, 0.212, 0, g); for (const s of [-1, 1]) M(box(0.003, 0.14, 0.07), tape, s * 0.302, 0.14, 0, g);
   M(box(0.16, 0.1, 0.003), mat('#f0ead8'), 0.12, 0.05, 0.2265, g); for (let i = 0; i < 3; i++) M(box(0.12, 0.008, 0.002), MAT.dark, 0.12, 0.07 - i * 0.02, 0.2285, g);
   M(box(0.06, 0.06, 0.002), mat('#b03028'), -0.17, 0.1, 0.2265, g); M(box(0.08, 0.02, 0.002), MAT.dark, -0.17, 0.03, 0.2265, g); return g; }
+
+/* ---------------------------------------------------------------- town: Kiefernbach
+   Main street runs north along x=0 from the forest road (z 965) to the church (z ~1080).
+   Waldmarkt on the east side (front faces the street), pick-up counter + loading dock on its north side. */
+function townTexs() {
+  if (TX.awning) return;
+  TX.awning = canvasTex(256, 32, (g, w, h) => { for (let i = 0; i < 32; i++) { g.fillStyle = i % 2 ? '#e8e2cc' : '#2f6a42'; g.fillRect(i * 8, 0, 8, h); } g.fillStyle = 'rgba(0,0,0,.15)'; g.fillRect(0, h - 6, w, 6); });
+  TX.storeWin = canvasTex(256, 128, (g, w, h) => {
+    g.fillStyle = '#f4dca0'; g.fillRect(0, 0, w, h);
+    const r = mulberry32(3);
+    for (let s = 0; s < 3; s++) { const y = 34 + s * 32; g.fillStyle = '#6a5034'; g.fillRect(0, y, w, 4); for (let x = 4; x < w - 6; x += 7 + r() * 5) { g.fillStyle = ['#b83a2a', '#2a5aa0', '#d8b040', '#3a8a4a', '#e8e0d0', '#8a3a7a'][Math.floor(r() * 6)]; const ph = 10 + r() * 14; g.fillRect(x, y - ph, 5 + r() * 3, ph); } }
+    g.fillStyle = 'rgba(80,50,20,.35)'; g.fillRect(0, 0, w, 12);
+    g.save(); g.translate(40, 62); g.rotate(-0.08); g.fillStyle = '#e8d030'; g.fillRect(-26, -16, 52, 32); g.fillStyle = '#b01818'; g.font = 'bold 13px Arial'; g.textAlign = 'center'; g.fillText('ANGEBOT', 0, -2); g.font = 'bold 15px Arial'; g.fillText('0,99', 0, 13); g.restore();
+    g.save(); g.translate(206, 70); g.rotate(0.06); g.fillStyle = '#fff'; g.fillRect(-22, -14, 44, 28); g.fillStyle = '#204a30'; g.font = 'bold 11px Arial'; g.textAlign = 'center'; g.fillText('FRISCHE', 0, -1); g.fillText('BRÖTCHEN', 0, 11); g.restore();
+    grain(g, w, h, 14);
+  });
+  TX.hatch = canvasTex(64, 16, (g, w, h) => { for (let i = -2; i < 10; i++) { g.fillStyle = '#e8c020'; g.beginPath(); g.moveTo(i * 8, h); g.lineTo(i * 8 + 4, h); g.lineTo(i * 8 + 4 + h, 0); g.lineTo(i * 8 + h, 0); g.fill(); } }, true);
+  TX.dockStripe = canvasTex(64, 8, (g, w, h) => { g.fillStyle = '#111'; g.fillRect(0, 0, w, h); g.fillStyle = '#e8c020'; for (let i = -1; i < 10; i++) { g.beginPath(); g.moveTo(i * 8, h); g.lineTo(i * 8 + 4, h); g.lineTo(i * 8 + 4 + h, 0); g.lineTo(i * 8 + h, 0); g.fill(); } });
+  TX.rollDoor = canvasTex(64, 64, (g, w, h) => { g.fillStyle = '#8a9096'; g.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 6) { g.fillStyle = '#6a7076'; g.fillRect(0, y, w, 2); g.fillStyle = '#a8aeb2'; g.fillRect(0, y + 2, w, 1); } grain(g, w, h, 18); });
+  TX.groundTxt = canvasTex(512, 128, (g, w, h) => { g.clearRect(0, 0, w, h); g.fillStyle = '#e8c020'; g.font = 'bold 92px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t('pickupWord'), w / 2, h / 2 + 4); });
+  TX.groundArrow = canvasTex(256, 128, (g, w, h) => { g.clearRect(0, 0, w, h); g.fillStyle = '#e8e0d0'; g.beginPath(); g.moveTo(10, 46); g.lineTo(160, 46); g.lineTo(160, 14); g.lineTo(246, 64); g.lineTo(160, 114); g.lineTo(160, 82); g.lineTo(10, 82); g.closePath(); g.fill(); });
+  TX.pickSign = canvasTex(256, 128, (g, w, h) => {
+    g.fillStyle = '#b8241c'; g.fillRect(0, 0, w, h); g.strokeStyle = '#fff'; g.lineWidth = 5; g.strokeRect(6, 6, w - 12, h - 12);
+    g.fillStyle = '#fff'; g.textAlign = 'center'; g.font = 'bold 40px Arial'; g.fillText(t('pickupWord'), w / 2, 56); g.font = 'bold 20px Arial'; g.fillText(t('pickupSub'), w / 2, 84);
+    g.beginPath(); g.moveTo(w / 2 - 16, 96); g.lineTo(w / 2 + 16, 96); g.lineTo(w / 2, 116); g.fill();
+  });
+  // big street sign: arrow pointing left (= east when driving north)
+  const pole = dir => canvasTex(256, 160, (g, w, h) => {
+    g.fillStyle = '#2f6a42'; g.fillRect(0, 0, w, h); g.strokeStyle = '#e8e2cc'; g.lineWidth = 5; g.strokeRect(5, 5, w - 10, h - 10);
+    g.fillStyle = '#f0e8c8'; g.textAlign = 'center'; g.font = 'bold 34px Georgia'; g.fillText(t('shopSign'), w / 2, 46);
+    g.fillStyle = '#b8241c'; g.fillRect(14, 62, w - 28, 84); g.fillStyle = '#fff'; g.font = 'bold 26px Arial'; g.fillText(t('pickupWord'), w / 2 - dir * 32, 113);
+    const X = v => dir < 0 ? v : w - v; g.beginPath(); g.moveTo(X(20), 104); g.lineTo(X(44), 80); g.lineTo(X(44), 95); g.lineTo(X(66), 95); g.lineTo(X(66), 113); g.lineTo(X(44), 113); g.lineTo(X(44), 128); g.closePath(); g.fill();
+  }); TX.poleL = pole(-1); TX.poleR = pole(1);
+  TX.notice = canvasTex(128, 96, (g, w, h) => {
+    g.fillStyle = '#7a5a38'; g.fillRect(0, 0, w, h); const r = mulberry32(9);
+    for (let i = 0; i < 6; i++) { const x = 8 + (i % 3) * 40, y = 8 + Math.floor(i / 3) * 44; g.save(); g.translate(x + 16, y + 18); g.rotate((r() - .5) * 0.2); g.fillStyle = i === 1 ? '#f0f0f0' : ['#e8e0c0', '#d8e0e8', '#f0d8c0'][i % 3]; g.fillRect(-16, -18, 32, 38); g.fillStyle = '#333';
+      if (i === 1) { g.font = 'bold 8px Arial'; g.textAlign = 'center'; g.fillText('VERMISST', 0, -9); g.fillStyle = '#555'; g.fillRect(-8, -5, 16, 14); g.fillStyle = '#333'; g.fillRect(-12, 13, 24, 2); }
+      else for (let l = 0; l < 6; l++) g.fillRect(-12, -12 + l * 5, 18 + r() * 6, 2);
+      g.fillStyle = '#c02020'; g.beginPath(); g.arc(0, -16, 2, 0, 7); g.fill(); g.restore(); }
+  });
+}
+
+function townTreeGeo() {
+  const r = mulberry32(77); const parts = [];
+  const tr = new THREE.CylinderGeometry(0.12, 0.2, 3.4, 6); tr.translate(0, 1.7, 0); parts.push(vcolor(tr, () => [0.27, 0.2, 0.14]));
+  for (let i = 0; i < 6; i++) { const b = new THREE.IcosahedronGeometry(1.0 + r() * 0.7, 0); b.translate((r() - .5) * 1.8, 3.6 + r() * 1.8, (r() - .5) * 1.8); parts.push(vcolor(jitter(b, 0.25, r), (y) => [0.15 + r() * 0.05, 0.27 + (y - 3.5) * 0.025 + r() * 0.05, 0.09])); }
+  return mergeGeometries(parts.map(p => p.index ? p.toNonIndexed() : p));
+}
+
+function townWindow(h, x, y, z, ry, lit, shut) {
+  const w = G(x, y, z, h, ry); const trim = mat('#e8e0cc');
+  M(box(1.04, 1.3, 0.1), trim, 0, 0, 0.02, w);
+  M(box(0.86, 1.12, 0.1), lit ? mat('#c8a868', { e: '#ffc060', ei: 0.7 }) : MAT.glassDark, 0, 0, 0.05, w);
+  M(box(0.06, 1.12, 0.13), trim, 0, 0, 0.06, w); M(box(0.86, 0.06, 0.13), trim, 0, 0.1, 0.06, w);
+  M(box(1.2, 0.07, 0.24), trim, 0, -0.68, 0.1, w);
+  if (shut) for (const s of [-1, 1]) { M(box(0.44, 1.26, 0.05), mat(shut), s * 0.76, 0, 0.06, w); for (let i = 0; i < 6; i++) M(box(0.36, 0.025, 0.03), mat(shut), s * 0.76, -0.5 + i * 0.2, 0.095, w); }
+  if (lit && Math.random() < 0.5) M(box(0.4, 1.0, 0.02), mat('#b06040', { e: '#603018', ei: 0.5 }), 0.2, 0, 0.11, w); // curtain
+  return w;
+}
+
+function townHouse(x, z, ry, o, p) {
+  const { w = 9, d = 7, fl = 1, c = '#b8a890', roof = '#4a2a22', shut = '#2a4a3a', door = '#6a3a2a', seed = 1, fence = true } = o;
+  const r = mulberry32(seed); const h = G(x, 0, z, p, ry); const H = fl * 2.9 + 0.5;
+  const wallM = mat(c, { map: TX.plaster }), trim = mat('#e8e0cc');
+  M(box(w + 0.3, 0.5, d + 0.3), MAT.concrete, 0, 0.25, 0, h);
+  M(boxUV(w, H - 0.5, d, 2), wallM, 0, 0.5 + (H - 0.5) / 2, 0, h);
+  for (const s of [-1, 1]) for (const e of [-1, 1]) M(box(0.16, H - 0.5, 0.16), trim, s * w / 2, 0.5 + (H - 0.5) / 2, e * d / 2, h);
+  M(box(w + 0.1, 0.14, d + 0.1), trim, 0, H - 0.05, 0, h);
+  // gable roof, ridge along local x
+  const ov = 0.5, run = d / 2 + ov, rise = Math.min(3.0, d * 0.42), sl = Math.atan2(rise, run), len = Math.hypot(run, rise);
+  const rm = mat(roof, { map: TX.shingles });
+  for (const s of [-1, 1]) M(boxUV(w + 1.0, 0.16, len, 2), rm, 0, H + rise / 2, s * run / 2, h, s * sl);
+  M(box(w + 1.05, 0.14, 0.3), mat('#2a2220'), 0, H + rise + 0.02, 0, h);
+  const tri = new THREE.Shape(); tri.moveTo(-d / 2, 0); tri.lineTo(d / 2, 0); tri.lineTo(0, rise * (d / 2) / run); tri.lineTo(-d / 2, 0);
+  const tg = new THREE.ShapeGeometry(tri); for (const s of [-1, 1]) M(tg, mat(c, { side: THREE.DoubleSide }), s * w / 2, H, 0, h, 0, Math.PI / 2);
+  // chimney
+  const cx = w * (r() < 0.5 ? -0.28 : 0.28), cz = -d * 0.18; M(box(0.65, 2.2, 0.65), mat('#7a3e2e', { map: TX.concrete }), cx, H + rise * 0.55, cz, h); M(box(0.8, 0.12, 0.8), MAT.dark, cx, H + rise * 0.55 + 1.12, cz, h);
+  // door, canopy, steps
+  const dx = w * (r() < 0.5 ? -0.22 : 0.22);
+  M(box(1.25, 2.35, 0.1), trim, dx, 0.5 + 1.15, d / 2 + 0.02, h); M(rbox(0.98, 2.15, 0.08, 0.02), mat(door, { map: TX.woodLight }), dx, 0.5 + 1.08, d / 2 + 0.06, h);
+  for (const yy of [0.75, 1.45]) M(box(0.7, 0.5, 0.03), mat(door), dx, 0.5 + yy, d / 2 + 0.105, h);
+  M(sph(0.045, 5, 4), MAT.chrome, dx + 0.36, 0.5 + 1.05, d / 2 + 0.13, h);
+  M(box(1.7, 0.09, 1.0), rm, dx, 0.5 + 2.55, d / 2 + 0.5, h, 0.12); for (const s of [-1, 1]) M(box(0.08, 0.4, 0.08), trim, dx + s * 0.75, 0.5 + 2.3, d / 2 + 0.2, h, 0.6);
+  M(box(1.5, 0.25, 0.55), MAT.concrete, dx, 0.125, d / 2 + 0.6, h); M(box(1.5, 0.5, 0.3), MAT.concrete, dx, 0.25, d / 2 + 0.25, h);
+  M(sph(0.1, 5, 4), mat('#ffe0a0', { basic: true }), dx + 0.85, 0.5 + 2.15, d / 2 + 0.12, h);
+  // windows
+  const n = Math.max(2, Math.floor((w - 1) / 2.2));
+  for (let f = 0; f < fl; f++) {
+    const yb = 0.5 + 1.55 + f * 2.9;
+    for (let i = 0; i < n; i++) { const xi = -w / 2 + 1.2 + i * (w - 2.4) / (n - 1); if (f === 0 && Math.abs(xi - dx) < 1.25) continue; townWindow(h, xi, yb, d / 2, 0, r() < 0.45, shut); townWindow(h, xi, yb, -d / 2, Math.PI, r() < 0.3, null); }
+    townWindow(h, w / 2, yb, 0, Math.PI / 2, r() < 0.4, shut); townWindow(h, -w / 2, yb, 0, -Math.PI / 2, r() < 0.4, shut);
+  }
+  // yard: path, picket fence, mailbox
+  M(planeUV(1.2, 3.6, 2), MAT.concrete, dx, 0.026, d / 2 + 2.6, h, -Math.PI / 2);
+  if (fence) {
+    const fz = d / 2 + 2.6, fx0 = -w / 2 - 1.2, fx1 = w / 2 + 1.2, wm = mat('#e8e4d8');
+    for (let xx = fx0; xx <= fx1 + 0.01; xx += 0.32) { if (Math.abs(xx - dx) < 0.75) continue; M(box(0.08, 0.85, 0.04), wm, xx, 0.42, fz, h); M(cone(0.057, 0.1, 4), wm, xx, 0.9, fz, h, 0, Math.PI / 4); }
+    for (const yy of [0.25, 0.65]) { M(box(dx - 0.75 - fx0, 0.07, 0.03), wm, (fx0 + dx - 0.75) / 2, yy, fz - 0.03, h); M(box(fx1 - dx - 0.75, 0.07, 0.03), wm, (fx1 + dx + 0.75) / 2, yy, fz - 0.03, h); }
+    M(box(0.08, 1.1, 0.08), MAT.wood, dx + 1.0, 0.55, fz + 0.1, h); M(rbox(0.28, 0.24, 0.42, 0.06), mat(['#c8a030', '#2a4a7a', '#8a2a22'][seed % 3]), dx + 1.0, 1.15, fz + 0.1, h);
+  }
+  // collider (ry is a multiple of PI/2)
+  const sw = Math.abs(Math.sin(ry)) > 0.5; const hw = (sw ? d : w) / 2 + 0.15, hd = (sw ? w : d) / 2 + 0.15; addCol(x - hw, z - hd, x + hw, z + hd);
+  return h;
+}
+
+function fCar(x, z, ry, c, p) {
+  const g = G(x, 0, z, p, ry); const pm = mat(c, { map: TX.paintMetal });
+  M(rbox(1.74, 0.56, 4.2, 0.14), pm, 0, 0.62, 0, g);
+  M(rbox(1.56, 0.52, 2.1, 0.14), MAT.glassDark, 0, 1.12, -0.25, g); M(rbox(1.5, 0.08, 1.8, 0.04), pm, 0, 1.4, -0.3, g);
+  for (const s of [-1, 1]) M(box(0.06, 0.48, 0.08), pm, s * 0.76, 1.12, 0.32, g);
+  for (const e of [-1, 1]) M(rbox(1.8, 0.16, 0.18, 0.05), MAT.dark, 0, 0.45, e * 2.12, g);
+  for (const s of [-1, 1]) { M(box(0.3, 0.14, 0.04), mat('#fff8d8', { e: '#ffe8a0', ei: 0.4 }), s * 0.6, 0.72, 2.1, g); M(box(0.3, 0.12, 0.04), mat('#a01810', { e: '#500808', ei: 0.4 }), s * 0.62, 0.74, -2.1, g); M(box(0.08, 0.08, 0.14), MAT.dark, s * 0.9, 1.0, 0.85, g); }
+  M(box(0.5, 0.11, 0.03), mat('#e8e8e0'), 0, 0.52, 2.22, g); M(box(0.5, 0.11, 0.03), mat('#e8e8e0'), 0, 0.52, -2.22, g);
+  for (const s of [-1, 1]) for (const e of [-1, 1]) { M(cyl(0.33, 0.33, 0.22, 10), MAT.rubber, s * 0.8, 0.33, e * 1.35, g, 0, 0, Math.PI / 2); M(cyl(0.18, 0.18, 0.23, 8), MAT.chrome, s * 0.8, 0.33, e * 1.35, g, 0, 0, Math.PI / 2); }
+  const sw = Math.abs(Math.sin(ry)) > 0.5; addCol(x - (sw ? 2.2 : 0.95), z - (sw ? 0.95 : 2.2), x + (sw ? 2.2 : 0.95), z + (sw ? 0.95 : 2.2));
+  return g;
+}
+const STREETL = [];
+function updateStreetLight() { // one real light that sits at the lamp nearest to the player
+  const p = PL.inTruck ? TRUCK.pos : PL.pos; const on = p.z > 880 && G_.dayK < 0.45; DYN.streetLight.intensity = on ? 9 : 0; if (!on) return;
+  let b = STREETL[0], bd = 1e9; for (const l of STREETL) { const d = Math.hypot(l[0] - p.x, l[1] - p.z); if (d < bd) { bd = d; b = l; } } DYN.streetLight.position.set(b[0], 4.8, b[1]);
+}
+function fStreetLamp(x, z, side, p) { // side: +1 arm points +x
+  const g = G(x, 0, z, p); M(cyl(0.16, 0.2, 0.4, 8), MAT.dark, 0, 0.2, 0, g); M(cyl(0.06, 0.09, 5.2, 6), mat('#3a3e3a'), 0, 2.8, 0, g);
+  M(box(1.1, 0.07, 0.07), mat('#3a3e3a'), side * 0.5, 5.3, 0, g); M(box(0.05, 0.4, 0.05), mat('#3a3e3a'), side * 0.25, 5.1, 0, g, 0, 0, side * 0.8);
+  M(cyl(0.12, 0.3, 0.22, 8), MAT.dark, side * 1.0, 5.2, 0, g); M(cyl(0.18, 0.18, 0.04, 8), mat('#ffe8b0', { basic: true }), side * 1.0, 5.08, 0, g);
+  addCirc(x, z, 0.22); STREETL.push([x + side, z]); return g;
+}
+function fCart(x, z, ry, p) {
+  const g = G(x, 0, z, p, ry); const ch = MAT.chrome, wire = mat('#b8bcc0', { t: 0.55, side: THREE.DoubleSide });
+  M(box(0.5, 0.36, 0.02), wire, 0, 0.75, 0.42, g); M(box(0.46, 0.3, 0.02), wire, 0, 0.72, -0.42, g); for (const s of [-1, 1]) M(box(0.02, 0.34, 0.86), wire, s * 0.25, 0.74, 0, g); M(box(0.5, 0.02, 0.86), wire, 0, 0.56, 0, g);
+  M(cyl(0.015, 0.015, 0.56, 5), mat('#c03028'), 0, 1.0, -0.5, g, 0, 0, Math.PI / 2); for (const s of [-1, 1]) M(box(0.02, 0.4, 0.02), ch, s * 0.24, 0.85, -0.46, g, 0.3);
+  for (const s of [-1, 1]) { M(box(0.02, 0.5, 0.02), ch, s * 0.2, 0.3, 0.35, g); M(box(0.02, 0.5, 0.02), ch, s * 0.2, 0.3, -0.35, g); for (const e of [-1, 1]) M(cyl(0.05, 0.05, 0.03, 8), MAT.rubber, s * 0.2, 0.05, e * 0.35, g, 0, 0, Math.PI / 2); }
+  return g;
+}
+
+function buildTown() {
+  townTexs();
+  const g = new THREE.Group(); scene.add(g); const TZ = TOWN.z;
+  // ground: grass base, main street, centre line, sidewalks
+  M(planeUV(200, 200, 6), MAT.grass, 0, 0.004, TZ + 10, g, -Math.PI / 2);
+  M(planeUV(8, 95, 7), MAT.asphalt, 0, 0.03, 965 + 47.5, g, -Math.PI / 2);
+  for (let z = 968; z < 1058; z += 6) M(new THREE.PlaneGeometry(0.16, 2.6), mat('#d8d4c0'), 0, 0.036, z, g, -Math.PI / 2);
+  const walk = (x0, x1, z0, z1, curbX) => { M(boxUV(x1 - x0, 0.08, z1 - z0, 2), MAT.concrete, (x0 + x1) / 2, 0.04, (z0 + z1) / 2, g); M(box(0.16, 0.1, z1 - z0), mat('#a8a49a'), curbX, 0.05, (z0 + z1) / 2, g); };
+  walk(-6.5, -4, 967, 1060, -4.08); walk(4, 6.5, 967, 993, 4.08); walk(4, 6.5, 1011.5, 1060, 4.08);
+  // church square at the north end
+  M(planeUV(26, 16, 2), MAT.concrete, 0, 0.03, 1068, g, -Math.PI / 2);
+  // ---------------- Waldmarkt (front faces the street, -x)
+  const shop = G(19, 0, 984, g, -Math.PI / 2); // local +z = world -x, local +x = world +z
+  const plaster = mat('#ddd4bc', { map: TX.plaster }), green = mat('#2f6a42'), dk = MAT.dark;
+  M(boxUV(16, 4.5, 12, 2), plaster, 0, 2.25, 0, shop); M(box(16.1, 0.5, 12.1), mat('#5a5a56'), 0, 0.25, 0, shop);
+  M(box(16.5, 0.5, 12.5), MAT.concrete, 0, 4.7, 0, shop); M(box(16.5, 1.3, 0.3), green, 0, 4.85, 6.15, shop);
+  M(new THREE.PlaneGeometry(9.5, 1.15), glowMat(textTex([t('shopSign')], { w: 512, h: 64, bg: '#2f6a42', fg: '#f4ecd0', font: 'bold 54px Georgia' }), 0.75), 0, 4.88, 6.31, shop);
+  M(new THREE.PlaneGeometry(6, 0.3), mat(0xffffff, { map: textTex([t('shopSub')], { w: 512, h: 32, bg: '#ddd4bc', fg: '#2f6a42', font: 'bold 20px Arial' }) }), 0, 3.95, 6.01, shop);
+  const win = (cx, w) => { M(box(w + 0.24, 2.55, 0.16), dk, cx, 1.78, 6.02, shop); M(box(w, 2.3, 0.05), glowMat(TX.storeWin, 0.6), cx, 1.78, 6.1, shop); M(box(0.08, 2.3, 0.2), dk, cx, 1.78, 6.1, shop); M(box(w + 0.24, 0.45, 0.22), green, cx, 0.42, 6.06, shop); };
+  win(-4.8, 4.6); win(3.2, 4.6);
+  M(box(2.5, 2.7, 0.16), dk, -0.8, 1.35, 6.02, shop); for (const s of [-1, 1]) { M(box(1.05, 2.4, 0.05), mat('#f0e0b0', { e: '#ffe0a0', ei: 0.45 }), -0.8 + s * 0.56, 1.25, 6.09, shop); M(box(0.04, 0.5, 0.06), MAT.chrome, -0.8 + s * 0.12, 1.2, 6.15, shop); }
+  M(new THREE.PlaneGeometry(0.62, 0.36), mat(0xffffff, { map: textTex([t('openHours1'), t('openHours2')], { w: 128, h: 72, bg: '#f4f0e0', fg: '#2f6a42', font: 'bold 18px Arial' }) }), -1.36, 1.7, 6.13, shop);
+  M(new THREE.PlaneGeometry(1.6, 0.55), mat(0xffffff, { map: textTex([t('openHours1'), t('openHours2')], { w: 256, h: 88, bg: '#2f6a42', fg: '#f4ecd0', font: 'bold 28px Arial' }) }), 6.4, 2.4, 6.02, shop);
+  const aw = M(box(16.2, 0.05, 2.2), mat(0xffffff, { map: TX.awning }), 0, 3.35, 7.05, shop, 0.32); aw.geometry = aw.geometry.clone(); { const uv = aw.geometry.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setX(i, uv.getX(i) * 4); }
+  M(box(16.2, 0.32, 0.03), mat(0xffffff, { map: TX.awning }), 0, 2.85, 8.1, shop);
+  for (const xx of [-7.6, 0, 7.6]) M(box(0.05, 0.05, 2.3), dk, xx, 3.0, 7.1, shop, -0.45);
+  // roof clutter
+  M(rbox(1.6, 0.9, 1.2, 0.05), mat('#a8aca8', { map: TX.metal }), -4, 5.4, -2, shop); M(cyl(0.35, 0.35, 0.05, 10), dk, -4, 5.87, -2, shop);
+  M(box(0.12, 1.4, 0.12), MAT.chrome, 5, 5.6, -3, shop);
+  addCol(13, 976, 25, 992);
+  // forecourt in front of the shop
+  M(planeUV(6.5, 16, 2), MAT.concrete, 9.75, 0.026, 984, g, -Math.PI / 2);
+  for (let i = 0; i < 4; i++) fCart(11.8, 978.2 + i * 0.32, Math.PI / 2, g); M(box(0.05, 0.9, 2.2), MAT.chrome, 12.2, 0.45, 978.6, g); addCol(11.4, 977.6, 12.4, 979.6);
+  const vend = G(12.1, 0, 990.6, g, -Math.PI / 2); M(rbox(1.0, 1.95, 0.75, 0.04), mat('#b8241c', { map: TX.paintMetal }), 0, 0.98, 0, vend); M(box(0.55, 1.2, 0.03), mat('#f0e0c0', { e: '#ffd890', ei: 0.5 }), -0.15, 1.15, 0.38, vend);
+  M(new THREE.PlaneGeometry(0.8, 0.25), mat(0xffffff, { map: textTex(['KOLA'], { w: 128, h: 40, bg: '#b8241c', fg: '#fff', font: 'bold italic 30px Georgia' }) }), 0, 1.78, 0.38, vend); M(box(0.15, 0.4, 0.04), dk, 0.32, 1.1, 0.39, vend); M(box(0.5, 0.15, 0.04), dk, -0.1, 0.25, 0.39, vend);
+  addCol(11.7, 990, 12.5, 991.2);
+  fBench(12.3, 987.2, -Math.PI / 2, g); addCol(11.9, 986.4, 12.7, 988);
+  const bin = G(12.4, 0, 989, g); M(cyl(0.24, 0.22, 0.85, 8), mat('#3a5a3a', { map: TX.paintMetal }), 0, 0.43, 0, bin); M(cyl(0.26, 0.26, 0.06, 8), dk, 0, 0.87, 0, bin);
+  // ---------------- pick-up lot, loading dock, counter (north side of the shop, z > 992)
+  M(planeUV(26, 19, 7), MAT.asphalt, 17, 0.031, 1002, g, -Math.PI / 2); // x 4..30, z 992.5..1011.5
+  const lineM = mat('#d8d4c0');
+  for (const zz of [1004, 1007.2, 1010.4]) M(new THREE.PlaneGeometry(4.2, 0.14), lineM, 27.7, 0.037, zz, g, -Math.PI / 2);
+  // yellow pick-up bay in front of the counter + dock
+  const yel = mat('#e8c020'); const bx0 = 13.6, bx1 = 24.4, bz0 = 994.8, bz1 = 1004.5;
+  for (const [x, z, w, d] of [[(bx0 + bx1) / 2, bz0, bx1 - bx0, 0.22], [(bx0 + bx1) / 2, bz1, bx1 - bx0, 0.22], [bx0, (bz0 + bz1) / 2, 0.22, bz1 - bz0], [bx1, (bz0 + bz1) / 2, 0.22, bz1 - bz0]]) M(new THREE.PlaneGeometry(w, d), yel, x, 0.038, z, g, -Math.PI / 2);
+  { const hp = M(new THREE.PlaneGeometry(bx1 - bx0, 1.0), mat(0xffffff, { map: TX.hatch, t: 1 }), (bx0 + bx1) / 2, 0.039, bz1 - 0.6, g, -Math.PI / 2); const uv = hp.geometry.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setX(i, uv.getX(i) * 10); }
+  M(new THREE.PlaneGeometry(8.4, 2.1), mat(0xffffff, { map: TX.groundTxt, t: 1 }), (bx0 + bx1) / 2, 0.04, 1000.2, g, -Math.PI / 2);
+  M(new THREE.PlaneGeometry(4.2, 2.1), mat(0xffffff, { map: TX.groundArrow, t: 1 }), 8.2, 0.04, 1002.5, g, -Math.PI / 2);
+  // loading dock
+  M(boxUV(7.4, 1.1, 2.4, 2), MAT.concrete, 20.9, 0.55, 993.2, g); addCol(17.2, 992, 24.6, 994.4);
+  M(new THREE.PlaneGeometry(7.4, 0.22), mat(0xffffff, { map: TX.dockStripe }), 20.9, 0.98, 994.41, g).geometry.attributes.uv.array.forEach((v, i, a) => { if (i % 2 === 0) a[i] = v * 8; });
+  for (const xx of [18.6, 23.2]) M(rbox(0.5, 0.45, 0.2, 0.04), MAT.rubber, xx, 0.75, 994.5, g);
+  for (let i = 0; i < 3; i++) M(box(0.72, 0.36 * (i + 1), 0.34), MAT.concrete, 16.84, 0.18 * (i + 1), 994.2 - i * 0.34, g, 0, 0, 0);
+  // roll-up door half open with lit storeroom behind
+  M(box(5.0, 3.1, 0.18), dk, 20.9, 2.65, 992.02, g); M(box(4.6, 1.4, 0.05), mat('#d8c090', { e: '#c09050', ei: 0.55 }), 20.9, 1.82, 992.12, g);
+  M(boxUV(4.6, 1.5, 0.06, 1), mat(0xffffff, { map: TX.rollDoor }), 20.9, 3.25, 992.14, g); M(box(4.7, 0.12, 0.12), mat('#5a6066'), 20.9, 2.5, 992.19, g);
+  const pal = G(22.9, 1.1, 993.4, g); for (let i = 0; i < 3; i++) M(box(1.2, 0.04, 0.12), MAT.woodL, 0, 0.12, -0.45 + i * 0.45, pal); for (const s of [-1, 0, 1]) M(box(0.12, 0.1, 1.1), MAT.wood, s * 0.52, 0.05, 0, pal);
+  fCrate(pal).position.set(-0.2, 0.35, -0.2); fCrate(pal).position.set(0.15, 0.35, 0.25); { const c3 = fCrate(pal); c3.position.set(0, 0.77, 0); c3.rotation.y = 0.3; }
+  const sack = G(19.0, 1.1, 993.2, g, 0.4); for (const s of [-1, 1]) M(box(0.04, 1.2, 0.04), MAT.dark, s * 0.2, 0.6, 0, sack, 0.15); M(box(0.45, 0.04, 0.3), MAT.dark, 0, 0.03, 0.12, sack); for (const s of [-1, 1]) M(cyl(0.1, 0.1, 0.05, 8), MAT.rubber, s * 0.24, 0.1, -0.05, sack, 0, 0, Math.PI / 2);
+  // pick-up counter (outdoor booth against the north wall, x 13.6..16.4)
+  const PX = 15, PZ = 993.2;
+  const booth = G(PX, 0, PZ, g); const bg = mat('#2f6a42', { map: TX.woodLight });
+  M(rbox(2.6, 1.02, 0.55, 0.03), bg, 0, 0.51, 0.1, booth); M(rbox(2.85, 0.07, 0.8, 0.02), MAT.woodL, 0, 1.06, 0.15, booth);
+  for (const s of [-1, 1]) M(box(0.1, 2.75, 1.2), bg, s * 1.4, 1.37, -0.2, booth);
+  M(box(3.1, 0.1, 1.6), mat('#b8241c', { map: TX.paintMetal }), 0, 2.8, 0.0, booth, 0.14); M(box(3.1, 0.25, 0.04), mat('#e8e2cc'), 0, 2.62, 0.8, booth);
+  M(box(2.9, 0.8, 0.12), dk, 0, 3.4, -0.35, booth); M(new THREE.PlaneGeometry(2.8, 0.72), glowMat(TX.pickSign, 0.8), 0, 3.4, -0.28, booth);
+  fBell(-0.7, 1.095, 0.2, booth); M(box(0.24, 0.02, 0.32), mat('#5a3a22'), 0.55, 1.105, 0.15, booth, 0, 0.25); M(box(0.2, 0.012, 0.26), mat('#f0ece0'), 0.55, 1.12, 0.16, booth, 0, 0.25);
+  M(new THREE.PlaneGeometry(0.9, 0.35), mat(0xffffff, { map: textTex([t('ringBell')], { w: 192, h: 72, bg: '#f4f0e0', fg: '#222', font: 'bold 22px Arial' }) }), 0, 0.72, 0.38, booth);
+  M(cyl(0.012, 0.012, 0.5, 4), dk, 0.0, 2.45, 0.3, booth); M(cyl(0.05, 0.16, 0.14, 8), dk, 0, 2.15, 0.3, booth); M(sph(0.07, 6, 4), mat('#fff0c0', { basic: true }), 0, 2.08, 0.3, booth);
+  addCol(PX - 1.45, 992, PX + 1.45, PZ + 0.55);
+  const pwin = booth; scene.add(booth); // stays unbaked: it is the outline target
+  hitBox(PX, 1.3, PZ + 0.45, 2.9, 2.0, 0.9, I(() => isShopOpen() ? t('pPickup') : t('pShopClosed'), () => collectOrders())).userData.target = pwin;
+  DYN.shopPickupPos = V3(19, 0, 999.5);
+  DYN.pickupMark = V3(PX, 2.6, PZ + 0.6);
+  DYN.shopkeeper = makeHuman({ g: 'f', skin: 0, hair: 5, hairStyle: 3, shirt: '#3a6a4a', glasses: 1 }); DYN.shopkeeper.root.position.set(PX + 0.2, 0, 992.55); DYN.shopkeeper.root.rotation.y = 0; scene.add(DYN.shopkeeper.root);
+  const shl = new THREE.PointLight(0xffd8a0, 4, 16, 1.2); shl.position.set(PX + 2, 2.6, 995); scene.add(shl); LIGHTS.shop = { l: shl, base: 4, on: true, bulbs: [] };
+  // floating marker above the counter (visible while an order waits)
+  DYN.pickupBeacon = new THREE.Group(); DYN.pickupBeacon.position.set(PX, 4.35, PZ + 0.1); scene.add(DYN.pickupBeacon);
+  M(new THREE.OctahedronGeometry(0.32, 0), mat('#ffd030', { basic: true }), 0, 0, 0, DYN.pickupBeacon, 0, 0, 0, [0.8, 1.3, 0.8]); DYN.pickupBeacon.visible = false;
+  DYN.pickupBeacon.children[0].userData.noOutline = true;
+  // street sign pointing into the lot
+  const ps = G(6.0, 0, 1012.6, g); M(cyl(0.08, 0.1, 4.6, 6), mat('#3a3e3a'), -0.9, 2.3, 0, ps); M(cyl(0.08, 0.1, 4.6, 6), mat('#3a3e3a'), 0.9, 2.3, 0, ps);
+  M(box(2.6, 1.65, 0.1), dk, 0, 3.6, 0, ps); M(new THREE.PlaneGeometry(2.5, 1.56), glowMat(TX.poleL, 0.5), 0, 3.6, -0.06, ps, 0, Math.PI); M(new THREE.PlaneGeometry(2.5, 1.56), glowMat(TX.poleR, 0.5), 0, 3.6, 0.06, ps);
+  addCirc(5.1, 1012.6, 0.15); addCirc(6.9, 1012.6, 0.15);
+  // lot extras: lamp, recycling bins, parked delivery van
+  fStreetLamp(29.2, 1000, -1, g);
+  for (let i = 0; i < 3; i++) { const b2 = G(29.3, 0, 993.6 + i * 1.3, g); M(rbox(1.1, 1.2, 1.0, 0.05), mat(['#2a5a8a', '#2f6a42', '#7a7a76'][i], { map: TX.paintMetal }), 0, 0.6, 0, b2); M(box(1.12, 0.06, 1.02), MAT.dark, 0, 1.22, 0, b2); } addCol(28.7, 993, 29.9, 997.5);
+  fCar(27.7, 1008.8, Math.PI / 2 + 0.03, '#d8d4c8', g);
+  // ---------------- houses
+  const H = [
+    [-15, 974, Math.PI / 2, { w: 9, d: 7, c: '#b8a890', shut: '#2a4a3a', seed: 1 }], [-15, 990, Math.PI / 2, { w: 9, d: 7, fl: 2, c: '#a8b0a0', roof: '#2a3a4a', shut: '#6a2a22', seed: 2 }],
+    [-15, 1040, Math.PI / 2, { w: 10, d: 7.5, c: '#c8b8a0', shut: '#2a3a5a', seed: 3 }], [-15, 1054, Math.PI / 2, { w: 8, d: 7, fl: 2, c: '#c0a8a0', roof: '#3a2a2a', seed: 4 }],
+    [16.5, 1025, -Math.PI / 2, { w: 9, d: 7, c: '#a89a88', roof: '#3a2a2a', shut: '#2a4a3a', seed: 5 }], [16.5, 1040, -Math.PI / 2, { w: 9, d: 7, fl: 2, c: '#d0c8b0', shut: '#7a2a20', seed: 6 }], [16.5, 1055, -Math.PI / 2, { w: 8, d: 7, c: '#b0a898', roof: '#2a3a2a', seed: 7 }],
+    [-33, 976, Math.PI / 2, { w: 8, d: 7, c: '#a8a090', seed: 8, fence: false }], [-33, 1046, Math.PI / 2, { w: 9, d: 7, fl: 2, c: '#b8b0a0', seed: 9, fence: false }], [36, 1036, -Math.PI / 2, { w: 9, d: 7, c: '#b0a088', seed: 10, fence: false }], [36, 1054, -Math.PI / 2, { w: 8, d: 7, fl: 2, c: '#a0a8a8', roof: '#3a2a22', seed: 11, fence: false }],
+  ];
+  for (const [x, z, ry, o] of H) townHouse(x, z, ry, o, g);
+  fCar(-2.95, 983, Math.PI, '#3a5a8a', g); fCar(2.95, 1046, 0, '#8a2a22', g);
+  // ---------------- market square (west side) with fountain, notice board, phone booth
+  M(planeUV(19.5, 24, 2), mat(0xb8b0a0, { map: TX.concrete }), -16.25, 0.028, 1015, g, -Math.PI / 2);
+  const ft = G(-16, 0, 1015, g); M(cyl(2.4, 2.5, 0.6, 8), MAT.concrete, 0, 0.3, 0, ft); M(cyl(2.1, 2.1, 0.05, 8), mat('#3a5a6a', { t: 0.85 }), 0, 0.52, 0, ft);
+  M(cyl(0.35, 0.45, 1.6, 8), MAT.concrete, 0, 0.8, 0, ft); M(cyl(0.9, 0.5, 0.25, 8), MAT.concrete, 0, 1.65, 0, ft); M(sph(0.3, 6, 5), MAT.concrete, 0, 1.95, 0, ft); addCirc(-16, 1015, 2.5);
+  fBench(-11.5, 1008, Math.PI / 2, g); fBench(-11.5, 1022, Math.PI / 2, g); fBench(-20.5, 1015, -Math.PI / 2, g);
+  const nb = G(-8, 0, 1026, g, Math.PI / 2); for (const s of [-1, 1]) M(box(0.1, 2.1, 0.1), MAT.wood, s * 0.75, 1.05, 0, nb); M(box(1.7, 1.2, 0.08), MAT.wood, 0, 1.45, 0, nb); M(new THREE.PlaneGeometry(1.55, 1.08), mat(0xffffff, { map: TX.notice }), 0, 1.45, 0.045, nb);
+  M(box(1.9, 0.08, 0.35), mat('#3a2a22'), 0, 2.1, 0.05, nb, 0.25); M(new THREE.PlaneGeometry(1.4, 0.18), mat(0xffffff, { map: textTex([t('noticeT')], { w: 256, h: 32, bg: '#7a5a38', fg: '#f0e0c0', font: 'bold 20px Georgia' }) }), 0, 2.0, 0.1, nb); addCol(-8.3, 1025.1, -7.7, 1026.9);
+  const pb = G(-24, 0, 1005.5, g, Math.PI / 2); M(rbox(1.05, 2.35, 1.05, 0.05), mat('#d8b020', { flat: true }), 0, 1.18, 0, pb); M(box(0.82, 1.5, 1.07), MAT.glassDark, 0, 1.32, 0, pb); M(box(1.07, 1.5, 0.82), MAT.glassDark, 0, 1.32, 0, pb);
+  M(new THREE.PlaneGeometry(0.8, 0.2), mat(0xffffff, { map: textTex(['TELEFON'], { w: 128, h: 32, bg: '#d8b020', fg: '#222', font: 'bold 22px Arial' }) }), 0, 2.18, 0.53, pb); addCol(-24.55, 1004.95, -23.45, 1006.05);
+  // bus stop (east sidewalk)
+  const bs = G(6.0, 0, 1033, g); M(box(0.08, 2.4, 3.2), MAT.glassDark, 0.55, 1.2, 0, bs); M(box(1.4, 0.1, 3.4), MAT.dark, 0.2, 2.45, 0, bs); for (const e of [-1, 1]) M(box(0.08, 2.4, 0.08), MAT.dark, 0.55, 1.2, e * 1.6, bs);
+  M(box(0.4, 0.06, 2.4), MAT.woodL, 0.3, 0.5, 0, bs); M(cyl(0.05, 0.05, 2.6, 6), MAT.chrome, -0.6, 1.3, 2.2, bs); M(cyl(0.3, 0.3, 0.04, 12), mat('#e8c020'), -0.6, 2.55, 2.2, bs, Math.PI / 2, 0, 0); M(cyl(0.22, 0.22, 0.05, 12), mat('#2f6a42'), -0.6, 2.55, 2.2, bs, Math.PI / 2, 0, 0);
+  addCol(6.45, 1031.3, 6.75, 1034.7);
+  // street lamps and trees along the street
+  for (let z = 972; z < 1060; z += 16) { fStreetLamp(-6.1, z, 1, g); if (Math.abs(z - 1002) > 10) fStreetLamp(6.1, z + 8, -1, g); }
+  const tg = townTreeGeo(); const trees = [];
+  for (let z = 966; z < 1062; z += 8) { trees.push([-7.5, z + 2]); if (z < 973 || z > 1012) trees.push([8.4, z + 6]); }
+  trees.push([-25, 1025], [-25.2, 1011], [-7.8, 1004.5], [-20, 1027], [26, 1018], [24, 1063], [-24, 1064], [30, 970], [-28, 962], [-40, 1010], [44, 1012], [-38, 1062], [40, 1068]);
+  const tim = new THREE.InstancedMesh(tg, MAT.tree, trees.length); const rr = mulberry32(31); const m4 = new THREE.Matrix4();
+  trees.forEach(([x, z], i) => { const s = 0.85 + rr() * 0.5; m4.compose(V3(x, 0, z), new THREE.Quaternion().setFromAxisAngle(V3(0, 1, 0), rr() * 6), V3(s, s, s)); tim.setMatrixAt(i, m4); addCirc(x, z, 0.3); });
+  scene.add(tim);
+  // ---------------- church closing the street
+  const ch = G(0, 0, 1084, g); const cw = mat('#d0c8b8', { map: TX.plaster });
+  M(boxUV(9, 6.5, 15, 2), cw, 0, 3.25, 0, ch); M(box(9.3, 0.4, 15.3), MAT.concrete, 0, 0.2, 0, ch);
+  { const run = 4.9, rise = 3.6, sl = Math.atan2(rise, run), len = Math.hypot(run, rise); for (const s of [-1, 1]) M(boxUV(len, 0.2, 15.6, 2), mat('#3a4038', { map: TX.shingles }), s * run / 2, 6.5 + rise / 2, 0, ch, 0, 0, -s * sl);
+    const tri = new THREE.Shape(); tri.moveTo(-4.5, 0); tri.lineTo(4.5, 0); tri.lineTo(0, rise * 4.5 / run); const tg2 = new THREE.ShapeGeometry(tri); M(tg2, mat('#d0c8b8', { side: THREE.DoubleSide }), 0, 6.5, 7.5, ch); }
+  for (const s of [-1, 1]) for (let i = 0; i < 4; i++) { M(box(0.12, 2.6, 0.9), MAT.glassDark, s * 4.52, 3.4, -4.5 + i * 3, ch); M(cyl(0.45, 0.45, 0.12, 8, 1), MAT.glassDark, s * 4.52, 4.7, -4.5 + i * 3, ch, 0, 0, Math.PI / 2); }
+  M(boxUV(4.4, 15, 4.4, 2), cw, 0, 7.5, -8.4, ch); M(cone(3.3, 8, 4), mat('#2f4a3a', { flat: true }), 0, 19, -8.4, ch, 0, Math.PI / 4); M(box(0.08, 1.6, 0.08), mat('#c8a040'), 0, 23.6, -8.4, ch); M(box(0.8, 0.08, 0.08), mat('#c8a040'), 0, 23.8, -8.4, ch);
+  const clk = canvasTex(64, 64, (c2, w, h) => { c2.fillStyle = '#e8e0d0'; c2.beginPath(); c2.arc(32, 32, 31, 0, 7); c2.fill(); c2.strokeStyle = '#222'; c2.lineWidth = 3; c2.stroke(); for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; c2.fillStyle = '#222'; c2.fillRect(32 + Math.sin(a) * 24 - 1.5, 32 - Math.cos(a) * 24 - 1.5, 3, 3); } c2.lineWidth = 3; c2.beginPath(); c2.moveTo(32, 32); c2.lineTo(32, 12); c2.moveTo(32, 32); c2.lineTo(44, 38); c2.stroke(); });
+  M(new THREE.CircleGeometry(1.0, 16), mat(0xffffff, { map: clk, t: 1 }), 0, 11.5, -10.62, ch, 0, Math.PI);
+  M(box(1.6, 2.8, 0.12), mat('#4a2a1a', { map: TX.woodLight }), 0, 1.4, -10.62, ch); M(cyl(0.8, 0.8, 0.13, 10, 1, false), mat('#4a2a1a'), 0, 2.8, -10.62, ch, Math.PI / 2);
+  M(box(3, 0.3, 1.2), MAT.concrete, 0, 0.15, -11.2, ch);
+  addCol(-4.65, 1076.3, 4.65, 1091.7); addCol(-2.3, 1073.4, 2.3, 1076.3);
+  // gas station (closed) at the entrance
+  const gs = G(-15, 0, 957, g); M(planeUV(14, 10, 2), MAT.concrete, 0, 0.027, 0, gs, -Math.PI / 2);
+  M(box(11, 0.5, 7), mat('#e0d8c8'), 0, 4.3, 0, gs); M(box(11.1, 0.25, 7.1), mat('#b8241c'), 0, 4.0, 0, gs); for (const x of [-4.5, 4.5]) { M(box(0.35, 4.0, 0.35), MAT.offwhite, x, 2.0, 0, gs); addCirc(-15 + x, 957, 0.25); }
+  for (const x of [-1.6, 1.6]) { M(rbox(0.7, 1.7, 0.45, 0.05), mat('#c03020', { map: TX.paintMetal }), x, 0.85, 0, gs); M(box(0.4, 0.3, 0.02), mat('#f0e8d0'), x, 1.3, 0.23, gs); addCol(-15 + x - 0.35, 956.75, -15 + x + 0.35, 957.25); }
+  M(new THREE.PlaneGeometry(2.2, 0.42), mat(0xffffff, { map: textTex(['GESCHLOSSEN'], { w: 256, h: 48, bg: '#e8e0c0', fg: '#a02020', font: 'bold 32px Arial' }) }), 0, 1.5, 0.3, gs);
+  const kiosk = G(-15, 0, 951.5, g); M(boxUV(6, 3, 3.5, 2), mat('#d8d0c0', { map: TX.plaster }), 0, 1.5, 0, kiosk); M(box(2.6, 1.4, 0.06), MAT.glassDark, -1, 1.6, 1.76, kiosk); M(box(1.0, 2.1, 0.06), MAT.dark, 1.6, 1.05, 1.76, kiosk); addCol(-18, 949.75, -12, 953.25);
+  // town sign beside the forest road
+  let sp = ROADPTS[0]; for (const q of ROADPTS) if (Math.abs(q.z - 912) < Math.abs(sp.z - 912)) sp = q;
+  const ts = textTex([t('townSign')], { w: 256, h: 96, bg: '#e8c830', fg: '#111', font: 'bold 44px Arial', border: '#111' });
+  M(box(0.1, 2.4, 0.1), MAT.grey, sp.x + 6.2, 1.2, sp.z, g); M(box(2.3, 0.9, 0.06), MAT.grey, sp.x + 6.2, 2.0, sp.z + 0.05, g); M(new THREE.PlaneGeometry(2.2, 0.8), mat(0xffffff, { map: ts }), sp.x + 6.2, 2.0, sp.z - 0.0, g, 0, Math.PI);
+  addCirc(sp.x + 6.2, sp.z, 0.15);
+  // closed airstrip of the town (for the future)
+  M(planeUV(70, 14, 6), MAT.grass, -100, 0.02, 1010, g, -Math.PI / 2); M(planeUV(60, 8, 8), MAT.asphalt, -100, 0.03, 1010, g, -Math.PI / 2);
+  for (let x = -130; x <= -70; x += 3) M(box(0.08, 1.2, 0.08), MAT.grey, x, 0.6, 1002, g); M(box(60, 0.05, 0.05), MAT.grey, -100, 1.1, 1002, g);
+  const as = textTex([t('townAir')], { w: 512, h: 64, bg: '#e8e0c8', fg: '#333', font: 'bold 28px Arial' }); M(new THREE.PlaneGeometry(4, 0.5), mat(0xffffff, { map: as, side: THREE.DoubleSide }), -70, 1.6, 1001.8, g);
+  addCol(-131, 1001.8, -69, 1002.2);
+  DYN.streetLight = new THREE.PointLight(0xffdc9a, 0, 26, 1.1); scene.add(DYN.streetLight);
+  bake(g);
+}
 
 /* =====================================================================
    RUNTIME STATE, INPUT, PLAYER, TRUCK
@@ -2812,8 +3070,7 @@ function refreshRoom() {
   DYN.tpRolls.forEach((r, i) => r.visible = S.room.tp > i);
   DYN.soapFill.visible = !!S.room.soap;
   // fridge contents
-  DYN.gFridgeItems.clear(); for (let i = 0; i < S.room.drinks; i++) M(cyl(0.03, 0.03, 0.2, 6), mat(['#3a7a3a', '#a03a2a', '#d8b040'][i % 3]), 0.32, 1.55 + 0.1, -0.2 + i * 0.08, DYN.gFridgeItems);
-  for (let i = 0; i < S.room.snacks; i++) M(rbox(0.1, 0.03, 0.14, 0.01), mat(['#d8a030', '#3a5aa0'][i % 2]), 0.32, 1.47 + i * 0.035, 0.2, DYN.gFridgeItems);
+  fillFridgeModel(DYN.gFridge, S.room.drinks, S.room.snacks); fillFridgeModel(DYN.mFridge, S.stock.drinks, S.stock.snacks);
   // shelf visual
   DYN.shelfItems.clear(); let k = 0; const add = (n, mk) => { for (let i = 0; i < Math.min(n, 8); i++) { mk(i); k++; } };
   const at = (o, x, y, z, ry = 0) => { o.position.set(x, y, z); o.rotation.y = ry; return o; };
@@ -2832,6 +3089,7 @@ function makeBed() { if (S.room.bed) return; if (HELD.kind !== 'sheets') { if (!
 function placeTP() { if (HELD.kind !== 'tp') return; if (S.room.tp >= 2) { notify(t('tpFull')); return; } S.room.tp++; HELD.n--; if (HELD.n <= 0) setHeld(null); else refreshVM(); AU.pickup(); refreshRoom(); tutorialCheck(); }
 function refillSoap() { if (HELD.kind !== 'soap') return; if (S.room.soap) { notify(t('soapFull')); return; } S.room.soap = 1; HELD.n--; if (HELD.n <= 0) setHeld(null); else refreshVM(); AU.pickup(); refreshRoom(); tutorialCheck(); }
 function fillFridge() {
+  openFridge(DYN.gFridge);
   if (HELD.kind !== 'drinks' && HELD.kind !== 'snacks') { notify(t('it.drinks') + ' ' + S.room.drinks + '/4 · ' + t('it.snacks') + ' ' + S.room.snacks + '/4'); return; }
   const k = HELD.kind; if (S.room[k] >= 4) { notify(t('fridgeFull')); return; }
   const n = Math.min(HELD.n, 4 - S.room[k]); S.room[k] += n; HELD.n -= n; if (HELD.n <= 0) setHeld(null); else refreshVM(); AU.pickup(); AU.noiseHit({ dur: 0.2, f: 200, q: 1, gain: 0.2, wet: 0.2, small: true }); refreshRoom(); tutorialCheck();
@@ -2842,9 +3100,9 @@ function useShelf() {
   if (HELD.kind) { notify(t('handsFull'), 'bad'); return; }
   openTake('shelf');
 }
-function useMiniFridge() {
+function useMiniFridge() { openFridge(DYN.mFridge);
   if (HELD.kind === 'crate') { storeCrate('fridge'); return; }
-  if (HELD.kind === 'drinks' || HELD.kind === 'snacks') { S.stock[HELD.kind] += HELD.n; setHeld(null); AU.pickup(); return; }
+  if (HELD.kind === 'drinks' || HELD.kind === 'snacks') { S.stock[HELD.kind] += HELD.n; setHeld(null); refreshRoom(); AU.pickup(); return; }
   if (HELD.kind) { notify(t('handsFull'), 'bad'); return; }
   openTake('fridge');
 }
@@ -3137,6 +3395,25 @@ function renderObjective() {
   o.innerHTML = `<div class="ttl">${t('objT')}</div>${ob.tx}` + (ob.list ? '<ul>' + ob.list.map(l => `<li class="${l[1] ? 'ok' : ''}">${l[0]}</li>`).join('') + '</ul>' : '');
 }
 function prepList() { return [[t('chk.bed'), S.room.bed], [t('chk.dirt'), S.room.dirt === 0], [t('chk.tp'), S.room.tp >= 1], [t('chk.soap'), !!S.room.soap], [t('chk.fridge'), S.room.drinks >= 2 && S.room.snacks >= 2]]; }
+function orderReady(o) { return o.day < S.day || o.ready <= S.time; }
+/* on-screen marker: waiting order -> pick-up counter, loaded truck far from home -> airfield */
+const _wv = new THREE.Vector3(), _wt = new THREE.Vector3(); let wpTxt = '';
+function updateWaypoint() {
+  const el = $('#wp'); let lbl = ''; const me = PL.inTruck ? TRUCK.pos : PL.pos;
+  if (G_.mode === 'play' && !G_.ui && !G_.hunt && (PL.inTruck || !inHouse(PL.pos))) {
+    if (S.crateItems.length) { if (Math.hypot(me.x + 3, me.z - 12) > 45) { lbl = t('wpHome'); _wt.set(-3, 2, 12); } }
+    else if (S.orders.some(orderReady)) { lbl = t('wpPickup'); _wt.copy(DYN.pickupMark); }
+  }
+  DYN.pickupBeacon.visible = lbl === t('wpPickup'); DYN.pickupBeacon.rotation.y = simT * 1.6; DYN.pickupBeacon.position.y = 4.45 + Math.sin(simT * 2.4) * 0.12;
+  const d = Math.hypot(_wt.x - me.x, _wt.z - me.z); if (d < 22) lbl = '';
+  el.classList.toggle('hide', !lbl); if (!lbl) return;
+  camera.updateMatrixWorld(); _wv.copy(_wt).applyMatrix4(camera.matrixWorldInverse); const behind = _wv.z > -0.1;
+  _wv.copy(_wt).project(camera); let x = _wv.x, y = _wv.y; if (behind) { x = -x; y = -1; }
+  const off = behind || Math.abs(x) > 0.84 || Math.abs(y) > 0.75; if (behind && Math.abs(x) < 0.84) x = x < 0 ? -0.84 : 0.84;
+  x = clamp(x, -0.84, 0.84); y = off ? clamp(y, -0.3, 0.6) : y;
+  el.style.left = (x * 0.5 + 0.5) * 100 + '%'; el.style.top = (0.5 - y * 0.5) * 100 + '%';
+  const s = (off ? (x < 0 ? '◀' : '▶') : '▼') + '|' + lbl + ' · ' + Math.round(d) + ' m'; if (s !== wpTxt) { wpTxt = s; const q = s.split('|'); el.innerHTML = '<span>' + q[1] + '</span><b>' + q[0] + '</b>'; }
+}
 function getObjective() {
   const n = G_.guestNPC;
   if (G_.hunt) return { tx: t('obj.hunt') };
@@ -3151,6 +3428,8 @@ function getObjective() {
   if (S.guest && S.guest.service) return { tx: t('serviceT', t('it.' + S.guest.service.item)) + ' → ' + t('room') + ' 1' };
   if (S.guest && S.guest.inRoom && S.guest.checkoutDay <= S.day) return { tx: t('obj.checkout') };
   if (S.time >= 21 * 60) return { tx: t('obj.sleep') };
+  if (S.crateItems.length) return { tx: t('obj.unload') };
+  if (S.orders.some(orderReady)) return { tx: t('obj.pickup') };
   if (S.tut < 99) return { tx: t('obj.free') };
   if (!S.guest && !roomReady()) return { tx: t('obj.prep'), list: prepList() };
   return { tx: S.requests.length ? t('obj.booking') : t('obj.free') };
@@ -3632,6 +3911,7 @@ function loop() {
     updateSky(S.time);
     if (playing || M2 === 'dialog') updatePlayer(playing ? dt : 0);
     updateNPCs(dt); updatePlanes(dt); updateDoors(dt); updateBody(dt); updatePuffs(dt); updateHunt(dt); updateFigure(dt); updateVM(dt); updateAim(); updateHUD(dt);
+    updateFridges(dt); updateWaypoint(); updateStreetLight();
     if (CAT) { animCat(CAT, dt, G_.catExcited > 0 ? 1 : 0); G_.catExcited -= dt; }
     if (DYN.sock) { DYN.sock.rotation.y = 0.6 + Math.sin(simT * 0.3) * 0.3; DYN.sock.rotation.x = Math.sin(simT * 2.1) * 0.05; }
     // porch lights only at night
@@ -3663,7 +3943,7 @@ function init() {
   DYN.newRunway = M(planeUV(RUNWAY.x1 - RUNWAY.x0, RUNWAY.w, 8), mat(0x9a9a94, { map: TX.asphalt }), 0, 0.036, RUNWAY.z, scene, -Math.PI / 2); DYN.newRunway.visible = false;
   DYN.coffee = new THREE.Group(); scene.add(DYN.coffee); M(rbox(0.5, 1.7, 0.5, 0.03), mat('#7a2a22', { map: TX.paintMetal }), -0.6, 0.85, -5.6, DYN.coffee); M(box(0.4, 0.5, 0.02), mat('#e8d8a0', { e: '#806020', ei: 0.5 }), -0.6, 1.3, -5.34, DYN.coffee); DYN.coffee.visible = false; addCol(-0.85, -5.9, -0.35, -5.35);
   addEventListener('resize', resize);
-  window.NL = { PL, G_, DYN, NPCS, PLANES, camera, get S() { return S; }, set S(v) { S = v; }, genGuest, spawnNPC, spawnPlane, startArrival, startHunt, doJumpscare, killMonster, openPC, setPower, sleepToMorning, generateRequests, acceptRequest, refreshRoom, updateSky, V3, guestDisembark, openDesk, doCheckin, takeKey, giveKey, openRegister, startCheckout, dialog, makeHuman, scene, enterTruck, TRUCK, PREV, dumpBag, orderItem, collectOrders, trySleep, loadMorning, buyUpgrade, ringPhone, answerPhone, useShelf, takeItem, makeBed, placeTP, fillFridge, collectPart, BODY, DECALS, HELD, selectTool, setHeld };
+  window.NL = { PL, G_, DYN, NPCS, PLANES, camera, get S() { return S; }, set S(v) { S = v; }, genGuest, spawnNPC, spawnPlane, startArrival, startHunt, doJumpscare, killMonster, openPC, setPower, sleepToMorning, generateRequests, acceptRequest, refreshRoom, updateSky, V3, guestDisembark, openDesk, doCheckin, takeKey, giveKey, openRegister, startCheckout, dialog, makeHuman, scene, enterTruck, TRUCK, PREV, dumpBag, orderItem, collectOrders, trySleep, loadMorning, buyUpgrade, ringPhone, answerPhone, useShelf, takeItem, makeBed, placeTP, fillFridge, collectPart, BODY, DECALS, HELD, selectTool, setHeld, collideCircle, ROADPTS, COL, refreshCrates };
   applyLang(); $('#loading').classList.add('hide');
   if (!localStorage.getItem('nl_lang')) { G_.mode = 'lang'; showScreen('#langScreen'); } else toTitle();
   loop();
