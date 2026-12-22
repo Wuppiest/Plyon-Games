@@ -2059,7 +2059,7 @@ function drawStatusBars(){
   ctx.fillStyle='#ffee44';ctx.font='bold 15px monospace';ctx.fillText(String(pStats.coins),bx+38,by+88);
 }
 function drawSB(x,y,bw,bh,lbl,frac,col){
-  ctx.fillStyle='#888';ctx.font='bold 8px monospace';ctx.fillText(lbl,x-36,y+bh-1);
+  ctx.fillStyle='#888';ctx.font='bold 8px monospace';ctx.fillText(lbl,x-36,y+bh-1);x+=8;
   ctx.fillStyle='#111118';ctx.fillRect(x,y,bw,bh);ctx.strokeStyle='#2a2a3a';ctx.lineWidth=1;ctx.strokeRect(x+.5,y+.5,bw-1,bh-1);
   const fw=Math.max(0,Math.min(1,frac))*(bw-2);ctx.fillStyle=frac<0.1?'#ff2200':col;ctx.fillRect(x+1,y+1,fw,bh-2);
   if(frac<0.1&&Math.sin(stationT*8+rideT*8)>0){ctx.fillStyle='rgba(255,0,0,0.25)';ctx.fillRect(x,y,bw,bh);}

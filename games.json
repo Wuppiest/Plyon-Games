@@ -1142,17 +1142,8 @@
   "title": "Midnight Line",
   "category": "Arcade",
   "path": "games/arcade/midnight-line-2.html",
-  "info": "Die Fahrt geht weiter. Nachts an verfluchten Stationen ist nichts mehr normal.",
+  "info": "Fahr nachts mit der U-Bahn von Station zu Station: Vorräte suchen, handeln, Generator laden und Waggons anhängen.",
   "cover": "games/arcade/midnight-line-2.png",
-  "keys": true
- },
- {
-  "id": "arcade/midnight-line-1",
-  "title": "Midnight Line – Intro",
-  "category": "Arcade",
-  "path": "games/arcade/midnight-line-1.html",
-  "info": "Der Auftakt zu Midnight Line: Du bist nachts in einer U-Bahn unterwegs, in der etwas nicht stimmt.",
-  "cover": "games/arcade/midnight-line-1.png",
   "keys": true
  },
  {

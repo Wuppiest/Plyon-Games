@@ -13,8 +13,7 @@ erlkoenig: „Wer reitet so spät durch Nacht und Wind?“ Spring und duck dich 
 funkenbrecher: Schieß dich durch fünf Welten voller Störroboter. Bleib in Bewegung, sammle Verstärkungen und besieg die Bosse.
 kernschutz: Verteidige den Kern gegen Wellen von Drohnen. Er schießt von selbst, du zielst.
 kernschutz-2: Der Kern hält 100 Treffer aus. Ziel gut, rüste auf und schau, wie weit du kommst.
-midnight-line-1: Der Auftakt zu Midnight Line: Du bist nachts in einer U-Bahn unterwegs, in der etwas nicht stimmt.
-midnight-line-2: Die Fahrt geht weiter. Nachts an verfluchten Stationen ist nichts mehr normal.
+midnight-line-2: Fahr nachts mit der U-Bahn von Station zu Station: Vorräte suchen, handeln, Generator laden und Waggons anhängen.
 mirror: Ein Knopf, zwei Seiten: Spring auf die andere Bahn, bevor dich eine Mauer trifft. Wer erst im letzten Moment springt, bekommt mehr.
 orbit: Zieh die Erde um die Sonne, sammel Sternenstaub und weich Kometen aus. Die Zeitlupe hilft dir durch enge Lücken.
 quakflut: Hüpf, schnapp und schwimm! Als Frosch fängst du Fliegen, bevor die Sonne untergeht und die Flut kommt.
