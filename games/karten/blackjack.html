@@ -59,6 +59,7 @@ dialog::backdrop{background:#05070fcc}
 dialog h1{font:600 26px/1.1 Pixel,Figtree,sans-serif;margin-bottom:12px}
 dialog li{margin-bottom:8px}
 dialog ul{padding-left:18px;margin-bottom:16px}
+dialog p{margin-bottom:16px}
 @media (max-height:520px) and (orientation:landscape){
   :root{--w:min(12vw,calc((100dvh - 218px)/2.8),104px)}
   .hands.many{--w:min(9vw,calc((100dvh - 218px)/2.8),92px)}
@@ -77,19 +78,45 @@ dialog ul{padding-left:18px;margin-bottom:16px}
   .chip{width:52px;height:52px}
 }
 @media (min-width:700px){#play .act{width:auto;min-width:130px}}
+/* Mit Freunden: die anderen sitzen klein zwischen Bank und dir */
+.net{--w:min(19vw,calc((100dvh - 448px)/3),100px)}
+.net #msg{min-height:26px;font-size:19px;padding:0 8px}
+#others{display:flex;justify-content:center;gap:6px;width:100%;max-width:640px;--w:min(9.5vw,calc((100dvh - 448px)/5.5),44px)}
+.seat{flex:1 1 0;min-width:0;max-width:200px;padding:5px 6px;background:#0005;border:3px solid transparent;text-align:center;font-size:13px;line-height:1.2}
+.seat.now{border-color:var(--teal)}
+.seat.gone{opacity:.5}
+.seat p{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seat p+p{color:var(--gold);font-weight:700}
+.seat .hands{min-height:62px;margin-top:4px;--w:inherit}
+.seat .hand{gap:3px}
+.seat .card{border-width:2px;box-shadow:none}
+.seat .card .m{display:none}
+.seat .card b{font-size:calc(var(--w)*.5)}
+.seat .card .s{top:52%;width:38%}
+.seat .tight .card{border-width:1px}
+.seat .sum{font-size:13px;line-height:20px;height:20px;padding:0 4px;min-width:26px}
+.seat .tight .sum{font:700 10px/20px Figtree,sans-serif;padding:0 1px;min-width:0}
+#quit{margin-top:14px}
+@media (max-height:520px) and (orientation:landscape){
+  .net{--w:min(11vw,calc((100dvh - 218px)/2.8),100px)}
+  .net main{padding-left:44%}
+  .net #others{position:absolute;left:18px;top:16px;width:40%;--w:min(4.4vw,30px)}
+  .net #msg{left:18px;top:auto;bottom:16px;translate:none;width:40%;font-size:17px}
+}
 </style>
 </head>
 <body>
 <header>
   <div><small>Spielgeld</small><b id="bank"></b></div>
   <div><small>Einsatz</small><b id="bet"></b></div>
-  <div><small>Rekord</small><b id="best"></b></div>
+  <div><small id="bestL">Rekord</small><b id="best"></b></div>
   <button id="sound" aria-label="Ton">♪</button>
   <button id="help" aria-label="Regeln">?</button>
 </header>
 <main>
   <div id="shoe" aria-hidden="true"></div>
   <div class="hands" id="dealer" role="group" aria-label="Karten der Bank"></div>
+  <div id="others" hidden></div>
   <div id="msg" role="status"></div>
   <div class="hands" id="player" role="group" aria-label="Deine Karten"></div>
 </main>
@@ -116,7 +143,9 @@ dialog ul{padding-left:18px;margin-bottom:16px}
     <li>Ass und Zehnerkarte zu Beginn sind ein Blackjack. Der zahlt 3 zu 2.</li>
     <li>Tasten: K Karte, H Halten, V Verdoppeln, T Teilen, G Geben.</li>
   </ul>
-  <form method="dialog"><button class="act main">Alles klar</button></form>
+  <p id="netRules" hidden><b>Mit Freunden:</b> Jeder startet mit 1000 und spielt gegen die Bank. Nach 10 Runden gewinnt, wer am meisten Spielgeld hat. Die Versicherung gibt es nur, wenn du alleine spielst.</p>
+  <form method="dialog" class="row"><button class="act main">Alles klar</button></form>
+  <button class="act" id="quit" hidden></button>
 </dialog>
 <script>
 const $ = id => document.getElementById(id);
@@ -171,10 +200,13 @@ const natural = cards => cards.length === 2 && count(cards).t === 21;
 const label = cards => { const { t, soft } = count(cards); return natural(cards) ? 'Blackjack' : soft && t < 21 ? `${t - 10}/${t}` : String(t); };
 
 /* Spielstand */
+let pace = 300; // Pause je Karte, 0 = sofort hinlegen
+let N = null; // Partie mit Freunden, siehe unten
 let bank = save.bank, bet = 0, phase = 'bet', busy = false, hands = [], cur = 0, dealer = null, ins = 0;
 bet = Math.min(50, bank - bank % MIN);
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const wait = ms => new Promise(r => setTimeout(r, calm.matches ? ms / 3 : ms));
+const table = () => N ? N.view.flat() : hands; // alle Hände außer der Bank
 const say = t => { $('msg').textContent = t; };
 
 function newHand(box, stake = 0) {
@@ -186,18 +218,20 @@ function show(c) {
   c.el.className = `card${c.s < 2 ? ' red' : ''}${c.hidden ? ' back' : ''}`;
   c.el.setAttribute('aria-label', c.hidden ? 'verdeckte Karte' : `${SUITS[c.s]} ${NAMES[c.r] ?? c.r}`);
 }
-async function give(hand, hidden = false) {
-  const c = shoe.pop(); c.hidden = hidden;
+async function give(hand, hidden = false, c = shoe.pop()) {
+  c.hidden = hidden;
   c.el = document.createElement('div'); c.el.setAttribute('role', 'img');
   c.el.innerHTML = `<b>${c.r}</b>${svg('s', PIX[c.s])}${svg('m', FACE[c.r] ?? PIX[c.s])}`;
   show(c); hand.c.push(c); hand.row.append(c.el); fit();
   const a = $('shoe').getBoundingClientRect(), b = c.el.getBoundingClientRect();
+  if (!pace) return sums();
   if (!calm.matches) c.el.animate([{ transform: `translate(${a.left - b.left}px,${a.top - b.top}px) rotate(20deg)` }, { transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.8,.3,1)' });
   tone([300 + Math.random() * 60], .04, 'triangle');
-  await wait(300); sums();
+  await wait(pace); sums();
 }
 async function reveal() {
-  const c = dealer.c[1]; if (!c.hidden) return;
+  const c = dealer.c[1]; if (!c?.hidden) return;
+  if (!pace) { c.hidden = false; show(c); return sums(); }
   if (!calm.matches) await c.el.animate([{ transform: 'none' }, { transform: 'scaleX(0)' }], 110).finished;
   c.hidden = false; show(c); tone([420], .05, 'triangle');
   if (!calm.matches) await c.el.animate([{ transform: 'scaleX(0)' }, { transform: 'none' }], 110).finished;
@@ -205,19 +239,25 @@ async function reveal() {
 }
 function sums() {
   if (dealer) dealer.sum.textContent = dealer.c.length ? label(dealer.c.filter(c => !c.hidden)) : '';
-  for (const h of hands) if (h.c.length && !h.res) h.sum.textContent = h.split && natural(h.c) ? '21' : label(h.c);
+  for (const h of table()) if (h.c.length && !h.res) h.sum.textContent = h.split && natural(h.c) ? '21' : label(h.c);
 }
 // Viele Karten rücken enger zusammen, damit nichts aus dem Bild läuft
 function fit() {
   $('player').classList.toggle('many', hands.length > 1);
-  for (const h of [dealer, ...hands]) if (h?.c.length > 1) {
-    const w = h.c[0].el.offsetWidth, room = h.el.clientWidth - 8;
+  N?.seats.forEach((x, i) => { // geteilte Hände der anderen müssen in ihr Kästchen passen
+    const n = N.view[i]?.length ?? 0;
+    x.box.classList.toggle('tight', n > 2);
+    x.box.style.setProperty('--w', n > 1 ? `min(9.5vw, 32px, ${Math.floor(x.box.clientWidth / n * .72)}px)` : '');
+  });
+  for (const h of [dealer, ...table()]) if (h?.c.length > 1) {
+    const w = h.c[0].el.offsetWidth, room = h.el.clientWidth - (h.el.closest('.seat') ? 2 : 8);
     h.row.style.setProperty('--step', Math.min(h === dealer && h.c.length === 2 ? 1.06 : .45, (room / w - 1) / (h.c.length - 1)).toFixed(3));
   }
 }
 addEventListener('resize', fit);
 
 function draw() {
+  if (N) return drawNet();
   const stake = phase === 'bet' ? bet : hands.reduce((a, h) => a + h.bet, 0) + ins;
   $('bank').textContent = phase === 'bet' ? bank - bet : bank; $('bet').textContent = stake; $('best').textContent = save.best;
   const broke = phase === 'bet' && bank < MIN;
@@ -306,18 +346,204 @@ function settle() {
 /* Bedienung */
 for (const [v, c] of CHIPS) {
   const b = document.createElement('button'); b.className = 'chip'; b.dataset.v = v; b.textContent = v; b.style.setProperty('--c', c); b.setAttribute('aria-label', `${v} setzen`);
-  b.onclick = () => { if (busy || phase !== 'bet' || bank - bet < v) return; bet += v; tone([660], .04); draw(); };
+  b.onclick = () => { if (N) return netBet(v); if (busy || phase !== 'bet' || bank - bet < v) return; bet += v; tone([660], .04); draw(); };
   $('chips').append(b);
 }
-$('clear').onclick = () => { if (!busy && phase === 'bet') { bet = 0; draw(); } };
-$('deal').onclick = deal; $('hit').onclick = hit; $('stand').onclick = stand; $('double').onclick = dbl; $('split').onclick = split;
+$('clear').onclick = () => { if (N) return netBet(0); if (!busy && phase === 'bet') { bet = 0; draw(); } };
+const solo = { deal, hit, stand, double: dbl, split };
+for (const k in solo) $(k).onclick = () => N ? netAct(k) : solo[k]();
 $('insYes').onclick = insure(true); $('insNo').onclick = insure(false);
 $('again').onclick = () => { bank = save.bank = START; bet = 50; store(); clearTable(); say('Setz deinen Einsatz'); draw(); };
 $('sound').onclick = () => { save.sound = !save.sound; store(); draw(); tone([660], .05); };
 $('help').onclick = () => $('rules').showModal();
 const KEYS = { k: 'hit', h: 'stand', v: 'double', t: 'split', g: 'deal' };
 addEventListener('keydown', e => { const b = KEYS[e.key.toLowerCase()]; if (b && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && !$('rules').open) $(b).click(); });
+/* Mit Freunden: Alle kennen den ganzen Spielstand, wer dran ist, rechnet weiter und schickt ihn per plyon:mp:move.
+   Setzen dürfen alle gleichzeitig: Wer schon bereit ist, dessen Einsatz geht von allein raus, sobald er dran ist. */
+const ROUNDS = 10;
+const post = m => parent.postMessage(m, '*');
+const card = t => ({ r: t.slice(0, -1), s: Number(t.at(-1)) });
+const pull = () => { if (shoe.length < 78) shuffle(); const c = shoe.pop(); return c.r + c.s; };
+const total = c => count(c.map(card)).t, nat = c => natural(c.map(card));
+const fresh = n => ({ deal: 0, round: 1, phase: 'bet', bank: Array(n).fill(START), bet: Array(n).fill(0), h: Array.from({ length: n }, () => []), dl: [], out: Array(n).fill(false) });
+const valid = (s, n) => !!s && ['bank', 'bet', 'h', 'out'].every(k => Array.isArray(s[k]) && s[k].length === n) && Array.isArray(s.dl);
+
+// Auf wen wartet der Tisch? -1 = auf niemanden, es geht von allein weiter
+function need(s) {
+  const n = s.bank.length;
+  for (let k = 0; k < n; k++) {
+    const i = (s.round - 1 + k) % n;
+    if (!s.out[i] && (s.phase === 'bet' ? s.bank[i] >= MIN && !s.bet[i] : s.h[i].some(h => !h.d))) return i;
+  }
+  return -1;
+}
+// Spielt alles ab, was ohne Entscheidung passiert, und nennt den Nächsten (-1 = Ende)
+function flow(s) {
+  for (;;) {
+    const i = need(s); if (i >= 0) return i;
+    if (s.phase === 'bet') {
+      if (!s.bet.some((b, k) => b && !s.out[k])) { s.phase = 'end'; return -1; }
+      s.deal++; s.phase = 'play'; s.dl = [pull(), pull()];
+      s.h = s.bet.map((b, k) => { if (!b || s.out[k]) return []; s.bank[k] -= b; const c = [pull(), pull()]; return [{ c, b, d: nat(c) || nat(s.dl) }]; });
+      s.bet.fill(0); continue;
+    }
+    const all = s.h.flatMap((hs, k) => s.out[k] ? [] : hs.map(h => ({ h, k }))), dn = nat(s.dl);
+    if (all.some(({ h }) => total(h.c) <= 21 && !(nat(h.c) && !h.s))) while (total(s.dl) < 17) s.dl.push(pull());
+    const d = total(s.dl);
+    for (const { h, k } of all) {
+      const t = total(h.c), n = nat(h.c) && !h.s;
+      const back = t > 21 ? 0 : n ? (dn ? h.b : h.b * 2.5) : dn ? 0 : d > 21 || t > d ? h.b * 2 : t === d ? h.b : 0;
+      h.r = back - h.b; s.bank[k] += back;
+    }
+    const alive = s.bank.filter((b, k) => b >= MIN && !s.out[k]).length;
+    if (s.round >= ROUNDS || alive < 2) { s.phase = 'end'; return -1; }
+    s.round++; s.phase = 'bet';
+  }
+}
+function commit(s) {
+  const t = flow(s); N.s = s;
+  if (t < 0) {
+    const rank = s.bank.map((_, i) => i).sort((a, b) => s.out[a] - s.out[b] || s.bank[b] - s.bank[a]);
+    const tie = !s.out[rank[1]] && s.bank[rank[0]] === s.bank[rank[1]];
+    N.status = 'done'; N.result = { winner: tie ? null : rank[0] };
+    post({ type: 'plyon:mp:end', state: s, winner: N.result.winner, ranking: rank, reason: 'Das meiste Spielgeld' });
+  } else { N.turn = t; post({ type: 'plyon:mp:move', state: s, turn: t }); }
+  play();
+}
+const myHand = () => N.s.h[N.seat].find(h => !h.d);
+function netCan(k) {
+  const s = N.s, me = N.seat, h = s.phase === 'play' && myHand();
+  if (busy || N.status !== 'play' || N.turn !== me || !h) return false;
+  if (k === 'double') return h.c.length === 2 && s.bank[me] >= h.b;
+  if (k === 'split') return h.c.length === 2 && val(card(h.c[0])) === val(card(h.c[1])) && s.h[me].length < 4 && s.bank[me] >= h.b;
+  return true;
+}
+const betting = () => N.status === 'play' && N.s.phase === 'bet' && !N.s.out[N.seat] && !N.s.bet[N.seat] && N.s.bank[N.seat] >= MIN;
+function netBet(v) {
+  if (busy || !betting()) return;
+  if (!v) { if (N.ready) N.ready = false; else bet = 0; } else if (!N.ready && bet + v <= N.s.bank[N.seat]) { bet += v; tone([660], .04); }
+  draw();
+}
+function netAct(k) {
+  if (k === 'deal') { if (!busy && betting() && !N.ready && bet >= MIN && bet <= N.s.bank[N.seat]) { N.ready = true; draw(); go(); } return; }
+  if (!netCan(k)) return;
+  const s = structuredClone(N.s), hs = s.h[N.seat], h = hs.find(x => !x.d);
+  if (k === 'hit') h.c.push(pull());
+  if (k === 'stand') h.d = true;
+  if (k === 'double') { s.bank[N.seat] -= h.b; h.b *= 2; h.c.push(pull()); h.d = true; }
+  if (k === 'split') {
+    const aces = h.c[0][0] === 'A', two = { c: [h.c.pop(), pull()], b: h.b, s: 1, d: aces };
+    s.bank[N.seat] -= h.b; h.c.push(pull()); h.s = 1; h.d = aces; hs.push(two);
+    if (total(two.c) >= 21) two.d = true;
+  }
+  if (total(h.c) >= 21) h.d = true;
+  commit(s);
+}
+// Bin ich dran, ohne etwas entscheiden zu müssen? Dann gleich weiter
+function go() {
+  if (!N || busy || N.status !== 'play' || N.turn !== N.seat) return;
+  const i = need(N.s);
+  if (i !== N.seat) return commit(structuredClone(N.s));
+  if (N.s.phase === 'bet' && N.ready) { const s = structuredClone(N.s); s.bet[N.seat] = bet; N.ready = false; commit(s); }
+}
+function play() {
+  const s = N.s; busy = true; N.jobs++; drawNet();
+  N.queue = N.queue.then(() => lay(s)).catch(console.error).then(() => { if (--N.jobs) return; busy = false; bet = Math.min(bet, N.s.bank[N.seat] - N.s.bank[N.seat] % MIN) || 0; draw(); go(); });
+}
+// Legt nur die Karten hin, die auf dem Tisch noch fehlen
+async function lay(s) {
+  if (s.deal !== N.dealt) {
+    N.dealt = s.deal; N.view = N.names.map(() => []); hands = N.view[N.seat];
+    $('dealer').replaceChildren(); $('player').replaceChildren(); N.seats.forEach(x => x?.box.replaceChildren());
+    dealer = s.deal ? newHand($('dealer')) : null;
+  }
+  if (!s.deal) return;
+  const same = (a, b) => a && a.r + a.s === b;
+  s.h.forEach((hs, i) => hs.forEach((h, j) => {
+    const v = N.view[i][j] ??= newHand(i === N.seat ? $('player') : N.seats[i].box);
+    v.split = h.s;
+    let k = 0; while (k < v.c.length && same(v.c[k], h.c[k])) k++;
+    v.c.splice(k).forEach(c => c.el.remove());
+  }));
+  let k = 0; while (k < dealer.c.length && same(dealer.c[k], s.dl[k])) k++;
+  dealer.c.splice(k).forEach(c => c.el.remove());
+  const most = Math.max(2, ...s.h.flat().map(h => h.c.length)), over = s.phase !== 'play';
+  for (let x = 0; x < most; x++) {
+    for (let i = 0; i < s.h.length; i++) for (let j = 0; j < s.h[i].length; j++) if (s.h[i][j].c.length > x && N.view[i][j].c.length <= x) await give(N.view[i][j], false, card(s.h[i][j].c[x]));
+    if (x < 2 && dealer.c.length <= x) await give(dealer, x === 1, card(s.dl[x]));
+  }
+  if (!over) return;
+  await reveal();
+  for (let x = dealer.c.length; x < s.dl.length; x++) { await wait(pace); await give(dealer, false, card(s.dl[x])); }
+  s.h.forEach((hs, i) => hs.forEach((h, j) => {
+    if (h.r == null) return;
+    const v = N.view[i][j], t = total(h.c), name = t > 21 ? 'Zu viel' : nat(h.c) && !h.s ? 'Blackjack' : t;
+    v.res = i !== N.seat ? (h.r > 0 ? `+${h.r}` : h.r < 0 ? `−${-h.r}` : '±0') : h.r > 0 ? `${name} +${h.r}` : h.r < 0 ? `${name} −${-h.r}` : `${name} Gleich`;
+    v.sum.textContent = v.res; v.sum.classList.add(h.r > 0 ? 'win' : h.r < 0 ? 'lose' : 'even');
+  }));
+  const net = s.h[N.seat].reduce((a, h) => a + (h.r ?? 0), 0);
+  if (pace && s.h[N.seat].length) tone(net > 0 ? [523, 659, 784, 1047] : net < 0 ? [220, 165] : [392, 392], .1);
+}
+function drawNet() {
+  const s = N.s, me = N.seat, live = N.status === 'play', b = betting(), mine = live && N.turn === me;
+  if (!busy) {
+    const stake = b ? bet : s.bet[me] || (s.phase === 'play' ? s.h[me].reduce((a, h) => a + h.b, 0) : 0);
+    $('bank').textContent = s.bank[me] - (s.phase === 'bet' ? stake : 0); $('bet').textContent = stake; $('best').textContent = `${s.round}/${ROUNDS}`;
+    N.seats.forEach((x, i) => {
+      if (!x) return;
+      x.money.textContent = s.out[i] ? 'aufgegeben' : s.bank[i] < MIN && s.phase !== 'play' ? 'pleite' : s.bank[i] - s.bet[i];
+      x.el.classList.toggle('gone', s.out[i]);
+    });
+    const net = s.h[me].reduce((a, h) => a + (h.r ?? 0), 0), who = N.names[N.turn];
+    const last = s.deal && s.phase !== 'play' && s.h[me].length ? (net > 0 ? `+${net}. ` : net < 0 ? `−${-net}. ` : 'Einsatz zurück. ') : '';
+    const w = N.result?.winner, top = Math.max(...s.bank.filter((_, i) => !s.out[i]));
+    say(!live ? (w == null ? `Gleichstand: ${N.names.filter((_, i) => !s.out[i] && s.bank[i] === top).join(' und ')}` : w === me ? `Du gewinnst mit ${s.bank[me]}!` : `${N.names[w]} gewinnt mit ${s.bank[w]}`)
+      : s.out[me] ? `Du bist raus. ${who} ist dran`
+      : s.phase === 'play' ? (mine ? (s.h[me].length > 1 ? `Du bist dran, Hand ${s.h[me].indexOf(myHand()) + 1} von ${s.h[me].length}` : 'Du bist dran') : `${who} ist dran`)
+      : last + (b && !N.ready ? 'Setz deinen Einsatz' : `Warte auf ${N.names.filter((_, i) => i !== me && !s.out[i] && s.bank[i] >= MIN && !s.bet[i]).join(', ')}`));
+  }
+  N.seats.forEach((x, i) => x?.el.classList.toggle('now', live && !busy && i === N.turn && s.phase === 'play'));
+  $('broke').hidden = $('ins').hidden = true; $('bets').hidden = !b; $('play').hidden = b;
+  for (const c of $('chips').children) c.disabled = busy || N.ready || s.bank[me] - bet < c.dataset.v;
+  $('deal').textContent = N.ready ? 'Bereit' : 'Setzen'; $('deal').disabled = busy || N.ready || bet < MIN;
+  $('clear').textContent = N.ready ? 'Ändern' : 'Leeren'; $('clear').disabled = busy || !bet;
+  for (const k of ['hit', 'stand', 'double', 'split']) $(k).disabled = !netCan(k);
+  const cur = !busy && mine && s.phase === 'play' ? s.h[me].indexOf(myHand()) : -1;
+  $('player').classList.toggle('turn', cur >= 0);
+  hands.forEach((h, i) => h.el.classList.toggle('on', i === cur));
+  $('sound').setAttribute('aria-pressed', save.sound);
+  $('quit').hidden = !live || s.out[me];
+}
+$('quit').onclick = e => {
+  const b = e.currentTarget;
+  if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Wirklich aufgeben?'; return; }
+  $('rules').close(); post({ type: 'plyon:mp:resign' });
+};
+$('rules').onclose = () => { delete $('quit').dataset.sure; $('quit').textContent = 'Aufgeben'; };
+function join(d) {
+  const n = d.names.length;
+  N = { seat: d.seat, names: d.names, s: valid(d.state, n) ? d.state : fresh(n), turn: d.turn ?? 0, status: d.status ?? 'play', result: d.result, ready: false, dealt: -1, view: [], seats: [], queue: Promise.resolve(), jobs: 0 };
+  clearTable(); bet = 50; document.body.classList.add('net'); $('others').hidden = false; $('netRules').hidden = false; $('bestL').textContent = 'Runde'; $('quit').textContent = 'Aufgeben';
+  // Reihenfolge am Tisch: wer nach mir kommt, sitzt links
+  const list = Array.from({ length: n - 1 }, (_, k) => (d.seat + 1 + k) % n);
+  $('others').replaceChildren(...list.map(i => {
+    const el = document.createElement('div'), name = document.createElement('p'), money = document.createElement('p'), box = document.createElement('div');
+    el.className = 'seat'; box.className = 'hands'; name.textContent = N.names[i]; el.append(name, money, box); N.seats[i] = { el, money, box }; return el;
+  }));
+  pace = 0; play(); N.queue.then(() => { pace = 170; });
+}
+addEventListener('message', e => {
+  const d = e.data;
+  if (e.source !== parent || parent === window || typeof d?.type !== 'string') return;
+  if (d.type === 'plyon:mp:start') return join(d);
+  if (!N) return;
+  if (d.type === 'plyon:mp:update') {
+    if (valid(d.state, N.names.length)) N.s = d.state;
+    N.turn = d.turn ?? N.turn; N.status = d.status ?? N.status; N.result = d.result ?? N.result; play();
+  } else if (d.type === 'plyon:mp:error') say(d.text);
+});
 shuffle(); say('Setz deinen Einsatz'); draw();
+if (parent !== window) post({ type: 'plyon:mp:ready' });
 </script>
 </body>
 </html>

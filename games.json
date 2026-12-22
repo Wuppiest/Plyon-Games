@@ -49,7 +49,12 @@
   "title": "Blackjack",
   "category": "Karten",
   "path": "games/karten/blackjack.html",
-  "info": "Komm näher an 21 als die Bank. Setz dein Spielgeld, verdopple, teile und hoffe auf den Blackjack."
+  "info": "Komm näher an 21 als die Bank. Setz dein Spielgeld, verdopple, teile und hoffe auf den Blackjack.",
+  "online": {
+   "2": "games/karten/blackjack.html",
+   "3": "games/karten/blackjack.html",
+   "4": "games/karten/blackjack.html"
+  }
  },
  {
   "id": "horror/blutbasar",

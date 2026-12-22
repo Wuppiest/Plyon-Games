@@ -1,4 +1,4 @@
-# Fassungen, die online unter Freunden gehen, eine je Zeile. Vorher mit so vielen Browsern wie Spielern testen.
+# Fassungen, die online unter Freunden gehen, eine je Zeile. "karten/name 2-4" heißt: Die Datei kann alleine und zu zweit bis viert. Vorher mit so vielen Browsern wie Spielern testen.
 zu-dritt/garbenturm
 zu-dritt/gezeitenblatt
 zu-dritt/glasgarten
@@ -38,3 +38,4 @@ zu-zweit/schach3d
 zu-zweit/schollensprung
 zu-zweit/werbinich
 zu-zweit/zahnwerk
+karten/blackjack 2-4

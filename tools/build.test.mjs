@@ -21,14 +21,14 @@ test('findet Spiele, Kategorien, Titel und Cover', () => {
   put('games/gegen-den-Bot/duell.html', '<title>Duell Solo</title>');
   put('games/zu-viert/duell.html', "<title>Duell zu viert</title><script>parent.postMessage({type:'plyon:mp:ready'},'*')</script>");
   put('games/zu-dritt/allein.html', "<title>Allein</title><script>parent.postMessage({type:'plyon:mp:ready'},'*')</script>");
-  put('games/online.txt', '# Hinweis\nzu-zweit/duell\nzu-viert/duell\narcade/snake\n');
+  put('games/online.txt', '# Hinweis\nzu-zweit/duell\nzu-viert/duell\narcade/snake 2-3\n');
   put('games/infos.txt', '# Hinweis: nichts\nduell: Zwei gegen: alle\nlose: x\npuzzle/block: Klötze\n');
   put('games/lose.html', '<meta name="plyon:info" content="Eigener Text">');
   put('games/ordner/index.html');
   const { games, warnings } = scan(root);
   const by = Object.fromEntries(games.map(g => [g.id, g]));
   assert.equal(games.length, 8);
-  assert.deepEqual(by['arcade/snake'], { id: 'arcade/snake', title: 'Snake & Co', category: 'Arcade', path: 'games/arcade/snake.html', cover: 'games/arcade/snake.png', keys: true });
+  assert.deepEqual(by['arcade/snake'], { id: 'arcade/snake', title: 'Snake & Co', category: 'Arcade', path: 'games/arcade/snake.html', cover: 'games/arcade/snake.png', keys: true, online: { 2: 'games/arcade/snake.html', 3: 'games/arcade/snake.html' } });
   assert.equal(by['arcade/mein-spiel'].title, 'Mein Spiel');
   assert.equal(by['puzzle/block'].category, 'Knobeln');
   assert.deepEqual(by['puzzle/block'].size, [600, 500]);

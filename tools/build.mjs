@@ -36,9 +36,11 @@ export function scan(root) {
   const infoFile = join(root, 'games/infos.txt');
   const infos = new Map((existsSync(infoFile) ? readFileSync(infoFile, 'utf8').split('\n') : [])
     .map(l => l.match(/^([^#:\s][^:]*):\s*(.+)$/)).filter(Boolean).map(m => [m[1].trim(), m[2].trim()]));
-  // Spiele, die online unter Freunden gehen, eine Zeile je Datei: "zu-dritt/name"
+  // Spiele, die online unter Freunden gehen, eine Zeile je Datei: "zu-dritt/name".
+  // Kann eine Datei alles selbst, auch alleine: "karten/name 2-4"
   const onlineFile = join(root, 'games/online.txt');
   const online = new Set((existsSync(onlineFile) ? readFileSync(onlineFile, 'utf8') : '').split('\n').map(l => l.trim()));
+  const range = new Map([...online].map(l => l.match(/^([^#\s]+)\s+([2-4])-([2-4])$/)).filter(Boolean).map(m => [m[1], [2, 3, 4].filter(n => n >= m[2] && n <= m[3])]));
   const list = dir => readdirSync(join(root, dir), { withFileTypes: true })
     .filter(e => !/^[._]/.test(e.name)).sort((a, b) => a.name.localeCompare(b.name));
 
@@ -59,7 +61,7 @@ export function scan(root) {
       // Mindestgröße, z. B. <meta name="plyon:size" content="600x620">: auf kleineren Schirmen verkleinert der Player das Spiel
       ...(/^\d+x\d+$/.test(meta.size) && { size: meta.size.split('x').map(Number) }),
       ...(keysOnly.has(id) && { keys: true }),
-      ...(html.includes('plyon:mp:') && { mp: true }),
+      ...(range.has(id) ? { online: Object.fromEntries(range.get(id).map(n => [n, path])) } : html.includes('plyon:mp:') && { mp: true }),
     });
   };
   const addFile = (dir, file, category) => {
