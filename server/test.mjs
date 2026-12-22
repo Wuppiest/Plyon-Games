@@ -11,7 +11,7 @@ const PORT = 8791, BASE = `http://127.0.0.1:${PORT}`, SITE = 'http://seite.test'
 const user = c => c.repeat(40);
 
 test('Sterne, Kommentare, Meldungen, Admin, Räume', { timeout: 60_000 }, async t => {
-  const list = createServer((_, r) => r.end('[{"id":"arcade/snake"},{"id":"puzzle/memory"},{"id":"zu-zweit/duell","online":2}]')).listen(0);
+  const list = createServer((_, r) => r.end('[{"id":"arcade/snake"},{"id":"puzzle/memory"},{"id":"zu-zweit/duell","online":{"2":"a.html","3":"b.html"}}]')).listen(0);
   const dev = spawn('npx', ['wrangler', 'dev', '--port', PORT, '--persist-to', mkdtempSync(join(tmpdir(), 'plyon-')), '--show-interactive-dev-session=false',
     '--var', `SITE:${SITE}`, '--var', `GAMES_URL:http://127.0.0.1:${list.address().port}/`, '--var', `ADMIN_KEY:${KEY}`], { detached: true, stdio: 'ignore', env: { ...process.env, WRANGLER_SEND_METRICS: 'false', CI: '1' } });
   t.after(() => { try { process.kill(-dev.pid); } catch { /* schon weg */ } list.close(); });
@@ -64,8 +64,9 @@ test('Sterne, Kommentare, Meldungen, Admin, Räume', { timeout: 60_000 }, async 
   assert.equal((await call('DELETE', `comments/${id}`)).comments.length, 0);
 
   // Räume
-  assert.equal((await call('POST', 'rooms', { body: { id: 'arcade/snake' } })).status, 400);
-  const { code } = await call('POST', 'rooms', { body: { id: 'zu-zweit/duell' } });
+  assert.equal((await call('POST', 'rooms', { body: { id: 'arcade/snake', n: 2 } })).status, 400);
+  const { code } = await call('POST', 'rooms', { body: { id: 'zu-zweit/duell', n: 2 } });
+  assert.equal((await call('POST', 'rooms', { body: { id: 'zu-zweit/duell', n: 4 } })).status, 400);
   assert.match(code, /^[A-Z2-9]{6}$/);
   assert.equal((await call('GET', 'rooms/AAAAAA')).status, 404);
   assert.equal((await call('GET', 'rooms/quatsch')).status, 404);
@@ -82,14 +83,16 @@ test('Sterne, Kommentare, Meldungen, Admin, Räume', { timeout: 60_000 }, async 
   const mia = await open('a', '<b>Mia</b>');
   await mia.until(m => m.status === 'wait' && m.seat === 0 && m.players[0].name === 'bMia/b' && !m.players[1]);
   let tom = await open('b', 'Tom');
-  let s = await tom.until(m => m.status === 'play' && m.round === 1 && m.seat === 1);
+  let s = await tom.until(m => m.status === 'play' && m.round === 1);
+  assert.equal(s.turn, 0); assert.equal(s.players[s.seat].name, 'Tom');
+  let T = s.seat, M = 1 - T;
   assert.equal('user' in s.players[0], false);
   await (await open('c', 'Leo')).until(m => m.t === 'bye' && /voll/.test(m.text));
   r = await call('GET', `rooms/${code}`, { as: user('b') });
   assert.deepEqual([r.game, r.n, r.mine, r.full], ['zu-zweit/duell', 2, true, true]);
   assert.equal((await call('GET', `rooms/${code}`, { as: '' })).mine, false);
 
-  let who = s.turn ? [tom, mia] : [mia, tom];
+  let who = T ? [mia, tom] : [tom, mia];
   const move = (p, ver, turn, state = { z: ver }) => p.say({ t: 'move', round: 1, ver, turn, state });
   move(who[1], 0, s.turn); await who[1].until(m => m.t === 'room' && who[1].all.some(x => x.t === 'no'));
   assert.equal(who[1].all.at(-1).ver, 0);
@@ -98,17 +101,28 @@ test('Sterne, Kommentare, Meldungen, Admin, Räume', { timeout: 60_000 }, async 
   assert.equal(who[0].all.at(-1).ver, 1); assert.equal(who[0].all.some(x => x.t === 'no'), false);
   move(who[1], 1, s.turn, { x: '<img>' }); await who[1].until(m => m.t === 'room' && who[1].all.filter(x => x.t === 'no').length === 2);
   // Funkloch: der andere sieht es, danach geht es mit demselben Stand weiter
-  tom.ws.close(); await mia.until(m => m.players?.[1].on === false); assert.equal(tom.ws.readyState, 3);
-  tom = await open('b', 'egal'); await tom.until(m => m.ver === 1 && m.seat === 1 && m.players[1].name === 'Tom'); await mia.until(m => m.players[1].on);
-  const tom2 = await open('b', ''); await tom2.until(m => m.seat === 1); await tom.until(m => m.t === 'bye'); await mia.until(m => m.players[1].on);
+  tom.ws.close(); await mia.until(m => m.players?.[T].on === false); assert.equal(tom.ws.readyState, 3);
+  tom = await open('b', 'egal'); await tom.until(m => m.ver === 1 && m.seat === T && m.players[T].name === 'Tom'); await mia.until(m => m.players[T].on);
+  const tom2 = await open('b', ''); await tom2.until(m => m.seat === T); await tom.until(m => m.t === 'bye'); await mia.until(m => m.players[T].on);
   tom2.say('ping'); await tom2.until(m => m === 'pong');
-  tom2.say({ t: 'resign', round: 1 }); await mia.until(m => m.status === 'done' && m.result.winner === 0 && /Tom/.test(m.result.reason));
-  mia.say({ t: 'again', round: 1 }); await tom2.until(m => m.status === 'done' && m.players[0].again);
-  tom2.say({ t: 'again', round: 1 }); await mia.until(m => m.status === 'play' && m.round === 2 && m.ver === 0 && m.state === null && m.turn === 1 - s.turn);
+  tom2.say({ t: 'resign', round: 1 }); await mia.until(m => m.status === 'done' && m.result.winner === M && /Tom/.test(m.result.reason));
+  mia.say({ t: 'again', round: 1 }); await tom2.until(m => m.status === 'done' && m.players[M].again);
+  tom2.say({ t: 'again', round: 1 }); await mia.until(m => m.status === 'play' && m.round === 2 && m.ver === 0 && m.state === null && m.turn === 0 && m.seat === T && m.players[T].name === 'Mia'.replace('Mia', 'bMia/b'));
   for (let i = 0; i < 45; i++) mia.say({ t: 'x' });
   await mia.until(m => m.t === 'bye'); tom2.ws.close();
+  // Zu dritt: Aufgeben lässt die anderen weiterspielen, das Ende darf den letzten Zug gleich mitbringen
+  const c3 = (await call('POST', 'rooms', { body: { id: 'zu-zweit/duell', n: 3 } })).code, trio = [];
+  for (const u of 'abc') trio.push(await open(u, 'Spieler ' + u, c3));
+  for (const p of trio) await p.until(m => m.status === 'play');
+  trio.sort((a, b) => a.all.at(-1).seat - b.all.at(-1).seat);
+  trio[0].say({ t: 'move', round: 1, ver: 0, turn: 1, state: { out: [0, 0, 0] } }); await trio[1].until(m => m.ver === 1);
+  trio[1].say({ t: 'resign', round: 1 }); await trio[2].until(m => m.ver === 2 && m.turn === 2 && m.state.out[1] === 1 && m.out[1] && !m.out[0] && m.status === 'play');
+  trio[2].say({ t: 'move', round: 1, ver: 2, turn: 0, state: { out: [0, 1, 0] } }); await trio[0].until(m => m.ver === 3);
+  trio[0].say({ t: 'move', round: 1, ver: 3, turn: 1, state: { out: [0, 1, 0] } }); await trio[2].until(m => m.ver === 4 && m.turn === 2);
+  trio[2].say({ t: 'end', round: 1, winner: 0, ranking: [0, 2, 1], state: { fertig: 1 } }); await trio[1].until(m => m.status === 'done' && m.state.fertig === 1 && m.ver === 5 && m.result.winner === 0);
+  trio.forEach(p => p.ws.close());
   // Vor dem Start gibt "leave" den Platz wieder frei
-  const c2 = (await call('POST', 'rooms', { body: { id: 'zu-zweit/duell' } })).code, leo = await open('c', 'Leo', c2);
+  const c2 = (await call('POST', 'rooms', { body: { id: 'zu-zweit/duell', n: 2 } })).code, leo = await open('c', 'Leo', c2);
   await leo.until(m => m.players?.[0]); leo.say({ t: 'leave' }); await new Promise(r => setTimeout(r, 150));
   assert.deepEqual((await call('GET', `rooms/${c2}`)).players, []); leo.ws.close();
 

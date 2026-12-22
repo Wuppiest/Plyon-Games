@@ -47,8 +47,8 @@ export class Store extends DurableObject {
       return this.game(body.id, user, 0);
     }
     if (method === 'POST' && path === 'rooms') {
-      const n = await this.known(body.id, true);
-      if (!n) fail(400, 'Dieses Spiel geht noch nicht online');
+      const n = body.n;
+      if (!(await this.known(body.id, n)).includes(n)) fail(400, 'Dieses Spiel geht so noch nicht online');
       this.limit(`p:${who}`, 30, 60 * MIN);
       for (;;) {
         const code = newCode();
@@ -97,14 +97,14 @@ export class Store extends DurableObject {
   }
   remove(id) { this.sql.exec('DELETE FROM reports WHERE comment = ?', id); this.sql.exec('DELETE FROM comments WHERE id = ?', id); }
 
-  // Gibt zurück, zu wievielt das Spiel online geht (0 = gar nicht).
+  // Gibt zurück, zu wievielt das Spiel online geht.
   // Nur Spiele, die es auf der Seite gibt. Neue Spiele kennt der Server nach spätestens einer Minute.
-  async known(id, online) {
+  async known(id, n) {
     if (typeof id !== 'string' || !id || id.length > 200) fail(400, 'Spiel fehlt');
-    if (this.ids?.has(id) && (!online || this.ids.get(id))) return this.ids.get(id);
+    if (this.ids?.has(id) && (!n || this.ids.get(id).includes(n))) return this.ids.get(id);
     if (!this.ids || Date.now() - this.idsAt > MIN) {
       const res = await fetch(this.env.GAMES_URL, { signal: AbortSignal.timeout(5000) }).catch(() => null);
-      if (res?.ok) { this.ids = new Map((await res.json()).map(g => [g.id, g.online ?? 0])); this.idsAt = Date.now(); }
+      if (res?.ok) { this.ids = new Map((await res.json()).map(g => [g.id, Object.keys(g.online ?? {}).map(Number)])); this.idsAt = Date.now(); }
       else if (!this.ids) fail(503, 'Spieleliste nicht erreichbar');
     }
     if (!this.ids.has(id)) fail(404, 'Dieses Spiel gibt es nicht');

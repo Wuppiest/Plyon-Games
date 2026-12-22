@@ -15,6 +15,7 @@ export function boxFace(game, cover) {
   return [
     el('span', { className: 'box-top', textContent: 'Plyon' }),
     el('span', { className: 'box-art' }, cover),
+    ...(game.online ? [el('span', { className: 'tag', textContent: 'Multiplayer' })] : []),
     el('span', { className: 'box-name', textContent: game.title }),
   ];
 }
@@ -41,7 +42,7 @@ export function createDetail({ color, cover, card, onPlay, onOnline, onClose }) 
 
   function facts(g) {
     const bot = g.mp || g.category === 'Gegen den Bot';
-    return el('dl', {}, ...[['Kategorie', g.category], ['Spieler', g.online ? `${g.online} online oder gegen Computer` : bot ? 'Du gegen Computer' : '1 Spieler'], ['Steuerung', g.keys ? 'Tastatur' : 'Touch und PC']]
+    return el('dl', {}, ...[['Kategorie', g.category], ['Spieler', g.online ? `1 ${Object.keys(g.online).length > 1 ? 'bis' : 'oder'} ${Object.keys(g.online).at(-1)} Spieler` : bot ? 'Du gegen Computer' : '1 Spieler'], ['Steuerung', g.keys ? 'Tastatur' : 'Touch und PC']]
       .flatMap(([k, v]) => [el('dt', { textContent: k }), el('dd', { textContent: v })]));
   }
 

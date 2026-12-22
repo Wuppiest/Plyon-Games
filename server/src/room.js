@@ -17,7 +17,7 @@ export class Room extends DurableObject {
 
   async create(code, game, n) {
     if (this.r) return false;
-    this.r = { code, game, n, seats: Array(n).fill(null), status: 'wait', round: 0, first: Math.random() * n | 0, ver: 0, turn: null, state: null, result: null, last: null, again: [], at: Date.now() };
+    this.r = { code, game, n, seats: Array(n).fill(null), status: 'wait', round: 0, out: [], ver: 0, turn: null, state: null, result: null, last: null, again: [], at: Date.now() };
     await this.ctx.storage.put('room', this.r);
     await this.ctx.storage.setAlarm(Date.now() + DAY);
     return true;
@@ -54,17 +54,23 @@ export class Room extends DurableObject {
   tell(except) {
     const r = this.r, on = this.online(except);
     const body = { t: 'room', code: r.code, game: r.game, n: r.n, status: r.status, round: r.round, ver: r.ver, turn: r.turn, state: r.state, result: r.result,
-      players: r.seats.map((s, i) => s && { name: s.name, on: on.has(i), again: r.again.includes(i) }) };
+      players: r.seats.map((s, i) => s && { name: s.name, on: on.has(i), again: r.again.includes(i) }),
+      ...(r.out.length && { out: r.seats.map((_, i) => r.out.includes(i)), resigned: r.out }) };
     for (const ws of this.ctx.getWebSockets()) {
       const seat = this.seatOf(ws);
       if (ws !== except && seat >= 0) try { ws.send(JSON.stringify({ ...body, seat })); } catch { /* schon zu */ }
     }
   }
   async save() { this.r.at = Date.now(); await this.ctx.storage.put('room', this.r); }
+  // Platz 1 beginnt immer, weil viele Spiele dort das Brett auslegen. Damit jeder mal anfängt, rücken alle pro Runde weiter.
   start() {
-    const r = this.r;
-    Object.assign(r, { status: 'play', round: r.round + 1, ver: 0, turn: (r.first + r.round) % r.n, state: null, result: null, last: null, again: [] });
+    const r = this.r, by = r.round ? 1 : Math.random() * r.n | 0;
+    r.seats = r.seats.map((_, i) => r.seats[(i + by) % r.n]);
+    for (const ws of this.ctx.getWebSockets()) { const s = this.seatOf(ws); if (s >= 0) ws.serializeAttachment({ seat: (s - by + r.n) % r.n }); }
+    Object.assign(r, { status: 'play', round: r.round + 1, ver: 0, turn: 0, state: null, result: null, last: null, again: [], out: [] });
   }
+  next(seat) { const r = this.r; for (let k = 0; k < r.n; k++) { const s = (seat + k) % r.n; if (!r.out.includes(s)) return s; } return seat; }
+  finish(result) { Object.assign(this.r, { status: 'done', turn: null, result }); }
 
   async webSocketMessage(ws, raw) {
     const now = Date.now(), sp = this.speed.get(ws);
@@ -94,14 +100,24 @@ export class Room extends DurableObject {
       if (m.ver === r.ver - 1 && r.last === seat) return this.tell(); // kam schon an, nur die Antwort ging verloren
       const ok = r.status === 'play' && r.turn === seat && m.ver === r.ver && r.ver < MOVES && int(m.turn, r.n) && m.state && typeof m.state === 'object' && !raw.includes('<');
       if (!ok) { ws.send(JSON.stringify({ t: 'no', text: 'Der Zug wurde nicht angenommen.' })); return this.tell(); }
-      Object.assign(r, { state: m.state, turn: m.turn, ver: r.ver + 1, last: seat });
+      Object.assign(r, { state: m.state, turn: this.next(m.turn), ver: r.ver + 1, last: seat });
       await this.save(); return this.tell();
     }
-    if (m.t === 'end' && r.status === 'play' && r.last === seat || m.t === 'resign' && r.status === 'play') {
-      const gaveUp = m.t === 'resign', others = [...Array(r.n).keys()].filter(i => i !== seat);
-      r.status = 'done'; r.turn = null;
-      r.result = gaveUp ? { winner: r.n === 2 ? others[0] : null, ranking: [...others, seat], reason: `${r.seats[seat].name} hat aufgegeben` }
-        : { winner: int(m.winner, r.n) ? m.winner : null, ranking: Array.isArray(m.ranking) ? m.ranking.filter(i => int(i, r.n)).slice(0, r.n) : [], reason: clean(m.reason, false).replace(/[<>&"']/g, '').slice(0, 120) };
+    if (m.t === 'end' && r.status === 'play' && (r.last === seat || r.turn === seat)) {
+      // Manche Spiele melden den letzten Zug nur mit dem Ende
+      if (m.state && typeof m.state === 'object' && !raw.includes('<')) { r.state = m.state; r.ver++; }
+      this.finish({ winner: int(m.winner, r.n) ? m.winner : null, ranking: Array.isArray(m.ranking) ? m.ranking.filter(i => int(i, r.n)).slice(0, r.n) : [], reason: clean(m.reason, false).replace(/[<>&"']/g, '').slice(0, 120) });
+      await this.save(); return this.tell();
+    }
+    if (m.t === 'resign' && r.status === 'play' && !r.out.includes(seat)) {
+      r.out.push(seat);
+      const left = [...Array(r.n).keys()].filter(i => !r.out.includes(i)), reason = `${r.seats[seat].name} hat aufgegeben`;
+      // Zu dritt und zu viert spielen die anderen weiter, außer es lag noch kein Brett
+      if (left.length < 2 || !r.state) this.finish({ winner: left.length === 1 ? left[0] : null, ranking: [...left, ...r.out.toReversed()], reason });
+      else {
+        if (Array.isArray(r.state.out) && r.state.out.length === r.n) r.state.out[seat] = typeof r.state.out[seat] === 'number' ? 1 : true;
+        r.ver++; r.last = null; r.turn = this.next(r.turn);
+      }
       await this.save(); return this.tell();
     }
   }

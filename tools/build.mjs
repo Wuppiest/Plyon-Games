@@ -7,6 +7,7 @@ import { pathToFileURL } from 'node:url';
 const isHtml = f => /\.html?$/i.test(f);
 const COVER = ['png', 'webp', 'jpg', 'jpeg', 'gif', 'svg'];
 const GENERIC = /^(document|untitled|index|game|spiel|title|test|)$/i;
+const SEATS = { 'gegen-den-bot': 1, 'zu-zweit': 2, 'zu-dritt': 3, 'zu-viert': 4 };
 const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', auml: 'ä', ouml: 'ö', uuml: 'ü', Auml: 'Ä', Ouml: 'Ö', Uuml: 'Ü', szlig: 'ß' };
 
 const pretty = s => s.replace(/[-_]+/g, ' ').trim().replace(/(^|\s)\S/g, c => c.toUpperCase());
@@ -35,9 +36,9 @@ export function scan(root) {
   const infoFile = join(root, 'games/infos.txt');
   const infos = new Map((existsSync(infoFile) ? readFileSync(infoFile, 'utf8').split('\n') : [])
     .map(l => l.match(/^([^#:\s][^:]*):\s*(.+)$/)).filter(Boolean).map(m => [m[1].trim(), m[2].trim()]));
-  // Spiele, die online unter Freunden gehen: "kategorie/name: Anzahl Spieler"
+  // Spiele, die online unter Freunden gehen, eine Zeile je Datei: "zu-dritt/name"
   const onlineFile = join(root, 'games/online.txt');
-  const online = new Map([...(existsSync(onlineFile) ? readFileSync(onlineFile, 'utf8') : '').matchAll(/^([^#:\s][^:]*):\s*([2-4])\s*$/gm)].map(m => [m[1].trim(), Number(m[2])]));
+  const online = new Set((existsSync(onlineFile) ? readFileSync(onlineFile, 'utf8') : '').split('\n').map(l => l.trim()));
   const list = dir => readdirSync(join(root, dir), { withFileTypes: true })
     .filter(e => !/^[._]/.test(e.name)).sort((a, b) => a.name.localeCompare(b.name));
 
@@ -59,7 +60,6 @@ export function scan(root) {
       ...(/^\d+x\d+$/.test(meta.size) && { size: meta.size.split('x').map(Number) }),
       ...(keysOnly.has(id) && { keys: true }),
       ...(html.includes('plyon:mp:') && { mp: true }),
-      ...(html.includes('plyon:mp:') && online.has(id) && { online: online.get(id) }),
     });
   };
   const addFile = (dir, file, category) => {
@@ -88,6 +88,22 @@ export function scan(root) {
         else warnings.push(`${dir}/${g.name}: keine index.html gefunden, übersprungen`);
       }
     }
+  }
+  // Fassungen eines Spiels (gegen den Bot, zu zweit, zu dritt, zu viert) werden eine Box.
+  // Alleine startet die Bot-Fassung, "online" nennt je Spielerzahl die Datei für die Partie unter Freunden.
+  const sets = new Map();
+  for (const g of games) {
+    const [folder, name] = g.id.split('/'), n = SEATS[folder.toLowerCase()];
+    if (n && name) sets.set(name, [...(sets.get(name) ?? []), { g, n }]);
+  }
+  for (const set of sets.values()) {
+    set.sort((a, b) => a.n - b.n);
+    const main = set.find(v => v.n > 1) ?? set[0], net = set.filter(v => v.n > 1 && online.has(v.g.id));
+    const { path, size, keys, mp } = set[0].g;
+    const one = { ...main.g, title: main.g.title.replace(/ (Solo|zu (zweit|dritt|viert))$/i, ''), category: net.length ? 'Multiplayer' : 'Gegen den Bot', path,
+      size, keys, mp, ...(net.length && { online: Object.fromEntries(net.map(v => [v.n, v.g.path])) }), ...(set.length > 1 && { also: set.filter(v => v !== main).map(v => v.g.id) }) };
+    for (const v of set) games.splice(games.indexOf(v.g), 1);
+    games.push(JSON.parse(JSON.stringify(one)));
   }
   games.sort((a, b) => a.title.localeCompare(b.title, 'de', { numeric: true }));
   return { games, warnings };

@@ -18,13 +18,16 @@ test('findet Spiele, Kategorien, Titel und Cover', () => {
   put('games/puzzle/kaputt/a.html'); put('games/puzzle/kaputt/b.html');
   put('games/zu-zweit/duell.html', "<title>Duell</title><script>parent.postMessage({type:'plyon:mp:ready'},'*')</script>");
   put('games/nur-tastatur.txt', 'arcade/snake\n');
-  put('games/online.txt', '# Hinweis: 2\nzu-zweit/duell: 2\narcade/snake: 2\n');
+  put('games/gegen-den-Bot/duell.html', '<title>Duell Solo</title>');
+  put('games/zu-viert/duell.html', "<title>Duell zu viert</title><script>parent.postMessage({type:'plyon:mp:ready'},'*')</script>");
+  put('games/zu-dritt/allein.html', "<title>Allein</title><script>parent.postMessage({type:'plyon:mp:ready'},'*')</script>");
+  put('games/online.txt', '# Hinweis\nzu-zweit/duell\nzu-viert/duell\narcade/snake\n');
   put('games/infos.txt', '# Hinweis: nichts\nduell: Zwei gegen: alle\nlose: x\npuzzle/block: Klötze\n');
   put('games/lose.html', '<meta name="plyon:info" content="Eigener Text">');
   put('games/ordner/index.html');
   const { games, warnings } = scan(root);
   const by = Object.fromEntries(games.map(g => [g.id, g]));
-  assert.equal(games.length, 7);
+  assert.equal(games.length, 8);
   assert.deepEqual(by['arcade/snake'], { id: 'arcade/snake', title: 'Snake & Co', category: 'Arcade', path: 'games/arcade/snake.html', cover: 'games/arcade/snake.png', keys: true });
   assert.equal(by['arcade/mein-spiel'].title, 'Mein Spiel');
   assert.equal(by['puzzle/block'].category, 'Knobeln');
@@ -33,9 +36,10 @@ test('findet Spiele, Kategorien, Titel und Cover', () => {
   assert.equal(by['puzzle/solo/solo'].path, 'games/puzzle/solo/solo.html');
   assert.equal(by['lose'].category, 'Sonstige');
   assert.equal(by['ordner'].title, 'Ordner');
-  assert.equal(by['zu-zweit/duell'].category, 'Zu zweit');
-  assert.equal(by['zu-zweit/duell'].mp, true);
-  assert.equal(by['zu-zweit/duell'].online, 2);
+  assert.deepEqual(by['zu-zweit/duell'], { id: 'zu-zweit/duell', title: 'Duell', category: 'Multiplayer', path: 'games/gegen-den-Bot/duell.html', info: 'Zwei gegen: alle',
+    online: { 2: 'games/zu-zweit/duell.html', 4: 'games/zu-viert/duell.html' }, also: ['gegen-den-Bot/duell', 'zu-viert/duell'] });
+  assert.equal(by['zu-dritt/allein'].category, 'Gegen den Bot');
+  assert.equal(by['zu-dritt/allein'].mp, true);
   assert.equal(by['lose'].mp, undefined);
   assert.equal(by['zu-zweit/duell'].info, 'Zwei gegen: alle');
   assert.equal(by['lose'].info, 'Eigener Text');

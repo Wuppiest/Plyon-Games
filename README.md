@@ -16,6 +16,8 @@ Der Name kommt aus dem `<title>` des Spiels, sonst aus dem Dateinamen.
 
 **Handy (optional):** Spiele ohne Touch-Steuerung in `games/nur-tastatur.txt` eintragen, dann steht auf dem Handy „Nur Tastatur“ dabei. Wird ein Spiel auf dem Handy abgeschnitten, hilft `<meta name="plyon:size" content="400x560">` im Kopf der Datei.
 
+**Mehrere Fassungen:** Gleicher Dateiname in `games/gegen-den-Bot/`, `games/zu-zweit/`, `games/zu-dritt/` und `games/zu-viert/` ergibt eine einzige Box. Online unter Freunden gehen nur Fassungen, die in `games/online.txt` stehen.
+
 **Eigenes Cover (optional):** `games/arcade/snake.png` neben die Datei legen, bei Spielordnern `cover.png` in den Ordner. Ohne Bild entsteht automatisch ein Pixel-Cover.
 
 ## Einmalig einrichten

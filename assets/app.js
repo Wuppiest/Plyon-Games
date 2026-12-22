@@ -88,7 +88,7 @@ function render() {
   else if (q) out.push(shelf('Treffer', hits));
   else {
     if (!category) {
-      const mine = [...new Set([...favs, ...recent])].map(i => byId.get(i)).filter(Boolean);
+      const mine = [...new Set([...favs, ...recent].map(i => byId.get(i)))].filter(Boolean);
       if (mine.length) out.push(shelf('Dein Regal', mine, { note: 'Favoriten und zuletzt gespielt', strip: true }));
     }
     for (const c of colorOf.keys()) { const l = hits.filter(g => g.category === c); if (l.length) out.push(shelf(c, l, category ? {} : { strip: true, all: c })); }
@@ -175,8 +175,8 @@ let loaded = null;
 const online = createOnline({ find: id => byId.get(id), card: cart, color: g => colorOf.get(g.category), onStart: playOnline, onClose: () => inserting || back(),
   onRoom: (code, name) => { history.replaceState(history.state, '', '#raum=' + code); route(null, name); } });
 // Alle sind da: das Modul wandert aus dem Warteraum in die Konsole. Revanche und Wiedereinstieg starten direkt.
-async function playOnline(game, from, code) {
-  const open = () => { online.hideLobby(); start(game, true); document.title = `${game.title} | Plyon Games`; };
+async function playOnline(game, from, code, path) {
+  const open = () => { online.hideLobby(); start(game, path); document.title = `${game.title} | Plyon Games`; };
   if (inserting || !from || calm.matches || !from.animate) return open();
   inserting = true;
   try {
@@ -205,11 +205,11 @@ async function route(from, name) {
   const target = byId.get(id) ?? null, game = kind === 'spiel' ? target : null;
   if (online.open) { if (current) start(null); online.close(); }
   if (kind === 'freunde' && target?.online) {
-    lastBox = id; $('hall').inert = detail.inert = true;
+    lastBox = target.id; $('hall').inert = detail.inert = true;
     if (detail.game && detail.game !== target) detail.hide(true);
     return online.setup(target);
   }
-  if (target) lastBox = id;
+  if (target) lastBox = target.id;
   // Die Box bleibt hinter dem laufenden Spiel offen, damit man danach bewerten kann
   let closing = null;
   if (kind === 'box' && target) { if (detail.game !== target) detail.show(target, from instanceof Element ? from : null); }
@@ -239,7 +239,7 @@ function start(game, net) {
   store.set('recent', recent);
   $('player-title').textContent = game.title;
   paintFav($('player-fav'), game);
-  const src = game.path.split('/').map(encodeURIComponent).join('/');
+  const src = (net || game.path).split('/').map(encodeURIComponent).join('/');
   const frame = el('iframe', { title: game.title, allow: 'fullscreen; autoplay; gamepad; accelerometer; gyroscope' });
   loaded = new Promise(ok => { frame.onload = () => { if (!frame.src && !frame.srcdoc) return; frame.focus(); tame(frame); ok(); }; });
   if (game.mp && !net) loadAlone(frame, src); else frame.src = src;
@@ -299,13 +299,14 @@ try {
   const res = await fetch('games.json', { cache: 'no-cache' });
   if (!res.ok) throw new Error(res.status);
   games = await res.json();
-  byId = new Map(games.map(g => [g.id, g]));
+  byId = new Map(games.flatMap(g => [g.id, ...(g.also ?? [])].map(id => [id, g]))); // zusammengelegte Fassungen bleiben unter ihrer alten Adresse erreichbar
   [...new Set(games.map(g => g.category))].sort((a, b) => a.localeCompare(b, 'de')).forEach((c, i) => colorOf.set(c, COLORS[i % COLORS.length]));
   $('filters').append(...['', ...colorOf.keys()].map(c => {
     const b = el('button', { className: 'btn small', textContent: c || 'Alle', onclick: () => { setCategory(c); toShelves(); } });
     b.dataset.cat = c; if (c) b.style.setProperty('--cat', colorOf.get(c));
     return b;
   }));
+  favs = [...new Set(favs.map(i => byId.get(i)?.id ?? i))]; // Favoriten auf alte Fassungen mitnehmen
   setCategory('');
   if (games.length) { show(pick = other(null)); $('pick-play').disabled = false; $('lever').disabled = games.length < 2; }
   route();

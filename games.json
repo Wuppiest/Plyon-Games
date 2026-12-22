@@ -2,17 +2,12 @@
  {
   "id": "zu-zweit/ambossgrund",
   "title": "Ambossgrund",
-  "category": "Zu zweit",
-  "path": "games/zu-zweit/ambossgrund.html",
-  "info": "Zwei Schmieden teilen sich eine Mine. Leg die Gänge so, dass die Erzträger bei dir ankommen und nicht beim Gegner.",
-  "mp": true
- },
- {
-  "id": "gegen-den-Bot/ambossgrund",
-  "title": "Ambossgrund Solo",
   "category": "Gegen den Bot",
   "path": "games/gegen-den-Bot/ambossgrund.html",
-  "info": "Zwei Schmieden teilen sich eine Mine. Leg die Gänge so, dass die Erzträger bei dir ankommen und nicht beim Gegner."
+  "info": "Zwei Schmieden teilen sich eine Mine. Leg die Gänge so, dass die Erzträger bei dir ankommen und nicht beim Gegner.",
+  "also": [
+   "gegen-den-Bot/ambossgrund"
+  ]
  },
  {
   "id": "arcade/apple-worm",
@@ -36,17 +31,12 @@
  {
   "id": "zu-zweit/bibergraben",
   "title": "Bibergraben",
-  "category": "Zu zweit",
-  "path": "games/zu-zweit/bibergraben.html",
-  "info": "Leite das Wasser von der Quelle in deinen Teich. Grab Gräben und versperr dem anderen Biber mit Dämmen den Weg.",
-  "mp": true
- },
- {
-  "id": "gegen-den-Bot/bibergraben",
-  "title": "Bibergraben Solo",
   "category": "Gegen den Bot",
   "path": "games/gegen-den-Bot/bibergraben.html",
-  "info": "Leite das Wasser von der Quelle in deinen Teich. Grab Gräben und versperr dem anderen Biber mit Dämmen den Weg."
+  "info": "Leite das Wasser von der Quelle in deinen Teich. Grab Gräben und versperr dem anderen Biber mit Dämmen den Weg.",
+  "also": [
+   "gegen-den-Bot/bibergraben"
+  ]
  },
  {
   "id": "horror/blutbasar",
@@ -58,7 +48,7 @@
  {
   "id": "zu-viert/brandungsritt",
   "title": "Brandungsritt",
-  "category": "Zu viert",
+  "category": "Gegen den Bot",
   "path": "games/zu-viert/brandungsritt.html",
   "info": "Reite die Wellen, sammle Muscheln und zeig den anderen Surfern, wie es geht.",
   "mp": true
@@ -95,7 +85,7 @@
  {
   "id": "zu-viert/dachgebot",
   "title": "Dachgebot",
-  "category": "Zu viert",
+  "category": "Gegen den Bot",
   "path": "games/zu-viert/dachgebot.html",
   "info": "Biete klug um Bauteile und setz sie auf dein Dach. Wer baut das beste?",
   "mp": true
@@ -103,22 +93,17 @@
  {
   "id": "zu-zweit/dachsbau",
   "title": "Dachsbau",
-  "category": "Zu zweit",
-  "path": "games/zu-zweit/dachsbau.html",
-  "info": "Der Winter kommt! Grab Tunnel durch den Hügel und bring mehr Vorräte in deinen Bau als der andere Dachs.",
-  "mp": true
- },
- {
-  "id": "gegen-den-Bot/dachsbau",
-  "title": "Dachsbau Solo",
   "category": "Gegen den Bot",
   "path": "games/gegen-den-Bot/dachsbau.html",
-  "info": "Der Winter kommt! Grab Tunnel durch den Hügel und bring mehr Vorräte in deinen Bau als der andere Dachs."
+  "info": "Der Winter kommt! Grab Tunnel durch den Hügel und bring mehr Vorräte in deinen Bau als der andere Dachs.",
+  "also": [
+   "gegen-den-Bot/dachsbau"
+  ]
  },
  {
   "id": "zu-viert/dinohupf",
   "title": "Dinohupf",
-  "category": "Zu viert",
+  "category": "Gegen den Bot",
   "path": "games/zu-viert/dinohupf.html",
   "info": "Hüpf über den Lavasee von Stein zu Stein und bring die Eier sicher in dein Nest.",
   "mp": true
@@ -159,7 +144,7 @@
  {
   "id": "zu-zweit/eisenbrut",
   "title": "Eisenbrut",
-  "category": "Zu zweit",
+  "category": "Gegen den Bot",
   "path": "games/zu-zweit/eisenbrut.html",
   "info": "Brüte eiserne Monster aus und lass sie durch die Rostwüste zur gegnerischen Brutmutter marschieren.",
   "size": [
@@ -192,17 +177,12 @@
  {
   "id": "zu-zweit/faltfeld",
   "title": "Faltfeld",
-  "category": "Zu zweit",
-  "path": "games/zu-zweit/faltfeld.html",
-  "info": "Schieb ganze Reihen übers Brett und dreh die Sonne. Wer im Schatten eines Gegners steht, sitzt fest.",
-  "mp": true
- },
- {
-  "id": "gegen-den-Bot/faltfeld",
-  "title": "Faltfeld Solo",
   "category": "Gegen den Bot",
   "path": "games/gegen-den-Bot/faltfeld.html",
-  "info": "Schieb ganze Reihen übers Brett und dreh die Sonne. Wer im Schatten eines Gegners steht, sitzt fest."
+  "info": "Schieb ganze Reihen übers Brett und dreh die Sonne. Wer im Schatten eines Gegners steht, sitzt fest.",
+  "also": [
+   "gegen-den-Bot/faltfeld"
+  ]
  },
  {
   "id": "geschick/farbflut",
@@ -239,7 +219,7 @@
  {
   "id": "zu-viert/folianten",
   "title": "Folianten",
-  "category": "Zu viert",
+  "category": "Gegen den Bot",
   "path": "games/zu-viert/folianten.html",
   "info": "Magnetische Bücher stoßen und ziehen sich. Schieb deine Folianten geschickt durch die Bibliothek.",
   "mp": true
@@ -261,41 +241,22 @@
  {
   "id": "zu-dritt/garbenturm",
   "title": "Garbenturm",
-  "category": "Zu dritt",
+  "category": "Gegen den Bot",
   "path": "games/zu-dritt/garbenturm.html",
   "info": "Stapel Kisten zu Türmen. Je höher dein Turm, desto weiter siehst du und desto mehr erntest du.",
   "mp": true
  },
  {
-  "id": "zu-dritt/gezeitenblatt",
-  "title": "Gezeitenblatt",
-  "category": "Zu dritt",
-  "path": "games/zu-dritt/gezeitenblatt.html",
-  "info": "Kartenspiel zum Ablegen: gleiche Farbe oder gleiche Zahl. Mit Wende, Aussetzen und Wirbel ärgerst du die anderen.",
-  "mp": true
- },
- {
-  "id": "zu-viert/gezeitenblatt",
-  "title": "Gezeitenblatt",
-  "category": "Zu viert",
-  "path": "games/zu-viert/gezeitenblatt.html",
-  "info": "Kartenspiel zum Ablegen: gleiche Farbe oder gleiche Zahl. Mit Wende, Aussetzen und Wirbel ärgerst du die anderen.",
-  "mp": true
- },
- {
   "id": "zu-zweit/gezeitenblatt",
   "title": "Gezeitenblatt",
-  "category": "Zu zweit",
-  "path": "games/zu-zweit/gezeitenblatt.html",
-  "info": "Kartenspiel zum Ablegen: gleiche Farbe oder gleiche Zahl. Mit Wende, Aussetzen und Wirbel ärgerst du die anderen.",
-  "mp": true
- },
- {
-  "id": "gegen-den-Bot/gezeitenblatt",
-  "title": "Gezeitenblatt Solo",
   "category": "Gegen den Bot",
   "path": "games/gegen-den-Bot/gezeitenblatt.html",
-  "info": "Kartenspiel zum Ablegen: gleiche Farbe oder gleiche Zahl. Mit Wende, Aussetzen und Wirbel ärgerst du die anderen."
+  "info": "Kartenspiel zum Ablegen: gleiche Farbe oder gleiche Zahl. Mit Wende, Aussetzen und Wirbel ärgerst du die anderen.",
+  "also": [
+   "gegen-den-Bot/gezeitenblatt",
+   "zu-dritt/gezeitenblatt",
+   "zu-viert/gezeitenblatt"
+  ]
  },
  {
   "id": "abenteuer/gipfelruf",
@@ -307,7 +268,7 @@
  {
   "id": "zu-dritt/glasgarten",
   "title": "Glasgarten",
-  "category": "Zu dritt",
+  "category": "Gegen den Bot",
   "path": "games/zu-dritt/glasgarten.html",
   "info": "Drei Gärtner, ein Gewächshaus. Lass deine Blumen wachsen und schließ die Beete der anderen.",
   "mp": true
@@ -315,22 +276,17 @@
  {
   "id": "zu-zweit/hafenkran",
   "title": "Hafenkran",
-  "category": "Zu zweit",
-  "path": "games/zu-zweit/hafenkran.html",
-  "info": "Dein Schiff braucht drei Farben in genau der richtigen Reihenfolge. Stapel die Container mit dem Kran klug um.",
-  "mp": true
- },
- {
-  "id": "gegen-den-Bot/hafenkran",
-  "title": "Hafenkran Solo",
   "category": "Gegen den Bot",
   "path": "games/gegen-den-Bot/hafenkran.html",
-  "info": "Dein Schiff braucht drei Farben in genau der richtigen Reihenfolge. Stapel die Container mit dem Kran klug um."
+  "info": "Dein Schiff braucht drei Farben in genau der richtigen Reihenfolge. Stapel die Container mit dem Kran klug um.",
+  "also": [
+   "gegen-den-Bot/hafenkran"
+  ]
  },
  {
   "id": "zu-dritt/heuhatz",
   "title": "Heuhatz",
-  "category": "Zu dritt",
+  "category": "Gegen den Bot",
   "path": "games/zu-dritt/heuhatz.html",
   "info": "40 Sekunden Traktor fahren: Sammle Heuballen ein und bring sie rechtzeitig zur Scheune.",
   "mp": true
@@ -343,41 +299,24 @@
   "info": "Angekettet vor einer Spielmaschine, während die Decke sinkt. Zieh den Hebel und bezahl deine Schuld."
  },
  {
-  "id": "gegen-den-Bot/huetchenjagd",
-  "title": "Hütchenjagd Solo",
-  "category": "Gegen den Bot",
-  "path": "games/gegen-den-Bot/huetchenjagd.html",
-  "info": "Würfeln, laufen, rauswerfen! Bring als Erster alle vier Hütchen nach Hause."
- },
- {
-  "id": "zu-dritt/huetchenjagd",
-  "title": "Hütchenjagd zu dritt",
-  "category": "Zu dritt",
-  "path": "games/zu-dritt/huetchenjagd.html",
-  "info": "Würfeln, laufen, rauswerfen! Bring als Erster alle vier Hütchen nach Hause.",
-  "mp": true
- },
- {
-  "id": "zu-viert/huetchenjagd",
-  "title": "Hütchenjagd zu viert",
-  "category": "Zu viert",
-  "path": "games/zu-viert/huetchenjagd.html",
-  "info": "Würfeln, laufen, rauswerfen! Bring als Erster alle vier Hütchen nach Hause.",
-  "mp": true
- },
- {
   "id": "zu-zweit/huetchenjagd",
-  "title": "Hütchenjagd zu zweit",
-  "category": "Zu zweit",
-  "path": "games/zu-zweit/huetchenjagd.html",
+  "title": "Hütchenjagd",
+  "category": "Multiplayer",
+  "path": "games/gegen-den-Bot/huetchenjagd.html",
   "info": "Würfeln, laufen, rauswerfen! Bring als Erster alle vier Hütchen nach Hause.",
-  "mp": true,
-  "online": 2
+  "online": {
+   "2": "games/zu-zweit/huetchenjagd.html"
+  },
+  "also": [
+   "gegen-den-Bot/huetchenjagd",
+   "zu-dritt/huetchenjagd",
+   "zu-viert/huetchenjagd"
+  ]
  },
  {
   "id": "zu-viert/kadaverkante",
   "title": "Kadaverkante",
-  "category": "Zu viert",
+  "category": "Gegen den Bot",
   "path": "games/zu-viert/kadaverkante.html",
   "info": "Vier Banden auf einem Dach, und die Zombies klettern hoch. Plan deine Befehle und schubs alle über die Kante.",
   "mp": true
@@ -385,17 +324,12 @@
  {
   "id": "zu-zweit/kaminkehrer",
   "title": "Kaminkehrer",
-  "category": "Zu zweit",
-  "path": "games/zu-zweit/kaminkehrer.html",
-  "info": "Kletter über die Dächer der Altstadt und mach mehr Schornsteine blitzsauber als dein Gegner.",
-  "mp": true
- },
- {
-  "id": "gegen-den-Bot/kaminkehrer",
-  "title": "Kaminkehrer Solo",
   "category": "Gegen den Bot",
   "path": "games/gegen-den-Bot/kaminkehrer.html",
-  "info": "Kletter über die Dächer der Altstadt und mach mehr Schornsteine blitzsauber als dein Gegner."
+  "info": "Kletter über die Dächer der Altstadt und mach mehr Schornsteine blitzsauber als dein Gegner.",
+  "also": [
+   "gegen-den-Bot/kaminkehrer"
+  ]
  },
  {
   "id": "arcade/kernschutz",
@@ -428,37 +362,27 @@
  {
   "id": "zu-zweit/laternenfest",
   "title": "Laternenfest",
-  "category": "Zu zweit",
-  "path": "games/zu-zweit/laternenfest.html",
-  "info": "Heute ist Dorffest! Häng Laternen an die Pfähle und schaff die längste Lichterkette.",
-  "mp": true
- },
- {
-  "id": "gegen-den-Bot/laternenfest",
-  "title": "Laternenfest Solo",
   "category": "Gegen den Bot",
   "path": "games/gegen-den-Bot/laternenfest.html",
-  "info": "Heute ist Dorffest! Häng Laternen an die Pfähle und schaff die längste Lichterkette."
+  "info": "Heute ist Dorffest! Häng Laternen an die Pfähle und schaff die längste Lichterkette.",
+  "also": [
+   "gegen-den-Bot/laternenfest"
+  ]
  },
  {
   "id": "zu-zweit/leuchtturmwacht",
   "title": "Leuchtturmwacht",
-  "category": "Zu zweit",
-  "path": "games/zu-zweit/leuchtturmwacht.html",
-  "info": "Zwei Leuchttürme, eine dunkle Bucht. Leite die Schiffe mit deinem Licht sicher zu dir.",
-  "mp": true
- },
- {
-  "id": "gegen-den-Bot/leuchtturmwacht",
-  "title": "Leuchtturmwacht Solo",
   "category": "Gegen den Bot",
   "path": "games/gegen-den-Bot/leuchtturmwacht.html",
-  "info": "Zwei Leuchttürme, eine dunkle Bucht. Leite die Schiffe mit deinem Licht sicher zu dir."
+  "info": "Zwei Leuchttürme, eine dunkle Bucht. Leite die Schiffe mit deinem Licht sicher zu dir.",
+  "also": [
+   "gegen-den-Bot/leuchtturmwacht"
+  ]
  },
  {
   "id": "zu-dritt/lianenflug",
   "title": "Lianenflug",
-  "category": "Zu dritt",
+  "category": "Gegen den Bot",
   "path": "games/zu-dritt/lianenflug.html",
   "info": "Schwing dich 30 Sekunden von Liane zu Liane. Jeder Meter und jede Banane zählt.",
   "mp": true
@@ -514,18 +438,13 @@
  {
   "id": "zu-zweit/moosmarsch",
   "title": "Moosmarsch",
-  "category": "Zu zweit",
-  "path": "games/zu-zweit/moosmarsch.html",
-  "info": "Zwei Völkchen, ein Farnwald voller Tau. Schick deine Wichte los und lenk sie klüger als dein Gegner.",
-  "mp": true
- },
- {
-  "id": "gegen-den-Bot/moosmarsch",
-  "title": "Moosmarsch Solo",
   "category": "Gegen den Bot",
   "path": "games/gegen-den-Bot/moosmarsch.html",
   "info": "Zwei Völkchen, ein Farnwald voller Tau. Schick deine Wichte los und lenk sie klüger als dein Gegner.",
-  "mp": true
+  "mp": true,
+  "also": [
+   "gegen-den-Bot/moosmarsch"
+  ]
  },
  {
   "id": "geschick/murmelwerk",
@@ -548,17 +467,12 @@
  {
   "id": "zu-zweit/nachtzug-13",
   "title": "Nachtzug 13",
-  "category": "Zu zweit",
-  "path": "games/zu-zweit/nachtzug-13.html",
-  "info": "Ein Abteil, ein Revolver, ein Fremder mit Porzellangesicht. Wer verliert zuerst die Nerven?",
-  "mp": true
- },
- {
-  "id": "gegen-den-Bot/nachtzug-13",
-  "title": "Nachtzug 13 Solo",
   "category": "Gegen den Bot",
   "path": "games/gegen-den-Bot/nachtzug-13.html",
-  "info": "Ein Abteil, ein Revolver, ein Fremder mit Porzellangesicht. Wer verliert zuerst die Nerven?"
+  "info": "Ein Abteil, ein Revolver, ein Fremder mit Porzellangesicht. Wer verliert zuerst die Nerven?",
+  "also": [
+   "gegen-den-Bot/nachtzug-13"
+  ]
  },
  {
   "id": "puzzle/nature-puzzle",
@@ -578,7 +492,7 @@
  {
   "id": "zu-viert/nussflitzer",
   "title": "Nussflitzer",
-  "category": "Zu viert",
+  "category": "Gegen den Bot",
   "path": "games/zu-viert/nussflitzer.html",
   "info": "Flitz als Eichhörnchen durch den Herbstwald und sammle den größten Wintervorrat.",
   "mp": true
@@ -615,7 +529,7 @@
  {
   "id": "zu-dritt/perlenspiegel",
   "title": "Perlenspiegel",
-  "category": "Zu dritt",
+  "category": "Gegen den Bot",
   "path": "games/zu-dritt/perlenspiegel.html",
   "info": "Bring Perlen durch eine gespiegelte Unterwasserstadt in deine Kuppel, ohne dass sie dir jemand klaut.",
   "mp": true
@@ -623,17 +537,12 @@
  {
   "id": "zu-zweit/pilzpost",
   "title": "Pilzpost",
-  "category": "Zu zweit",
-  "path": "games/zu-zweit/pilzpost.html",
-  "info": "Zwei Briefträger im Pilzwald. Hol Briefe am Postpilz und stell als Erster fünf Stück zu.",
-  "mp": true
- },
- {
-  "id": "gegen-den-Bot/pilzpost",
-  "title": "Pilzpost Solo",
   "category": "Gegen den Bot",
   "path": "games/gegen-den-Bot/pilzpost.html",
-  "info": "Zwei Briefträger im Pilzwald. Hol Briefe am Postpilz und stell als Erster fünf Stück zu."
+  "info": "Zwei Briefträger im Pilzwald. Hol Briefe am Postpilz und stell als Erster fünf Stück zu.",
+  "also": [
+   "gegen-den-Bot/pilzpost"
+  ]
  },
  {
   "id": "geschick/plaetzchenwirbel",
@@ -645,22 +554,17 @@
  {
   "id": "zu-zweit/polarmix",
   "title": "Polarmix",
-  "category": "Zu zweit",
-  "path": "games/zu-zweit/polarmix.html",
-  "info": "Schieb bunte Kisten übers Eis in deine Luken. Gemischte Farben bringen mehr Punkte, wer zuerst acht hat, gewinnt.",
-  "mp": true
- },
- {
-  "id": "gegen-den-Bot/polarmix",
-  "title": "Polarmix Solo",
   "category": "Gegen den Bot",
   "path": "games/gegen-den-Bot/polarmix.html",
-  "info": "Schieb bunte Kisten übers Eis in deine Luken. Gemischte Farben bringen mehr Punkte, wer zuerst acht hat, gewinnt."
+  "info": "Schieb bunte Kisten übers Eis in deine Luken. Gemischte Farben bringen mehr Punkte, wer zuerst acht hat, gewinnt.",
+  "also": [
+   "gegen-den-Bot/polarmix"
+  ]
  },
  {
   "id": "zu-zweit/porzellanmaske",
   "title": "Porzellanmaske",
-  "category": "Zu zweit",
+  "category": "Gegen den Bot",
   "path": "games/zu-zweit/porzellanmaske.html",
   "info": "Über dem Brett hängen Puppen an morschen Fäden. Lass sie auf die Figuren deines Gegners fallen.",
   "mp": true
@@ -704,7 +608,7 @@
  {
   "id": "zu-dritt/sandschlund",
   "title": "Sandschlund",
-  "category": "Zu dritt",
+  "category": "Gegen den Bot",
   "path": "games/zu-dritt/sandschlund.html",
   "info": "Drei Käfer-Clans holen Sonnensteine, und in der Mitte wartet der hungrige Sandschlund.",
   "mp": true
@@ -712,17 +616,12 @@
  {
   "id": "zu-zweit/schach3d",
   "title": "Schach 3D",
-  "category": "Zu zweit",
-  "path": "games/zu-zweit/schach3d.html",
-  "info": "Das klassische Schach auf einem 3D-Brett, mit Anleitung und einstellbarer Computer-Stärke.",
-  "mp": true
- },
- {
-  "id": "gegen-den-Bot/schach3d",
-  "title": "Schach 3D Solo",
   "category": "Gegen den Bot",
   "path": "games/gegen-den-Bot/schach3d.html",
-  "info": "Das klassische Schach auf einem 3D-Brett, mit Anleitung und einstellbarer Computer-Stärke."
+  "info": "Das klassische Schach auf einem 3D-Brett, mit Anleitung und einstellbarer Computer-Stärke.",
+  "also": [
+   "gegen-den-Bot/schach3d"
+  ]
  },
  {
   "id": "simulation/schienenbaron",
@@ -734,7 +633,7 @@
  {
   "id": "zu-viert/schneewalze",
   "title": "Schneewalze",
-  "category": "Zu viert",
+  "category": "Gegen den Bot",
   "path": "games/zu-viert/schneewalze.html",
   "info": "Roll deinen Schneeball 25 Sekunden den Hang runter und mach ihn so groß wie möglich.",
   "mp": true
@@ -742,18 +641,13 @@
  {
   "id": "zu-zweit/schollensprung",
   "title": "Schollensprung",
-  "category": "Zu zweit",
-  "path": "games/zu-zweit/schollensprung.html",
-  "info": "Spring mit deinem Pinguin und lass danach eine Eisscholle versinken. Wer nicht mehr springen kann, verliert.",
-  "mp": true
- },
- {
-  "id": "gegen-den-Bot/schollensprung",
-  "title": "Schollensprung Solo",
   "category": "Gegen den Bot",
   "path": "games/gegen-den-Bot/schollensprung.html",
   "info": "Spring mit deinem Pinguin und lass danach eine Eisscholle versinken. Wer nicht mehr springen kann, verliert.",
-  "mp": true
+  "mp": true,
+  "also": [
+   "gegen-den-Bot/schollensprung"
+  ]
  },
  {
   "id": "puzzle/schrottgarten",
@@ -794,7 +688,7 @@
  {
   "id": "zu-viert/skizzo",
   "title": "Skizzo",
-  "category": "Zu viert",
+  "category": "Gegen den Bot",
   "path": "games/zu-viert/skizzo.html",
   "info": "Einer malt, die anderen raten. Aber Vorsicht, die Tinte ist begrenzt.",
   "mp": true
@@ -851,7 +745,7 @@
  {
   "id": "zu-dritt/strudelstadt",
   "title": "Strudelstadt",
-  "category": "Zu dritt",
+  "category": "Gegen den Bot",
   "path": "games/zu-dritt/strudelstadt.html",
   "info": "Krabbe, Qualle und Seepferdchen auf Perlenjagd. Jeder Zug besteht aus Bewegen und Bauen.",
   "mp": true
@@ -942,17 +836,12 @@
  {
   "id": "zu-zweit/werbinich",
   "title": "Wer bin ich?",
-  "category": "Zu zweit",
-  "path": "games/zu-zweit/werbinich.html",
-  "info": "Stell Ja-Nein-Fragen und klapp Monster um, bis nur noch eins übrig ist. Wer zuerst richtig rät, gewinnt.",
-  "mp": true
- },
- {
-  "id": "gegen-den-Bot/werbinich",
-  "title": "Wer bin ich? Solo",
   "category": "Gegen den Bot",
   "path": "games/gegen-den-Bot/werbinich.html",
-  "info": "Stell Ja-Nein-Fragen und klapp Monster um, bis nur noch eins übrig ist. Wer zuerst richtig rät, gewinnt."
+  "info": "Stell Ja-Nein-Fragen und klapp Monster um, bis nur noch eins übrig ist. Wer zuerst richtig rät, gewinnt.",
+  "also": [
+   "gegen-den-Bot/werbinich"
+  ]
  },
  {
   "id": "puzzle/wichtelglas",
@@ -992,7 +881,7 @@
  {
   "id": "zu-dritt/wuergranke",
   "title": "Würgranke",
-  "category": "Zu dritt",
+  "category": "Gegen den Bot",
   "path": "games/zu-dritt/wuergranke.html",
   "info": "Ein verlassenes Gewächshaus, und aus der Erde kriecht die Brut. Lass deine Ranken mehr davon fressen als die anderen.",
   "mp": true
@@ -1000,18 +889,13 @@
  {
   "id": "zu-zweit/zahnwerk",
   "title": "Zahnwerk",
-  "category": "Zu zweit",
-  "path": "games/zu-zweit/zahnwerk.html",
-  "info": "Zwei Uhrmacher, ein Räderwerk. Setz deine Zahnräder und bau dein Muster vor dem anderen.",
-  "mp": true
- },
- {
-  "id": "gegen-den-Bot/zahnwerk",
-  "title": "Zahnwerk Solo",
   "category": "Gegen den Bot",
   "path": "games/gegen-den-Bot/zahnwerk.html",
   "info": "Zwei Uhrmacher, ein Räderwerk. Setz deine Zahnräder und bau dein Muster vor dem anderen.",
-  "mp": true
+  "mp": true,
+  "also": [
+   "gegen-den-Bot/zahnwerk"
+  ]
  },
  {
   "id": "puzzle/zimmerpirsch",

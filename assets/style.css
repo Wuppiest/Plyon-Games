@@ -261,3 +261,9 @@ main{max-width:1180px;margin:auto;padding:12px 20px calc(64px + env(safe-area-in
 .lobby-note{color:var(--mute)}
 .net{position:absolute;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:16px;width:max-content;max-width:calc(100% - 24px);padding:10px 14px;background:var(--panel);box-shadow:0 0 0 4px var(--line)}
 .net[hidden]{display:none}
+
+/* Multiplayer-Schild auf der Box, Auswahl zu zweit, dritt, viert */
+.tag{position:absolute;left:12px;top:22px;height:20px;padding:0 7px;background:var(--teal);color:#08201c;font:700 12px/20px Figtree,sans-serif}
+.lobby-pick{margin-top:14px}
+.lobby-pick .btn{flex:1 1 0;min-width:96px;padding:0 8px}
+.lobby-pick .btn[aria-pressed=true]{--c:var(--teal);--hi:#c5fff4;--lo:#2f9c8b;color:#08201c}

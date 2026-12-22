@@ -6,16 +6,18 @@ const ROOM = 'plyon.room'; // letzter Raum, zum Zurückkommen
 const CODE = /^[A-HJKMNP-Z2-9]{6}$/;
 export const readCode = s => { const c = String(s).trim().toUpperCase().match(/(?:RAUM=)?([A-Z0-9]{6})$/)?.[1] ?? ''; return CODE.test(c) ? c : ''; };
 
+const COUNT = { 2: 'zu zweit', 3: 'zu dritt', 4: 'zu viert' };
+
 function el(tag, props = {}, ...kids) {
   const n = Object.assign(document.createElement(tag), props);
   n.append(...kids); return n;
 }
 
-// find(id): Spiel, card(game): Modul, color(game). onRoom(code): Adresse setzen, onStart(game, modul): Spiel öffnen, onClose(): zurück
+// find(id): Spiel, card(game): Modul, color(game). onRoom(code): Adresse setzen, onStart(game, modul, code, datei): Spiel öffnen, onClose(): zurück
 export function createOnline({ find, card, color, onRoom, onStart, onClose }) {
   let root = null, panel, cart = null, game = null, code = '', name = '';
   let ws = null, tries = 0, timer = 0, beat = 0, pong = true, opened = false;
-  let room = null, round = 0, ver = 0, over = false, outbox = [], frame = null, ready = false, note = null;
+  let seatsN = 2, room = null, round = 0, ver = 0, over = false, outbox = [], frame = null, ready = false, note = null;
 
   /* Fenster */
   function dialog(g) {
@@ -57,11 +59,18 @@ export function createOnline({ find, card, color, onRoom, onStart, onClose }) {
     close(); dialog(g);
     const mine = root, codeIn = el('input', { id: 'lobby-code', maxLength: 80, autocomplete: 'off', autocapitalize: 'characters', spellcheck: false, placeholder: 'z. B. K7M2QX' });
     const go = el('button', { className: 'btn small', type: 'submit', textContent: 'Beitreten' }), bad = status();
+    const counts = Object.keys(g.online).map(Number);
+    let n = counts[0];
+    const pick = el('div', { className: 'lobby-row lobby-pick', role: 'group', ariaLabel: 'Anzahl der Spieler' }, ...counts.map(c => {
+      const b = el('button', { type: 'button', className: 'btn', textContent: COUNT[c].replace('z', 'Z'), onclick: () => { n = c; [...pick.children].forEach(x => x.setAttribute('aria-pressed', x === b)); } });
+      b.setAttribute('aria-pressed', c === n); return b;
+    }));
     const last = read(ROOM), back = last?.game === g.id && Date.now() - last.at < 864e5 && CODE.test(last.code)
       ? [el('button', { className: 'link', type: 'button', textContent: `Zurück in Raum ${last.code}`, onclick: () => onRoom(last.code) })] : [];
     view('Mit Freunden spielen',
-      el('p', { textContent: `${g.title}: Mach einen Raum auf und schick ${g.online === 2 ? 'deinem Freund' : 'deinen Freunden'} den Link.` }),
-      form('Raum aufmachen', async () => { const r = await call('POST', 'rooms', { id: g.id }); if (root === mine) onRoom(r.code, name); }),
+      el('p', { textContent: counts.length > 1 ? `${g.title}: Wie viele seid ihr?` : `${g.title} spielt ihr ${COUNT[n]}. Mach einen Raum auf und schick den Link herum.` }),
+      ...(counts.length > 1 ? [pick] : []),
+      form('Raum aufmachen', async () => { const r = await call('POST', 'rooms', { id: g.id, n }); if (root === mine) onRoom(r.code, name); }),
       ...back,
       el('form', { className: 'lobby-join', onsubmit: e => {
         e.preventDefault();
@@ -83,10 +92,12 @@ export function createOnline({ find, card, color, onRoom, onStart, onClose }) {
       if (!find(info.game)) throw new Error('Dieses Spiel kennt die Seite nicht. Lad sie einmal neu.');
     } catch (e) { if (root === mine) problem(e.message); return; }
     if (find(info.game) !== game) dialog(find(info.game));
+    seatsN = info.n;
+    if (!game.online?.[seatsN]) return problem('Diese Partie kennt die Seite nicht mehr. Lad sie einmal neu.');
     if (info.mine || as) { waiting(); return connect(); }
     if (info.full) return problem('Der Raum ist schon voll.');
     const host = info.players[0];
-    view(host ? `${host} lädt dich ein` : `Raum ${c}`, el('p', { textContent: `${game.title}, online auf zwei Geräten.` }), form('Mitspielen', async () => { waiting(); connect(); }));
+    view(host ? `${host} lädt dich ein` : `Raum ${c}`, el('p', { textContent: `${game.title} ${COUNT[seatsN]}, jeder auf seinem Gerät.` }), form('Mitspielen', async () => { waiting(); connect(); }));
     root.querySelector('.gold').focus({ preventScroll: true });
   }
   function problem(text) {
@@ -97,10 +108,10 @@ export function createOnline({ find, card, color, onRoom, onStart, onClose }) {
 
   // Warteraum mit Code und Teilen
   function waiting() {
-    const url = `${location.origin}${location.pathname}#raum=${code}`, share = { title: 'Plyon Games', text: `Spiel mit mir ${game.title}! Raum ${code}`, url };
+    const url = `${location.origin}${location.pathname}#raum=${code}`, share = { title: 'Plyon Games', text: `Spiel mit mir ${game.title} (${COUNT[seatsN]})! Raum ${code}`, url };
     const done = status(); done.classList.add('good');
     const copy = async () => {
-      try { await navigator.clipboard.writeText(url); done.textContent = 'Link kopiert. Schick ihn deinem Freund.'; }
+      try { await navigator.clipboard.writeText(url); done.textContent = 'Link kopiert. Jetzt nur noch verschicken.'; }
       catch { done.textContent = url; }
     };
     const canShare = !!navigator.share && (!navigator.canShare || navigator.canShare(share));
@@ -115,7 +126,7 @@ export function createOnline({ find, card, color, onRoom, onStart, onClose }) {
   function seats() {
     const ul = panel?.querySelector('.lobby-seats');
     if (!ul) return;
-    const list = room?.players ?? Array(game.online).fill(null);
+    const list = room?.players ?? Array(seatsN).fill(null);
     ul.replaceChildren(...list.map((p, i) => el('li', { className: p?.on ? 'on' : '' }, el('strong', { textContent: p ? p.name + (i === room.seat ? ' (du)' : '') : 'Freier Platz' }), p ? p.on ? 'ist da' : 'kommt gleich zurück' : 'wartet')));
     panel.querySelector('.lobby-note').textContent = !room ? 'Verbinde …' : 'Das Spiel startet von allein, sobald alle da sind.';
   }
@@ -168,7 +179,7 @@ export function createOnline({ find, card, color, onRoom, onStart, onClose }) {
     if (first) {
       round = r.round; outbox = []; frame = null; ready = false;
       const c = root ? cart : null; seats();
-      onStart(game, c, code); opened = true;
+      onStart(game, c, code, game.online[seatsN]); opened = true;
       return;
     }
     notice();
@@ -180,7 +191,7 @@ export function createOnline({ find, card, color, onRoom, onStart, onClose }) {
   }
 
   /* Spiel */
-  const shape = () => ({ state: room.state, ver: room.ver, turn: room.turn ?? undefined, status: room.status, result: room.result ?? undefined });
+  const shape = () => ({ state: room.state, ver: room.ver, turn: room.turn ?? undefined, status: room.status, result: room.result ?? undefined, ...(room.out && { out: room.out, resigned: room.resigned }) });
   const post = m => { if (ready) frame?.contentWindow?.postMessage(m, location.origin); };
   function attach(f) {
     frame = f; ready = false;
@@ -198,7 +209,7 @@ export function createOnline({ find, card, color, onRoom, onStart, onClose }) {
     if (over || room.status !== 'play') return;
     let m = null;
     if (kind === 'move') { m = { t: 'move', round, ver, turn: d.turn, state: d.state }; ver++; }
-    else if (kind === 'end') m = { t: 'end', round, winner: d.winner, ranking: d.ranking, reason: d.reason };
+    else if (kind === 'end') m = { t: 'end', round, state: d.state, winner: d.winner, ranking: d.ranking, reason: d.reason };
     else if (kind === 'resign') m = { t: 'resign', round };
     // Kommt kein Lebenszeichen zurück, wird neu verbunden und der Zug noch mal geschickt
     if (m) { outbox.push(m); send(m); if (ws?.readyState > 1) again(); else ping(4000); }
