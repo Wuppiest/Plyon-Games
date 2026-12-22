@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" style="--a:#ff5a5f">
 <head>
+<script src="../../assets/retro.js" data-px="3" data-scene="grid"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="plyon:size" content="420x560">
 <title>MIRROR</title>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg:    #f2ede6;
-    --ink:   #0f0c09;
-    --red:   #e03020;
+    --bg:    #0b1020;
+    --ink:   #f3e9d2;
+    --red:   #ff5a5f;
     --grey:  #c8c0b4;
     --grey2: #8a8078;
   }
@@ -104,6 +104,7 @@
   .key-desc { font-size: 11px; letter-spacing: 2px; color: var(--grey2); }
   .keys-close { font-size: 8px; letter-spacing: 3px; color: var(--grey); margin-top: 22px; }
 </style>
+<link rel="stylesheet" href="../../assets/retro.css">
 </head>
 <body>
 <div id="wrap">
@@ -245,7 +246,7 @@ function doMirror() {
   player.x = CX + player.side * LANE_X;
   player.mirrorFlash = 10;
   SFX.mirror();
-  spark(player.x, player.y, '#0f0c09', 8, 4);
+  spark(player.x, player.y, '#f3e9d2', 8, 4);
 }
 
 // ── WALLS ──
@@ -338,8 +339,8 @@ function die() {
   if (state==='dead') return;
   state='dead'; shakeF=20;
   SFX.die();
-  spark(player.x, player.y, '#e03020', 20, 6);
-  spark(player.x, player.y, '#0f0c09', 10, 4);
+  spark(player.x, player.y, '#ff5a5f', 20, 6);
+  spark(player.x, player.y, '#f3e9d2', 10, 4);
   if (score > best) { best=score; localStorage.setItem('mirror_best', best); }
   document.getElementById('h-best').textContent=best;
   document.getElementById('overlay').classList.remove('hidden');
@@ -353,11 +354,11 @@ function die() {
 
 // ── DRAW ──
 function drawBg() {
-  ctx.fillStyle = '#f2ede6';
+  ctx.fillStyle = '#0b1020';
   ctx.fillRect(0, GAY, GW, GH);
 
   // Subtle grid lines
-  ctx.strokeStyle = 'rgba(15,12,9,0.05)';
+  ctx.strokeStyle = 'rgba(163,174,203,0.05)';
   ctx.lineWidth = 1;
   for (let x=0; x<GW; x+=40) {
     ctx.beginPath(); ctx.moveTo(x, GAY); ctx.lineTo(x, SZ); ctx.stroke();
@@ -367,7 +368,7 @@ function drawBg() {
   }
 
   // Center divider line
-  ctx.strokeStyle = 'rgba(15,12,9,0.12)';
+  ctx.strokeStyle = 'rgba(163,174,203,0.12)';
   ctx.lineWidth = 1.5;
   ctx.setLineDash([6, 8]);
   ctx.beginPath(); ctx.moveTo(CX, GAY); ctx.lineTo(CX, SZ); ctx.stroke();
@@ -376,7 +377,7 @@ function drawBg() {
   // Lane markers (small crosses where player can be)
   [-1, 1].forEach(side => {
     const lx = CX + side * LANE_X;
-    ctx.strokeStyle = 'rgba(15,12,9,0.10)';
+    ctx.strokeStyle = 'rgba(163,174,203,0.10)';
     ctx.lineWidth = 1;
     ctx.beginPath(); ctx.moveTo(lx-8, CY); ctx.lineTo(lx+8, CY); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(lx, CY-8); ctx.lineTo(lx, CY+8); ctx.stroke();
@@ -391,22 +392,22 @@ function drawWalls() {
     const lx = solidSide === -1 ? 0 : CX;
     const rw = GW/2;
 
-    ctx.fillStyle = '#0f0c09';
+    ctx.fillStyle = '#f3e9d2';
     ctx.fillRect(lx, w.y, rw, WALL_W);
 
     // Thin accent line on gap side edge
-    ctx.fillStyle = '#e03020';
+    ctx.fillStyle = '#ff5a5f';
     const ex = solidSide === -1 ? CX-2 : CX;
     ctx.fillRect(ex, w.y, 2, WALL_W);
 
     // Gap side — faint hint line
     const glx = w.gapSide === -1 ? 0 : CX;
-    ctx.fillStyle = 'rgba(15,12,9,0.06)';
+    ctx.fillStyle = 'rgba(163,174,203,0.06)';
     ctx.fillRect(glx, w.y, rw, WALL_W);
 
     // Arrow hint on gap side
     const arrowX = w.gapSide === -1 ? CX*0.5 : CX + CX*0.5;
-    ctx.fillStyle = 'rgba(15,12,9,0.18)';
+    ctx.fillStyle = 'rgba(163,174,203,0.18)';
     ctx.font = '9px Share Tech Mono';
     ctx.textAlign = 'center';
     ctx.fillText(w.gapSide === -1 ? '←' : '→', arrowX, w.y + WALL_W + 12);
@@ -421,7 +422,7 @@ function drawPlayer() {
     const t = i/p.trailX.length;
     ctx.save();
     ctx.globalAlpha = t * 0.25;
-    ctx.fillStyle = '#0f0c09';
+    ctx.fillStyle = '#f3e9d2';
     const r = Math.max(0, t * PLAYER_R * 0.8);
     ctx.beginPath(); ctx.arc(p.trailX[i], p.trailY[i], r, 0, Math.PI*2); ctx.fill();
     ctx.restore();
@@ -431,21 +432,21 @@ function drawPlayer() {
   const ghostX = CX - player.side * LANE_X;
   ctx.save();
   ctx.globalAlpha = 0.12;
-  ctx.fillStyle = '#0f0c09';
+  ctx.fillStyle = '#f3e9d2';
   ctx.beginPath(); ctx.arc(ghostX, p.y, PLAYER_R, 0, Math.PI*2); ctx.fill();
   ctx.restore();
 
   // Player
   ctx.save();
   if (p.mirrorFlash > 0) {
-    ctx.fillStyle = '#e03020';
+    ctx.fillStyle = '#ff5a5f';
     // Flash ring
     ctx.beginPath(); ctx.arc(p.x, p.y, PLAYER_R*1.8, 0, Math.PI*2); ctx.fill();
   }
-  ctx.fillStyle = '#0f0c09';
+  ctx.fillStyle = '#f3e9d2';
   ctx.beginPath(); ctx.arc(p.x, p.y, PLAYER_R, 0, Math.PI*2); ctx.fill();
   // Inner dot
-  ctx.fillStyle = '#f2ede6';
+  ctx.fillStyle = '#0b1020';
   ctx.beginPath(); ctx.arc(p.x, p.y, PLAYER_R*0.35, 0, Math.PI*2); ctx.fill();
   ctx.restore();
 }
@@ -462,14 +463,14 @@ function drawParticles() {
 
 function drawHud() {
   // HUD bar
-  ctx.fillStyle = '#f2ede6';
+  ctx.fillStyle = '#0b1020';
   ctx.fillRect(0, 0, GW, HUD_H);
-  ctx.fillStyle = '#0f0c09';
+  ctx.fillStyle = '#f3e9d2';
   ctx.fillRect(0, HUD_H-2, GW, 2);
   // Side indicator
   const sideLabel = player.side === 1 ? 'RECHTS' : 'LINKS';
   const sideX = player.side === 1 ? CX + LANE_X : CX - LANE_X;
-  ctx.fillStyle = 'rgba(15,12,9,0.15)';
+  ctx.fillStyle = 'rgba(163,174,203,0.15)';
   ctx.font = '8px Share Tech Mono';
   ctx.textAlign = 'center';
   ctx.fillText(sideLabel, sideX, GAY - 8 > 8 ? GAY - 8 : 8);

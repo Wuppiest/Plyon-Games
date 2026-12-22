@@ -1018,7 +1018,10 @@
   "category": "Puzzle",
   "path": "games/puzzle/nature-puzzle.html",
   "info": "Tausch die Puzzleteile, bis das Tierbild wieder stimmt.",
-  "keys": true
+  "size": [
+   600,
+   600
+  ]
  },
  {
   "id": "strategie/nebelwaechter",
@@ -1200,6 +1203,10 @@
   "category": "Arcade",
   "path": "games/arcade/quarry.html",
   "info": "Steine zerlegen mit Ball und Schläger, Level für Level. Drei Leben hast du.",
+  "size": [
+   500,
+   540
+  ],
   "keys": true
  },
  {
@@ -1371,6 +1378,10 @@
   "category": "Geschick",
   "path": "games/geschick/smithy.html",
   "info": "Triff mit dem Hammer genau die glühende Zone. Je besser der Schlag, desto länger deine Combo.",
+  "size": [
+   580,
+   600
+  ],
   "keys": true
  },
  {
@@ -1412,6 +1423,10 @@
   "category": "Puzzle",
   "path": "games/puzzle/static.html",
   "info": "Geister wandern durch die Funkfrequenzen. Dreh am Regler und fang in 90 Sekunden so viele wie möglich.",
+  "size": [
+   620,
+   560
+  ],
   "keys": true
  },
  {

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" style="--a:#a5ec6a">
 <head>
+<script src="../../assets/retro.js" data-px="3" data-scene="grid"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="plyon:size" content="400x560">
 <title>Apple Worm</title>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg:      #0d1f0e;
@@ -223,6 +223,7 @@
     60%{transform:translate(-4px,0)} 80%{transform:translate(4px,0)}
   }
 </style>
+<link rel="stylesheet" href="../../assets/retro.css">
 </head>
 <body>
 
@@ -245,12 +246,12 @@
     <div id="hitFlash"></div>
 
     <div id="pauseOverlay">
-      <h2>⏸ Pause</h2>
+      <h2>Pause</h2>
       <p>H zum Fortsetzen</p>
     </div>
 
     <div id="keybindOverlay">
-      <div class="kb-title">🎮 Tastenbelegung</div>
+      <div class="kb-title">Tastenbelegung</div>
       <div class="kb-row"><span class="kb-action">Wurm lenken</span><span class="kb-key">↑ ↓ ← →</span></div>
       <div class="kb-row"><span class="kb-action">Pausieren</span><span class="kb-key">H</span></div>
       <div class="kb-row"><span class="kb-action">Tastenbelegung</span><span class="kb-key">T</span></div>
@@ -258,7 +259,7 @@
     </div>
 
     <div class="overlay" id="startScreen">
-      <h1>🍎 Apple<br>Worm</h1>
+      <h1>Apple<br>Worm</h1>
       <p class="sub">Steuere den Wurm mit den Pfeiltasten.<br>Fresse Äpfel – meide Wände und dich selbst!</p>
       <button class="btn" id="startBtn">Spielen ▶</button>
     </div>
@@ -337,7 +338,7 @@
   }
 
   // ── State ─────────────────────────────────────────────────────────────────
-  let snake, dir, nextDir, apples=[], score, lives, hs=0, level;
+  let snake=[], dir={x:1,y:0}, nextDir, apples=[], score, lives, hs=0, level;
   let running=false, paused=false, keybindOpen=false;
   let loopId=null, moveInterval=null;
   const BASE_MS = 220;   // ms per step at level 1

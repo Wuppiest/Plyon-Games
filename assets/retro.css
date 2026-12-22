@@ -1,0 +1,69 @@
+/* Retro-Look für Spiele: Schrift, Farben, Knöpfe, Menüs. Als Letztes im <head> einbinden.
+   Akzentfarbe je Spiel: <html style="--a:#6fe8d5">. Die Klassennamen sind die der Plyon-0-Spiele. */
+@font-face{font-family:Pixel;src:url(fonts/pixelify.woff2) format('woff2');font-weight:400 700;font-display:swap;unicode-range:U+0-2F,U+3A-24F,U+2010-2027}
+@font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format('woff2');font-weight:300 900;font-display:swap}
+:root{--night:#0b1020;--panel:#161d37;--line:#2c3b69;--edge:#05070f;--cream:#f3e9d2;--mute:#a3aecb;--gold:#e8b84e;--a2:var(--a,#6fe8d5)}
+html,html body{background:var(--night)}
+html body{color:var(--cream);background:
+  radial-gradient(circle at 1px 1px,#7d92cc 1px,transparent 1.5px) 13px 29px/97px 131px,
+  radial-gradient(circle at 1px 1px,#4f63a3 1px,transparent 1.5px) 61px 83px/139px 113px,
+  radial-gradient(circle at 1px 1px,#e8b84e 1px,transparent 1.5px) 111px 47px/211px 197px,var(--night)}
+html body,html body *{font-family:Pixel,Figtree,sans-serif!important;text-shadow:none!important;border-radius:0!important;-webkit-font-smoothing:none}
+html body::before,html body::after,#wrap::before,#wrap::after,#game-wrap::before,#crt::before,#crt::after{display:none!important}
+canvas{image-rendering:pixelated}
+
+/* Rahmen ums Spiel */
+#wrap,#game-wrap,#arena,#canvasWrap{box-shadow:0 0 0 4px var(--edge),0 0 0 8px var(--line)}
+
+/* Knöpfe */
+.ov-btn,.obtn,.btn,#mBtn,.lu-btn,#fertig-btn,.big-btn,.start-btn,.cashout-btn{
+  --c:var(--gold);--hi:#f7d98a;--lo:#b7842f;
+  font-size:20px!important;font-weight:600!important;line-height:1.1!important;letter-spacing:.5px!important;text-transform:none!important;
+  padding:16px 26px!important;margin:10px 8px!important;border:0!important;color:#2a1c08!important;background:var(--c)!important;filter:none!important;
+  box-shadow:inset 0 4px var(--hi),inset 0 -4px var(--lo),0 -4px var(--edge),0 4px var(--edge),-4px 0 var(--edge),4px 0 var(--edge)!important;
+  cursor:pointer;transition:none!important;animation:none!important;transform:none!important;-webkit-text-fill-color:currentColor!important}
+.ov-btn::before,.obtn::before,.btn::before{display:none!important}
+.ov-btn:hover,.obtn:hover,.btn:hover,#mBtn:hover,.lu-btn:hover,.big-btn:hover,.start-btn:hover{background:var(--hi)!important}
+.ov-btn:active,.obtn:active,.btn:active,#mBtn:active,.lu-btn:active,.big-btn:active,.start-btn:active{translate:0 3px}
+.obtn.sec,.big-btn.sec{--c:#222d55;--hi:#34437a;--lo:#161d3a;color:var(--cream)!important}
+button:disabled{opacity:.45}
+
+/* Menüs über dem Spiel */
+#overlay,.overlay,.screen,.ov,#pause-screen,#keys-screen,#pauseOverlay,#keybindOverlay,#endscreen,#levelup,#endScreen,#modeSelect{
+  background:rgba(11,16,32,.93)!important;backdrop-filter:none!important;padding:16px!important;text-align:center;overflow:auto}
+.ov-title,.pause-title,.keys-title,.ov h1,.ov h2,.overlay h1,.screen h1,#pauseOverlay h2,.kb-title,.lu-title,.end-title,.game-title,.guide-title,#resultTitle{
+  font-weight:700!important;letter-spacing:1px!important;line-height:1!important;color:var(--a2)!important;background:none!important;-webkit-text-fill-color:currentColor!important;
+  filter:none!important;animation:none!important;text-transform:none!important;margin:0 0 14px!important;max-width:100%;
+  text-shadow:3px 3px 0 var(--edge),3px 0 0 var(--edge),0 3px 0 var(--edge)!important}
+.ov-title,.ov h1,.overlay h1,.screen h1,.game-title{font-size:clamp(34px,13vmin,64px)!important}
+.pause-title,.keys-title,.ov h2,.kb-title,#pauseOverlay h2,.lu-title,.end-title,.guide-title,#resultTitle{font-size:clamp(26px,8vmin,40px)!important}
+.ov-sub,.sub,.sub2,.pause-sub,.keys-close,.ov-hint,.khint,.kh,.kb-close,.game-subtitle,.end-sub,.end-msg,.lu-desc,#pauseOv p,#pauseOverlay p,.controls-hint{
+  font-size:15px!important;letter-spacing:.3px!important;line-height:1.4!important;color:var(--mute)!important;opacity:1!important;text-transform:none!important;font-style:normal!important;margin:0 auto 18px!important;max-width:440px}
+.desc,.info,#mText,.screen p,.overlay p{font:500 15px/1.55 Figtree,sans-serif!important;color:var(--cream)!important;letter-spacing:0!important;opacity:1!important;border:0!important;max-width:420px;margin:0 auto 18px!important;background:none!important;text-transform:none!important}
+.desc,.desc *,.info,.info *,.key-desc,.d,.kb-action{font-family:Figtree,sans-serif!important}
+.desc b,.info b,.info span{color:var(--gold)!important}
+.ov-scores,.ov-score-box{gap:36px!important;margin:0 0 18px!important}
+.ov-stat-lbl,.ov-stat-label,.hs-label,.label-sm,.lbl{font-size:14px!important;letter-spacing:.3px!important;color:var(--mute)!important;opacity:1!important;text-transform:none!important}
+.ov-stat-val,.sbig,.big-score,.final-score,.res-score,.hs-val,.hs{font-size:44px!important;font-weight:800!important;color:var(--cream)!important;line-height:1.1!important;filter:none!important;background:none!important;-webkit-text-fill-color:currentColor!important}
+.ov-stat-val.best,.ov-stat-val.gold,.hs-val,.hs{color:var(--gold)!important}
+.ov-gameover,.nb,.new-best,.sg,.sgrade,.res-grade{font-size:18px!important;letter-spacing:.5px!important;color:#ff5a5f!important;text-transform:none!important;margin:0 0 14px!important;opacity:1!important}
+.nb,.new-best,.sg,.sgrade,.res-grade{color:var(--gold)!important}
+
+/* Tastenliste */
+.kb{background:none!important;border:0!important;width:min(420px,100%)!important;padding:0!important}
+.key-row,.kr,.kb-row{display:flex!important;align-items:center;justify-content:space-between;gap:14px;width:min(360px,100%);padding:8px 0!important;margin:0 auto!important;border:0!important;border-bottom:2px solid var(--line)!important;background:none!important}
+.key-badge,.k,.kb-key,kbd{font-size:15px!important;letter-spacing:0!important;color:var(--cream)!important;background:#222d55!important;border:0!important;padding:6px 10px!important;margin:3px!important;width:auto!important;min-width:0!important;box-shadow:inset 0 -3px #161d3a,0 0 0 3px var(--edge)!important;text-align:center}
+.key-desc,.d,.kb-action{font-size:14px!important;letter-spacing:0!important;color:var(--cream)!important;opacity:1!important;text-align:right}
+
+/* Anzeige im Spiel */
+#hud,#ui-top,#hud-top,#topBar{letter-spacing:0!important}
+.hud-lbl,.hud-label,.hl,.hlabel,.ui-label,.ping-lbl,.tension-lbl{font-size:13px!important;letter-spacing:.2px!important;color:var(--mute)!important;opacity:1!important;text-transform:none!important;font-weight:400!important;white-space:nowrap}
+.hud-val,.hud-value,.hud-score,.hv,.hnum,.ui-value,.val{font-size:21px!important;font-weight:700!important;letter-spacing:0!important;color:var(--cream)!important;opacity:1!important;filter:none!important;background:none!important;-webkit-text-fill-color:currentColor!important;white-space:nowrap}
+.hud-val.gold,.hud-val.best,.ui-value.best,#hsVal,#hsDisplay,#h-best{color:var(--gold)!important}
+#livesVal,#hLives,#livesEl,#hlives,#elLives,#h-lives{color:#ff5a5f!important}
+#keyhints,#foot,.hint,#hint{font-size:13px!important;letter-spacing:0!important;color:var(--mute)!important;opacity:1!important}
+input{font-family:Figtree,sans-serif!important}
+.particle{box-shadow:none!important}
+/* Kleine Texte in der gut lesbaren Schrift */
+.ov-sub,.sub,.sub2,.pause-sub,.keys-close,.ov-hint,.khint,.kh,.kb-close,.end-sub,.end-msg,.lu-desc,#pauseOv p,#pauseOverlay p,.controls-hint,.game-subtitle,
+.hud-lbl,.hud-label,.hl,.hlabel,.ui-label,.ping-lbl,.tension-lbl,.lbl,.ov-stat-lbl,.ov-stat-label,.hs-label,.label-sm,.key-badge,.k,.kb-key,kbd,#keyhints,.hint,#hint,#foot{font-family:Figtree,sans-serif!important;font-weight:600!important}

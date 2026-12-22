@@ -6,5 +6,4 @@ arcade/rocket-drift
 arcade/sonar
 arcade/void
 geschick/smithy
-puzzle/nature-puzzle
 puzzle/static

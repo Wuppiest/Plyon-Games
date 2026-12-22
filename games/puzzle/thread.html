@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" style="--a:#ff9bb0">
 <head>
+<script src="../../assets/retro.js" data-px="3" data-scene="city"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="plyon:size" content="420x560">
 <title>THREAD</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg:     #f8f4ee;
-    --bg2:    #f0e8dc;
-    --ink:    #1a1410;
+    --bg:     #161d37;
+    --bg2:    #0b1020;
+    --ink:    #d5def2;
     --gold:   #c8922a;
     --gold2:  #a07018;
     --thread: #d4881e;
@@ -48,7 +48,7 @@
     height: 50px; display: flex; align-items: center;
     justify-content: space-between; padding: 0 22px;
     pointer-events: none; z-index: 5;
-    border-bottom: 1px solid rgba(26,20,16,0.12);
+    border-bottom: 1px solid rgba(163,174,203,0.12);
   }
   .hud-block {}
   .hud-lbl { font-size: 7px; letter-spacing: 4px; color: var(--grey2); text-transform: uppercase; margin-bottom: 2px; }
@@ -58,7 +58,7 @@
   /* tension meter */
   #tension-wrap { display: flex; align-items: center; gap: 10px; }
   .tension-lbl { font-size: 7px; letter-spacing: 3px; color: var(--grey2); text-transform: uppercase; }
-  #tension-bar { width: 80px; height: 5px; background: rgba(26,20,16,0.1); border: 1px solid rgba(26,20,16,0.15); overflow: hidden; }
+  #tension-bar { width: 80px; height: 5px; background: rgba(163,174,203,0.1); border: 1px solid rgba(163,174,203,0.15); overflow: hidden; }
   #tension-fill { height: 100%; background: var(--gold); width: 0%; transition: background 0.2s; }
 
   /* OVERLAY */
@@ -116,6 +116,8 @@
   .key-desc { font-size: 11px; letter-spacing: 2px; color: var(--grey2); }
   .keys-close { font-size: 7px; letter-spacing: 4px; color: var(--grey); margin-top: 22px; text-transform: uppercase; }
 </style>
+<link rel="stylesheet" href="../../assets/retro.css">
+<style>.ov-title,.ov-btn{font-style:normal!important}</style>
 </head>
 <body>
 <div id="wrap">
@@ -154,7 +156,7 @@
   </div>
 
   <div id="overlay">
-    <div class="ov-title">T<span>h</span>read</div>
+    <div class="ov-title">THREAD</div>
     <div class="ov-sub">// führe den faden durch die nadeln //</div>
     <div class="ov-scores" id="ov-scores" style="display:none">
       <div class="ov-stat"><div class="ov-stat-lbl">Punkte</div><div class="ov-stat-val gold" id="ov-score">0</div></div>
@@ -404,13 +406,13 @@ function die() {
 function drawBackground() {
   // Warm linen gradient
   const grad = ctx.createLinearGradient(0, HH, 0, SZ);
-  grad.addColorStop(0, '#f8f4ee');
-  grad.addColorStop(1, '#f0e4d0');
+  grad.addColorStop(0, '#161d37');
+  grad.addColorStop(1, '#0b1020');
   ctx.fillStyle = grad;
   ctx.fillRect(0, HH, SZ, GH);
 
   // Faint horizontal guide lines
-  ctx.strokeStyle = 'rgba(26,20,16,0.04)';
+  ctx.strokeStyle = 'rgba(163,174,203,0.04)';
   ctx.lineWidth = 1;
   for (let y = HH; y < SZ; y += 28) {
     ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(SZ, y); ctx.stroke();
@@ -428,14 +430,14 @@ function drawPins() {
     ctx.translate(pin.x + wobbleX, sy);
 
     // Needle shaft
-    ctx.strokeStyle = '#1a1410';
+    ctx.strokeStyle = '#d5def2';
     ctx.lineWidth = 1.5;
     ctx.lineCap = 'round';
-    ctx.shadowColor = 'rgba(26,20,16,0.15)'; ctx.shadowBlur = 4;
+    ctx.shadowColor = 'rgba(163,174,203,0.15)'; ctx.shadowBlur = 4;
     ctx.beginPath(); ctx.moveTo(0, -PIN_R*3.5); ctx.lineTo(0, PIN_R*1.2); ctx.stroke();
 
     // Needle tip
-    ctx.fillStyle = '#1a1410';
+    ctx.fillStyle = '#d5def2';
     ctx.shadowBlur = 0;
     ctx.beginPath(); ctx.arc(0, PIN_R*1.2, PIN_R*0.35, 0, Math.PI*2); ctx.fill();
 
@@ -573,11 +575,11 @@ function drawParticles() {
 function drawHud() {
   // Light hud background
   const hg = ctx.createLinearGradient(0,0,0,HH);
-  hg.addColorStop(0,'#f8f4ee');
-  hg.addColorStop(1,'#f2ece4');
+  hg.addColorStop(0,'#161d37');
+  hg.addColorStop(1,'#222d55');
   ctx.fillStyle = hg;
   ctx.fillRect(0, 0, SZ, HH);
-  ctx.fillStyle = 'rgba(26,20,16,0.1)';
+  ctx.fillStyle = 'rgba(163,174,203,0.1)';
   ctx.fillRect(0, HH-1, SZ, 1);
 }
 

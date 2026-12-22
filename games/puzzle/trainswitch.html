@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" style="--a:#ff9a3d">
 <head>
+<script src="../../assets/retro.js" data-px="3" data-scene="grid"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="plyon:size" content="600x620">
 <title>TrainSwitch</title>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 html,body{width:100%;height:100%;background:#0f0d0a;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;overflow:hidden;}
@@ -39,6 +39,8 @@ canvas{display:block;border:2px solid #3a3428;cursor:pointer;}
 #pauseOv h2{font-family:'Barlow Condensed',sans-serif;font-size:48px;font-weight:700;color:#f0e8d8;letter-spacing:6px;}
 #pauseOv p{font-size:10px;color:#5a5040;margin-top:10px;letter-spacing:3px;}
 </style>
+<link rel="stylesheet" href="../../assets/retro.css">
+<style>#hud,#toolbar{background:var(--panel)!important;border-color:var(--line)!important}.sb{border:0!important;background:#222d55!important;color:var(--cream)!important;font:600 16px Figtree!important;padding:9px 14px!important;box-shadow:inset 0 3px #34437a,inset 0 -3px #161d3a,0 0 0 3px var(--edge)!important}.sb.on{background:#e8b84e!important;color:#2a1c08!important}.tl{font:600 14px Figtree!important;letter-spacing:0!important;color:var(--mute)!important;text-transform:none!important}</style>
 </head>
 <body>
 <div id="wrap">
@@ -427,7 +429,7 @@ function buildBg(){
     bgX.fillStyle=col;
     bgX.font="bold 13px 'Barlow Condensed'";
     bgX.textAlign="center";bgX.textBaseline="middle";
-    bgX.fillText(STATION_NAMES[i],x,y+22);
+    // Namen zeichnet drawNames() lesbar darüber
     // border
     bgX.strokeStyle=col;bgX.lineWidth=1.5;bgX.globalAlpha=.4;
     bgX.strokeRect(x-30,y-4,60,46);
@@ -494,10 +496,17 @@ function drawSwitch(sw){
   ctx.restore();
 }
 
+function drawNames(){
+  STATION_NAMES.forEach(function(n,i){
+    ctx.fillStyle=STATION_COLORS[i];ctx.font="bold 15px Figtree";
+    ctx.textAlign="center";ctx.textBaseline="middle";
+    ctx.fillText(n,STAT_X[i],STAT_Y+22);
+  });
+}
 function render(){
   ctx.fillStyle=crashFlash>0?"#1f0a08":"#1a1612";
   ctx.fillRect(0,0,W,H);
-  ctx.drawImage(bgCv,0,0);
+  ctx.drawImage(bgCv,0,0);drawNames();
 
   // draw switches
   switches.forEach(drawSwitch);

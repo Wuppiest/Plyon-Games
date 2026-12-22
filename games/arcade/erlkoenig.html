@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" style="--a:#b48cff">
 <head>
+<script src="../../assets/retro.js" data-px="3" data-light="0.93"></script>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1">
 <title>Erlkönig</title>
-<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Cinzel:wght@400;700;900&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 body{background:#020009;display:flex;align-items:center;justify-content:center;min-height:100dvh;overflow:hidden;font-family:'Crimson Pro',Georgia,serif;user-select:none;}
@@ -92,6 +92,8 @@ canvas{display:block;}
 #resultStat{font-family:'Cinzel',serif;font-size:9px;letter-spacing:2px;color:rgba(108,84,148,.48);}
 #overlay,#endScreen{overflow-y:auto;overflow-x:hidden;}
 </style>
+<link rel="stylesheet" href="../../assets/retro.css">
+<style>html,body{overflow:hidden;height:100%}#wrap{position:absolute!important;left:50%;top:50%;margin:-280px 0 0 -450px;flex:none} #timerLabel,#speedLabel,#speedStatus,#wheatBoost,#bossHPLabel,#bossPhase,.obs-cell-name,.obs-cell-rule,#resultStat,#resultMsg,.info-card{font:600 13px/1.35 Figtree!important;letter-spacing:.2px!important;color:var(--mute)!important;height:auto!important;text-transform:none!important} #timerBar,#speedBar,#bossHPBar{background:#0b1020;border:2px solid var(--edge);height:14px}#timerFill{background:#b48cff}#speedFill{background:#6fe8d5}#bossHPFill{background:#ff5a5f}#speedStatus{color:#6fe8d5!important}#wheatBoost{top:56px} .info-card,.obs-cell{background:var(--panel);border:0;box-shadow:0 0 0 3px var(--edge),inset 0 0 0 2px var(--line);color:var(--cream)!important}.info-card{font-size:15px!important;margin:4px 0 12px!important;width:auto}.hl{color:var(--gold)!important}.obs-cell-name{color:var(--gold)!important}.obs-grid{gap:12px} .mode-btn,#modeSelect button{font:600 16px Pixel,Figtree!important;letter-spacing:0!important;border:0!important;background:#222d55!important;color:var(--cream)!important;padding:12px 16px!important;box-shadow:inset 0 3px #34437a,inset 0 -3px #161d3a,0 0 0 3px var(--edge)!important}.mode-btn.active{background:#7a4fd0!important} #modeSelect button{font-size:20px!important;padding:18px 26px!important}#modeSelect>div:first-child{color:var(--a2)!important}#modeSelect>div{letter-spacing:.3px!important}#modeSelect>div:nth-child(2),#modeSelect>div:last-child{font:600 14px Figtree!important;color:var(--mute)!important} #verseDisplay{font:600 16px Figtree!important;letter-spacing:0}#verseDisplay.show{color:#d5def2}#bossMsg{color:#ff5a5f;font-size:30px}#overlay,#endScreen{justify-content:safe center!important}</style>
 </head>
 <body>
 <div id="wrap">
@@ -1547,7 +1549,7 @@ document.getElementById('modeTouchBtn').addEventListener('click',()=>{
     document.body.style.alignItems='center';
     document.body.style.justifyContent='center';
     var wrap=document.getElementById('wrap');
-    wrap.style.transform='';
+    wrap.style.transform='scale('+Math.min(window.innerWidth/900,window.innerHeight/560)+')';
     wrap.style.transformOrigin='';
   }
   function applyMobile(){
@@ -1724,7 +1726,7 @@ function drawIcons(){
     document.body.style.alignItems='center';
     document.body.style.justifyContent='center';
     var wrap=document.getElementById('wrap');
-    wrap.style.transform='';
+    wrap.style.transform='scale('+Math.min(window.innerWidth/900,window.innerHeight/560)+')';
     wrap.style.transformOrigin='';
   }
   function applyMobile(){

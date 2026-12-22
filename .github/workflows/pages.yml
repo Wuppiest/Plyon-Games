@@ -24,6 +24,7 @@ jobs:
       - run: |
           v="?v=${GITHUB_SHA::8}"
           sed -i -E "s#(assets/(style\.css|app\.js))\"#\1$v\"#" index.html
+          sed -i -E "s#(assets/retro\.(css|js))\"#\1$v\"#" games/*/*.html
           sed -i -E "s#^(import .* from '\./[a-z]+\.js)'#\1$v'#" assets/*.js
           test "$(grep -c "$v" index.html)" = 2
       - uses: actions/configure-pages@v5

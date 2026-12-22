@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" style="--a:#a5ec6a">
 <head>
+<script src="../../assets/retro.js" data-px="3"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="plyon:size" content="400x560">
 <title>Patience Garden</title>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
   body {
@@ -107,14 +107,15 @@
   .end-trees { font-size: 24px; letter-spacing: 4px; margin-bottom: 20px; max-width: 380px; text-align: center; line-height: 1.6; }
   .end-msg { font-size: 13px; letter-spacing: 4px; color: #4a8030; text-transform: uppercase; }
 </style>
+<link rel="stylesheet" href="../../assets/retro.css">
 </head>
 <body>
 <div id="wrap">
   <canvas id="c"></canvas>
-  <button id="fertig-btn" onclick="onFertig()">🌳 Fertig! Ernten</button>
+  <button id="fertig-btn" onclick="onFertig()">Fertig! Ernten</button>
 
   <div id="levelup">
-    <div class="lu-title">🎉 Neuer Baum!</div>
+    <div class="lu-title">Neuer Baum!</div>
     <div class="lu-icon" id="lu-icon">🍐</div>
     <div class="lu-tree-name" id="lu-name">Birnbaum</div>
     <div class="lu-desc" id="lu-desc">Wächst in 22 Minuten</div>
@@ -132,7 +133,7 @@
   <div id="overlay">
     <div class="ov-title">Patience Garden</div>
     <div class="ov-sub">// BAUM · ZIEHEN · WACHSEN //</div>
-    <button class="ov-btn" onclick="startGame()">Garten öffnen 🌱</button>
+    <button class="ov-btn" onclick="startGame()">Garten öffnen</button>
     <div class="ov-hint">Samen in die Hotbar ziehen · auf Gras pflanzen</div>
   </div>
 </div>

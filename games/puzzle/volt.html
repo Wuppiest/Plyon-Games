@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" style="--a:#fff2a8">
 <head>
+<script src="../../assets/retro.js" data-px="3" data-scene="grid"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="plyon:size" content="420x560">
 <title>VOLT</title>
-<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #111318;
@@ -82,6 +82,7 @@
   .key-desc { font-size: 11px; letter-spacing: 2px; color: var(--dim); }
   .keys-close { font-size: 8px; letter-spacing: 3px; color: var(--dim); margin-top: 22px; text-transform: uppercase; }
 </style>
+<link rel="stylesheet" href="../../assets/retro.css">
 </head>
 <body>
 <div id="wrap">
@@ -515,7 +516,7 @@ function drawTile(col, row, tile, isPowered, anim) {
 
   // Draw connections (wires)
   ctx.lineCap='round'; ctx.lineJoin='round';
-  const wireColor=isPowered?'#ffe040':'#2a3a5a';
+  const wireColor=isPowered?'#ffe040':'#4f63a3';
   const wireGlow=isPowered?'rgba(255,224,64,0.5)':'transparent';
   const wireW=Math.max(3, CELL*0.14);
 
@@ -541,7 +542,7 @@ function drawTile(col, row, tile, isPowered, anim) {
 
   // Center node
   const nodeR=CELL*0.1;
-  ctx.fillStyle=isPowered?'#ffe040':'#2a3a5a';
+  ctx.fillStyle=isPowered?'#ffe040':'#4f63a3';
   if(isPowered){ctx.shadowColor='#ffe040';ctx.shadowBlur=10;}
   ctx.beginPath(); ctx.arc(0,0,nodeR,0,Math.PI*2); ctx.fill();
   ctx.shadowBlur=0;

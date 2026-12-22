@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" style="--a:#ff9a3d">
 <head>
+<script src="../../assets/retro.js" data-px="3"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="plyon:size" content="500x600">
 <title>SIGNAL</title>
-<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
 :root{
   --felt:#0d1f0f;--brass:#c8960a;--brass2:#e8b420;--brass3:#f5d060;
@@ -220,6 +220,9 @@ html,body{
   opacity:0;transition:opacity .15s;
 }
 </style>
+<link rel="stylesheet" href="../../assets/retro.css">
+<style>#signalWrap{padding:18px 14px 10px!important;gap:14px!important}#replayBtn{white-space:nowrap}</style>
+<style>:root{--felt:#161d37;--brass:#e8b84e;--brass2:#e8b84e;--brass3:#f7d98a;--glow:#a5ec6a;--dim:#a3aecb;--paper:#f3e9d2;--ink:#2a1c08;--red:#ff5a5f} #device{border:0;max-width:100%;overflow:visible;box-shadow:0 0 0 4px var(--edge),0 0 0 8px var(--line)}#device::before{display:none} #label,#hud,#morseDisplay{background:#0b1020;border-color:var(--line)}#label .title{font-size:28px;color:var(--a2)}#label .sub,#morseLabel,#wordLabel,#meterLabel{font:600 13px Figtree!important;letter-spacing:.2px;text-transform:none;margin:4px 0 0!important} #lamp{background:#222d55;border:4px solid var(--edge);box-shadow:inset 0 6px #34437a}#lamp.on{background:#a5ec6a;box-shadow:inset 0 8px #fff2a8,0 0 0 6px #22803f}#lamp.on2{background:#ff9a3d;box-shadow:inset 0 8px #fff2a8,0 0 0 6px #8f3414}.lamp-ring{border:0;width:80px;height:80px} #meter{height:12px;border:2px solid var(--edge);background:#0b1020}#inputBox{border:3px solid var(--line);background:#0b1020;min-width:0;box-shadow:none}#inputBox::placeholder{font-size:14px} #submitBtn,#replayBtn{border:0;color:var(--cream);background:#222d55;font-size:16px;letter-spacing:0;padding:12px 14px;box-shadow:inset 0 3px #34437a,inset 0 -3px #161d3a,0 0 0 3px var(--edge)}#submitBtn{background:#e8b84e;color:#2a1c08;box-shadow:inset 0 3px #f7d98a,inset 0 -3px #b7842f,0 0 0 3px var(--edge)} .letter{letter-spacing:2px}</style>
 </head>
 <body>
 <div id="device">

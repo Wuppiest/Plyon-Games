@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" style="--a:#ff9bb0">
 <head>
+<script src="../../assets/retro.js" data-px="3" data-scene="city"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="plyon:size" content="360x520">
 <title>Bubble Pop</title>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #0a0a1a;
@@ -176,6 +176,8 @@
     60%{transform:translateX(-4px)} 80%{transform:translateX(4px)}
   }
 </style>
+<link rel="stylesheet" href="../../assets/retro.css">
+<style>.heart{color:#ff5a5f;font-size:22px}</style>
 </head>
 <body>
 
@@ -191,9 +193,9 @@
   <div class="hud-block">
     <span class="hud-label">Leben</span>
     <div id="lives-display">
-      <span class="heart" id="h1">❤️</span>
-      <span class="heart" id="h2">❤️</span>
-      <span class="heart" id="h3">❤️</span>
+      <span class="heart" id="h1">♥</span>
+      <span class="heart" id="h2">♥</span>
+      <span class="heart" id="h3">♥</span>
     </div>
   </div>
   <div class="hud-block">
@@ -213,12 +215,12 @@
   <div id="lostFlash"></div>
 
   <div id="pauseOverlay">
-    <h2>⏸ Pause</h2>
+    <h2>Pause</h2>
     <p>Drücke <strong>H</strong> zum Fortsetzen</p>
   </div>
 
   <div id="keybindOverlay">
-    <div class="kb-title">🎮 Tastenbelegung</div>
+    <div class="kb-title">Tastenbelegung</div>
     <div class="kb-table">
       <div class="kb-row">
         <span class="kb-action">Blase zerplatzen lassen</span>

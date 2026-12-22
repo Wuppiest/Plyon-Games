@@ -1,9 +1,11 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" style="--a:#a5ec6a">
 <head>
+<script src="../../assets/retro.js" data-px="3"></script>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="plyon:size" content="600x600">
 <title>Nature Puzzle</title>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 html,body{width:100%;height:100%;overflow:hidden;background:#0e0e0e;font-family:"DM Mono",monospace;color:#eee;display:flex;align-items:center;justify-content:center;}
@@ -61,6 +63,8 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0e0e0e;font-family:
 #unlockImg{width:90px;height:90px;object-fit:cover;border:2px solid #4eff88;animation:unlockPop .5s ease;}
 #unlockLbl{font-size:9px;letter-spacing:4px;color:#4eff88;}
 </style>
+<link rel="stylesheet" href="../../assets/retro.css">
+<style>#wrap{background:var(--panel)!important}#pvLbl,#foot,#sidebar>div:first-child{font:600 13px Figtree!important;letter-spacing:0!important;color:var(--mute)!important;text-transform:none!important}#progressWrap{height:12px!important;border:2px solid var(--edge);background:#0b1020!important}#progressBar{background:#a5ec6a!important;height:100%!important}.aBtn{font:600 14px Figtree!important;letter-spacing:0!important;border:0!important;background:#222d55!important;color:var(--mute)!important;padding:8px!important;box-shadow:inset 0 -3px #161d3a,0 0 0 3px var(--edge)!important}.aBtn.unlocked{color:var(--cream)!important}.aBtn.active{background:#e8b84e!important;color:#2a1c08!important}#animalList{gap:8px!important}</style>
 </head>
 <body>
 <div id="wrap">
@@ -86,7 +90,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0e0e0e;font-family:
       </div>
     </div>
   </div>
-  <div id="foot">ZIEHEN A → B zum Tauschen · R=Mischen · H=Pause · T=Tasten</div>
+  <div id="foot">ZIEHEN oder ANTIPPEN A → B zum Tauschen · R=Mischen · H=Pause · T=Tasten</div>
 </div>
 
 <div id="startOv" class="ov">
@@ -184,7 +188,7 @@ var loadedImgs={};
 (function(){
   ANIMALS.forEach(function(a,i){
     var img=new Image();
-    img.onload=function(){loadedImgs[i]=img;};
+    img.onload=function(){loadedImgs[i]=retroImage(img,180);if(state==="playing"&&i===curAnimalIdx){rebuildPieces();drawPreview();}};
     img.src=a.img;
   });
 })();
@@ -287,11 +291,12 @@ function buildBoard(){
 /* ── Render pieces (no numbers) ── */
 function renderPiece(pc,pieceId,size){
   var pctx=pc.getContext("2d");
+  pctx.imageSmoothingEnabled=false;
   pctx.clearRect(0,0,size,size);
   var img=loadedImgs[curAnimalIdx];
   var pr=Math.floor(pieceId/N),pc2=pieceId%N;
   if(img){
-    pctx.drawImage(img,pc2/N*img.naturalWidth,pr/N*img.naturalHeight,img.naturalWidth/N,img.naturalHeight/N,0,0,size,size);
+    pctx.drawImage(img,pc2/N*img.width,pr/N*img.height,img.width/N,img.height/N,0,0,size,size);
   } else {
     var hue=Math.floor(pieceId/(N*N)*300);
     pctx.fillStyle="hsl("+hue+",55%,30%)";
@@ -319,6 +324,13 @@ function rebuildPieces(){
       el.classList.add("dragging");
       e.dataTransfer.effectAllowed="move";
       setTimeout(function(){el.classList.remove("dragging");},0);
+    });
+    // Antippen: erstes Teil merken, zweites tauscht
+    pc.addEventListener("click",function(e){
+      resumeAC();var k=parseInt(e.target.dataset.idx);
+      if(dragSrc===null){dragSrc=k;e.target.style.outline="4px solid #e8b84e";e.target.style.outlineOffset="-4px";return;}
+      if(dragSrc===k){dragSrc=null;e.target.style.outline="";return;}
+      onDrop({preventDefault:function(){},currentTarget:e.target.parentNode});
     });
     cell.appendChild(pc);
   }
