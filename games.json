@@ -5,6 +5,7 @@
   "category": "Multiplayer",
   "path": "games/gegen-den-Bot/ambossgrund.html",
   "info": "Zwei Schmieden teilen sich eine Mine. Leg die Gänge so, dass die Erzträger bei dir ankommen und nicht beim Gegner.",
+  "cover": "games/zu-zweit/ambossgrund.png",
   "online": {
    "2": "games/zu-zweit/ambossgrund.html"
   },
@@ -18,6 +19,7 @@
   "category": "Arcade",
   "path": "games/arcade/apple-worm.html",
   "info": "Der Klassiker mit dem hungrigen Wurm. Friss Äpfel, werde länger und beiß dir nicht in den Schwanz.",
+  "cover": "games/arcade/apple-worm.png",
   "size": [
    400,
    560
@@ -29,6 +31,7 @@
   "category": "Arcade",
   "path": "games/arcade/ball-catcher.html",
   "info": "Fang die bunten Bälle und weich den Bomben aus. Du hast drei Leben.",
+  "cover": "games/arcade/ball-catcher.png",
   "keys": true
  },
  {
@@ -37,6 +40,7 @@
   "category": "Multiplayer",
   "path": "games/gegen-den-Bot/bibergraben.html",
   "info": "Leite das Wasser von der Quelle in deinen Teich. Grab Gräben und versperr dem anderen Biber mit Dämmen den Weg.",
+  "cover": "games/zu-zweit/bibergraben.png",
   "online": {
    "2": "games/zu-zweit/bibergraben.html"
   },
@@ -64,6 +68,7 @@
   "category": "Karten",
   "path": "games/karten/blackjack.html",
   "info": "Komm näher an 21 als die Bank. Setz dein Spielgeld, verdopple, teile und hoffe auf den Blackjack.",
+  "cover": "games/karten/blackjack.png",
   "online": {
    "2": "games/karten/blackjack.html",
    "3": "games/karten/blackjack.html",
@@ -143,7 +148,8 @@
   "title": "Blutbasar",
   "category": "Horror",
   "path": "games/horror/blutbasar.html",
-  "info": "Auf dem Monstermarkt geht ein Mörder um. Such Spuren, befrag die Händler und klag den Richtigen an."
+  "info": "Auf dem Monstermarkt geht ein Mörder um. Such Spuren, befrag die Händler und klag den Richtigen an.",
+  "cover": "games/horror/blutbasar.png"
  },
  {
   "id": "zu-viert/brandungsritt",
@@ -151,6 +157,7 @@
   "category": "Multiplayer",
   "path": "games/zu-viert/brandungsritt.html",
   "info": "Reite die Wellen, sammle Muscheln und zeig den anderen Surfern, wie es geht.",
+  "cover": "games/zu-viert/brandungsritt.png",
   "mp": true,
   "online": {
    "4": "games/zu-viert/brandungsritt.html"
@@ -176,6 +183,7 @@
   "category": "Arcade",
   "path": "games/arcade/bubble-pop.html",
   "info": "Lass so viele Blasen platzen, wie du kannst, und knack deinen Highscore.",
+  "cover": "games/arcade/bubble-pop.png",
   "size": [
    360,
    520
@@ -187,6 +195,7 @@
   "category": "Puzzle",
   "path": "games/puzzle/cipher.html",
   "info": "Die Wörter stehen verschlüsselt da. Finde unter vier Antworten die richtige, bevor es schwerer wird.",
+  "cover": "games/puzzle/cipher.png",
   "size": [
    420,
    690
@@ -197,7 +206,8 @@
   "title": "ClimbUP",
   "category": "Geschick",
   "path": "games/geschick/climbup.html",
-  "info": "Hüpf mit deinem Pogo-Stick über einen Berg aus geklautem Krempel bis ganz nach oben. Ein Fehler, und es geht abwärts."
+  "info": "Hüpf mit deinem Pogo-Stick über einen Berg aus geklautem Krempel bis ganz nach oben. Ein Fehler, und es geht abwärts.",
+  "cover": "games/geschick/climbup.png"
  },
  {
   "id": "zu-viert/dachgebot",
@@ -205,6 +215,7 @@
   "category": "Multiplayer",
   "path": "games/zu-viert/dachgebot.html",
   "info": "Biete klug um Bauteile und setz sie auf dein Dach. Wer baut das beste?",
+  "cover": "games/zu-viert/dachgebot.png",
   "mp": true,
   "online": {
    "4": "games/zu-viert/dachgebot.html"
@@ -230,6 +241,7 @@
   "category": "Multiplayer",
   "path": "games/gegen-den-Bot/dachsbau.html",
   "info": "Der Winter kommt! Grab Tunnel durch den Hügel und bring mehr Vorräte in deinen Bau als der andere Dachs.",
+  "cover": "games/zu-zweit/dachsbau.png",
   "online": {
    "2": "games/zu-zweit/dachsbau.html"
   },
@@ -257,6 +269,7 @@
   "category": "Multiplayer",
   "path": "games/zu-viert/dinohupf.html",
   "info": "Hüpf über den Lavasee von Stein zu Stein und bring die Eier sicher in dein Nest.",
+  "cover": "games/zu-viert/dinohupf.png",
   "mp": true,
   "online": {
    "4": "games/zu-viert/dinohupf.html"
@@ -282,6 +295,7 @@
   "category": "Arcade",
   "path": "games/arcade/rocket-drift.html",
   "info": "Schub, Trägheit, überleben. Lenk deine Rakete durch die Tore, ohne die Kontrolle zu verlieren.",
+  "cover": "games/arcade/rocket-drift.png",
   "keys": true
  },
  {
@@ -289,7 +303,8 @@
   "title": "Dummy Massaker",
   "category": "Action",
   "path": "games/action/dummy-massaker.html",
-  "info": "Sie waren nur Testpuppen, dann haben sie die Augen aufgemacht. Halle 3 gehört dir und deinen Waffen. Ab 16."
+  "info": "Sie waren nur Testpuppen, dann haben sie die Augen aufgemacht. Halle 3 gehört dir und deinen Waffen. Ab 16.",
+  "cover": "games/action/dummy-massaker.png"
  },
  {
   "id": "puzzle/echo",
@@ -297,6 +312,7 @@
   "category": "Puzzle",
   "path": "games/puzzle/echo.html",
   "info": "Schau dir die Reihenfolge an und wiederhol sie. Jede Runde wird sie länger.",
+  "cover": "games/puzzle/echo.png",
   "size": [
    420,
    560
@@ -307,7 +323,8 @@
   "title": "Eis-Racer",
   "category": "Rennen",
   "path": "games/rennen/eis-racer.html",
-  "info": "Kein Gas, keine Lenkung, nur ein Greifhaken: Schleuder dich auf deiner Eisscholle durch die Kart-Halle."
+  "info": "Kein Gas, keine Lenkung, nur ein Greifhaken: Schleuder dich auf deiner Eisscholle durch die Kart-Halle.",
+  "cover": "games/rennen/eis-racer.png"
  },
  {
   "id": "zu-zweit/eisenbrut",
@@ -315,6 +332,7 @@
   "category": "Multiplayer",
   "path": "games/zu-zweit/eisenbrut.html",
   "info": "Brüte eiserne Monster aus und lass sie durch die Rostwüste zur gegnerischen Brutmutter marschieren.",
+  "cover": "games/zu-zweit/eisenbrut.png",
   "size": [
    360,
    540
@@ -352,21 +370,24 @@
   "title": "Erlkönig",
   "category": "Arcade",
   "path": "games/arcade/erlkoenig.html",
-  "info": "„Wer reitet so spät durch Nacht und Wind?“ Spring und duck dich durch den dunklen Wald und bring das Kind sicher heim."
+  "info": "„Wer reitet so spät durch Nacht und Wind?“ Spring und duck dich durch den dunklen Wald und bring das Kind sicher heim.",
+  "cover": "games/arcade/erlkoenig.png"
  },
  {
   "id": "geschick/erntetakt",
   "title": "Erntetakt",
   "category": "Geschick",
   "path": "games/geschick/erntetakt.html",
-  "info": "Rhythmusspiel zum Erntefest: Tipp genau mit der Trommel und füll die Körbe."
+  "info": "Rhythmusspiel zum Erntefest: Tipp genau mit der Trommel und füll die Körbe.",
+  "cover": "games/geschick/erntetakt.png"
  },
  {
   "id": "geschick/fabelfutter",
   "title": "Fabelfutter",
   "category": "Geschick",
   "path": "games/geschick/fabelfutter.html",
-  "info": "Schwarzer Humor in der Fabelwesen-Fabrik: oben rein, Dosen raus. Gib genug Dosen ab, bevor der Tag um ist."
+  "info": "Schwarzer Humor in der Fabelwesen-Fabrik: oben rein, Dosen raus. Gib genug Dosen ab, bevor der Tag um ist.",
+  "cover": "games/geschick/fabelfutter.png"
  },
  {
   "id": "zu-zweit/faltfeld",
@@ -374,6 +395,7 @@
   "category": "Multiplayer",
   "path": "games/gegen-den-Bot/faltfeld.html",
   "info": "Schieb ganze Reihen übers Brett und dreh die Sonne. Wer im Schatten eines Gegners steht, sitzt fest.",
+  "cover": "games/zu-zweit/faltfeld.png",
   "online": {
    "2": "games/zu-zweit/faltfeld.html"
   },
@@ -386,21 +408,24 @@
   "title": "Farbflut",
   "category": "Geschick",
   "path": "games/geschick/farbflut.html",
-  "info": "Mal die Welt bunt, bevor die Grummel alles wieder wegwischen."
+  "info": "Mal die Welt bunt, bevor die Grummel alles wieder wegwischen.",
+  "cover": "games/geschick/farbflut.png"
  },
  {
   "id": "horror/flimmerflure",
   "title": "Flimmerflure",
   "category": "Horror",
   "path": "games/horror/flimmerflure.html",
-  "info": "Gelbe Flure ohne Ende, und etwas ist mit dir hier drin. Sammle die Lichtsplitter und versteck dich im Dunkeln."
+  "info": "Gelbe Flure ohne Ende, und etwas ist mit dir hier drin. Sammle die Lichtsplitter und versteck dich im Dunkeln.",
+  "cover": "games/horror/flimmerflure.png"
  },
  {
   "id": "simulation/fly-a-plane",
   "title": "Fly A Plane – Open World Flugsimulator",
   "category": "Simulation",
   "path": "games/simulation/fly-a-plane/index.html",
-  "info": "Flugsimulator mit offener Welt: 22 deutsche Flughäfen, Freiflug und Notfall-Aufgaben."
+  "info": "Flugsimulator mit offener Welt: 22 deutsche Flughäfen, Freiflug und Notfall-Aufgaben.",
+  "cover": "games/simulation/fly-a-plane/cover.png"
  },
  {
   "id": "puzzle/fold",
@@ -408,6 +433,7 @@
   "category": "Puzzle",
   "path": "games/puzzle/fold.html",
   "info": "Schiebepuzzle: Bring die Kacheln über das leere Feld in die richtige Reihenfolge.",
+  "cover": "games/puzzle/fold.png",
   "size": [
    440,
    600
@@ -419,6 +445,7 @@
   "category": "Multiplayer",
   "path": "games/zu-viert/folianten.html",
   "info": "Magnetische Bücher stoßen und ziehen sich. Schieb deine Folianten geschickt durch die Bibliothek.",
+  "cover": "games/zu-viert/folianten.png",
   "mp": true,
   "online": {
    "4": "games/zu-viert/folianten.html"
@@ -447,14 +474,16 @@
   "title": "FRAKTAL",
   "category": "Simulation",
   "path": "games/simulation/fraktal-boerse.html",
-  "info": "Start mit 1.000 € Spielgeld, kauf und verkauf 30 erfundene Aktien und mach ein Vermögen draus."
+  "info": "Start mit 1.000 € Spielgeld, kauf und verkauf 30 erfundene Aktien und mach ein Vermögen draus.",
+  "cover": "games/simulation/fraktal-boerse.png"
  },
  {
   "id": "arcade/funkenbrecher",
   "title": "Funkenbrecher",
   "category": "Arcade",
   "path": "games/arcade/funkenbrecher.html",
-  "info": "Schieß dich durch fünf Welten voller Störroboter. Bleib in Bewegung, sammle Verstärkungen und besieg die Bosse."
+  "info": "Schieß dich durch fünf Welten voller Störroboter. Bleib in Bewegung, sammle Verstärkungen und besieg die Bosse.",
+  "cover": "games/arcade/funkenbrecher.png"
  },
  {
   "id": "zu-dritt/garbenturm",
@@ -462,6 +491,7 @@
   "category": "Multiplayer",
   "path": "games/zu-dritt/garbenturm.html",
   "info": "Stapel Kisten zu Türmen. Je höher dein Turm, desto weiter siehst du und desto mehr erntest du.",
+  "cover": "games/zu-dritt/garbenturm.png",
   "mp": true,
   "online": {
    "3": "games/zu-dritt/garbenturm.html"
@@ -488,6 +518,7 @@
   "category": "Multiplayer",
   "path": "games/gegen-den-Bot/gezeitenblatt.html",
   "info": "Kartenspiel zum Ablegen: gleiche Farbe oder gleiche Zahl. Mit Wende, Aussetzen und Wirbel ärgerst du die anderen.",
+  "cover": "games/zu-zweit/gezeitenblatt.png",
   "online": {
    "2": "games/zu-zweit/gezeitenblatt.html",
    "3": "games/zu-dritt/gezeitenblatt.html",
@@ -575,7 +606,8 @@
   "title": "Gipfelruf",
   "category": "Abenteuer",
   "path": "games/abenteuer/gipfelruf.html",
-  "info": "Kletter mit Kiri vom Strand bis zum Gipfel. Teil dir die Kraft gut ein und pack deinen Rucksack klug."
+  "info": "Kletter mit Kiri vom Strand bis zum Gipfel. Teil dir die Kraft gut ein und pack deinen Rucksack klug.",
+  "cover": "games/abenteuer/gipfelruf.png"
  },
  {
   "id": "zu-dritt/glasgarten",
@@ -583,6 +615,7 @@
   "category": "Multiplayer",
   "path": "games/zu-dritt/glasgarten.html",
   "info": "Drei Gärtner, ein Gewächshaus. Lass deine Blumen wachsen und schließ die Beete der anderen.",
+  "cover": "games/zu-dritt/glasgarten.png",
   "mp": true,
   "online": {
    "3": "games/zu-dritt/glasgarten.html"
@@ -594,6 +627,7 @@
   "category": "Multiplayer",
   "path": "games/gegen-den-Bot/hafenkran.html",
   "info": "Dein Schiff braucht drei Farben in genau der richtigen Reihenfolge. Stapel die Container mit dem Kran klug um.",
+  "cover": "games/zu-zweit/hafenkran.png",
   "online": {
    "2": "games/zu-zweit/hafenkran.html"
   },
@@ -621,6 +655,7 @@
   "category": "Multiplayer",
   "path": "games/zu-dritt/heuhatz.html",
   "info": "40 Sekunden Traktor fahren: Sammle Heuballen ein und bring sie rechtzeitig zur Scheune.",
+  "cover": "games/zu-dritt/heuhatz.png",
   "mp": true,
   "online": {
    "3": "games/zu-dritt/heuhatz.html"
@@ -645,7 +680,8 @@
   "title": "Hollow Toll",
   "category": "Horror",
   "path": "games/horror/hollow-toll.html",
-  "info": "Angekettet vor einer Spielmaschine, während die Decke sinkt. Zieh den Hebel und bezahl deine Schuld."
+  "info": "Angekettet vor einer Spielmaschine, während die Decke sinkt. Zieh den Hebel und bezahl deine Schuld.",
+  "cover": "games/horror/hollow-toll.png"
  },
  {
   "id": "zu-zweit/huetchenjagd",
@@ -653,6 +689,7 @@
   "category": "Multiplayer",
   "path": "games/gegen-den-Bot/huetchenjagd.html",
   "info": "Würfeln, laufen, rauswerfen! Bring als Erster alle vier Hütchen nach Hause.",
+  "cover": "games/zu-zweit/huetchenjagd.png",
   "online": {
    "2": "games/zu-zweit/huetchenjagd.html",
    "3": "games/zu-dritt/huetchenjagd.html",
@@ -705,6 +742,7 @@
   "category": "Multiplayer",
   "path": "games/zu-viert/kadaverkante.html",
   "info": "Vier Banden auf einem Dach, und die Zombies klettern hoch. Plan deine Befehle und schubs alle über die Kante.",
+  "cover": "games/zu-viert/kadaverkante.png",
   "mp": true,
   "online": {
    "4": "games/zu-viert/kadaverkante.html"
@@ -739,6 +777,7 @@
   "category": "Multiplayer",
   "path": "games/gegen-den-Bot/kaminkehrer.html",
   "info": "Kletter über die Dächer der Altstadt und mach mehr Schornsteine blitzsauber als dein Gegner.",
+  "cover": "games/zu-zweit/kaminkehrer.png",
   "online": {
    "2": "games/zu-zweit/kaminkehrer.html"
   },
@@ -765,28 +804,32 @@
   "title": "Kernschutz",
   "category": "Arcade",
   "path": "games/arcade/kernschutz.html",
-  "info": "Verteidige den Kern gegen Wellen von Drohnen. Er schießt von selbst, du zielst."
+  "info": "Verteidige den Kern gegen Wellen von Drohnen. Er schießt von selbst, du zielst.",
+  "cover": "games/arcade/kernschutz.png"
  },
  {
   "id": "arcade/kernschutz-2",
   "title": "Kernschutz 2",
   "category": "Arcade",
   "path": "games/arcade/kernschutz-2.html",
-  "info": "Der Kern hält 100 Treffer aus. Ziel gut, rüste auf und schau, wie weit du kommst."
+  "info": "Der Kern hält 100 Treffer aus. Ziel gut, rüste auf und schau, wie weit du kommst.",
+  "cover": "games/arcade/kernschutz-2.png"
  },
  {
   "id": "simulation/kometenkurier",
   "title": "Kometenkurier",
   "category": "Simulation",
   "path": "games/simulation/kometenkurier.html",
-  "info": "Pakete, Planeten, Schwerkraft. Bring die Lieferung mit wenig Sprit durchs All."
+  "info": "Pakete, Planeten, Schwerkraft. Bring die Lieferung mit wenig Sprit durchs All.",
+  "cover": "games/simulation/kometenkurier.png"
  },
  {
   "id": "strategie/kronenfeste",
   "title": "Kronenfeste",
   "category": "Strategie",
   "path": "games/strategie/kronenfeste.html",
-  "info": "Bau deine Festung aus und erobere Burg für Burg das ganze Reich."
+  "info": "Bau deine Festung aus und erobere Burg für Burg das ganze Reich.",
+  "cover": "games/strategie/kronenfeste.png"
  },
  {
   "id": "zu-zweit/laternenfest",
@@ -794,6 +837,7 @@
   "category": "Multiplayer",
   "path": "games/gegen-den-Bot/laternenfest.html",
   "info": "Heute ist Dorffest! Häng Laternen an die Pfähle und schaff die längste Lichterkette.",
+  "cover": "games/zu-zweit/laternenfest.png",
   "online": {
    "2": "games/zu-zweit/laternenfest.html"
   },
@@ -807,6 +851,7 @@
   "category": "Multiplayer",
   "path": "games/gegen-den-Bot/leuchtturmwacht.html",
   "info": "Zwei Leuchttürme, eine dunkle Bucht. Leite die Schiffe mit deinem Licht sicher zu dir.",
+  "cover": "games/zu-zweit/leuchtturmwacht.png",
   "online": {
    "2": "games/zu-zweit/leuchtturmwacht.html"
   },
@@ -834,6 +879,7 @@
   "category": "Multiplayer",
   "path": "games/zu-dritt/lianenflug.html",
   "info": "Schwing dich 30 Sekunden von Liane zu Liane. Jeder Meter und jede Banane zählt.",
+  "cover": "games/zu-dritt/lianenflug.png",
   "mp": true,
   "online": {
    "3": "games/zu-dritt/lianenflug.html"
@@ -858,21 +904,24 @@
   "title": "Lichtgärtner",
   "category": "Abenteuer",
   "path": "games/abenteuer/lichtgaertner.html",
-  "info": "Bring das Licht zurück in den Wald. Sammle goldene Lichtsamen, pflanz sie ins Beet und öffne das Tor."
+  "info": "Bring das Licht zurück in den Wald. Sammle goldene Lichtsamen, pflanz sie ins Beet und öffne das Tor.",
+  "cover": "games/abenteuer/lichtgaertner.png"
  },
  {
   "id": "geschick/manegenwurf",
   "title": "Manegenwurf",
   "category": "Geschick",
   "path": "games/geschick/manegenwurf.html",
-  "info": "Der Zirkus hat zu, aber die Glocken hängen noch. Wirf Bälle über Trampoline und Kisten und läute sie alle."
+  "info": "Der Zirkus hat zu, aber die Glocken hängen noch. Wirf Bälle über Trampoline und Kisten und läute sie alle.",
+  "cover": "games/geschick/manegenwurf.png"
  },
  {
   "id": "puzzle/memory",
   "title": "Memory",
   "category": "Puzzle",
   "path": "games/puzzle/memory.html",
-  "info": "Deck Karten auf und finde alle Paare in so wenigen Zügen wie möglich."
+  "info": "Deck Karten auf und finde alle Paare in so wenigen Zügen wie möglich.",
+  "cover": "games/puzzle/memory.png"
  },
  {
   "id": "arcade/midnight-line-2",
@@ -880,6 +929,7 @@
   "category": "Arcade",
   "path": "games/arcade/midnight-line-2.html",
   "info": "Die Fahrt geht weiter. Nachts an verfluchten Stationen ist nichts mehr normal.",
+  "cover": "games/arcade/midnight-line-2.png",
   "keys": true
  },
  {
@@ -888,6 +938,7 @@
   "category": "Arcade",
   "path": "games/arcade/midnight-line-1.html",
   "info": "Der Auftakt zu Midnight Line: Du bist nachts in einer U-Bahn unterwegs, in der etwas nicht stimmt.",
+  "cover": "games/arcade/midnight-line-1.png",
   "keys": true
  },
  {
@@ -896,6 +947,7 @@
   "category": "Arcade",
   "path": "games/arcade/mirror.html",
   "info": "Ein Knopf, zwei Seiten: Teleportier dich an die gespiegelte Stelle, bevor dich etwas trifft.",
+  "cover": "games/arcade/mirror.png",
   "size": [
    420,
    560
@@ -907,6 +959,7 @@
   "category": "Multiplayer",
   "path": "games/gegen-den-Bot/moosmarsch.html",
   "info": "Zwei Völkchen, ein Farnwald voller Tau. Schick deine Wichte los und lenk sie klüger als dein Gegner.",
+  "cover": "games/zu-zweit/moosmarsch.png",
   "mp": true,
   "online": {
    "2": "games/zu-zweit/moosmarsch.html"
@@ -947,6 +1000,7 @@
   "category": "Geschick",
   "path": "games/geschick/murmelwerk.html",
   "info": "Roll, spring und sammle dich mit deiner Murmel durch fünf Welten.",
+  "cover": "games/geschick/murmelwerk.png",
   "size": [
    360,
    540
@@ -957,7 +1011,8 @@
   "title": "NACHTLANDUNG",
   "category": "Horror",
   "path": "games/horror/nachtlandung.html",
-  "info": "Nachtschicht auf einem einsamen Flugplatz im Wald. Prüf die Papiere, denn nicht jeder Gast ist, wer er sagt."
+  "info": "Nachtschicht auf einem einsamen Flugplatz im Wald. Prüf die Papiere, denn nicht jeder Gast ist, wer er sagt.",
+  "cover": "games/horror/nachtlandung.png"
  },
  {
   "id": "zu-zweit/nachtzug-13",
@@ -965,6 +1020,7 @@
   "category": "Multiplayer",
   "path": "games/gegen-den-Bot/nachtzug-13.html",
   "info": "Ein Abteil, ein Revolver, ein Fremder mit Porzellangesicht. Wer verliert zuerst die Nerven?",
+  "cover": "games/zu-zweit/nachtzug-13.png",
   "online": {
    "2": "games/zu-zweit/nachtzug-13.html"
   },
@@ -1018,6 +1074,7 @@
   "category": "Puzzle",
   "path": "games/puzzle/nature-puzzle.html",
   "info": "Tausch die Puzzleteile, bis das Tierbild wieder stimmt.",
+  "cover": "games/puzzle/nature-puzzle.png",
   "size": [
    600,
    600
@@ -1028,7 +1085,8 @@
   "title": "Nebelwächter",
   "category": "Strategie",
   "path": "games/strategie/nebelwaechter.html",
-  "info": "Bunte Nebelgeister ziehen auf. Bau Türme aus Licht und beschütz deinen Leuchtturm."
+  "info": "Bunte Nebelgeister ziehen auf. Bau Türme aus Licht und beschütz deinen Leuchtturm.",
+  "cover": "games/strategie/nebelwaechter.png"
  },
  {
   "id": "zu-viert/nussflitzer",
@@ -1036,6 +1094,7 @@
   "category": "Multiplayer",
   "path": "games/zu-viert/nussflitzer.html",
   "info": "Flitz als Eichhörnchen durch den Herbstwald und sammle den größten Wintervorrat.",
+  "cover": "games/zu-viert/nussflitzer.png",
   "mp": true,
   "online": {
    "4": "games/zu-viert/nussflitzer.html"
@@ -1060,7 +1119,8 @@
   "title": "Ofenmaus",
   "category": "Geschick",
   "path": "games/geschick/ofenmaus.html",
-  "info": "Du bist die Maus in der Backstube. Hol Teig, back ihn fertig und bedien die Kunden, bevor die drei Minuten um sind."
+  "info": "Du bist die Maus in der Backstube. Hol Teig, back ihn fertig und bedien die Kunden, bevor die drei Minuten um sind.",
+  "cover": "games/geschick/ofenmaus.png"
  },
  {
   "id": "arcade/orbit",
@@ -1068,6 +1128,7 @@
   "category": "Arcade",
   "path": "games/arcade/orbit.html",
   "info": "Steuere die Erde und weich den Kometen aus. Mit der Zeitlupe kommst du durch enge Lücken.",
+  "cover": "games/arcade/orbit.png",
   "size": [
    400,
    560
@@ -1079,6 +1140,7 @@
   "category": "Simulation",
   "path": "games/simulation/patience-garden.html",
   "info": "Pflanz Samen, warte in Ruhe und ernte. Zwanzig Bäume warten auf deinen Garten.",
+  "cover": "games/simulation/patience-garden.png",
   "size": [
    400,
    560
@@ -1090,6 +1152,7 @@
   "category": "Multiplayer",
   "path": "games/zu-dritt/perlenspiegel.html",
   "info": "Bring Perlen durch eine gespiegelte Unterwasserstadt in deine Kuppel, ohne dass sie dir jemand klaut.",
+  "cover": "games/zu-dritt/perlenspiegel.png",
   "mp": true,
   "online": {
    "3": "games/zu-dritt/perlenspiegel.html"
@@ -1101,6 +1164,7 @@
   "category": "Multiplayer",
   "path": "games/gegen-den-Bot/pilzpost.html",
   "info": "Zwei Briefträger im Pilzwald. Hol Briefe am Postpilz und stell als Erster fünf Stück zu.",
+  "cover": "games/zu-zweit/pilzpost.png",
   "online": {
    "2": "games/zu-zweit/pilzpost.html"
   },
@@ -1127,7 +1191,8 @@
   "title": "Plätzchenwirbel",
   "category": "Geschick",
   "path": "games/geschick/plaetzchenwirbel.html",
-  "info": "Ausstechen, backen, verzieren: Mach bis Feierabend so viele Plätzchen fertig, wie du kannst."
+  "info": "Ausstechen, backen, verzieren: Mach bis Feierabend so viele Plätzchen fertig, wie du kannst.",
+  "cover": "games/geschick/plaetzchenwirbel.png"
  },
  {
   "id": "zu-zweit/polarmix",
@@ -1135,6 +1200,7 @@
   "category": "Multiplayer",
   "path": "games/gegen-den-Bot/polarmix.html",
   "info": "Schieb bunte Kisten übers Eis in deine Luken. Gemischte Farben bringen mehr Punkte, wer zuerst acht hat, gewinnt.",
+  "cover": "games/zu-zweit/polarmix.png",
   "online": {
    "2": "games/zu-zweit/polarmix.html"
   },
@@ -1172,6 +1238,7 @@
   "category": "Multiplayer",
   "path": "games/zu-zweit/porzellanmaske.html",
   "info": "Über dem Brett hängen Puppen an morschen Fäden. Lass sie auf die Figuren deines Gegners fallen.",
+  "cover": "games/zu-zweit/porzellanmaske.png",
   "mp": true,
   "online": {
    "2": "games/zu-zweit/porzellanmaske.html"
@@ -1195,7 +1262,8 @@
   "title": "Quakflut",
   "category": "Arcade",
   "path": "games/arcade/quakflut.html",
-  "info": "Hüpf, schnapp und schwimm! Als Frosch fängst du Fliegen, bevor die Sonne untergeht und die Flut kommt."
+  "info": "Hüpf, schnapp und schwimm! Als Frosch fängst du Fliegen, bevor die Sonne untergeht und die Flut kommt.",
+  "cover": "games/arcade/quakflut.png"
  },
  {
   "id": "arcade/quarry",
@@ -1203,6 +1271,7 @@
   "category": "Arcade",
   "path": "games/arcade/quarry.html",
   "info": "Steine zerlegen mit Ball und Schläger, Level für Level. Drei Leben hast du.",
+  "cover": "games/arcade/quarry.png",
   "size": [
    500,
    540
@@ -1214,21 +1283,24 @@
   "title": "Ride the Bus",
   "category": "Karten",
   "path": "games/karten/ride-the-bus.html",
-  "info": "Das Kartenspiel in vier Runden. Setz dein Spielgeld, rate die nächste Karte und steig rechtzeitig aus."
+  "info": "Das Kartenspiel in vier Runden. Setz dein Spielgeld, rate die nächste Karte und steig rechtzeitig aus.",
+  "cover": "games/karten/ride-the-bus.png"
  },
  {
   "id": "abenteuer/riffretter",
   "title": "Riffretter",
   "category": "Abenteuer",
   "path": "games/abenteuer/riffretter.html",
-  "info": "Tauch durchs Riff, räum es auf und nutz dein Sonar, bevor der Akku leer ist."
+  "info": "Tauch durchs Riff, räum es auf und nutz dein Sonar, bevor der Akku leer ist.",
+  "cover": "games/abenteuer/riffretter.png"
  },
  {
   "id": "rennen/rodelstern",
   "title": "Rodelstern",
   "category": "Rennen",
   "path": "games/rennen/rodelstern.html",
-  "info": "Saus mit dem Schlitten ins Tal, mach Tricks in der Luft und sammle Sterne."
+  "info": "Saus mit dem Schlitten ins Tal, mach Tricks in der Luft und sammle Sterne.",
+  "cover": "games/rennen/rodelstern.png"
  },
  {
   "id": "zu-dritt/sandschlund",
@@ -1236,6 +1308,7 @@
   "category": "Multiplayer",
   "path": "games/zu-dritt/sandschlund.html",
   "info": "Drei Käfer-Clans holen Sonnensteine, und in der Mitte wartet der hungrige Sandschlund.",
+  "cover": "games/zu-dritt/sandschlund.png",
   "mp": true,
   "online": {
    "3": "games/zu-dritt/sandschlund.html"
@@ -1261,6 +1334,7 @@
   "category": "Multiplayer",
   "path": "games/gegen-den-Bot/schach3d.html",
   "info": "Das klassische Schach auf einem 3D-Brett, mit Anleitung und einstellbarer Computer-Stärke.",
+  "cover": "games/zu-zweit/schach3d.png",
   "online": {
    "2": "games/zu-zweit/schach3d.html"
   },
@@ -1287,7 +1361,8 @@
   "title": "Schienenbaron",
   "category": "Simulation",
   "path": "games/simulation/schienenbaron.html",
-  "info": "Leg Schienen, kauf Loks und bring Waren und Fahrgäste über die Inseln, bis dir alles gehört."
+  "info": "Leg Schienen, kauf Loks und bring Waren und Fahrgäste über die Inseln, bis dir alles gehört.",
+  "cover": "games/simulation/schienenbaron.png"
  },
  {
   "id": "zu-viert/schneewalze",
@@ -1295,6 +1370,7 @@
   "category": "Multiplayer",
   "path": "games/zu-viert/schneewalze.html",
   "info": "Roll deinen Schneeball 25 Sekunden den Hang runter und mach ihn so groß wie möglich.",
+  "cover": "games/zu-viert/schneewalze.png",
   "mp": true,
   "online": {
    "4": "games/zu-viert/schneewalze.html"
@@ -1320,6 +1396,7 @@
   "category": "Multiplayer",
   "path": "games/gegen-den-Bot/schollensprung.html",
   "info": "Spring mit deinem Pinguin und lass danach eine Eisscholle versinken. Wer nicht mehr springen kann, verliert.",
+  "cover": "games/zu-zweit/schollensprung.png",
   "mp": true,
   "online": {
    "2": "games/zu-zweit/schollensprung.html"
@@ -1333,7 +1410,8 @@
   "title": "Schrottgarten",
   "category": "Puzzle",
   "path": "games/puzzle/schrottgarten.html",
-  "info": "Robo Rosti macht aus dem Schrottplatz einen Garten. Schieb jedes Schrottteil auf ein Beet."
+  "info": "Robo Rosti macht aus dem Schrottplatz einen Garten. Schieb jedes Schrottteil auf ein Beet.",
+  "cover": "games/puzzle/schrottgarten.png"
  },
  {
   "id": "arcade/shiny-diamond",
@@ -1341,6 +1419,7 @@
   "category": "Arcade",
   "path": "games/arcade/shiny-diamond.html",
   "info": "Dreh mit einem Tipp die Schwerkraft um und halte gedrückt, um zu schweben.",
+  "cover": "games/arcade/shiny-diamond.png",
   "size": [
    440,
    600
@@ -1351,7 +1430,8 @@
   "title": "Shopping Drifters",
   "category": "Rennen",
   "path": "games/rennen/shopping-drifters.html",
-  "info": "Einkaufswagen mit Motor, keine Regeln. Drifte durch den Supermarkt und arbeite die Einkaufsliste ab."
+  "info": "Einkaufswagen mit Motor, keine Regeln. Drifte durch den Supermarkt und arbeite die Einkaufsliste ab.",
+  "cover": "games/rennen/shopping-drifters.png"
  },
  {
   "id": "puzzle/signal",
@@ -1359,6 +1439,7 @@
   "category": "Puzzle",
   "path": "games/puzzle/signal.html",
   "info": "Du sitzt an Station 7 und empfängst Morsezeichen. Entziffere das Wort, bevor die Zeit abläuft.",
+  "cover": "games/puzzle/signal.png",
   "size": [
    500,
    600
@@ -1370,6 +1451,7 @@
   "category": "Gegen den Bot",
   "path": "games/zu-viert/skizzo.html",
   "info": "Einer malt, die anderen raten. Aber Vorsicht, die Tinte ist begrenzt.",
+  "cover": "games/zu-viert/skizzo.png",
   "mp": true
  },
  {
@@ -1378,6 +1460,7 @@
   "category": "Geschick",
   "path": "games/geschick/smithy.html",
   "info": "Triff mit dem Hammer genau die glühende Zone. Je besser der Schlag, desto länger deine Combo.",
+  "cover": "games/geschick/smithy.png",
   "size": [
    580,
    600
@@ -1389,7 +1472,8 @@
   "title": "Snake",
   "category": "Arcade",
   "path": "games/arcade/snake.html",
-  "info": "Der Klassiker: Wisch deine Schlange zum Futter und fahr nicht gegen die Wand."
+  "info": "Der Klassiker: Wisch deine Schlange zum Futter und fahr nicht gegen die Wand.",
+  "cover": "games/arcade/snake.png"
  },
  {
   "id": "arcade/sonar",
@@ -1397,6 +1481,7 @@
   "category": "Arcade",
   "path": "games/arcade/sonar.html",
   "info": "Steuer dein U-Boot blind durch die Tiefe. Nur dein Sonar zeigt dir kurz, wo die Wände sind.",
+  "cover": "games/arcade/sonar.png",
   "keys": true
  },
  {
@@ -1404,7 +1489,8 @@
   "title": "Sporenstube",
   "category": "Simulation",
   "path": "games/simulation/sporenstube.html",
-  "info": "Koch Suppen für die Waldgäste. Im Teich liegt eine gespiegelte zweite Stube mit eigenen Zutaten und Gästen."
+  "info": "Koch Suppen für die Waldgäste. Im Teich liegt eine gespiegelte zweite Stube mit eigenen Zutaten und Gästen.",
+  "cover": "games/simulation/sporenstube.png"
  },
  {
   "id": "arcade/stack",
@@ -1412,6 +1498,7 @@
   "category": "Arcade",
   "path": "games/arcade/stack.html",
   "info": "Leg Block auf Block, so genau du kannst. Wer daneben liegt, hat bald keinen Platz mehr.",
+  "cover": "games/arcade/stack.png",
   "size": [
    420,
    690
@@ -1423,6 +1510,7 @@
   "category": "Puzzle",
   "path": "games/puzzle/static.html",
   "info": "Geister wandern durch die Funkfrequenzen. Dreh am Regler und fang in 90 Sekunden so viele wie möglich.",
+  "cover": "games/puzzle/static.png",
   "size": [
    620,
    560
@@ -1435,6 +1523,7 @@
   "category": "Multiplayer",
   "path": "games/zu-dritt/strudelstadt.html",
   "info": "Krabbe, Qualle und Seepferdchen auf Perlenjagd. Jeder Zug besteht aus Bewegen und Bauen.",
+  "cover": "games/zu-dritt/strudelstadt.png",
   "mp": true,
   "online": {
    "3": "games/zu-dritt/strudelstadt.html"
@@ -1459,14 +1548,16 @@
   "title": "Sturmsegler",
   "category": "Arcade",
   "path": "games/arcade/sturmsegler.html",
-  "info": "Segle durch Wolkenwelten, sammle Kristalle und weich Möwen, Felsen und Gewittern aus. Am Ende wartet der Sturm."
+  "info": "Segle durch Wolkenwelten, sammle Kristalle und weich Möwen, Felsen und Gewittern aus. Am Ende wartet der Sturm.",
+  "cover": "games/arcade/sturmsegler.png"
  },
  {
   "id": "rennen/taxinight",
   "title": "TaxiNight",
   "category": "Rennen",
   "path": "games/rennen/taxinight.html",
-  "info": "Nachtschicht in Eichenau. Bring deine Fahrgäste ans Ziel und finde heraus, wer von ihnen kein Mensch ist."
+  "info": "Nachtschicht in Eichenau. Bring deine Fahrgäste ans Ziel und finde heraus, wer von ihnen kein Mensch ist.",
+  "cover": "games/rennen/taxinight.png"
  },
  {
   "id": "puzzle/thread",
@@ -1474,6 +1565,7 @@
   "category": "Puzzle",
   "path": "games/puzzle/thread.html",
   "info": "Führ den Faden mit ruhiger Hand durch die Nadeln und lass ihn nicht reißen.",
+  "cover": "games/puzzle/thread.png",
   "size": [
    420,
    560
@@ -1484,14 +1576,16 @@
   "title": "Tiefgrund",
   "category": "Abenteuer",
   "path": "games/abenteuer/tiefgrund.html",
-  "info": "Grab dich mit deinem Bohrer bis zum Herz der Tiefe. Tank und Panzer im Blick behalten und rechtzeitig zurück zur Basis."
+  "info": "Grab dich mit deinem Bohrer bis zum Herz der Tiefe. Tank und Panzer im Blick behalten und rechtzeitig zurück zur Basis.",
+  "cover": "games/abenteuer/tiefgrund.png"
  },
  {
   "id": "horror/tiefschicht",
   "title": "Tiefschicht",
   "category": "Horror",
   "path": "games/horror/tiefschicht.html",
-  "info": "Film in den U-Bahn-Schächten das Unheimliche und komm lebend wieder raus. Jedes Wesen hat seine eigenen Regeln."
+  "info": "Film in den U-Bahn-Schächten das Unheimliche und komm lebend wieder raus. Jedes Wesen hat seine eigenen Regeln.",
+  "cover": "games/horror/tiefschicht.png"
  },
  {
   "id": "puzzle/trainswitch",
@@ -1499,6 +1593,7 @@
   "category": "Puzzle",
   "path": "games/puzzle/trainswitch.html",
   "info": "Stell die Weichen, damit jeder Zug auf dem richtigen Gleis landet.",
+  "cover": "games/puzzle/trainswitch.png",
   "size": [
    600,
    620
@@ -1509,7 +1604,8 @@
   "title": "Vice Legacy – Solara Island",
   "category": "Action",
   "path": "games/action/vice-legacy/index.html",
-  "info": "Erlebe die Geschichte von Kai und Elena auf Solara Island, einer offenen Insel mit Autos, Flugzeugen und Fahndungssternen."
+  "info": "Erlebe die Geschichte von Kai und Elena auf Solara Island, einer offenen Insel mit Autos, Flugzeugen und Fahndungssternen.",
+  "cover": "games/action/vice-legacy/cover.png"
  },
  {
   "id": "arcade/void",
@@ -1517,6 +1613,7 @@
   "category": "Arcade",
   "path": "games/arcade/void.html",
   "info": "Kurv mit deinem Schiff durchs Nichts und schieß dich frei, bevor dich der Void verschluckt.",
+  "cover": "games/arcade/void.png",
   "keys": true
  },
  {
@@ -1525,6 +1622,7 @@
   "category": "Puzzle",
   "path": "games/puzzle/volt.html",
   "info": "Dreh die Leitungen, bis der Strom vom Generator zur Glühbirne fließt.",
+  "cover": "games/puzzle/volt.png",
   "size": [
    420,
    560
@@ -1535,7 +1633,8 @@
   "title": "Wabenpuck",
   "category": "Geschick",
   "path": "games/geschick/wabenpuck.html",
-  "info": "Schnipp den Honig-Puck über die Waben und lass ihn langsam im Honigtopf landen."
+  "info": "Schnipp den Honig-Puck über die Waben und lass ihn langsam im Honigtopf landen.",
+  "cover": "games/geschick/wabenpuck.png"
  },
  {
   "id": "zu-zweit/werbinich",
@@ -1543,6 +1642,7 @@
   "category": "Multiplayer",
   "path": "games/gegen-den-Bot/werbinich.html",
   "info": "Stell Ja-Nein-Fragen und klapp Monster um, bis nur noch eins übrig ist. Wer zuerst richtig rät, gewinnt.",
+  "cover": "games/zu-zweit/werbinich.png",
   "online": {
    "2": "games/zu-zweit/werbinich.html"
   },
@@ -1555,35 +1655,40 @@
   "title": "Wichtelglas",
   "category": "Puzzle",
   "path": "games/puzzle/wichtelglas.html",
-  "info": "Kipp die Schneekugel, damit Pim zu den Geschenken rutscht. Sechs Gläser, vier Minuten."
+  "info": "Kipp die Schneekugel, damit Pim zu den Geschenken rutscht. Sechs Gläser, vier Minuten.",
+  "cover": "games/puzzle/wichtelglas.png"
  },
  {
   "id": "simulation/wolkeninsel",
   "title": "Wolkeninsel",
   "category": "Simulation",
   "path": "games/simulation/wolkeninsel.html",
-  "info": "Bau dir ein Inselreich über den Wolken, in dem sich die Wolkenwesen wohlfühlen."
+  "info": "Bau dir ein Inselreich über den Wolken, in dem sich die Wolkenwesen wohlfühlen.",
+  "cover": "games/simulation/wolkeninsel.png"
  },
  {
   "id": "abenteuer/wolkenwerft",
   "title": "Wolkenwerft",
   "category": "Abenteuer",
   "path": "games/abenteuer/wolkenwerft.html",
-  "info": "Bau dein eigenes Luftschiff und erobere den Himmel. Flieg durch Ringe, liefere Pakete aus und rüste in der Werft auf."
+  "info": "Bau dein eigenes Luftschiff und erobere den Himmel. Flieg durch Ringe, liefere Pakete aus und rüste in der Werft auf.",
+  "cover": "games/abenteuer/wolkenwerft.png"
  },
  {
   "id": "strategie/world-conquerer",
   "title": "World Conquerer",
   "category": "Strategie",
   "path": "games/strategie/world-conquerer.html",
-  "info": "Setz deine Flagge auf die echte Weltkarte und erobere sie Pixel für Pixel. Mit Bündnissen und Verrat."
+  "info": "Setz deine Flagge auf die echte Weltkarte und erobere sie Pixel für Pixel. Mit Bündnissen und Verrat.",
+  "cover": "games/strategie/world-conquerer.png"
  },
  {
   "id": "puzzle/wortballon",
   "title": "Wortballon",
   "category": "Puzzle",
   "path": "games/puzzle/wortballon.html",
-  "info": "Rate das Wort und halte deinen Ballon in der Luft. Jeder falsche Buchstabe lässt ihn sinken."
+  "info": "Rate das Wort und halte deinen Ballon in der Luft. Jeder falsche Buchstabe lässt ihn sinken.",
+  "cover": "games/puzzle/wortballon.png"
  },
  {
   "id": "zu-dritt/wuergranke",
@@ -1591,6 +1696,7 @@
   "category": "Multiplayer",
   "path": "games/zu-dritt/wuergranke.html",
   "info": "Ein verlassenes Gewächshaus, und aus der Erde kriecht die Brut. Lass deine Ranken mehr davon fressen als die anderen.",
+  "cover": "games/zu-dritt/wuergranke.png",
   "mp": true,
   "online": {
    "3": "games/zu-dritt/wuergranke.html"
@@ -1625,6 +1731,7 @@
   "category": "Multiplayer",
   "path": "games/gegen-den-Bot/zahnwerk.html",
   "info": "Zwei Uhrmacher, ein Räderwerk. Setz deine Zahnräder und bau dein Muster vor dem anderen.",
+  "cover": "games/zu-zweit/zahnwerk.png",
   "mp": true,
   "online": {
    "2": "games/zu-zweit/zahnwerk.html"
@@ -1638,6 +1745,7 @@
   "title": "Zimmerpirsch",
   "category": "Puzzle",
   "path": "games/puzzle/zimmerpirsch.html",
-  "info": "Nachts im Kinderzimmer schleicht Chamäleon Tupf an Aufzieh-Wächtern vorbei. Nimm die Farbe des Teppichs an."
+  "info": "Nachts im Kinderzimmer schleicht Chamäleon Tupf an Aufzieh-Wächtern vorbei. Nimm die Farbe des Teppichs an.",
+  "cover": "games/puzzle/zimmerpirsch.png"
  }
 ]
