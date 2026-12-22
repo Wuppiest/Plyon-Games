@@ -56,7 +56,7 @@ wabenpuck: Schnipp den Honig-Puck über die Waben und lass ihn langsam im Honigt
 blutbasar: Auf dem Monstermarkt geht ein Mörder um. Such Spuren, befrag die Händler und klag den Richtigen an.
 flimmerflure: Gelbe Flure ohne Ende, und etwas ist mit dir hier drin. Sammle die Lichtsplitter und versteck dich im Dunkeln.
 hollow-toll: Angekettet vor einer Spielmaschine, während die Decke sinkt. Zieh den Hebel und bezahl deine Schuld.
-nachtlandung: Nachtschicht auf einem einsamen Flugplatz im Wald. Prüf die Papiere, denn nicht jeder Gast ist, wer er sagt.
+nachtlandung: Übernimm einen einsamen Flugplatz im Wald: Gäste prüfen, Zimmer vermieten, Flugzeuge betanken. Doch nicht jeder Gast ist, wer er sagt.
 tiefschicht: Film in den U-Bahn-Schächten das Unheimliche und komm lebend wieder raus. Jedes Wesen hat seine eigenen Regeln.
 ride-the-bus: Das Kartenspiel in vier Runden. Setz dein Spielgeld, rate die nächste Karte und steig rechtzeitig aus.
 cipher: Knack Geheimschriften gegen die Zeit: rückwärts, verschoben, durcheinander. Alle fünf Wörter kommt eine neue dazu.
@@ -106,3 +106,4 @@ skizzo: Einer malt, die anderen raten. Aber Vorsicht, die Tinte ist begrenzt.
 eisenbrut: Brüte eiserne Monster aus und lass sie durch die Rostwüste zur gegnerischen Brutmutter marschieren.
 porzellanmaske: Über dem Brett hängen Puppen an morschen Fäden. Lass sie auf die Figuren deines Gegners fallen.
 blackjack: Komm näher an 21 als die Bank. Setz dein Spielgeld, verdopple, teile und hoffe auf den Blackjack.
+shovel-sand: Schaufel eine ganze Wüste in den Geysir. Du fängst mit einem Teelöffel an und kaufst dich bis zum Tornado hoch.

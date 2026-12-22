@@ -3,6 +3,7 @@
 Statische Seite ohne Framework und ohne Abhängigkeiten.
 
 - **Neues Spiel:** Datei unverändert nach `games/<kategorie>/<name>.html` legen (mit eigenen Dateien: `games/<kategorie>/<name>/index.html`). Mehr ist nicht nötig. Spieldateien nicht komplett lesen, `index.html` und `assets/` nicht anfassen.
+- Spiel aus einem eigenen Repo aktualisieren: Unsere Fassungen haben Änderungen (Touch, Icons, Speicher), also nicht überschreiben, sondern `git merge-file` mit der zuletzt übernommenen Fassung als Basis, dann `node tools/icons.mjs && node tools/speicher.mjs`. Stand: `horror/nachtlandung` aus `Horror-Airport` `ce9e650`, `simulation/shovel-sand` aus `Shovel-Sand` `ccaa4fe` (dort heißt die Klasse `touch` bei uns `finger`, weil `assets/touch.js` sie selbst benutzt).
 - Beschreibung in der Spielebox: eine Zeile `<name>: Text` in `games/infos.txt` (oder `<meta name="plyon:info" content="…">` im Spiel). Bei neuen Spielen eine kurze ergänzen.
 - `games.json` wird von `tools/build.mjs` erzeugt und beim Veröffentlichen immer neu gebaut. Nach neuen Spielen lokal bauen und mit einchecken.
 - Cover: Bild aus dem Spiel als `<name>.png` neben die Datei (Spielordner: `cover.png`), 116 × 112 px, rund 28 Farben, Motiv in der Mitte (auf Karte und Automat fallen oben und unten je 14 % weg), ohne Menü davor. Fehlt es, malt `assets/cover.js` ein Muster.

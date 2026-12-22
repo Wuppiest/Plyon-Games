@@ -1245,7 +1245,7 @@
   "title": "NACHTLANDUNG",
   "category": "Horror",
   "path": "games/horror/nachtlandung.html",
-  "info": "Nachtschicht auf einem einsamen Flugplatz im Wald. Prüf die Papiere, denn nicht jeder Gast ist, wer er sagt.",
+  "info": "Übernimm einen einsamen Flugplatz im Wald: Gäste prüfen, Zimmer vermieten, Flugzeuge betanken. Doch nicht jeder Gast ist, wer er sagt.",
   "cover": "games/horror/nachtlandung.png"
  },
  {
@@ -1780,6 +1780,14 @@
   "path": "games/rennen/shopping-drifters.html",
   "info": "Einkaufswagen mit Motor, keine Regeln. Drifte durch den Supermarkt und arbeite die Einkaufsliste ab.",
   "cover": "games/rennen/shopping-drifters.png"
+ },
+ {
+  "id": "simulation/shovel-sand",
+  "title": "Shovel Sand",
+  "category": "Simulation",
+  "path": "games/simulation/shovel-sand.html",
+  "info": "Schaufel eine ganze Wüste in den Geysir. Du fängst mit einem Teelöffel an und kaufst dich bis zum Tornado hoch.",
+  "cover": "games/simulation/shovel-sand.png"
  },
  {
   "id": "puzzle/signal",

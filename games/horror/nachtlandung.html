@@ -49,6 +49,9 @@ button{font-family:inherit;cursor:pointer}
 #stamina i{display:block;height:100%;background:#c8c0a0;width:100%}
 #pauseBtn{position:absolute;right:12px;top:10px;pointer-events:auto;font-size:26px;background:var(--bg);border:1px solid #555;color:#ddd;width:44px;height:40px}
 #carHud{position:absolute;right:20px;bottom:20px;font-size:28px;text-align:right}
+#fuelHud{position:absolute;right:20px;bottom:110px;font-size:26px;line-height:1.15;text-align:right;background:#0c120c;border:2px solid #3a4a38;color:#9fe08a;padding:8px 14px;min-width:150px}
+#fuelHud b{font-size:34px;color:#c8ffb0}
+#fuelHud small{color:#7aa070;font-size:22px}
 #subtitle{position:absolute;left:50%;bottom:120px;transform:translateX(-50%);font-size:24px;background:rgba(0,0,0,.6);padding:3px 12px;max-width:80vw;text-align:center}
 /* ---------- dialog ---------- */
 #dialog{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);width:min(880px,92vw);z-index:30;background:rgba(6,6,8,.9);border:2px solid #4a4538;box-shadow:0 0 0 4px #000,0 8px 30px #000;padding:14px 20px 18px;font-size:26px;min-height:120px;pointer-events:auto}
@@ -140,8 +143,8 @@ input[type=range]{width:220px;accent-color:#c2362f}
 @keyframes flick{0%,100%{opacity:1}50%{opacity:.93}52%{opacity:1}}
 #desktop{position:absolute;inset:0;background:#2a6b6b;filter:contrast(1.05) saturate(.9)}
 #boot{position:absolute;inset:0;background:#000;color:#bbb;font-size:22px;padding:20px;white-space:pre-wrap;z-index:40}
-.icons{position:absolute;left:10px;top:10px;display:flex;flex-direction:column;gap:14px}
-.icon{width:96px;text-align:center;color:#fff;font-size:18px;cursor:pointer;padding:4px}
+.icons{position:absolute;left:10px;top:6px;bottom:44px;display:flex;flex-direction:column;justify-content:space-between}
+.icon{width:96px;text-align:center;color:#fff;font-size:16px;line-height:1;cursor:pointer;padding:1px}
 .icon .g{font-size:38px;line-height:1;filter:drop-shadow(2px 2px 0 #000)}
 .icon:hover span{background:#000080}
 .taskbar{position:absolute;left:0;right:0;bottom:0;height:36px;background:#c0c0c0;border-top:2px solid #fff;display:flex;align-items:center;gap:6px;padding:0 4px;color:#000;font-size:20px;z-index:30}
@@ -177,10 +180,13 @@ input[type=range]{width:220px;accent-color:#c2362f}
 @media (max-width:820px){#hudTL{font-size:18px}#objective{top:104px;max-width:260px;font-size:17px}.slot{width:52px;height:52px}#docs{max-width:60vw}.doc{width:250px}}
 /* ---------- Touch: Stick und Knöpfe aus assets/touch.js ---------- */
 .touch-an .slot{pointer-events:auto}.touch-an .slot .k,.touch-an #prompt:not(.lock){display:none}
-.touch-an #hotbar{bottom:max(14px,env(safe-area-inset-bottom))}.touch-an #carHud{right:14px;bottom:auto;top:60px}
+.touch-an #hotbar{bottom:max(14px,env(safe-area-inset-bottom))}.touch-an #carHud,.touch-an #fuelHud{right:14px;bottom:auto;top:60px}
 body .touch button{font-family:inherit;font-size:21px;color:var(--ui);background:var(--bg);border:2px solid #6a634f;box-shadow:none}
 body .touch button.gross{font-size:25px;font-weight:bold;color:#1a1408;background:var(--yel);border-color:#fff3c0;box-shadow:none}
 body .touch-stick i{background:rgba(8,8,10,.45);box-shadow:inset 0 0 0 2px #6a634f}body .touch-stick b{background:rgba(232,226,207,.75);box-shadow:none}
+/* PC im Spiel: im Querformat am Handy fast bildfüllend, damit alle Programme zu sehen sind */
+@media (max-height:500px){#crt{padding:8px 10px 30px}.icons{left:4px;top:4px;bottom:32px;justify-content:flex-start;gap:2px;overflow:hidden}.icon{display:flex;align-items:center;gap:4px;text-align:left;font-size:14px;flex:0 1 34px;min-height:26px}.icon .g{font-size:24px}.taskbar{height:28px}#crt .brand,#crt .off,#crt .led{bottom:4px}}
+@media (max-width:620px){#crt{width:98vw;padding:12px 12px 46px}#crt .brand{bottom:12px;left:22px}#crt .off{bottom:9px;right:54px}#crt .led{bottom:18px;right:28px}.icons{left:2px;right:2px;top:5px;bottom:auto;flex-flow:row wrap;justify-content:flex-start;gap:4px 0}.icon{width:25%;font-size:14px}.icon .g{font-size:30px}}
 @media (orientation:portrait){.touch-an #hotbar{bottom:calc(228px + env(safe-area-inset-bottom))}.touch-an #stamina{bottom:calc(218px + env(safe-area-inset-bottom))}}
 </style>
 <script type="importmap">
@@ -202,6 +208,7 @@ body .touch-stick i{background:rgba(8,8,10,.45);box-shadow:inset 0 0 0 2px #6a63
   <div id="hotbar"></div>
   <div id="stamina"><i></i></div>
   <div id="carHud" class="hide"></div>
+  <div id="fuelHud" class="hide"></div>
   <div id="subtitle" class="hide"></div>
   <button id="pauseBtn">☰</button>
 </div>
@@ -308,7 +315,7 @@ const L = {
     pBat: 'Baseballschläger nehmen', pBroom: 'Besen nehmen', pBags: 'Müllsäcke nehmen', pGiveItem: 'Übergeben', pKnock: 'Klopfen', pPutBack: 'Zurücklegen',
     pCessna: 'Cessna ansehen', pShopClosed: 'Geschlossen (07–20 Uhr)', pTalk: 'Ansprechen',
     // items
-    it: { tp: 'Klopapier', drinks: 'Getränke', snacks: 'Snacks', sheets: 'Bettwäsche', soap: 'Seife', bags: 'Müllsäcke', crate: 'Kiste', key: 'Zimmerschlüssel', fullbag: 'Voller Müllsack', bag: 'Müllsack' },
+    it: { tp: 'Klopapier', drinks: 'Getränke', snacks: 'Snacks', sheets: 'Bettwäsche', soap: 'Seife', bags: 'Müllsäcke', crate: 'Kiste', key: 'Zimmerschlüssel', fullbag: 'Voller Müllsack', bag: 'Müllsack', nozzle: 'Zapfpistole' },
     // HUD / notes
     handsFull: 'Hände voll.', noBags: 'Keine Müllsäcke mehr im Lager!', bagFull: 'Müllsack ist voll – ab zum Container!', stored: 'Eingelagert', notHere: 'Gehört nicht hierhin.',
     cleaned: 'Sauber.', bedMade: 'Bett frisch bezogen.', needSheets: 'Du brauchst frische Bettwäsche (Lagerregal).', fridgeFull: 'Kühlschrank ist voll.',
@@ -344,7 +351,7 @@ const L = {
     rc: { great: ['Super Gastgeber!', 'Sauber, ruhig, perfekt.', 'Komme wieder!'], ok: ['Ganz okay.', 'Für den Preis in Ordnung.'], bad: ['Dreckig!', 'Nie wieder.', 'Unfreundlich und chaotisch.'],
       bed: 'Bett nicht bezogen.', dirt: 'Zimmer schmutzig.', tp: 'Kein Klopapier!', soap: 'Keine Seife.', fridge: 'Kühlschrank leer.', change: 'Falsches Wechselgeld.', wait: 'Ewig gewartet.', service: 'Zimmerservice kam nie.', blood: 'Da war… Blut?!', scare: 'Nachts seltsame Geräusche.' },
     // PC apps
-    app: { skyrest: 'SkyRest', shop: 'Waldmarkt Direkt', build: 'AeroBuild', bank: 'Lori-Fonds', notes: 'Papas Notizen', trash: 'Papierkorb' },
+    app: { skyrest: 'SkyRest', shop: 'Waldmarkt Direkt', build: 'AeroBuild', bank: 'Lori-Fonds', notes: 'Papas Notizen', fuel: 'AeroTank', cargo: 'LuftPost', trash: 'Papierkorb' },
     requests: 'Anfragen', today: 'Heute', current: 'Aktuell', room: 'Zimmer', reviews: 'Bewertungen', accept: 'Annehmen', decline: 'Ablehnen', noReq: 'Keine Anfragen. Morgen früh kommen neue.',
     roomBusy: 'Zimmer ist belegt.', accepted: 'Buchung angenommen', status: 'Zimmerstatus', ready: 'BEREIT', notReady: 'NICHT BEREIT', occupied: 'BELEGT', guest: 'Gast',
     order: 'Bestellen', cart: 'Warenkorb', empty: 'leer', pickupInfo: 'Abholung im Waldmarkt (Ort, Straße Richtung Süden). Geöffnet 07–20 Uhr.', pending: 'Abholbereit',
@@ -378,7 +385,7 @@ const L = {
     pCrate: 'Take crate', pStore: 'Store', pDump: 'Throw away trash bag', pPart: 'Put in trash bag', pTake: 'Take', pPickup: 'Collect order',
     pBat: 'Take baseball bat', pBroom: 'Take broom', pBags: 'Take trash bags', pGiveItem: 'Hand over', pKnock: 'Knock', pPutBack: 'Put back',
     pCessna: 'Look at the Cessna', pShopClosed: 'Closed (7am–8pm)', pTalk: 'Talk',
-    it: { tp: 'Toilet paper', drinks: 'Drinks', snacks: 'Snacks', sheets: 'Bed sheets', soap: 'Soap', bags: 'Trash bags', crate: 'Crate', key: 'Room key', fullbag: 'Full trash bag', bag: 'Trash bag' },
+    it: { tp: 'Toilet paper', drinks: 'Drinks', snacks: 'Snacks', sheets: 'Bed sheets', soap: 'Soap', bags: 'Trash bags', crate: 'Crate', key: 'Room key', fullbag: 'Full trash bag', bag: 'Trash bag', nozzle: 'Fuel nozzle' },
     handsFull: 'Hands full.', noBags: 'No trash bags left in storage!', bagFull: 'Bag is full – take it to the dumpster!', stored: 'Stored', notHere: 'Doesn\'t go here.',
     cleaned: 'Clean.', bedMade: 'Fresh sheets on.', needSheets: 'You need fresh bed sheets (storage shelf).', fridgeFull: 'Fridge is full.',
     tpFull: 'Holder is full.', soapFull: 'Soap is full.', cantSleep: 'Too early to sleep (from 9pm).', cantSleepFear: 'You can\'t sleep… something is wrong.',
@@ -408,7 +415,7 @@ const L = {
     takeKeyNow: 'Now take the key from the board and hand it over.',
     rc: { great: ['Great host!', 'Clean, quiet, perfect.', 'Will come back!'], ok: ['Alright.', 'Fine for the price.'], bad: ['Filthy!', 'Never again.', 'Rude and chaotic.'],
       bed: 'Bed not made.', dirt: 'Dirty room.', tp: 'No toilet paper!', soap: 'No soap.', fridge: 'Empty fridge.', change: 'Wrong change.', wait: 'Waited forever.', service: 'Room service never came.', blood: 'Was that… blood?!', scare: 'Strange noises at night.' },
-    app: { skyrest: 'SkyRest', shop: 'Waldmarkt Direct', build: 'AeroBuild', bank: 'Lori Fund', notes: 'Dad\'s Notes', trash: 'Recycle Bin' },
+    app: { skyrest: 'SkyRest', shop: 'Waldmarkt Direct', build: 'AeroBuild', bank: 'Lori Fund', notes: 'Dad\'s Notes', fuel: 'AeroTank', cargo: 'AirMail', trash: 'Recycle Bin' },
     requests: 'Requests', today: 'Today', current: 'Current', room: 'Room', reviews: 'Reviews', accept: 'Accept', decline: 'Decline', noReq: 'No requests. New ones arrive in the morning.',
     roomBusy: 'Room is occupied.', accepted: 'Booking accepted', status: 'Room status', ready: 'READY', notReady: 'NOT READY', occupied: 'OCCUPIED', guest: 'Guest',
     order: 'Order', cart: 'Cart', empty: 'empty', pickupInfo: 'Pick-up at Waldmarkt (town, road south). Open 7am–8pm.', pending: 'Ready for pick-up',
@@ -444,6 +451,14 @@ const CFG = Object.assign({ vol: 0.8, sens: 1, q: 1, inv: false }, JSON.parse(lo
 const saveCfg = () => localStorage.setItem('nl_cfg', JSON.stringify(CFG));
 
 /* ------------------------------------------------------------------ game state */
+const newRoom = () => ({ bed: true, dirt: 0, tp: 2, soap: 1, drinks: 4, snacks: 4 });
+/* saves written before there were several rooms */
+function migrateSave(o) {
+  if (o.room) { o.rooms = [o.room, newRoom(), newRoom(), newRoom()]; delete o.room; }
+  if ('guest' in o) { o.guests = [o.guest, null, null, null]; if (o.guest) o.guest.ri = 0; delete o.guest; }
+  if ('booking' in o) { o.bookings = o.booking ? [Object.assign(o.booking, { ri: 0 })] : []; if (o.booking) o.booking.g.ri = 0; delete o.booking; }
+  return o;
+}
 function freshState() {
   return {
     v: 1, player: { g: 'm', skin: 1, hair: 1 }, cat: 0,
@@ -451,9 +466,10 @@ function freshState() {
     stock: { tp: 4, drinks: 6, snacks: 4, sheets: 2, soap: 2, bags: 3 },
     tools: { bat: false, broom: false, bag: false },
     upg: {}, owned: { thermo: false, uv: false },
-    room: { bed: false, dirt: 4, tp: 0, soap: 0, drinks: 0, snacks: 1 },
+    rooms: [{ bed: false, dirt: 4, tp: 0, soap: 0, drinks: 0, snacks: 1 }, newRoom(), newRoom(), newRoom()], guests: [null, null, null, null], bookings: [],
     orders: [], crates: 0, crateItems: [],
-    requests: [], booking: null, guest: null, flags: {}, tut: 0, kills: 0, stats: { guests: 0, monsters: 0 },
+    airCrates: [], cessna: { parts: {}, at: 'home' }, cargo: { offers: [], n: 0 }, pages: [],
+    requests: [], flags: {}, tut: 0, kills: 0, stats: { guests: 0, monsters: 0 },
   };
 }
 let S = freshState();
@@ -986,6 +1002,10 @@ function animHuman(h, dt, speed, pose = 'stand', extra = 0) {
   } else if (pose === 'reveal') {
     const k = clamp(extra, 0, 1); h.head.rotation.z = Math.sin(h.t * 25) * 0.3 * k + k * 0.5; h.head.rotation.x = -0.3 * k; h.jaw.rotation.x = 0.7 * k; h.torso.rotation.x = 0.3 * k;
     A[0].sh.rotation.z = -0.5 * k; A[1].sh.rotation.z = 0.5 * k; A[0].sh.rotation.x = -0.6 * k; A[1].sh.rotation.x = -0.6 * k;
+  } else if (pose === 'crawl') {
+    h.hips.position.y = 0.42 + Math.abs(c) * 0.05; h.hips.rotation.x = 1.25; h.hips.rotation.z = s * 0.14; h.head.rotation.x = -1.35; h.head.rotation.z = Math.sin(h.t * 9) * 0.35; h.jaw.rotation.x = 0.6;
+    L[0].hp.rotation.x = -1.5 + s * 0.5 * mv; L[1].hp.rotation.x = -1.5 - s * 0.5 * mv; L[0].hp.rotation.z = -0.7; L[1].hp.rotation.z = 0.7; L[0].kn.rotation.x = 1.9; L[1].kn.rotation.x = 1.9;
+    A[0].sh.rotation.x = -1.5 - s * 0.6 * mv; A[1].sh.rotation.x = -1.5 + s * 0.6 * mv; A[0].sh.rotation.z = -0.5; A[1].sh.rotation.z = 0.5; A[0].el.rotation.x = -0.35; A[1].el.rotation.x = -0.35;
   } else if (pose === 'hurt') { h.torso.rotation.x = -0.4; h.head.rotation.x = 0.4; A[0].sh.rotation.x = -1; A[1].sh.rotation.x = -1; }
 }
 
@@ -1360,7 +1380,8 @@ function buildHouse() {
   LIGHTS.rec.bulbs.push(fCeilLamp(-3, 0, scene)); LIGHTS.rec.bulbs.push(fCeilLamp(-3, -3.6, scene)); LIGHTS.guest.bulbs.push(fCeilLamp(3, -1.6, scene)); LIGHTS.bath.bulbs.push(fCeilLamp(5.6, -4.6, scene));
   const pb = M(sph(0.08, 6, 5), new THREE.MeshBasicMaterial({ color: 0xffd090 }), -3.8, 2.2, 6.25, scene); LIGHTS.porch.bulbs.push(pb);
   const bb = M(sph(0.08, 6, 5), new THREE.MeshBasicMaterial({ color: 0xffd090 }), -3.8, 2.2, -6.25, scene); LIGHTS.back.bulbs.push(bb);
-  buildReception(); buildOwnRoom(); buildGuestRoom();
+  buildReception(); buildOwnRoom(); furnishRoom(0); DYN.rooms[0].door = DYN.dGuest;
+  mkL('annex', 16, 2.4, -2, 0xffd8a0, 5, 8);
 }
 
 function buildReception() {
@@ -1384,9 +1405,8 @@ function buildReception() {
   for (let i = 0; i < 4; i++) { M(cyl(0.006, 0.006, 0.05, 5), mat('#b89a50'), -0.2 + i * 0.13, 0.0, 0.04, kb, Math.PI / 2); M(sph(0.009, 5, 4), mat('#b89a50'), -0.2 + i * 0.13, 0.008, 0.065, kb); M(new THREE.PlaneGeometry(0.05, 0.05), mat(0xffffff, { map: textTex([String(i + 1)], { w: 16, h: 16, bg: '#e8dcb8', fg: '#3a2a1a', font: 'bold 12px Georgia' }) }), -0.2 + i * 0.13, 0.065, 0.022, kb); }
   M(rbox(0.64, 0.49, 0.02, 0.01), MAT.wood, 0, 0, -0.025, kb);
   DYN.keys = [];
-  for (let i = 0; i < 2; i++) { const k = fKey(i, scene); k.position.set(-6.82, 1.585, 1.3 - i * 0.13); DYN.keys.push(k); }
-  DYN.keys[1].visible = false;
-  hitBox(-6.85, 1.55, 1.1, 0.2, 0.5, 0.7, I(() => (G_.keyNeeded && !HELD.kind) ? t('pTakeKey') : null, () => takeKey())).userData.target = DYN.keys[0];
+  for (let i = 0; i < 4; i++) { const k = fKey(i, scene); k.position.set(-6.82, 1.585, 1.3 - i * 0.13); DYN.keys.push(k); }
+  DYN.keyHb = hitBox(-6.85, 1.55, 1.1, 0.2, 0.5, 0.7, I(() => (G_.keyNeeded && !HELD.kind) ? t('pTakeKey') : null, () => takeKey())); DYN.keyHb.userData.target = DYN.keys[0];
   // mirror on partition wall facing -x
   DYN.mirror = makeMirror(1.5, 1.6); DYN.mirror.mesh.position.set(0.88, 1.5, 0); DYN.mirror.mesh.rotation.y = -Math.PI / 2; scene.add(DYN.mirror.mesh);
   M(rbox(0.05, 1.72, 1.62, 0.01), MAT.wood, 0.92, 1.5, 0, g);
@@ -1450,36 +1470,92 @@ function buildOwnRoom() {
   bake(g);
   LIGHTS.own.bulbs.push(lp.sh);
 }
-function buildGuestRoom() {
-  const g = new THREE.Group(); scene.add(g);
+/* All guest rooms share one floor plan; rooms 2-4 are the same plan shifted into the guest house. */
+const ROOM_OFF = [[0, 0], [12, 0], [12, 6], [12, 12]];
+const roomP = (ri, x, z) => [x + ROOM_OFF[ri][0], z + ROOM_OFF[ri][1]];
+const RM = ri => S.rooms[ri];
+const roomOwned = ri => ri === 0 || (ri === 1 ? !!S.upg.room2 : !!S.upg.house2);
+DYN.rooms = [];
+function furnishRoom(ri) {
+  const [ox, oz] = ROOM_OFF[ri], g = G(ox, 0, oz, scene), R = G(ox, 0, oz, scene), col = (a, b, c, d) => addCol(a + ox, b + oz, c + ox, d + oz);
+  const D = DYN.rooms[ri] = { ri };
   // bed (head at east wall x=7)
-  const bed = fBed(5.85, -1.55, Math.PI / 2, MAT.blanket, scene); DYN.gBed = bed; addCol(4.75, -2.3, 7, -0.8);
-  hitBox(5.85, 0.6, -1.55, 2.1, 0.6, 1.5, I(() => S.room.bed ? t('pBedOk') : t('pBed'), () => makeBed())).userData.target = bed.g;
+  const bed = D.bed = fBed(5.85, -1.55, Math.PI / 2, [MAT.blanket, mat('#2f5a4a', { flat: true }), mat('#3a4a7a', { flat: true }), mat('#7a5a2a', { flat: true })][ri], R); col(4.75, -2.3, 7, -0.8);
+  hitBox(5.85, 0.6, -1.55, 2.1, 0.6, 1.5, I(() => RM(ri).bed ? t('pBedOk') : t('pBed'), () => makeBed(ri)), R).userData.target = bed.g;
   fNightstand(6.65, -0.45, -Math.PI / 2, g); fLamp(6.65, 0.55, -0.45, g);
-  fWardrobe(1.65, -0.35, 0, g); addCol(1.1, -0.65, 2.2, -0.05);
-  const gfr = fFridge(1.5, -5.55, Math.PI / 2, scene); addCol(1.15, -5.9, 1.85, -5.2);
-  DYN.gFridge = gfr; DYN.gFridgeItems = gfr.userData.items;
-  hitBox(1.55, 0.75, -5.55, 0.65, 1.5, 0.65, I(() => (HELD.kind === 'drinks' || HELD.kind === 'snacks') ? t('pFridge') : t('pFridgeLook'), () => fillFridge())).userData.target = gfr;
+  fWardrobe(1.65, -0.35, 0, g); col(1.1, -0.65, 2.2, -0.05);
+  const gfr = D.fridge = fFridge(1.5, -5.55, Math.PI / 2, R); col(1.15, -5.9, 1.85, -5.2);
+  hitBox(1.55, 0.75, -5.55, 0.65, 1.5, 0.65, I(() => (HELD.kind === 'drinks' || HELD.kind === 'snacks') ? t('pFridge') : t('pFridgeLook'), () => fillFridge(ri)), R).userData.target = gfr;
   fRug(3.2, -2.2, 1.6, 2.4, g);
   // comfort upgrades (hidden until bought)
-  DYN.comfort1 = new THREE.Group(); scene.add(DYN.comfort1); fPoster(3.2, 1.7, -0.12, Math.PI, DYN.comfort1, posterTex('map'), 1.0, 0.7); fPlant(3.9, -5.5, DYN.comfort1, 0.9); fChair(2.2, -4.6, 0.8, DYN.comfort1);
-  DYN.comfort2 = new THREE.Group(); scene.add(DYN.comfort2); const tvt = G(3.3, 0, -5.55, DYN.comfort2); M(rbox(0.9, 0.5, 0.45, 0.02), MAT.wood, 0, 0.25, 0, tvt); fTV(3.3, 0.5, -5.55, 0, DYN.comfort2);
+  D.comfort1 = G(0, 0, 0, R); fPoster(3.2, 1.7, -0.12, Math.PI, D.comfort1, posterTex('map'), 1.0, 0.7); fPlant(3.9, -5.5, D.comfort1, 0.9); fChair(2.2, -4.6, 0.8, D.comfort1);
+  D.comfort2 = G(0, 0, 0, R); const tvt = G(3.3, 0, -5.55, D.comfort2); M(rbox(0.9, 0.5, 0.45, 0.02), MAT.wood, 0, 0.25, 0, tvt); fTV(3.3, 0.5, -5.55, 0, D.comfort2);
+  D.comfort3 = G(0, 0, 0, R); { const c3 = D.comfort3, vel = mat('#6a1a26', { flat: true }), gold = mat('#c8a040', { flat: true });
+    for (const s of [-1, 1]) for (let i = 0; i < 4; i++) M(cyl(0.05, 0.065, 1.75, 6), vel, 6.84, 1.3, -1.6 + s * (0.52 + i * 0.085), c3); M(cyl(0.02, 0.02, 1.9, 6), gold, 6.84, 2.2, -1.6, c3, Math.PI / 2);
+    M(new THREE.CircleGeometry(0.95, 18), mat('#d8cdb4', { flat: true }), 3.2, 0.062, -2.2, c3, -Math.PI / 2);
+    M(new THREE.TorusGeometry(0.34, 0.035, 6, 20), gold, 2.9, 1.62, -0.13, c3, 0, 0, 0, [0.8, 1.15, 1]); M(new THREE.CircleGeometry(0.33, 20), mat('#8a9aa4', { flat: true }), 2.9, 1.62, -0.12, c3, 0, Math.PI, 0, [0.8, 1.15, 1]);
+    M(rbox(1.5, 0.05, 0.5, 0.02), vel, 5.15, 0.68, -1.55, c3, 0, Math.PI / 2); M(cyl(0.09, 0.07, 0.18, 10), MAT.chrome, 6.55, 0.65, -0.7, c3); M(cyl(0.03, 0.035, 0.2, 8), mat('#1f4a2a', { flat: true }), 6.56, 0.75, -0.7, c3, 0.2); M(cyl(0.012, 0.022, 0.09, 6), gold, 6.56, 0.88, -0.67, c3, 0.2); }
   // bathroom
-  fToilet(6.45, -5.55, 0, g); addCol(6.2, -5.95, 6.7, -5.2);
-  fSink(4.75, -5.72, 0, g); addCol(4.45, -5.95, 5.05, -5.5);
-  fShower(6.45, -3.75, g); addCol(5.95, -4.25, 6.95, -3.4);
-  // TP holder on east wall
-  const tph = G(6.92, 0.72, -5.05, scene); M(box(0.04, 0.04, 0.2), MAT.chrome, 0, 0, 0, tph); DYN.tpRolls = [];
+  fToilet(6.45, -5.55, 0, g); col(6.2, -5.95, 6.7, -5.2);
+  fSink(4.75, -5.72, 0, g); col(4.45, -5.95, 5.05, -5.5);
+  fShower(6.45, -3.75, g); col(5.95, -4.25, 6.95, -3.4);
+  const tph = G(6.92, 0.72, -5.05, R); M(box(0.04, 0.04, 0.2), MAT.chrome, 0, 0, 0, tph); D.tpRolls = [];
   M(box(0.03, 0.06, 0.03), MAT.chrome, -0.02, 0, -0.1, tph); M(box(0.03, 0.06, 0.03), MAT.chrome, -0.02, 0, 0.1, tph); M(cyl(0.012, 0.012, 0.26, 6), MAT.chrome, -0.07, -0.0, 0, tph, Math.PI / 2);
-  for (let i = 0; i < 2; i++) { const r = fTPRoll(scene); r.rotation.x = Math.PI / 2; r.position.set(-0.07, -0.0, -0.06 + i * 0.12).add(tph.position); DYN.tpRolls.push(r); }
-  hitBox(6.85, 0.72, -5.0, 0.25, 0.3, 0.4, I(() => HELD.kind === 'tp' ? t('pTP') : t('it.tp') + ' ' + S.room.tp + '/2', () => placeTP())).userData.target = [tph, ...DYN.tpRolls];
-  // soap dispenser
-  DYN.soap = M(rbox(0.08, 0.16, 0.06, 0.02), mat('#d8d0a0'), 5.15, 1.05, -5.9, scene); M(cyl(0.012, 0.014, 0.04, 6), MAT.chrome, 0, 0.1, 0, DYN.soap); M(rbox(0.05, 0.012, 0.02, 0.005), MAT.chrome, 0, 0.125, 0.015, DYN.soap); M(box(0.04, 0.03, 0.004), mat('#4a8a5a'), 0, 0.02, 0.031, DYN.soap); DYN.soapFill = M(box(0.06, 0.1, 0.05), mat('#4a8a5a', { t: 0.9 }), 5.15, 1.03, -5.88, scene);
-  hitBox(5.15, 1.05, -5.85, 0.25, 0.3, 0.2, I(() => HELD.kind === 'soap' ? t('pSoap') : t('it.soap') + (S.room.soap ? ' ✓' : ' ✗'), () => refillSoap())).userData.target = [DYN.soap, DYN.soapFill];
+  for (let i = 0; i < 2; i++) { const r = fTPRoll(R); r.rotation.x = Math.PI / 2; r.position.set(-0.07, -0.0, -0.06 + i * 0.12).add(tph.position); D.tpRolls.push(r); }
+  hitBox(6.85, 0.72, -5.0, 0.25, 0.3, 0.4, I(() => HELD.kind === 'tp' ? t('pTP') : t('it.tp') + ' ' + RM(ri).tp + '/2', () => placeTP(ri)), R).userData.target = [tph, ...D.tpRolls];
+  const so = M(rbox(0.08, 0.16, 0.06, 0.02), mat('#d8d0a0'), 5.15, 1.05, -5.9, R); M(cyl(0.012, 0.014, 0.04, 6), MAT.chrome, 0, 0.1, 0, so); M(rbox(0.05, 0.012, 0.02, 0.005), MAT.chrome, 0, 0.125, 0.015, so); M(box(0.04, 0.03, 0.004), mat('#4a8a5a'), 0, 0.02, 0.031, so); D.soapFill = M(box(0.06, 0.1, 0.05), mat('#4a8a5a', { t: 0.9 }), 5.15, 1.03, -5.88, R);
+  hitBox(5.15, 1.05, -5.85, 0.25, 0.3, 0.2, I(() => HELD.kind === 'soap' ? t('pSoap') : t('it.soap') + (RM(ri).soap ? ' ✓' : ' ✗'), () => refillSoap(ri)), R).userData.target = [so, D.soapFill];
   M(box(0.5, 0.05, 0.05), MAT.chrome, 6.92, 1.3, -4.6, g, 0, Math.PI / 2); M(rbox(0.05, 0.5, 0.4, 0.02), mat('#d8e0e8', { flat: true }), 6.88, 1.08, -4.6, g); // towel
   M(new THREE.PlaneGeometry(0.6, 0.4), MAT.rug, 5.2, 0.05, -4.6, g, -Math.PI / 2);
   bake(g);
 }
+/* record everything a builder adds so a building can be switched on and off */
+function captureBuild(fn) {
+  flushBatch(scene);
+  const a = scene.children.slice(), nc = COL.length, nh = HIT.length, nd = DOORS.length; fn(); flushBatch(scene);
+  return { objs: scene.children.filter(o => !a.includes(o)), cols: COL.slice(nc), hits: HIT.slice(nh), doors: DOORS.slice(nd), on: true };
+}
+function switchBuild(b, on) {
+  if (b.on === on) return; b.on = on; b.objs.forEach(o => o.visible = on); b.cols.forEach(c => c.on = on);
+  for (const [arr, items] of [[HIT, b.hits], [DOORS, b.doors]]) for (const x of items) { const i = arr.indexOf(x); if (on && i < 0) arr.push(x); if (!on && i >= 0) arr.splice(i, 1); }
+  if (on) b.doors.forEach(d => d.col.on = !d.open);
+}
+const ANNEX = {}; // room index -> build record
+function buildAnnexRoom(ri) {
+  const x0 = 13, x1 = 19, z0 = -6 + ROOM_OFF[ri][1], z1 = z0 + 6, zd = z0 + 3, zb = z0 + 2.8, S1 = MAT.siding, TI = MAT.tiles, W = mat(0xc0b8a0, { map: TX.wallpaper2 });
+  const root = new THREE.Group(); scene.add(root); const fl = (a, b, c, d, m, ts = 2) => M(planeUV(c - a, d - b, ts), m, (a + c) / 2, 0.04, (b + d) / 2, root, -Math.PI / 2);
+  const gm = mat(0xc8b8a0, { map: TX.floor }); fl(x0, z0, 16.2, z1, gm); fl(16.2, zb, x1, z1, gm); fl(16.2, z0, x1, zb, MAT.floorTile, 0.8);
+  M(box(6.4, 0.5, 6), MAT.concrete, 16, -0.215, z0 + 3, root); M(planeUV(6, 6, 1.2), MAT.ceiling, 16, WH, z0 + 3, root, Math.PI / 2);
+  for (let z = z0 + 1; z < z1; z += 2) M(box(6, 0.16, 0.14), MAT.wood, 16, WH - 0.08, z, root);
+  wallSeg('x', x0, z0, z1, S1, W, [{ at: zd, w: 0.95 }, { at: z0 + 1.65, w: 0.9, y0: 0.95, y1: 2.05, win: 1 }], { extNeg: 1, sill: -1 });
+  wallSeg('x', x1, zb, z1, W, S1, [{ at: z0 + 4.4, w: 1.0, y0: 1.15, y1: 2.05, win: 1 }], { extPos: 1, sill: 1 }); wallSeg('x', x1, z0, zb, TI, S1, [], { extPos: 1 });
+  wallSeg('x', 16.2, z0, zb, W, TI, []); wallSeg('z', zb, 16.2, x1, TI, W, [{ at: 16.85, w: 0.8 }]);
+  if (ri === 1) { wallSeg('z', z0, 12.9, 16.2, S1, W, [{ at: 14.6, w: 1.1, y0: 0.95, y1: 2.05, win: 1 }], { extNeg: 1, sill: -1 }); wallSeg('z', z0, 16.2, 19.1, S1, TI, [{ at: 17.8, w: 0.6, y0: 1.55, y1: 2.15, win: 1 }], { extNeg: 1, sill: -1 }); wallSeg('z', z1, 12.9, 19.1, W, S1, [], { extPos: 1 }); }
+  if (ri === 2) { M(boxUV(3.2, WH, 0.03, 2), W, 14.6, WH / 2, z0 + 0.12, root); M(boxUV(2.8, WH, 0.03, 2), TI, 17.6, WH / 2, z0 + 0.12, root); wallSeg('z', z1, 12.9, 16.2, W, W, []); wallSeg('z', z1, 16.2, 19.1, W, TI, []); }
+  if (ri === 3) wallSeg('z', z1, 12.9, 19.1, W, S1, [], { extPos: 1 });
+  const D0 = makeDoor({ x: x0, z: zd, axis: 'x', w: 0.95, swing: 1, name: 'g' + ri, color: '#7a907a', glassTop: true }); makeDoor({ x: 16.85, z: zb, axis: 'z', w: 0.8, swing: 1, name: 'b' + ri, color: '#e0dccc' });
+  // roof: ridge along z
+  const run = 3.7, rise = 1.5, slope = Math.atan2(rise, run), len = Math.hypot(run, rise);
+  for (const s of [-1, 1]) M(boxUV(len, 0.13, 6.02 + (ri === 1 ? 0.5 : 0), 2), MAT.shingles, 16 + s * run / 2, WH + rise / 2 + 0.05, z0 + 3 - (ri === 1 ? 0.25 : 0), root, 0, 0, -s * slope);
+  M(box(0.24, 0.14, 6.04), MAT.dark, 16, WH + rise + 0.09, z0 + 3, root);
+  const tri = new THREE.Shape(); tri.moveTo(-3.1, 0); tri.lineTo(3.1, 0); tri.lineTo(0, rise * 0.86); tri.lineTo(-3.1, 0); const tg = new THREE.ShapeGeometry(tri), uv = tg.attributes.uv, pp = tg.attributes.position; for (let i = 0; i < uv.count; i++) uv.setXY(i, pp.getX(i) / 2, pp.getY(i) / 2);
+  const gmat = mat(0xffffff, { map: TX.siding, side: THREE.DoubleSide }); if (ri === 1) M(tg, gmat, 16, WH, z0 - 0.02, root); M(tg, gmat, 16, WH, z1 + 0.02, root);
+  // porch, number plate, lantern
+  M(boxUV(1.3, 0.14, 5.9, 2), MAT.wood, 12.25, 0.06, z0 + 3, root); for (const z of [z0 + 0.3, z1 - 0.3]) M(box(0.12, 2.6, 0.12), MAT.woodL, 11.75, 1.3, z, root); addCirc(11.75, z0 + 0.3, 0.08); addCirc(11.75, z1 - 0.3, 0.08);
+  M(boxUV(1.7, 0.08, 6.0, 2), MAT.shingles, 12.15, 2.62, z0 + 3, root, 0, 0, 0.14);
+  M(new THREE.PlaneGeometry(0.26, 0.26), mat(0xffffff, { map: textTex([String(ri + 1)], { w: 48, h: 48, bg: '#1c2a20', fg: '#e8dcb0', font: 'bold 36px Georgia', border: '#c8b070' }) }), 12.88, 1.65, zd - 0.75, root, 0, -Math.PI / 2);
+  M(box(0.12, 0.05, 0.12), MAT.dark, 12.82, 2.06, zd + 0.75, root); LIGHTS.annex.bulbs.push(M(cyl(0.05, 0.05, 0.13, 6), new THREE.MeshBasicMaterial({ color: 0xffd090 }), 12.8, 1.96, zd + 0.75, scene));
+  M(planeUV(3.0, 6.2, 3), MAT.dirt, 10.2, 0.022, z0 + 3, root, -Math.PI / 2);
+  bake(root); furnishRoom(ri); DYN.rooms[ri].door = D0;
+  LIGHTS.annex.bulbs.push(fCeilLamp(15, z0 + 4.4, scene)); LIGHTS.annex.bulbs.push(fCeilLamp(17.6, z0 + 1.4, scene));
+}
+/* bring the guest house in line with what is owned */
+function syncAnnex() {
+  for (const ri of [1, 2, 3]) { const own = roomOwned(ri); if (own && !ANNEX[ri]) ANNEX[ri] = captureBuild(() => buildAnnexRoom(ri)); if (ANNEX[ri]) switchBuild(ANNEX[ri], own);
+    const k = 'a' + ri; delete NAV[k + 'o']; delete NAV[k + 'i']; delete NAV[k + 'm']; for (let i = NAVE.length - 1; i >= 0; i--) if (NAVE[i][0].startsWith(k) || NAVE[i][1].startsWith(k)) NAVE.splice(i, 1);
+    if (own) { NAV[k + 'o'] = roomP(ri, 0.1, -3); NAV[k + 'i'] = roomP(ri, 2, -3); NAV[k + 'm'] = roomP(ri, 3.3, -1.7); NAVE.push([k + 'o', k + 'i'], [k + 'i', k + 'm'], ['c3', k + 'o'], ['c4', k + 'o']); } }
+}
+function inAnnex(p) { return p.x > 13 && p.x < 19 && p.z > -6 && [1, 2, 3].some(ri => roomOwned(ri) && p.z > ROOM_OFF[ri][1] - 6 && p.z < ROOM_OFF[ri][1]); }
 
 /* ---------------------------------------------------------------- mirror */
 function makeMirror(w, h) {
@@ -1518,6 +1594,7 @@ function makeMirror(w, h) {
 function distToRoad(x, z) { let best = 1e9; for (let i = 0; i < ROADPTS.length; i += 2) { const p = ROADPTS[i]; const d = (p.x - x) * (p.x - x) + (p.z - z) * (p.z - z); if (d < best) best = d; } return Math.sqrt(best); }
 function inClearing(x, z, m = 0) {
   if (x > -32 - m && x < 50 + m && z > -40 - m && z < 22 + m) return true;              // house / apron / hangar
+  if (x > -56 - m && x < -30 && z > -40 - m && z < -8 + m) return true;                 // west apron
   if (x > RUNWAY.x0 - 70 - m && x < RUNWAY.x1 + 70 + m && z > RUNWAY.z - 22 - m && z < RUNWAY.z + 24 + m) return true; // runway strip
   if (Math.abs(z - RUNWAY.z) < 14 + m && Math.abs(x) < 520) return true;                // approach corridor (low trees removed)
   if (Math.hypot(x - TOWN.x, z - TOWN.z) < 100 + m) return true;
@@ -1611,8 +1688,9 @@ function buildGround() {
   for (let x = RUNWAY.x0; x <= RUNWAY.x1; x += 30) for (const s of [-1, 1]) M(rbox(0.5, 0.35, 0.3, 0.05), mat('#d8d0b8'), x, 0.17, RUNWAY.z + s * (RUNWAY.w / 2 + 1), gr);
   // taxiway & apron
   M(planeUV(9, 44, 8), MAT.asphalt, -6, 0.032, -34, gr, -Math.PI / 2);
-  M(planeUV(64, 24, 6), MAT.concrete, 8, 0.034, -23, gr, -Math.PI / 2);
-  for (let x = -20; x < 40; x += 8) M(new THREE.PlaneGeometry(0.2, 24), mat('#4a4a44'), x, 0.04, -23, gr, -Math.PI / 2);
+  M(planeUV(64, 24, 6), MAT.concrete, 8, 0.034, -23, gr, -Math.PI / 2); M(planeUV(24, 24, 6), MAT.concrete, -36, 0.034, -23, gr, -Math.PI / 2); grass(-58, -44, -34, -6);
+  for (const x of [-17.5, -29, -40.5]) { M(new THREE.PlaneGeometry(6, 0.4), mat('#b8a040'), x, 0.042, -18, gr, -Math.PI / 2); M(new THREE.PlaneGeometry(0.3, 12), mat('#b8a040'), x, 0.042, -26, gr, -Math.PI / 2); } M(new THREE.PlaneGeometry(36, 0.3), mat('#b8a040'), -23, 0.042, -32.5, gr, -Math.PI / 2);
+  for (let x = -44; x < 40; x += 8) M(new THREE.PlaneGeometry(0.2, 24), mat('#4a4a44'), x, 0.04, -23, gr, -Math.PI / 2);
   M(new THREE.PlaneGeometry(0.4, 36), mat('#b8a040'), -6, 0.042, -38, gr, -Math.PI / 2);
   M(new THREE.PlaneGeometry(6, 0.4), mat('#b8a040'), -6, 0.042, -18, gr, -Math.PI / 2);
   // gravel path & parking
@@ -1654,7 +1732,7 @@ function buildOutdoors() {
   // fuel station (inactive, for later)
   const ft = G(14, 0, -10.5, g); M(cyl(1.1, 1.1, 4.2, 12), mat('#c8c0a8', { map: TX.paintMetal }), 0, 1.6, 0, ft, 0, 0, Math.PI / 2); for (const s of [-1, 1]) M(box(0.3, 0.6, 1.6), MAT.dark, s * 1.4, 0.3, 0, ft);
   const avg = textTex(['AVGAS 100LL'], { w: 256, h: 48, bg: '#c8c0a8', fg: '#a02020', font: 'bold 30px Arial' }); M(new THREE.PlaneGeometry(2.2, 0.42), mat(0xffffff, { map: avg }), 0, 1.7, 1.12, ft);
-  M(rbox(0.6, 1.4, 0.45, 0.04), mat('#a02a20', { map: TX.paintMetal }), 3.0, 0.7, 0, ft); addCol(11.3, -11.8, 17.4, -9.2);
+  M(cyl(0.04, 0.04, 3.4, 6), MAT.dark, 3.6, 0.08, -2.6, ft, Math.PI / 2, 0, 0); M(cyl(0.04, 0.04, 1.7, 6), MAT.dark, 2.8, 0.08, -0.9, ft, 0, 0, Math.PI / 2); M(cyl(0.18, 0.18, 0.12, 10), mat('#a02a20', { flat: true }), 0.6, 2.75, 0, ft); addCol(11.7, -11.8, 16.3, -9.2);
   // windsock
   const ws = G(22, 0, -46, scene); M(cyl(0.06, 0.08, 6, 6), mat('#d8d0c0'), 0, 3, 0, ws); DYN.sock = G(0, 5.8, 0, ws);
   for (let i = 0; i < 5; i++) { const seg = M(cyl(0.38 - i * 0.05, 0.33 - i * 0.05, 0.55, 8, 1), mat(i % 2 ? '#e8e4d8' : '#e06020', { side: THREE.DoubleSide }), 0, 0, 0.3 + i * 0.55, DYN.sock, Math.PI / 2); seg.userData.keep = true; }
@@ -1680,7 +1758,7 @@ function buildOutdoors() {
   // grass tufts
   const tuft = vcolor(mergeGeometries([0, 1, 2].map(i => { const c = new THREE.ConeGeometry(0.06, 0.5, 3); c.translate(0, 0.25, 0); c.rotateZ((i - 1) * 0.35); c.rotateY(i * 2.1); return c.toNonIndexed(); })), (y) => [0.2 + y * 0.2, 0.28 + y * 0.25, 0.1]);
   const ti = new THREE.InstancedMesh(tuft, MAT.tree, 900); const r = mulberry32(5); let n = 0; const m4 = new THREE.Matrix4();
-  while (n < 900) { const x = -30 + r() * 78, z = -40 + r() * 62; if (x > -8.5 && x < 8.5 && z > -7.5 && z < 8.5) continue; if (z > -35 && z < -11 && x > -24 && x < 41) continue; if (x > -11 && x < 4 && z > 7 && z < 17) continue; m4.compose(V3(x, 0, z), new THREE.Quaternion().setFromAxisAngle(V3(0, 1, 0), r() * 6), V3(1, 0.6 + r() * 1.2, 1)); ti.setMatrixAt(n++, m4); }
+  while (n < 900) { const x = -30 + r() * 78, z = -40 + r() * 62; if (x > -8.5 && x < 8.5 && z > -7.5 && z < 8.5) continue; if (z > -35 && z < -11 && x > -48 && x < 41) continue; if (x > 8.5 && x < 20 && z > -7 && z < 13) continue; if (x > -11 && x < 4 && z > 7 && z < 17) continue; m4.compose(V3(x, 0, z), new THREE.Quaternion().setFromAxisAngle(V3(0, 1, 0), r() * 6), V3(1, 0.6 + r() * 1.2, 1)); ti.setMatrixAt(n++, m4); }
   scene.add(ti);
   bake(g);
   buildHangar();
@@ -1721,8 +1799,8 @@ function buildHangar() {
   c.blades.rotation.z = 0.4; c.blades.children[0].scale.y = 0.55; c.blades.children[0].position.y = 0.4; c.nl.forEach(l => l.visible = false);
   const tarp = M(jitter(new THREE.BoxGeometry(3.6, 0.3, 1.8, 6, 1, 3), 0.18), mat('#3a4a6a', { flat: true }), -3, 2.1, -0.2, c.pitch); tarp.userData.keep = true;
   M(new THREE.CircleGeometry(1.2, 10), mat('#141412', { t: 0.7, dw: false }), cx - 1, 0.045, cz + 1.4, scene, -Math.PI / 2);
-  addCol(cx - 6, cz - 2, cx + 4, cz + 1.5);
-  hitBox(cx - 1, 1.4, cz - 0.5, 3, 2.4, 6, I(() => t('pCessna'), () => lookCessna())).userData.target = c.root;
+  DYN.cessna = { c, tarp, col: addCol(cx - 6, cz - 2, cx + 4, cz + 1.5) };
+  hitBox(0, 1.4, 0, 3, 2.4, 6, I(() => t('pCessna'), () => cessnaAct()), c.root).userData.target = c.root;
   const hl = new THREE.PointLight(0xfff0d0, 3, 16, 1.2); hl.position.set(cx, H - 0.5, cz); scene.add(hl); LIGHTS.hangar = { l: hl, base: 3, on: true, bulbs: [] };
   LIGHTS.hangar.bulbs.push(M(sph(0.15, 6, 4), new THREE.MeshBasicMaterial({ color: 0xfff0d0 }), cx, H - 0.6, cz, scene));
 }
@@ -1787,7 +1865,7 @@ function buildPost() {
       void main(){
         vec2 uv = vUv;
         uv.x += sin(uv.y*50.0 + time*30.0)*0.004*fear + (hash(vec2(floor(uv.y*60.0), floor(time*20.0)))-0.5)*0.03*fear*step(0.85, hash(vec2(floor(time*14.0))));
-        float ca = 0.0012 + fear*0.012;
+        float ca = 0.0012 + fear*0.0065;
         vec3 col = vec3(texture2D(tD, uv + vec2(ca,0.0)).r, texture2D(tD, uv).g, texture2D(tD, uv - vec2(ca,0.0)).b);
         col = toSRGB(col);
         float l = dot(col, vec3(0.299,0.587,0.114));
@@ -1798,7 +1876,7 @@ function buildPost() {
         vec2 px = floor(vUv*res);
         float b = bayer(px);
         col = floor(col*28.0 + b) / 28.0;                    // posterise + dither
-        col += (hash(px + fract(time)*91.7) - 0.5) * (0.07 + fear*0.25);
+        col += (hash(px + fract(time)*91.7) - 0.5) * (0.07 + fear*0.14);
         float d = distance(vUv, vec2(0.5));
         col *= smoothstep(0.9, 0.28, d*(1.0 + fear*0.8 + dark*0.4));
         col *= 0.95 + 0.05*sin(px.y*3.14159);
@@ -2050,7 +2128,7 @@ function fillFridgeModel(fr, drinks, snacks) { const it = fr.userData.items, [a,
   for (let i = 0; i < Math.min(drinks, 8); i++) fBottle(i, it).position.set(-0.18 + (i % 4) * 0.12, a, 0.09 - Math.floor(i / 4) * 0.14);
   for (let i = 0; i < Math.min(snacks, 8); i++) fSnack(i, it).position.set(-0.18 + (i % 4) * 0.12, b, 0.08 - Math.floor(i / 4) * 0.12); }
 function openFridge(fr) { if (fr.userData.open <= 0) AU.noiseHit({ dur: 0.12, f: 260, q: 1, gain: 0.2, wet: 0.2, small: true }); fr.userData.open = 3.5; }
-function updateFridges(dt) { for (const fr of [DYN.gFridge, DYN.mFridge]) { const u = fr.userData; if (u.open > 0) { u.open -= dt; if (u.open <= 0) AU.noiseHit({ dur: 0.15, f: 160, q: 1, gain: 0.25, wet: 0.2, small: true }); }
+function updateFridges(dt) { for (const fr of [...DYN.rooms.map(r => r.fridge), DYN.mFridge]) { const u = fr.userData; if (u.open > 0) { u.open -= dt; if (u.open <= 0) AU.noiseHit({ dur: 0.15, f: 160, q: 1, gain: 0.25, wet: 0.2, small: true }); }
   u.door.rotation.y = damp(u.door.rotation.y, u.open > 0 ? 1.5 : 0, 7, dt); if (u.open <= 0 && u.door.rotation.y < 0.01) u.door.rotation.y = 0; u.items.visible = u.door.rotation.y > 0; } }
 function fLamp(x, y, z, p) { const g = G(x, y, z, p);
   M(lathe([[0, 0], [0.08, 0], [0.085, 0.012], [0.06, 0.03], [0.02, 0.04], [0, 0.04]], 10), mat('#6a4a2a', { flat: true }), 0, 0, 0, g);
@@ -2414,7 +2492,7 @@ const zuFuss = () => G_.mode === 'play' && (!G_.ui || G_.ui === 'desk') && !PL.i
 const TOUCH = Touch({
   analog: true, voll: 'ShiftLeft', stick: () => zuFuss() || faehrt(),
   knoepfe: [
-    { taste: 'KeyE', name: () => T2('Benutzen', 'Use'), wann: () => zuFuss() && G_.aim, gross: true },
+    { taste: 'KeyE', name: () => FU.pumping && G_.aim === FU.plane?.capHb?.userData.inter ? T2('Stopp', 'Stop') : T2('Benutzen', 'Use'), wann: () => zuFuss() && G_.aim, gross: true },
     { taste: 'KeyE', name: () => T2('Aussteigen', 'Exit'), wann: () => faehrt() && Math.abs(TRUCK.speed) <= 2, gross: true },
     { taste: 'Space', name: () => TOOL === 1 ? T2('Schlagen', 'Swing') : T2('Fegen', 'Sweep'), wann: () => zuFuss() && (TOOL === 1 || TOOL === 2) },
     { taste: 'Space', name: () => T2('Bremse', 'Brake'), wann: faehrt },
@@ -2472,9 +2550,10 @@ function collideCircle(p, r) {
   return p;
 }
 function hitsAny(p, r) { const q = p.clone(); collideCircle(q, r); return q.distanceToSquared(p) > 1e-4; }
-function inHouse(p) { return p.x > -7 && p.x < 7 && p.z > -6 && p.z < 6; }
-function roomAt(p) { if (!inHouse(p)) return 'out'; if (p.x < 1) return 'rec'; if (p.z > 0) return 'own'; if (p.x > 4.2 && p.z < -3.2) return 'bath'; return 'guest'; }
-function surfaceAt(p) { const r = roomAt(p); if (r === 'bath') return 'tile'; if (r !== 'out') return 'wood'; if ((p.z < -11 && p.z > -35 && p.x > -24 && p.x < 40) || Math.abs(p.z - RUNWAY.z) < 9 || (p.x > 22 && p.x < 38 && p.z > -22 && p.z < -8)) return 'hard'; if (p.z > 900 || distToRoadFast(p) < 3.5) return 'hard'; return 'grass'; }
+function inHouse(p) { return inMain(p) || inAnnex(p); }
+function inMain(p) { return p.x > -7 && p.x < 7 && p.z > -6 && p.z < 6; }
+function roomAt(p) { if (inAnnex(p)) return p.x > 16.2 && ((p.z + 6) % 6) < 2.8 ? 'bath' : 'guest'; if (!inHouse(p)) return 'out'; if (p.x < 1) return 'rec'; if (p.z > 0) return 'own'; if (p.x > 4.2 && p.z < -3.2) return 'bath'; return 'guest'; }
+function surfaceAt(p) { const r = roomAt(p); if (r === 'bath') return 'tile'; if (r !== 'out') return 'wood'; if ((p.z < -11 && p.z > -35 && p.x > -48 && p.x < 40) || Math.abs(p.z - RUNWAY.z) < 9 || (p.x > 22 && p.x < 38 && p.z > -22 && p.z < -8)) return 'hard'; if (p.z > 900 || distToRoadFast(p) < 3.5) return 'hard'; return 'grass'; }
 function distToRoadFast(p) { if (p.z < 10) return 99; let best = 99; const i0 = clamp(Math.floor((p.z - 10) / 3) - 40, 0, ROADPTS.length - 1); for (let i = i0; i < Math.min(ROADPTS.length, i0 + 90); i++) { const q = ROADPTS[i]; best = Math.min(best, Math.hypot(q.x - p.x, q.z - p.z)); } return best; }
 
 /* ---------------------------------------------------------------- player update */
@@ -2552,8 +2631,9 @@ function dropHeld() {
   if (!HELD.kind) return;
   if (['tp', 'drinks', 'snacks', 'sheets', 'soap'].includes(HELD.kind)) { S.stock[HELD.kind] += HELD.n; notify(t('it.' + HELD.kind) + ' → ' + t('pShelf')); }
   else if (HELD.kind === 'crate' || HELD.kind === 'fullbag') { spawnDropped(HELD.kind, HELD.data); }
-  else if (HELD.kind === 'key') { DYN.keys[0].visible = true; G_.keyNeeded = true; }
-  AU.rustle(); setHeld(null);
+  else if (HELD.kind === 'key') { G_.keyNeeded = HELD.data + 1; refreshKeys(); }
+  else if (HELD.kind === 'nozzle') { stowNozzle(); return; }
+  AU.rustle(); setHeld(null); refreshKeys();
 }
 const DROPPED = [];
 function spawnDropped(kind, data) {
@@ -2595,12 +2675,12 @@ function addDecal(kind, x, z, size = 1, y = 0.056, rot = Math.random() * 6) {
   m.rotation.set(-Math.PI / 2, 0, rot); m.position.set(x, y + DECALS.length * 0.0005, z); scene.add(m);
   const d = { mesh: m, kind, life: 1, base }; m.userData.decal = d; DECALS.push(d); return d;
 }
-function removeDecal(d) { scene.remove(d.mesh); DECALS.splice(DECALS.indexOf(d), 1); if (d.kind === 'dirt') { S.room.dirt = DECALS.filter(x => x.kind === 'dirt').length; notify(t('cleaned')); } tutorialCheck(); }
-function spawnRoomDirt(n) {
-  for (const d of DECALS.filter(x => x.kind === 'dirt')) scene.remove(d.mesh); for (let i = DECALS.length - 1; i >= 0; i--) if (DECALS[i].kind === 'dirt') DECALS.splice(i, 1);
+function removeDecal(d) { scene.remove(d.mesh); DECALS.splice(DECALS.indexOf(d), 1); if (d.kind === 'dirt') { RM(d.ri).dirt = DECALS.filter(x => x.kind === 'dirt' && x.ri === d.ri).length; notify(t('cleaned')); } tutorialCheck(); }
+function spawnRoomDirt(ri, n) {
+  for (let i = DECALS.length - 1; i >= 0; i--) if (DECALS[i].kind === 'dirt' && DECALS[i].ri === ri) { scene.remove(DECALS[i].mesh); DECALS.splice(i, 1); }
   const spots = [[2.2, -2.0], [3.4, -4.4], [4.2, -0.8], [2.8, -3.2], [5.6, -4.9], [6.2, -4.0], [3.9, -2.8], [2.0, -5.0]];
-  for (let i = 0; i < n; i++) { const s = spots[(i * 3 + S.day) % spots.length]; addDecal('dirt', s[0] + rand(-0.3, 0.3), s[1] + rand(-0.3, 0.3), rand(0.7, 1.1)); }
-  S.room.dirt = n;
+  for (let i = 0; i < n; i++) { const s = spots[(i * 3 + S.day) % spots.length], q = roomP(ri, s[0] + rand(-0.3, 0.3), s[1] + rand(-0.3, 0.3)); addDecal('dirt', q[0], q[1], rand(0.7, 1.1)).ri = ri; }
+  RM(ri).dirt = n;
 }
 
 /* ---------------------------------------------------------------- view model */
@@ -2619,7 +2699,8 @@ function buildVM() {
   const key = G(0, 0, 0); const kk = fKey(0, key); kk.scale.setScalar(2.6); kk.position.set(-0.06, 0.24, 0); kk.rotation.y = -Math.PI / 2.6; key.rotation.z = 0.5;
   const fullbag = G(0, 0, 0); M(jitter(new THREE.IcosahedronGeometry(0.3, 1), 0.1, Math.random), mat('#141414', { flat: true }), 0, -0.25, 0, fullbag, 0, 0, 0, [1, 1.3, 1]); fullbag.position.set(-0.1, -0.1, -0.1);
   const torch = G(0, 0, 0); M(cyl(0.025, 0.03, 0.2, 7), MAT.dark, 0, 0, 0, torch, Math.PI / 2);
-  VM.items = { bat, broom, bag, crate, tp, drinks, snacks, sheets, soap, key, fullbag };
+  const nozzle = G(0, 0, 0); const nz = fNozzle(nozzle); nz.scale.setScalar(1.25); nz.rotation.set(0.15, Math.PI + 0.12, 0); nz.position.set(-0.06, 0.08, 0.05);
+  VM.items = { nozzle, bat, broom, bag, crate, tp, drinks, snacks, sheets, soap, key, fullbag };
   for (const k in VM.items) { VM.root.add(VM.items[k]); L3(VM.items[k]); VM.items[k].visible = false; }
   // flashlight
   FLASH = new THREE.SpotLight(0xfff4e0, 0, 28, 0.5, 0.55, 1.4); FLASH.position.set(0.2, -0.2, 0); camera.add(FLASH); camera.add(FLASH.target); FLASH.target.position.set(0, -0.1, -5);
@@ -2715,7 +2796,7 @@ function updateTruck(dt) {
   const cy = PL.camYaw + PL.look.yaw; const back = V3(-Math.sin(cy) * 7.5, 3.4 + PL.look.pitch * 3, -Math.cos(cy) * 7.5);
   const want = TRUCK.pos.clone().add(back);
   { // keep the chase camera out of buildings
-    const big = COL.filter(c => c.on && (c.x1 - c.x0) * (c.z1 - c.z0) > 12 && Math.abs((c.x0 + c.x1) / 2 - TRUCK.pos.x) < 40 && Math.abs((c.z0 + c.z1) / 2 - TRUCK.pos.z) < 40).concat([{ x0: -7.6, z0: -6.6, x1: 7.6, z1: 6.6 }, { x0: 21.6, z0: -22.4, x1: 38.4, z1: -7.6 }]);
+    const big = COL.filter(c => c.on && (c.x1 - c.x0) * (c.z1 - c.z0) > 12 && Math.abs((c.x0 + c.x1) / 2 - TRUCK.pos.x) < 40 && Math.abs((c.z0 + c.z1) / 2 - TRUCK.pos.z) < 40).concat([{ x0: -7.6, z0: -6.6, x1: 7.6, z1: 6.6 }, { x0: 21.6, z0: -22.4, x1: 38.4, z1: -7.6 }], roomOwned(1) ? [{ x0: 12.6, z0: -6.4, x1: 19.4, z1: roomOwned(2) ? 12.4 : 0.4 }] : []);
     let f = 1; for (let i = 1; i <= 12; i++) { const k = i / 12; const x = TRUCK.pos.x + back.x * k, z = TRUCK.pos.z + back.z * k; if (big.some(c => x > c.x0 - 0.6 && x < c.x1 + 0.6 && z > c.z0 - 0.6 && z < c.z1 + 0.6)) { f = Math.max(0.15, (i - 1) / 12); break; } }
     if (f < 1) { want.set(TRUCK.pos.x + back.x * f, TRUCK.pos.y + back.y * Math.max(f, 0.6) + (1 - f) * 1.5, TRUCK.pos.z + back.z * f); }
   }
@@ -2818,10 +2899,12 @@ function genGuest(kind, opts = {}) {
     }
     if (g.tells.includes('answers')) g.creepyQ = irand(1, 4);
   }
+  if (kind === 'hostile') g.mon = pickMon();
   g.price = priceNight() * (kind === 'friendly' ? 1.5 : 1) | 0; g.total = g.price * g.nights;
   return g;
 }
-function priceNight() { return Math.round((62 + (S.upg.comfort1 ? 15 : 0) + (S.upg.comfort2 ? 25 : 0)) * (0.7 + S.rep / 100 * 0.6)); }
+const PRICE_UP = { comfort1: 40, comfort2: 60, garden: 30, breakfast: 90, comfort3: 200, spa: 180 };
+function priceNight() { return Math.round((210 + Object.keys(PRICE_UP).reduce((a, k) => a + (S.upg[k] ? PRICE_UP[k] : 0), 0)) * (0.7 + S.rep / 100 * 0.6)); }
 function lookParams(g) { return { g: g.gender, skin: g.skin, hair: g.hair, skinHex: g.skinHex, hairHex: g.hairHex, hairStyle: g.hairStyle, shirt: g.shirt, pants: g.pants, jacket: g.jacket, cap: g.cap, glasses: g.glasses, beard: g.beard, mustache: g.mustache, headset: g.headset, look: g.look, longSleeve: true }; }
 function answer(g, q) {
   const creepyAll = {
@@ -2857,8 +2940,9 @@ function spawnNPC(g, pos, yaw = 0) {
   hb.userData.inter = I(() => npcLabel(n), () => npcAct(n));
   NPCS.push(n); return n;
 }
-function removeNPC(n) { scene.remove(n.h.root); scene.remove(n.h.shadow); DYNHIT.splice(DYNHIT.indexOf(n.hb), 1); NPCS.splice(NPCS.indexOf(n), 1); }
+function removeNPC(n) { if (!NPCS.includes(n)) return; scene.remove(n.h.root); scene.remove(n.h.shadow); DYNHIT.splice(DYNHIT.indexOf(n.hb), 1); NPCS.splice(NPCS.indexOf(n), 1); }
 function npcLabel(n) {
+  if (n.fuel) return fuelPilotLabel();
   if (n.state === 'counter' && !n.g.checkedIn) return t('pServe');
   if (n.state === 'awaitKey') return HELD.kind === 'key' ? t('pGiveKey') : t('pTalk');
   if (n.g.service && HELD.kind === n.g.service.item) return t('pGiveItem');
@@ -2866,6 +2950,7 @@ function npcLabel(n) {
   return null;
 }
 function npcAct(n) {
+  if (n.fuel) { fuelPilotAct(n); return; }
   if (n.state === 'counter' && !n.g.checkedIn) { openDesk(n); return; }
   if (n.state === 'awaitKey') { if (HELD.kind === 'key') giveKey(n); else say(n, T2('Den Schlüssel, bitte.', 'The key, please.')); return; }
   if (n.g.service && HELD.kind === n.g.service.item) { deliverService(n); return; }
@@ -2886,7 +2971,7 @@ function updateNPCs(dt) {
       else { d.normalize(); n.pos.addScaledVector(d, Math.min(L2, n.speed * dt)); sp = n.speed; n.yaw = n.yaw + angDiff(n.yaw, Math.atan2(d.x, d.z)) * Math.min(1, dt * 8); npcOpenDoors(n.pos); }
     } else if (n.faceYaw !== undefined) n.yaw += angDiff(n.yaw, n.faceYaw) * Math.min(1, dt * 5);
     n.h.root.position.copy(n.pos); n.h.root.rotation.y = n.yaw;
-    if (n.pose === 'lie' && !n.walking) { n.h.root.position.set(5.45, 0, -1.55); n.h.root.rotation.y = -Math.PI / 2; }
+    if (n.pose === 'lie' && !n.walking) { const q = roomP(n.g.ri || 0, 5.45, -1.55); n.h.root.position.set(q[0], 0, q[1]); n.h.root.rotation.y = -Math.PI / 2; }
     n.h.shadow.position.set(n.pos.x, 0.02, n.pos.z);
     const pose = n.walking ? 'walk' : (n.talking > 0 ? 'talk' : n.pose);
     animHuman(n.h, dt, sp, pose, n.reveal); if (n.talking > 0) n.talking -= dt;
@@ -2902,11 +2987,15 @@ function anyoneNear(p, r) { if (Math.hypot(PL.pos.x - p.x, PL.pos.z - p.z) < r) 
 const PLANES = [];
 const LAND_PATH = [[-950, 75, RUNWAY.z, 42], [-560, 40, RUNWAY.z, 40], [-300, 5, RUNWAY.z, 34], [-255, 0.0, RUNWAY.z, 30], [-130, 0, RUNWAY.z, 15], [-40, 0, RUNWAY.z, 6], [-14, 0, RUNWAY.z, 5], [-6, 0, -54, 4], [-6, 0, -30, 4], [-6, 0, -20.5, 0]];
 const TO_PATH = [[-6, 0, -30, 4], [-6, 0, -55, 4], [2, 0, RUNWAY.z, 4], [16, 0, RUNWAY.z, 3], [30, 0, RUNWAY.z, 14], [150, 0, RUNWAY.z, 31], [270, 16, RUNWAY.z, 37], [600, 60, RUNWAY.z, 41], [1150, 125, RUNWAY.z, 44]];
+const SPOT_X = [-6, -17.5, -29, -40.5];
+const landPath = ri => ri ? LAND_PATH.slice(0, 8).concat([[-6, 0, -38, 4], [-10, 0, -32.8, 4], [SPOT_X[ri] + 5, 0, -32.5, 4], [SPOT_X[ri] + 0.6, 0, -29, 3], [SPOT_X[ri], 0, -20.5, 0]]) : LAND_PATH;
+const outPath = ri => [[SPOT_X[ri], 0, -20.5, 2], [SPOT_X[ri], 0, -29, 3.5], [SPOT_X[ri] + 4, 0, -33, 4], [-9.5, 0, -34, 4], [-6, 0, -38, 4]].concat(TO_PATH.slice(1));
 function spawnPlane(g, mode = 'land') {
   const m = makePlane({ color: g.plane.c, stripe: g.plane.s, reg: g.plane.reg, lowWing: g.plane.low }); scene.add(m.root);
-  const p = { m, g, mode, path: (mode === 'land' ? LAND_PATH : TO_PATH).map(a => ({ x: a[0], y: a[1], z: a[2], v: a[3] })), i: 0, v: mode === 'land' ? 42 : 0, pos: V3(), yaw: 0, rpm: 1, engine: AU.ctx ? AU.engine('plane') : null, wait: 0 };
+  const p = { m, g, mode, path: (mode === 'land' ? landPath(g.ri || 0) : TO_PATH).map(a => ({ x: a[0], y: a[1], z: a[2], v: a[3] })), i: 0, v: mode === 'land' ? 42 : 0, pos: V3(), yaw: 0, rpm: 1, engine: AU.ctx ? AU.engine('plane') : null, wait: 0 };
   const s = p.path[0]; p.pos.set(s.x, s.y, s.z); const n = p.path[1]; p.yaw = Math.atan2(n.x - s.x, n.z - s.z);
-  if (mode === 'parked') { p.pos.copy(PLANE_SPOT); p.yaw = 0; p.rpm = 0; p.state = 'parked'; p.path = []; if (p.engine) { p.engine.stop(); p.engine = null; } }
+  if (g.ri) { p.out = outPath(g.ri); p.io = 4; }
+  if (mode === 'parked') { p.pos.set(SPOT_X[g.ri || 0], 0, -20); p.yaw = 0; p.rpm = 0; p.state = 'parked'; p.path = []; if (p.engine) { p.engine.stop(); p.engine = null; } }
   PLANES.push(p); syncPlane(p, 0); return p;
 }
 function syncPlane(p, dt) {
@@ -2916,12 +3005,13 @@ function syncPlane(p, dt) {
 }
 function updatePlanes(dt) {
   for (const p of PLANES.slice()) {
+    if (p.state === 'hold') { p.rpm = 0.35; if (!planeMoving(p)) p.state = 'turn'; syncPlane(p, dt); planeSound(p, dt); continue; }
     if (p.state === 'parked') { syncPlane(p, dt); continue; }
-    if (p.state === 'turn') { p.yaw += dt * 0.55; p.rpm = 0.45; if (p.yaw >= Math.PI) { p.yaw = Math.PI; p.state = null; p.path = TO_PATH.map(a => ({ x: a[0], y: a[1], z: a[2], v: a[3] })); p.i = 0; p.v = 2; } syncPlane(p, dt); planeSound(p, dt); continue; }
+    if (p.state === 'turn') { p.yaw += dt * 0.55; p.rpm = 0.45; if (p.yaw >= Math.PI) { p.yaw = Math.PI; p.state = null; p.path = (p.out || TO_PATH).map(a => ({ x: a[0], y: a[1], z: a[2], v: a[3] })); p.i = 0; p.v = 2; } syncPlane(p, dt); planeSound(p, dt); continue; }
     if (p.wait > 0) { p.wait -= dt; p.rpm = damp(p.rpm, 0.75, 2, dt); syncPlane(p, dt); planeSound(p, dt); continue; }
     const a = p.path[p.i], b = p.path[p.i + 1];
     if (!b) { // end of path
-      if (p.mode === 'land') { p.state = 'parked'; p.v = 0; if (p.onPark) p.onPark(p); }
+      if (p.mode === 'land') { p.state = 'parked'; p.v = 0; const f = p.onPark; p.onPark = null; if (f) f(p); }
       else { scene.remove(p.m.root); if (p.engine) p.engine.stop(); PLANES.splice(PLANES.indexOf(p), 1); }
       continue;
     }
@@ -2931,15 +3021,15 @@ function updatePlanes(dt) {
     const step = Math.min(dist, p.v * dt); p.pos.x += Math.sin(p.yaw) * step; p.pos.z += Math.cos(p.yaw) * step;
     const segL = Math.hypot(b.x - a.x, b.z - a.z) || 1; const k = clamp(1 - dist / segL, 0, 1); p.pos.y = lerp(a.y, b.y, k);
     const climb = (b.y - a.y) / segL; p.m.pitch.rotation.x = damp(p.m.pitch.rotation.x, p.pos.y > 0.5 ? -climb * 1.2 + (p.mode === 'land' && p.pos.y < 6 ? -0.08 : 0) : 0, 3, dt);
-    if (p.mode === 'takeoff' && p.i === 3 && dist < 1.5) p.wait = 3.5; // run-up
+    if (p.mode === 'takeoff' && p.i === 3 + (p.io || 0) && dist < 1.5) p.wait = 3.5; // run-up
     if (dist < (p.pos.y > 2 ? 8 : 1.2)) p.i++;
-    p.rpm = p.mode === 'land' ? (p.pos.y > 1 ? 0.7 : p.v > 8 ? 0.35 : 0.3) : (p.i >= 4 ? 1 : 0.4);
+    p.rpm = p.mode === 'land' ? (p.pos.y > 1 ? 0.7 : p.v > 8 ? 0.35 : 0.3) : (p.i >= 4 + (p.io || 0) ? 1 : 0.4);
     if (p.mode === 'land' && p.i === 4 && !p.touched) { p.touched = true; AU.noiseHit({ dur: 0.5, f: 400, q: 1, gain: 0.3 * AU.spat(p.pos, 40).g, wet: 0.3 }); }
     syncPlane(p, dt); planeSound(p, dt);
   }
 }
 function planeSound(p, dt) { if (!p.engine) return; const sp = AU.spat(p.pos, 70); p.engine.set(p.rpm, (0.06 + p.rpm * 0.18) * sp.g * 3, sp.pan); }
-function departPlane(p) { p.state = 'turn'; p.mode = 'takeoff'; if (!p.engine && AU.ctx) p.engine = AU.engine('plane'); }
+function departPlane(p) { p.state = 'hold'; p.mode = 'takeoff'; if (!p.engine && AU.ctx) p.engine = AU.engine('plane'); }
 function flyover() { // ambient plane passing high above
   const g = { plane: { c: '#ddd', s: '#555', reg: 'D-EXYZ', low: chance(0.5) } };
   const m = makePlane({ color: '#ddd', stripe: pick(['#555', '#8a2a22', '#2a4a8a']), reg: '' }); scene.add(m.root);
@@ -2948,20 +3038,38 @@ function flyover() { // ambient plane passing high above
 }
 
 /* ---------------------------------------------------------------- guest lifecycle */
-function arrivalDue() { return S.booking && !S.booking.spawned && S.time >= S.booking.arrival - 55; }
+const guestIn = ri => S.guests[ri];
+const isGuest = g => S.guests.includes(g);
+function clearGuest(g) { const i = S.guests.indexOf(g); if (i >= 0) S.guests[i] = null; S.bookings = S.bookings.filter(b => b.g !== g); }
+function roomFree(ri, arrival) { if (!roomOwned(ri) || S.bookings.some(b => b.ri === ri)) return false; const g = S.guests[ri]; return !g || (g.kind !== 'hostile' && g.inRoom && g.checkoutDay <= S.day && arrival >= 10 * 60 + 30); }
+function freeRooms(arrival = 1440) { return [0, 1, 2, 3].filter(ri => roomFree(ri, arrival)); }
+function refreshKeys() { DYN.keys.forEach((k, i) => { k.visible = roomOwned(i) && !(S.guests[i] && S.guests[i].inRoom) && !(HELD.kind === 'key' && HELD.data === i); }); if (G_.keyNeeded) DYN.keyHb.userData.target = DYN.keys[G_.keyNeeded - 1]; }
+const nextBooking = () => S.bookings.find(b => !b.spawned && S.time >= b.arrival - 55);
+function arrivalDue() { return !!nextBooking() && !planeMoving(); }
 function startArrival() {
-  const g = S.booking.g; S.booking.spawned = true; notify(t('planeIncoming'));
+  const b = nextBooking(); if (!b) return; const g = b.g; g.ri = b.ri; b.spawned = true; notify(t('planeIncoming'));
   const p = spawnPlane(g, 'land'); G_.arrPlane = p;
-  p.onPark = () => { setTimeout(() => { if (p.engine) { p.engine.stop(); p.engine = null; } p.rpm = 0; }, 1500); setTimeout(() => guestDisembark(g, p), 3500); };
+  p.onPark = () => { setTimeout(() => { if (p.engine) { p.engine.stop(); p.engine = null; } p.rpm = 0; }, 1500); setTimeout(() => { if (PLANES.includes(p) && G_.mode !== 'sleep') guestDisembark(g, p); }, 3500); };
+}
+const COUNTER_PT = [-3.9, 0.1];
+function counterBusy(me) { return NPCS.some(m => m !== me && ['counter', 'awaitKey', 'toCounter', 'checkout'].includes(m.state)); }
+function counterGuest() { return NPCS.find(n => n.state === 'awaitKey') || NPCS.find(n => n.state === 'counter') || null; }
+function toCounter(n) {
+  n.state = 'toCounter';
+  walkTo(n, [[-3, -1.2], COUNTER_PT], () => { n.state = 'counter'; n.faceYaw = -Math.PI / 2; n.arrivedAt = S.time; notify(t('guestWaiting')); AU.knock(V3(-4.75, 1.1, 1.3), 1); tutorialCheck(); });
 }
 function guestDisembark(g, p) {
   p.m.door.rotation.y = -1.2; setTimeout(() => p.m.door.rotation.y = 0, 2500);
-  const n = spawnNPC(g, V3(-7.6, 0, -19.6), Math.PI); n.state = 'arrive'; G_.guestNPC = n; S.guest = g; g.planeRef = true;
-  walkTo(n, [[-6.5, -14], [-3.2, -8.6], [-3, -6.8], [-3, -4.2], [-3.6, -1.2], [-3.9, 0.1]], () => { n.state = 'counter'; n.faceYaw = -Math.PI / 2; n.arrivedAt = S.time; notify(t('guestWaiting')); AU.knock(V3(-4.75, 1.1, 1.3), 1); tutorialCheck(); });
+  const ri = g.ri || 0, sx = SPOT_X[ri]; const old = S.guests[ri]; if (old && old !== g) { const on = NPCS.find(n => n.g === old); finishStay(old); if (on) leaveToPlane(on, false); }
+  const n = spawnNPC(g, V3(sx - 1.6, 0, -19.6), Math.PI); n.state = 'arrive'; if (ri) n.speed = 1.7; S.guests[ri] = g; g.planeRef = true;
+  walkTo(n, [[sx - 0.5, -14], [-3.2, -8.6], [-3, -6.8], [-3, -4.2]], () => {
+    n.speed = 1.25; if (!counterBusy(n)) { toCounter(n); return; }
+    const k = NPCS.filter(m => m !== n && (m.state === 'queue' || m.state === 'toQueue')).length; n.state = 'toQueue'; walkTo(n, [[-1.9 + (k % 2) * 1.0, -4.4 + Math.floor(k / 2)]], () => { n.state = 'queue'; n.faceYaw = -0.6; });
+  });
 }
 function openDesk(n) { G_.deskGuest = n; n.talking = 2; showDesk(n); }
 function doCheckin(n) {
-  const g = n.g; g.checkedIn = true; g.roomSnap = { ...S.room, dirtN: DECALS.filter(d => d.kind === 'dirt').length };
+  const g = n.g; g.checkedIn = true; g.roomSnap = { ...RM(g.ri), dirtN: RM(g.ri).dirt };
   g.notes = [];
   const r = g.roomSnap; if (!r.bed) g.notes.push('bed'); if (r.dirtN > 0) g.notes.push('dirt'); if (r.tp < 1) g.notes.push('tp'); if (!r.soap) g.notes.push('soap'); if (r.drinks < 2 || r.snacks < 2) g.notes.push('fridge');
   if (S.time - (n.arrivedAt || S.time) > 90) g.notes.push('wait');
@@ -2971,44 +3079,43 @@ function doCheckin(n) {
 }
 function cashGiven(due) { const opts = [10, 20, 50, 100, 200, 500].map(s => Math.ceil(due / s) * s).filter(v => v >= due); const v = pick(opts.slice(1, 4).concat(opts[0])); return v === due && chance(0.6) ? Math.ceil((due + 1) / 50) * 50 : v; }
 function paymentDone(ok, delta) {
-  const p = G_.payment; const g = p.g; G_.payment = null;
+  const p = G_.payment; if (p.done) { p.done(ok, delta); return; } const g = p.g; G_.payment = null;
   addMoney(g.total, g.name + ' – ' + g.nights + ' ' + (g.nights > 1 ? t('nights') : t('night')));
   if (delta) { addMoney(delta, t('change')); }
   if (!ok) g.notes.push('change');
-  AU.ding(); G_.keyNeeded = true; p.n.state = 'awaitKey'; notify(t('takeKeyNow')); setObjectiveDirty(); tutorialCheck();
+  AU.ding(); G_.keyNeeded = g.ri + 1; refreshKeys(); p.n.state = 'awaitKey'; notify(t('takeKeyNow')); setObjectiveDirty(); tutorialCheck();
   S.stats.guests++;
 }
-function takeKey() { if (!G_.keyNeeded || HELD.kind) return; DYN.keys[0].visible = false; setHeld('key'); AU.pickup(); tutorialCheck(); }
+function takeKey() { if (!G_.keyNeeded || HELD.kind) return; HELD.data = G_.keyNeeded - 1; setHeld('key'); refreshKeys(); AU.pickup(); tutorialCheck(); }
 function giveKey(n) {
-  setHeld(null); G_.keyNeeded = false; AU.pickup(); n.state = 'toRoom'; n.g.inRoom = true; n.g.checkoutDay = S.day + n.g.nights; S.booking = null;
+  setHeld(null); G_.keyNeeded = false; AU.pickup(); n.state = 'toRoom'; n.g.inRoom = true; n.g.checkoutDay = S.day + n.g.nights; S.bookings = S.bookings.filter(b => b.g !== n.g); refreshKeys();
   say(n, n.g.kind === 'hostile' ? T2('Danke… Gute Nacht.', 'Thank you… Good night.') : T2('Danke! Bis später.', 'Thanks! See you later.'));
-  DYN.dGuest.locked = false;
-  walkTo(n, [[-2.4, -2.4], [0.2, -3], [2.0, -3], [3.8, -1.5]], () => { n.state = 'room'; n.pose = 'stand'; n.faceYaw = Math.PI / 2; });
-  if (n.g.kind === 'hostile' && n.g.tells.includes('noShadow')) {}
+  walkTo(n, roomPath(n.g.ri), () => { n.state = 'room'; n.pose = 'stand'; n.faceYaw = Math.PI / 2; });
   tutorialCheck(); setObjectiveDirty();
 }
 function rejectGuest(n) {
   const g = n.g; hideDesk(); n.state = 'leave';
   if (g.kind === 'hostile') { S.flags.rejectedHostile = S.day; say(n, pick([T2('Sie werden es bereuen.', 'You will regret this.'), T2('…Ich komme wieder. Heute Nacht.', '…I\'ll be back. Tonight.')]), 4); }
   else { changeRep(g.kind === 'friendly' ? -6 : -4); say(n, g.kind === 'friendly' ? T2('Weil ich Hörner habe?! Unglaublich.', 'Because I have horns?! Unbelievable.') : T2('Wie bitte? Ich habe gebucht!', 'Excuse me? I have a booking!'), 4); addReview(g, 1, [T2('Abgewiesen – trotz Buchung!', 'Turned away despite booking!')]); }
-  S.booking = null; S.guest = null;
+  clearGuest(g);
   leaveToPlane(n, true);
   setObjectiveDirty();
 }
+const roomPath = ri => ri ? [[-2.4, -2.4], [-3, -4.2], [-3, -7.6], [4, -7.4], [9, -8.2], roomP(ri, 0.1, -3), roomP(ri, 2.0, -3), roomP(ri, 3.8, -1.5)] : [[-2.4, -2.4], [0.2, -3], [2.0, -3], [3.8, -1.5]];
+const planeWalk = ri => { const sx = SPOT_X[ri || 0]; return [[-3, -4.2], [-3, -6.8], [-3.2, -8.6], [sx - 0.5, -14], [sx - 1.6, -19.6]]; };
 function leaveToPlane(n, fromCounter) {
-  const pts = fromCounter ? [[-3.6, -1.2], [-3, -4.2], [-3, -6.8], [-3.2, -8.6], [-6.5, -14], [-7.6, -19.6]] : [[3.8, -1.5], [2.0, -3], [0.2, -3], [-2.4, -2.4], [-3.6, -1.2], [-3.9, 0.1]];
+  n.state = 'leave'; n.pose = 'stand'; if (n.g.ri) n.speed = 1.7;
+  const pts = (fromCounter ? [[-3.6, -1.2]] : roomPath(n.g.ri || 0).reverse()).concat(planeWalk(n.g.ri));
   walkTo(n, pts, () => {
-    if (!fromCounter) return;
-    removeNPC(n); if (G_.guestNPC === n) G_.guestNPC = null;
-    const p = PLANES.find(pp => pp.g === n.g); if (p) { setTimeout(() => { if (!p.engine && AU.ctx) p.engine = AU.engine('plane'); p.rpm = 0.4; p.state = null; setTimeout(() => departPlane(p), 2500); }, 1500); }
+    removeNPC(n);
+    const p = PLANES.find(pp => pp.g === n.g); if (p) { setTimeout(() => { if (!p.engine && AU.ctx) p.engine = AU.engine('plane'); p.rpm = 0.4; setTimeout(() => departPlane(p), 2500); }, 1500); }
   });
 }
 function startCheckout(n) {
   n.state = 'checkout'; n.pose = 'stand';
-  walkTo(n, [[3.8, -1.5], [2.0, -3], [0.2, -3], [-2.4, -2.4], [-3.6, -1.2], [-3.9, 0.1]], () => {
+  walkTo(n, roomPath(n.g.ri || 0).reverse().concat([[-3.6, -1.2], COUNTER_PT]), () => {
     n.faceYaw = -Math.PI / 2; n.talking = 2;
-    DYN.keys[0].visible = true; AU.pickup();
-    finishStay(n.g);
+    AU.pickup(); finishStay(n.g); refreshKeys();
     leaveToPlane(n, true);
   });
 }
@@ -3016,14 +3123,15 @@ function finishStay(g) {
   let stars = 5; const notes = g.notes || [];
   const pen = { bed: 1.5, dirt: 1, tp: 1, soap: 0.5, fridge: 0.5, change: 1, wait: 1, service: 1.5, blood: 2, scare: 0.5 };
   notes.forEach(k => stars -= pen[k] || 0);
+  const R = RM(g.ri || 0);
   if (DECALS.some(d => d.kind === 'blood') || BODY.length) { stars -= 2; notes.push('blood'); }
-  if (S.upg.comfort1) stars += 0.3; if (S.upg.comfort2) stars += 0.4; if (S.upg.lounge) stars += 0.3; if (g.kind === 'friendly') stars += 0.5;
+  if (S.upg.comfort1) stars += 0.3; if (S.upg.comfort2) stars += 0.4; if (S.upg.lounge) stars += 0.3; if (S.upg.breakfast) stars += 0.3; if (S.upg.spa) stars += 0.4; if (g.kind === 'friendly') stars += 0.5;
   stars = clamp(Math.round(stars), 1, 5);
   const txt = notes.length ? notes.map(k => t('rc.' + k)).filter(Boolean).slice(0, 2) : [pick(stars >= 4 ? L[LANG].rc.great : L[LANG].rc.ok)];
   addReview(g, stars, txt);
   // room becomes dirty
-  S.room.bed = false; spawnRoomDirt(irand(2, 4)); S.room.tp = Math.max(0, S.room.tp - 1); if (chance(0.5)) S.room.soap = 0; refreshRoom();
-  S.guest = null; G_.guestNPC = null; setObjectiveDirty();
+  R.bed = false; spawnRoomDirt(g.ri || 0, irand(2, 4)); R.tp = Math.max(0, R.tp - 1); if (chance(0.5)) R.soap = 0; refreshRoom();
+  clearGuest(g); setObjectiveDirty();
 }
 function addReview(g, stars, txt) {
   S.reviews.unshift({ n: g.name, s: stars, t: txt.join(' '), d: S.day }); S.reviews = S.reviews.slice(0, 30);
@@ -3034,22 +3142,22 @@ function changeRep(d) { S.rep = clamp(S.rep + d, 0, 100); }
 function addMoney(v, why) { S.money += v; S.tx.unshift({ d: S.day, tm: fmtTime(S.time), v: Math.round(v), w: why }); S.tx = S.tx.slice(0, 40); }
 
 /* ---------------------------------------------------------------- room service */
-function scheduleService() { const g = S.guest; if (!g || !g.inRoom || g.serviceAsked === S.day || g.kind === 'hostile') return; if (S.time > 600 && S.time < 1230 && chance(0.0009 * G_.timeScale)) { g.serviceAsked = S.day; ringPhone({ kind: 'service' }); } }
+function scheduleService() { const g = pick(S.guests); if (!g || !g.inRoom || g.serviceAsked === S.day || g.kind === 'hostile' || g.checkoutDay <= S.day || G_.phoneRinging) return; if (S.time > 600 && S.time < 1230 && chance(0.0009 * G_.timeScale)) { g.serviceAsked = S.day; ringPhone({ kind: 'service', g }); } }
 function deliverService(n) { const g = n.g; HELD.n--; if (HELD.n <= 0) setHeld(null); else refreshVM(); g.service = null; say(n, T2('Danke, sehr nett!', 'Thanks, very kind!')); notify(t('deliverOk'), 'good'); changeRep(1); setObjectiveDirty(); }
-function checkServiceLate() { const g = S.guest; if (g && g.service && S.time > g.service.due) { g.service = null; (g.notes ||= []).push('service'); notify(t('serviceLate'), 'bad'); setObjectiveDirty(); } }
+function checkServiceLate() { for (const g of S.guests) if (g && g.service && S.time > g.service.due) { g.service = null; (g.notes ||= []).push('service'); notify(t('serviceLate'), 'bad'); setObjectiveDirty(); } }
 
 /* ---------------------------------------------------------------- phone */
 function ringPhone(call) { if (G_.phoneRinging) return; G_.phoneRinging = true; G_.phoneCall = call; G_.phoneT = 0; G_.phoneRings = 0; notify(t('phoneRing')); }
 function updatePhone(dt) {
   if (!G_.phoneRinging) return; G_.phoneT -= dt;
   if (G_.phoneT <= 0) { G_.phoneT = 3; G_.phoneRings++; AU.ringPhone(V3(-6.85, 1.5, -1.3)); if (DYN.phoneHs) DYN.phoneHs.position.x = DYN.phoneHs.userData.bx + (Math.random() - 0.5) * 0.01; }
-  if (G_.phoneRings > 14) { G_.phoneRinging = false; if (G_.phoneCall.kind === 'service') { (S.guest?.notes || []).push('service'); } }
+  if (G_.phoneRings > 14) { G_.phoneRinging = false; const c = G_.phoneCall; if (c.kind === 'service') (c.g.notes ||= []).push('service'); else if (c.id) { delete S.flags['st_' + c.id]; G_.storyCD = S.time + 40; } }
 }
 function answerPhone() {
   if (!G_.phoneRinging) return; G_.phoneRinging = false; const c = G_.phoneCall; AU.click();
   if (c.kind === 'service') {
-    const g = S.guest; if (!g) return; const item = pick(['drinks', 'snacks', 'tp', 'soap']); g.service = { item, due: S.time + 60 };
-    dialog([{ sp: g.name + ' (' + t('room') + ' 1)', tx: T2('Hallo? Könnten Sie mir bitte ', 'Hello? Could you please bring me ') + t('it.' + item) + T2(' aufs Zimmer bringen? Danke!', '? Thanks!') }], () => { notify(t('serviceT', t('it.' + item))); setObjectiveDirty(); });
+    const g = c.g; if (!isGuest(g)) return; const item = pick(['drinks', 'snacks', 'tp', 'soap']); g.service = { item, due: S.time + 60 };
+    dialog([{ sp: g.name + ' (' + t('room') + ' ' + (g.ri + 1) + ')', tx: T2('Hallo? Könnten Sie mir bitte ', 'Hello? Could you please bring me ') + t('it.' + item) + T2(' aufs Zimmer bringen? Danke!', '? Thanks!') }], () => { notify(t('serviceT', t('it.' + item))); setObjectiveDirty(); });
   } else if (c.kind === 'story') { dialog(c.lines(), c.done); }
 }
 
@@ -3063,21 +3171,21 @@ const STORY = [
   { day: 7, at: 20 * 60, id: 'vet2', lines: () => [{ sp: 'Dr. Weber', tx: T2('Lori hat heute die Tierarzthelferin gebissen. Das ist ein gutes Zeichen. Glaube ich.', 'Lori bit my assistant today. That\'s a good sign. I think.') }] },
 ];
 function updateStory() {
-  for (const s of STORY) if (!S.flags['st_' + s.id] && S.day === s.day && S.time >= s.at && !G_.phoneRinging && !G_.hunt) { S.flags['st_' + s.id] = 1; ringPhone({ kind: 'story', lines: s.lines, done: s.done }); }
+  if (G_.phoneRinging || G_.hunt || G_.final || PL.inTruck || !inHome() || (G_.storyCD && S.time < G_.storyCD && S.time > G_.storyCD - 60)) return;
+  for (const s of STORY) if (!S.flags['st_' + s.id] && S.time >= s.at && S.time < s.at + 240 && (s.cond ? s.cond() : S.day >= s.day)) { S.flags['st_' + s.id] = 1; G_.storyCD = S.time + 60; ringPhone({ kind: 'story', id: s.id, lines: s.lines, done: s.done }); return; }
 }
 
 /* ---------------------------------------------------------------- daily requests */
 function generateRequests() {
   S.requests = [];
-  const roomFree = !S.guest || (S.guest.checkoutDay <= S.day);
-  if (!roomFree || S.booking) return;
+  const free = freeRooms().length; if (!free) return;
   const maxArr = S.upg.rwlights ? 21 * 60 : 19 * 60;
   if (S.day === 1) { const g = genGuest('human', { nights: 1 }); S.requests.push({ g, arrival: 11 * 60 }); notify(t('newBooking')); return; }
-  if (S.day === 2) { const g = genGuest('hostile', { nights: 1, tells: ['noReflection', 'nameMismatch'], monLook: false }); S.requests.push({ g, arrival: 14 * 60 + 30 }); S.requests.push({ g: genGuest('human'), arrival: 16 * 60 }); notify(t('newBooking')); return; }
-  const n = 1 + (S.rep > 55 ? 1 : 0) + (S.upg.runway ? 1 : 0);
+  if (S.day === 2) { const g = genGuest('hostile', { nights: 1, tells: ['noReflection', 'nameMismatch'], monLook: false }); g.mon = 'skin'; S.requests.push({ g, arrival: 14 * 60 + 30 }); S.requests.push({ g: genGuest('human'), arrival: 16 * 60 }); notify(t('newBooking')); return; }
+  const n = free + (S.rep > 55 ? 1 : 0) + (S.upg.runway ? 1 : 0) + (S.upg.neon ? 1 : 0);
   for (let i = 0; i < n; i++) {
-    const r = Math.random(); const kind = r < 0.3 ? 'hostile' : r < 0.52 ? 'friendly' : 'human';
-    const g = genGuest(kind); const arr = irand(Math.max(S.time + 90, 10 * 60) / 15, maxArr / 15) * 15; if (arr > maxArr) continue;
+    const r = Math.random(); const kind = r < 0.27 ? 'hostile' : r < 0.5 ? 'friendly' : 'human';
+    const g = genGuest(kind); const arr = irand(Math.max(S.time + 90, 10 * 60 + 30) / 15, maxArr / 15) * 15; if (arr > maxArr) continue;
     S.requests.push({ g, arrival: arr });
   }
   S.requests.sort((a, b) => a.arrival - b.arrival);
@@ -3085,20 +3193,20 @@ function generateRequests() {
 }
 function acceptRequest(i) {
   const r = S.requests[i]; if (!r) return;
-  if (S.guest && S.guest.checkoutDay > S.day) { notify(t('roomBusy'), 'bad'); return; }
-  if (S.guest && S.guest.inRoom && r.arrival < 10 * 60 + 30) { notify(t('roomBusy'), 'bad'); return; }
-  S.booking = { g: r.g, arrival: r.arrival, spawned: false }; S.requests = []; notify(t('accepted') + ': ' + r.g.booking.name + ' ' + fmtTime(r.arrival), 'good');
+  const fr = freeRooms(r.arrival); if (!fr.length) { notify(t('roomBusy'), 'bad'); return; }
+  const ri = fr.find(x => roomReady(x)) ?? fr[0]; r.g.ri = ri;
+  S.bookings.push({ g: r.g, arrival: r.arrival, spawned: false, ri }); S.requests.splice(i, 1); if (!freeRooms().length) S.requests = [];
+  notify(t('accepted') + ': ' + r.g.booking.name + ' ' + fmtTime(r.arrival) + ' → ' + t('room') + ' ' + (ri + 1), 'good');
   tutorialCheck(); setObjectiveDirty();
 }
 
 /* ---------------------------------------------------------------- room state visuals */
-function roomReady() { return S.room.bed && S.room.dirt === 0 && S.room.tp >= 1 && S.room.soap && S.room.drinks >= 2 && S.room.snacks >= 2; }
+function roomReady(ri) { const r = RM(ri); return r.bed && r.dirt === 0 && r.tp >= 1 && !!r.soap && r.drinks >= 2 && r.snacks >= 2; }
 function refreshRoom() {
-  DYN.gBed.made.visible = S.room.bed; DYN.gBed.messy.visible = !S.room.bed;
-  DYN.tpRolls.forEach((r, i) => r.visible = S.room.tp > i);
-  DYN.soapFill.visible = !!S.room.soap;
-  // fridge contents
-  fillFridgeModel(DYN.gFridge, S.room.drinks, S.room.snacks); fillFridgeModel(DYN.mFridge, S.stock.drinks, S.stock.snacks);
+  DYN.rooms.forEach((D, ri) => { const r = RM(ri);
+    D.bed.made.visible = r.bed; D.bed.messy.visible = !r.bed; D.tpRolls.forEach((q, i) => q.visible = r.tp > i); D.soapFill.visible = !!r.soap;
+    fillFridgeModel(D.fridge, r.drinks, r.snacks); for (const k of ['comfort1', 'comfort2', 'comfort3']) D[k].visible = !!S.upg[k]; });
+  fillFridgeModel(DYN.mFridge, S.stock.drinks, S.stock.snacks); refreshKeys(); refreshExtras();
   // shelf visual
   DYN.shelfItems.clear(); let k = 0; const add = (n, mk) => { for (let i = 0; i < Math.min(n, 8); i++) { mk(i); k++; } };
   const at = (o, x, y, z, ry = 0) => { o.position.set(x, y, z); o.rotation.y = ry; return o; };
@@ -3109,18 +3217,19 @@ function refreshRoom() {
   if (S.owned.thermo) at(fThermo(DYN.shelfItems), -0.45, 1.265, 0, 0.2);
   if (S.owned.uv) at(fUVLamp(DYN.shelfItems), -0.25, 1.265, 0, 0.5);
   // upgrades
-  DYN.comfort1.visible = !!S.upg.comfort1; DYN.comfort2.visible = !!S.upg.comfort2; DYN.rwLights.visible = !!S.upg.rwlights; DYN.extLamps.visible = !!S.upg.extlights;
+  DYN.rwLights.visible = !!S.upg.rwlights; DYN.extLamps.visible = !!S.upg.extlights;
   if (DYN.newRunway) DYN.newRunway.visible = !!S.upg.runway; if (DYN.coffee) DYN.coffee.visible = !!S.upg.lounge;
   DYN.bat.visible = !S.tools.bat; DYN.broom.visible = !S.tools.broom; DYN.bagRoll.visible = !S.tools.bag;
 }
-function makeBed() { if (S.room.bed) return; if (HELD.kind !== 'sheets') { if (!HELD.kind && S.stock.sheets > 0) notify(t('needSheets')); else notify(t('needSheets'), 'bad'); return; } HELD.n--; if (HELD.n <= 0) setHeld(null); else refreshVM(); S.room.bed = true; AU.rustle(); setTimeout(() => AU.rustle(), 200); notify(t('bedMade'), 'good'); refreshRoom(); tutorialCheck(); }
-function placeTP() { if (HELD.kind !== 'tp') return; if (S.room.tp >= 2) { notify(t('tpFull')); return; } S.room.tp++; HELD.n--; if (HELD.n <= 0) setHeld(null); else refreshVM(); AU.pickup(); refreshRoom(); tutorialCheck(); }
-function refillSoap() { if (HELD.kind !== 'soap') return; if (S.room.soap) { notify(t('soapFull')); return; } S.room.soap = 1; HELD.n--; if (HELD.n <= 0) setHeld(null); else refreshVM(); AU.pickup(); refreshRoom(); tutorialCheck(); }
-function fillFridge() {
-  openFridge(DYN.gFridge);
-  if (HELD.kind !== 'drinks' && HELD.kind !== 'snacks') { notify(t('it.drinks') + ' ' + S.room.drinks + '/4 · ' + t('it.snacks') + ' ' + S.room.snacks + '/4'); return; }
-  const k = HELD.kind; if (S.room[k] >= 4) { notify(t('fridgeFull')); return; }
-  const n = Math.min(HELD.n, 4 - S.room[k]); S.room[k] += n; HELD.n -= n; if (HELD.n <= 0) setHeld(null); else refreshVM(); AU.pickup(); AU.noiseHit({ dur: 0.2, f: 200, q: 1, gain: 0.2, wet: 0.2, small: true }); refreshRoom(); tutorialCheck();
+function usedOne() { HELD.n--; if (HELD.n <= 0) setHeld(null); else refreshVM(); }
+function makeBed(ri = 0) { const r = RM(ri); if (r.bed) return; if (HELD.kind !== 'sheets') { notify(t('needSheets'), HELD.kind ? 'bad' : ''); return; } usedOne(); r.bed = true; AU.rustle(); setTimeout(() => AU.rustle(), 200); notify(t('bedMade'), 'good'); refreshRoom(); tutorialCheck(); }
+function placeTP(ri = 0) { const r = RM(ri); if (HELD.kind !== 'tp') return; if (r.tp >= 2) { notify(t('tpFull')); return; } r.tp++; usedOne(); AU.pickup(); refreshRoom(); tutorialCheck(); }
+function refillSoap(ri = 0) { const r = RM(ri); if (HELD.kind !== 'soap') return; if (r.soap) { notify(t('soapFull')); return; } r.soap = 1; usedOne(); AU.pickup(); refreshRoom(); tutorialCheck(); }
+function fillFridge(ri = 0) {
+  const r = RM(ri); openFridge(DYN.rooms[ri].fridge);
+  if (HELD.kind !== 'drinks' && HELD.kind !== 'snacks') { notify(t('it.drinks') + ' ' + r.drinks + '/4 · ' + t('it.snacks') + ' ' + r.snacks + '/4'); return; }
+  const k = HELD.kind; if (r[k] >= 4) { notify(t('fridgeFull')); return; }
+  const n = Math.min(HELD.n, 4 - r[k]); r[k] += n; HELD.n -= n; if (HELD.n <= 0) setHeld(null); else refreshVM(); AU.pickup(); AU.noiseHit({ dur: 0.2, f: 200, q: 1, gain: 0.2, wet: 0.2, small: true }); refreshRoom(); tutorialCheck();
 }
 function useShelf() {
   if (HELD.kind === 'crate') { storeCrate('shelf'); return; }
@@ -3136,13 +3245,14 @@ function useMiniFridge() { openFridge(DYN.mFridge);
 }
 function storeCrate(where) {
   const c = HELD.data; if (!c) { setHeld(null); return; }
+  if (c.item.startsWith('cs_')) { notify(T2('Das gehört in die Cessna im Hangar.', 'That goes into the Cessna in the hangar.'), 'bad'); return; }
   const fridgeItem = c.item === 'drinks' || c.item === 'snacks';
   if ((where === 'fridge') !== fridgeItem) { notify(t('notHere'), 'bad'); return; }
   if (c.item === 'thermo' || c.item === 'uv') S.owned[c.item] = true; else S.stock[c.item] += c.qty;
   notify(t('stored') + ': ' + (SHOP.find(s => s.id === c.item)?.name() || c.item) + (c.qty > 1 ? ' ×' + c.qty : ''), 'good');
   setHeld(null); AU.pickup(); refreshRoom();
 }
-const TAKE_MAX = { tp: 2, drinks: 4, snacks: 4, sheets: 1, soap: 1 };
+const TAKE_MAX = { tp: 4, drinks: 8, snacks: 8, sheets: 2, soap: 2 };
 function takeItem(k) { const n = Math.min(TAKE_MAX[k], S.stock[k]); if (n <= 0) return; S.stock[k] -= n; setHeld(k, n); AU.pickup(); closeUI(); refreshRoom(); }
 
 /* ---------------------------------------------------------------- shop & upgrades */
@@ -3151,10 +3261,12 @@ const SHOP = [
   { id: 'sheets', e: '', qty: 2, p: 18, name: () => t('it.sheets') }, { id: 'soap', e: '', qty: 3, p: 5, name: () => t('it.soap') }, { id: 'bags', e: '', qty: 10, p: 4, name: () => t('it.bags') },
   { id: 'thermo', e: '', qty: 1, p: 160, once: true, name: () => T2('IR-Thermometer', 'IR thermometer'), d: () => T2('Neue Option an der Theke: Temperatur messen.', 'New desk option: measure temperature.') },
   { id: 'uv', e: '', qty: 1, p: 240, once: true, name: () => T2('UV-Prüflampe', 'UV lamp'), d: () => T2('Echte Pässe zeigen unter UV ein Wasserzeichen.', 'Real passports show a watermark under UV.') },
+  ...[['cs_engine', '', 10000, 'Triebwerk O-320', 'O-320 engine'], ['cs_wing', '', 6000, 'Tragflächen-Satz', 'Wing repair kit'], ['cs_avio', '', 4000, 'Funk & Instrumente', 'Radio & instruments']].map(a => ({ id: a[0], e: a[1], qty: 1, p: a[2], once: true, part: true, name: () => T2(a[3], a[4]), d: () => T2('Ersatzteil für die Cessna. Kiste in den Hangar bringen und einbauen.', 'Spare part for the Cessna. Bring the crate to the hangar and install it.') })),
 ];
+const shopOwned = it => it.once && (S.owned[it.id] || S.cessna.parts[it.id] || [...S.orders, ...S.crateItems, ...S.airCrates].some(o => o.item === it.id) || DROPPED.some(d => d.data && d.data.item === it.id) || (HELD.kind === 'crate' && HELD.data?.item === it.id));
 function orderItem(id) {
   const it = SHOP.find(s => s.id === id); if (!it) return false;
-  if (it.once && (S.owned[id] || S.orders.some(o => o.item === id) || S.crateItems.some(o => o.item === id))) return false;
+  if (shopOwned(it)) return false;
   if (S.money < it.p) { notify(t('lowMoney'), 'bad'); return false; }
   addMoney(-it.p, 'Waldmarkt: ' + it.name()); S.orders.push({ item: id, qty: it.qty, ready: S.time + 45, day: S.day }); AU.beep(); return true;
 }
@@ -3163,26 +3275,33 @@ function collectOrders() {
   if (!isShopOpen()) { say({ g: { first: T2('Verkäuferin', 'Clerk') } }, t('closed')); return; }
   const ready = S.orders.filter(o => o.day < S.day || o.ready <= S.time);
   if (!ready.length) { say({ g: { first: T2('Verkäuferin', 'Clerk') } }, S.orders.length ? T2('Ist noch nicht fertig. Kommen Sie gleich wieder.', 'Not ready yet. Come back shortly.') : T2('Für Sie liegt nichts da.', 'Nothing here for you.')); return; }
-  if (TRUCK.pos.distanceTo(DYN.shopPickupPos) > 30) { say({ g: { first: T2('Verkäuferin', 'Clerk') } }, T2('Wo ist Ihr Wagen? Die Kisten sind schwer.', 'Where\'s your truck? The crates are heavy.')); return; }
-  ready.forEach(o => S.crateItems.push({ item: o.item, qty: o.qty })); S.orders = S.orders.filter(o => !ready.includes(o));
-  refreshCrates(); AU.noiseHit({ dur: 0.3, f: 300, q: 1, gain: 0.4, wet: 0.2 }); notify(t('crateLoaded'), 'good');
+  const byAir = S.cessna.at === 'town' && cessnaReady(); if (!byAir && TRUCK.pos.distanceTo(DYN.shopPickupPos) > 30) { say({ g: { first: T2('Verkäuferin', 'Clerk') } }, T2('Wo ist Ihr Wagen? Die Kisten sind schwer.', 'Where\'s your truck? The crates are heavy.')); return; }
+  ready.forEach(o => (byAir ? S.airCrates : S.crateItems).push({ item: o.item, qty: o.qty })); S.orders = S.orders.filter(o => !ready.includes(o));
+  refreshCrates(); AU.noiseHit({ dur: 0.3, f: 300, q: 1, gain: 0.4, wet: 0.2 }); notify(byAir ? T2('Kisten in die Cessna geladen.', 'Crates loaded into the Cessna.') : t('crateLoaded'), 'good');
   say({ g: { first: T2('Verkäuferin', 'Clerk') } }, pick([T2('Alles drauf. Fahren Sie vorsichtig, nachts sind Dinge auf der Straße.', 'All loaded. Drive carefully, there are things on the road at night.'), T2('Schönen Tag noch. Und grüßen Sie Ihre Katze.', 'Have a nice day. Say hi to your cat.')]));
 }
 const UPG = [
   { id: 'extlights', p: 750, n: () => T2('Außenbeleuchtung', 'Outdoor lighting'), d: () => T2('Laternen ums Haus. Weniger Dunkelheit, weniger Angst.', 'Lamps around the house. Less darkness.') },
   { id: 'lounge', p: 900, n: () => T2('Kaffeeautomat (Rezeption)', 'Coffee machine (reception)'), d: () => T2('Gäste mögen Kaffee. Besserer Ruf.', 'Guests like coffee. Better reputation.') },
-  { id: 'comfort1', p: 1200, n: () => T2('Gästezimmer: Komfort I', 'Guest room: Comfort I'), d: () => T2('Bild, Pflanze, Sessel. +15 € pro Nacht.', 'Picture, plant, armchair. +€15 per night.') },
+  { id: 'comfort1', p: 1200, n: () => T2('Gästezimmer: Komfort I', 'Guest room: Comfort I'), d: () => T2('Bild, Pflanze, Sessel. +40 € pro Nacht.', 'Picture, plant, armchair. +€40 per night.') },
   { id: 'runway', p: 1800, n: () => T2('Landebahn sanieren', 'Resurface runway'), d: () => T2('Mehr Piloten trauen sich her: +1 Anfrage pro Tag.', 'More pilots dare to land: +1 request per day.') },
-  { id: 'comfort2', p: 3000, req: 'comfort1', n: () => T2('Gästezimmer: Komfort II', 'Guest room: Comfort II'), d: () => T2('Fernseher & Kommode. +25 € pro Nacht.', 'TV & cabinet. +€25 per night.') },
+  { id: 'comfort2', p: 3000, req: 'comfort1', n: () => T2('Gästezimmer: Komfort II', 'Guest room: Comfort II'), d: () => T2('Fernseher & Kommode. +60 € pro Nacht.', 'TV & cabinet. +€60 per night.') },
   { id: 'rwlights', p: 4200, req: 'runway', n: () => T2('Landebahnbefeuerung', 'Runway lights'), d: () => T2('Landungen bis 21 Uhr möglich.', 'Landings possible until 9pm.') },
+  { id: 'facade', p: 2500, n: () => T2('Neuer Anstrich', 'New paint'), d: () => T2('Frische Farbe für Haus und Gästehaus. Besserer Ruf.', 'Fresh paint for house and guest house. Better reputation.') },
+  { id: 'garden', p: 3500, n: () => T2('Blumenbeete & Sitzecke', 'Flower beds & seating'), d: () => T2('Sieht schön aus. Besserer Ruf, +30 € pro Nacht.', 'Looks lovely. Better reputation, +€30 per night.') },
+  { id: 'neon', p: 6500, n: () => T2('Leuchtreklame', 'Neon sign'), d: () => T2('Man sieht dich aus der Luft: +1 Anfrage pro Tag.', 'Visible from the air: +1 request per day.') },
+  { id: 'breakfast', p: 9000, req: 'comfort2', n: () => T2('Frühstücksbuffet', 'Breakfast buffet'), d: () => T2('Buffet in der Rezeption. +90 € pro Nacht.', 'Buffet at reception. +€90 per night.') },
+  { id: 'comfort3', p: 16000, req: 'comfort2', n: () => T2('Gästezimmer: Suite', 'Guest room: Suite'), d: () => T2('Samt, Gold und Sekt in allen Zimmern. +200 € pro Nacht.', 'Velvet, gold and bubbly in every room. +€200 per night.') },
+  { id: 'pump2', p: 26000, req: 'fuel', n: () => T2('Großtank & Turbopumpe', 'Large tank & turbo pump'), d: () => T2('4.000 L Tank, Pumpe viermal so schnell. Große Turboprops kommen zum Tanken.', '4,000 L tank, pump four times as fast. Big turboprops come for fuel.') },
+  { id: 'spa', p: 32000, req: 'comfort3', n: () => T2('Badefass & Sauna', 'Hot tub & sauna'), d: () => T2('Neben dem Gästehaus. +180 € pro Nacht.', 'Next to the guest house. +€180 per night.') },
 ];
 const LIC = [
-  { id: 'room2', p: 25000, n: () => T2('Beherbergung II – zweites Gästezimmer', 'Lodging II – second guest room') },
-  { id: 'fuel', p: 40000, n: () => T2('Tanklizenz AVGAS', 'Fuel licence AVGAS') },
-  { id: 'cessna', p: 120000, n: () => T2('Cessna-Reparatur (Hangar)', 'Cessna repair (hangar)') },
-  { id: 'house2', p: 250000, n: () => T2('Gästehaus-Anbau', 'Guest house extension') },
+  { id: 'room2', p: 6500, live: true, d: () => T2('Baut neben dem Haus das Gästehaus mit Zimmer 2. Zwei Gäste gleichzeitig.', 'Builds the guest house with room 2 next to your house. Two guests at once.'), n: () => T2('Beherbergung II – zweites Gästezimmer', 'Lodging II – second guest room') },
+  { id: 'fuel', p: 1900, live: true, n: () => T2('Tanklizenz AVGAS', 'Fuel licence AVGAS'), d: () => T2('Schaltet die Zapfsäule frei: Durchreisende Piloten landen zum Tanken. Erste 200 L inklusive.', 'Unlocks the pump: passing pilots land to refuel. First 200 L included.') },
+  { id: 'cessna', p: 6000, live: true, n: () => T2('Pilotenschein & Cessna-Reparatur', 'Pilot licence & Cessna repair'), d: () => T2('Danach gibt es drei Ersatzteile im Waldmarkt. Einbauen, dann fliegst du sofort in den Ort und nimmst Frachtaufträge an.', 'Then buy three spare parts at Waldmarkt. Install them to fly straight to town and take cargo jobs.') },
+  { id: 'house2', p: 48000, live: true, req: 'room2', n: () => T2('Gästehaus-Anbau', 'Guest house extension'), d: () => T2('Zimmer 3 und 4. Vier Gäste gleichzeitig.', 'Rooms 3 and 4. Four guests at once.') },
 ];
-function buyUpgrade(id) { const u = UPG.find(x => x.id === id); if (!u || S.upg[id]) return; if (u.req && !S.upg[u.req]) return; if (S.money < u.p) { notify(t('lowMoney'), 'bad'); return; } addMoney(-u.p, 'AeroBuild: ' + u.n()); S.upg[id] = true; if (id === 'runway') changeRep(5); AU.ding(); notify(t('bought') + ': ' + u.n(), 'good'); refreshRoom(); }
+function buyUpgrade(id) { const u = UPG.find(x => x.id === id); if (!u || S.upg[id]) return; if (u.req && !S.upg[u.req]) return; if (S.money < u.p) { notify(t('lowMoney'), 'bad'); return; } addMoney(-u.p, 'AeroBuild: ' + u.n()); S.upg[id] = true; if (['runway', 'facade', 'garden'].includes(id)) changeRep(6); AU.ding(); notify(t('bought') + ': ' + u.n(), 'good'); refreshRoom(); }
 
 /* ---------------------------------------------------------------- violence, monsters, cleanup */
 function hittables() {
@@ -3196,6 +3315,7 @@ function hitNPC(n) {
   if (n.g.kind === 'hostile') {
     n.hp--; AU.scream(n.pos, 0.7, 0.8);
     if (!n.hunting) { startHunterFromNPC(n); }
+    if (n.g.mon === 'boss') bossHit(n);
     if (n.hp <= 0) killMonster(n);
     return;
   }
@@ -3204,8 +3324,9 @@ function hitNPC(n) {
   if (n.hp <= 1) { arrestGameOver(); return; }
   say(n, t('hitHuman'), 3); notify(t('guestFled'), 'bad'); changeRep(-15);
   addReview(n.g, 1, [T2('Der Wirt hat mich mit einem Baseballschläger angegriffen!!!', 'The host attacked me with a baseball bat!!!')]);
-  n.g.fled = true; n.speed = 3.2; S.guest = null; S.booking = null; G_.keyNeeded = false; DYN.keys[0].visible = true;
-  const fromRoom = n.pos.x > 1; walkTo(n, (fromRoom ? [[2.0, -3], [0.2, -3]] : []).concat([[-3, -4.2], [-3, -6.8], [-3.2, -8.6], [-6.5, -14], [-7.6, -19.6]]), () => { removeNPC(n); const p = PLANES.find(pp => pp.g === n.g); if (p) { p.state = null; p.rpm = 0.5; if (!p.engine && AU.ctx) p.engine = AU.engine('plane'); setTimeout(() => departPlane(p), 1200); } });
+  if (n.fuel) { n.speed = 3.2; pilotLeaves(n); return; }
+  n.g.fled = true; n.speed = 3.2; if (n.state === 'awaitKey') G_.keyNeeded = false; const ri = n.g.ri || 0; clearGuest(n.g); refreshKeys();
+  walkTo(n, (n.pos.x > 1 ? roomPath(ri).reverse().slice(1, -1) : []).concat(planeWalk(ri)), () => { removeNPC(n); const p = PLANES.find(pp => pp.g === n.g); if (p) { p.rpm = 0.5; if (!p.engine && AU.ctx) p.engine = AU.engine('plane'); setTimeout(() => departPlane(p), 1200); } });
   n.state = 'flee';
 }
 function arrestGameOver() {
@@ -3214,7 +3335,7 @@ function arrestGameOver() {
 }
 const BODY = [];
 function killMonster(n) {
-  AU.splat(); AU.scream(n.pos, 1.1, 1); G_.shake = 0.6;
+  n.g.dead = true; AU.splat(); AU.scream(n.pos, 1.1, 1); G_.shake = 0.6;
   const base = n.pos.clone(); const skin = n.h.skinMat; const dark = mat('#1a0a08', { flat: true }), flesh = mat('#6a1a14', { flat: true });
   const parts = [
     { g: () => { const g = new THREE.Group(); M(sph(0.13, 8, 6), skin, 0, 0, 0, g, 0, 0, 0, [1, 1.15, 1]); M(sph(0.035, 4, 3), mat('#000'), 0.05, 0.03, 0.11, g); M(sph(0.035, 4, 3), mat('#000'), -0.05, 0.03, 0.11, g); M(box(0.1, 0.03, 0.02), flesh, 0, -0.06, 0.11, g); return g; }, y: 1.5 },
@@ -3231,13 +3352,13 @@ function killMonster(n) {
   }
   for (let i = 0; i < 6; i++) addDecal('blood', base.x + rand(-1.3, 1.3), base.z + rand(-1.3, 1.3), rand(0.5, 1.3), 0.056);
   removeNPC(n); S.stats.monsters++; S.kills++;
-  if (S.guest === n.g) { S.guest = null; }
-  if (S.booking && S.booking.g === n.g) S.booking = null;
-  if (G_.deskGuest === n) hideDesk(); if (G_.guestNPC === n) G_.guestNPC = null;
+  const hadKey = n.state === 'awaitKey'; clearGuest(n.g);
+  if (G_.deskGuest === n) hideDesk();
   if (G_.payment && G_.payment.n === n) { G_.payment = null; $('#register').classList.add('hide'); if (G_.ui === 'register') G_.ui = null; }
-  if (G_.keyNeeded) { G_.keyNeeded = false; if (HELD.kind === 'key') setHeld(null); DYN.keys[0].visible = true; }
+  if (G_.keyNeeded && hadKey) { G_.keyNeeded = false; if (HELD.kind === 'key') setHeld(null); } refreshKeys();
   const p = PLANES.find(pp => pp.g === n.g); if (p) { p.abandoned = true; }
   endHunt(true);
+  if (n.g.mon === 'boss') { finaleWon(); return; }
   notify(t('killedMonster'), 'good'); setObjectiveDirty();
 }
 function updateBody(dt) {
@@ -3263,8 +3384,8 @@ function dumpBag() {
 }
 
 /* ---------------------------------------------------------------- the hunt */
-const NAV = { oF: [-3, 8.4], iF: [-3, 4.6], rc: [-2.5, 0.8], rb: [-2.6, -3.4], iB: [-3, -4.6], oB: [-3, -8.4], ctr: [-6.1, 2.6], ctr2: [-6.1, -2.6], odo: [0.1, 3], idi: [2.0, 3], own: [4, 2.8], gdo: [0.1, -3], gdi: [2.0, -3], gst: [3.3, -1.7], bo: [4.85, -2.5], bi: [4.85, -4.1], c1: [-9, 8.6], c2: [-9, -8.6], c3: [9, -8.6], c4: [9, 8.6], ap: [-6, -18], dm: [-11.5, 4.5], pk: [-4, 13] };
-const NAVE = [['oF', 'iF'], ['iF', 'rc'], ['rc', 'rb'], ['rb', 'iB'], ['iB', 'oB'], ['rc', 'ctr'], ['rb', 'ctr2'], ['iF', 'ctr'], ['rc', 'odo'], ['odo', 'idi'], ['idi', 'own'], ['rb', 'gdo'], ['rc', 'gdo'], ['gdo', 'gdi'], ['gdi', 'gst'], ['gst', 'bo'], ['bo', 'bi'], ['oF', 'c1'], ['c1', 'dm'], ['dm', 'c2'], ['c2', 'oB'], ['oB', 'c3'], ['c3', 'c4'], ['c4', 'oF'], ['oB', 'ap'], ['oF', 'pk'], ['c1', 'pk'], ['c2', 'ap']];
+const NAV = { oF: [-3, 8.4], iF: [-3, 4.6], rc: [-2.5, 0.8], rb: [-2.6, -3.4], iB: [-3, -4.6], oB: [-3, -7.6], bk: [4, -7.3], ctr: [-6.1, 2.6], ctr2: [-6.1, -2.6], odo: [0.1, 3], idi: [2.0, 3], own: [4, 2.8], gdo: [0.1, -3], gdi: [2.0, -3], gst: [3.3, -1.7], bo: [4.85, -2.5], bi: [4.85, -4.1], c1: [-9, 8.6], c2: [-9, -8.6], c3: [9, -8.6], c4: [9, 8.6], ap: [-6, -18], dm: [-11.5, 4.5], pk: [-4, 13] };
+const NAVE = [['oF', 'iF'], ['iF', 'rc'], ['rc', 'rb'], ['rb', 'iB'], ['iB', 'oB'], ['rc', 'ctr'], ['rb', 'ctr2'], ['iF', 'ctr'], ['rc', 'odo'], ['odo', 'idi'], ['idi', 'own'], ['rb', 'gdo'], ['rc', 'gdo'], ['gdo', 'gdi'], ['gdi', 'gst'], ['gst', 'bo'], ['bo', 'bi'], ['oF', 'c1'], ['c1', 'dm'], ['dm', 'c2'], ['c2', 'oB'], ['oB', 'bk'], ['bk', 'c3'], ['c3', 'c4'], ['c4', 'oF'], ['oB', 'ap'], ['oF', 'pk'], ['c1', 'pk'], ['c2', 'ap']];
 function segBlocked(a, b) {
   for (const c of COL) { if (!c.on || c.tag === 'door') continue; let t0 = 0, t1 = 1; const dx = b.x - a.x, dz = b.z - a.z; let ok = true;
     for (const [p, d, lo, hi] of [[a.x, dx, c.x0 - 0.2, c.x1 + 0.2], [a.z, dz, c.z0 - 0.2, c.z1 + 0.2]]) { if (Math.abs(d) < 1e-9) { if (p < lo || p > hi) { ok = false; break; } } else { let u0 = (lo - p) / d, u1 = (hi - p) / d; if (u0 > u1) [u0, u1] = [u1, u0]; t0 = Math.max(t0, u0); t1 = Math.min(t1, u1); if (t0 > t1) { ok = false; break; } } }
@@ -3284,51 +3405,75 @@ function setPower(on) {
   if (DYN.pcScreen) DYN.pcScreen.material.emissiveIntensity = on ? 0.4 : 0;
 }
 function startHunt(n) {
-  if (G_.hunt) return; G_.hunt = { n, stage: 'flicker', t: 0 }; n.hunting = true; n.huntState = 'wait'; n.huntT = 5; n.speed = 1.6;
+  if (G_.hunt) return; n.pose = 'stand'; n.walking = false; G_.hunt = { n, stage: 'flicker', t: 0 }; n.hunting = true; n.huntState = 'wait'; n.huntT = 5; n.speed = 1.6;
   AU.flickerBuzz(V3(-3, 2.5, 0));
 }
 function startHunterFromNPC(n) { // daytime aggression after being hit
-  if (!G_.hunt) { G_.hunt = { n, stage: 'chase', t: 0 }; } n.hunting = true; n.huntState = 'chase'; n.reveal = 1; n.h.teeth.visible = true; G_.fear = 1; AU.stinger(); hideDesk(); n.state = 'hunt';
+  if (!G_.hunt) { G_.hunt = { n, stage: 'chase', t: 0 }; } n.hunting = true; n.huntState = 'chase'; dressMonster(n); G_.fear = 1; AU.stinger(); hideDesk(); n.state = 'hunt';
 }
 function updateHunt(dt) {
   const H = G_.hunt; if (!H) return; H.t += dt;
   if (H.stage === 'flicker') {
-    G_.flicker = true; const on = Math.random() > 0.45; for (const k of ['rec', 'own', 'guest', 'bath']) LIGHTS[k].l.intensity = on ? LIGHTS[k].base : 0;
+    G_.flicker = true; const on = Math.random() > 0.45; for (const k of ['rec', 'own', 'guest', 'bath', 'annex']) LIGHTS[k].l.intensity = on ? LIGHTS[k].base : 0;
     if (Math.random() < 0.05) AU.flickerBuzz(V3(-3, 2.5, 0));
     if (H.t > 3.5) { H.stage = 'dark'; H.t = 0; G_.flicker = false; setPower(false); AU.powerDown(); notify(t('powerOut'), 'bad'); notify(t('somethingInside'), 'bad'); AU.setAmb('drone', 0.35, 2); setObjectiveDirty(); }
   } else if (H.stage === 'dark') {
-    if (H.t > 1 && !H.revealed) { H.revealed = true; const n = H.n; n.reveal = 1; n.h.teeth.visible = true; n.h.skinMat = n.h.skinMat; }
+    if (H.t > 1 && !H.revealed) { H.revealed = true; dressMonster(H.n); }
     if (Math.random() < dt * 0.25) AU.whisper(H.n.pos);
   }
 }
+/* Kinds of "Hollow" and how they hunt:
+   skin  – walks, then runs at you            crawl – very fast on all fours, light burns it
+   stare – only moves while nobody looks      shade – invisible unless lit or close
+   boss  – the controller, switches between all of them */
+function pickMon() { const p = ['skin']; if (S.day >= 6) p.push('stare'); if (S.day >= 11) p.push('crawl', 'crawl'); if (S.day >= 17) p.push('shade', 'shade'); return pick(p); }
+const _vs = V3();
+function inView(n) { _vs.set(n.pos.x, 1.2, n.pos.z).project(camera); if (_vs.z > 1 || Math.abs(_vs.x) > 0.95 || Math.abs(_vs.y) > 1.1) return false; return !segBlocked(PL.pos, n.pos); }
+function litByTorch(n) { if (!G_.flash) return false; const v = V3(n.pos.x, 1.0, n.pos.z).sub(camera.position); const d = v.length(); return d < 13 && v.normalize().dot(V3(0, 0, -1).applyQuaternion(camera.quaternion)) > 0.93 && !segBlocked(PL.pos, n.pos); }
+function dressMonster(n) {
+  if (n.dressed) return; n.dressed = true; n.reveal = 1; n.h.teeth.visible = true; const m = n.g.mon, red = mat('#ff2a10', { basic: true });
+  if (m === 'shade') { const b = mat('#050507', { flat: true }); n.h.root.traverse(o => { if (o.isMesh && o !== n.hb && o !== n.h.teeth) o.material = b; }); }
+  if (m === 'stare') { const w = mat('#c9c4b4', { flat: true }); n.h.root.traverse(o => { if (o.isMesh && o.material === n.h.skinMat) o.material = w; }); n.h.root.scale.multiply(V3(0.92, 1.16, 0.92)); }
+  if (n.h.eyes) n.h.eyes.forEach(e => e.material = red);
+}
 function updateHunter(n, dt) {
-  n.huntT -= dt; const pp = PL.pos;
-  const d = Math.hypot(pp.x - n.pos.x, pp.z - n.pos.z);
-  const los = !segBlocked(n.pos, pp) && d < 12;
-  if (n.huntState === 'wait') { if (n.huntT <= 0) { n.huntState = 'stalk'; DYN.dGuest.locked = false; toggleDoor(DYN.dGuest, true); AU.door(true, DYN.dGuest.pos); n.path = []; } }
+  n.huntT -= dt; const pp = PL.pos, m = n.g.mon === 'boss' ? n.g.mode : (n.g.mon || 'skin');
+  const d = Math.hypot(pp.x - n.pos.x, pp.z - n.pos.z), los = !segBlocked(n.pos, pp) && d < (n.g.mon === 'boss' ? 30 : 14);
+  let k = 1, pose = null; // k = speed factor from this kind's rule
+  if (n.huntState !== 'wait') {
+    dressMonster(n);
+    if (m === 'stare') { const seen = inView(n) && (d < 9 || G_.power || litByTorch(n)); if (seen) { k = 0; pose = 'reveal'; if (!n.wasSeen && d < 7) { AU.stinger(); G_.fear = 1; } } else k = 1.45; n.wasSeen = seen; }
+    if (m === 'crawl') { const lit = litByTorch(n); k = lit ? 0.18 : 1.4; pose = 'crawl'; if (lit && !n.wasLit) AU.scream(n.pos, 0.6, 0.7); n.wasLit = lit; }
+    if (m === 'shade') { n.h.root.visible = d < 3.2 || litByTorch(n) || n.hit > 0; k = 0.9; } else n.h.root.visible = true;
+  }
+  if (n.stun > 0) { n.stun -= dt; k = 0; pose = 'hurt'; }
+  if (n.huntState === 'wait') { if (n.huntT <= 0) { n.huntState = 'stalk'; const D = DYN.rooms[n.g.ri || 0].door; D.locked = false; toggleDoor(D, true); n.path = []; } }
   else if (n.huntState === 'stalk') {
-    if (!n.path.length || n.huntT <= 0) { const keys = Object.keys(NAV); const tgt = chance(0.6) ? pp.clone() : V3(...[NAV[pick(keys)][0], 0, NAV[pick(keys)][1]]); n.path = navPath(n.pos, tgt); n.huntT = rand(5, 9); }
-    if (los && d < 9) { n.huntState = 'chase'; AU.scream(n.pos, 1.0, 1); G_.fear = 1; n.speed = 3.7; }
-    n.speed = 1.7;
+    if (!n.path.length || n.huntT <= 0) { const q = NAV[pick(Object.keys(NAV))]; n.path = navPath(n.pos, chance(0.65) ? pp.clone() : V3(q[0], 0, q[1])); n.huntT = rand(5, 9); }
+    if (los && d < 9) { n.huntState = 'chase'; if (m !== 'stare') AU.scream(n.pos, 1.0, 1); G_.fear = 1; }
+    n.speed = 1.7 * k;
   } else if (n.huntState === 'chase') {
-    n.speed = 3.75;
+    n.speed = 3.75 * k;
     if (los) n.path = [pp.clone()]; else if (!n.path.length || n.huntT <= 0) { n.path = navPath(n.pos, pp); n.path.push(pp.clone()); n.huntT = 1.2; }
-    if (d < 1.05 && G_.mode === 'play') { caught(n); return; }
-    if (d > 22) { n.huntState = 'stalk'; }
+    if (d < 1.05 && G_.mode === 'play' && !(n.stun > 0) && k > 0) { caught(n); return; }
+    if (d > 26 && n.g.mon !== 'boss') n.huntState = 'stalk';
     G_.fear = Math.max(G_.fear, clamp(1 - d / 10, 0, 1));
   }
-  // move
   let sp = 0;
-  if (n.path.length) { const tg = n.path[0]; const v = V3(tg.x - n.pos.x, 0, tg.z - n.pos.z); const L1 = v.length(); if (L1 < 0.3) n.path.shift(); else { v.normalize(); n.pos.addScaledVector(v, n.speed * dt); n.yaw += angDiff(n.yaw, Math.atan2(v.x, v.z)) * Math.min(1, dt * 10); sp = n.speed; collideCircle(n.pos, 0.28); npcOpenDoors(n.pos); } }
+  if (n.path.length && n.speed > 0) { const tg = n.path[0]; const v = V3(tg.x - n.pos.x, 0, tg.z - n.pos.z); const L1 = v.length(); if (L1 < 0.3) n.path.shift(); else { v.normalize(); n.pos.addScaledVector(v, Math.min(L1, n.speed * dt)); n.yaw += angDiff(n.yaw, Math.atan2(v.x, v.z)) * Math.min(1, dt * 10); sp = n.speed; collideCircle(n.pos, 0.28); npcOpenDoors(n.pos); } }
+  else if (m === 'stare' && d < 14) n.yaw = Math.atan2(pp.x - n.pos.x, pp.z - n.pos.z);
   n.h.root.position.copy(n.pos); n.h.root.rotation.y = n.yaw; n.h.shadow.position.set(n.pos.x, 0.02, n.pos.z);
-  animHuman(n.h, dt, sp * 0.8, sp > 0.1 ? 'hunt' : 'reveal', 1);
-  // footsteps of the thing
-  n.stepT = (n.stepT || 0) - dt * sp; if (n.stepT < 0) { n.stepT = 0.9; AU.step(surfaceAt(n.pos), n.pos, 1.4); }
+  animHuman(n.h, dt, sp * 0.8, pose || (sp > 0.1 ? 'hunt' : 'reveal'), 1);
+  n.stepT = (n.stepT || 0) - dt * sp; if (n.stepT < 0) { n.stepT = m === 'crawl' ? 0.55 : 0.9; AU.step(surfaceAt(n.pos), n.pos, m === 'stare' ? 0.7 : 1.4); }
 }
 function caught(n) {
+  if (S.owned.amulet && G_.amuletDay !== S.day && n.g.mon !== 'boss') { // Eibe's charm: once per night
+    G_.amuletDay = S.day; n.stun = 5; n.pos.addScaledVector(V3(n.pos.x - PL.pos.x, 0, n.pos.z - PL.pos.z).normalize(), 2.2); collideCircle(n.pos, 0.3); AU.stinger(); AU.scream(n.pos, 1, 1); G_.shake = 0.7; $('#flash').style.opacity = 0.8; setTimeout(() => $('#flash').style.opacity = 0, 120); notify(T2('Das Amulett glüht auf und stößt es zurück!', 'The amulet flares and throws it back!'), 'good'); return;
+  }
   G_.mode = 'scare'; releasePointer(); doJumpscare(() => {
-    const lost = Math.max(Math.min(S.money, 150), Math.round(S.money * 0.3)); S.money -= lost; S.tx.unshift({ d: S.day, tm: fmtTime(S.time), v: -lost, w: T2('Geplündert', 'Robbed') }); changeRep(-15);
-    removeNPC(n); if (S.guest === n.g) S.guest = null; const p = PLANES.find(pp => pp.g === n.g); if (p) p.abandoned = true;
+    if (n.g.mon === 'boss') { showGameOver(t('goCaught'), T2('Der Lotse hat dich eingewiesen. Endgültig. Versuch es noch einmal.', 'The controller has cleared you for landing. For good. Try again.'), () => loadMorning()); return; }
+    const lost = Math.min(5000, Math.max(Math.min(S.money, 150), Math.round(S.money * 0.3))); S.money -= lost; S.tx.unshift({ d: S.day, tm: fmtTime(S.time), v: -lost, w: T2('Geplündert', 'Robbed') }); changeRep(-15);
+    removeNPC(n); clearGuest(n.g); const p = PLANES.find(pp => pp.g === n.g); if (p) p.abandoned = true;
     endHunt(false);
     showGameOver(t('goCaught'), t('goCaughtTx') + ' (−' + fmtMoney(lost) + ')', () => { sleepToMorning(true); });
   });
@@ -3337,10 +3482,16 @@ function endHunt(killed) {
   const H = G_.hunt; G_.hunt = null; G_.flicker = false; AU.setAmb('drone', 0, 3);
   setTimeout(() => { setPower(true); if (killed) notify(t('powerBack')); }, killed ? 2500 : 0);
 }
+const hostileIn = () => NPCS.find(n => n.g.kind === 'hostile' && n.g.inRoom && isGuest(n.g) && !n.hunting);
 function maybeStartNightHunt() {
-  const g = S.guest; if (!g || g.kind !== 'hostile' || !g.inRoom || G_.hunt) return;
-  const n = NPCS.find(x => x.g === g); if (!n) return;
-  if (S.time >= 22 * 60 + 30 || G_.wantSleep) { G_.wantSleep = false; startHunt(n); }
+  if (G_.hunt || G_.final || !(S.time >= 22 * 60 + 30 || G_.wantSleep)) return;
+  const n = hostileIn(); if (!n) return; G_.wantSleep = false; startHunt(n);
+}
+/* something comes out of the forest while you sleep */
+function startIntruder(mon) {
+  const g = genGuest('hostile', { tells: ['noShadow'], monLook: false }); g.mon = mon || pickMon(); g.intruder = true;
+  const n = spawnNPC(g, V3(...pick([[-13, 0, 10], [9, 0, 10], [-12, 0, -11], [9, 0, -11]]))); n.hunting = true; n.huntState = 'stalk'; n.huntT = 0; n.speed = 1.7;
+  G_.hunt = { n, stage: 'dark', t: 0, revealed: true }; setPower(false); AU.powerDown(); AU.setAmb('drone', 0.35, 2); notify(t('powerOut'), 'bad'); setObjectiveDirty(); return n;
 }
 
 /* ---------------------------------------------------------------- ambient horror */
@@ -3352,7 +3503,7 @@ function updateAmbientHorror(dt) {
     else { if (chance(0.6)) AU.bird(); else if (chance(0.2)) AU.crow(); }
     if (chance(0.04) && !G_.night) flyover();
   }
-  if (!G_.night || G_.hunt) return;
+  if (!G_.night || G_.hunt || G_.final) return;
   G_.scareCD -= dt;
   if (G_.scareCD <= 0) {
     G_.scareCD = rand(70, 150);
@@ -3393,6 +3544,432 @@ function updateFigure(dt) {
 }
 
 /* =====================================================================
+   FUEL STATION (licence "fuel"): transit planes, pump, hose, payment
+   ===================================================================== */
+const FUEL_BUY = 1.15, FUEL_SELL = 2.5;
+const fuelCap = () => S.upg.pump2 ? 4000 : 800, fuelRate = () => S.upg.pump2 ? 48 : 9;
+const PUMP = V3(18.6, 0, -15.4), FUEL_SPOT = V3(14, 0, -20);
+const HOSE_LEN = 13;
+const FU = { job: null, plane: null, npc: null, pumping: false, attached: false, litres: 0, hum: null, tick: 0, dispT: 0, lastDisp: '' };
+function fuelState() { return S.fuel || (S.fuel = { stock: 0, order: 0, jobs: [], served: 0 }); }
+
+/* ---- models ---- */
+function fNozzle(par) { // origin = grip, spout points to +z
+  const g = G(0, 0, 0, par), red = mat('#b0281e', { flat: true }), met = mat('#a8a8a4', { flat: true });
+  M(rbox(0.05, 0.075, 0.2, 0.018), red, 0, 0.0, 0.02, g); M(rbox(0.042, 0.15, 0.05, 0.015), red, 0, -0.085, -0.06, g, 0.35);
+  M(cyl(0.02, 0.024, 0.09, 8), met, 0, 0.004, 0.15, g, Math.PI / 2); M(cyl(0.013, 0.015, 0.2, 8), met, 0, -0.022, 0.27, g, Math.PI / 2 + 0.28);
+  M(box(0.012, 0.012, 0.14), MAT.dark, 0, -0.075, 0.03, g, -0.25); M(box(0.014, 0.075, 0.012), MAT.dark, 0, -0.055, 0.1, g); // lever + guard
+  M(cyl(0.022, 0.022, 0.07, 8), MAT.dark, 0, -0.17, -0.09, g, 0.35); return g;
+}
+function buildPump() {
+  const g = DYN.pump = G(PUMP.x, 0, PUMP.z, scene, Math.PI - 0.6);
+  const red = mat('#a83026', { map: TX.paintMetal }), cream = mat('#d8cfb4', { map: TX.paintMetal }), chrome = mat('#b8b8b4', { flat: true });
+  M(rbox(1.5, 0.16, 1.0, 0.05), mat('#8a877e', { flat: true }), 0, 0.08, 0, g); // island
+  for (const s of [-1, 1]) { M(cyl(0.055, 0.055, 0.8, 8), mat('#c8a030', { flat: true }), s * 0.62, 0.5, 0.34, g); M(cyl(0.057, 0.057, 0.12, 8), MAT.dark, s * 0.62, 0.62, 0.34, g); M(sph(0.056, 8, 5), mat('#c8a030', { flat: true }), s * 0.62, 0.9, 0.34, g); }
+  M(rbox(0.62, 0.74, 0.44, 0.05), red, 0, 0.53, 0, g); M(rbox(0.66, 0.09, 0.48, 0.03), chrome, 0, 0.2, 0, g);
+  M(rbox(0.66, 0.68, 0.46, 0.07), cream, 0, 1.26, 0, g); M(rbox(0.68, 0.05, 0.48, 0.02), chrome, 0, 0.93, 0, g);
+  M(rbox(0.5, 0.1, 0.34, 0.04), red, 0, 1.64, 0, g);
+  // lit globe on top
+  const gl = textTex(['AVGAS', '100LL'], { w: 128, h: 128, bg: '#f4ecd0', fg: '#a02020', font: 'bold 34px Arial' });
+  M(cyl(0.05, 0.07, 0.08, 10), chrome, 0, 1.72, 0, g); DYN.pumpGlobe = M(cyl(0.2, 0.2, 0.12, 20), mat('#efe6c8', { flat: true }), 0, 1.95, 0, g, Math.PI / 2);
+  for (const s of [1, -1]) M(new THREE.CircleGeometry(0.175, 20), new THREE.MeshBasicMaterial({ map: gl }), 0, 1.95, s * 0.063, g, 0, s > 0 ? 0 : Math.PI);
+  // mechanical counter display, both sides
+  const cv = document.createElement('canvas'); cv.width = 256; cv.height = 160; const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; DYN.pumpCv = { cv, tx };
+  const dm = new THREE.MeshBasicMaterial({ map: tx });
+  for (const s of [1, -1]) { M(rbox(0.54, 0.38, 0.03, 0.02), MAT.dark, 0, 1.34, s * 0.228, g); M(new THREE.PlaneGeometry(0.48, 0.3), dm, 0, 1.35, s * 0.245, g, 0, s > 0 ? 0 : Math.PI); }
+  const pl = textTex(['Flugbenzin', '1,95 €/L'], { w: 256, h: 96, bg: '#d8cfb4', fg: '#2a2420', font: 'bold 34px Arial' }); M(new THREE.PlaneGeometry(0.34, 0.12), mat(0xffffff, { map: pl }), 0, 1.02, 0.234, g);
+  const ns = textTex(['RAUCHEN', 'VERBOTEN'], { w: 256, h: 128, bg: '#e8e0c8', fg: '#b02018', font: 'bold 44px Arial', border: '#b02018' }); M(new THREE.PlaneGeometry(0.3, 0.15), mat(0xffffff, { map: ns }), 0, 0.62, 0.224, g);
+  M(cyl(0.035, 0.035, 0.03, 10), chrome, 0.2, 0.8, 0.225, g, Math.PI / 2); // lock
+  // holster on the side + swivel for the hose
+  M(rbox(0.09, 0.26, 0.17, 0.02), MAT.dark, 0.35, 1.08, 0, g); M(cyl(0.035, 0.035, 0.1, 8), chrome, 0.36, 1.5, 0, g, 0, 0, Math.PI / 2);
+  DYN.pumpNoz = fNozzle(g); DYN.pumpNoz.position.set(0.425, 1.13, 0.0); DYN.pumpNoz.rotation.set(Math.PI / 2 - 0.25, 0, 0);
+  // fire extinguisher & bucket
+  const fe = G(-0.5, 0.16, -0.2, g); M(cyl(0.075, 0.075, 0.4, 10), mat('#b8201a', { flat: true }), 0, 0.22, 0, fe); M(sph(0.075, 10, 5), mat('#b8201a', { flat: true }), 0, 0.42, 0, fe); M(cyl(0.02, 0.025, 0.07, 6), MAT.dark, 0, 0.51, 0, fe); M(box(0.03, 0.02, 0.12), MAT.dark, 0, 0.55, 0.02, fe); M(cyl(0.012, 0.012, 0.3, 5), MAT.dark, 0.08, 0.34, 0.02, fe, 0, 0, 0.12);
+  const bk = G(0.55, 0.16, -0.28, g); M(cyl(0.13, 0.1, 0.22, 10), mat('#6a7078', { flat: true }), 0, 0.11, 0, bk); M(cyl(0.12, 0.12, 0.01, 10), mat('#1c2a30'), 0, 0.2, 0, bk); M(box(0.03, 0.4, 0.02), MAT.woodL, 0.03, 0.26, 0.02, bk, 0, 0, 0.35); M(box(0.2, 0.03, 0.03), MAT.dark, -0.05, 0.45, 0.02, bk, 0, 0, 0.35);
+  // "out of service" board while there is no licence
+  const oos = DYN.pumpOOS = G(0, 0, 0, g); const ot = textTex(['AUSSER', 'BETRIEB'], { w: 256, h: 160, bg: '#d8c8a0', fg: '#3a2418', font: 'bold 52px "Special Elite", serif' });
+  M(box(0.5, 0.32, 0.015), mat('#a08050', { flat: true }), 0, 1.33, 0.262, oos, 0, 0, 0.07); M(new THREE.PlaneGeometry(0.48, 0.3), mat(0xffffff, { map: ot }), 0, 1.33, 0.272, oos, 0, 0, 0.07);
+  const col = 0.55; addCol(PUMP.x - col, PUMP.z - col, PUMP.x + col, PUMP.z + col);
+  const hb = hitBox(0.1, 1.1, 0, 1.0, 1.7, 0.75, I(pumpLabel, pumpAct), g); hb.userData.target = g;
+  // hose
+  DYN.hose = new THREE.Mesh(new THREE.BufferGeometry(), mat('#161616', { flat: true })); DYN.hose.frustumCulled = false; scene.add(DYN.hose);
+  DYN.plugNoz = fNozzle(scene); DYN.plugNoz.visible = false;
+  DYN.fuelCol = addCol(13.4, -24.8, 14.6, -17.9); DYN.fuelCol.on = false;
+  // painted parking spot
+  const spot = canvasTex(256, 256, c => { c.clearRect(0, 0, 256, 256); c.strokeStyle = '#d8b030'; c.lineWidth = 7; c.setLineDash([26, 14]); c.strokeRect(10, 10, 236, 236); c.setLineDash([]); c.fillStyle = '#d8b030'; c.font = 'bold 52px Arial'; c.textAlign = 'center'; c.fillText('AVGAS', 128, 236); });
+  const sm = new THREE.Mesh(new THREE.PlaneGeometry(9, 9), new THREE.MeshLambertMaterial({ map: spot, transparent: true, polygonOffset: true, polygonOffsetFactor: -4 })); sm.rotation.set(-Math.PI / 2, 0, Math.PI); sm.position.set(FUEL_SPOT.x, 0.045, FUEL_SPOT.z); scene.add(sm);
+  drawPump(); updateHose(true); refreshPump();
+}
+function refreshPump() { if (!DYN.pump) return; const on = !!S.upg.fuel; DYN.pumpOOS.visible = !on; }
+function drawPump() {
+  const eur = FU.litres * FUEL_SELL, key = FU.litres.toFixed(1); if (key === FU.lastDisp) return; FU.lastDisp = key;
+  const { cv, tx } = DYN.pumpCv, c = cv.getContext('2d'); c.fillStyle = '#14120e'; c.fillRect(0, 0, 256, 160);
+  const row = (y, s, u) => { const w = 34; for (let i = 0; i < s.length; i++) { const x = 10 + i * w; c.fillStyle = '#ece4cc'; c.fillRect(x, y, w - 4, 56); c.fillStyle = 'rgba(0,0,0,.18)'; c.fillRect(x, y, w - 4, 8); c.fillRect(x, y + 48, w - 4, 8); c.fillStyle = '#181410'; c.font = 'bold 46px "Courier New", monospace'; c.textAlign = 'center'; c.fillText(s[i], x + w / 2 - 2, y + 44); } c.fillStyle = '#e8c860'; c.font = 'bold 30px Arial'; c.textAlign = 'right'; c.fillText(u, 250, y + 42); };
+  row(14, eur.toFixed(2).replace('.', ',').padStart(6, '0'), '€'); row(88, FU.litres.toFixed(1).replace('.', ',').padStart(6, '0'), 'L'); tx.needsUpdate = true;
+}
+const _ha = V3(), _hb = V3(), _hq = new THREE.Quaternion();
+function updateHose(force) {
+  const held = HELD.kind === 'nozzle'; if (!held && !FU.attached && !force && !FU.hoseDirty) return;
+  FU.hoseDirty = held || FU.attached;
+  DYN.pump.updateMatrixWorld(); _ha.set(0.41, 1.5, 0); DYN.pump.localToWorld(_ha);
+  let sag;
+  if (held) { _hb.set(0.2, -0.5, -0.45).applyQuaternion(camera.quaternion).add(camera.position); }
+  else if (FU.attached) { _hb.set(0, -0.2, -0.1); DYN.plugNoz.updateMatrixWorld(); DYN.plugNoz.localToWorld(_hb); }
+  else { _hb.set(0.425, 1.02, 0.17); DYN.pump.localToWorld(_hb); }
+  const out = V3(0.75, 0, 0).applyQuaternion(DYN.pump.quaternion); const pts = [_ha.clone(), _ha.clone().addScaledVector(out, 0.25)];
+  if (held || FU.attached) { for (let i = 1; i < 6; i++) { const k = i / 6, q = _ha.clone().lerp(_hb, k); q.addScaledVector(out, 0.5 * (1 - k)); q.y = Math.max(0.05, lerp(_ha.y, _hb.y, k) - Math.sin(k * Math.PI) * 1.5); pts.push(q); } }
+  else { const m = _ha.clone().addScaledVector(out, 0.45); m.y = 0.45; pts.push(m); }
+  pts.push(_hb.clone());
+  DYN.hose.geometry.dispose(); DYN.hose.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 26, 0.021, 5, false);
+}
+
+/* ---- sound ---- */
+function pumpHum(on) {
+  const C = AU.ctx; if (!C) return;
+  if (!on) { const h = FU.hum; FU.hum = null; if (h) { h.g.gain.setTargetAtTime(0, C.currentTime, 0.09); setTimeout(() => h.src.forEach(o => { try { o.stop(); } catch (e) { } }), 700); AU.noiseHit({ dur: 0.08, f: 260, q: 2, gain: 0.35, wet: 0.1, small: true }); } return; }
+  if (FU.hum) return;
+  const g = C.createGain(); g.gain.value = 0; g.connect(AU.master); const lp = C.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 420; lp.connect(g);
+  const o1 = C.createOscillator(); o1.type = 'sawtooth'; o1.frequency.value = 49; const o2 = C.createOscillator(); o2.type = 'triangle'; o2.frequency.value = 98.7; const og = C.createGain(); og.gain.value = 0.28; o1.connect(og); o2.connect(og); og.connect(lp);
+  const n = AU.src(AU.noise, true), bp = C.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 760; bp.Q.value = 1.1; const ng = C.createGain(); ng.gain.value = 0.3; n.connect(bp); bp.connect(ng); ng.connect(g);
+  const lfo = C.createOscillator(); lfo.frequency.value = 7; const lg = C.createGain(); lg.gain.value = 170; lfo.connect(lg); lg.connect(bp.frequency);
+  [o1, o2, n, lfo].forEach(x => x.start()); g.gain.setTargetAtTime(0.32, C.currentTime, 0.12); FU.hum = { g, src: [o1, o2, n, lfo] };
+  AU.noiseHit({ dur: 0.06, f: 900, q: 3, gain: 0.3, wet: 0.1, small: true });
+}
+
+/* ---- daily jobs ---- */
+function generateFuelJobs(from) {
+  const F = fuelState(); F.jobs = []; if (!S.upg.fuel) return;
+  let n = 1 + (chance(0.5) ? 1 : 0) + (S.rep > 55 ? 1 : 0) + (S.rep > 80 ? 1 : 0) + (S.upg.pump2 ? 1 : 0); let tm = Math.max(from, 8 * 60 + 30) + irand(10, 50);
+  while (n-- > 0 && tm < 18 * 60 + 30) {
+    const r = Math.random(), kind = F.served >= 2 && r < 0.2 ? 'hostile' : r > 0.8 ? 'friendly' : 'human';
+    const g = genGuest(kind, kind === 'hostile' ? { tells: ['noShadow'], monLook: false } : {}); g.jacket = g.jacket || pick(JACKETS);
+    const big = S.upg.pump2 && chance(0.6); if (big) { g.plane = { ...g.plane, type: pick(['Adler TP-12', 'Kormoran 400', 'Albatros 8T']), big: true, low: true }; }
+    F.jobs.push({ g, at: Math.round(tm / 5) * 5, want: big ? irand(60, 150) * 10 : irand(8, 30) * 5, full: chance(0.3) }); tm += irand(130, 230);
+  }
+}
+function fuelMorning() { const F = fuelState(); if (F.order) { F.stock = Math.min(fuelCap(), F.stock + F.order); const o = F.order; F.order = 0; setTimeout(() => notify(T2(`Tankwagen war da: +${o} L AVGAS`, `Fuel truck delivered: +${o} L AVGAS`), 'good'), 2500); } resetFuel(); generateFuelJobs(S.time); }
+function orderFuel(l) {
+  const F = fuelState(), c = Math.round(l * FUEL_BUY); if (F.stock + F.order + l > fuelCap()) { notify(T2('So viel passt nicht in den Tank.', 'That won\'t fit in the tank.'), 'bad'); return; }
+  if (S.money < c) { notify(t('lowMoney'), 'bad'); return; } addMoney(-c, 'AeroTank: ' + l + ' L AVGAS'); F.order += l; AU.beep();
+}
+function buyLicence(id) {
+  const u = LIC.find(x => x.id === id); if (!u || !u.live || S.upg[id] || (u.req && !S.upg[u.req])) return; if (S.money < u.p) { notify(t('lowMoney'), 'bad'); return; }
+  addMoney(-u.p, 'AeroBuild: ' + u.n()); S.upg[id] = true; AU.ding(); notify(t('bought') + ': ' + u.n(), 'good');
+  if (id === 'fuel') { fuelState().stock = 200; generateFuelJobs(S.time + 30); refreshPump(); if (G_.ui === 'pc') renderDesktop(); setTimeout(() => notify(T2('Zapfsäule freigeschaltet – hinterm Haus, neben dem Hangar.', 'Pump unlocked – behind the house, next to the hangar.')), 1500); }
+  if (id === 'room2' || id === 'house2') { for (const ri of id === 'room2' ? [1] : [2, 3]) { S.rooms[ri] = Object.assign(newRoom(), { bed: false, drinks: 0, snacks: 0, tp: 0, soap: 0 }); } syncAnnex(); generateRequestsMore(); setTimeout(() => notify(T2('Das Gästehaus steht rechts neben dem Haus. Zimmer einrichten!', 'The guest house stands to the right of the house. Prepare the rooms!')), 1500); }
+  refreshRoom(); setObjectiveDirty();
+}
+
+/* ---- traffic ---- */
+function planeMoving(except) { return PLANES.some(p => p !== except && p.mode !== 'over' && p.state !== 'parked' && p.state !== 'hold'); }
+const FUEL_IN = LAND_PATH.slice(0, 8).concat([[-6, 0, -38, 4], [-1, 0, -32.5, 4], [9.5, 0, -32, 3.5], [13.6, 0, -28.5, 3], [14, 0, -20, 0]]);
+const FUEL_OUT = [[14, 0, -20, 2], [13, 0, -30, 3.5], [8, 0, -32.5, 4], [-2, 0, -33, 4], [-6, 0, -38, 4]].concat(TO_PATH.slice(1));
+function startFuelArrival(job) {
+  const g = job.g; const p = spawnPlane(g, 'land'); p.path = FUEL_IN.map(a => ({ x: a[0], y: a[1], z: a[2], v: a[3] })); p.fuel = true; if (g.plane.big) p.m.root.scale.setScalar(1.25);
+  Object.assign(FU, { job, plane: p, npc: null, litres: 0, attached: false, pumping: false }); drawPump(); job.st = 'land'; job.spill = 0;
+  notify(T2('Funk: ', 'Radio: ') + g.plane.reg + T2(' kommt zum Tanken rein.', ' inbound for fuel.')); AU.beep(); setObjectiveDirty();
+  // filler cap on the fuselage
+  const cap = p.cap = G(0.5, 1.42, -1.25, p.m.root, Math.PI / 2); M(cyl(0.1, 0.1, 0.03, 14), mat('#c83020', { flat: true }), 0, 0, 0, cap, Math.PI / 2); p.capLid = M(cyl(0.065, 0.075, 0.05, 10), mat('#b8b8b4', { flat: true }), 0, 0, 0.03, cap, Math.PI / 2); M(cyl(0.055, 0.055, 0.035, 10), MAT.dark, 0, 0, 0.005, cap, Math.PI / 2);
+  const ct = textTex(['AVGAS'], { w: 128, h: 40, bg: null, fg: '#a01810', font: 'bold 32px Arial' }); M(new THREE.PlaneGeometry(0.22, 0.07), new THREE.MeshBasicMaterial({ map: ct, transparent: true }), 0, 0.15, 0.02, cap);
+  const hb = p.capHb = new THREE.Mesh(box(0.75, 0.75, 0.6), invisMat); hb.position.set(0, 0, 0.15); cap.add(hb); DYNHIT.push(hb); hb.userData.inter = I(capLabel, capAct); hb.userData.target = cap;
+  p.onPark = () => { p.rpm = 0.3; setTimeout(() => { if (p.engine) { p.engine.stop(); p.engine = null; } p.rpm = 0; }, 900); setTimeout(() => { if (FU.plane === p) pilotOut(p); }, 2600); };
+}
+function pilotOut(p) {
+  const job = FU.job, g = job.g; p.m.door.rotation.y = -1.2; setTimeout(() => p.m.door.rotation.y = 0, 2500);
+  DYN.fuelCol.on = true; if (PL.pos.x > 13 && PL.pos.x < 15 && PL.pos.z > -25.2 && PL.pos.z < -17.5) PL.pos.x = 15.2;
+  const n = spawnNPC(g, V3(15.3, 0, -19.9), 0); n.fuel = true; n.state = 'fuel'; FU.npc = n;
+  walkTo(n, [[15.6, -17.4], [15.9, -16.2]], () => { n.state = 'fuel'; n.faceYaw = Math.PI * 0.75; job.st = 'wait'; job.t0 = S.time; n.talking = 2; say(n, orderText(job), 5); setObjectiveDirty(); });
+}
+function orderText(job) {
+  if (job.g.kind === 'hostile') return T2(`${job.want} Liter. Sie ist… so durstig. Wir sind beide durstig.`, `${job.want} litres. She is… so thirsty. We are both thirsty.`);
+  if (job.full) return job.g.kind === 'friendly' ? T2('Einmal volltanken! Unterm Flügel klebt Harz, nicht wundern.', 'Fill her up! Don\'t mind the resin under the wing.') : T2('Einmal volltanken, bitte!', 'Fill her up, please!');
+  return pick([T2(`${job.want} Liter AVGAS, bitte.`, `${job.want} litres of AVGAS, please.`), T2(`Hallo! ${job.want} Liter, und nicht mehr, ich zähl mit.`, `Hi! ${job.want} litres, not more, I'm counting.`)]);
+}
+
+/* ---- interaction ---- */
+function pumpLabel() { if (!S.upg.fuel) return ''; if (HELD.kind === 'nozzle') return 'E'; if (FU.attached) return null; return FU.job && FU.job.st === 'wait' ? 'E' : null; }
+function pumpAct() {
+  if (!S.upg.fuel) { notify(T2('Dafür brauchst du die Tanklizenz (PC → AeroBuild → Lizenzen).', 'You need the fuel licence (PC → AeroBuild → Licences).')); return; }
+  if (HELD.kind === 'nozzle') { stowNozzle(); return; }
+  if (HELD.kind) { notify(t('handsFull'), 'bad'); return; }
+  if (fuelState().stock < 1) { notify(T2('Der Tank ist leer! Am PC AVGAS bestellen.', 'The tank is empty! Order AVGAS on the PC.'), 'bad'); }
+  setHeld('nozzle'); DYN.pumpNoz.visible = false; AU.clang(PUMP); AU.pickup(); setObjectiveDirty();
+}
+function stowNozzle(snap) {
+  if (HELD.kind === 'nozzle') setHeld(null); DYN.pumpNoz.visible = true; FU.hoseDirty = true; AU.clang(PUMP); if (snap) notify(T2('Der Schlauch reicht nicht weiter.', 'The hose won\'t reach any further.')); setObjectiveDirty();
+}
+function capLabel() { if (!FU.job || !['wait'].includes(FU.job.st)) return null; if (FU.attached) return 'E'; return HELD.kind === 'nozzle' ? 'E' : null; }
+function capAct() {
+  const p = FU.plane;
+  if (FU.attached) { stopPumping(); FU.attached = false; DYN.plugNoz.visible = false; p.capLid.visible = true; setHeld('nozzle'); AU.pickup(); setObjectiveDirty(); return; }
+  if (HELD.kind !== 'nozzle') return;
+  setHeld(null); FU.attached = true; p.capLid.visible = false; const q = DYN.plugNoz; q.visible = true; const sc = p.m.root.scale.x; q.position.set(p.pos.x + 0.5 * sc + 0.36, 1.42 * sc + 0.1, p.pos.z - 1.25 * sc); q.rotation.set(0, -Math.PI / 2, 0); AU.clang(q.position); FU.pumping = true; FU.overT = 0; pumpHum(true); setObjectiveDirty();
+}
+function stopPumping() { if (FU.pumping) { FU.pumping = false; pumpHum(false); } }
+function fuelPilotLabel() { return FU.job && FU.job.st === 'wait' && !FU.npc?.walking ? 'E' : null; }
+function fuelPilotAct(n) {
+  const job = FU.job; if (!job) return; n.talking = 2;
+  if (FU.litres < 0.5) { say(n, orderText(job), 5); return; }
+  if (FU.attached || HELD.kind === 'nozzle') { say(n, T2('Erst den Schlauch zurück an die Säule, bitte.', 'Hose back on the pump first, please.')); return; }
+  const empty = fuelState().stock < 1;
+  if (FU.litres < job.want - 3 && !empty) { say(n, job.full ? T2('Da geht noch was rein. Voll, hab ich gesagt!', 'There\'s room left. Full, I said!') : T2(`Da fehlt noch was. ${job.want} Liter waren ausgemacht.`, `That's not enough. We said ${job.want} litres.`)); return; }
+  if (job.g.kind === 'hostile') { job.st = 'attack'; say(n, T2('Bezahlen? Ja… Sie sind die Bezahlung.', 'Pay? Yes… you are the payment.'), 3); setObjectiveDirty(); setTimeout(() => { if (NPCS.includes(n) && !G_.hunt && FU.job === job) startHunterFromNPC(n); }, 1500); return; }
+  const billed = Math.min(FU.litres, job.want + 0.0), due = Math.max(1, Math.round(billed * FUEL_SELL)); job.st = 'pay'; job.empty = empty && FU.litres < job.want - 3;
+  G_.payment = { g: job.g, n, due, cash: job.g.payCash, given: job.g.payCash ? cashGiven(due) : 0, done: (ok, delta) => fuelPaid(n, due, ok, delta) };
+  say(n, job.g.payCash ? t('payCash') : t('payCard')); openRegister();
+}
+function fuelPaid(n, due, ok, delta) {
+  const job = FU.job, F = fuelState(); G_.payment = null; addMoney(due, 'AVGAS ' + job.g.plane.reg + ' – ' + FU.litres.toFixed(0) + ' L'); if (delta) addMoney(delta, t('change')); AU.ding();
+  const over = FU.litres - job.want, quick = S.time - job.t0 < 75; F.served++; S.stats.fueled = (S.stats.fueled || 0) + 1;
+  let tip = 0; if (ok && !job.empty && !job.spill && Math.abs(over) <= 1.5) tip = Math.round((quick ? 8 : 4) + due * 0.06) * (job.g.kind === 'friendly' ? 2 : 1);
+  if (tip) { addMoney(tip, T2('Trinkgeld ', 'Tip ') + job.g.name); notify(T2('Trinkgeld: ', 'Tip: ') + fmtMoney(tip), 'good'); }
+  changeRep(job.empty ? -3 : !ok ? -1 : over > 5 || job.spill ? -1 : 2);
+  say(n, job.empty ? T2('Mehr habt ihr nicht?! Na toll.', 'That\'s all you have?! Great.') : over > 5 || job.spill ? T2('Den Rest zahl ich aber nicht. Das war zu viel!', 'I\'m not paying for the extra. That was too much!') : tip ? T2('Punktlandung! Stimmt so, der Rest ist für Sie.', 'Spot on! Keep the change.') : T2('Danke, guten Flug mir!', 'Thanks, safe travels to me!'));
+  pilotLeaves(n);
+}
+function pilotLeaves(n) {
+  const job = FU.job, p = FU.plane; if (!job || job.st === 'leave') return; job.st = 'leave'; setObjectiveDirty();
+  if (FU.attached) { stopPumping(); FU.attached = false; DYN.plugNoz.visible = false; p.capLid.visible = true; stowNozzle(); } else if (HELD.kind === 'nozzle') stowNozzle();
+  walkTo(n, [[15.6, -17.4], [15.3, -19.9]], () => { removeNPC(n); if (FU.npc === n) FU.npc = null; boardAndGo(p); });
+}
+function boardAndGo(p) {
+  setTimeout(() => { if (!PLANES.includes(p)) return; if (!p.engine && AU.ctx) p.engine = AU.engine('plane'); p.rpm = 0.4; p.out = FUEL_OUT; p.io = 4; departPlane(p); }, 1200);
+}
+function clearFuelJob() { const p = FU.plane; if (p && p.capHb) { const i = DYNHIT.indexOf(p.capHb); if (i >= 0) DYNHIT.splice(i, 1); p.capHb = null; } stopPumping(); if (HELD.kind === 'nozzle') setHeld(null); FU.attached = false; FU.job = null; FU.npc = null; FU.plane = null; if (DYN.pump) { DYN.plugNoz.visible = false; DYN.pumpNoz.visible = true; FU.hoseDirty = true; } $('#fuelHud').classList.add('hide'); setObjectiveDirty(); }
+function resetFuel() { clearFuelJob(); FU.litres = 0; if (DYN.fuelCol) DYN.fuelCol.on = false; if (DYN.pumpCv) drawPump(); refreshPump(); }
+function updateFuel(dt) {
+  if (!DYN.pump) return; const F = fuelState(), job = FU.job;
+  updateHose();
+  if (HELD.kind === 'nozzle' && Math.hypot(PL.pos.x - PUMP.x, PL.pos.z - PUMP.z) > HOSE_LEN) stowNozzle(true);
+  if (!job) {
+    const j = F.jobs[0]; if (!S.upg.fuel || !j || S.time < j.at || G_.hunt) return;
+    if (PLANES.some(p => p.fuel) || planeMoving() || S.bookings.some(b => !b.spawned && S.time > b.arrival - 120)) return;
+    if (S.time > 19 * 60 + 15) { F.jobs = []; return; }
+    F.jobs.shift(); startFuelArrival(j); return;
+  }
+  const p = FU.plane;
+  if (FU.pumping) {
+    const room = job.full ? job.want : Infinity; let q = Math.min(fuelRate() * dt * (FU.litres > job.want - (S.upg.pump2 ? 25 : 6) ? (S.upg.pump2 ? 0.11 : 0.55) : 1), F.stock, room - FU.litres); q = Math.max(0, q); FU.litres += q; F.stock -= q;
+    FU.tick += q; if (FU.tick >= 1) { FU.tick -= 1; AU.noiseHit({ dur: 0.018, f: 2600, q: 4, gain: 0.07, wet: 0.05, small: true }); }
+    if (job.full && FU.litres >= room - 0.01) { stopPumping(); AU.click(); notify(T2('Klack – der Tank ist voll.', 'Clunk – the tank is full.'), 'good'); setObjectiveDirty(); }
+    else if (F.stock <= 0.01) { F.stock = 0; stopPumping(); notify(T2('Dein AVGAS-Vorrat ist leer!', 'You\'re out of AVGAS!'), 'bad'); setObjectiveDirty(); }
+    else if (!job.full && FU.litres > job.want + 5 && !job.spill) { job.spill = 1; if (FU.npc) say(FU.npc, T2('Halt, halt! Das ist zu viel!', 'Stop, stop! That\'s too much!')); }
+    else if (FU.litres > job.want + 40) { stopPumping(); setObjectiveDirty(); }
+    // creepy moment: the thing beside you leans in while you pump
+    if (job.g.kind === 'hostile' && !job.whisper && FU.litres > job.want * 0.55) { job.whisper = 1; AU.whisper(FU.npc?.pos); G_.fear = Math.max(G_.fear, 0.5); if (FU.npc) { FU.npc.h.teeth.visible = true; FU.npc.h.eyes?.forEach(e => e.material = mat('#ff2a10', { basic: true })); } }
+  }
+  drawPump();
+  const hud = $('#fuelHud'), show = ['wait', 'pay'].includes(job.st) && (FU.litres > 0 || FU.attached) && !G_.ui && Math.hypot(PL.pos.x - p.pos.x, PL.pos.z - p.pos.z) < 16; hud.classList.toggle('hide', !show);
+  if (show) hud.innerHTML = `<b>${FU.litres.toFixed(1).replace('.', LANG === 'de' ? ',' : '.')}</b> L <small>/ ${job.full ? T2('voll', 'full') : job.want + ' L'}</small><br><b>${fmtMoney(Math.round(FU.litres * FUEL_SELL))}</b>`;
+  if (job.st === 'wait' && !G_.hunt && FU.litres === 0 && !FU.attached && S.time - job.t0 > 110) { if (job.g.kind !== 'hostile') { changeRep(-3); notify(T2('Der Pilot hatte keine Lust mehr zu warten.', 'The pilot got tired of waiting.'), 'bad'); } if (FU.npc) { say(FU.npc, job.g.kind === 'hostile' ? T2('…schlau. Sehr schlau.', '…clever. Very clever.') : T2('Dann tank ich eben woanders!', 'I\'ll refuel somewhere else then!')); pilotLeaves(FU.npc); } return; }
+  if (job.st === 'leave') { if (p && p.state !== 'parked' && p.state !== 'hold') DYN.fuelCol.on = false; if (!PLANES.includes(p)) resetFuel(); }
+  else if (FU.npc && !NPCS.includes(FU.npc) && job.st !== 'land') { // pilot dead: wreck stays until morning
+    if (job.g.dead) { const l = irand(120, 220); addMoney(l, T2('Handschuhfach ', 'Glovebox ') + job.g.plane.reg); notify(T2('Im Flugzeug lag Bargeld: ', 'Cash in the plane: ') + fmtMoney(l), 'good'); changeRep(2); }
+    clearFuelJob(); // the plane keeps the spot blocked
+  }
+}
+function fuelObjective() {
+  const j = FU.job; if (!j || j.st === 'leave' || j.st === 'attack') return null;
+  if (j.st === 'land') return { tx: T2('Ein Flugzeug kommt zum Tanken. Geh zur Zapfsäule neben dem Hangar.', 'A plane is coming in for fuel. Go to the pump next to the hangar.') };
+  const w = j.full ? T2('volltanken', 'fill up') : j.want + T2(' Liter tanken', ' litres');
+  const done = FU.litres >= j.want - 3 || (FU.litres > 0.5 && fuelState().stock < 1), back = HELD.kind !== 'nozzle' && !FU.attached;
+  return { tx: j.g.plane.reg + ': ' + w, list: [[T2('Zapfpistole nehmen', 'Take the nozzle'), !back || done], [T2('In den roten Tankstutzen am Rumpf stecken', 'Plug into the red filler on the fuselage'), FU.attached || done], [T2('Rechtzeitig stoppen', 'Stop in time') + (TOUCH.an ? '' : ' (E)'), done && !FU.pumping], [T2('Zapfpistole zurückhängen', 'Hang the nozzle back'), done && back], [T2('Beim Piloten abkassieren', 'Collect payment from the pilot'), false]] };
+}
+function fuelApp() {
+  const F = fuelState(); let h = `<div class="w95in"><b>${T2('Tankinhalt', 'Tank level')}:</b> ${Math.floor(F.stock)} / ${fuelCap()} L<div class="bar" style="margin-top:4px"><i style="width:${(F.stock / fuelCap() * 100).toFixed(1)}%"></i></div>${T2('Einkauf', 'Buy')} ${FUEL_BUY.toFixed(2)} €/L · ${T2('Verkauf', 'Sell')} ${FUEL_SELL.toFixed(2)} €/L${F.order ? `<br>${T2('Tankwagen kommt morgen früh', 'Fuel truck arrives tomorrow morning')}: <b>+${F.order} L</b>` : ''}</div><div style="margin:6px 0">`;
+  for (const l of S.upg.pump2 ? [250, 500, 1000, 2000] : [100, 250, 500]) h += `<button class="w95b" data-fuel="${l}" ${F.stock + F.order + l > fuelCap() ? 'disabled' : ''}>${l} L – ${fmtMoney(Math.round(l * FUEL_BUY))}</button> `;
+  h += `</div><div class="w95in"><b>${T2('Heute angemeldet', 'Announced today')}</b><br>${F.jobs.length ? F.jobs.map(j => `${T2('ca.', 'approx.')} ${fmtTime(j.at)} – ${j.g.plane.reg} (${j.g.plane.type}) – ${j.full ? T2('volltanken', 'full tank') : j.want + ' L'}`).join('<br>') : T2('Keine weiteren Flugzeuge.', 'No more planes.')}</div>`;
+  return h;
+}
+
+/* =====================================================================
+   EXTRAS: visible upgrades, Cessna, cargo, diary, story, finale
+   ===================================================================== */
+const me = () => S.player.g === 'm' ? 'Jan' : 'Jennifer';
+const inHome = () => PL.pos.z < 60 && PL.pos.z > -60 && Math.abs(PL.pos.x) < 80;
+const EXTRA = {};
+function buildExtras() {
+  const r = mulberry32(77);
+  EXTRA.garden = captureBuild(() => {
+    const g = new THREE.Group(); scene.add(g); const soil = mat('#3a2a1c', { flat: true }), stone = mat('#8a857a', { flat: true }), cols = ['#d85a6a', '#e8c040', '#e8e4f0', '#a060c0', '#e08030'].map(c => mat(c, { flat: true })), leaf = mat('#3f6a34', { flat: true });
+    for (const [x0, x1, z] of [[1.3, 6.9, 6.75], [-9.2, -5.6, 6.75]]) { M(rbox(x1 - x0, 0.22, 0.8, 0.04), soil, (x0 + x1) / 2, 0.11, z, g); for (let x = x0 + 0.1; x < x1; x += 0.42) M(rbox(0.38, 0.26, 0.14, 0.05), stone, x + 0.1, 0.12, z + 0.42, g, 0, r() * 0.3);
+      for (let i = 0; i < (x1 - x0) * 5; i++) { const x = x0 + 0.2 + r() * (x1 - x0 - 0.4), zz = z - 0.28 + r() * 0.5, h = 0.18 + r() * 0.22; M(cyl(0.008, 0.01, h, 4), leaf, x, 0.22 + h / 2, zz, g); M(cone(0.05, 0.1, 5), leaf, x + 0.02, 0.27, zz, g, 0, 0, 0.5); M(new THREE.IcosahedronGeometry(0.045 + r() * 0.025, 0), pick(cols), x, 0.24 + h, zz, g); } }
+    const t0 = G(6.4, 0, 14.4, g, 0.2); M(rbox(1.7, 0.06, 0.8, 0.02), MAT.woodL, 0, 0.74, 0, t0); for (const s of [-1, 1]) { M(rbox(1.7, 0.05, 0.3, 0.02), MAT.woodL, 0, 0.45, s * 0.72, t0); for (const e of [-1, 1]) M(box(0.08, 0.95, 0.06), MAT.wood, e * 0.65, 0.38, s * 0.36, t0, s * 0.62); }
+    M(cyl(0.03, 0.03, 2.5, 6), MAT.wood, 0, 1.25, 0, t0); M(cone(1.35, 0.5, 8), mat('#b8443a', { flat: true }), 0, 2.45, 0, t0); addCol(5.4, 13.4, 7.4, 15.4); bake(g);
+  });
+  EXTRA.neon = captureBuild(() => {
+    const g = new THREE.Group(); scene.add(g); const tx = textTex([' TANNENGRUND', 'ZIMMER · TANK · 24H'], { w: 512, h: 144, bg: '#14060a', fg: '#ff6a5a', font: 'bold 38px "Courier New", monospace', border: '#ffb040' });
+    M(box(6.2, 1.8, 0.16), MAT.dark, -1, 6.35, 0, g); for (const s of [1, -1]) M(new THREE.PlaneGeometry(6, 1.68), glowMat(tx, 1), -1, 6.35, s * 0.09, g, 0, s > 0 ? 0 : Math.PI); for (const x of [-3, 1]) for (const s of [-1, 1]) M(cyl(0.05, 0.05, 1.5, 6), MAT.dark, x, 5.3, s * 0.45, g, s * 0.5); bake(g);
+  });
+  EXTRA.breakfast = captureBuild(() => {
+    const g = G(-5.05, 0, -5.5, scene); M(rbox(1.7, 0.08, 0.6, 0.02), mat('#e8e0d0', { flat: true }), 0, 0.88, 0, g); M(rbox(1.66, 0.8, 0.54, 0.02), mat('#d8cdb8', { flat: true }), 0, 0.45, 0, g);
+    M(cyl(0.13, 0.13, 0.03, 12), MAT.porcelain, -0.6, 0.94, 0, g); for (let i = 0; i < 5; i++) M(sph(0.05, 6, 5), mat('#c88a40', { flat: true }), -0.6 + Math.cos(i * 1.26) * 0.07, 0.98, Math.sin(i * 1.26) * 0.07, g, 0, 0, 0, [1.3, 0.8, 1]);
+    M(rbox(0.34, 0.02, 0.24, 0.01), MAT.woodL, -0.2, 0.93, 0, g); M(cyl(0.05, 0.05, 0.2, 8), mat('#b85a50', { flat: true }), -0.24, 0.98, 0, g, 0, 0, Math.PI / 2); M(rbox(0.09, 0.07, 0.12, 0.01), mat('#e8c860', { flat: true }), -0.08, 0.975, 0.02, g);
+    M(cyl(0.08, 0.1, 0.26, 10), MAT.chrome, 0.2, 1.05, 0, g); M(cyl(0.02, 0.02, 0.1, 6), MAT.dark, 0.2, 1.2, 0, g); M(cyl(0.05, 0.045, 0.2, 10), mat('#e89030', { t: 0.85 }), 0.42, 1.02, 0.05, g);
+    for (let i = 0; i < 4; i++) { M(cyl(0.035, 0.025, 0.07, 8), MAT.porcelain, 0.62 + (i % 2) * 0.1, 0.955, -0.08 + Math.floor(i / 2) * 0.13, g); } bake(g); addCol(-5.95, -5.9, -4.15, -5.15);
+  });
+  EXTRA.spa = captureBuild(() => {
+    const g = new THREE.Group(); scene.add(g); const tub = G(15, 0, 15.4, g); M(new THREE.CylinderGeometry(1.15, 1.05, 0.95, 16, 1, true), mat(0xffffff, { map: TX.woodLight, side: THREE.DoubleSide }), 0, 0.48, 0, tub); for (const y of [0.25, 0.75]) M(new THREE.TorusGeometry(1.13, 0.025, 4, 20), MAT.dark, 0, y, 0, tub, Math.PI / 2);
+    M(new THREE.CircleGeometry(1.08, 18), mat('#3f8a92', { flat: true, e: '#0c3a40' }), 0, 0.82, 0, tub, -Math.PI / 2); for (let i = 0; i < 12; i++) M(sph(0.05 + r() * 0.05, 5, 4), mat('#d8ecee', { flat: true }), (r() - 0.5) * 1.5, 0.83, (r() - 0.5) * 1.5, tub, 0, 0, 0, [1, 0.4, 1]); M(rbox(0.8, 0.25, 0.4, 0.02), MAT.woodL, 1.35, 0.13, 0, tub, 0, Math.PI / 2);
+    const sa = G(18.6, 0, 15.4, g); M(cyl(1.25, 1.25, 2.6, 14), mat(0xffffff, { map: TX.woodLight }), 0, 1.3, 0, sa, 0, 0, Math.PI / 2); for (const x of [-0.8, 0, 0.8]) M(new THREE.TorusGeometry(1.26, 0.03, 4, 20), MAT.dark, x, 1.3, 0, sa, 0, Math.PI / 2); M(rbox(0.04, 1.6, 0.7, 0.02), MAT.wood, -1.31, 1.0, 0, sa); M(box(0.05, 0.4, 0.4), mat('#ffb050', { e: '#ff9030', ei: 0.7 }), -1.33, 1.4, 0, sa); M(cyl(0.08, 0.08, 0.9, 8), MAT.dark, 0.6, 2.9, 0, sa); for (const s of [-1, 1]) M(box(2.2, 0.3, 0.15), MAT.wood, 0, 0.15, s * 0.6, sa);
+    addCirc(15, 15.4, 1.2); addCol(17.3, 14.2, 19.9, 16.6); bake(g);
+  });
+  // Cessna landing spot in town and the diary
+  buildTownStrip(); buildPages(); refreshExtras();
+}
+let sidingKey = '';
+function refreshExtras() {
+  if (!EXTRA.garden) return; for (const k in EXTRA) switchBuild(EXTRA[k], !!S.upg[k]);
+  const fk = !!S.upg.facade + '/' + Object.keys(ANNEX).length; if (sidingKey !== fk) { sidingKey = fk; scene.traverse(o => { const m = o.material; if (m && m.map === TX.siding) { m.userData.c0 ??= m.color.getHex(); m.color.setHex(S.upg.facade ? 0xb8d8c8 : m.userData.c0); } }); }
+  refreshCessna(); refreshPages();
+}
+
+/* ---------------------------------------------------------------- Cessna */
+const CS_PARTS = ['cs_engine', 'cs_wing', 'cs_avio'];
+const cessnaReady = () => CS_PARTS.every(k => S.cessna.parts[k]);
+const CS_POS = { hangar: [29, -15.5, Math.PI * 0.95], home: [31.5, -28.5, Math.PI], town: [41, 1003, -Math.PI / 2] };
+function buildTownStrip() {
+  const g = new THREE.Group(); scene.add(g); M(planeUV(66, 9, 8), MAT.asphalt, 66, 0.05, 1003, g, -Math.PI / 2); M(planeUV(9, 7, 5), MAT.concrete, 33.5, 0.045, 1003, g, -Math.PI / 2);
+  for (let x = 48; x < 96; x += 8) M(new THREE.PlaneGeometry(4, 0.3), mat('#c8c4b0'), x, 0.062, 1003, g, -Math.PI / 2); for (let x = 36; x < 98; x += 10) for (const s of [-1, 1]) M(rbox(0.4, 0.3, 0.25, 0.05), mat('#d8d0b8', { flat: true }), x, 0.15, 1003 + s * 5, g);
+  const sg = G(33, 0, 1008, g, -Math.PI / 2); for (const x of [-1.6, 1.6]) M(cyl(0.05, 0.06, 2.2, 6), MAT.wood, x, 1.1, 0, sg); const st = textTex([T2('FLUGPLATZ', 'AIRFIELD') + ' KIEFERNBACH'], { w: 512, h: 80, bg: '#20403a', fg: '#e8e0c0', font: 'bold 36px Georgia', border: '#c8b070' }); for (const s of [1, -1]) M(new THREE.PlaneGeometry(3.6, 0.56), mat(0xffffff, { map: st }), 0, 1.95, s * 0.04, sg, 0, s > 0 ? 0 : Math.PI); M(box(3.7, 0.62, 0.05), MAT.wood, 0, 1.95, 0, sg);
+  bake(g); flushBatch(scene);
+  DYN.cCols = { home: addCol(30.7, -33, 32.3, -25.6), town: addCol(38, 1002.2, 46, 1003.8) };
+}
+function refreshCessna() {
+  const C = DYN.cessna; if (!C || !DYN.cCols) return; const p = S.cessna.parts, ok = cessnaReady(), at = ok ? S.cessna.at : 'hangar', q = CS_POS[at];
+  C.c.blades.children[0].scale.y = p.cs_engine ? 1 : 0.55; C.c.blades.children[0].position.y = p.cs_engine ? 0 : 0.4; C.tarp.visible = !p.cs_wing; C.c.pitch.rotation.set(p.cs_wing ? 0 : 0.06, 0, p.cs_wing ? 0 : -0.04); C.c.nl.forEach(l => l.visible = !!p.cs_avio);
+  C.c.root.position.set(q[0], 0, q[1]); C.c.root.rotation.y = q[2]; C.col.on = !ok; DYN.cCols.home.on = ok && at === 'home'; DYN.cCols.town.on = ok && at === 'town';
+}
+function cessnaAct() {
+  if (HELD.kind === 'crate' && HELD.data?.item?.startsWith('cs_')) { const it = HELD.data.item; S.cessna.parts[it] = 1; setHeld(null); AU.clang(DYN.cessna.c.root.position); setTimeout(() => AU.clang(DYN.cessna.c.root.position), 300); setTimeout(() => AU.ding(), 700); const n = CS_PARTS.filter(k => S.cessna.parts[k]).length;
+    refreshCessna(); if (n === 3) { S.cessna.at = 'home'; refreshCessna(); newCargo(); dialog([{ sp: me(), tx: T2('Sie fliegt wieder! Lori, dein Mensch hat jetzt ein Flugzeug.', 'She flies again! Lori, your human has a plane now.') }, { sp: me(), tx: T2('Sie steht jetzt vor dem Hangar. Damit bin ich in Sekunden in Kiefernbach und kann Fracht fliegen.', 'She is parked in front of the hangar now. I can reach Kiefernbach in seconds and fly cargo.') }]); } else notify(T2('Eingebaut: ', 'Installed: ') + n + '/3', 'good'); setObjectiveDirty(); return; }
+  if (!cessnaReady()) { if (!S.upg.cessna) { lookCessna(); return; } const miss = CS_PARTS.filter(k => !S.cessna.parts[k]).map(k => SHOP.find(s => s.id === k).name()); dialog([{ sp: me(), tx: T2('Es fehlen noch: ', 'Still missing: ') + miss.join(', ') + T2('. Gibt es im Waldmarkt.', '. Waldmarkt sells them.') }]); return; }
+  if (S.airCrates.length && !HELD.kind) { HELD.data = S.airCrates.pop(); setHeld('crate'); AU.pickup(); setObjectiveDirty(); return; }
+  if (HELD.kind) { notify(t('handsFull'), 'bad'); return; }
+  if (G_.hunt || G_.final) { notify(T2('Nicht jetzt!', 'Not now!'), 'bad'); return; }
+  let go = null; const home = S.cessna.at === 'home', ch = [{ t: home ? T2('Nach Kiefernbach fliegen', 'Fly to Kiefernbach') : T2('Nach Hause fliegen', 'Fly home'), fn: () => go = () => flyTo(home ? 'town' : 'home') }];
+  if (home && S.cargo.n < 2) S.cargo.offers.forEach((o, i) => ch.push({ t: ` ${o.dest} – ${fmtMoney(o.pay)} (${o.h} h)`, fn: () => go = () => flyCargo(i) }));
+  ch.push({ t: T2('Abbrechen', 'Cancel') });
+  dialog([{ sp: 'D-EKLO', tx: home ? T2('Wohin soll es gehen?', 'Where to?') + (S.cargo.n >= 2 ? T2(' (Zwei Frachtflüge am Tag sind genug.)', ' (Two cargo runs a day are enough.)') : '') : T2('Zurück nach Tannengrund?', 'Back to Tannengrund?'), ch }], () => go && go());
+}
+function flight(mid, end) {
+  G_.mode = 'fly'; releasePointer(); fade(1, 900); const e = AU.ctx ? AU.engine('plane') : null; if (e) { e.set(0.4, 0.12); setTimeout(() => e.set(1, 0.3), 900); setTimeout(() => e.set(0.45, 0.12), 3000); }
+  setTimeout(() => { if (e) e.stop(); mid(); G_.mode = 'play'; fade(0, 1200); setObjectiveDirty(); if (end) end(); }, 4200);
+}
+function flyTo(where) {
+  if (S.time > 21 * 60 && where === 'town') { notify(T2('Zu dunkel zum Fliegen.', 'Too dark to fly.'), 'bad'); return; }
+  flight(() => { S.time += 8; S.cessna.at = where; refreshCessna(); if (where === 'town') { PL.pos.set(37, 0, 1005.2); PL.yaw = Math.PI / 2; } else { PL.pos.set(28.4, 0, -29.5); PL.yaw = Math.PI / 2; } PL.pitch = 0; });
+}
+
+/* ---------------------------------------------------------------- cargo */
+const CARGO_D = [['Oberstdorf', 2, 1], ['Helgoland', 3, 1.35], ['Borkum', 3, 1.3], ['Kassel', 1.5, 0.85], ['Passau', 2, 1], ['Rügen', 2.5, 1.2], ['Nebelgrund', 2, 1.6], ['Salzburg', 3, 1.4]];
+const CARGO_G = [['Medikamente', 'medicine'], ['Bienenvölker', 'beehives'], ['Ersatzteile', 'spare parts'], ['Eilpost', 'express mail'], ['Käse', 'cheese'], ['eine versiegelte Holzkiste', 'a sealed wooden crate'], ['Blutkonserven', 'blood bags']];
+function newCargo() { S.cargo = { n: 0, offers: [] }; if (!cessnaReady()) return; const D = CARGO_D.slice().sort(() => Math.random() - 0.5).slice(0, 3); for (const d of D) S.cargo.offers.push({ dest: d[0], h: d[1], g: pick(CARGO_G), kg: irand(8, 36) * 10, pay: Math.round((1000 + rand(0, 800)) * d[2] * (0.75 + S.rep / 200) / 10) * 10 }); }
+const FLIGHT_EV = [
+  { tx: () => T2('Auf halber Strecke klopft es. Von innen. Aus dem Frachtraum.', 'Halfway there, something knocks. From inside. From the cargo bay.'), a: () => T2('Nachsehen', 'Check'), b: () => T2('Lauter Radio', 'Turn up the radio'), ra: () => chance(0.5) ? [T2('Ein Waschbär. Er zahlt mit einem Goldring, den er irgendwo her hat.', 'A raccoon. It pays with a gold ring it found somewhere.'), 450, 0] : [T2('Die Kiste ist offen. Und leer. Als du dich umdrehst, sitzt jemand auf dem Copilotensitz. Dann nicht mehr.', 'The crate is open. And empty. When you turn around, someone sits in the copilot seat. Then not anymore.'), 0, 1], rb: () => [T2('Das Klopfen wird zum Takt der Musik. Nach der Landung ist die Kiste zu. Der Empfänger zahlt ohne Fragen.', 'The knocking follows the beat. After landing the crate is shut. The recipient pays without questions.'), 40, 0] },
+  { tx: () => T2('Der Funk knackt: „D-EKLO, hier Lotse Tannengrund. Drehen Sie um. Ihr Haus brennt."', 'The radio crackles: "D-EKLO, Tannengrund control. Turn around. Your house is on fire."'), a: () => T2('Umdrehen', 'Turn around'), b: () => T2('Tannengrund hat keinen Lotsen', 'Tannengrund has no controller'), ra: () => [T2('Zuhause ist alles in Ordnung. Du kommst zu spät zum Kunden: Abzug.', 'Everything is fine at home. You reach the customer late: deduction.'), -350, 1], rb: () => [T2('Stille. Dann ein leises Lachen. Du lieferst pünktlich.', 'Silence. Then a quiet laugh. You deliver on time.'), 60, 0] },
+  { tx: () => T2('Vor dir steht eine Gewitterwand.', 'A wall of thunderstorms stands ahead.'), a: () => T2('Drumherum fliegen', 'Fly around it'), b: () => T2('Durch!', 'Through it!'), ra: () => [T2('Langer Umweg, mehr Sprit, aber heile Fracht.', 'A long detour, more fuel, but the cargo is safe.'), -40, 0], rb: () => chance(0.55) ? [T2('Was für ein Ritt! Der Kunde legt für die Rekordzeit etwas drauf.', 'What a ride! The customer adds a bonus for the record time.'), 550, 0] : [T2('Hagel. Beulen. Die Hälfte der Fracht ist Matsch.', 'Hail. Dents. Half the cargo is mush.'), -500, 0] },
+  { tx: () => T2('Unter dir steht auf einer Lichtung jemand und winkt. Neben ihm liegt ein Leuchtfeuer.', 'Below you someone waves from a clearing. A flare burns beside them.'), a: () => T2('Kurz landen', 'Land briefly'), b: () => T2('Weiterfliegen', 'Fly on'), ra: () => chance(0.65) ? [T2('Ein Waldläufer mit Horn am Kopf und Panne am Flugzeug. Er bezahlt den Schlepp in alten Münzen.', 'A forest dweller with a horn and a broken plane. They pay for the help in old coins.'), 650, 0] : [T2('Er winkt weiter, auch als du neben ihm stehst. Die Hand ist nur angelehnt. Du rennst.', 'It keeps waving even when you stand beside it. The hand is only leaning there. You run.'), 0, 1], rb: () => [T2('Im Rückspiegel winkt er noch. Auf jeder Lichtung. Die nächsten zehn Minuten.', 'It keeps waving. On every clearing. For the next ten minutes.'), 0, 0.6] },
+  { tx: () => T2('Der Empfänger will die Fracht nur, wenn du ihm vorher in die Augen schaust.', 'The recipient only takes the cargo if you look them in the eye first.'), a: () => T2('Hinschauen', 'Look'), b: () => T2('Fracht hinstellen, gehen', 'Drop it, leave'), ra: () => [T2('Grün, freundlich, drei Stück. „Danke. Die meisten schauen weg." Großes Trinkgeld.', 'Green, friendly, three of them. "Thank you. Most look away." A big tip.'), 480, 0], rb: () => [T2('Du bekommst genau das, was vereinbart war.', 'You get exactly what was agreed.'), 0, 0] },
+];
+function flyCargo(i) {
+  const o = S.cargo.offers[i]; if (!o) return; if (S.time + o.h * 60 > 21 * 60) { notify(T2('Das schaffst du heute nicht mehr vor der Dunkelheit.', 'You won\'t make it back before dark.'), 'bad'); return; }
+  if (S.time < 6 * 60) return; const F = fuelState(), own = S.upg.fuel && F.stock >= 40; if (own) F.stock -= 40; else if (S.money < 60) { notify(t('lowMoney'), 'bad'); return; } else addMoney(-60, T2('Sprit Cessna', 'Cessna fuel'));
+  S.cargo.offers.splice(i, 1); S.cargo.n++;
+  flight(() => { S.time += o.h * 60; PL.pos.set(28.4, 0, -29.5); PL.yaw = Math.PI / 2; PL.pitch = 0; }, () => {
+    const pay = b => { const v = Math.max(50, o.pay + b); addMoney(v, T2('Fracht ', 'Cargo ') + o.dest); AU.ding(); notify(T2('Fracht abgeliefert: ', 'Cargo delivered: ') + fmtMoney(v), 'good'); S.stats.cargo = (S.stats.cargo || 0) + 1; };
+    if (!chance(0.45)) { pay(0); return; } const ev = pick(FLIGHT_EV); let r = null;
+    dialog([{ sp: T2('Unterwegs nach ', 'On the way to ') + o.dest, tx: ev.tx(), ch: [{ t: ev.a(), fn: () => r = ev.ra() }, { t: ev.b(), fn: () => r = ev.rb() }] }], () => { if (r[2]) { AU.stinger(); G_.fear = r[2]; } dialog([{ sp: o.dest, tx: r[0] }], () => pay(r[1])); });
+  });
+}
+function cargoApp() {
+  let h = `<div class="w95in">${T2('Aufträge nimmst du direkt an der Cessna an. Höchstens zwei Flüge am Tag, jeder Flug braucht 40 L aus deinem Tank (oder 60 €).', 'Accept jobs at the Cessna. Two flights a day at most, each uses 40 L from your tank (or €60).')}<br>${T2('Heute geflogen', 'Flown today')}: ${S.cargo.n}/2</div>`;
+  S.cargo.offers.forEach(o => h += `<div class="card"><div class="i"><b>${o.dest}</b> – ${fmtMoney(o.pay)}<br>${o.kg} kg ${T2(o.g[0], o.g[1])} · ${o.h} h</div></div>`); return h;
+}
+
+/* ---------------------------------------------------------------- Grandpa's diary */
+const PAGES = [
+  { p: () => [-0.35, 0.47, 4.3], tx: () => T2('12. Mai 1951. Die Lichtung war schon da. Kein Baumstumpf, kein Weg, nur eine Lichtung, genau so lang wie eine Landebahn. Ich habe sie Tannengrund genannt. Der Wald hat genickt.', '12 May 1951. The clearing was already here. No stumps, no path, just a clearing exactly as long as a runway. I named it Tannengrund. The forest nodded.') },
+  { p: () => [37.3, 0.96, -11.0], tx: () => T2('3. Juni 1951. Sie heißen Waldvolk und sie wollen fliegen. Wir haben einen Vertrag: Sie dürfen landen, ich stempele ihre Pässe. Dafür halten sie die Leeren fern.', '3 June 1951. They are the forest folk and they want to fly. We made a pact: they may land, I stamp their passports. In return they keep the Hollow away.') },
+  { p: () => [-9.5, 0.52, -4.6], tx: () => T2('Die Leeren haben kein Gesicht. Sie leihen sich eins. Darum kein Spiegelbild, darum kein Schatten: Es ist ja niemand da.', 'The Hollow have no face. They borrow one. That is why there is no reflection and no shadow: nobody is there.') },
+  { p: () => [12.2, 0.06, -8.6], tx: () => T2('Manche bewegen sich nur, wenn du NICHT hinsiehst. Starr sie an und geh rückwärts. Zwinkern ist erlaubt, wenn du schnell bist.', 'Some only move when you do NOT look. Stare at them and walk backwards. Blinking is allowed if you are quick.') },
+  { p: () => [22.5, 0.06, -45.4], tx: () => T2('Die auf allen vieren hassen Licht. Halt die Lampe drauf, dann werden sie langsam. Und die Schwarzen siehst du ÜBERHAUPT nur mit Lampe. Hör auf die Schritte.', 'The ones on all fours hate light. Keep the torch on them and they slow down. The black ones can ONLY be seen with the torch. Listen for the steps.') },
+  { p: () => [2.6, 0.06, 1071.4], tx: () => T2('1974. Alle 23 Jahre kommt der Lotse. Er sitzt in keinem Turm. Er spricht über Funk, mit Stimmen, die du kennst, und weist die Leeren ein. 1951. 1974. 1997.', '1974. Every 23 years the Controller comes. He sits in no tower. He speaks over the radio in voices you know and guides the Hollow in. 1951. 1974. 1997.') },
+  { p: () => [12.25, 0.5, 987.6], tx: () => T2('Er kann nur rein, wenn man ihm antwortet. Sag nie, dass die Tür offen ist. Auch nicht deiner Mutter.', 'He can only come in if you answer him. Never say the door is open. Not even to your mother.') },
+  { p: () => { const q = ROADPTS[150], r = ROADPTS[151], a = Math.atan2(r.x - q.x, r.z - q.z); return [q.x + Math.cos(a) * 5.6, 0.32, q.z - Math.sin(a) * 5.6]; }, tx: () => T2('Meine letzte Seite. Heute Nacht gehe ich raus zu ihm. Wer ihn besiegt, hat 23 Jahre Ruhe. Wer verliert, dessen Gesicht trägt er. Kaspar.', 'My last page. Tonight I go out to him. Whoever beats him has 23 years of peace. Whoever loses, he wears their face. Kaspar.') },
+];
+function buildPages() {
+  DYN.pages = PAGES.map((pg, i) => { const q = pg.p(), g = G(q[0], q[1], q[2], scene, i * 1.3);
+    if (i === 7) { const c = G(q[0], 0, q[2], scene, 0.4); M(rbox(0.7, 0.3, 0.45, 0.05), mat('#77736a', { flat: true }), 0, 0.15, 0, c); M(box(0.12, 1.7, 0.1), MAT.wood, 0, 1.1, -0.15, c); M(box(0.75, 0.11, 0.1), MAT.wood, 0, 1.5, -0.15, c); M(cyl(0.04, 0.04, 0.12, 8), mat('#b02a20', { e: '#ff5020', ei: 0.7 }), 0.22, 0.36, 0.1, c); }
+    M(new THREE.PlaneGeometry(0.19, 0.26), new THREE.MeshLambertMaterial({ map: textTex(['~~~~~~', '~~~ ~~', '~~~~~', '~~ ~~~', 'K.'], { w: 64, h: 88, bg: '#e8dcb0', fg: '#4a3420', font: '14px Georgia' }), emissive: 0x3a3018, side: THREE.DoubleSide }), 0, 0.012, 0, g, -Math.PI / 2 + 0.08);
+    hitBox(0, 0.05, 0, 0.5, 0.35, 0.5, I(() => S.pages.includes(i) ? null : 'E', () => readPage(i)), g).userData.target = g; return g; });
+}
+function refreshPages() { if (DYN.pages) DYN.pages.forEach((g, i) => g.visible = !S.pages.includes(i)); }
+function readPage(i) { S.pages.push(i); refreshPages(); AU.paper(); dialog([{ sp: T2('Opas Tagebuch', 'Grandpa\'s diary') + ' ' + S.pages.length + '/8', tx: PAGES[i].tx() }], () => { if (S.pages.length === 8) { S.flags.allPages = S.day; notify(T2('Alle Seiten gefunden. Jemand im Wald hat es bemerkt.', 'All pages found. Someone in the forest noticed.'), 'good'); } }); }
+function diaryApp() { return `<div class="w95in" style="font-family:'Special Elite',serif;font-size:17px;line-height:1.35">${T2('OPAS TAGEBUCH', 'GRANDPA\'S DIARY')} (${S.pages.length}/8)<br><br>${PAGES.map((p, i) => S.pages.includes(i) ? p.tx() : `<span style="opacity:.45">— ${T2('Seite fehlt', 'page missing')}: ${[T2('im Haus', 'in the house'), T2('im Hangar', 'in the hangar'), T2('beim Holz', 'by the woodpile'), T2('am Benzintank', 'at the fuel tank'), T2('am Windsack', 'at the windsock'), T2('vor der Kirche im Ort', 'outside the town church'), T2('auf einer Bank am Waldmarkt', 'on a bench at Waldmarkt'), T2('am Wegkreuz an der Waldstraße', 'at the wayside cross on the forest road')][i]} —</span>`).join('<br><br>')}</div>`; }
+
+/* ---------------------------------------------------------------- more story */
+const MOM = () => T2('Mama', 'Mum'), VET = 'Dr. Weber', LOTSE = () => T2('Funkgerät', 'Radio');
+STORY.push(
+  { day: 9, at: 8 * 60 + 40, id: 'dad2', lines: () => [{ sp: 'Papa', tx: T2('Sag mal, hast du schon mal eine Seite aus Opas Tagebuch gefunden? Er hat acht davon versteckt.', 'Say, have you found a page of Grandpa\'s diary yet? He hid eight of them.') }, { sp: 'Papa', tx: T2('Lies sie. Bitte. Wir hätten dir das früher sagen sollen. Am PC steht, welche dir fehlen.', 'Read them. Please. We should have told you earlier. The PC shows which ones are missing.') }] },
+  { day: 12, at: 21 * 60 + 40, id: 'radio1', lines: () => [{ sp: LOTSE(), tx: T2('*Rauschen* … Tannengrund, hier ist der Lotse. Ich habe Verkehr für Sie.', '*static* … Tannengrund, this is the Controller. I have traffic for you.') }, { sp: LOTSE(), tx: T2('Viel Verkehr.', 'A lot of traffic.') }], done: () => { AU.whisper(); G_.fear = 0.7; } },
+  { day: 16, at: 20 * 60 + 30, id: 'mom3', lines: () => [{ sp: MOM(), tx: T2('Schatz? Wir sind früher zurück! Wir stehen hinten am Haus. Mach doch bitte die Tür auf.', 'Sweetie? We are back early! We are behind the house. Please open the door.') }, { sp: me(), tx: T2('Mama? Warum rufst du dann an?', 'Mum? Then why are you calling?'), ch: [{ t: T2('„Die Hintertür ist offen."', '"The back door is open."'), fn: () => { S.flags.toldDoor = 1; } }, { t: T2('Auflegen', 'Hang up'), fn: () => { S.flags.toldDoor = 0; } }] }], done: () => { if (S.flags.toldDoor) { showSubtitle(MOM() + ': ' + T2('Danke, Schatz. Wir kommen rein.', 'Thank you, sweetie. We are coming in.'), 4); AU.stinger(); setTimeout(() => { if (!G_.hunt && G_.mode === 'play') startIntruder('stare'); }, 6000); } else { AU.scream(V3(-3, 1, -14), 0.8, 0.6); notify(T2('Draußen schreit etwas. Dann ist es still.', 'Something screams outside. Then silence.')); } } },
+  { day: 17, at: 8 * 60 + 30, id: 'dad3', lines: () => [{ sp: 'Papa', tx: T2('Gestern? Nein, wir haben gestern nicht angerufen. Wir sind auf Mallorca.', 'Yesterday? No, we didn\'t call yesterday. We are on Mallorca.') }, { sp: 'Papa', tx: T2('… Er benutzt unsere Stimmen. Es geht also los. Opa hat gesagt: alle 23 Jahre.', '… He uses our voices. So it begins. Grandpa said: every 23 years.') }] },
+  { day: 24, at: 9 * 60 + 10, id: 'mom4', lines: () => [{ sp: MOM(), tx: T2('Wir hatten Angst, Schatz. Deshalb sind wir weg. Und wir dachten: Dich mag der Wald. Dich hat er schon als Baby gemocht.', 'We were afraid, sweetie. That is why we left. And we thought: the forest likes you. It always has.') }, { sp: MOM(), tx: T2('Das war feige. Es tut uns leid. Pass auf Lori auf.', 'That was cowardly. We are sorry. Take care of Lori.') }] },
+  { at: 9 * 60, id: 'eibe', cond: () => S.flags.allPages && S.day > S.flags.allPages, lines: () => [{ sp: 'Eibe Wurzelgrund', tx: T2('Kaspars Enkelkind. Du hast alles gelesen. Dann hast du das hier verdient.', 'Kaspar\'s grandchild. You read everything. Then you deserve this.') }, { sp: 'Eibe Wurzelgrund', tx: T2('Unter deinem Kissen liegt ein Amulett aus Rinde. Einmal pro Nacht hält es die Leeren auf. Aber nicht den Lotsen.', 'Under your pillow lies a charm of bark. Once per night it stops the Hollow. But not the Controller.') }], done: () => { S.owned.amulet = true; AU.ding(); notify(T2('Erhalten: Rindenamulett (rettet dich einmal pro Nacht)', 'Received: bark amulet (saves you once per night)'), 'good'); } },
+  { at: 8 * 60, id: 'vet50', cond: () => S.money >= 50000, lines: () => [{ sp: VET, tx: T2('50.000 Euro? Womit verdienen Sie Ihr Geld, wenn ich fragen darf? … Nein, ich frage nicht. Lori frisst übrigens wieder. Meine Schuhe.', '50,000 euros? How do you earn that, if I may ask? … No, I won\'t ask. Lori is eating again, by the way. My shoes.') }] },
+  { at: 8 * 60, id: 'vet250', cond: () => S.money >= 250000, lines: () => [{ sp: VET, tx: T2('Ein Viertel! Zürich hat den Termin vorgemerkt. Lori hatte heute eine schwere Stunde, aber sie hat gekämpft. Sie hat danach den Drucker angefaucht.', 'A quarter! Zurich pencilled in the date. Lori had a hard hour today, but she fought. Then she hissed at the printer.') }] },
+  { at: 21 * 60 + 10, id: 'radio500', cond: () => S.money >= 500000, lines: () => [{ sp: LOTSE(), tx: T2('Eine halbe Million. Ich zähle mit.', 'Half a million. I am counting too.') }, { sp: LOTSE(), tx: T2('Kaspar hat auch gezählt. Er zählt immer noch. Willst du ihn hören? … eins … zwei … drei …', 'Kaspar counted as well. He is still counting. Do you want to hear him? … one … two … three …') }], done: () => { AU.whisper(); G_.fear = 1; } },
+  { at: 8 * 60, id: 'vet800', cond: () => S.money >= 800000, lines: () => [{ sp: VET, tx: T2('Bald haben Sie es geschafft. Sobald die Million da ist, schicke ich noch am selben Abend den Rettungsflieger.', 'You are almost there. As soon as you have the million, I will send the ambulance plane that same evening.') }] },
+  { at: 8 * 60, id: 'final', cond: () => S.money >= 1e6 && !S.flags.won && !S.flags.finale, lines: () => [{ sp: VET, tx: T2('Eine Million. Sie haben es wirklich geschafft. Der Rettungsflieger kommt heute Nacht nach 22 Uhr und holt Lori und Sie ab.', 'One million. You really did it. The ambulance plane comes tonight after 10 pm to collect Lori and you.') }, { sp: VET, tx: T2('Nur eins ist seltsam. Ihr Lotse hat vorhin schon alles bestätigt. Ich dachte, Sie hätten gar keinen?', 'Just one odd thing. Your controller already confirmed everything. I thought you had none?') }, { sp: me(), tx: T2('… Haben wir auch nicht.', '… We don\'t.') }], done: () => { S.flags.finale = S.day; AU.stinger(); setObjectiveDirty(); } },
+);
+
+/* ---------------------------------------------------------------- finale: the Controller */
+function updateFinale() {
+  if (!S.flags.finale || S.flags.won || G_.final || G_.hunt || G_.mode !== 'play' || S.time < 22 * 60 || PL.inTruck || !inHome()) return;
+  G_.final = 'fight'; hideDesk(); AU.stinger(); setPower(false); AU.powerDown(); notify(t('powerOut'), 'bad');
+  dialog([{ sp: LOTSE(), tx: T2('Tannengrund, hier ist der Lotse. Der Rettungsflieger bekommt keine Landeerlaubnis.', 'Tannengrund, this is the Controller. The ambulance plane is not cleared to land.') }, { sp: LOTSE(), tx: T2('Ich komme persönlich vorbei. Dein Gesicht gefällt mir. Kaspars ist schon ganz abgetragen.', 'I am coming in person. I like your face. Kaspar\'s is quite worn out.') }, { sp: me(), tx: T2('Lori, bleib auf deinem Kissen. Ich regel das.', 'Lori, stay on your cushion. I\'ll handle this.') }], () => {
+    const g = genGuest('hostile', { tells: ['noShadow'], monLook: false }); Object.assign(g, { mon: 'boss', mode: 'skin', gender: 'm', skin: 0, hairHex: '#c8c8c0', hairStyle: 0, mustache: true, beard: false, headset: true, cap: null, glasses: 0, jacket: '#23262e', shirt: '#d8d4c8', pants: '#23262e', first: T2('Der Lotse', 'The Controller') });
+    const n = spawnNPC(g, V3(-6, 0, -17)); n.h.root.scale.multiplyScalar(1.18); n.hp = 12; n.hunting = true; n.huntState = 'chase'; G_.hunt = { n, stage: 'dark', t: 0, revealed: true }; AU.setAmb('drone', 0.5, 2); setObjectiveDirty();
+  });
+}
+const BOSS_SAY = () => [T2('Links abbiegen. Ins Dunkle.', 'Turn left. Into the dark.'), T2('Schau weg, dann geht es schneller.', 'Look away, it is quicker.'), T2('Mama ist auch hier. Alle sind hier.', 'Mum is here too. Everyone is here.')];
+function bossHit(n) {
+  if (n.hp <= 0 || n.hp % 3) return; const k = 3 - n.hp / 3; // 9, 6, 3 left -> next shape
+  const g = n.g; g.mode = ['stare', 'crawl', 'shade'][k] || 'skin'; n.h.root.visible = true; const spots = Object.values(NAV).map(q => V3(q[0], 0, q[1])).filter(q => { const d = q.distanceTo(PL.pos); return d > 7 && d < 22; }); if (spots.length) n.pos.copy(pick(spots));
+  n.hit = 0; n.stun = 1.2; n.path = []; n.huntState = 'chase'; AU.scream(n.pos, 1.2, 1); AU.flickerBuzz(PL.pos); G_.shake = 0.6; G_.fear = 1; showSubtitle(T2('Der Lotse: ', 'The Controller: ') + BOSS_SAY()[k], 4); if (k === 0 && !S.pages.includes(3)) notify(T2('Er bewegt sich nur, wenn du wegsiehst!', 'He only moves when you look away!')); if (k > 0) notify(TOUCH.an ? T2('Lampe benutzen', 'Use the light') : T2('Taschenlampe: F', 'Torch: F'));
+}
+function finaleWon() {
+  G_.final = 'land'; notify(T2('Der Lotse ist verstummt.', 'The Controller has gone silent.'), 'good'); setObjectiveDirty();
+  setTimeout(() => {
+    for (const p of PLANES.slice()) if (p.fuel) { scene.remove(p.m.root); if (p.engine) p.engine.stop(); PLANES.splice(PLANES.indexOf(p), 1); } resetFuel();
+    notify(T2('Funk: Rettungsflieger im Anflug!', 'Radio: ambulance plane inbound!'), 'good'); AU.beep();
+    const p = spawnPlane({ plane: { c: '#f0f0f0', s: '#d02020', reg: 'HB-LRI', low: true } }, 'land'); p.path = FUEL_IN.map(a => ({ x: a[0], y: a[1], z: a[2], v: a[3] })); p.onPark = () => setTimeout(ending, 2500);
+  }, 5000);
+}
+function ending() {
+  if (G_.mode !== 'play') { setTimeout(ending, 500); return; }
+  if (PL.inTruck) exitTruck(); S.flags.won = S.day; G_.final = null; addMoney(-1e6, T2('Loris Operation', 'Lori\'s operation')); AU.meow(PL.pos);
+  dialog([
+    { sp: VET, tx: T2('Da sind Sie ja! Und das ist also Lori. Sie … schielt mich an.', 'There you are! And this must be Lori. She is … squinting at me.') }, { sp: 'Lori', tx: 'Mrrr?' },
+    { sp: VET, tx: T2('Was ist denn hier passiert? Überall … nein. Ich frage nicht. Steigen Sie ein.', 'What happened here? It\'s all over … no. I won\'t ask. Get in.') },
+    { sp: '', tx: T2('Zürich, sechs Stunden später. Die Operation dauert neun Stunden. Lori beißt vorher noch den Chefarzt.', 'Zurich, six hours later. The operation takes nine hours. Lori bites the head surgeon first.') },
+    { sp: VET, tx: T2('Sie hat es geschafft. Ihre Katze wird uralt. Und genauso dumm wie vorher.', 'She made it. Your cat will live to a ripe old age. And be exactly as silly as before.') },
+    { sp: MOM(), tx: T2('Schatz, wir kommen nach Hause. Diesmal wirklich. Frag uns ruhig etwas, das nur wir wissen.', 'Sweetie, we are coming home. For real this time. Ask us something only we know.') }, { sp: me(), tx: T2('Wie heißt meine Katze?', 'What is my cat called?') }, { sp: MOM() + ' & Papa', tx: 'LORI!' },
+  ], () => {
+    fade(1, 1200); setTimeout(() => showGameOver(T2('LORI LEBT', 'LORI LIVES'), T2(`Tag ${S.day} · ${S.stats.guests} Gäste · ${S.stats.fueled || 0} Flugzeuge betankt · ${S.stats.cargo || 0} Frachtflüge · ${S.stats.monsters} Leere erledigt · ${S.pages.length}/8 Tagebuchseiten. Danke fürs Spielen! 23 Jahre Ruhe. Du kannst weiterspielen.`, `Day ${S.day} · ${S.stats.guests} guests · ${S.stats.fueled || 0} planes fuelled · ${S.stats.cargo || 0} cargo flights · ${S.stats.monsters} Hollow defeated · ${S.pages.length}/8 diary pages. Thanks for playing! 23 years of peace. You can keep playing.`), () => { sleepToMorning(true); }), 1400);
+  });
+}
+/* the odd bad night: you wake up and are not alone */
+function badNight() {
+  if (S.flags.finale || S.day < 8 || S.day - (S.flags.lastBad || 0) < 5 || !chance(0.35)) return false; S.flags.lastBad = S.day;
+  G_.mode = 'sleep'; releasePointer(); fade(1, 900); setTimeout(() => { S.time = 24 * 60 + 20; PL.pos.set(4.6, 0, 3.6); PL.yaw = Math.PI / 2; fade(0, 1500); AU.knock(V3(-3, 1, -6), 4); G_.mode = 'play'; dialog([{ sp: me(), tx: T2('… Was war das? Lori hat gefaucht. Lori faucht nie.', '… What was that? Lori hissed. Lori never hisses.') }], () => startIntruder()); }, 1800); return true;
+}
+/* cheat for trying things out: type "lorilori" */
+let cheatBuf = ''; addEventListener('keydown', e => { if (G_.mode !== 'play' || !e.key || e.key.length !== 1) return; cheatBuf = (cheatBuf + e.key.toLowerCase()).slice(-8); if (cheatBuf === 'lorilori') { cheatBuf = ''; addMoney(100000, 'Cheat'); AU.ding(); notify('+100.000 € ', 'good'); setObjectiveDirty(); } });
+function generateRequestsMore() { const old = S.requests; generateRequests(); S.requests = old.concat(S.requests).sort((a, b) => a.arrival - b.arrival); }
+
+/* =====================================================================
    UI: HUD, dialog, desk, documents, register, take-menu
    ===================================================================== */
 function notify(txt, cls = '') {
@@ -3412,7 +3989,7 @@ function refreshHotbar() {
 function updateHUD(dt) {
   hudT -= dt; if (hudT > 0) return; hudT = 0.25;
   const gd = gameDate(S.day);
-  $('#hTime').textContent = fmtTime(S.time); $('#hDate').textContent = t('day') + ' ' + S.day + ' · ' + L[LANG].days[gd.wd] + ' ' + fmtDate(gd);
+  $('#hTime').textContent = fmtTime(S.time); if (G_.ui === 'pc' && $('#tclock')) $('#tclock').textContent = fmtTime(S.time); $('#hDate').textContent = t('day') + ' ' + S.day + ' · ' + L[LANG].days[gd.wd] + ' ' + fmtDate(gd);
   $('#hMoney').textContent = fmtMoney(S.money); const st = Math.round(S.rep / 20); $('#hRep').textContent = '★'.repeat(st) + '☆'.repeat(5 - st);
   $('#stamina i').style.width = (PL.stamina * 100) + '%'; $('#stamina').style.opacity = PL.stamina < 0.99 ? 1 : 0;
   if (objDirty) { objDirty = false; renderObjective(); }
@@ -3420,17 +3997,18 @@ function updateHUD(dt) {
 }
 function renderObjective() {
   const o = $('#objective'); const ob = getObjective(); if (!ob) { o.innerHTML = ''; return; }
-  if (TOUCH.an) ob.tx = ob.tx.replace(/ \((E|[1-4])\)/g, '').replace(/ (Taschenlampe: F|Flashlight: F)\./, '');
+  if (TOUCH.an) ob.tx = ob.tx.replace(/ \((E|F|[1-4])\)/g, '').replace(/ (Taschenlampe: F|Flashlight: F)\./, '');
   o.innerHTML = `<div class="ttl">${t('objT')}</div>${ob.tx}` + (ob.list ? '<ul>' + ob.list.map(l => `<li class="${l[1] ? 'ok' : ''}">${l[0]}</li>`).join('') + '</ul>' : '');
 }
-function prepList() { return [[t('chk.bed'), S.room.bed], [t('chk.dirt'), S.room.dirt === 0], [t('chk.tp'), S.room.tp >= 1], [t('chk.soap'), !!S.room.soap], [t('chk.fridge'), S.room.drinks >= 2 && S.room.snacks >= 2]]; }
+function prepList(ri = 0) { const r = RM(ri); return [[t('chk.bed'), r.bed], [t('chk.dirt'), r.dirt === 0], [t('chk.tp'), r.tp >= 1], [t('chk.soap'), !!r.soap], [t('chk.fridge'), r.drinks >= 2 && r.snacks >= 2]]; }
+function prepObj(ri) { return { tx: (roomOwned(1) ? t('room') + ' ' + (ri + 1) + ': ' : '') + t('obj.prep') + (S.tools.broom ? '' : '<br><span style="font-size:16px;color:#aaa">' + t('obj.tools') + '</span>'), list: prepList(ri) }; }
 function orderReady(o) { return o.day < S.day || o.ready <= S.time; }
 /* on-screen marker: waiting order -> pick-up counter, loaded truck far from home -> airfield */
 const _wv = new THREE.Vector3(), _wt = new THREE.Vector3(); let wpTxt = '';
 function updateWaypoint() {
   const el = $('#wp'); let lbl = ''; const me = PL.inTruck ? TRUCK.pos : PL.pos;
   if (G_.mode === 'play' && !G_.ui && !G_.hunt && (PL.inTruck || !inHouse(PL.pos))) {
-    if (S.crateItems.length) { if (Math.hypot(me.x + 3, me.z - 12) > 45) { lbl = t('wpHome'); _wt.set(-3, 2, 12); } }
+    if (S.crateItems.length && PL.inTruck) { if (Math.hypot(me.x + 3, me.z - 12) > 45) { lbl = t('wpHome'); _wt.set(-3, 2, 12); } }
     else if (S.orders.some(orderReady)) { lbl = t('wpPickup'); _wt.copy(DYN.pickupMark); }
   }
   DYN.pickupBeacon.visible = lbl === t('wpPickup'); DYN.pickupBeacon.rotation.y = simT * 1.6; DYN.pickupBeacon.position.y = 4.45 + Math.sin(simT * 2.4) * 0.12;
@@ -3444,30 +4022,35 @@ function updateWaypoint() {
   const s = (off ? (x < 0 ? '' : '') : '▼') + '|' + lbl + ' · ' + Math.round(d) + ' m'; if (s !== wpTxt) { wpTxt = s; const q = s.split('|'); el.innerHTML = '<span>' + q[1] + '</span><b>' + q[0] + '</b>'; }
 }
 function getObjective() {
-  const n = G_.guestNPC;
+  const n = counterGuest();
+  if (G_.final === 'land') return { tx: T2('Geh nach draußen: Der Rettungsflieger landet.', 'Go outside: the ambulance plane is landing.') };
+  if (G_.final) return { tx: T2('Besiege den Lotsen. Schläger (2), Taschenlampe (F).', 'Defeat the Controller. Bat (2), torch (F).') };
   if (G_.hunt) return { tx: t('obj.hunt') };
   if (BODY.length || DECALS.some(d => d.kind === 'blood')) return { tx: t('obj.clean') };
   if (G_.payment) return { tx: t('obj.serve') };
-  if (n && n.state === 'awaitKey') return { tx: t('obj.key') };
-  if (n && n.state === 'counter') return { tx: t('obj.serve') };
+  if (n && n.state === 'awaitKey') return { tx: t('obj.key') + ' (' + t('room') + ' ' + (n.g.ri + 1) + ')' };
+  if (n) return { tx: t('obj.serve') };
   if (S.tut === 0) return { tx: t('obj.pc') };
-  if (S.tut === 1 || (S.requests.length && !S.booking && !S.guest)) return { tx: t('obj.booking') };
-  if (S.booking && !roomReady()) return { tx: t('obj.prep') + (S.tools.broom ? '' : '<br><span style="font-size:16px;color:#aaa">' + t('obj.tools') + '</span>'), list: prepList() };
-  if (S.booking) return { tx: t('obj.wait', fmtTime(S.booking.arrival)) };
-  if (S.guest && S.guest.service) return { tx: t('serviceT', t('it.' + S.guest.service.item)) + ' → ' + t('room') + ' 1' };
-  if (S.guest && S.guest.inRoom && S.guest.checkoutDay <= S.day) return { tx: t('obj.checkout') };
+  if (S.flags.finale && !S.flags.won) return { tx: T2('Heute Nacht ab 22:00 kommt der Rettungsflieger. Nimm den Schläger mit und bleib wach.', 'Tonight from 10 pm the ambulance plane comes. Take the bat and stay awake.') };
+  const fo = fuelObjective(); if (fo) return fo;
+  if (S.tut === 1) return { tx: t('obj.booking') };
+  const sv = S.guests.find(g => g && g.service); if (sv) return { tx: t('serviceT', t('it.' + sv.service.item)) + ' → ' + t('room') + ' ' + (sv.ri + 1) };
+  const nb = S.bookings.slice().sort((a, b) => a.arrival - b.arrival).find(b => !b.spawned && !roomReady(b.ri) && !(S.guests[b.ri] && S.guests[b.ri].inRoom)); if (nb) return prepObj(nb.ri);
+  if (S.requests.length && freeRooms().length) return { tx: t('obj.booking') };
+  const wb = S.bookings.find(b => !b.spawned); if (wb && S.time < 21 * 60 && !S.crateItems.length && !S.airCrates.length && !S.orders.some(orderReady)) return { tx: t('obj.wait', fmtTime(Math.min(...S.bookings.filter(b => !b.spawned).map(b => b.arrival)))) };
+  if (S.guests.some(g => g && g.inRoom && g.checkoutDay <= S.day && g.kind !== 'hostile') && S.time < 12 * 60) return { tx: t('obj.checkout') };
   if (S.time >= 21 * 60) return { tx: t('obj.sleep') };
-  if (S.crateItems.length) return { tx: t('obj.unload') };
+  if (S.crateItems.length || S.airCrates.length) return { tx: S.airCrates.length ? T2('Kisten aus der Cessna holen und einlagern.', 'Get the crates from the Cessna and store them.') : t('obj.unload') };
   if (S.orders.some(orderReady)) return { tx: t('obj.pickup') };
   if (S.tut < 99) return { tx: t('obj.free') };
-  if (!S.guest && !roomReady()) return { tx: t('obj.prep'), list: prepList() };
-  return { tx: S.requests.length ? t('obj.booking') : t('obj.free') };
+  const ur = [0, 1, 2, 3].find(ri => roomOwned(ri) && !S.guests[ri] && !roomReady(ri)); if (ur !== undefined) return prepObj(ur);
+  return { tx: t('obj.free') };
 }
 function tutorialCheck() {
   if (S.tut === 0 && G_.pcOpened) S.tut = 1;
-  if (S.tut === 1 && S.booking) S.tut = 2;
-  if (S.tut === 2 && S.guest) S.tut = 3;
-  if (S.tut === 3 && S.guest && S.guest.inRoom) S.tut = 99;
+  if (S.tut === 1 && S.bookings.length) S.tut = 2;
+  if (S.tut === 2 && S.guests.some(g => g)) S.tut = 3;
+  if (S.tut === 3 && S.guests.some(g => g && g.inRoom)) S.tut = 99;
   setObjectiveDirty();
 }
 
@@ -3609,10 +4192,10 @@ function openPC() {
 }
 function closePC() { $('#pc').classList.add('hide'); if (G_.ui === 'pc') G_.ui = null; AU.click(); }
 $('#pcOff').onclick = () => closePC();
-const APPS = [['skyrest', ''], ['shop', ''], ['build', ''], ['bank', ''], ['notes', '']];
+const APPS = [['skyrest', ''], ['shop', ''], ['build', ''], ['bank', ''], ['notes', ''], ['fuel', ''], ['cargo', '']];
 function renderDesktop() {
   const dt = $('#desktop');
-  dt.innerHTML = `<div class="icons">${APPS.map(a => `<div class="icon" data-app="${a[0]}"><div class="g">${a[1]}</div><span>${t('app.' + a[0])}</span></div>`).join('')}</div>
+  dt.innerHTML = `<div class="icons">${APPS.filter(a => (a[0] !== 'fuel' || S.upg.fuel) && (a[0] !== 'cargo' || cessnaReady())).map(a => `<div class="icon" data-app="${a[0]}"><div class="g">${a[1]}</div><span>${t('app.' + a[0])}</span></div>`).join('')}</div>
     <div class="taskbar"><button class="startb">⊞ Start</button><span id="tbApps"></span><span class="tclock" id="tclock">${fmtTime(S.time)}</span></div>`;
   dt.querySelectorAll('.icon').forEach(ic => ic.onclick = () => { AU.click(); openApp(ic.dataset.app); });
   for (const k in OS.wins) { dt.appendChild(OS.wins[k].el); renderApp(k); }
@@ -3623,6 +4206,7 @@ function openApp(id) {
   const el = document.createElement('div'); el.className = 'win';
   const n = Object.keys(OS.wins).length; const W = $('#scr').clientWidth, H = $('#scr').clientHeight;
   el.style.left = Math.min(120 + n * 30, W - 420) + 'px'; el.style.top = (14 + n * 24) + 'px'; el.style.width = Math.min(560, W - 130) + 'px'; el.style.height = Math.min(H - 70, 460) + 'px';
+  if (W < 550) { el.style.left = '4px'; el.style.top = (126 + n * 8) + 'px'; el.style.width = (W - 8) + 'px'; el.style.height = (H - 170 - n * 8) + 'px'; } // Handy hochkant: Programme oben, Fenster darunter
   el.innerHTML = `<div class="tb"><span>${APPS.find(a => a[0] === id)[1]} ${t('app.' + id)}</span><button class="x">×</button></div><div class="bd"></div>`;
   el.querySelector('.x').onclick = e => { e.stopPropagation(); el.remove(); delete OS.wins[id]; AU.click(); };
   el.addEventListener('pointerdown', () => focusWin(id));
@@ -3634,23 +4218,22 @@ function openApp(id) {
   OS.wins[id] = { el, tab: 0 }; $('#desktop').appendChild(el); focusWin(id); renderApp(id);
 }
 function focusWin(id) { for (const k in OS.wins) OS.wins[k].el.classList.toggle('inactive', k !== id); OS.wins[id].el.style.zIndex = ++OS.z; }
-function rerenderApps() { if (G_.ui === 'pc') for (const k in OS.wins) renderApp(k); }
+function rerenderApps() { if (G_.ui === 'pc' && $('#tclock')) $('#tclock').textContent = fmtTime(S.time); if (G_.ui === 'pc') for (const k in OS.wins) renderApp(k); }
 function tabs(id, names) { const w = OS.wins[id]; return `<div class="tabs">${names.map((n, i) => `<button class="${w.tab === i ? 'sel' : ''}" data-tab="${i}">${n}</button>`).join('')}</div>`; }
 function renderApp(id) {
   const w = OS.wins[id]; if (!w) return; const bd = w.el.querySelector('.bd'); let h = '';
   if (id === 'skyrest') {
     h += tabs(id, [t('requests'), t('today'), t('status'), t('reviews')]);
     if (w.tab === 0) {
-      if (S.booking) h += `<div class="w95in"><b>${t('accepted')}:</b> ${S.booking.g.booking.name} – ${t('arrival')} ${fmtTime(S.booking.arrival)} – ${S.booking.g.booking.nights} ${S.booking.g.booking.nights > 1 ? t('nights') : t('night')}</div>`;
-      else if (!S.requests.length) h += `<div class="w95in">${S.guest && S.guest.checkoutDay > S.day ? t('roomBusy') : t('noReq')}</div>`;
+      if (!S.requests.length) h += `<div class="w95in">${freeRooms().length ? t('noReq') : t('roomBusy')}</div>`;
       S.requests.forEach((r, i) => { const g = r.g; h += `<div class="card"><canvas data-por="${i}"></canvas><div class="i"><b>${g.booking.name}</b><br>${g.plane.type} · ${g.booking.reg}<br>${t('arrival')} ${fmtTime(r.arrival)} · ${g.nights} ${g.nights > 1 ? t('nights') : t('night')} · ${fmtMoney(g.total)}</div><div><button class="w95b" data-acc="${i}">${t('accept')}</button><br><button class="w95b" data-dec="${i}" style="margin-top:4px">${t('decline')}</button></div></div>`; });
     } else if (w.tab === 1) {
-      const g = S.guest || S.booking?.g;
-      if (!g) h += `<div class="w95in">${t('noBooking')}</div>`;
-      else h += `<div class="card"><canvas data-por="cur"></canvas><div class="i"><b>${g.booking.name}</b><br>${t('reg')}: ${g.booking.reg} (${g.plane.type})<br>${g.nights} ${g.nights > 1 ? t('nights') : t('night')} · ${fmtMoney(g.total)}<br>${S.booking ? t('arrival') + ' ' + fmtTime(S.booking.arrival) : t('occupied') + (g.checkoutDay ? ' → ' + t('day') + ' ' + g.checkoutDay : '')}</div></div>`;
-      if (S.guest && S.guest.service) h += `<div class="w95in bad">${t('serviceT', t('it.' + S.guest.service.item))} (${fmtTime(S.guest.service.due)})</div>`;
+      let any = false;
+      S.guests.forEach((g, ri) => { if (!g) return; any = true; h += `<div class="card"><canvas data-por="g${ri}"></canvas><div class="i"><b>${t('room')} ${ri + 1}: ${g.booking.name}</b><br>${t('reg')}: ${g.booking.reg} (${g.plane.type})<br>${g.nights} ${g.nights > 1 ? t('nights') : t('night')} · ${fmtMoney(g.total)}<br>${g.inRoom ? t('occupied') + ' → ' + t('day') + ' ' + g.checkoutDay : t('desk')}</div></div>`; if (g.service) h += `<div class="w95in bad">${t('serviceT', t('it.' + g.service.item))} (${fmtTime(g.service.due)})</div>`; });
+      S.bookings.forEach((b, i) => { if (S.guests.includes(b.g)) return; any = true; const g = b.g; h += `<div class="card"><canvas data-por="b${i}"></canvas><div class="i"><b>${t('room')} ${b.ri + 1}: ${g.booking.name}</b><br>${t('reg')}: ${g.booking.reg} (${g.plane.type})<br>${g.nights} ${g.nights > 1 ? t('nights') : t('night')} · ${fmtMoney(g.total)}<br>${t('arrival')} ${fmtTime(b.arrival)}</div></div>`; });
+      if (!any) h += `<div class="w95in">${t('noBooking')}</div>`;
     } else if (w.tab === 2) {
-      const ok = roomReady(); h += `<div class="w95in"><b>${t('room')} 1</b> – <span class="${ok ? 'ok' : 'bad'}">${S.guest && S.guest.inRoom ? t('occupied') : ok ? t('ready') : t('notReady')}</span><br>${prepList().map(l => (l[1] ? ' ' : '☐ ') + l[0]).join('<br>')}</div>`;
+      [0, 1, 2, 3].filter(roomOwned).forEach(ri => { const ok = roomReady(ri), oc = S.guests[ri] && S.guests[ri].inRoom; h += `<div class="w95in" style="margin-bottom:6px"><b>${t('room')} ${ri + 1}</b> – <span class="${ok || oc ? 'ok' : 'bad'}">${oc ? t('occupied') : ok ? t('ready') : t('notReady')}</span><br>${prepList(ri).map(l => (l[1] ? ' ' : '☐ ') + l[0]).join(' ')}</div>`; });
       h += `<div class="w95in" style="margin-top:6px">${t('pShelf')}: ${t('it.tp')} ${S.stock.tp} · ${t('it.sheets')} ${S.stock.sheets} · ${t('it.soap')} ${S.stock.soap} · ${t('it.bags')} ${S.stock.bags}<br>${t('pMiniFridge')}: ${t('it.drinks')} ${S.stock.drinks} · ${t('it.snacks')} ${S.stock.snacks}</div>`;
     } else {
       const st = Math.round(S.rep / 20); h += `<div class="w95in"><b>${'★'.repeat(st)}${'☆'.repeat(5 - st)}</b> (${Math.round(S.rep)}/100) · ${fmtMoney(priceNight())} ${t('perNight')}</div>`;
@@ -3658,19 +4241,24 @@ function renderApp(id) {
     }
   } else if (id === 'shop') {
     h += `<div class="w95in" style="margin-bottom:6px">${t('pickupInfo')}</div><div class="shopgrid">`;
-    SHOP.forEach(p => { const owned = p.once && (S.owned[p.id] || S.orders.some(o => o.item === p.id) || S.crateItems.some(o => o.item === p.id)); h += `<div class="prod"><div class="e">${p.e}</div><b>${p.name()}</b>${p.qty > 1 ? ' ×' + p.qty : ''}<br>${fmtMoney(p.p)}${p.d ? '<br><small>' + p.d() + '</small>' : ''}<br><button class="w95b" data-buy="${p.id}" ${owned ? 'disabled' : ''}>${owned ? t('owned') : t('order')}</button></div>`; });
+    SHOP.filter(p => !p.part || S.upg.cessna).forEach(p => { const owned = shopOwned(p); h += `<div class="prod"><div class="e">${p.e}</div><b>${p.name()}</b>${p.qty > 1 ? ' ×' + p.qty : ''}<br>${fmtMoney(p.p)}${p.d ? '<br><small>' + p.d() + '</small>' : ''}<br><button class="w95b" data-buy="${p.id}" ${owned ? 'disabled' : ''}>${owned ? t('owned') : t('order')}</button></div>`; });
     h += '</div>';
     if (S.orders.length) h += `<div class="w95in" style="margin-top:6px"><b>${t('pending')}:</b><br>${S.orders.map(o => (SHOP.find(s => s.id === o.item).name()) + ' ×' + o.qty + ' – ' + (o.day < S.day || o.ready <= S.time ? '✓' : fmtTime(o.ready))).join('<br>')}</div>`;
   } else if (id === 'build') {
     h += tabs(id, [t('upgrades'), t('licenses')]);
     if (w.tab === 0) UPG.forEach(u => { const own = S.upg[u.id], lock = u.req && !S.upg[u.req]; h += `<div class="card"><div class="i"><b>${u.n()}</b> – ${fmtMoney(u.p)}<br>${u.d()}</div><button class="w95b" data-upg="${u.id}" ${own || lock ? 'disabled' : ''}>${own ? t('owned') : lock ? t('locked') : t('buy')}</button></div>`; });
-    else LIC.forEach(u => { h += `<div class="card"><div class="i"><b>${u.n()}</b> – ${fmtMoney(u.p)}</div><button class="w95b" disabled>${t('soon')}</button></div>`; });
+    else LIC.forEach(u => { const own = S.upg[u.id], lock = u.req && !S.upg[u.req]; h += `<div class="card"><div class="i"><b>${u.n()}</b> – ${fmtMoney(u.p)}${u.d ? '<br>' + u.d() : ''}</div><button class="w95b" ${u.live ? `data-lic="${u.id}"` : ''} ${!u.live || own || lock ? 'disabled' : ''}>${own ? t('owned') : lock ? t('locked') : u.live ? t('buy') : t('soon')}</button></div>`; });
+  } else if (id === 'fuel') {
+    h += fuelApp();
+  } else if (id === 'cargo') {
+    h += cargoApp();
   } else if (id === 'bank') {
     const pc = clamp(S.money / 1e6, 0, 1);
     h += `<div class="w95in"><b>${t('balance')}:</b> <span style="font-size:28px">${fmtMoney(S.money)}</span><br>${t('goal')}: 1.000.000 €<div class="bar" style="margin-top:4px"><i style="width:${(pc * 100).toFixed(2)}%"></i></div>${(pc * 100).toFixed(3)} %</div>`;
     h += `<div class="w95in" style="margin-top:6px;max-height:260px;overflow:auto"><b>${t('history')}</b><br>${S.tx.map(x => `${t('day')} ${x.d} ${x.tm} – <span class="${x.v >= 0 ? 'ok' : 'bad'}">${x.v >= 0 ? '+' : ''}${fmtMoney(x.v)}</span> ${x.w}`).join('<br>')}</div>`;
   } else if (id === 'notes') {
-    h += `<div class="w95in" style="font-family:'Special Elite',serif;font-size:17px;line-height:1.35;white-space:pre-wrap">${T2(
+    h += tabs(id, [T2('Papa', 'Dad'), T2('Opas Tagebuch', 'Grandpa\'s diary')]);
+    if (w.tab === 1) h += diaryApp(); else h += `<div class="w95in" style="font-family:'Special Elite',serif;font-size:17px;line-height:1.35;white-space:pre-wrap">${T2(
 `PAPAS NOTIZEN – NICHT WEGWERFEN!
 
 1. Buchung (SkyRest) mit dem PASS vergleichen. Name falsch geschrieben? Raus.
@@ -3685,6 +4273,8 @@ function renderApp(id) {
    Aber nur MIT grünem Stempel "REG. WALDWESEN" im Pass.
 10. Wenn doch eins im Haus ist: Schläger hinter der Theke.
     Danach aufräumen. Müllsäcke + Container draußen. Besen fürs Blut.
+11. Auch an der Zapfsäule: SCHATTEN prüfen, bevor du den Schlauch nimmst.
+    Wer keinen hat: Finger weg und warten, bis er abfliegt. Oder Schläger.
 
 Ein guter Gastgeber hält das Zimmer sauber. Ein lebender Gastgeber prüft die Papiere.`,
 `DAD'S NOTES – DO NOT THROW AWAY!
@@ -3709,8 +4299,10 @@ A good host keeps the room clean. A living host checks the papers.`)}</div>`;
   bd.querySelectorAll('[data-acc]').forEach(b => b.onclick = () => { AU.click(); acceptRequest(+b.dataset.acc); rerenderApps(); });
   bd.querySelectorAll('[data-dec]').forEach(b => b.onclick = () => { AU.click(); S.requests.splice(+b.dataset.dec, 1); rerenderApps(); });
   bd.querySelectorAll('[data-buy]').forEach(b => b.onclick = () => { if (orderItem(b.dataset.buy)) notify(t('bought') + ' → ' + t('pickupInfo').split('(')[0]); rerenderApps(); });
+  bd.querySelectorAll('[data-lic]').forEach(b => b.onclick = () => { buyLicence(b.dataset.lic); rerenderApps(); });
+  bd.querySelectorAll('[data-fuel]').forEach(b => b.onclick = () => { orderFuel(+b.dataset.fuel); rerenderApps(); });
   bd.querySelectorAll('[data-upg]').forEach(b => b.onclick = () => { buyUpgrade(b.dataset.upg); rerenderApps(); });
-  bd.querySelectorAll('canvas[data-por]').forEach(c => { const k = c.dataset.por; const g = k === 'cur' ? (S.guest || S.booking?.g) : S.requests[+k]?.g; if (g) drawPortrait(c, lookParams(g)); });
+  bd.querySelectorAll('canvas[data-por]').forEach(c => { const k = c.dataset.por; const g = k[0] === 'g' ? S.guests[+k[1]] : k[0] === 'b' ? S.bookings[+k[1]]?.g : S.requests[+k]?.g; if (g) drawPortrait(c, lookParams(g)); });
 }
 
 /* =====================================================================
@@ -3813,16 +4405,16 @@ function resetWorldDynamic() {
   for (const n of NPCS.slice()) removeNPC(n); for (const p of PLANES.slice()) { scene.remove(p.m.root); if (p.engine) p.engine.stop(); } PLANES.length = 0;
   for (const d of DECALS.slice()) scene.remove(d.mesh); DECALS.length = 0; for (const b of BODY.slice()) { scene.remove(b.m); DYNHIT.splice(DYNHIT.indexOf(b.hb), 1); } BODY.length = 0;
   for (const d of DROPPED.slice()) { scene.remove(d.g); DYNHIT.splice(DYNHIT.indexOf(d.hb), 1); } DROPPED.length = 0;
-  G_.hunt = null; G_.flicker = false; G_.payment = null; G_.keyNeeded = false; G_.phoneRinging = false; G_.guestNPC = null; G_.fear = 0; G_.wantSleep = false;
-  HELD.kind = null; HELD.n = 0; BAG.n = 0; TOOL = 0; setPower(true); hideDesk(); closeRegister(); DYN.keys[0].visible = true;
+  G_.hunt = null; G_.final = null; G_.storyCD = 0; G_.flicker = false; G_.payment = null; G_.keyNeeded = false; G_.phoneRinging = false; G_.fear = 0; G_.wantSleep = false;
+  HELD.kind = null; HELD.n = 0; BAG.n = 0; TOOL = 0; setPower(true); hideDesk(); closeRegister();
   for (const d of DOORS) { d.open = false; d.target = 0; d.ang = 0; d.col.on = true; d.pivot.rotation.y = 0; d.locked = false; }
   if (PL.inTruck) { PL.inTruck = false; if (TRUCK.engine) { TRUCK.engine.stop(); TRUCK.engine = null; } $('#carHud').classList.add('hide'); }
   if (FX.figure) FX.figure.visible = false; if (FX.face) FX.face.visible = false;
 }
 function applyState() {
-  resetWorldDynamic(); spawnPlayerBody(); placeTruck(); refreshRoom(); spawnRoomDirt(S.room.dirt);
-  if (S.guest && S.guest.inRoom) { const n = spawnNPC(S.guest, V3(3.8, 0, -1.5), Math.PI / 2); n.state = 'room'; G_.guestNPC = n; spawnPlane(S.guest, 'parked'); }
-  refreshHotbar(); setObjectiveDirty();
+  resetWorldDynamic(); spawnPlayerBody(); placeTruck(); syncAnnex(); refreshRoom(); [0, 1, 2, 3].forEach(ri => spawnRoomDirt(ri, RM(ri).dirt));
+  S.guests.forEach((g, ri) => { if (!g || !g.inRoom) { S.guests[ri] = null; return; } g.ri = ri; const q = roomP(ri, 3.8, -1.5), n = spawnNPC(g, V3(q[0], 0, q[1]), Math.PI / 2); n.state = 'room'; spawnPlane(g, 'parked'); }); refreshKeys();
+  resetFuel(); refreshHotbar(); setObjectiveDirty();
 }
 function startNewGame() {
   S.truck = null; S.flags = {}; S.time = 7 * 60;
@@ -3859,28 +4451,28 @@ function introCamera(dt) {
 function trySleep() {
   if (G_.hunt) { notify(t('cantSleepFear'), 'bad'); return; }
   if (S.time < 21 * 60 && S.time > 5 * 60) { notify(t('cantSleep')); return; }
-  const g = S.guest; if (g && g.kind === 'hostile' && g.inRoom && NPCS.some(n => n.g === g)) { G_.wantSleep = true; notify(t('cantSleepFear'), 'bad'); AU.heartbeat(1); return; }
+  if (S.flags.finale && !S.flags.won) { notify(T2('Heute Nacht wird nicht geschlafen. Der Rettungsflieger kommt.', 'No sleep tonight. The ambulance plane is coming.')); return; }
+  if (hostileIn()) { G_.wantSleep = true; notify(t('cantSleepFear'), 'bad'); AU.heartbeat(1); return; }
+  if (S.time < 24 * 60 && badNight()) return;
   sleepToMorning(false);
 }
 function sleepToMorning(forced) {
   G_.mode = 'sleep'; releasePointer(); fade(1, 900); if (!forced) notify(t('sleeping'));
   setTimeout(() => {
     // overnight
-    const g = S.guest;
-    if (g && g.inRoom && g.kind !== 'hostile') { S.room.drinks = Math.max(0, S.room.drinks - irand(0, 2)); S.room.snacks = Math.max(0, S.room.snacks - irand(0, 1)); }
+    S.guests.forEach((g, ri) => { if (!g) return; if (!g.inRoom) { S.guests[ri] = null; return; } if (g.kind !== 'hostile') { const r = RM(ri); r.drinks = Math.max(0, r.drinks - irand(0, 2)); r.snacks = Math.max(0, r.snacks - irand(0, 1)); } });
     if (BODY.length || DECALS.some(d => d.kind === 'blood')) changeRep(-5);
-    if (S.booking && S.booking.spawned === false) S.booking = null; // missed arrival
+    S.bookings = []; G_.final = null; G_.storyCD = 0;
     // remove planes without staying guest
-    for (const p of PLANES.slice()) if (!(S.guest && p.g === S.guest && S.guest.inRoom)) { scene.remove(p.m.root); if (p.engine) p.engine.stop(); PLANES.splice(PLANES.indexOf(p), 1); }
-    for (const n of NPCS.slice()) if (n.g !== S.guest || !S.guest?.inRoom) removeNPC(n);
-    if (G_.guestNPC && !NPCS.includes(G_.guestNPC)) G_.guestNPC = null;
+    for (const p of PLANES.slice()) if (!S.guests.includes(p.g)) { scene.remove(p.m.root); if (p.engine) p.engine.stop(); PLANES.splice(PLANES.indexOf(p), 1); }
+    for (const n of NPCS.slice()) if (!S.guests.includes(n.g)) removeNPC(n);
     S.day++; S.time = 6 * 60 + 30; S.flags.winScare = false;
-    G_.hunt = null; setPower(true); G_.payment = null; G_.keyNeeded = false; DYN.keys[0].visible = true; G_.phoneRinging = false;
+    G_.hunt = null; setPower(true); G_.payment = null; G_.keyNeeded = false; G_.phoneRinging = false;
     if (HELD.kind === 'key') setHeld(null);
     if (PL.inTruck) exitTruck();
     PL.pos.set(4.6, 0, 3.6); PL.yaw = Math.PI / 2; PL.pitch = 0;
-    for (const n of NPCS) { n.pose = 'stand'; n.pos.set(3.8, 0, -1.5); n.walking = false; n.path = []; }
-    generateRequests(); refreshRoom(); saveGame(); OS.booted = -1;
+    for (const n of NPCS) { n.pose = 'stand'; const q = roomP(n.g.ri, 3.8, -1.5); n.pos.set(q[0], 0, q[1]); n.walking = false; n.path = []; n.state = 'room'; n.hunting = false; }
+    if (cessnaReady() && S.cessna.at === 'town') { S.cessna.at = 'home'; } newCargo(); fuelMorning(); generateRequests(); refreshRoom(); saveGame(); OS.booted = -1;
     fade(0, 1200); G_.mode = 'play'; showHint(t('dayN', S.day) + ' – ' + fmtDate(gameDate(S.day)), 4); AU.bird(); setObjectiveDirty();
     if (S.day === 2) setTimeout(() => notify(T2('Tipp: Lies „Papas Notizen“ am PC.', 'Tip: read "Dad\'s Notes" on the PC.')), 4000);
   }, 1600);
@@ -3888,7 +4480,7 @@ function sleepToMorning(forced) {
 function saveGame() { const j = JSON.stringify(S); localStorage.setItem('nl_save', j); morningSave = j; notify(t('saved')); }
 function loadMorning() { const j = morningSave || localStorage.getItem('nl_save'); if (!j) { toTitle(); return; } startFromSave(j); }
 function startFromSave(j) {
-  S = Object.assign(freshState(), JSON.parse(j)); morningSave = j;
+  S = Object.assign(freshState(), migrateSave(JSON.parse(j))); morningSave = j;
   hideScreens(); applyState(); PL.pos.set(4.6, 0, 3.6); PL.yaw = Math.PI / 2; PL.pitch = 0; fade(1, 0); setTimeout(() => fade(0, 1000), 50);
   G_.mode = 'play'; $('#hud').classList.remove('hide'); OS.booted = -1; refreshHotbar(); setObjectiveDirty(); applyLang();
 }
@@ -3898,20 +4490,29 @@ function startFromSave(j) {
    ===================================================================== */
 const clock = new THREE.Clock(); let simT = 0, lodT = 0;
 function guestRoutine(dt) {
-  const n = G_.guestNPC; if (!n || !NPCS.includes(n)) return;
-  if (n.state === 'counter' && S.time - n.arrivedAt > 150 && !G_.payment && G_.ui !== 'desk') {
-    if (n.g.kind !== 'hostile') addReview(n.g, 1, [T2('Niemand an der Rezeption!', 'Nobody at the desk!')]); else S.flags.rejectedHostile = S.day;
-    n.state = 'leave'; S.booking = null; S.guest = null; leaveToPlane(n, true); setObjectiveDirty(); return;
-  }
-  if (n.state === 'room' && !n.walking && !n.hunting) {
-    const night = S.time >= 22 * 60 || S.time < 7 * 60;
-    if (night && n.pose !== 'lie') { walkTo(n, [[4.6, -1.0]], () => { n.pose = 'lie'; }); }
-    else if (!night) {
-      if (n.pose === 'lie') { n.pose = 'stand'; n.pos.set(4.6, 0, -1.0); }
-      n.wait -= dt; if (n.wait <= 0) { n.wait = rand(25, 60); const spots = [[3.8, -1.5], [2.6, -5.0], [2.2, -4.9], [3.0, -2.6], [4.4, -0.7]]; const s = pick(spots); walkTo(n, [s], () => { n.faceYaw = rand(-3, 3); }); }
+  for (const n of NPCS.slice()) {
+    if (n.fuel || n.hunting) continue; const g = n.g, ri = g.ri || 0;
+    if (n.state === 'queue' && !counterBusy(n)) { toCounter(n); continue; }
+    if (n.state === 'counter' && !g.checkedIn && S.time - n.arrivedAt > 150 && !G_.payment && G_.ui !== 'desk') {
+      if (g.kind !== 'hostile') addReview(g, 1, [T2('Niemand an der Rezeption!', 'Nobody at the desk!')]); else S.flags.rejectedHostile = S.day;
+      clearGuest(g); leaveToPlane(n, true); setObjectiveDirty(); continue;
     }
-    if (S.guest === n.g && n.g.checkoutDay <= S.day && S.time >= 8 * 60 + 30 && S.time < 12 * 60 && n.g.kind !== 'hostile') startCheckout(n);
+    if (n.state !== 'room' || n.walking) continue;
+    const at = (x, z) => roomP(ri, x, z), night = S.time >= 22 * 60 || S.time < 7 * 60;
+    if (night && n.pose !== 'lie') walkTo(n, [at(4.6, -1.0)], () => { n.pose = 'lie'; });
+    else if (!night) {
+      if (n.pose === 'lie') { n.pose = 'stand'; const q = at(4.6, -1.0); n.pos.set(q[0], 0, q[1]); }
+      n.wait -= dt; if (n.wait <= 0) { n.wait = rand(25, 60); const s = pick([[3.8, -1.5], [2.6, -5.0], [2.2, -4.9], [3.0, -2.6], [4.4, -0.7]]); walkTo(n, [at(s[0], s[1])], () => { n.faceYaw = rand(-3, 3); }); }
+    }
+    if (isGuest(g) && g.checkoutDay <= S.day && S.time >= 8 * 60 + 30 && g.kind !== 'hostile' && !counterBusy(n)) startCheckout(n);
   }
+}
+function playTick(dt) {
+      const prev = S.time; S.time += dt * G_.timeScale;
+      if (S.time >= 26 * 60 && !G_.hunt) { sleepToMorning(true); }
+      if (arrivalDue()) startArrival();
+      updateFinale(); updateStory(); scheduleService(); checkServiceLate(); maybeStartNightHunt(); guestRoutine(dt); updateAmbientHorror(dt); updatePhone(dt);
+      if (Math.floor(prev / 60) !== Math.floor(S.time / 60)) { setObjectiveDirty(); rerenderApps(); }
 }
 function loop() {
   requestAnimationFrame(loop);
@@ -3929,23 +4530,18 @@ function loop() {
   } else if (M2 === 'intro') { introCamera(dt); updateSky(7 * 60 + 20); dlgTick(dt); }
   else {
     const playing = M2 === 'play';
-    if (playing) {
-      const prev = S.time; S.time += dt * G_.timeScale;
-      if (S.time >= 26 * 60 && !G_.hunt) { sleepToMorning(true); }
-      if (arrivalDue()) startArrival();
-      updateStory(); scheduleService(); checkServiceLate(); maybeStartNightHunt(); guestRoutine(dt); updateAmbientHorror(dt); updatePhone(dt);
-      if (Math.floor(prev / 60) !== Math.floor(S.time / 60)) { setObjectiveDirty(); rerenderApps(); }
-    }
+    if (playing) playTick(dt);
     if (M2 === 'dialog') dlgTick(dt);
     updateSky(S.time);
     if (playing || M2 === 'dialog') updatePlayer(playing ? dt : 0);
-    updateNPCs(dt); updatePlanes(dt); updateDoors(dt); updateBody(dt); updatePuffs(dt); updateHunt(dt); updateFigure(dt); updateVM(dt); updateAim(); updateHUD(dt);
+    updateNPCs(dt); updatePlanes(dt); updateDoors(dt); updateBody(dt); updatePuffs(dt); updateHunt(dt); updateFuel(dt); updateFigure(dt); updateVM(dt); updateAim(); updateHUD(dt);
     updateFridges(dt); updateWaypoint(); updateStreetLight();
     if (CAT) { animCat(CAT, dt, G_.catExcited > 0 ? 1 : 0); G_.catExcited -= dt; }
     if (DYN.sock) { DYN.sock.rotation.y = 0.6 + Math.sin(simT * 0.3) * 0.3; DYN.sock.rotation.x = Math.sin(simT * 2.1) * 0.05; }
     // porch lights only at night
-    if (G_.power && !G_.flicker) { const nk = G_.dayK < 0.45; for (const k of ['porch', 'back']) LIGHTS[k].l.intensity = nk ? LIGHTS[k].base : 0; LIGHTS.shop.l.intensity = nk ? LIGHTS.shop.base : 0; DYN.extLampLight.intensity = S.upg.extlights && nk ? 30 : 0; }
+    if (G_.power && !G_.flicker) { const nk = G_.dayK < 0.45; for (const k of ['porch', 'back']) LIGHTS[k].l.intensity = nk ? LIGHTS[k].base : 0; LIGHTS.annex.l.intensity = roomOwned(1) ? LIGHTS.annex.base : 0; LIGHTS.shop.l.intensity = nk ? LIGHTS.shop.base : 0; DYN.extLampLight.intensity = S.upg.extlights && nk ? 30 : 0; }
     // audio ambience by location / time
+    { let b = 1; for (const ri of [2, 3]) if (roomOwned(ri) && Math.abs(PL.pos.z - ROOM_OFF[ri][1] + 3) < Math.abs(PL.pos.z - ROOM_OFF[b][1] + 3)) b = ri; const o = ROOM_OFF[b][1], bath = PL.pos.x > 16.2 && PL.pos.z < o - 3.2; LIGHTS.annex.l.position.set(bath ? 17.6 : 15, 2.4, bath ? o - 4.6 : inAnnex(PL.pos) ? o - 1.8 : o - 2.6); }
     const inside = inHouse(PL.pos) && !PL.inTruck;
     AU.setAmb('wind', (inside ? 0.05 : 0.14) * (G_.night ? 1.3 : 1)); AU.setAmb('leaves', inside ? 0 : 0.012); AU.setAmb('crickets', G_.night ? (inside ? 0.003 : 0.012) : 0); AU.setAmb('hum', inside && G_.power ? 0.012 : 0);
     if (!G_.hunt) AU.setAmb('drone', G_.night ? 0.05 : 0.0, 4);
@@ -3956,7 +4552,7 @@ function loop() {
   // camera shake
   if (G_.shake > 0 && M2 !== 'title') { camera.position.x += (Math.random() - .5) * G_.shake * 0.08; camera.position.y += (Math.random() - .5) * G_.shake * 0.08; }
   postMat.uniforms.fear.value = clamp(G_.fear, 0, 1.5); postMat.uniforms.dark.value = 0; postMat.uniforms.red.value = G_.hurt || 0;
-  if ((M2 === 'play' || M2 === 'dialog' || M2 === 'scare') && inHouse(PL.pos) && DYN.mirror) DYN.mirror.update();
+  if ((M2 === 'play' || M2 === 'dialog' || M2 === 'scare') && inMain(PL.pos) && DYN.mirror) DYN.mirror.update();
   renderOutline();
   renderer.setRenderTarget(rtMain); renderer.render(scene, camera); renderer.setRenderTarget(null); renderer.render(postScene, postCam);
 }
@@ -3967,12 +4563,12 @@ function loop() {
 function init() {
   renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: false, powerPreference: 'high-performance' });
   renderer.outputColorSpace = THREE.LinearSRGBColorSpace; renderer.autoClear = true;
-  buildWorld(); buildPost(); buildPreview(); resize(); buildVM(); buildTruck(); spawnPlayerBody(); refreshRoom(); spawnRoomDirt(S.room.dirt);
+  buildWorld(); buildPost(); buildPreview(); resize(); buildVM(); buildPump(); buildTruck(); buildExtras(); spawnPlayerBody(); refreshRoom(); spawnRoomDirt(0, RM(0).dirt);
   // late props tied to upgrades
   DYN.newRunway = M(planeUV(RUNWAY.x1 - RUNWAY.x0, RUNWAY.w, 8), mat(0x9a9a94, { map: TX.asphalt }), 0, 0.036, RUNWAY.z, scene, -Math.PI / 2); DYN.newRunway.visible = false;
   DYN.coffee = new THREE.Group(); scene.add(DYN.coffee); M(rbox(0.5, 1.7, 0.5, 0.03), mat('#7a2a22', { map: TX.paintMetal }), -0.6, 0.85, -5.6, DYN.coffee); M(box(0.4, 0.5, 0.02), mat('#e8d8a0', { e: '#806020', ei: 0.5 }), -0.6, 1.3, -5.34, DYN.coffee); DYN.coffee.visible = false; addCol(-0.85, -5.9, -0.35, -5.35);
   addEventListener('resize', resize);
-  window.NL = { PL, G_, DYN, NPCS, PLANES, camera, get S() { return S; }, set S(v) { S = v; }, genGuest, spawnNPC, spawnPlane, startArrival, startHunt, doJumpscare, killMonster, openPC, setPower, sleepToMorning, generateRequests, acceptRequest, refreshRoom, updateSky, V3, guestDisembark, openDesk, doCheckin, takeKey, giveKey, openRegister, startCheckout, dialog, makeHuman, scene, enterTruck, TRUCK, PREV, dumpBag, orderItem, collectOrders, trySleep, loadMorning, buyUpgrade, ringPhone, answerPhone, useShelf, takeItem, makeBed, placeTP, fillFridge, collectPart, BODY, DECALS, HELD, selectTool, setHeld, collideCircle, ROADPTS, COL, refreshCrates };
+  window.NL = { playTick, updatePlayer, updateAim, dlgAdvance, finishStay, sweepAll: () => { while (DECALS.length) scene.remove(DECALS.pop().mesh); S.rooms.forEach(r => r.dirt = 0); while (BODY.length) scene.remove(BODY.pop().m); }, endHunt, arrivalDue, inHouse, collectOrders, startIntruder, flyTo, flyCargo, cessnaAct, readPage, updateFinale, finaleWon, bossHit, syncAnnex, refreshExtras, refreshCessna, spawnRoomDirt, roomReady, counterGuest, guestRoutine, toggleFlash, LIGHTS, NAV, navPath, segBlocked, UPG, LIC, SHOP, STORY, inAnnex, badNight, priceNight, startFromSave, newCargo, updateDoors, updateHunt, guestDisembark, getObjective, CS_POS, DOORS, FU, updateFuel, updatePlanes, updateNPCs, leaveToPlane, rejectGuest, fuelObjective, paymentDone, closeRegister, hitNPC, sleepToMorning, fuelState, buyLicence, startFuelArrival, generateFuelJobs, pumpAct, capAct, fuelPilotAct, orderFuel, trySleepNow: () => sleepToMorning(false), PL, G_, DYN, NPCS, PLANES, camera, get S() { return S; }, set S(v) { S = v; }, genGuest, spawnNPC, spawnPlane, startArrival, startHunt, doJumpscare, killMonster, openPC, setPower, sleepToMorning, generateRequests, acceptRequest, refreshRoom, updateSky, V3, guestDisembark, openDesk, doCheckin, takeKey, giveKey, openRegister, startCheckout, dialog, makeHuman, scene, enterTruck, TRUCK, PREV, dumpBag, orderItem, collectOrders, trySleep, loadMorning, buyUpgrade, ringPhone, answerPhone, useShelf, takeItem, makeBed, placeTP, fillFridge, collectPart, BODY, DECALS, HELD, selectTool, setHeld, collideCircle, ROADPTS, COL, refreshCrates };
   applyLang(); $('#loading').classList.add('hide');
   if (!localStorage.getItem('nl_lang')) { G_.mode = 'lang'; showScreen('#langScreen'); } else toTitle();
   loop();
