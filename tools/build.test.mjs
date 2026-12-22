@@ -22,13 +22,14 @@ test('findet Spiele, Kategorien, Titel und Cover', () => {
   put('games/zu-viert/duell.html', "<title>Duell zu viert</title><script>parent.postMessage({type:'plyon:mp:ready'},'*')</script>");
   put('games/zu-dritt/allein.html', "<title>Allein</title><script>parent.postMessage({type:'plyon:mp:ready'},'*')</script>");
   put('games/online.txt', '# Hinweis\nzu-zweit/duell\nzu-viert/duell\narcade/snake 2-3\n');
+  put('games/einstellungen.txt', '# Hinweis: x=Y: 1\nsnake: quatsch\nduell: runden=Runden: 3, 5*; blut=Blut: ja, nein*; @ansicht=Ansicht: 3D, 2D\nzu-viert/duell: ziel=Ziel: 7\n');
   put('games/infos.txt', '# Hinweis: nichts\nduell: Zwei gegen: alle\nlose: x\npuzzle/block: Klötze\n');
   put('games/lose.html', '<meta name="plyon:info" content="Eigener Text">');
   put('games/ordner/index.html');
   const { games, warnings } = scan(root);
   const by = Object.fromEntries(games.map(g => [g.id, g]));
   assert.equal(games.length, 8);
-  assert.deepEqual(by['arcade/snake'], { id: 'arcade/snake', title: 'Snake & Co', category: 'Arcade', path: 'games/arcade/snake.html', cover: 'games/arcade/snake.png', keys: true, online: { 2: 'games/arcade/snake.html', 3: 'games/arcade/snake.html' } });
+  assert.deepEqual(by['arcade/snake'], { id: 'arcade/snake', title: 'Snake & Co', category: 'Arcade', path: 'games/arcade/snake.html', cover: 'games/arcade/snake.png', keys: true, online: { 2: 'games/arcade/snake.html', 3: 'games/arcade/snake.html' }, settings: { 2: [], 3: [] } });
   assert.equal(by['arcade/mein-spiel'].title, 'Mein Spiel');
   assert.equal(by['puzzle/block'].category, 'Knobeln');
   assert.deepEqual(by['puzzle/block'].size, [600, 500]);
@@ -37,12 +38,14 @@ test('findet Spiele, Kategorien, Titel und Cover', () => {
   assert.equal(by['lose'].category, 'Sonstige');
   assert.equal(by['ordner'].title, 'Ordner');
   assert.deepEqual(by['zu-zweit/duell'], { id: 'zu-zweit/duell', title: 'Duell', category: 'Multiplayer', path: 'games/gegen-den-Bot/duell.html', info: 'Zwei gegen: alle',
-    online: { 2: 'games/zu-zweit/duell.html', 4: 'games/zu-viert/duell.html' }, also: ['gegen-den-Bot/duell', 'zu-viert/duell'] });
+    online: { 2: 'games/zu-zweit/duell.html', 4: 'games/zu-viert/duell.html' }, also: ['gegen-den-Bot/duell', 'zu-viert/duell'],
+    settings: { 2: [{ key: 'runden', name: 'Runden', values: [3, 5], std: 5 }, { key: 'blut', name: 'Blut', values: [true, false], std: false }, { key: 'ansicht', name: 'Ansicht', values: ['3D', '2D'], std: '3D', own: true }],
+      4: [{ key: 'ziel', name: 'Ziel', values: [7], std: 7 }] } });
   assert.equal(by['zu-dritt/allein'].category, 'Gegen den Bot');
   assert.equal(by['zu-dritt/allein'].mp, true);
   assert.equal(by['lose'].mp, undefined);
   assert.equal(by['zu-zweit/duell'].info, 'Zwei gegen: alle');
   assert.equal(by['lose'].info, 'Eigener Text');
   assert.equal(by['puzzle/block'].info, 'Klötze');
-  assert.equal(warnings.length, 1);
+  assert.equal(warnings.length, 2);
 });

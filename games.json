@@ -42,7 +42,21 @@
   },
   "also": [
    "gegen-den-Bot/bibergraben"
-  ]
+  ],
+  "settings": {
+   "2": [
+    {
+     "key": "ziel",
+     "name": "Punkte zum Sieg",
+     "values": [
+      8,
+      12,
+      16
+     ],
+     "std": 12
+    }
+   ]
+  }
  },
  {
   "id": "karten/blackjack",
@@ -54,6 +68,74 @@
    "2": "games/karten/blackjack.html",
    "3": "games/karten/blackjack.html",
    "4": "games/karten/blackjack.html"
+  },
+  "settings": {
+   "2": [
+    {
+     "key": "runden",
+     "name": "Runden",
+     "values": [
+      5,
+      10,
+      20
+     ],
+     "std": 10
+    },
+    {
+     "key": "geld",
+     "name": "Startgeld",
+     "values": [
+      500,
+      1000,
+      5000
+     ],
+     "std": 1000
+    }
+   ],
+   "3": [
+    {
+     "key": "runden",
+     "name": "Runden",
+     "values": [
+      5,
+      10,
+      20
+     ],
+     "std": 10
+    },
+    {
+     "key": "geld",
+     "name": "Startgeld",
+     "values": [
+      500,
+      1000,
+      5000
+     ],
+     "std": 1000
+    }
+   ],
+   "4": [
+    {
+     "key": "runden",
+     "name": "Runden",
+     "values": [
+      5,
+      10,
+      20
+     ],
+     "std": 10
+    },
+    {
+     "key": "geld",
+     "name": "Startgeld",
+     "values": [
+      500,
+      1000,
+      5000
+     ],
+     "std": 1000
+    }
+   ]
   }
  },
  {
@@ -72,6 +154,20 @@
   "mp": true,
   "online": {
    "4": "games/zu-viert/brandungsritt.html"
+  },
+  "settings": {
+   "4": [
+    {
+     "key": "runden",
+     "name": "Runden",
+     "values": [
+      3,
+      5,
+      7
+     ],
+     "std": 5
+    }
+   ]
   }
  },
  {
@@ -112,6 +208,20 @@
   "mp": true,
   "online": {
    "4": "games/zu-viert/dachgebot.html"
+  },
+  "settings": {
+   "4": [
+    {
+     "key": "lose",
+     "name": "Lose zum Start",
+     "values": [
+      16,
+      24,
+      32
+     ],
+     "std": 24
+    }
+   ]
   }
  },
  {
@@ -125,7 +235,21 @@
   },
   "also": [
    "gegen-den-Bot/dachsbau"
-  ]
+  ],
+  "settings": {
+   "2": [
+    {
+     "key": "runden",
+     "name": "Runden",
+     "values": [
+      12,
+      15,
+      20
+     ],
+     "std": 15
+    }
+   ]
+  }
  },
  {
   "id": "zu-viert/dinohupf",
@@ -136,6 +260,20 @@
   "mp": true,
   "online": {
    "4": "games/zu-viert/dinohupf.html"
+  },
+  "settings": {
+   "4": [
+    {
+     "key": "runden",
+     "name": "Runden",
+     "values": [
+      3,
+      5,
+      7
+     ],
+     "std": 5
+    }
+   ]
   }
  },
  {
@@ -184,6 +322,29 @@
   "mp": true,
   "online": {
    "2": "games/zu-zweit/eisenbrut.html"
+  },
+  "settings": {
+   "2": [
+    {
+     "key": "zuege",
+     "name": "Runden",
+     "values": [
+      10,
+      15,
+      20
+     ],
+     "std": 15
+    },
+    {
+     "key": "blut",
+     "name": "Blut",
+     "values": [
+      true,
+      false
+     ],
+     "std": true
+    }
+   ]
   }
  },
  {
@@ -261,6 +422,24 @@
   "mp": true,
   "online": {
    "4": "games/zu-viert/folianten.html"
+  },
+  "settings": {
+   "4": [
+    {
+     "key": "runden",
+     "name": "Runden",
+     "values": [
+      4,
+      6,
+      8,
+      10,
+      12,
+      14,
+      16
+     ],
+     "std": 10
+    }
+   ]
   }
  },
  {
@@ -286,6 +465,21 @@
   "mp": true,
   "online": {
    "3": "games/zu-dritt/garbenturm.html"
+  },
+  "settings": {
+   "3": [
+    {
+     "key": "kisten",
+     "name": "Kisten pro Spieler",
+     "values": [
+      9,
+      12,
+      15,
+      18
+     ],
+     "std": 15
+    }
+   ]
   }
  },
  {
@@ -303,7 +497,78 @@
    "gegen-den-Bot/gezeitenblatt",
    "zu-dritt/gezeitenblatt",
    "zu-viert/gezeitenblatt"
-  ]
+  ],
+  "settings": {
+   "2": [
+    {
+     "key": "ziel",
+     "name": "Punkte zum Sieg",
+     "values": [
+      100,
+      150,
+      200,
+      250,
+      300
+     ],
+     "std": 150
+    },
+    {
+     "key": "stapeln",
+     "name": "Ziehkarten stapeln",
+     "values": [
+      true,
+      false
+     ],
+     "std": true
+    }
+   ],
+   "3": [
+    {
+     "key": "ziel",
+     "name": "Punkte zum Sieg",
+     "values": [
+      100,
+      150,
+      200,
+      250,
+      300
+     ],
+     "std": 200
+    },
+    {
+     "key": "stapeln",
+     "name": "Ziehkarten stapeln",
+     "values": [
+      true,
+      false
+     ],
+     "std": true
+    }
+   ],
+   "4": [
+    {
+     "key": "ziel",
+     "name": "Punkte zum Sieg",
+     "values": [
+      100,
+      150,
+      200,
+      250,
+      300
+     ],
+     "std": 250
+    },
+    {
+     "key": "stapeln",
+     "name": "Ziehkarten stapeln",
+     "values": [
+      true,
+      false
+     ],
+     "std": true
+    }
+   ]
+  }
  },
  {
   "id": "abenteuer/gipfelruf",
@@ -334,7 +599,21 @@
   },
   "also": [
    "gegen-den-Bot/hafenkran"
-  ]
+  ],
+  "settings": {
+   "2": [
+    {
+     "key": "ziel",
+     "name": "Punkte zum Sieg",
+     "values": [
+      6,
+      10,
+      15
+     ],
+     "std": 10
+    }
+   ]
+  }
  },
  {
   "id": "zu-dritt/heuhatz",
@@ -345,6 +624,20 @@
   "mp": true,
   "online": {
    "3": "games/zu-dritt/heuhatz.html"
+  },
+  "settings": {
+   "3": [
+    {
+     "key": "runden",
+     "name": "Runden",
+     "values": [
+      3,
+      5,
+      7
+     ],
+     "std": 3
+    }
+   ]
   }
  },
  {
@@ -369,7 +662,42 @@
    "gegen-den-Bot/huetchenjagd",
    "zu-dritt/huetchenjagd",
    "zu-viert/huetchenjagd"
-  ]
+  ],
+  "settings": {
+   "2": [
+    {
+     "key": "schlagzwang",
+     "name": "Schlagzwang",
+     "values": [
+      true,
+      false
+     ],
+     "std": false
+    }
+   ],
+   "3": [
+    {
+     "key": "schlagzwang",
+     "name": "Schlagzwang",
+     "values": [
+      true,
+      false
+     ],
+     "std": false
+    }
+   ],
+   "4": [
+    {
+     "key": "schlagzwang",
+     "name": "Schlagzwang",
+     "values": [
+      true,
+      false
+     ],
+     "std": false
+    }
+   ]
+  }
  },
  {
   "id": "zu-viert/kadaverkante",
@@ -380,6 +708,29 @@
   "mp": true,
   "online": {
    "4": "games/zu-viert/kadaverkante.html"
+  },
+  "settings": {
+   "4": [
+    {
+     "key": "runden",
+     "name": "Runden",
+     "values": [
+      8,
+      12,
+      16
+     ],
+     "std": 12
+    },
+    {
+     "key": "blut",
+     "name": "Blut",
+     "values": [
+      true,
+      false
+     ],
+     "std": true
+    }
+   ]
   }
  },
  {
@@ -393,7 +744,21 @@
   },
   "also": [
    "gegen-den-Bot/kaminkehrer"
-  ]
+  ],
+  "settings": {
+   "2": [
+    {
+     "key": "runden",
+     "name": "Runden",
+     "values": [
+      14,
+      18,
+      24
+     ],
+     "std": 18
+    }
+   ]
+  }
  },
  {
   "id": "arcade/kernschutz",
@@ -447,7 +812,21 @@
   },
   "also": [
    "gegen-den-Bot/leuchtturmwacht"
-  ]
+  ],
+  "settings": {
+   "2": [
+    {
+     "key": "ziel",
+     "name": "Schiffe zum Sieg",
+     "values": [
+      2,
+      3,
+      4
+     ],
+     "std": 3
+    }
+   ]
+  }
  },
  {
   "id": "zu-dritt/lianenflug",
@@ -458,6 +837,20 @@
   "mp": true,
   "online": {
    "3": "games/zu-dritt/lianenflug.html"
+  },
+  "settings": {
+   "3": [
+    {
+     "key": "runden",
+     "name": "Runden",
+     "values": [
+      3,
+      5,
+      7
+     ],
+     "std": 3
+    }
+   ]
   }
  },
  {
@@ -520,7 +913,33 @@
   },
   "also": [
    "gegen-den-Bot/moosmarsch"
-  ]
+  ],
+  "settings": {
+   "2": [
+    {
+     "key": "ziel",
+     "name": "Tau zum Sieg",
+     "values": [
+      6,
+      8,
+      10,
+      12
+     ],
+     "std": 8
+    },
+    {
+     "key": "runden",
+     "name": "Runden",
+     "values": [
+      12,
+      16,
+      20,
+      24
+     ],
+     "std": 20
+    }
+   ]
+  }
  },
  {
   "id": "geschick/murmelwerk",
@@ -551,7 +970,47 @@
   },
   "also": [
    "gegen-den-Bot/nachtzug-13"
-  ]
+  ],
+  "settings": {
+   "2": [
+    {
+     "key": "runden",
+     "name": "Runden",
+     "values": [
+      1,
+      3,
+      5,
+      7
+     ],
+     "std": 3
+    },
+    {
+     "key": "leben",
+     "name": "Leben",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "std": 4
+    },
+    {
+     "key": "blut",
+     "name": "Blut",
+     "values": [
+      true,
+      false
+     ],
+     "std": true
+    }
+   ]
+  }
  },
  {
   "id": "puzzle/nature-puzzle",
@@ -577,6 +1036,20 @@
   "mp": true,
   "online": {
    "4": "games/zu-viert/nussflitzer.html"
+  },
+  "settings": {
+   "4": [
+    {
+     "key": "runden",
+     "name": "Runden",
+     "values": [
+      3,
+      5,
+      7
+     ],
+     "std": 5
+    }
+   ]
   }
  },
  {
@@ -630,7 +1103,21 @@
   },
   "also": [
    "gegen-den-Bot/pilzpost"
-  ]
+  ],
+  "settings": {
+   "2": [
+    {
+     "key": "ziel",
+     "name": "Punkte zum Sieg",
+     "values": [
+      3,
+      5,
+      7
+     ],
+     "std": 5
+    }
+   ]
+  }
  },
  {
   "id": "geschick/plaetzchenwirbel",
@@ -650,7 +1137,31 @@
   },
   "also": [
    "gegen-den-Bot/polarmix"
-  ]
+  ],
+  "settings": {
+   "2": [
+    {
+     "key": "ziel",
+     "name": "Punkte zum Sieg",
+     "values": [
+      6,
+      8,
+      12
+     ],
+     "std": 8
+    },
+    {
+     "key": "runden",
+     "name": "Züge pro Spieler",
+     "values": [
+      15,
+      25,
+      40
+     ],
+     "std": 25
+    }
+   ]
+  }
  },
  {
   "id": "zu-zweit/porzellanmaske",
@@ -661,6 +1172,19 @@
   "mp": true,
   "online": {
    "2": "games/zu-zweit/porzellanmaske.html"
+  },
+  "settings": {
+   "2": [
+    {
+     "key": "blut",
+     "name": "Blut",
+     "values": [
+      true,
+      false
+     ],
+     "std": true
+    }
+   ]
   }
  },
  {
@@ -708,6 +1232,20 @@
   "mp": true,
   "online": {
    "3": "games/zu-dritt/sandschlund.html"
+  },
+  "settings": {
+   "3": [
+    {
+     "key": "runden",
+     "name": "Runden",
+     "values": [
+      8,
+      12,
+      16
+     ],
+     "std": 12
+    }
+   ]
   }
  },
  {
@@ -721,7 +1259,21 @@
   },
   "also": [
    "gegen-den-Bot/schach3d"
-  ]
+  ],
+  "settings": {
+   "2": [
+    {
+     "key": "ansicht",
+     "name": "Ansicht",
+     "values": [
+      "3D",
+      "2D"
+     ],
+     "std": "3D",
+     "own": true
+    }
+   ]
+  }
  },
  {
   "id": "simulation/schienenbaron",
@@ -739,6 +1291,20 @@
   "mp": true,
   "online": {
    "4": "games/zu-viert/schneewalze.html"
+  },
+  "settings": {
+   "4": [
+    {
+     "key": "runden",
+     "name": "Runden",
+     "values": [
+      3,
+      5,
+      7
+     ],
+     "std": 5
+    }
+   ]
   }
  },
  {
@@ -857,6 +1423,20 @@
   "mp": true,
   "online": {
    "3": "games/zu-dritt/strudelstadt.html"
+  },
+  "settings": {
+   "3": [
+    {
+     "key": "ziel",
+     "name": "Perlen zum Sieg",
+     "values": [
+      5,
+      7,
+      10
+     ],
+     "std": 7
+    }
+   ]
   }
  },
  {
@@ -999,6 +1579,29 @@
   "mp": true,
   "online": {
    "3": "games/zu-dritt/wuergranke.html"
+  },
+  "settings": {
+   "3": [
+    {
+     "key": "runden",
+     "name": "Runden",
+     "values": [
+      6,
+      10,
+      14
+     ],
+     "std": 10
+    },
+    {
+     "key": "blut",
+     "name": "Blut",
+     "values": [
+      true,
+      false
+     ],
+     "std": true
+    }
+   ]
   }
  },
  {

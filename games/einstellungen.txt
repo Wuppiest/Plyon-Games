@@ -1,0 +1,33 @@
+# Was der Host im Warteraum einstellen kann, eine Zeile je Online-Spiel (Dateiname oder kategorie/name).
+# Aufbau: name: schluessel=Text: Wert, Wert*, Wert; ...   Der Stern ist der Standard, ja/nein wird true/false.
+# @ vor dem Schlüssel: Das stellt jeder nur für sich ein. Das Spiel bekommt alles als settings mit plyon:mp:start.
+bibergraben: ziel=Punkte zum Sieg: 8, 12*, 16
+blackjack: runden=Runden: 5, 10*, 20; geld=Startgeld: 500, 1000*, 5000
+brandungsritt: runden=Runden: 3, 5*, 7
+dachgebot: lose=Lose zum Start: 16, 24*, 32
+dachsbau: runden=Runden: 12, 15*, 20
+dinohupf: runden=Runden: 3, 5*, 7
+eisenbrut: zuege=Runden: 10, 15*, 20; blut=Blut: ja*, nein
+folianten: runden=Runden: 4, 6, 8, 10*, 12, 14, 16
+garbenturm: kisten=Kisten pro Spieler: 9, 12, 15*, 18
+zu-zweit/gezeitenblatt: ziel=Punkte zum Sieg: 100, 150*, 200, 250, 300; stapeln=Ziehkarten stapeln: ja*, nein
+zu-dritt/gezeitenblatt: ziel=Punkte zum Sieg: 100, 150, 200*, 250, 300; stapeln=Ziehkarten stapeln: ja*, nein
+zu-viert/gezeitenblatt: ziel=Punkte zum Sieg: 100, 150, 200, 250*, 300; stapeln=Ziehkarten stapeln: ja*, nein
+hafenkran: ziel=Punkte zum Sieg: 6, 10*, 15
+heuhatz: runden=Runden: 3*, 5, 7
+huetchenjagd: schlagzwang=Schlagzwang: ja, nein*
+kadaverkante: runden=Runden: 8, 12*, 16; blut=Blut: ja*, nein
+kaminkehrer: runden=Runden: 14, 18*, 24
+leuchtturmwacht: ziel=Schiffe zum Sieg: 2, 3*, 4
+lianenflug: runden=Runden: 3*, 5, 7
+moosmarsch: ziel=Tau zum Sieg: 6, 8*, 10, 12; runden=Runden: 12, 16, 20*, 24
+nachtzug-13: runden=Runden: 1, 3*, 5, 7; leben=Leben: 1, 2, 3, 4*, 5, 6, 7, 8, 9; blut=Blut: ja*, nein
+nussflitzer: runden=Runden: 3, 5*, 7
+pilzpost: ziel=Punkte zum Sieg: 3, 5*, 7
+polarmix: ziel=Punkte zum Sieg: 6, 8*, 12; runden=Züge pro Spieler: 15, 25*, 40
+porzellanmaske: blut=Blut: ja*, nein
+sandschlund: runden=Runden: 8, 12*, 16
+schach3d: @ansicht=Ansicht: 3D*, 2D
+schneewalze: runden=Runden: 3, 5*, 7
+strudelstadt: ziel=Perlen zum Sieg: 5, 7*, 10
+wuergranke: runden=Runden: 6, 10*, 14; blut=Blut: ja*, nein

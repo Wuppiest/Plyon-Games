@@ -41,6 +41,20 @@ export function scan(root) {
   const onlineFile = join(root, 'games/online.txt');
   const online = new Set((existsSync(onlineFile) ? readFileSync(onlineFile, 'utf8') : '').split('\n').map(l => l.trim()));
   const range = new Map([...online].map(l => l.match(/^([^#\s]+)\s+([2-4])-([2-4])$/)).filter(Boolean).map(m => [m[1], [2, 3, 4].filter(n => n >= m[2] && n <= m[3])]));
+  // Einstellungen für die Partie unter Freunden, Aufbau siehe Kopf der Datei
+  const rulesFile = join(root, 'games/einstellungen.txt');
+  const rules = new Map((existsSync(rulesFile) ? readFileSync(rulesFile, 'utf8').split('\n') : [])
+    .map(l => l.match(/^([^#:\s]+):\s*(.+)$/)).filter(Boolean).map(([, id, text]) => [id, text.split(';').map(part => {
+      const [, own, key, name, list] = part.trim().match(/^(@?)([a-z]+)=([^:]+):\s*(.+)$/) ?? [];
+      if (!key) { warnings.push(`games/einstellungen.txt, ${id}: "${part.trim()}" nicht verstanden`); return null; }
+      const all = list.split(',').map(v => v.trim()), value = v => v === 'ja' ? true : v === 'nein' ? false : /^\d+$/.test(v) ? Number(v) : v;
+      return { key, name: name.trim(), values: all.map(v => value(v.replace(/\*$/, ''))), std: value((all.find(v => v.endsWith('*')) ?? all[0]).replace(/\*$/, '')), ...(own && { own: true }) };
+    }).filter(Boolean)]));
+  // { Spielerzahl: Einstellungen }, passend zu "online"
+  const settings = files => {
+    const out = Object.entries(files).map(([n, p]) => { const id = p.replace(/^games\//, '').replace(/(\/index)?\.html?$/i, ''); return [n, rules.get(id) ?? rules.get(id.split('/').pop())]; }).filter(x => x[1]);
+    return out.length && { settings: Object.fromEntries(out) };
+  };
   const list = dir => readdirSync(join(root, dir), { withFileTypes: true })
     .filter(e => !/^[._]/.test(e.name)).sort((a, b) => a.name.localeCompare(b.name));
 
@@ -107,6 +121,7 @@ export function scan(root) {
     for (const v of set) games.splice(games.indexOf(v.g), 1);
     games.push(JSON.parse(JSON.stringify(one)));
   }
+  for (const g of games) if (g.online) Object.assign(g, settings(g.online));
   games.sort((a, b) => a.title.localeCompare(b.title, 'de', { numeric: true }));
   return { games, warnings };
 }

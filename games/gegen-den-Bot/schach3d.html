@@ -90,7 +90,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: none; }
 .eintrag:active { background: #ffffff22; }
 .eintrag .ico { width: 26px; text-align: center; font-size: 20px; }
 .eintrag .wert { margin-left: auto; color: var(--gold); font-weight: 700; }
-.eintrag[hidden] { display: none; }
+.eintrag[hidden], .rund[hidden] { display: none; }
 
 /* Umwandlung */
 #wahl { display: flex; gap: 10px; justify-content: center; margin-bottom: 14px; }
@@ -150,6 +150,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: none; }
   <button class="eintrag" data-m="stufe"><span class="ico">🤖</span>Bot-Stärke<span class="wert" id="wStufe"></span></button>
   <button class="eintrag" data-m="liste"><span class="ico">📜</span>Zugliste</button>
   <button class="eintrag" data-m="bestaetigen"><span class="ico">✅</span>Züge bestätigen<span class="wert" id="wBest"></span></button>
+  <button class="eintrag" data-m="ansicht"><span class="ico">👁️</span>Ansicht<span class="wert" id="wAnsicht"></span></button>
   <button class="eintrag" data-m="grafik"><span class="ico">✨</span>Grafik<span class="wert" id="wGrafik"></span></button>
   <button class="eintrag" data-m="ton"><span class="ico">🔊</span>Ton<span class="wert" id="wTon"></span></button>
   <button class="eintrag" data-m="remis"><span class="ico">🤝</span>Remis anbieten</button>
@@ -640,6 +641,7 @@ var Grafik = (function () {
   var rand = { oben: 130, unten: 86 };
   var partikel, pGeo, pDaten = [], MAXP = 500;
   var anhebung = { sq: -1, h: 0 };
+  var flach = false, flachBild = {}, flachMat = {}, flachGeo; // 2D-Ansicht: Brett von oben, Figuren als flache Zeichen
   var jetzt = function () { return performance.now(); };
 
   // ---------- Hilfen ----------
@@ -747,11 +749,49 @@ var Grafik = (function () {
     g.userData.schluessel = (istWeiss ? 'w' : 'b') + a;
     return g;
   }
+  // Zeichen für die 2D-Ansicht: Umriss der Figur, einfarbig mit Rand
+  function flachesZeichen(key) {
+    if (flachMat[key]) return flachMat[key];
+    var weiss = key[0] === 'w', n = 256, bild_ = flachBild[key];
+    // Die Figur auf ihren Umriss zuschneiden, damit sie das Feld gut füllt
+    var d = bild_.getContext('2d').getImageData(0, 0, n, n).data, x0 = n, x1 = 0, y0 = n, y1 = 0;
+    for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) if (d[(y * n + x) * 4 + 3] > 40) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+    var hoch = n * { K: 0.9, Q: 0.84, R: 0.7, B: 0.82, N: 0.78, P: 0.66 }[key[1]], breit = Math.min(n * 0.8, (x1 - x0) / (y1 - y0) * hoch * 1.12);
+    var male = function (g) { g.drawImage(bild_, x0, y0, x1 - x0, y1 - y0, (n - breit) / 2, n * 0.95 - hoch, breit, hoch); };
+    var form = function (farbe) {
+      var c = document.createElement('canvas'), g = c.getContext('2d'); c.width = c.height = n;
+      male(g); g.globalCompositeOperation = 'source-in'; g.fillStyle = farbe; g.fillRect(0, 0, n, n);
+      return c;
+    };
+    var rand_ = form(weiss ? '#2a1a10' : '#f3e6c8'), innen = form(weiss ? '#fffaf0' : '#1b1e2b');
+    var t = leinwandTextur(n, n, function (g) {
+      for (var i = 0; i < 24; i++) g.drawImage(rand_, Math.cos(i / 12 * Math.PI) * 6, Math.sin(i / 12 * Math.PI) * 6);
+      g.drawImage(innen, 0, 0);
+      g.globalAlpha = 0.3; male(g); // ein Hauch der Schattierung
+    });
+    return flachMat[key] = new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, toneMapped: false });
+  }
+  function richteFigur(g) {
+    var p = g.userData.flach;
+    if (flach && !p) {
+      p = g.userData.flach = new THREE.Mesh(flachGeo || (flachGeo = new THREE.PlaneGeometry(0.94, 0.94)), flachesZeichen(g.userData.schluessel));
+      p.position.y = 0.05; p.renderOrder = 2; g.add(p);
+    }
+    g.children.forEach(function (k) { k.visible = (k === p) === flach; });
+    if (p) p.rotation.set(-Math.PI / 2, 0, blick.grundYaw);
+  }
+  function setzeFlach(an) {
+    flach = !!an;
+    figurGruppe.children.forEach(richteFigur);
+    ablage.forEach(function (g) { g.visible = !flach; });
+    kamera.fov = flach ? 12 : 38; blick.yaw = 0; blick.zoom = 1;
+    groesse();
+  }
   function holeFigur(key, liste) {
     var l = (liste || pool)[key] || ((liste || pool)[key] = []);
     var g = l.pop();
     if (!g) g = baueFigur(key[1], key[0] === 'w');
-    g.visible = true; g.scale.setScalar(1); g.rotation.set(0, 0, 0);
+    g.visible = true; g.scale.setScalar(1); g.rotation.set(0, 0, 0); richteFigur(g);
     figurGruppe.add(g);
     return g;
   }
@@ -911,8 +951,8 @@ var Grafik = (function () {
     var frei = (h - rand.oben - rand.unten) / h; // Anteil der Höhe
     var grenzeY = Math.max(0.3, frei) * 0.96, grenzeX = 0.95;
     var ecken = [];
-    [-4.8, 4.8].forEach(function (x) { [-4.8, 4.8].forEach(function (z) { [-0.42, 0.9].forEach(function (y) { ecken.push(new THREE.Vector3(x, y, z)); }); }); });
-    var lo = 4, hi = 80;
+    [-4.8, 4.8].forEach(function (x) { [-4.8, 4.8].forEach(function (z) { (flach ? [0] : [-0.42, 0.9]).forEach(function (y) { ecken.push(new THREE.Vector3(x, y, z)); }); }); });
+    var lo = 4, hi = flach ? 190 : 80;
     for (var i = 0; i < 24; i++) {
       var mitte = (lo + hi) / 2; setzeKamera(mitte);
       var ok = ecken.every(function (e) {
@@ -926,18 +966,19 @@ var Grafik = (function () {
     blick.dist = hi; setzeKamera();
   }
   function setzeKamera(d) {
-    var dist = (d || blick.dist) * (d ? 1 : blick.zoom), y = blick.grundYaw + blick.yaw, p = blick.pitch;
+    var dist = (d || blick.dist) * (d ? 1 : blick.zoom), y = blick.grundYaw + blick.yaw, p = flach ? Math.PI / 2 - 0.0001 : blick.pitch;
     kamera.position.set(Math.sin(y) * Math.cos(p) * dist, Math.sin(p) * dist, Math.cos(y) * Math.cos(p) * dist);
     kamera.lookAt(0, 0, 0);
     kamera.updateMatrixWorld();
   }
-  function seite(weissUnten) { blick.grundYaw = weissUnten ? 0 : Math.PI; setzeKamera(); neu(); }
+  function seite(weissUnten) { blick.grundYaw = weissUnten ? 0 : Math.PI; figurGruppe.children.forEach(richteFigur); setzeKamera(); neu(); }
   function drehen(dx, dy) {
+    if (flach) return;
     blick.yaw -= dx * 0.008;
     blick.pitch = Math.max(0.42, Math.min(1.5, blick.pitch + dy * 0.006));
     setzeKamera(); neu();
   }
-  function zoomen(f) { blick.zoom = Math.max(0.55, Math.min(1.6, blick.zoom * f)); setzeKamera(); neu(); }
+  function zoomen(f) { if (flach) return; blick.zoom = Math.max(0.55, Math.min(1.6, blick.zoom * f)); setzeKamera(); neu(); }
   function ansichtZurueck() {
     var s = { yaw: blick.yaw, pitch: blick.pitch, zoom: blick.zoom };
     // kürzester Weg zurück
@@ -1023,7 +1064,7 @@ var Grafik = (function () {
         var g = holeFigur(f + a, ablagePool), seiteX = f === 'b' ? 5.35 : -5.35, richt = f === 'b' ? 1 : -1;
         var reihe = Math.floor(i / 8), spalte = i % 8;
         g.position.set(seiteX + richt * reihe * 0.55, -0.42, richt * (3.6 - spalte * 0.95));
-        g.scale.setScalar(0.62);
+        g.scale.setScalar(0.62); g.visible = !flach;
         ablage.push(g);
       });
     });
@@ -1102,6 +1143,7 @@ var Grafik = (function () {
   // ---------- Antippen ----------
   var strahl = new THREE.Raycaster(), maus = new THREE.Vector2();
   function feldBei(cx, cy) {
+    if (flach) return bodenFeld(cx, cy);
     var r = leinwand.getBoundingClientRect();
     maus.set((cx - r.left) / r.width * 2 - 1, -((cy - r.top) / r.height) * 2 + 1);
     strahl.setFromCamera(maus, kamera);
@@ -1174,7 +1216,7 @@ var Grafik = (function () {
   // ---------- Bilder der Figuren (für Knöpfe und Anzeige) ----------
   var bilder = {};
   function figurBilder() {
-    var c = document.createElement('canvas'), gr = 160;
+    var c = document.createElement('canvas'), gr = 256;
     c.width = c.height = gr;
     var r2;
     try { r2 = new THREE.WebGLRenderer({ canvas: c, antialias: true, alpha: true, preserveDrawingBuffer: true }); }
@@ -1187,12 +1229,13 @@ var Grafik = (function () {
     ['w', 'b'].forEach(function (f) {
       ['K', 'Q', 'R', 'B', 'N', 'P'].forEach(function (a) {
         var g = baueFigur(a, f === 'w'); s.add(g);
-        if (a === 'N') g.rotation.y = f === 'w' ? -Math.PI / 2 + 0.5 : Math.PI / 2 - 0.5;
+        if (a === 'N') g.rotation.y = f === 'w' ? -Math.PI / 2 + 0.5 : Math.PI / 2 + 0.5;
         var h = { K: 1.2, Q: 1.05, R: 0.8, B: 0.98, N: 0.94, P: 0.72 }[a];
         k.position.set(0, h * 0.62 + 0.35, 2.7); k.lookAt(0, h * 0.5, 0);
         k.fov = 18 + h * 14; k.updateProjectionMatrix();
         r2.render(s, k);
         bilder[f + a] = c.toDataURL();
+        var kopie = flachBild[f + a] = document.createElement('canvas'); kopie.width = kopie.height = gr; kopie.getContext('2d').drawImage(c, 0, 0);
         s.remove(g);
       });
     });
@@ -1202,7 +1245,7 @@ var Grafik = (function () {
   }
 
   return {
-    init: init, setzeQualitaet: setzeQualitaet, setzeRand: setzeRand, groesse: groesse, seite: seite,
+    init: init, setzeFlach: setzeFlach, setzeQualitaet: setzeQualitaet, setzeRand: setzeRand, groesse: groesse, seite: seite,
     drehen: drehen, zoomen: zoomen, ansichtZurueck: ansichtZurueck, stelleAuf: stelleAuf, zeigeZug: zeigeZug,
     vorschau: vorschau, hebe: hebe, markiere: markiere, feldBei: feldBei, bodenFeld: bodenFeld, bildPunkt: bildPunkt, sprueh: sprueh,
     konfetti: konfetti, anhalten: anhalten, sofortFertig: sofortFertig, figurBilder: figurBilder, geschlagen: geschlagen,
@@ -1214,7 +1257,7 @@ var Grafik = (function () {
   var $ = function (id) { return document.getElementById(id); };
 
   // ---------- Einstellungen (im localStorage, falls erlaubt) ----------
-  var E = { ton: true, grafik: 'hoch', best: true, hilfeGesehen: false };
+  var E = { ton: true, grafik: 'hoch', best: true, hilfeGesehen: false, flach: false };
   try { var gespeichert = JSON.parse(localStorage.getItem('schach3dSolo.einstellungen') || '{}'); for (var k in gespeichert) if (k in E) E[k] = gespeichert[k]; } catch (e) { }
   function speichern() { try { localStorage.setItem('schach3dSolo.einstellungen', JSON.stringify(E)); } catch (e) { } }
 
@@ -1272,6 +1315,13 @@ var Grafik = (function () {
     return;
   }
   var BILD = Grafik.figurBilder();
+  // 2D oder 3D gilt für alle Schach-Fassungen und steht auch im Warteraum von Plyon
+  try { E.flach = JSON.parse(localStorage.getItem('plyon.eigen')).ansicht === '2D'; } catch (e) { }
+  Grafik.setzeFlach(E.flach);
+  function ansicht(flach) {
+    E.flach = flach; speichern(); Grafik.setzeFlach(flach);
+    try { var o = JSON.parse(localStorage.getItem('plyon.eigen') || '{}'); o.ansicht = flach ? '2D' : '3D'; localStorage.setItem('plyon.eigen', JSON.stringify(o)); } catch (e) { }
+  }
   Grafik.beiSchlag = function () { Klang.schlag(); };
 
   // ---------- Partie gegen den Bot ----------
@@ -1694,6 +1744,8 @@ var Grafik = (function () {
     item('aufgeben').hidden = !laeuft;
     $('wStufe').textContent = G ? STUFE_NAME[G.stufe] : '';
     $('wBest').textContent = E.best ? 'An' : 'Aus';
+    $('kAnsicht').hidden = E.flach; // von oben gibt es nichts zu drehen
+    $('wAnsicht').textContent = E.flach ? '2D' : '3D';
     $('wGrafik').textContent = E.grafik === 'hoch' ? 'Schön' : 'Schnell';
     $('wTon').textContent = E.ton ? 'An' : 'Aus';
     var kt = $('kTon'); kt.querySelector('.welle').style.display = E.ton ? '' : 'none'; kt.querySelector('.aus').style.display = E.ton ? 'none' : '';
@@ -1710,6 +1762,7 @@ var Grafik = (function () {
       else if (m === 'statistik') { schliesse('menue'); zeigeStatistik(); }
       else if (m === 'stufe') toast('Die Bot-Stärke stellst du in Plyon bei den Spiel-Einstellungen ein.');
       else if (m === 'bestaetigen') { E.best = !E.best; speichern(); }
+      else if (m === 'ansicht') ansicht(!E.flach);
       else if (m === 'grafik') { E.grafik = E.grafik === 'hoch' ? 'niedrig' : 'hoch'; speichern(); Grafik.setzeQualitaet(E.grafik); }
       else if (m === 'ton') { E.ton = !E.ton; speichern(); Klang.still(panik); }
       else if (m === 'liste') { schliesse('menue'); zeigeListe(); }

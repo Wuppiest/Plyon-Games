@@ -5,6 +5,12 @@ import { DAY, LINK, clean, userOf } from './util.js';
 
 const MAX = 32_768, SOCKETS = 12, MOVES = 3000;
 const int = (v, max) => Number.isInteger(v) && v >= 0 && v < max;
+// Einstellungen kommen vom Host und gehen an alle Spiele weiter: nur kurze, einfache Werte
+function tidy(s) {
+  if (!s || typeof s !== 'object' || Array.isArray(s)) return null;
+  const all = Object.entries(s);
+  return all.length <= 12 && all.every(([k, v]) => /^[a-z]{1,20}$/.test(k) && (typeof v === 'boolean' || Number.isFinite(v) || typeof v === 'string' && /^[\p{L}\d ]{1,20}$/u.test(v))) ? Object.fromEntries(all) : null;
+}
 
 export class Room extends DurableObject {
   constructor(ctx, env) {
@@ -17,7 +23,7 @@ export class Room extends DurableObject {
 
   async create(code, game, n) {
     if (this.r) return false;
-    this.r = { code, game, n, seats: Array(n).fill(null), status: 'wait', round: 0, out: [], ver: 0, turn: null, state: null, result: null, last: null, again: [], at: Date.now() };
+    this.r = { code, game, n, seats: Array(n).fill(null), status: 'wait', round: 0, out: [], ver: 0, turn: null, state: null, result: null, last: null, again: [], host: null, settings: {}, at: Date.now() };
     await this.ctx.storage.put('room', this.r);
     await this.ctx.storage.setAlarm(Date.now() + DAY);
     return true;
@@ -50,10 +56,12 @@ export class Room extends DurableObject {
     for (const ws of this.ctx.getWebSockets()) if (ws !== except && ws.readyState === 1) on.add(this.seatOf(ws));
     return on;
   }
+  // Wer den Raum aufgemacht hat. Ist er wieder gegangen, übernimmt der Nächste
+  hostSeat() { const s = this.r.seats, i = s.findIndex(x => x && x.user === this.r.host); return i < 0 ? s.findIndex(Boolean) : i; }
   // Alle bekommen immer den ganzen Stand, so kann nach einem Funkloch nichts fehlen
   tell(except) {
     const r = this.r, on = this.online(except);
-    const body = { t: 'room', code: r.code, game: r.game, n: r.n, status: r.status, round: r.round, ver: r.ver, turn: r.turn, state: r.state, result: r.result,
+    const body = { t: 'room', code: r.code, game: r.game, n: r.n, status: r.status, round: r.round, ver: r.ver, turn: r.turn, state: r.state, result: r.result, host: this.hostSeat(), settings: r.settings ?? {},
       players: r.seats.map((s, i) => s && { name: s.name, on: on.has(i), again: r.again.includes(i) }),
       ...(r.out.length && { out: r.seats.map((_, i) => r.out.includes(i)), resigned: r.out }) };
     for (const ws of this.ctx.getWebSockets()) {
@@ -64,7 +72,8 @@ export class Room extends DurableObject {
   async save() { this.r.at = Date.now(); await this.ctx.storage.put('room', this.r); }
   // Platz 1 beginnt immer, weil viele Spiele dort das Brett auslegen. Damit jeder mal anfängt, rücken alle pro Runde weiter.
   start() {
-    const r = this.r, by = r.round ? 1 : Math.random() * r.n | 0;
+    const r = this.r, first = r.settings?.beginnt;
+    const by = r.round ? 1 : first === 'Host' ? this.hostSeat() : first === 'Gast' ? (this.hostSeat() + 1) % r.n : Math.random() * r.n | 0;
     r.seats = r.seats.map((_, i) => r.seats[(i + by) % r.n]);
     for (const ws of this.ctx.getWebSockets()) { const s = this.seatOf(ws); if (s >= 0) ws.serializeAttachment({ seat: (s - by + r.n) % r.n }); }
     Object.assign(r, { status: 'play', round: r.round + 1, ver: 0, turn: 0, state: null, result: null, last: null, again: [], out: [] });
@@ -89,6 +98,13 @@ export class Room extends DurableObject {
       r.seats[seat] = null; ws.serializeAttachment(null);
       await this.save(); return this.tell();
     }
+    // Nur der Host stellt ein und startet, und erst, wenn alle wirklich da sind
+    if (m.t === 'set' || m.t === 'start') {
+      if (r.status !== 'wait' || seat !== this.hostSeat()) return;
+      r.settings = tidy(m.settings) ?? r.settings ?? {};
+      if (m.t === 'start') { const on = this.online(); if (r.seats.every((s, i) => s && on.has(i))) this.start(); }
+      await this.save(); return this.tell();
+    }
     if (m.t === 'again') {
       if (r.status !== 'done' || m.round !== r.round || r.again.includes(seat)) return;
       r.again.push(seat);
@@ -97,7 +113,7 @@ export class Room extends DurableObject {
     }
     if (m.round !== r.round) return;
     if (m.t === 'move') {
-      if (m.ver === r.ver - 1 && r.last === seat) return this.tell(); // kam schon an, nur die Antwort ging verloren
+      if (m.ver < r.ver && r.last === seat) return this.tell(); // kam schon an, nur die Antwort ging verloren
       const ok = r.status === 'play' && r.turn === seat && m.ver === r.ver && r.ver < MOVES && int(m.turn, r.n) && m.state && typeof m.state === 'object' && !raw.includes('<');
       if (!ok) { ws.send(JSON.stringify({ t: 'no', text: 'Der Zug wurde nicht angenommen.' })); return this.tell(); }
       Object.assign(r, { state: m.state, turn: this.next(m.turn), ver: r.ver + 1, last: seat });
@@ -132,13 +148,12 @@ export class Room extends DurableObject {
       if (!name || [...name].length > 20 || LINK.test(name)) return this.kick(ws, 4000, 'Bitte einen Spitznamen mit höchstens 20 Zeichen, ohne Links.');
       seat = r.seats.indexOf(null);
       if (seat < 0) return this.kick(ws, 4003, 'Der Raum ist schon voll.');
+      if (!r.seats.some(Boolean)) r.host = user;
       r.seats[seat] = { user, name };
       await this.save();
     }
     for (const other of this.ctx.getWebSockets()) if (other !== ws && this.seatOf(other) === seat) { other.serializeAttachment(null); this.kick(other, 4002, 'Du spielst gerade in einem anderen Tab weiter.'); }
     ws.serializeAttachment({ seat });
-    // Los geht es erst, wenn alle wirklich da sind, nicht nur einen Platz haben
-    if (r.status === 'wait' && r.seats.every(Boolean) && r.seats.every((_, i) => this.online().has(i))) { this.start(); await this.save(); }
     this.tell();
   }
   // Ohne Antwort hält der Browser die Verbindung noch lange für halb offen

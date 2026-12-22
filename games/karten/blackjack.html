@@ -143,7 +143,7 @@ dialog p{margin-bottom:16px}
     <li>Ass und Zehnerkarte zu Beginn sind ein Blackjack. Der zahlt 3 zu 2.</li>
     <li>Tasten: K Karte, H Halten, V Verdoppeln, T Teilen, G Geben.</li>
   </ul>
-  <p id="netRules" hidden><b>Mit Freunden:</b> Jeder startet mit 1000 und spielt gegen die Bank. Nach 10 Runden gewinnt, wer am meisten Spielgeld hat. Die Versicherung gibt es nur, wenn du alleine spielst.</p>
+  <p id="netRules" hidden><b>Mit Freunden:</b> Jeder startet mit gleich viel Spielgeld und spielt gegen die Bank. Nach der letzten Runde gewinnt, wer am meisten Spielgeld hat. Die Versicherung gibt es nur, wenn du alleine spielst.</p>
   <form method="dialog" class="row"><button class="act main">Alles klar</button></form>
   <button class="act" id="quit" hidden></button>
 </dialog>
@@ -360,12 +360,12 @@ const KEYS = { k: 'hit', h: 'stand', v: 'double', t: 'split', g: 'deal' };
 addEventListener('keydown', e => { const b = KEYS[e.key.toLowerCase()]; if (b && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey && !$('rules').open) $(b).click(); });
 /* Mit Freunden: Alle kennen den ganzen Spielstand, wer dran ist, rechnet weiter und schickt ihn per plyon:mp:move.
    Setzen dürfen alle gleichzeitig: Wer schon bereit ist, dessen Einsatz geht von allein raus, sobald er dran ist. */
-const ROUNDS = 10;
+let ROUNDS = 10, MONEY = START; // stellt der Host ein
 const post = m => parent.postMessage(m, '*');
 const card = t => ({ r: t.slice(0, -1), s: Number(t.at(-1)) });
 const pull = () => { if (shoe.length < 78) shuffle(); const c = shoe.pop(); return c.r + c.s; };
 const total = c => count(c.map(card)).t, nat = c => natural(c.map(card));
-const fresh = n => ({ deal: 0, round: 1, phase: 'bet', bank: Array(n).fill(START), bet: Array(n).fill(0), h: Array.from({ length: n }, () => []), dl: [], out: Array(n).fill(false) });
+const fresh = n => ({ deal: 0, round: 1, phase: 'bet', bank: Array(n).fill(MONEY), bet: Array(n).fill(0), h: Array.from({ length: n }, () => []), dl: [], out: Array(n).fill(false) });
 const valid = (s, n) => !!s && ['bank', 'bet', 'h', 'out'].every(k => Array.isArray(s[k]) && s[k].length === n) && Array.isArray(s.dl);
 
 // Auf wen wartet der Tisch? -1 = auf niemanden, es geht von allein weiter
@@ -521,7 +521,8 @@ $('quit').onclick = e => {
 };
 $('rules').onclose = () => { delete $('quit').dataset.sure; $('quit').textContent = 'Aufgeben'; };
 function join(d) {
-  const n = d.names.length;
+  const n = d.names.length, set = d.settings ?? {};
+  ROUNDS = [5, 10, 20].includes(set.runden) ? set.runden : 10; MONEY = [500, 1000, 5000].includes(set.geld) ? set.geld : START;
   N = { seat: d.seat, names: d.names, s: valid(d.state, n) ? d.state : fresh(n), turn: d.turn ?? 0, status: d.status ?? 'play', result: d.result, ready: false, dealt: -1, view: [], seats: [], queue: Promise.resolve(), jobs: 0 };
   clearTable(); bet = 50; document.body.classList.add('net'); $('others').hidden = false; $('netRules').hidden = false; $('bestL').textContent = 'Runde'; $('quit').textContent = 'Aufgeben';
   // Reihenfolge am Tisch: wer nach mir kommt, sitzt links

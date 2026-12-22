@@ -1,8 +1,9 @@
-// Mit Freunden spielen: Raum aufmachen, Link teilen, warten, bis alle da sind, und Züge zwischen Spiel und Server hin- und herreichen.
+// Mit Freunden spielen: Raum aufmachen, Link teilen, Host stellt ein und startet, Züge zwischen Spiel und Server hin- und herreichen.
 // Das Spiel spricht per postMessage (plyon:mp:ready/start/move/update/end/resign/error), der Server schickt immer den ganzen Stand.
 import { call, getName, read, setName, socket, token, write } from './api.js';
 
 const ROOM = 'plyon.room'; // letzter Raum, zum Zurückkommen
+const OWN = 'plyon.eigen'; // was jeder nur für sich einstellt, z. B. { ansicht: '2D' } (Schach schreibt es auch selbst)
 const CODE = /^[A-HJKMNP-Z2-9]{6}$/;
 // Diese Spiele würfeln bei jedem ein eigenes Brett aus. Mit dem ersten Zug bekommen die anderen deshalb das echte per start.
 const OWN_BOARD = /\/leuchtturmwacht$/;
@@ -19,7 +20,7 @@ function el(tag, props = {}, ...kids) {
 export function createOnline({ find, card, color, onRoom, onStart, onClose }) {
   let root = null, panel, cart = null, game = null, code = '', name = '';
   let ws = null, tries = 0, timer = 0, beat = 0, pong = true, opened = false;
-  let seatsN = 2, room = null, round = 0, ver = 0, over = false, outbox = [], frame = null, ready = false, note = null;
+  let seatsN = 2, room = null, round = 0, ver = 0, over = false, outbox = [], frame = null, ready = false, note = null, rows = null;
 
   /* Fenster */
   function dialog(g) {
@@ -121,16 +122,45 @@ export function createOnline({ find, card, color, onRoom, onStart, onClose }) {
       el('div', { className: 'lobby-row' },
         ...(canShare ? [el('button', { className: 'btn gold', textContent: 'Teilen', onclick: () => navigator.share(share).catch(e => e.name === 'AbortError' || copy()) })] : []),
         el('button', { className: canShare ? 'btn' : 'btn gold', textContent: 'Link kopieren', onclick: copy })),
-      done, el('ul', { className: 'lobby-seats' }), el('p', { className: 'lobby-note', role: 'status' }));
-    seats();
+      done, el('ul', { className: 'lobby-seats' }), el('div', { className: 'lobby-set' }),
+      el('button', { className: 'btn gold lobby-start', textContent: 'Spiel starten', hidden: true, onclick: () => send({ t: 'start', settings: chosen() }) }),
+      el('p', { className: 'lobby-note', role: 'status' }));
+    rows = null; seats();
     root.querySelector('.gold').focus({ preventScroll: true });
   }
   function seats() {
     const ul = panel?.querySelector('.lobby-seats');
     if (!ul) return;
     const list = room?.players ?? Array(seatsN).fill(null);
-    ul.replaceChildren(...list.map((p, i) => el('li', { className: p?.on ? 'on' : '' }, el('strong', { textContent: p ? p.name + (i === room.seat ? ' (du)' : '') : 'Freier Platz' }), p ? p.on ? 'ist da' : 'kommt gleich zurück' : 'wartet')));
-    panel.querySelector('.lobby-note').textContent = !room ? 'Verbinde …' : 'Das Spiel startet von allein, sobald alle da sind.';
+    ul.replaceChildren(...list.map((p, i) => el('li', { className: p?.on ? 'on' : '' }, el('strong', { textContent: p ? p.name + (i === room.seat ? ' (du)' : '') : 'Freier Platz' }), p ? (p.on ? 'ist da' : 'kommt gleich zurück') + (i === room.host ? ', Host' : '') : 'wartet')));
+    const go = panel.querySelector('.lobby-start'), host = !!room && room.seat === room.host, all = list.every(p => p?.on), free = list.filter(p => !p).length;
+    go.hidden = !host; go.disabled = !all; options(host);
+    const away = list.filter(p => p && !p.on).map(p => p.name).join(' und ');
+    panel.querySelector('.lobby-note').textContent = !room ? 'Verbinde …' : free ? `Noch ${free === 1 ? 'ein Platz' : `${free} Plätze`} frei.` : away ? `${away} ist gerade weg.`
+      : host ? 'Alle da! Du kannst starten.' : `Alle da! ${room.players[room.host]?.name ?? 'Der Host'} startet das Spiel.`;
+  }
+
+  /* Einstellungen: Der Host stellt für alle ein, "own" jeder für sich */
+  const spec = () => [...(game.settings?.[seatsN] ?? []), { key: 'beginnt', name: 'Wer fängt an?', values: seatsN === 2 ? ['Zufall', 'Host', 'Gast'] : ['Zufall', 'Host'], std: 'Zufall' }];
+  const current = s => { const v = (s.own ? read(OWN) : room?.settings)?.[s.key]; return s.values.includes(v) ? v : s.std; };
+  const chosen = () => Object.fromEntries(spec().filter(s => !s.own).map(s => [s.key, current(s)]));
+  const words = v => v === true ? 'Ja' : v === false ? 'Nein' : String(v);
+  function options(host) {
+    const box = panel.querySelector('.lobby-set');
+    if (!room) return;
+    if (rows?.host !== host) {
+      rows = Object.assign(spec().map(s => {
+        const id = `set-${s.key}`, edit = host || s.own;
+        const f = edit ? el('select', { id, onchange: () => {
+          const v = s.values[f.selectedIndex];
+          if (s.own) return write(OWN, { ...read(OWN), [s.key]: v });
+          room.settings = { ...chosen(), [s.key]: v }; send({ t: 'set', settings: room.settings });
+        } }, ...s.values.map(v => el('option', { textContent: words(v) }))) : el('strong', { id });
+        return { s, f, row: el('div', { className: 'lobby-opt' }, el(edit ? 'label' : 'span', { ...(edit && { htmlFor: id }), textContent: s.name + (s.own ? ' (nur bei dir)' : '') }), f) };
+      }), { host });
+      box.replaceChildren(el('h3', { textContent: 'Einstellungen' }), ...rows.map(r => r.row));
+    }
+    for (const { s, f } of rows) { const v = current(s); if (f.options) f.selectedIndex = s.values.indexOf(v); else f.textContent = words(v); }
   }
 
   /* Verbindung */
@@ -198,7 +228,7 @@ export function createOnline({ find, card, color, onRoom, onStart, onClose }) {
   /* Spiel */
   const shape = () => ({ state: room.state, ver: room.ver, turn: room.turn ?? undefined, status: room.status, result: room.result ?? undefined, ...(room.out && { out: room.out, resigned: room.resigned }) });
   const post = m => { if (ready) frame?.contentWindow?.postMessage(m, location.origin); };
-  const begin = () => post({ type: 'plyon:mp:start', seat: room.seat, names: room.players.map(p => p.name), settings: {}, ...shape() });
+  const begin = () => post({ type: 'plyon:mp:start', seat: room.seat, names: room.players.map(p => p.name), settings: { ...chosen(), ...Object.fromEntries(spec().filter(s => s.own).map(s => [s.key, current(s)])) }, ...shape() });
   function attach(f) {
     frame = f; ready = false;
     note = el('div', { className: 'net', role: 'status', hidden: true });
@@ -239,7 +269,7 @@ export function createOnline({ find, card, color, onRoom, onStart, onClose }) {
   }
 
   // Fenster weg, sobald das Modul in der Konsole steckt
-  function hideLobby() { root?.remove(); root = panel = cart = null; }
+  function hideLobby() { root?.remove(); root = panel = cart = rows = null; }
   function close() {
     if (room?.status === 'wait') send({ t: 'leave' }); // Platz wieder frei
     stop(); hideLobby();
