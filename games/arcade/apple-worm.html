@@ -1,695 +1,79 @@
 <!DOCTYPE html>
-<html lang="de" style="--a:#a5ec6a">
+<html lang="de">
 <head>
+<meta charset="utf-8">
 <script src="../../assets/icons.js"></script>
-<script src="../../assets/retro.js" data-px="3" data-scene="grid"></script>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="plyon:size" content="400x560">
+<script src="../../assets/arcade.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Apple Worm</title>
-<style>
-  :root {
-    --bg:      #0d1f0e;
-    --grid:    #111f12;
-    --panel:   rgba(255,255,255,0.04);
-    --border:  rgba(100,200,80,0.18);
-    --green1:  #4ade80;
-    --green2:  #16a34a;
-    --apple:   #f43f5e;
-    --gold:    #fbbf24;
-    --text:    #d1fae5;
-  }
-
-  * { margin:0; padding:0; box-sizing:border-box; }
-
-  body {
-    font-family: 'Nunito', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    height: 100dvh;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    user-select: none;
-  }
-
-  /* subtle leaf-vein texture */
-  body::before {
-    content: '';
-    position: fixed; inset: 0;
-    background-image:
-      radial-gradient(ellipse at 20% 30%, rgba(74,222,128,.04) 0%, transparent 60%),
-      radial-gradient(ellipse at 80% 70%, rgba(22,163,74,.06) 0%, transparent 60%),
-      radial-gradient(1px 1px at 10% 15%, rgba(74,222,128,.35) 0%, transparent 100%),
-      radial-gradient(1px 1px at 55% 8%,  rgba(74,222,128,.25) 0%, transparent 100%),
-      radial-gradient(1px 1px at 85% 40%, rgba(74,222,128,.2)  0%, transparent 100%),
-      radial-gradient(1px 1px at 30% 75%, rgba(74,222,128,.2)  0%, transparent 100%),
-      radial-gradient(1px 1px at 70% 90%, rgba(74,222,128,.15) 0%, transparent 100%);
-    pointer-events: none; z-index: 0;
-  }
-
-  /* ── HUD ── */
-  #hud {
-    position: relative; z-index: 10;
-    display: flex; align-items: stretch;
-    width: 100%; max-width: 100%;
-    background: var(--panel);
-    border-bottom: 1px solid var(--border);
-  }
-  .hud-cell {
-    display: flex; flex-direction: column;
-    align-items: center; justify-content: center;
-    flex: 1; padding: 8px 4px;
-    border-right: 1px solid var(--border);
-  }
-  .hud-cell:last-child { border-right: none; }
-  .hud-lbl {
-    font-family: 'Nunito', sans-serif;
-    font-size: 9px; font-weight: 700;
-    letter-spacing: .1em; text-transform: uppercase; opacity: .5;
-    margin-bottom: 2px;
-  }
-  .hud-val {
-    font-family: 'Fredoka One', cursive;
-    font-size: 22px; line-height: 1;
-  }
-  #scoreVal { color: var(--green1); text-shadow: 0 0 12px var(--green1); }
-  #levelVal { color: var(--gold);   text-shadow: 0 0 10px var(--gold); }
-  #livesVal { color: var(--apple);  font-size: 18px; letter-spacing: 4px; }
-  #hsVal    { color: var(--green1); opacity: .7; }
-
-  /* ── key hints ── */
-  #keyhints {
-    position: relative; z-index: 10;
-    display: flex; gap: 10px; padding: 3px 12px;
-    width: 100%; max-width: 100%;
-    background: rgba(0,0,0,.25); border-bottom: 1px solid var(--border);
-    justify-content: flex-end;
-  }
-  .hint { font-size: 10px; opacity: .35; display: flex; align-items: center; gap: 3px; }
-  .hint kbd {
-    font-family: monospace; font-size: 9px;
-    background: rgba(74,222,128,.1); border: 1px solid rgba(74,222,128,.2);
-    border-radius: 3px; padding: 1px 5px;
-  }
-
-  /* ── wrapper keeps canvas centred ── */
-  #wrapper {
-    position: relative; z-index: 1;
-    flex: 1;
-    display: flex; align-items: center; justify-content: center;
-    width: 100%; padding: 4px 0;
-  }
-
-  #arena {
-    position: relative;
-    /* size set by JS */
-    border: 2px solid rgba(74,222,128,.25);
-    border-radius: 6px;
-    box-shadow: 0 0 40px rgba(74,222,128,.08), inset 0 0 60px rgba(0,0,0,.4);
-    overflow: hidden;
-  }
-  #gameCanvas { display: block; }
-
-  /* ── overlays ── */
-  .overlay {
-    position: absolute; inset: 0;
-    display: flex; flex-direction: column;
-    align-items: center; justify-content: center; gap: 14px;
-    background: rgba(13,31,14,.9); backdrop-filter: blur(6px);
-    z-index: 20; text-align: center; padding: 24px;
-    transition: opacity .3s;
-  }
-  .overlay.hidden { opacity: 0; pointer-events: none; }
-
-  .overlay h1 {
-    font-family: 'Fredoka One', cursive;
-    font-size: clamp(32px, 8vw, 54px); line-height: 1.1;
-    color: var(--green1);
-    text-shadow: 0 0 24px var(--green1), 0 0 60px rgba(74,222,128,.4);
-  }
-  .overlay .sub {
-    font-size: 13px; opacity: .65; max-width: 260px; line-height: 1.7;
-  }
-  .overlay .big-score {
-    font-family: 'Fredoka One', cursive;
-    font-size: clamp(42px,10vw,62px);
-    color: var(--green1); text-shadow: 0 0 20px var(--green1);
-  }
-  .overlay .lbl { font-size: 10px; opacity: .45; letter-spacing: .12em; text-transform: uppercase; }
-  .overlay .hs  { font-family: 'Fredoka One', cursive; font-size: 22px; color: var(--gold); }
-  .overlay .ft  { font-size: 12px; opacity: .5; }
-
-  .btn {
-    font-family: 'Fredoka One', cursive; font-size: 18px;
-    padding: 11px 36px; border: 2px solid var(--green1); border-radius: 50px;
-    cursor: pointer; background: rgba(74,222,128,.12); color: var(--green1);
-    text-shadow: 0 0 8px var(--green1);
-    box-shadow: 0 0 16px rgba(74,222,128,.25);
-    transition: all .15s; margin-top: 4px;
-  }
-  .btn:hover { background: rgba(74,222,128,.25); box-shadow: 0 0 28px rgba(74,222,128,.5); transform: scale(1.04); }
-
-  /* pause */
-  #pauseOverlay {
-    position: absolute; inset: 0;
-    display: flex; flex-direction: column;
-    align-items: center; justify-content: center; gap: 8px;
-    background: rgba(13,31,14,.8); backdrop-filter: blur(5px);
-    z-index: 18; pointer-events: none; opacity: 0; transition: opacity .2s;
-  }
-  #pauseOverlay.visible { opacity: 1; pointer-events: auto; }
-  #pauseOverlay h2 {
-    font-family: 'Fredoka One', cursive; font-size: 38px;
-    color: var(--green1); text-shadow: 0 0 16px var(--green1);
-  }
-  #pauseOverlay p { font-size: 12px; opacity: .4; }
-
-  /* keybind */
-  #keybindOverlay {
-    position: absolute; inset: 0;
-    display: flex; flex-direction: column;
-    align-items: center; justify-content: center; gap: 10px;
-    background: rgba(13,31,14,.92); backdrop-filter: blur(8px);
-    z-index: 19; pointer-events: none; opacity: 0; transition: opacity .25s;
-  }
-  #keybindOverlay.visible { opacity: 1; pointer-events: auto; }
-  .kb-title { font-family: 'Fredoka One', cursive; font-size: 20px; color: var(--green1); margin-bottom: 6px; }
-  .kb-row {
-    display: flex; align-items: center; justify-content: space-between;
-    background: rgba(74,222,128,.05); border: 1px solid rgba(74,222,128,.1);
-    border-radius: 8px; padding: 8px 14px; width: 250px;
-  }
-  .kb-action { font-size: 12px; opacity: .7; }
-  .kb-key {
-    font-family: monospace; font-size: 11px;
-    background: rgba(74,222,128,.18); border: 1px solid rgba(74,222,128,.3);
-    border-radius: 5px; padding: 3px 10px; color: var(--green1);
-  }
-  .kb-close { font-size: 10px; opacity: .3; margin-top: 6px; }
-
-  /* flash */
-  #hitFlash {
-    position: absolute; inset: 0; pointer-events: none; z-index: 17; opacity: 0;
-  }
-  #hitFlash.red   { animation: flashFade .45s ease-out forwards; background: rgba(244,63,94,.22); }
-  #hitFlash.green { animation: flashFade .3s ease-out forwards; background: rgba(74,222,128,.1); }
-  @keyframes flashFade { 0%{opacity:1} 100%{opacity:0} }
-
-  /* floating score */
-  .float-text {
-    position: fixed; pointer-events: none;
-    font-family: 'Fredoka One', cursive; font-size: 18px;
-    animation: floatUp .65s ease-out forwards; z-index: 200;
-    text-shadow: 0 0 8px currentColor;
-  }
-  @keyframes floatUp {
-    0%   { transform: translateY(0) scale(1); opacity: 1; }
-    100% { transform: translateY(-48px) scale(1.15); opacity: 0; }
-  }
-
-  /* particle */
-  .particle {
-    position: fixed; border-radius: 50%; pointer-events: none;
-    animation: pFly var(--dur) ease-out forwards;
-  }
-  @keyframes pFly {
-    0%   { transform: translate(0,0) scale(1); opacity: 1; }
-    100% { transform: translate(var(--tx),var(--ty)) scale(0); opacity: 0; }
-  }
-
-  @keyframes shake {
-    0%,100%{transform:translate(0,0)}
-    20%{transform:translate(-6px,0)} 40%{transform:translate(6px,0)}
-    60%{transform:translate(-4px,0)} 80%{transform:translate(4px,0)}
-  }
-</style>
-<link rel="stylesheet" href="../../assets/retro.css">
 </head>
 <body>
-
-<div id="hud">
-  <div class="hud-cell"><div class="hud-lbl">Punkte</div><div class="hud-val" id="scoreVal">0</div></div>
-  <div class="hud-cell"><div class="hud-lbl">Level</div><div class="hud-val" id="levelVal">1</div></div>
-  <div class="hud-cell"><div class="hud-lbl">Leben</div><div class="hud-val" id="livesVal"></div></div>
-  <div class="hud-cell"><div class="hud-lbl">Best</div><div class="hud-val" id="hsVal">0</div></div>
-</div>
-
-<div id="keyhints">
-  <span class="hint"><kbd>↑↓←→</kbd> lenken</span>
-  <span class="hint"><kbd>H</kbd> pause</span>
-  <span class="hint"><kbd>T</kbd> tasten</span>
-</div>
-
-<div id="wrapper">
-  <div id="arena">
-    <canvas id="gameCanvas"></canvas>
-    <div id="hitFlash"></div>
-
-    <div id="pauseOverlay">
-      <h2>Pause</h2>
-      <p>H zum Fortsetzen</p>
-    </div>
-
-    <div id="keybindOverlay">
-      <div class="kb-title">Tastenbelegung</div>
-      <div class="kb-row"><span class="kb-action">Wurm lenken</span><span class="kb-key">↑ ↓ ← →</span></div>
-      <div class="kb-row"><span class="kb-action">Pausieren</span><span class="kb-key">H</span></div>
-      <div class="kb-row"><span class="kb-action">Tastenbelegung</span><span class="kb-key">T</span></div>
-      <div class="kb-close">T drücken zum Schließen</div>
-    </div>
-
-    <div class="overlay" id="startScreen">
-      <h1>Apple<br>Worm</h1>
-      <p class="sub">Steuere den Wurm mit den Pfeiltasten.<br>Fresse Äpfel – meide Wände und dich selbst!</p>
-      <button class="btn" id="startBtn">Spielen </button>
-    </div>
-
-    <div class="overlay hidden" id="gameOverScreen">
-      <h1>Game<br>Over</h1>
-      <div class="big-score" id="finalScore">0</div>
-      <div class="ft" id="finalLevel"></div>
-      <div class="lbl">Highscore</div>
-      <div class="hs" id="hsOver">0</div>
-      <button class="btn" id="restartBtn">Nochmal ↺</button>
-    </div>
-  </div>
-</div>
-
 <script>
-(function(){
-  // Grid is calculated dynamically to fill ~94% of the viewport
-  let COLS, ROWS, CELL;
-  const APPLE_COUNT = () => Math.max(8, Math.floor(COLS * ROWS / 35));
-  const arena        = document.getElementById('arena');
-  const canvas       = document.getElementById('gameCanvas');
-  const ctx          = canvas.getContext('2d');
-  const pauseOverlay = document.getElementById('pauseOverlay');
-  const keybindOvl   = document.getElementById('keybindOverlay');
-  const hitFlash     = document.getElementById('hitFlash');
-
-  function initGrid() {
-    // Available space: viewport minus HUD (~52px) and keyhints (~26px) and padding (~16px)
-    const availW = Math.floor(window.innerWidth  * 0.97);
-    const availH = Math.floor(window.innerHeight * 0.97) - 52 - 26 - 16;
-
-    // Cell size: pick largest cell that fits a reasonable grid
-    // Keep cells between 18-30px for readability
-    CELL = Math.max(18, Math.min(30, Math.floor(Math.min(availW, availH) / 24)));
-
-    COLS = Math.floor(availW / CELL);
-    ROWS = Math.floor(availH / CELL);
-
-    const W = COLS * CELL;
-    const H = ROWS * CELL;
-
-    canvas.width  = W;
-    canvas.height = H;
-    arena.style.width  = W + 'px';
-    arena.style.height = H + 'px';
-  }
-  initGrid();
-
-  // ── Audio ─────────────────────────────────────────────────────────────────
-  let audioCtx = null;
-  function ac() {
-    if (!audioCtx) audioCtx = new (window.AudioContext||window.webkitAudioContext)();
-    return audioCtx;
-  }
-  function tone(freq, type, vol, dur, freqEnd) {
-    try {
-      const a = ac(), o = a.createOscillator(), g = a.createGain(), t = a.currentTime;
-      o.type = type;
-      o.frequency.setValueAtTime(freq, t);
-      if (freqEnd) o.frequency.exponentialRampToValueAtTime(freqEnd, t+dur);
-      g.gain.setValueAtTime(vol, t);
-      g.gain.exponentialRampToValueAtTime(0.001, t+dur);
-      o.connect(g); g.connect(a.destination);
-      o.start(t); o.stop(t+dur+.01);
-    } catch(_){}
-  }
-  function playEat()      { tone(520,'sine',0.28,0.1,780); }
-  function playDeath()    {
-    tone(220,'sawtooth',0.3,0.15,120);
-    setTimeout(()=>tone(100,'triangle',0.25,0.2,60),120);
-  }
-  function playGameOver() { [400,340,270,180].forEach((f,i)=>setTimeout(()=>tone(f,'sine',0.25,0.22),i*170)); }
-  function playLevelUp()  {
-    [440,550,660,880].forEach((f,i)=>setTimeout(()=>tone(f,'sine',0.22,0.12),i*80));
-  }
-
-  // ── State ─────────────────────────────────────────────────────────────────
-  let snake=[], dir={x:1,y:0}, nextDir, apples=[], score, lives, hs=0, level;
-  let running=false, paused=false, keybindOpen=false;
-  let loopId=null, moveInterval=null;
-  const BASE_MS = 220;   // ms per step at level 1
-  const MIN_MS  = 80;    // fastest possible
-
-  function stepMs() { return BASE_MS; } // speed never changes
-
-  // ── Init ──────────────────────────────────────────────────────────────────
-  function initGame() {
-    const cx = Math.floor(COLS/2), cy = Math.floor(ROWS/2);
-    snake   = [{x:cx,y:cy},{x:cx-1,y:cy},{x:cx-2,y:cy}];
-    dir     = {x:1,y:0};
-    nextDir = {x:1,y:0};
-    score   = 0; lives = 1; level = 1;
-    apples = []; spawnApples();
-    updateHUD();
-  }
-
-
-
-  function spawnApples() {
-    while (apples.length < APPLE_COUNT()) {
-      let pos, tries = 0;
-      do {
-        pos = { x: Math.floor(Math.random()*COLS), y: Math.floor(Math.random()*ROWS) };
-        tries++;
-      } while (tries < 200 && (
-        snake.some(s => s.x===pos.x && s.y===pos.y) ||
-        apples.some(a => a.x===pos.x && a.y===pos.y)
-      ));
-      apples.push(pos);
-    }
-  }
-
-  // ── Drawing ───────────────────────────────────────────────────────────────
-  function drawGrid() {
-    ctx.fillStyle = '#0d1f0e';
-    ctx.fillRect(0,0,canvas.width,canvas.height);
-    ctx.strokeStyle = 'rgba(74,222,128,0.04)';
-    ctx.lineWidth = 0.5;
-    for (let x=0;x<=COLS;x++) { ctx.beginPath(); ctx.moveTo(x*CELL,0); ctx.lineTo(x*CELL,canvas.height); ctx.stroke(); }
-    for (let y=0;y<=ROWS;y++) { ctx.beginPath(); ctx.moveTo(0,y*CELL); ctx.lineTo(canvas.width,y*CELL); ctx.stroke(); }
-  }
-
-  function drawSnake() {
-    snake.forEach((seg, i) => {
-      const x = seg.x*CELL, y = seg.y*CELL;
-      const isHead = i===0;
-      const t = 1 - i/snake.length;  // 1 at head, ~0 at tail
-
-      ctx.save();
-
-      // glow
-      ctx.shadowColor = `rgba(74,222,128,${0.6*t})`;
-      ctx.shadowBlur  = isHead ? 14 : 8*t;
-
-      // body color gradient head→tail
-      const r1 = Math.round(lerp(74,  20, 1-t));
-      const g1 = Math.round(lerp(222, 120,1-t));
-      const b1 = Math.round(lerp(128, 60, 1-t));
-      ctx.fillStyle = `rgb(${r1},${g1},${b1})`;
-
-      const pad = isHead ? 1 : 2;
-      const rad = isHead ? 6 : 4;
-      roundRect(ctx, x+pad, y+pad, CELL-pad*2, CELL-pad*2, rad);
-      ctx.fill();
-
-      if (isHead) {
-        // eyes
-        const eyeOff = dir.x!==0 ? {ex:4,ey:4} : {ex:4,ey:4};
-        const [e1x, e1y, e2x, e2y] = dir.x===1  ? [x+14,y+5,  x+14,y+13] :
-                                       dir.x===-1 ? [x+5, y+5,  x+5, y+13] :
-                                       dir.y===1  ? [x+5, y+14, x+13,y+14] :
-                                                    [x+5, y+5,  x+13,y+5 ];
-        ctx.fillStyle = '#0d1f0e';
-        ctx.shadowBlur = 0;
-        ctx.beginPath(); ctx.arc(e1x,e1y,2.2,0,Math.PI*2); ctx.fill();
-        ctx.beginPath(); ctx.arc(e2x,e2y,2.2,0,Math.PI*2); ctx.fill();
-        ctx.fillStyle = '#fff';
-        ctx.beginPath(); ctx.arc(e1x-.5,e1y-.5,0.9,0,Math.PI*2); ctx.fill();
-        ctx.beginPath(); ctx.arc(e2x-.5,e2y-.5,0.9,0,Math.PI*2); ctx.fill();
-      }
-
-      ctx.restore();
-    });
-  }
-
-  function drawApples() {
-    apples.forEach(apple => {
-      const x = apple.x*CELL + CELL/2, y = apple.y*CELL + CELL/2;
-      const r = CELL/2 - 2;
-      ctx.save();
-      ctx.shadowColor = '#f43f5e';
-      ctx.shadowBlur  = 14;
-
-      const grd = ctx.createRadialGradient(x-2,y-2,1,x,y,r);
-      grd.addColorStop(0,'#fb7185');
-      grd.addColorStop(0.6,'#f43f5e');
-      grd.addColorStop(1,'#9f1239');
-      ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2);
-      ctx.fillStyle = grd; ctx.fill();
-
-      ctx.fillStyle = 'rgba(255,255,255,.45)';
-      ctx.beginPath(); ctx.ellipse(x-3,y-3,3,2,-.5,0,Math.PI*2); ctx.fill();
-
-      ctx.strokeStyle = '#4ade80'; ctx.lineWidth = 2;
-      ctx.shadowColor = '#4ade80'; ctx.shadowBlur = 6;
-      ctx.beginPath();
-      ctx.moveTo(x+1, y-r);
-      ctx.quadraticCurveTo(x+5, y-r-5, x+3, y-r-7);
-      ctx.stroke();
-
-      ctx.restore();
-    });
-  }
-
-  function render() {
-    drawGrid();
-    drawSnake();
-    drawApples();
-  }
-
-  // ── Game step ─────────────────────────────────────────────────────────────
-  function step() {
-    if (!running || paused) return;
-
-    dir = { ...nextDir };
-    const head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
-
-    // Wall collision
-    if (head.x < 0 || head.x >= COLS || head.y < 0 || head.y >= ROWS) {
-      handleDeath(); return;
-    }
-    // Self collision
-    if (snake.some(s=>s.x===head.x&&s.y===head.y)) {
-      handleDeath(); return;
-    }
-
-    const ateIdx = apples.findIndex(a => a.x===head.x && a.y===head.y);
-    const ate = ateIdx !== -1;
-    snake.unshift(head);
-    if (!ate) snake.pop();
-
-    if (ate) {
-      const eaten = apples.splice(ateIdx, 1)[0];
-      const pts = level * 10;
-      score += pts;
-      if (score > hs) hs = score;
-      floatText(eaten.x*CELL+CELL/2, eaten.y*CELL, '+'+pts, '#4ade80');
-      spawnParticles(eaten.x*CELL+CELL/2, eaten.y*CELL+CELL/2, '#f43f5e');
-      playEat();
-      spawnApples(); // refill to APPLE_COUNT
-      flash('green');
-
-      // Level up every 5 apples eaten
-      const newLevel = 1 + Math.floor(score / 50);
-      if (newLevel > level) {
-        level = newLevel;
-        updateHUD();
-        playLevelUp();
-        // speed stays constant – no restartMoveLoop()
-      }
-    }
-
-    updateHUD();
-    render();
-  }
-
-  function handleDeath() {
-    lives--;
-    updateHUD();
-    playDeath();
-    flash('red');
-    shakeArena();
-
-    if (lives <= 0) {
-      endGame();
-    } else {
-      // Respawn in center, keep score
-      const cx = Math.floor(COLS/2), cy = Math.floor(ROWS/2);
-      snake   = [{x:cx,y:cy},{x:cx-1,y:cy},{x:cx-2,y:cy}];
-      dir     = {x:1,y:0};
-      nextDir = {x:1,y:0};
-      apples = []; spawnApples();
-    }
-  }
-
-  // ── Move loop ─────────────────────────────────────────────────────────────
-  function startMoveLoop() {
-    clearInterval(moveInterval);
-    moveInterval = setInterval(step, stepMs());
-  }
-  function restartMoveLoop() {
-    clearInterval(moveInterval);
-    moveInterval = setInterval(step, stepMs());
-  }
-
-  // ── HUD ───────────────────────────────────────────────────────────────────
-  function updateHUD() {
-    document.getElementById('scoreVal').textContent = score;
-    document.getElementById('levelVal').textContent = level;
-    document.getElementById('hsVal').textContent    = hs;
-    document.getElementById('hsOver').textContent   = hs;
-    document.getElementById('finalScore').textContent = score;
-    document.getElementById('finalLevel').textContent = 'Level ' + level;
-    const hearts = lives > 0 ? '' : '♡';
-    document.getElementById('livesVal').textContent = hearts;
-  }
-
-  // ── FX ────────────────────────────────────────────────────────────────────
-  function flash(type) {
-    hitFlash.className = '';
-    hitFlash.offsetHeight;
-    hitFlash.className = type;
-    hitFlash.addEventListener('animationend',()=>hitFlash.className='',{once:true});
-  }
-  function shakeArena() {
-    arena.style.animation='none'; arena.offsetHeight;
-    arena.style.animation='shake .35s ease';
-  }
-  function spawnParticles(cx, cy, col) {
-    const rect = canvas.getBoundingClientRect();
-    const ax = rect.left+cx, ay = rect.top+cy;
-    for(let i=0;i<14;i++){
-      const p = document.createElement('div');
-      p.className='particle';
-      const angle=Math.random()*Math.PI*2, dist=18+Math.random()*40, size=4+Math.random()*6;
-      p.style.cssText=`left:${ax}px;top:${ay}px;width:${size}px;height:${size}px;`
-        +`background:${col};box-shadow:0 0 5px ${col};`
-        +`--tx:${Math.cos(angle)*dist}px;--ty:${Math.sin(angle)*dist}px;`
-        +`--dur:${.3+Math.random()*.3}s;`;
-      document.body.appendChild(p);
-      p.addEventListener('animationend',()=>p.remove());
-    }
-  }
-  function floatText(cx, cy, txt, col) {
-    const rect=canvas.getBoundingClientRect();
-    const el=document.createElement('div');
-    el.className='float-text';
-    el.style.left=(rect.left+cx)+'px';
-    el.style.top =(rect.top +cy)+'px';
-    el.style.color=col;
-    el.textContent=txt;
-    document.body.appendChild(el);
-    el.addEventListener('animationend',()=>el.remove());
-  }
-
-  // ── Helpers ───────────────────────────────────────────────────────────────
-  function lerp(a,b,t){ return a+(b-a)*t; }
-  function roundRect(ctx,x,y,w,h,r){
-    ctx.beginPath();
-    ctx.moveTo(x+r,y);
-    ctx.lineTo(x+w-r,y); ctx.quadraticCurveTo(x+w,y,x+w,y+r);
-    ctx.lineTo(x+w,y+h-r); ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
-    ctx.lineTo(x+r,y+h); ctx.quadraticCurveTo(x,y+h,x,y+h-r);
-    ctx.lineTo(x,y+r); ctx.quadraticCurveTo(x,y,x+r,y);
-    ctx.closePath();
-  }
-
-  // ── Pause / keybind ───────────────────────────────────────────────────────
-  function togglePause() {
-    if (!running) return;
-    paused = !paused;
-    pauseOverlay.classList.toggle('visible', paused);
-    if (paused)  clearInterval(moveInterval);
-    else         startMoveLoop();
-  }
-  function toggleKeybind() {
-    keybindOpen = !keybindOpen;
-    keybindOvl.classList.toggle('visible', keybindOpen);
-    if (keybindOpen && running && !paused)    togglePause();
-    else if (!keybindOpen && running && paused) togglePause();
-  }
-
-  // ── Game flow ─────────────────────────────────────────────────────────────
-  window.addEventListener('resize', () => {
-    if (!running) { initGrid(); render(); }
-  });
-
-  function startGame() {
-    initGrid();
-    initGame();
-    document.getElementById('startScreen').classList.add('hidden');
-    document.getElementById('gameOverScreen').classList.add('hidden');
-    keybindOvl.classList.remove('visible');
-    pauseOverlay.classList.remove('visible');
-    paused=false; keybindOpen=false; running=true;
-    render();
-    startMoveLoop();
-  }
-  function endGame() {
-    running=false; paused=false;
-    clearInterval(moveInterval);
-    pauseOverlay.classList.remove('visible');
-    playGameOver();
-    updateHUD();
-    setTimeout(()=>document.getElementById('gameOverScreen').classList.remove('hidden'),600);
-  }
-
-  // ── Input ─────────────────────────────────────────────────────────────────
-  const DIR_MAP = {
-    ArrowUp:    {x:0,y:-1}, ArrowDown:  {x:0,y:1},
-    ArrowLeft:  {x:-1,y:0}, ArrowRight: {x:1,y:0},
-    w:{x:0,y:-1}, s:{x:0,y:1}, a:{x:-1,y:0}, d:{x:1,y:0}
-  };
-
-  document.addEventListener('keydown', e => {
-    const k = e.key;
-    const kl = k.toLowerCase();
-
-    // Direction
-    const d = DIR_MAP[k] || DIR_MAP[kl];
-    if (d) {
-      // Prevent reversing
-      if (d.x !== -dir.x || d.y !== -dir.y) nextDir = d;
-      e.preventDefault();
-      return;
-    }
-
-    if (kl==='h' && !keybindOpen) togglePause();
-    if (kl==='t') toggleKeybind();
-  });
-
-  // Touch swipe support
-  let touchStart = null;
-  document.addEventListener('touchstart', e=>{ touchStart={x:e.touches[0].clientX, y:e.touches[0].clientY}; }, {passive:true});
-  document.addEventListener('touchend', e=>{
-    if (!touchStart) return;
-    const dx = e.changedTouches[0].clientX - touchStart.x;
-    const dy = e.changedTouches[0].clientY - touchStart.y;
-    const abx = Math.abs(dx), aby = Math.abs(dy);
-    if (Math.max(abx,aby) < 12) return; // too small
-    let d;
-    if (abx>aby) d = dx>0 ? {x:1,y:0} : {x:-1,y:0};
-    else          d = dy>0 ? {x:0,y:1} : {x:0,y:-1};
-    if (d.x !== -dir.x || d.y !== -dir.y) nextDir = d;
-    touchStart = null;
-  });
-
-  // Page visibility
-  document.addEventListener('visibilitychange',()=>{
-    if(document.hidden && running && !paused) togglePause();
-  });
-
-  document.getElementById('startBtn').addEventListener('click',   startGame);
-  document.getElementById('restartBtn').addEventListener('click', startGame);
-
-  updateHUD();
-  render(); // draw empty grid on load
-})();
+// Freie Wiese statt Raster: Würmer kriechen in jede Richtung, wer mit dem Kopf in einen anderen fährt, zerfällt zu Äpfeln
+const GR = 720, N = { klein: 7, viele: 11 };
+let wuermer, aepfel, ich, kam, platz;
+const A = Arcade({
+  name: 'appleworm', titel: 'Apple Worm', farbe: '#a5ec6a', flaeche: 100000, form: [.6, 1.7], pad: '| Space=Sprint',
+  hilfe: 'Dein Wurm kriecht dahin, wo Maus oder Finger zeigen. Friss Äpfel und werde lang. Fahr niemandem in die Seite, aber schneid den anderen den Weg ab! Sprint (Leertaste) kostet Länge.',
+  modi: { klein: ['Garten', '6 andere Würmer'], viele: ['Obstplantage', '10 Würmer, mehr Äpfel'], allein: ['Alleine', 'Beiß dich nicht selbst'] },
+  anzeige: { punkte: 'Punkte', laenge: 'Länge', platz: 'Platz', rekord: 'Rekord' },
+  start(m) {
+    wuermer = []; aepfel = []; const n = N[m] || 1; for (let i = 0; i < n; i++) wuermer.push(wurm(i)); ich = wuermer[0]; for (let i = 0; i < (m === 'viele' ? 230 : 150); i++) apfel(); kam = { x: ich.x, y: ich.y }; A.zeig('laenge', 10); A.zeig('platz', n > 1 ? n + '/' + n : '-');
+  },
+  schritt() {
+    const z = A.zeiger, tx = (A.rechts ? 1 : 0) - (A.links ? 1 : 0), ty = (A.runter ? 1 : 0) - (A.hoch ? 1 : 0);
+    if (tx || ty) { ich.ziel = Math.atan2(ty, tx); ich.maus = false; } else if (z.da || !z.finger && z.bewegt > A.t - 3) ich.maus = true; if (ich.maus && (z.da || !z.finger)) ich.ziel = Math.atan2(z.y - (ich.y - kam.y + A.H / 2), z.x - (ich.x - kam.x + A.W / 2));
+    ich.sprint = (A.taste.has('Space') || A.taste.has('ShiftLeft')) && ich.l > 12;
+    for (const w of wuermer) { if (w.weg) { if (--w.weg <= 0) Object.assign(w, wurm(w.nr)); continue; } if (w !== ich) denke(w); kriech(w); if (w.weg && w === ich) return; }
+    kam.x += (ich.x - kam.x) * .12; kam.y += (ich.y - kam.y) * .12;
+    if (A.t % 30 === 0) { platz = 1 + wuermer.filter(w => !w.weg && w.l > ich.l).length; if (wuermer.length > 1) A.zeig('platz', platz + '/' + wuermer.length); A.zeig('laenge', Math.round(ich.l)); }
+    while (aepfel.length < (A.modus === 'viele' ? 200 : 130)) apfel();
+  },
+  male(g) {
+    const W = A.W, H = A.H, ox = Math.round(W / 2 - kam.x), oy = Math.round(H / 2 - kam.y); g.fillStyle = '#1d3b2a'; g.fillRect(0, 0, W, H);
+    for (let x = Math.floor(-ox / 40) * 40; x < W - ox; x += 40) for (let y = Math.floor(-oy / 40) * 40; y < H - oy; y += 40) { const q = Math.abs(Math.sin(x * 12.9 + y * 7.3) * 999 | 0); if ((x + y) / 40 & 1) { g.fillStyle = '#204230'; g.fillRect(x + ox, y + oy, 40, 40); } g.fillStyle = '#2f6b42'; g.fillRect(x + ox + q % 34, y + oy + q % 29, 1, 4); g.fillRect(x + ox + q % 34 + 2, y + oy + q % 29 - 1, 1, 5); if (q % 7 === 0) { const c = ['#ff9bb0', '#ffd166', '#d5def2'][q % 3]; g.fillStyle = c; g.fillRect(x + ox + q % 23, y + oy + q % 31, 3, 1); g.fillRect(x + ox + q % 23 + 1, y + oy + q % 31 - 1, 1, 3); } }
+    g.fillStyle = '#6b3f22'; for (const [x, y, b, h] of [[-GR - 14, -GR - 14, GR * 2 + 28, 14], [-GR - 14, GR, GR * 2 + 28, 14], [-GR - 14, -GR - 14, 14, GR * 2 + 28], [GR, -GR - 14, 14, GR * 2 + 28]]) { const x0 = Math.max(0, x + ox), y0 = Math.max(0, y + oy), x1 = Math.min(W, x + ox + b), y1 = Math.min(H, y + oy + h); if (x1 > x0 && y1 > y0) { g.fillStyle = '#6b3f22'; g.fillRect(x0, y0, x1 - x0, y1 - y0); g.fillStyle = '#a5713e'; g.fillRect(x0, y0, x1 - x0, Math.min(3, y1 - y0)); } }
+    for (const a of aepfel) { const x = a.x + ox, y = a.y + oy; if (x > -10 && y > -10 && x < W + 10 && y < H + 10) A.setz(B[a.art], x, y + Math.sin(A.t / 14 + a.x), 0, a.gross ? 1.6 : 1); }
+    for (const w of [...wuermer].sort((a, b) => a.l - b.l)) if (!w.weg) male(w, ox, oy);
+    // Übersicht
+    const m = 44, x0 = W - m - 6, y0 = 6; g.fillStyle = 'rgba(5,7,15,.6)'; g.fillRect(x0, y0, m, m); for (const w of wuermer) if (!w.weg) { g.fillStyle = w === ich ? '#fff' : w.f[0]; const n = w === ich ? 3 : 2; g.fillRect(x0 + (w.x / GR + 1) / 2 * m - 1 | 0, y0 + (w.y / GR + 1) / 2 * m - 1 | 0, n, n); }
+  },
+});
+const FARBEN = [['#a5ec6a', '#3f9d55'], ['#ff9bb0', '#c9487a'], ['#ffd166', '#c97a1f'], ['#6fc8ff', '#2b64ad'], ['#d0b4ff', '#7a4fd0'], ['#ffb07a', '#b8482a'], ['#6fe8d5', '#1f8f8a'], ['#f3e9d2', '#8a7a62'], ['#ff5a5f', '#8d2036'], ['#c5d86d', '#6b7a2a'], ['#d5def2', '#5a6a9a']], NAMEN = ['Du', 'Berta', 'Kalle', 'Rudi', 'Mia', 'Otto', 'Lotte', 'Hugo', 'Emil', 'Frieda', 'Paul'];
+const B = { apfel: A.bild(['...ng...', '...n....', '.rrnrrr.', 'rwrrrrrr', 'rwrrrrrR', 'rrrrrrrR', '.rrrrRR.', '..rrRR..']), gruen: A.bild(['...ng...', '...n....', '.ggnggg.', 'gwgggggg', 'gwgggggG', 'gggggggG', '.ggggGG.', '..ggGG..']), gold: A.bild(['...ng...', '...n....', '.yynyyy.', 'ywyyyyyy', 'ywyyyyyY', 'yyyyyyyY', '.yyyyYY.', '..yyYY..']) };
+function wurm(nr) { const w = nr / 7 * 6.283, r = nr ? A.zahl(.35, .85) * GR : 0; return { nr, x: Math.cos(w) * r, y: Math.sin(w) * r, w: Math.random() * 6, ziel: Math.random() * 6, l: nr ? A.zahl(10, 34) : 10, p: [], f: FARBEN[nr], weg: 0, mut: Math.random(), sprint: false, neu: 90 }; }
+function apfel(x = A.zahl(-GR + 15, GR - 15), y = A.zahl(-GR + 15, GR - 15), gross) { const z = Math.random(); aepfel.push({ x, y, gross, art: gross ? 'apfel' : z < .03 ? 'gold' : z < .3 ? 'gruen' : 'apfel' }); }
+const dick = w => 5 + Math.min(6, w.l / 26);
+function denke(w) {
+  if (A.t % 6 !== w.nr % 6) return; let best = 1e9, wo = null;
+  for (const a of aepfel) { const d = Math.hypot(a.x - w.x, a.y - w.y) - (a.gross ? 60 : a.art === 'gold' ? 50 : 0); if (d < best && Math.abs(Math.atan2(Math.sin(Math.atan2(a.y - w.y, a.x - w.x) - w.w), Math.cos(Math.atan2(a.y - w.y, a.x - w.x) - w.w))) < 2.2) { best = d; wo = a; } }
+  if (wo) w.ziel = Math.atan2(wo.y - w.y, wo.x - w.x); w.sprint = false;
+  // Größere Würmer schneiden dir den Weg ab
+  if (w.mut > .55 && !ich.weg && w.l > 24 && Math.hypot(ich.x - w.x, ich.y - w.y) < 200) { w.ziel = Math.atan2(ich.y + Math.sin(ich.w) * 80 - w.y, ich.x + Math.cos(ich.w) * 80 - w.x); w.sprint = w.mut > .8 && w.l > 30 && A.t % 240 < 90; }
+  const frei = (a, l) => { const x = w.x + Math.cos(a) * l, y = w.y + Math.sin(a) * l; if (Math.abs(x) > GR - 12 || Math.abs(y) > GR - 12) return false; for (const o of wuermer) if (!o.weg && o !== w) { const n = dick(o) + dick(w) + 5; if (Math.abs(o.x - x) < 400 && Math.abs(o.y - y) < 400) for (let i = 0; i < o.p.length; i += 3) if (Math.hypot(o.p[i][0] - x, o.p[i][1] - y) < n) return false; } return true; };
+  if (!frei(w.w, 26) || !frei(w.w, 48) || !frei(w.ziel, 30)) { const l = [.5, -.5, 1, -1, 1.6, -1.6, 2.3, -2.3, 3].map(d => w.w + d); w.ziel = l.find(a => frei(a, 30) && frei(a, 55)) ?? l.find(a => frei(a, 25)) ?? w.w + 3; w.sprint = false; }
+}
+function kriech(w) {
+  let d = w.ziel - w.w; d = Math.atan2(Math.sin(d), Math.cos(d)); w.w += A.mitte(d, -1, 1) * Math.max(.055, .1 - w.l * .0003); if (w.sprint) { w.l -= .035; if (A.t % 14 === 0) aepfel.push({ x: w.p.at(-1)?.[0] ?? w.x, y: w.p.at(-1)?.[1] ?? w.y, art: 'gruen' }); }
+  const v = w.sprint ? 3.1 : 1.75, r = dick(w); w.x += Math.cos(w.w) * v; w.y += Math.sin(w.w) * v; w.weit = (w.weit || 0) + v; if (w.neu > 0) w.neu--;
+  while (w.weit >= 3) { w.weit -= 3; w.p.unshift([w.x, w.y]); } const n = w.l * 1.7 | 0; if (w.p.length > n) w.p.length = n;
+  for (const a of aepfel) if (Math.abs(a.x - w.x) < r + 12 && Math.abs(a.y - w.y) < r + 12) { a.weg = true; const wert = a.gross ? 2 : a.art === 'gold' ? 4 : 1; w.l += wert * .8; if (w === ich) { A.plus(wert); A.ton(320 + A.punkte % 10 * 26, .07, 'square', .06, 560 + A.punkte % 10 * 30); A.funken(A.W / 2 + a.x - kam.x, A.H / 2 + a.y - kam.y, a.art === 'gruen' ? '#a5ec6a' : ['#ff5a5f', '#ffd166'], 6, 1.6); if (a.art === 'gold') A.sag(A.W / 2, A.H / 2 - 24, '+4', '#ffd166', 15); } }
+  aepfel = aepfel.filter(a => !a.weg);
+  let tot = Math.abs(w.x) > GR - r || Math.abs(w.y) > GR - r, von = null;
+  if (!tot && !(w.neu > 0)) for (const o of wuermer) { if (o.weg || o === w || o.neu > 0 || Math.abs(o.x - w.x) > o.l * 6 + 60) continue; const g = dick(o) * .8 + r * .55; for (let i = 0; i < o.p.length; i += 2) if (Math.hypot(o.p[i][0] - w.x, o.p[i][1] - w.y) < g) { tot = true; von = o; break; } if (tot) break; }
+  if (!tot && w === ich && A.modus === 'allein') for (let i = Math.ceil(r * 1.4) + 8; i < w.p.length; i += 2) if (Math.hypot(w.p[i][0] - w.x, w.p[i][1] - w.y) < r * 1.2) { tot = true; break; }
+  if (!tot) return; for (let i = 0; i < w.p.length; i += 6) apfel(w.p[i][0] + A.zahl(-5, 5), w.p[i][1] + A.zahl(-5, 5), true);
+  if (w === ich) { w.weg = 1e9; A.klang('aus'); A.klang('boom'); A.ruettel(14); A.funken(A.W / 2, A.H / 2, [...w.f, '#fff'], 50, 4); return A.ende(von ? `${NAMEN[von.nr]} war im Weg. Länge ${Math.round(w.l)}` : `Länge ${Math.round(w.l)}`); }
+  w.weg = 240; if (von === ich) { A.plus(20, A.W / 2, A.H / 2 - 20); A.sag(A.W / 2, A.H / 2 - 40, `${NAMEN[w.nr]} ist reingefahren!`, '#6fe8d5', 13, 70); A.klang('level'); }
+}
+function male(w, ox, oy) {
+  const g = A.g, r = dick(w), n = w.p.length; if (n < 2 || w.neu > 0 && w.neu % 10 < 4) return; const da = p => p[0] + ox > -14 && p[1] + oy > -14 && p[0] + ox < A.W + 14 && p[1] + oy < A.H + 14;
+  for (let i = n - 1; i >= 0; i -= 2) if (da(w.p[i])) A.kreis(w.p[i][0] + ox, w.p[i][1] + oy, Math.min(r, 2 + (n - i) * .4) + 1, '#0b1a12');
+  for (let i = n - 1; i >= 0; i -= 2) if (da(w.p[i])) A.kreis(w.p[i][0] + ox, w.p[i][1] + oy, Math.min(r, 2 + (n - i) * .4), (i / 6 | 0) % 2 ? w.f[0] : w.f[1]);
+  const x = w.x + ox, y = w.y + oy; if (!da([w.x, w.y])) return; A.kreis(x, y, r + 1.5, w.f[0]); const c = Math.cos(w.w), s = Math.sin(w.w);
+  for (const q of [-1, 1]) { const a = x + c * r * .35 - s * q * r * .55, b = y + s * r * .35 + c * q * r * .55; A.kreis(a, b, r * .42, '#fff'); g.fillStyle = '#0b1020'; g.fillRect(a + c * 1.6 - 1 | 0, b + s * 1.6 - 1 | 0, 2, 2); }
+  if (w !== ich) A.schrift(NAMEN[w.nr], x, y - r - 8, w.f[0], 10);
+}
 </script>
 </body>
 </html>

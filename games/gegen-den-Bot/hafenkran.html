@@ -254,7 +254,7 @@ function tap(x,y){if(!state||!myTurn()||pend)return;v2.set(x/innerWidth*2-1,-(y/
  else{let mv=null;if(u.k==='s'){if(u.i===sel){sel=null}else mv={t:'m',f:sel,to:u.i}}else if(u.i===seat)mv={t:'l',f:sel};
   if(mv){if(legal(state,seat,mv)){pend=mv;beep(520,.05)}else{toast(mv.t==='l'?'Falsche Farbe fürs Schiff':'Stapel ist voll');beep(120,.12)}}}
  ui()}
-$('ok').onclick=()=>{if(!pend||!myTurn())return;const mv=pend;pend=null;sel=null;send(mv)};
+$('ok').onclick=()=>{if(!pend||!myTurn())return;const mv=pend;pend=null;sel=null;doMove(seat,mv)};
 $('cancel').onclick=()=>{pend=null;sel=null;ui()};
 // HUD
 function ui(){if(!state)return;for(let p=0;p<2;p++){const el=$('p'+p),L=state.lists[p];

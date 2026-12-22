@@ -955,10 +955,11 @@ function drawGhost(c, type, x, y, s, t, o = {}) {
   }
   if (type === 'flitzer' && (o.dx || o.dy)) {
     c.strokeStyle = 'rgba(255,255,255,.65)'; c.lineWidth = Math.max(1, R * 0.12); c.lineCap = 'round';
+    const vx = o.dx || 0, vy = o.dy || 0;
     for (let i = -1; i <= 1; i++) {
-      const px = -o.dy * i * R * 0.45, py = o.dx * i * R * 0.45;
+      const px = -vy * i * R * 0.45, py = vx * i * R * 0.45;
       const l = R * (0.9 + (i === 0 ? 0.4 : 0)) * (0.8 + Math.sin(t * 20 + i) * 0.2);
-      c.beginPath(); c.moveTo(x - o.dx * R * 0.9 + px, y - o.dy * R * 0.9 + py); c.lineTo(x - o.dx * (R * 0.9 + l) + px, y - o.dy * (R * 0.9 + l) + py); c.stroke();
+      c.beginPath(); c.moveTo(x - vx * R * 0.9 + px, y - vy * R * 0.9 + py); c.lineTo(x - vx * (R * 0.9 + l) + px, y - vy * (R * 0.9 + l) + py); c.stroke();
     }
   }
   if (type === 'boss') {

@@ -1,536 +1,87 @@
 <!DOCTYPE html>
-<html lang="de" style="--a:#ff5a5f">
+<html lang="de">
 <head>
-<script src="../../assets/retro.js" data-px="3" data-scene="grid"></script>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="plyon:size" content="420x560">
-<title>MIRROR</title>
-<style>
-  :root {
-    --bg:    #0b1020;
-    --ink:   #f3e9d2;
-    --red:   #ff5a5f;
-    --grey:  #c8c0b4;
-    --grey2: #8a8078;
-  }
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body {
-    background: var(--bg);
-    display: flex; flex-direction: column;
-    align-items: center; justify-content: center;
-    min-height: 100vh;
-    font-family: 'Share Tech Mono', monospace;
-    overflow: hidden;
-    user-select: none;
-    cursor: crosshair;
-  }
-
-  #wrap { position: relative; }
-  canvas { display: block; }
-
-  /* HUD strips */
-  #hud-top {
-    position: absolute; top: 0; left: 0; right: 0;
-    height: 48px;
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 0 20px;
-    border-bottom: 2px solid var(--ink);
-    background: var(--bg);
-    pointer-events: none;
-  }
-  .hud-score {
-    font-family: 'Bebas Neue', cursive;
-    font-size: 28px; color: var(--ink);
-    letter-spacing: 2px; line-height: 1;
-  }
-  .hud-label { font-size: 8px; letter-spacing: 3px; color: var(--grey2); text-transform: uppercase; }
-
-  /* OVERLAY */
-  #overlay {
-    position: absolute; inset: 0;
-    display: flex; flex-direction: column;
-    align-items: center; justify-content: center;
-    background: var(--bg);
-    z-index: 10;
-  }
-  #overlay.hidden { display: none; }
-
-  .ov-title {
-    font-family: 'Bebas Neue', cursive;
-    font-size: 96px; font-weight: 400;
-    color: var(--ink); letter-spacing: 8px; line-height: 1;
-    margin-bottom: 4px;
-  }
-  .ov-sub { font-size: 9px; letter-spacing: 5px; color: var(--grey2); margin-bottom: 52px; }
-  .ov-scores { display: flex; gap: 60px; margin-bottom: 44px; }
-  .ov-stat { text-align: center; }
-  .ov-stat-lbl { font-size: 8px; letter-spacing: 3px; color: var(--grey2); margin-bottom: 6px; }
-  .ov-stat-val { font-family: 'Bebas Neue', cursive; font-size: 48px; color: var(--ink); line-height: 1; }
-  .ov-stat-val.best { color: var(--red); }
-
-  .ov-gameover { font-family: 'Bebas Neue', cursive; font-size: 14px; letter-spacing: 8px; color: var(--red); margin-bottom: 36px; }
-
-  .ov-btn {
-    font-family: 'Bebas Neue', cursive; font-size: 18px; letter-spacing: 6px;
-    padding: 13px 50px; background: var(--ink); border: none;
-    color: var(--bg); cursor: crosshair; transition: all 0.12s;
-    margin-bottom: 16px;
-  }
-  .ov-btn:hover { background: var(--red); }
-  .ov-hint { font-size: 9px; letter-spacing: 3px; color: var(--grey); }
-
-  .new-best { font-size: 9px; letter-spacing: 4px; color: var(--red); margin-top: 5px; animation: nb 0.6s ease infinite alternate; }
-  @keyframes nb { from{opacity:0.3} to{opacity:1} }
-
-  /* PAUSE / KEYS */
-  #pause-screen {
-    display: none; position: absolute; inset: 0; z-index: 9;
-    background: rgba(242,237,230,0.88);
-    align-items: center; justify-content: center; flex-direction: column; gap: 10px;
-  }
-  #pause-screen.show { display: flex; }
-  .pause-title { font-family: 'Bebas Neue', cursive; font-size: 64px; color: var(--ink); letter-spacing: 6px; }
-  .pause-sub { font-size: 9px; letter-spacing: 4px; color: var(--grey2); }
-
-  #keys-screen {
-    display: none; position: absolute; inset: 0; z-index: 9;
-    background: rgba(242,237,230,0.94);
-    align-items: center; justify-content: center; flex-direction: column;
-  }
-  #keys-screen.show { display: flex; }
-  .keys-title { font-family: 'Bebas Neue', cursive; font-size: 28px; letter-spacing: 6px; color: var(--ink); margin-bottom: 28px; }
-  .key-row { display: flex; align-items: center; gap: 18px; margin-bottom: 12px; width: 300px; }
-  .key-badge { font-family: 'Bebas Neue', cursive; font-size: 14px; color: var(--bg); background: var(--ink); padding: 5px 14px; min-width: 90px; text-align: center; letter-spacing: 2px; flex-shrink: 0; }
-  .key-desc { font-size: 11px; letter-spacing: 2px; color: var(--grey2); }
-  .keys-close { font-size: 8px; letter-spacing: 3px; color: var(--grey); margin-top: 22px; }
-</style>
-<link rel="stylesheet" href="../../assets/retro.css">
+<meta charset="utf-8">
+<script src="../../assets/icons.js"></script>
+<script src="../../assets/arcade.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mirror</title>
 </head>
 <body>
-<div id="wrap">
-  <canvas id="c"></canvas>
-
-  <div id="hud-top">
-    <div>
-      <div class="hud-label">Score</div>
-      <div class="hud-score" id="h-score">0</div>
-    </div>
-    <div style="text-align:center">
-      <div class="hud-label">Welle</div>
-      <div class="hud-score" id="h-wave">1</div>
-    </div>
-    <div style="text-align:right">
-      <div class="hud-label">Rekord</div>
-      <div class="hud-score" id="h-best" style="color:var(--red)">0</div>
-    </div>
-  </div>
-
-  <div id="pause-screen">
-    <div class="pause-title">PAUSE</div>
-    <div class="pause-sub">// H — WEITER //</div>
-  </div>
-
-  <div id="keys-screen">
-    <div class="keys-title">MIRROR</div>
-    <div class="key-row"><div class="key-badge">SPACE</div><div class="key-desc">Spiegeln (teleportieren)</div></div>
-    <div class="key-row"><div class="key-badge">KLICK</div><div class="key-desc">Spiegeln (teleportieren)</div></div>
-    <div class="key-row"><div class="key-badge">H</div><div class="key-desc">Pause / Weiter</div></div>
-    <div class="key-row"><div class="key-badge">T</div><div class="key-desc">Tastenbelegung</div></div>
-    <div class="keys-close">// T DRÜCKEN UM ZU SCHLIESSEN //</div>
-  </div>
-
-  <div id="overlay">
-    <div class="ov-title">MIRROR</div>
-    <div class="ov-sub">// TELEPORTIERE DICH AUF DIE ANDERE SEITE //</div>
-    <div class="ov-scores" id="ov-scores" style="display:none">
-      <div class="ov-stat"><div class="ov-stat-lbl">Score</div><div class="ov-stat-val" id="ov-score">0</div></div>
-      <div class="ov-stat"><div class="ov-stat-lbl">Rekord</div><div class="ov-stat-val best" id="ov-best-val">0</div><div class="new-best" id="ov-newbest" style="display:none">✦ NEUER REKORD ✦</div></div>
-    </div>
-    <div class="ov-gameover" id="ov-gameover" style="display:none">— GETROFFEN —</div>
-    <button class="ov-btn" id="ov-btn" onclick="startGame()">START</button>
-    <div class="ov-hint">SPACE oder KLICK — sofort zur gespiegelten Position</div>
-  </div>
-</div>
-
 <script>
-const canvas = document.getElementById('c');
-const ctx = canvas.getContext('2d');
-const SZ = Math.max(300, Math.min(window.innerWidth, window.innerHeight - 20, 600));
-const HUD_H = 48;
-const GW = SZ, GH = SZ - HUD_H; // game area below hud
-canvas.width = SZ;
-canvas.height = SZ;
-document.getElementById('wrap').style.width = SZ + 'px';
-document.getElementById('wrap').style.height = SZ + 'px';
-
-// Game area origin
-const GAY = HUD_H; // top of game area
-
-// ── AUDIO ──
-let AC = null;
-function ac() { if (!AC) AC = new (window.AudioContext || window.webkitAudioContext)(); return AC; }
-function beep(f, f2, d, v, type='sine', delay=0) {
-  try {
-    const a=ac(), t=a.currentTime+delay, o=a.createOscillator(), g=a.createGain();
-    o.connect(g); g.connect(a.destination); o.type=type;
-    o.frequency.setValueAtTime(f,t); if(f2) o.frequency.linearRampToValueAtTime(f2,t+d);
-    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+0.003); g.gain.linearRampToValueAtTime(0,t+d);
-    o.start(t); o.stop(t+d+0.02);
-  } catch(e) {}
-}
-function nz(freq, dur, vol, delay=0) {
-  try {
-    const a=ac(), t=a.currentTime+delay;
-    const buf=a.createBuffer(1,a.sampleRate*dur,a.sampleRate);
-    const d=buf.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1;
-    const src=a.createBufferSource(); src.buffer=buf;
-    const flt=a.createBiquadFilter(); flt.type='bandpass'; flt.frequency.value=freq; flt.Q.value=1;
-    const g=a.createGain(); g.gain.setValueAtTime(vol,t); g.gain.linearRampToValueAtTime(0,t+dur);
-    src.connect(flt); flt.connect(g); g.connect(a.destination); src.start(t); src.stop(t+dur+0.02);
-  } catch(e) {}
-}
-const SFX = {
-  mirror()  { beep(600,1000,0.06,0.14,'square'); beep(900,1400,0.05,0.09,'sine',0.04); },
-  score()   { beep(880,1100,0.05,0.09,'triangle'); },
-  die()     { nz(200,0.2,0.25); beep(180,60,0.4,0.2,'sawtooth',0.04); },
-  wave()    { [330,440,550,660].forEach((f,i)=>beep(f,f*1.1,0.07,0.10,'triangle',i*0.06)); },
-  near()    { beep(440,400,0.04,0.06,'sine'); },
-};
-
-// ── PARTICLES ──
-let particles = [];
-function spark(x, y, color, n=10, spd=3) {
-  for (let i=0; i<n; i++) {
-    const a=(Math.PI*2/n)*i+Math.random()*0.6, s=spd*(0.4+Math.random());
-    particles.push({ x,y, vx:Math.cos(a)*s, vy:Math.sin(a)*s, life:1, decay:0.05+Math.random()*0.04, r:2+Math.random()*3, color });
-  }
-}
-
-// ── STATE ──
-let state='menu', paused=false, keysOpen=false;
-let score=0, wave=1, frameN=0, shakeF=0;
-let best = parseInt(localStorage.getItem('mirror_best')||'0');
-let survivedFrames=0, waveTick=0;
-let nearCooldown=0;
-
-// Player: sits on a vertical lane, can be on LEFT or RIGHT half
-// Position is mirrored across the vertical center line
-const CX = GW/2;
-const CY = GAY + GH/2;
-const PLAYER_R = GW*0.025;
-const LANE_X = GW*0.22; // distance from center
-
-let player = {};
-let walls = []; // obstacles
-
-function resetGame() {
-  score=0; wave=1; frameN=0; shakeF=0; survivedFrames=0; waveTick=0; nearCooldown=0;
-  walls=[]; particles=[];
-  player = { side:1, x: CX+LANE_X, y: CY, mirrorFlash:0, trailX:[], trailY:[] };
-  document.getElementById('h-score').textContent='0';
-  document.getElementById('h-wave').textContent='1';
-}
-
-function startGame() {
-  resetGame();
-  state='playing'; paused=false; keysOpen=false;
-  document.getElementById('overlay').classList.add('hidden');
-  document.getElementById('pause-screen').classList.remove('show');
-  document.getElementById('keys-screen').classList.remove('show');
-}
-
-// ── MIRROR ──
-function doMirror() {
-  if (state!=='playing'||paused) return;
-  player.side *= -1;
-  player.x = CX + player.side * LANE_X;
-  player.mirrorFlash = 10;
-  SFX.mirror();
-  spark(player.x, player.y, '#f3e9d2', 8, 4);
-}
-
-// ── WALLS ──
-// Walls are horizontal bars with a gap. They scroll downward.
-// The gap is always on one side (left half or right half of arena).
-const GAP_H = GH*0.22;
-const WALL_W = 8;
-
-function spawnWall() {
-  // Gap side: left or right (0 = left half gap, 1 = right half gap)
-  // Occasionally both sides blocked except a tiny middle passage
-  const gapSide = Math.random() < 0.5 ? -1 : 1; // which side has the gap
-  walls.push({
-    y: GAY - 20,
-    gapSide,
-    passed: false,
-    scored: false,
-  });
-}
-
-function getWallInterval() { return Math.max(35, 90 - wave * 6); }
-function getWallSpeed()    { return (1.4 + wave * 0.18) * (SZ/600); }
-
-let wallTimer = 0;
-
-// ── UPDATE ──
-function update() {
-  if (state !== 'playing' || paused) return;
-  frameN++; survivedFrames++;
-  if (player.mirrorFlash > 0) player.mirrorFlash--;
-  if (nearCooldown > 0) nearCooldown--;
-
-  // Trail
-  player.trailX.push(player.x);
-  player.trailY.push(player.y);
-  if (player.trailX.length > 18) { player.trailX.shift(); player.trailY.shift(); }
-
-  // Spawn
-  wallTimer--;
-  if (wallTimer <= 0) { spawnWall(); wallTimer = getWallInterval(); }
-
-  const spd = getWallSpeed();
-
-  // Move walls
-  walls.forEach(w => {
-    w.y += spd;
-
-    // Score when player passes through the gap
-    if (!w.scored && w.y + WALL_W > player.y && w.y < player.y) {
-      // Check if player is in the gap side
-      if (player.side === w.gapSide) {
-        w.scored = true; score++;
-        document.getElementById('h-score').textContent = score;
-        SFX.score();
-      }
+// Zwei Bahnen, ein Knopf. Was von oben kommt: wand (versperrt eine Seite), dreher (wechselt kurz vorher die Seite), muenze, schild, zeit
+let ich, reihen, naechste, tempo, welle, serie, wechsel, seite0;
+const A = Arcade({
+  name: 'mirror', titel: 'Mirror', farbe: '#ff8f93', w: 240, h: 330,
+  hilfe: 'Tippen oder Leertaste: Du springst auf die andere Seite. Weich den Mauern aus und sammel Münzen. Wer erst im letzten Moment springt, bekommt mehr.',
+  anzeige: { punkte: 'Punkte', welle: 'Welle', rekord: 'Rekord' },
+  start() { ich = { s: 1, x: 0, schild: 0, spur: [] }; reihen = []; naechste = 40; tempo = 1.7; welle = 1; serie = 0; wechsel = 99; seite0 = 1; ich.x = bahn(1); A.zeig('welle', 1); },
+  tipp: springe, taste(c) { if (c === 'Space' || c === 'ArrowUp') springe(); else if (A.links && ich.s > 0 || A.rechts && ich.s < 0) springe(); },
+  schritt() {
+    wechsel++; ich.x += (bahn(ich.s) - ich.x) * .55; ich.spur.push(ich.x); if (ich.spur.length > 14) ich.spur.shift();
+    if (ich.zeit > 0) ich.zeit--; if (ich.blink > 0) ich.blink--;
+    const v = tempo * (ich.zeit > 0 ? .55 : 1);
+    if ((naechste -= v) <= 0) { neueReihe(); }
+    if (A.t % 720 === 0) { welle++; tempo = Math.min(5.2, tempo + .28); A.zeig('welle', welle); A.klang('level'); A.sag(A.W / 2, 60, 'Welle ' + welle, '#f3e9d2', 16, 70); }
+    for (const r of reihen) {
+      r.y += v;
+      if (r.art === 'dreher' && !r.gedreht && r.y > r.wo) { r.gedreht = true; r.s *= -1; A.ton(700, .08, 'square', .05, 400); A.funken(A.W / 2, r.y, '#ffd166', 8); }
+      const nah = Math.abs(r.y - Y()) < 9;
+      if (r.art === 'wand' || r.art === 'dreher') {
+        if (nah && r.s === ich.s && !r.weg && !(ich.blink > 0)) {
+          if (ich.schild) { ich.schild = 0; ich.blink = 60; r.weg = true; A.klang('boom'); A.ruettel(8); A.funken(ich.x, r.y, ['#6fc8ff', '#f3e9d2'], 24, 3); }
+          else { A.klang('aus'); A.klang('boom'); A.ruettel(16); A.blitz('#ff5a5f'); A.funken(ich.x, Y(), ['#ff5a5f', '#f3e9d2', '#ffd166'], 40, 4); ich.tot = true; return A.ende(`Welle ${welle}`); }
+        }
+        if (!r.gezaehlt && r.y > Y() + 9) { r.gezaehlt = true; if (r.s !== ich.s && wechsel < 15 / (v / 1.7) + 6) { A.plus(3, ich.x, Y() - 16, '#6fe8d5'); A.sag(ich.x, Y() - 30, 'Knapp!', '#6fe8d5'); A.klang('muenze', 4); } else A.plus(1); }
+      } else if (nah && r.s === ich.s && !r.weg) {
+        r.weg = true;
+        if (r.art === 'muenze') { serie++; A.plus(Math.min(1 + (serie / 4 | 0), 5), ich.x, r.y - 10); A.klang('muenze', Math.min(serie, 12)); A.funken(ich.x, r.y, ['#ffd166', '#fff'], 8); }
+        else { A.klang('extra'); A.funken(ich.x, r.y, ['#6fc8ff', '#fff'], 18, 3); if (r.art === 'schild') { ich.schild = 1; A.sag(ich.x, r.y - 12, 'Schild', '#6fc8ff'); } else { ich.zeit = 300; A.sag(ich.x, r.y - 12, 'Zeitlupe', '#b48cff'); } }
+      } else if (r.art === 'muenze' && !r.weg && r.y > Y() + 12 && !r.vorbei) { r.vorbei = true; serie = 0; }
     }
-
-    // Collision: player hits solid part
-    if (!w.passed && w.y < player.y + PLAYER_R && w.y + WALL_W > player.y - PLAYER_R) {
-      // Solid is the opposite half from gap
-      if (player.side !== w.gapSide) {
-        die();
-      }
-      // Near sound if close but safe
-      if (player.side === w.gapSide && nearCooldown <= 0) {
-        SFX.near(); nearCooldown = 15;
-      }
+    reihen = reihen.filter(r => r.y < A.H + 20 && !(r.weg && r.art !== 'wand' && r.art !== 'dreher'));
+  },
+  male(g) {
+    const W = A.W, H = A.H, m = W / 2;
+    for (const s of [-1, 1]) { g.fillStyle = s < 0 ? '#10193a' : '#1a1434'; g.fillRect(s < 0 ? 0 : m, 0, m, H); }
+    const lauf = A.t * (tempo || 1) * .5; for (let i = 0; i < 12; i++) { const y = (i * 32 + lauf) % (H + 32) - 16; g.fillStyle = '#1d2850'; g.fillRect(0, y | 0, m, 2); g.fillStyle = '#2a1f4d'; g.fillRect(m, y | 0, m, 2); }
+    for (let y = -20 + lauf % 20; y < H; y += 20) { g.fillStyle = '#4f63a3'; g.fillRect(m - 1, y | 0, 2, 11); }
+    for (const r of reihen) {
+      const x = r.s < 0 ? 0 : m, y = r.y | 0;
+      if (r.weg) continue;
+      if (r.art === 'wand' || r.art === 'dreher') {
+        const warnt = r.art === 'dreher' && !r.gedreht, f = warnt ? A.t % 16 < 8 ? '#ffd166' : '#d9891f' : '#ff5a5f';
+        g.fillStyle = '#05070f'; g.fillRect(x, y - 7, m, 15); g.fillStyle = f; g.fillRect(x, y - 6, m, 12); g.fillStyle = 'rgba(255,255,255,.35)'; g.fillRect(x, y - 6, m, 3); g.fillStyle = 'rgba(0,0,0,.3)'; for (let i = 0; i < m; i += 16) g.fillRect(x + i + 4, y - 3, 6, 6);
+        if (warnt) for (let i = 0; i < 3; i++) { const q = m + r.s * -1 * (14 + i * 12 + A.t % 12); g.fillStyle = '#ffd166'; for (let j = 0; j < 4; j++) g.fillRect(q + r.s * j, y - 4 + j, 2, 9 - j * 2 > 0 ? 2 : 1); }
+      } else A.setz(B[r.art], bahn(r.s), y + Math.sin(A.t / 9) * 1.5, 0, r.art === 'muenze' ? 1.5 : 2);
     }
-
-    if (w.y > SZ + 30) w.passed = true;
-  });
-
-  walls = walls.filter(w => !w.passed);
-
-  // Wave
-  waveTick++;
-  if (waveTick >= 60 * (8 + wave)) {
-    wave++;
-    waveTick = 0;
-    document.getElementById('h-wave').textContent = wave;
-    SFX.wave();
-  }
-
-  // Particles
-  particles = particles.filter(p => p.life > 0);
-  particles.forEach(p => { p.x+=p.vx; p.y+=p.vy; p.vx*=0.9; p.vy*=0.9; p.life-=p.decay; });
-}
-
-function die() {
-  if (state==='dead') return;
-  state='dead'; shakeF=20;
-  SFX.die();
-  spark(player.x, player.y, '#ff5a5f', 20, 6);
-  spark(player.x, player.y, '#f3e9d2', 10, 4);
-  if (score > best) { best=score; localStorage.setItem('mirror_best', best); }
-  document.getElementById('h-best').textContent=best;
-  document.getElementById('overlay').classList.remove('hidden');
-  document.getElementById('ov-gameover').style.display='block';
-  document.getElementById('ov-scores').style.display='flex';
-  document.getElementById('ov-score').textContent=score;
-  document.getElementById('ov-best-val').textContent=best;
-  document.getElementById('ov-newbest').style.display = score>=best&&score>0?'block':'none';
-  document.getElementById('ov-btn').textContent='NOCHMAL';
-}
-
-// ── DRAW ──
-function drawBg() {
-  ctx.fillStyle = '#0b1020';
-  ctx.fillRect(0, GAY, GW, GH);
-
-  // Subtle grid lines
-  ctx.strokeStyle = 'rgba(163,174,203,0.05)';
-  ctx.lineWidth = 1;
-  for (let x=0; x<GW; x+=40) {
-    ctx.beginPath(); ctx.moveTo(x, GAY); ctx.lineTo(x, SZ); ctx.stroke();
-  }
-  for (let y=GAY; y<SZ; y+=40) {
-    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(GW, y); ctx.stroke();
-  }
-
-  // Center divider line
-  ctx.strokeStyle = 'rgba(163,174,203,0.12)';
-  ctx.lineWidth = 1.5;
-  ctx.setLineDash([6, 8]);
-  ctx.beginPath(); ctx.moveTo(CX, GAY); ctx.lineTo(CX, SZ); ctx.stroke();
-  ctx.setLineDash([]);
-
-  // Lane markers (small crosses where player can be)
-  [-1, 1].forEach(side => {
-    const lx = CX + side * LANE_X;
-    ctx.strokeStyle = 'rgba(163,174,203,0.10)';
-    ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(lx-8, CY); ctx.lineTo(lx+8, CY); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(lx, CY-8); ctx.lineTo(lx, CY+8); ctx.stroke();
-  });
-}
-
-function drawWalls() {
-  walls.forEach(w => {
-    // Solid = opposite side from gap
-    const solidSide = -w.gapSide;
-    // Left half: x from 0 to CX. Right half: CX to GW
-    const lx = solidSide === -1 ? 0 : CX;
-    const rw = GW/2;
-
-    ctx.fillStyle = '#f3e9d2';
-    ctx.fillRect(lx, w.y, rw, WALL_W);
-
-    // Thin accent line on gap side edge
-    ctx.fillStyle = '#ff5a5f';
-    const ex = solidSide === -1 ? CX-2 : CX;
-    ctx.fillRect(ex, w.y, 2, WALL_W);
-
-    // Gap side — faint hint line
-    const glx = w.gapSide === -1 ? 0 : CX;
-    ctx.fillStyle = 'rgba(163,174,203,0.06)';
-    ctx.fillRect(glx, w.y, rw, WALL_W);
-
-    // Arrow hint on gap side
-    const arrowX = w.gapSide === -1 ? CX*0.5 : CX + CX*0.5;
-    ctx.fillStyle = 'rgba(163,174,203,0.18)';
-    ctx.font = '9px Share Tech Mono';
-    ctx.textAlign = 'center';
-    ctx.fillText(w.gapSide === -1 ? '←' : '→', arrowX, w.y + WALL_W + 12);
-  });
-}
-
-function drawPlayer() {
-  const p = player;
-
-  // Trail
-  for (let i=0; i<p.trailX.length; i++) {
-    const t = i/p.trailX.length;
-    ctx.save();
-    ctx.globalAlpha = t * 0.25;
-    ctx.fillStyle = '#f3e9d2';
-    const r = Math.max(0, t * PLAYER_R * 0.8);
-    ctx.beginPath(); ctx.arc(p.trailX[i], p.trailY[i], r, 0, Math.PI*2); ctx.fill();
-    ctx.restore();
-  }
-
-  // Mirror ghost on opposite side
-  const ghostX = CX - player.side * LANE_X;
-  ctx.save();
-  ctx.globalAlpha = 0.12;
-  ctx.fillStyle = '#f3e9d2';
-  ctx.beginPath(); ctx.arc(ghostX, p.y, PLAYER_R, 0, Math.PI*2); ctx.fill();
-  ctx.restore();
-
-  // Player
-  ctx.save();
-  if (p.mirrorFlash > 0) {
-    ctx.fillStyle = '#ff5a5f';
-    // Flash ring
-    ctx.beginPath(); ctx.arc(p.x, p.y, PLAYER_R*1.8, 0, Math.PI*2); ctx.fill();
-  }
-  ctx.fillStyle = '#f3e9d2';
-  ctx.beginPath(); ctx.arc(p.x, p.y, PLAYER_R, 0, Math.PI*2); ctx.fill();
-  // Inner dot
-  ctx.fillStyle = '#0b1020';
-  ctx.beginPath(); ctx.arc(p.x, p.y, PLAYER_R*0.35, 0, Math.PI*2); ctx.fill();
-  ctx.restore();
-}
-
-function drawParticles() {
-  particles.forEach(p => {
-    ctx.save();
-    ctx.globalAlpha = Math.max(0, p.life);
-    ctx.fillStyle = p.color;
-    ctx.beginPath(); ctx.arc(p.x, p.y, Math.max(0, p.r*p.life), 0, Math.PI*2); ctx.fill();
-    ctx.restore();
-  });
-}
-
-function drawHud() {
-  // HUD bar
-  ctx.fillStyle = '#0b1020';
-  ctx.fillRect(0, 0, GW, HUD_H);
-  ctx.fillStyle = '#f3e9d2';
-  ctx.fillRect(0, HUD_H-2, GW, 2);
-  // Side indicator
-  const sideLabel = player.side === 1 ? 'RECHTS' : 'LINKS';
-  const sideX = player.side === 1 ? CX + LANE_X : CX - LANE_X;
-  ctx.fillStyle = 'rgba(163,174,203,0.15)';
-  ctx.font = '8px Share Tech Mono';
-  ctx.textAlign = 'center';
-  ctx.fillText(sideLabel, sideX, GAY - 8 > 8 ? GAY - 8 : 8);
-}
-
-function draw() {
-  ctx.save();
-  if (shakeF > 0) {
-    ctx.translate((Math.random()-0.5)*shakeF*0.6, (Math.random()-0.5)*shakeF*0.6);
-    shakeF--;
-  }
-  drawBg();
-  if (state==='playing'||state==='dead') {
-    drawWalls();
-    drawPlayer();
-  }
-  drawParticles();
-  drawHud();
-  ctx.restore();
-}
-
-// ── INPUT ──
-let keys = {};
-document.addEventListener('keydown', e => {
-  keys[e.key]=true;
-  if (e.code==='Space') { e.preventDefault(); if(state==='playing'&&!paused&&!keysOpen) doMirror(); }
-  if (e.key==='h'||e.key==='H') { if(!keysOpen) togglePause(); }
-  if (e.key==='t'||e.key==='T') toggleKeys();
-  if (e.key==='Enter'&&state==='dead') startGame();
+    if (ich.tot) return;
+    A.ring(bahn(-ich.s), Y(), 9, '#4f63a3');
+    ich.spur.forEach((x, i) => { g.globalAlpha = i / 26; g.fillStyle = '#ff9bb0'; g.fillRect(x - 5, Y() + (ich.spur.length - i) * 2, 10, 4); }); g.globalAlpha = 1;
+    if (!(ich.blink > 0 && ich.blink % 8 < 4)) A.setz(B.ich, ich.x, Y(), 0, 2);
+    if (ich.schild) A.ring(ich.x, Y(), 14 + Math.sin(A.t / 6), '#6fc8ff', 2);
+    if (ich.zeit > 0) { g.fillStyle = '#b48cff'; g.fillRect(6, H - 8, ich.zeit / 300 * (W - 12), 3); }
+  },
 });
-document.addEventListener('keyup', e => { keys[e.key]=false; });
-
-canvas.addEventListener('click', () => { if(state==='playing'&&!paused&&!keysOpen) doMirror(); });
-canvas.addEventListener('touchstart', e => { e.preventDefault(); if(state==='playing'&&!paused&&!keysOpen) doMirror(); }, {passive:false});
-
-function togglePause() {
-  if (state!=='playing'&&state!=='paused') return;
-  paused=!paused;
-  document.getElementById('pause-screen').classList.toggle('show',paused);
-  beep(paused?300:500,paused?200:700,0.1,0.1,'sine');
+const Y = () => A.H * .78, bahn = s => A.W / 2 + s * A.W / 4;
+const B = {
+  ich: A.bild(['....w....', '....w....', '...www...', '...wtw...', '..wwtww..', '..wwwww..', '.wwrwrww.', 'ww.r.r.ww', 'w..o.o..w']),
+  muenze: A.bild(['..yyyy..', '.yywwyy.', 'yywyyyyY', 'yywyyyyY', 'yyyyyyyY', 'yyyyyyYY', '.yyyyYY.', '..YYYY..']),
+  schild: A.bild(['bbbbbbb', 'bwbbbbB', 'bwbbbbB', 'bbbbbbB', '.bbbbB.', '..bbB..', '...B...']),
+  zeit: A.bild(['ppppppp', '.wwwww.', '..www..', '...w...', '..p.p..', '.pwwwp.', 'ppppppp']),
+};
+function springe() { ich.s *= -1; wechsel = 0; A.ton(ich.s > 0 ? 620 : 520, .07, 'square', .06, 900); A.funken(bahn(-ich.s), Y(), '#ff9bb0', 7, 1.5); }
+function neueReihe() {
+  const z = Math.random(), s = Math.random() < .62 ? -seite0 : seite0, abstand = Math.max(46, 92 - welle * 4) + tempo * 9;
+  if (z < .16 + Math.min(.2, welle * .02)) { const n = A.ganz(2, 4); for (let i = 0; i < n; i++) reihen.push({ art: 'muenze', y: -10 - i * 24, s: A.wahl([-1, 1]) }); naechste = n * 24 + 34; return; }
+  if (z > .965 && !ich.schild) { reihen.push({ art: 'schild', y: -10, s }); naechste = 40; return; }
+  if (z > .94 && welle > 2) { reihen.push({ art: 'zeit', y: -10, s }); naechste = 40; return; }
+  seite0 = s; const dreher = welle > 1 && Math.random() < Math.min(.45, .08 * welle);
+  reihen.push(dreher ? { art: 'dreher', y: -10, s, wo: A.zahl(A.H * .22, A.H * .42) } : { art: 'wand', y: -10, s });
+  if (Math.random() < .4) reihen.push({ art: 'muenze', y: -10, s: dreher ? s : -s });
+  if (dreher) seite0 = -s;
+  naechste = abstand + (dreher ? 22 : 0);
 }
-function toggleKeys() {
-  keysOpen=!keysOpen;
-  document.getElementById('keys-screen').classList.toggle('show',keysOpen);
-  if (state==='playing'||state==='paused') {
-    paused=keysOpen;
-    document.getElementById('pause-screen').classList.remove('show');
-  }
-  beep(keysOpen?660:440,keysOpen?880:330,0.08,0.09,'triangle');
-}
-
-// ── LOOP ──
-function loop() {
-  update();
-  draw();
-  requestAnimationFrame(loop);
-}
-
-document.getElementById('h-best').textContent = best;
-loop();
 </script>
 </body>
 </html>

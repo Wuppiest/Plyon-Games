@@ -1004,6 +1004,7 @@ function show(name,arg){
  if(name==='title'||name==='map'){G=null;mode='menu';showHud(false);musIdx=5;}
  if(SUBS.includes(name)&&!SUBS.includes(scr)){backTo=scr||'title';backArg=scrArg;}
  if(name==='level')backTo='map';
+ if(name==='map')backTo='title'; // sonst führt Zurück auf ein altes Pausenmenü ohne Spiel
  scr=name;scrArg=arg;
  ui.innerHTML='<div class="scr">'+SCR[name](arg)+'</div>';
  ui.classList.toggle('dim',mode==='pause'||mode==='result');

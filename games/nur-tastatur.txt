@@ -1,9 +1,3 @@
-arcade/ball-catcher
 arcade/midnight-line-1
 arcade/midnight-line-2
-arcade/quarry
-arcade/rocket-drift
-arcade/sonar
 arcade/void
-geschick/smithy
-puzzle/static

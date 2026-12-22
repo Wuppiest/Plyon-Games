@@ -1625,8 +1625,9 @@ var V = (function () {
     anzeige = { hp: vorher.hp.slice(), it: [vorher.it[0].slice(), vorher.it[1].slice()] };
     V.zeigeItems(anzeige.it[G.seat], anzeige.it[1 - G.seat]);
     var p = Promise.resolve(), dieb = null;
-    ev.forEach(function (e) { p = p.then(function () { return einEreignis(e); }); });
-    return p.then(function () { anzeige = null; zeichne(); });
+    var meine = anzeige; // Partie mittendrin verlassen: Rest nicht mehr abspielen
+    ev.forEach(function (e) { p = p.then(function () { if (anzeige === meine && G && G.S) return einEreignis(e); }); });
+    return p.then(function () { if (anzeige !== meine) return; anzeige = null; if (G && G.S) zeichne(); });
 
     function einEreignis(e) {
       var a = anzeige, cap = G.S.cfg.leben;

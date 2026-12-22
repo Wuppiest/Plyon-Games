@@ -18,21 +18,16 @@
   "title": "Apple Worm",
   "category": "Arcade",
   "path": "games/arcade/apple-worm.html",
-  "info": "Der Klassiker mit dem hungrigen Wurm. Friss Äpfel, werde länger und beiß dir nicht in den Schwanz.",
-  "cover": "games/arcade/apple-worm.png",
-  "size": [
-   400,
-   560
-  ]
+  "info": "Kriech frei durch den Garten, friss Äpfel und werde der längste Wurm. Fährt dir einer in die Seite, gehören seine Äpfel dir.",
+  "cover": "games/arcade/apple-worm.png"
  },
  {
   "id": "arcade/ball-catcher",
   "title": "Ball Catcher",
   "category": "Arcade",
   "path": "games/arcade/ball-catcher.html",
-  "info": "Fang die bunten Bälle und weich den Bomben aus. Du hast drei Leben.",
-  "cover": "games/arcade/ball-catcher.png",
-  "keys": true
+  "info": "Jahrmarkt bei Nacht: Fang die Bälle mit dem Korb, lass die Bomben fallen und nutz den Ballregen.",
+  "cover": "games/arcade/ball-catcher.png"
  },
  {
   "id": "zu-zweit/bibergraben",
@@ -182,24 +177,16 @@
   "title": "Bubble Pop",
   "category": "Arcade",
   "path": "games/arcade/bubble-pop.html",
-  "info": "Lass so viele Blasen platzen, wie du kannst, und knack deinen Highscore.",
-  "cover": "games/arcade/bubble-pop.png",
-  "size": [
-   360,
-   520
-  ]
+  "info": "Lass Blasen platzen, bevor sie oben ankommen. Bomben räumen alles ab, aber tipp bloß nicht auf die Quallen.",
+  "cover": "games/arcade/bubble-pop.png"
  },
  {
   "id": "puzzle/cipher",
-  "title": "CIPHER",
+  "title": "Cipher",
   "category": "Puzzle",
   "path": "games/puzzle/cipher.html",
-  "info": "Die Wörter stehen verschlüsselt da. Finde unter vier Antworten die richtige, bevor es schwerer wird.",
-  "cover": "games/puzzle/cipher.png",
-  "size": [
-   420,
-   690
-  ]
+  "info": "Knack Geheimschriften gegen die Zeit: rückwärts, verschoben, durcheinander. Alle fünf Wörter kommt eine neue dazu.",
+  "cover": "games/puzzle/cipher.png"
  },
  {
   "id": "geschick/climbup",
@@ -290,15 +277,6 @@
   }
  },
  {
-  "id": "arcade/rocket-drift",
-  "title": "DRIFT",
-  "category": "Arcade",
-  "path": "games/arcade/rocket-drift.html",
-  "info": "Schub, Trägheit, überleben. Lenk deine Rakete durch die Tore, ohne die Kontrolle zu verlieren.",
-  "cover": "games/arcade/rocket-drift.png",
-  "keys": true
- },
- {
   "id": "action/dummy-massaker",
   "title": "Dummy Massaker",
   "category": "Action",
@@ -308,15 +286,11 @@
  },
  {
   "id": "puzzle/echo",
-  "title": "ECHO",
+  "title": "Echo",
   "category": "Puzzle",
   "path": "games/puzzle/echo.html",
-  "info": "Schau dir die Reihenfolge an und wiederhol sie. Jede Runde wird sie länger.",
-  "cover": "games/puzzle/echo.png",
-  "size": [
-   420,
-   560
-  ]
+  "info": "Merk dir, in welcher Reihenfolge die Kristalle leuchten. Auch rückwärts oder als Karussell, bei dem sie wandern.",
+  "cover": "games/puzzle/echo.png"
  },
  {
   "id": "rennen/eis-racer",
@@ -429,15 +403,11 @@
  },
  {
   "id": "puzzle/fold",
-  "title": "FOLD",
+  "title": "Fold",
   "category": "Puzzle",
   "path": "games/puzzle/fold.html",
-  "info": "Schiebepuzzle: Bring die Kacheln über das leere Feld in die richtige Reihenfolge.",
-  "cover": "games/puzzle/fold.png",
-  "size": [
-   440,
-   600
-  ]
+  "info": "Schiebepuzzle mit den Bildern der anderen Spiele, von 3 mal 3 bis 5 mal 5.",
+  "cover": "games/puzzle/fold.png"
  },
  {
   "id": "zu-viert/folianten",
@@ -920,7 +890,7 @@
   "title": "Memory",
   "category": "Puzzle",
   "path": "games/puzzle/memory.html",
-  "info": "Deck Karten auf und finde alle Paare in so wenigen Zügen wie möglich.",
+  "info": "Finde alle Paare. Alleine, gegen den Bot oder zu zweit an einem Gerät, und mit Wirbel tauschen die Karten heimlich den Platz.",
   "cover": "games/puzzle/memory.png"
  },
  {
@@ -943,15 +913,11 @@
  },
  {
   "id": "arcade/mirror",
-  "title": "MIRROR",
+  "title": "Mirror",
   "category": "Arcade",
   "path": "games/arcade/mirror.html",
-  "info": "Ein Knopf, zwei Seiten: Teleportier dich an die gespiegelte Stelle, bevor dich etwas trifft.",
-  "cover": "games/arcade/mirror.png",
-  "size": [
-   420,
-   560
-  ]
+  "info": "Ein Knopf, zwei Seiten: Spring auf die andere Bahn, bevor dich eine Mauer trifft. Wer erst im letzten Moment springt, bekommt mehr.",
+  "cover": "games/arcade/mirror.png"
  },
  {
   "id": "zu-zweit/moosmarsch",
@@ -1124,15 +1090,11 @@
  },
  {
   "id": "arcade/orbit",
-  "title": "ORBIT",
+  "title": "Orbit",
   "category": "Arcade",
   "path": "games/arcade/orbit.html",
-  "info": "Steuere die Erde und weich den Kometen aus. Mit der Zeitlupe kommst du durch enge Lücken.",
-  "cover": "games/arcade/orbit.png",
-  "size": [
-   400,
-   560
-  ]
+  "info": "Zieh die Erde um die Sonne, sammel Sternenstaub und weich Kometen aus. Die Zeitlupe hilft dir durch enge Lücken.",
+  "cover": "games/arcade/orbit.png"
  },
  {
   "id": "simulation/patience-garden",
@@ -1270,13 +1232,12 @@
   "title": "Quarry",
   "category": "Arcade",
   "path": "games/arcade/quarry.html",
-  "info": "Steine zerlegen mit Ball und Schläger, Level für Level. Drei Leben hast du.",
+  "info": "Steine zerlegen mit Ball und Schläger. Spreng ganze Reihen, fang Laser, Feuerball und Extrabälle und schaff alle Level.",
   "cover": "games/arcade/quarry.png",
   "size": [
    500,
    540
-  ],
-  "keys": true
+  ]
  },
  {
   "id": "karten/ride-the-bus",
@@ -1293,6 +1254,14 @@
   "path": "games/abenteuer/riffretter.html",
   "info": "Tauch durchs Riff, räum es auf und nutz dein Sonar, bevor der Akku leer ist.",
   "cover": "games/abenteuer/riffretter.png"
+ },
+ {
+  "id": "arcade/rocket-drift",
+  "title": "Rocket Drift",
+  "category": "Arcade",
+  "path": "games/arcade/rocket-drift.html",
+  "info": "Drift deine Rakete gegen die Zeit durch die Tore. Je schräger du fliegst, desto mehr Punkte.",
+  "cover": "games/arcade/rocket-drift.png"
  },
  {
   "id": "rennen/rodelstern",
@@ -1415,15 +1384,11 @@
  },
  {
   "id": "arcade/shiny-diamond",
-  "title": "SHINY DIAMOND",
+  "title": "Shiny Diamond",
   "category": "Arcade",
   "path": "games/arcade/shiny-diamond.html",
-  "info": "Dreh mit einem Tipp die Schwerkraft um und halte gedrückt, um zu schweben.",
-  "cover": "games/arcade/shiny-diamond.png",
-  "size": [
-   440,
-   600
-  ]
+  "info": "Dreh mit einem Tipp die Schwerkraft um und flieg durch die Lücken. Fünf Splitter in Folge machen dich kurz unverwundbar.",
+  "cover": "games/arcade/shiny-diamond.png"
  },
  {
   "id": "rennen/shopping-drifters",
@@ -1435,15 +1400,11 @@
  },
  {
   "id": "puzzle/signal",
-  "title": "SIGNAL",
+  "title": "Signal",
   "category": "Puzzle",
   "path": "games/puzzle/signal.html",
-  "info": "Du sitzt an Station 7 und empfängst Morsezeichen. Entziffere das Wort, bevor die Zeit abläuft.",
-  "cover": "games/puzzle/signal.png",
-  "size": [
-   500,
-   600
-  ]
+  "info": "Lern morsen! Schiffe im Nebel blinken dir Buchstaben, du lotst sie am Felsen vorbei.",
+  "cover": "games/puzzle/signal.png"
  },
  {
   "id": "zu-viert/skizzo",
@@ -1649,33 +1610,27 @@
  },
  {
   "id": "geschick/smithy",
-  "title": "SMITHY",
+  "title": "Smithy",
   "category": "Geschick",
   "path": "games/geschick/smithy.html",
-  "info": "Triff mit dem Hammer genau die glühende Zone. Je besser der Schlag, desto länger deine Combo.",
-  "cover": "games/geschick/smithy.png",
-  "size": [
-   580,
-   600
-  ],
-  "keys": true
+  "info": "Schmiede Dolche, Schwerter und Kronen für deine Kundschaft. Triff die glühende Zone genau, dann zahlen sie am meisten.",
+  "cover": "games/geschick/smithy.png"
  },
  {
   "id": "arcade/snake",
   "title": "Snake",
   "category": "Arcade",
   "path": "games/arcade/snake.html",
-  "info": "Der Klassiker: Wisch deine Schlange zum Futter und fahr nicht gegen die Wand.",
+  "info": "Der Klassiker mit Extras: vier Spielarten, vom alten Feld mit Rand über Labyrinthe bis zum Duell gegen eine zweite Schlange.",
   "cover": "games/arcade/snake.png"
  },
  {
   "id": "arcade/sonar",
-  "title": "SONAR",
+  "title": "Sonar",
   "category": "Arcade",
   "path": "games/arcade/sonar.html",
-  "info": "Steuer dein U-Boot blind durch die Tiefe. Nur dein Sonar zeigt dir kurz, wo die Wände sind.",
-  "cover": "games/arcade/sonar.png",
-  "keys": true
+  "info": "Ein U-Boot im Dunkeln. Dein Ping zeigt kurz die Wände, aber er weckt auch die Seemonster. Finde den Ausgang, bevor die Luft ausgeht.",
+  "cover": "games/arcade/sonar.png"
  },
  {
   "id": "simulation/sporenstube",
@@ -1687,28 +1642,19 @@
  },
  {
   "id": "arcade/stack",
-  "title": "STACK",
+  "title": "Stack",
   "category": "Arcade",
   "path": "games/arcade/stack.html",
-  "info": "Leg Block auf Block, so genau du kannst. Wer daneben liegt, hat bald keinen Platz mehr.",
-  "cover": "games/arcade/stack.png",
-  "size": [
-   420,
-   690
-  ]
+  "info": "Leg Block auf Block, von der Stadt bis ins Weltall. Perfekte Treffer in Folge machen den Turm wieder breiter.",
+  "cover": "games/arcade/stack.png"
  },
  {
   "id": "puzzle/static",
-  "title": "STATIC",
+  "title": "Static",
   "category": "Puzzle",
   "path": "games/puzzle/static.html",
-  "info": "Geister wandern durch die Funkfrequenzen. Dreh am Regler und fang in 90 Sekunden so viele wie möglich.",
-  "cover": "games/puzzle/static.png",
-  "size": [
-   620,
-   560
-  ],
-  "keys": true
+  "info": "Fang Geister im Radio: Halt den Zeiger auf ihrem Signal, bis der Ring voll ist, und lass keinen Dämon entwischen.",
+  "cover": "games/puzzle/static.png"
  },
  {
   "id": "zu-dritt/strudelstadt",
@@ -1754,15 +1700,11 @@
  },
  {
   "id": "puzzle/thread",
-  "title": "THREAD",
+  "title": "Thread",
   "category": "Puzzle",
   "path": "games/puzzle/thread.html",
-  "info": "Führ den Faden mit ruhiger Hand durch die Nadeln und lass ihn nicht reißen.",
-  "cover": "games/puzzle/thread.png",
-  "size": [
-   420,
-   560
-  ]
+  "info": "Lenk die Nadel durch die Ösen und näh eine perfekte Naht, ohne an Stecknadeln oder Scheren zu kommen.",
+  "cover": "games/puzzle/thread.png"
  },
  {
   "id": "abenteuer/tiefgrund",
@@ -1785,12 +1727,8 @@
   "title": "TrainSwitch",
   "category": "Puzzle",
   "path": "games/puzzle/trainswitch.html",
-  "info": "Stell die Weichen, damit jeder Zug auf dem richtigen Gleis landet.",
-  "cover": "games/puzzle/trainswitch.png",
-  "size": [
-   600,
-   620
-  ]
+  "info": "Stell die Weichen, damit jeder Zug in den Bahnhof mit seiner Farbe kommt. Es werden immer mehr Züge und Bahnhöfe.",
+  "cover": "games/puzzle/trainswitch.png"
  },
  {
   "id": "action/vice-legacy",
@@ -1811,15 +1749,11 @@
  },
  {
   "id": "puzzle/volt",
-  "title": "VOLT",
+  "title": "Volt",
   "category": "Puzzle",
   "path": "games/puzzle/volt.html",
-  "info": "Dreh die Leitungen, bis der Strom vom Generator zur Glühbirne fließt.",
-  "cover": "games/puzzle/volt.png",
-  "size": [
-   420,
-   560
-  ]
+  "info": "Dreh die Kabel, bis alle Lampen Strom haben. Auf Zeit, in Ruhe oder in der Nachtschicht fast im Dunkeln.",
+  "cover": "games/puzzle/volt.png"
  },
  {
   "id": "geschick/wabenpuck",

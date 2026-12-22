@@ -2,6 +2,7 @@
 //   <script src="../../assets/retro.js" data-px="3"></script>
 // Das Spiel zeichnet wie gewohnt auf sein <canvas>. Gezeigt wird es in groben Pixeln und in den
 // Farben der Seite, Text bleibt lesbar darüber. data-px: Pixelgröße, data-skip: Canvas-Selektor ohne Umbau.
+// data-pad: Tasten auf dem Bildschirm, wenn das Spiel eine Tastatur will (Aufbau siehe unten).
 // data-scene: Kulisse, wo das Spiel leer ist (city, space, wall, grid). data-text="pixel": Text mit verpixeln.
 (() => {
   const me = document.currentScript, PX0 = +me.dataset.px || 3, SKIP = me.dataset.skip || '.kein-retro';
@@ -168,7 +169,48 @@
     s.imageSmoothingQuality = 'high'; s.drawImage(img, 0, 0, n, n); quant(s, n, n);
     return c;
   };
-  const raf = window.requestAnimationFrame.bind(window);
+  // Diese Spiele zählen in Bildern. Auf Schirmen mit 120 oder 144 Hz liefen sie sonst doppelt so schnell: höchstens 60 Bilder pro Sekunde
+  const raf = window.requestAnimationFrame.bind(window), STEP = 1000 / 60;
+  let queue = new Map(), nr = 0, waiting = false, before = 0, due = 0;
+  const tick = t => {
+    due = Math.min(due + t - before, STEP * 1.5); before = t;
+    if (due < STEP - 1.5) return raf(tick);
+    due = Math.max(0, due - STEP); waiting = false;
+    const now = queue; queue = new Map();
+    for (const f of now.values()) try { f(t); } catch (e) { reportError(e); }
+  };
+  window.requestAnimationFrame = f => { queue.set(++nr, f); if (!waiting) { waiting = true; raf(tick); } return nr; };
+  window.cancelAnimationFrame = i => queue.delete(i);
+
+  // Tasten auf dem Bildschirm für Spiele, die eine Tastatur wollen: data-pad="ArrowLeft ArrowRight | Space=Sprung"
+  // Vor dem Strich links, danach rechts. Ohne Text gibt es bei Pfeiltasten einen Pfeil. Nur auf Geräten ohne Maus.
+  if (me.dataset.pad && matchMedia('(pointer:coarse)').matches) addEventListener('DOMContentLoaded', () => {
+    const css = document.createElement('style'), pad = document.createElement('div');
+    css.textContent = `.pad{position:fixed;inset:auto 0 0;z-index:40;display:flex;justify-content:space-between;align-items:flex-end;padding:10px max(12px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));pointer-events:none}
+.pad>div{display:grid;grid-auto-flow:column;gap:10px;align-items:end}.pad>.kreuz{grid-template:"a o b" "l u r"/62px 62px 62px;gap:6px}
+.pad button{pointer-events:auto;min-width:66px;height:62px;padding:0 12px;border:0;font:700 17px Pixel,sans-serif;color:#f3e9d2;background:rgba(34,45,85,.88);box-shadow:inset 0 4px #4f63a3,inset 0 -4px #161d3a,0 0 0 4px #05070f;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.pad .kreuz button{min-width:0;width:62px;padding:0}.pad button.an{background:#e8b84e;color:#2a1c08;box-shadow:inset 0 -4px #b7842f,0 0 0 4px #05070f}.pad svg{width:26px;height:26px;display:block;margin:auto;fill:currentColor}
+@media(orientation:portrait){html body{justify-content:flex-start!important;padding-top:8px!important}}`;
+    pad.className = 'pad';
+    const TURN = { ArrowUp: 0, ArrowRight: 90, ArrowDown: 180, ArrowLeft: 270 }, AREA = { ArrowUp: 'o', ArrowRight: 'r', ArrowDown: 'u', ArrowLeft: 'l' };
+    for (const part of me.dataset.pad.split('|')) {
+      const box = document.createElement('div'), list = part.trim().split(/\s+/).filter(Boolean);
+      if (list.length > 2 && list.every(k => k in TURN)) box.className = 'kreuz';
+      for (const one of list) {
+        const [code, label] = one.split('='), b = document.createElement('button'), key = code === 'Space' ? ' ' : code.replace(/^Key/, '').replace(/^[A-Z]$/, c => c.toLowerCase());
+        if (label) b.textContent = label.replace(/_/g, ' '); else b.innerHTML = `<svg viewBox="0 0 8 8" style="rotate:${TURN[code]}deg"><path d="M3 0h2v1h1v1h1v1h1v1H5v4H3V4H0V3h1V2h1V1h1z"/></svg>`;
+        b.ariaLabel = label ?? code; b.tabIndex = -1; if (box.className) b.style.gridArea = AREA[code];
+        const send = type => { const e = new KeyboardEvent(type, { key, code, bubbles: true, cancelable: true }), n = { ArrowLeft: 37, ArrowUp: 38, ArrowRight: 39, ArrowDown: 40, Space: 32 }[code] ?? key.toUpperCase().charCodeAt(0); for (const p of ['keyCode', 'which']) Object.defineProperty(e, p, { get: () => n }); document.body.dispatchEvent(e); };
+        const up = () => { if (b.className) { b.className = ''; send('keyup'); } };
+        b.onpointerdown = e => { e.preventDefault(); b.setPointerCapture(e.pointerId); if (!b.className) { b.className = 'an'; send('keydown'); } };
+        b.onpointerup = b.onpointercancel = b.onlostpointercapture = up; b.oncontextmenu = e => e.preventDefault();
+        box.append(b);
+      }
+      pad.append(box);
+    }
+    document.head.append(css); document.body.append(pad);
+  });
+
   raf(function loop() { raf(loop); for (const i of all) if (i.dirty) i.show(); });
   // Schrift kommt nach dem ersten Bild: einmal neu zeigen
   document.fonts?.load('16px Pixel');

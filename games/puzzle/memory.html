@@ -1,23 +1,201 @@
 <!DOCTYPE html>
-<html lang="de"><head>
-<script src="../../assets/icons.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<script src="../../assets/icons.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Memory</title>
 <style>
-html,body{height:100%;margin:0;background:#0b1020;color:#f3e9d2;font:700 20px monospace}
-body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
-#b{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;width:min(92vw,calc(100vh - 150px),460px)}
-button{font:inherit;border:0;color:#10131f;cursor:pointer}
-#b button{aspect-ratio:1;font-size:min(10vw,44px);background:#34437a;box-shadow:inset 0 -6px #222d55;padding:0}
-#b button.on{background:#f3e9d2;box-shadow:inset 0 -6px #cbbf9f}#b button.ok{background:#6fe8d5;box-shadow:inset 0 -6px #3aa896}
-#n{background:#e8b84e;padding:12px 20px}
-</style></head><body><div id="s"></div><div id="b"></div><button id="n">Neue Runde</button>
+@font-face{font-family:Pixel;src:url(../../assets/fonts/pixelify.woff2) format("woff2");font-weight:400 700;unicode-range:U+20-2F,U+3A-17F}
+@font-face{font-family:Figtree;src:url(../../assets/fonts/figtree.woff2) format("woff2");font-weight:300 900}
+:root{--gold:#e8b84e;--teal:#6fe8d5;--cream:#f3e9d2;--ink:#05070f;--panel:#161d37;--mute:#a3aecb;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+body{height:100dvh;overflow:hidden;display:flex;flex-direction:column;background:#0b1020;color:var(--cream);font:500 15px/1.4 Figtree,system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+button{font:600 18px/1 Pixel,Figtree,sans-serif;color:var(--cream);border:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+header{display:flex;align-items:center;gap:20px;padding:8px 14px;background:var(--panel);border-bottom:4px solid var(--ink)}
+header small{display:block;font-size:12px;line-height:1;color:var(--mute);margin-bottom:3px}
+header b{font:700 21px/1 Pixel,Figtree,sans-serif;font-variant-numeric:tabular-nums}
+header div{padding:4px 0;border-bottom:3px solid transparent}
+header .dran{border-color:var(--teal)}
+header button{width:44px;height:44px;padding:0;background:#24305a;box-shadow:inset 0 -4px #151d3b}
+header button:first-of-type{margin-left:auto}
+header button[aria-pressed=false]{opacity:.45}
+main{flex:1;min-height:0;position:relative;padding:14px}
+#feld{position:absolute;inset:14px}
+.karte{--w:80px;position:absolute;left:0;top:0;width:var(--w);height:var(--w);padding:0;background:none;perspective:600px;transition:translate .5s cubic-bezier(.4,0,.2,1)}
+.karte:nth-child(n){z-index:1}
+.karte.fliegt{z-index:3}
+.karte>span{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .32s cubic-bezier(.3,.7,.3,1)}
+.karte.auf>span{transform:rotateY(180deg)}
+.karte i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 0 0 3px var(--ink)}
+.karte i:first-child{background:repeating-conic-gradient(#34437a 0 25%,#2b3768 0 50%) 0 0/16px 16px;border:4px solid #4f63a3;color:#7d92cc;font:700 calc(var(--w)*.42)/1 Pixel,sans-serif}
+.karte i:last-child{transform:rotateY(180deg);background:var(--cream);box-shadow:inset 0 -6px #cbbf9f,0 0 0 3px var(--ink);font-size:calc(var(--w)*.62);line-height:1}
+.karte:hover:not(.auf) i:first-child{border-color:var(--teal)}
+.karte.weg i:last-child{background:#bff5ea;box-shadow:inset 0 -6px #3aa896,0 0 0 3px var(--ink)}
+.karte.weg.p2 i:last-child{background:#f7d98a;box-shadow:inset 0 -6px #b7842f,0 0 0 3px var(--ink)}
+.karte.weg{animation:hopp .45s}
+.karte.falsch{animation:nein .3s}
+@keyframes hopp{40%{scale:1.14}}
+@keyframes nein{25%{rotate:-4deg}75%{rotate:4deg}}
+#spruch{position:absolute;left:50%;top:42%;translate:-50% -50%;z-index:5;padding:10px 18px;font:700 24px/1.1 Pixel,sans-serif;white-space:nowrap;color:var(--ink);background:var(--gold);box-shadow:0 0 0 4px var(--ink);pointer-events:none;opacity:0}
+#spruch.da{animation:da 1.1s}
+@keyframes da{0%{opacity:0;scale:.6}15%,75%{opacity:1;scale:1}100%{opacity:0;translate:-50% -90%}}
+#menu{position:fixed;inset:0;z-index:9;overflow:auto;display:grid;place-items:center;padding:16px;background:rgba(11,16,32,.92)}
+#menu>div{width:min(460px,100%);text-align:center}
+h1{font:700 clamp(38px,12vmin,64px)/1 Pixel,sans-serif;color:var(--teal);text-shadow:4px 4px 0 var(--ink)}
+#text{margin:10px 0 14px;font-size:16px}
+#text b{font-size:20px;color:var(--gold)}
+#sterne{display:flex;justify-content:center;gap:6px;height:56px;margin-top:10px;font-size:48px;line-height:56px}
+#sterne span{filter:grayscale(1) brightness(.45)}
+#sterne .an{filter:none}
+h2{margin:12px 0 7px;font:600 14px/1 Figtree,sans-serif;color:var(--mute);text-align:left}
+.wahl{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:9px}
+.wahl button{min-height:46px;padding:7px 4px;font:700 15px/1.15 Figtree,sans-serif;background:#24305a;box-shadow:inset 0 -4px #151d3b,0 0 0 3px var(--ink)}
+.wahl [aria-pressed=true]{background:var(--teal);color:var(--ink);box-shadow:inset 0 -4px #3aa896,0 0 0 3px var(--ink)}
+#los{margin:20px 0 4px;padding:17px 34px;font-size:22px;color:#2a1c08;background:var(--gold);box-shadow:inset 0 4px #f7d98a,inset 0 -4px #b7842f,0 0 0 4px var(--ink)}
+#los:active,.wahl button:active{transform:translateY(3px)}
+@media (max-height:560px) and (orientation:landscape){header{padding:3px 14px}main{padding:8px}#feld{inset:8px}#menu>div{width:min(720px,100%)}h1{font-size:34px}h2{margin:8px 0 5px}.wahl button{min-height:40px}#los{margin-top:12px;padding:13px 30px}#sterne{height:40px;font-size:34px;line-height:40px;margin-top:4px}}
+@media (prefers-reduced-motion:reduce){.karte,.karte>span{transition-duration:.01s}}
+</style>
+</head>
+<body>
+<header>
+  <div id="k1"><small id="n1">Züge</small><b id="w1">0</b></div>
+  <div id="k2"><small id="n2">Zeit</small><b id="w2">0:00</b></div>
+  <div id="k3"><small>Übrig</small><b id="w3">0</b></div>
+  <button id="ton" aria-label="Ton"></button>
+  <button id="menuauf" aria-label="Menü">☰</button>
+</header>
+<main><div id="feld"></div><div id="spruch"></div></main>
+<div id="menu"><div>
+  <h1 id="titel">Memory</h1>
+  <div id="sterne" hidden><span></span><span></span><span></span></div>
+  <p id="text">Finde alle Paare.</p>
+  <h2>Wer spielt?</h2><div class="wahl" id="wer"></div>
+  <div id="botbox"><h2>Wie gut merkt sich der Bot die Karten?</h2><div class="wahl" id="bot"></div></div>
+  <h2>Karten</h2><div class="wahl" id="groesse"></div>
+  <h2>Motive</h2><div class="wahl" id="motiv"></div>
+  <h2>Wirbel: Nach jedem dritten Fehlversuch tauschen zwei Karten den Platz</h2><div class="wahl" id="wirbel"></div>
+  <button id="los">Spielen</button>
+</div></div>
 <script>
-let open,moves,left,run=0;
-function start(){run++;open=[];moves=0;left=8;b.replaceChildren();const k=[...'★☾♫'].flatMap(x=>[x,x]);
-for(let i=15;i>0;i--){const j=Math.random()*(i+1)|0;[k[i],k[j]]=[k[j],k[i]]}
-k.forEach((x,i)=>{const e=document.createElement('button');e.ariaLabel='Karte '+(i+1);e.onclick=()=>flip(e,x);b.append(e)});say()}
-function say(){s.textContent=left?`Züge ${moves}`:`Geschafft in ${moves} Zügen`}
-function flip(e,x){if(open.length>1||e.className)return;e.className='on';e.textContent=x;e.ariaLabel=x;open.push(e);if(open.length<2)return;moves++;const[p,q]=open,r=run;
-if(p.textContent==q.textContent){p.className=q.className='ok';open=[];left--}else setTimeout(()=>{if(r!=run)return;for(const c of[p,q]){c.className='';c.textContent='';c.ariaLabel='Karte'}open=[]},750);say()}
-n.onclick=start;start();
-</script></body></html>
+const $ = id => document.getElementById(id);
+const MOTIVE = {
+  tiere: ['', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', ''],
+  essen: ['', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', ''],
+  abenteuer: ['', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', ''],
+};
+const WAHL = {
+  wer: { solo: 'Alleine', bot: 'Gegen den Bot', zwei: 'Zu zweit' }, bot: { leicht: 'Vergesslich', mittel: 'Ganz gut', schwer: 'Sehr gut' },
+  groesse: { 12: '12', 16: '16', 20: '20', 30: '30', 36: '36' }, motiv: { tiere: 'Tiere', essen: 'Essen', abenteuer: 'Abenteuer' }, wirbel: { aus: 'Aus', an: 'An' },
+};
+const lies = (k, v) => { try { return localStorage.getItem('memory.' + k) ?? v; } catch { return v; } }, merk = (k, v) => { try { localStorage.setItem('memory.' + k, v); } catch { /* privat */ } };
+const start = { wer: 'solo', bot: 'mittel', groesse: '16', motiv: 'tiere', wirbel: 'aus' }, set = {};
+for (const k in WAHL) { const v = lies(k); set[k] = v in WAHL[k] ? v : start[k]; }
+let ton = lies('ton', '1') === '1', karten = [], offen = [], zuege, fehler, serie, sek, dran, punkte, laeuft = false, sperre = true, runde = 0, wissen, taktZahl = 0;
+
+let AC;
+function piep(f, spaet = 0, dauer = .12, art = 'triangle', laut = .1, zu = 0) {
+  if (!ton) return;
+  try {
+    AC ??= new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume();
+    const o = AC.createOscillator(), v = AC.createGain(), t = AC.currentTime + spaet; o.type = art; o.frequency.setValueAtTime(f, t); if (zu) o.frequency.exponentialRampToValueAtTime(zu, t + dauer);
+    v.gain.setValueAtTime(laut, t); v.gain.exponentialRampToValueAtTime(.0001, t + dauer); o.connect(v).connect(AC.destination); o.start(t); o.stop(t + dauer);
+  } catch { /* kein Ton */ }
+}
+const mische = l => { for (let i = l.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [l[i], l[j]] = [l[j], l[i]]; } return l; };
+const warte = ms => new Promise(r => setTimeout(r, ms));
+const uhr = s => `${s / 60 | 0}:${String(s % 60).padStart(2, '0')}`;
+const schluessel = () => `best.${set.groesse}.${set.wirbel}`;
+function sage(t) { $('spruch').textContent = t; $('spruch').classList.remove('da'); void $('spruch').offsetWidth; $('spruch').classList.add('da'); }
+
+// Spalten so wählen, dass die Karten möglichst groß werden
+function lege() {
+  const r = $('feld').getBoundingClientRect(), n = karten.length; if (!n) return; let best = [0];
+  for (let s = 2; s <= n; s++) { const z = Math.ceil(n / s); if (z * s !== n) continue; const w = Math.min((r.width - (s - 1) * 10) / s, (r.height - (z - 1) * 10) / z, 150); if (w > best[0]) best = [w, s, z]; }
+  const [w, s, z] = best, x0 = (r.width - s * w - (s - 1) * 10) / 2, y0 = (r.height - z * w - (z - 1) * 10) / 2;
+  for (const k of karten) { k.el.style.setProperty('--w', w + 'px'); k.el.style.translate = `${x0 + k.platz % s * (w + 10)}px ${y0 + (k.platz / s | 0) * (w + 10)}px`; }
+}
+function kopf() {
+  const solo = set.wer === 'solo', rest = karten.filter(k => !k.weg).length / 2;
+  $('n1').textContent = solo ? 'Züge' : set.wer === 'bot' ? 'Du' : 'Spieler 1'; $('n2').textContent = solo ? 'Zeit' : set.wer === 'bot' ? 'Bot' : 'Spieler 2';
+  $('w1').textContent = solo ? zuege : punkte[0]; $('w2').textContent = solo ? uhr(sek) : punkte[1]; $('w3').textContent = rest;
+  $('k1').className = !solo && dran === 0 ? 'dran' : ''; $('k2').className = !solo && dran === 1 ? 'dran' : '';
+}
+function neu() {
+  runde++; offen = []; zuege = 0; fehler = 0; serie = 0; sek = 0; dran = 0; punkte = [0, 0]; wissen = new Map(); laeuft = false; sperre = true;
+  const zeichen = mische([...MOTIVE[set.motiv]]).slice(0, set.groesse / 2);
+  karten = mische(zeichen.flatMap(z => [z, z])).map((z, i) => {
+    const el = document.createElement('button'); el.className = 'karte'; el.innerHTML = '<span><i>?</i><i></i></span>'; el.ariaLabel = `Karte ${i + 1}`;
+    const k = { el, z, platz: i }; el.onclick = () => { if (!sperre && !(set.wer === 'bot' && dran === 1)) dreh(k); }; return k;
+  });
+  $('feld').replaceChildren(...karten.map(k => k.el)); lege(); kopf();
+}
+async function austeilen() {
+  const r = runde, b = $('feld').getBoundingClientRect(), ziel = karten.map(k => k.el.style.translate);
+  for (const k of karten) { k.el.style.transition = 'none'; k.el.style.translate = `${b.width / 2 - 40}px ${b.height + 80}px`; }
+  void $('feld').offsetWidth;
+  for (const [i, k] of karten.entries()) { k.el.style.transition = ''; k.el.style.translate = ziel[i]; if (i % 2) piep(300 + i * 8, 0, .04, 'square', .025); await warte(700 / karten.length); if (r !== runde) return; }
+  await warte(450); if (r !== runde) return; sperre = false; laeuft = true;
+}
+function dreh(k) {
+  if (offen.length > 1 || k.weg || offen.includes(k)) return;
+  k.el.querySelector('i:last-child').textContent = k.z; k.el.classList.add('auf'); k.el.ariaLabel = `Karte ${k.platz + 1}: ${k.z}`; offen.push(k); piep(offen.length === 1 ? 440 : 554, 0, .09);
+  const mut = { leicht: .35, mittel: .65, schwer: .93 }[set.bot]; if (Math.random() < mut) wissen.set(k, k.z);
+  if (offen.length === 2) pruefe();
+}
+async function pruefe() {
+  const r = runde, [a, b] = offen; sperre = true; zuege++; kopf(); await warte(420); if (r !== runde) return;
+  if (a.z === b.z) {
+    serie++; for (const k of offen) { k.weg = true; wissen.delete(k); k.el.classList.add('weg'); if (dran === 1) k.el.classList.add('p2'); } punkte[dran]++;
+    [523, 659, 784].forEach((f, i) => piep(f * (1 + serie * .06), i * .07)); if (serie > 1) sage(`${serie} in Folge!`);
+    offen = []; kopf(); if (karten.every(k => k.weg)) { laeuft = false; await warte(900); if (r === runde) ende(); return; }
+    sperre = false;
+  } else {
+    serie = 0; fehler++; for (const k of offen) k.el.classList.add('falsch'); piep(220, 0, .18, 'sawtooth', .05, 130); await warte(620); if (r !== runde) return;
+    for (const k of offen) { k.el.classList.remove('auf', 'falsch'); k.el.ariaLabel = `Karte ${k.platz + 1}`; const v = k.el.querySelector('i:last-child'); setTimeout(() => { if (!k.el.classList.contains('auf')) v.textContent = ''; }, 330); }
+    offen = []; if (set.wer !== 'solo') dran = 1 - dran; kopf();
+    if (set.wirbel === 'an' && fehler % 3 === 0) { await wirbel(); if (r !== runde) return; }
+    sperre = false;
+  }
+  if (set.wer === 'bot' && dran === 1) botZug(r);
+}
+async function wirbel() {
+  const l = mische(karten.filter(k => !k.weg)); if (l.length < 3) return; const [a, b] = l; sage('Wirbel!'); piep(300, 0, .4, 'sine', .1, 900);
+  [a.platz, b.platz] = [b.platz, a.platz]; for (const k of [a, b]) k.el.classList.add('fliegt'); if (Math.random() < .5) { wissen.delete(a); wissen.delete(b); } lege(); await warte(650); for (const k of [a, b]) k.el.classList.remove('fliegt');
+}
+async function botZug(r) {
+  sperre = true; await warte(650); if (r !== runde) return;
+  const da = karten.filter(k => !k.weg), kennt = da.filter(k => wissen.has(k)); let a, b;
+  for (const k of kennt) { const p = kennt.find(q => q !== k && q.z === k.z); if (p) { a = k; b = p; break; } }
+  a ??= mische(da.filter(k => !wissen.has(k)))[0] ?? mische([...da])[0];
+  dreh(a); await warte(800); if (r !== runde) return;
+  b ??= da.find(k => k !== a && k.z === a.z && wissen.has(k)) ?? mische(da.filter(k => k !== a && !wissen.has(k)))[0] ?? mische(da.filter(k => k !== a))[0];
+  dreh(b);
+}
+function ende() {
+  const paare = karten.length / 2; let titel = 'Geschafft!', text, sterne = -1; [523, 659, 784, 1047, 1319].forEach((f, i) => piep(f, i * .1, .25));
+  if (set.wer === 'solo') {
+    const alt = +lies(schluessel(), 0); sterne = zuege <= paare * 1.5 + 1 ? 3 : zuege <= paare * 2.2 + 1 ? 2 : 1; if (!alt || zuege < alt) merk(schluessel(), zuege);
+    text = `<b>${zuege}</b> Züge in <b>${uhr(sek)}</b><br>${!alt || zuege < alt ? 'Das ist dein neuer Rekord!' : `Dein Rekord: ${alt} Züge`}`;
+  } else {
+    const [p, q] = punkte; titel = p === q ? 'Unentschieden' : set.wer === 'bot' ? p > q ? 'Du gewinnst!' : 'Der Bot gewinnt' : `Spieler ${p > q ? 1 : 2} gewinnt!`; text = `<b>${p}</b> zu <b>${q}</b> Paare`;
+  }
+  menue(titel, text, 'Nochmal', sterne);
+}
+function menue(titel, text, knopf, sterne = -1) { sperre = true; laeuft = false; $('titel').textContent = titel; $('text').innerHTML = text; $('los').textContent = knopf; $('sterne').hidden = sterne < 0; [...$('sterne').children].forEach((s, i) => { s.className = i < sterne ? 'an' : ''; }); $('menu').hidden = false; $('menu').scrollTop = 0; $('los').focus({ preventScroll: true }); }
+function knoepfe() {
+  for (const k in WAHL) $(k).replaceChildren(...Object.keys(WAHL[k]).sort((a, b) => k === 'groesse' ? a - b : 0).map(v => { const b = document.createElement('button'); b.textContent = WAHL[k][v]; b.ariaPressed = set[k] === v; b.onclick = () => { set[k] = v; merk(k, v); knoepfe(); neu(); piep(520, 0, .05); }; return b; }));
+  $('botbox').hidden = set.wer !== 'bot';
+}
+$('los').onclick = () => { $('menu').hidden = true; neu(); austeilen(); };
+$('menuauf').onclick = () => { runde++; menue('Memory', 'Finde alle Paare.', 'Neue Runde'); };
+$('ton').onclick = () => { ton = !ton; merk('ton', ton ? '1' : '0'); $('ton').ariaPressed = ton; piep(600); }; $('ton').ariaPressed = ton;
+setInterval(() => { if (laeuft && !document.hidden) { sek++; if (set.wer === 'solo') kopf(); } }, 1000);
+new ResizeObserver(lege).observe($('feld'));
+knoepfe(); neu();
+</script>
+</body>
+</html>

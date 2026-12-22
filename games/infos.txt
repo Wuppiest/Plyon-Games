@@ -6,24 +6,24 @@ tiefgrund: Grab dich mit deinem Bohrer bis zum Herz der Tiefe. Tank und Panzer i
 wolkenwerft: Bau dein eigenes Luftschiff und erobere den Himmel. Flieg durch Ringe, liefere Pakete aus und rüste in der Werft auf.
 dummy-massaker: Sie waren nur Testpuppen, dann haben sie die Augen aufgemacht. Halle 3 gehört dir und deinen Waffen. Ab 16.
 vice-legacy: Erlebe die Geschichte von Kai und Elena auf Solara Island, einer offenen Insel mit Autos, Flugzeugen und Fahndungssternen.
-apple-worm: Der Klassiker mit dem hungrigen Wurm. Friss Äpfel, werde länger und beiß dir nicht in den Schwanz.
-ball-catcher: Fang die bunten Bälle und weich den Bomben aus. Du hast drei Leben.
-bubble-pop: Lass so viele Blasen platzen, wie du kannst, und knack deinen Highscore.
+apple-worm: Kriech frei durch den Garten, friss Äpfel und werde der längste Wurm. Fährt dir einer in die Seite, gehören seine Äpfel dir.
+ball-catcher: Jahrmarkt bei Nacht: Fang die Bälle mit dem Korb, lass die Bomben fallen und nutz den Ballregen.
+bubble-pop: Lass Blasen platzen, bevor sie oben ankommen. Bomben räumen alles ab, aber tipp bloß nicht auf die Quallen.
 erlkoenig: „Wer reitet so spät durch Nacht und Wind?“ Spring und duck dich durch den dunklen Wald und bring das Kind sicher heim.
 funkenbrecher: Schieß dich durch fünf Welten voller Störroboter. Bleib in Bewegung, sammle Verstärkungen und besieg die Bosse.
 kernschutz: Verteidige den Kern gegen Wellen von Drohnen. Er schießt von selbst, du zielst.
 kernschutz-2: Der Kern hält 100 Treffer aus. Ziel gut, rüste auf und schau, wie weit du kommst.
 midnight-line-1: Der Auftakt zu Midnight Line: Du bist nachts in einer U-Bahn unterwegs, in der etwas nicht stimmt.
 midnight-line-2: Die Fahrt geht weiter. Nachts an verfluchten Stationen ist nichts mehr normal.
-mirror: Ein Knopf, zwei Seiten: Teleportier dich an die gespiegelte Stelle, bevor dich etwas trifft.
-orbit: Steuere die Erde und weich den Kometen aus. Mit der Zeitlupe kommst du durch enge Lücken.
+mirror: Ein Knopf, zwei Seiten: Spring auf die andere Bahn, bevor dich eine Mauer trifft. Wer erst im letzten Moment springt, bekommt mehr.
+orbit: Zieh die Erde um die Sonne, sammel Sternenstaub und weich Kometen aus. Die Zeitlupe hilft dir durch enge Lücken.
 quakflut: Hüpf, schnapp und schwimm! Als Frosch fängst du Fliegen, bevor die Sonne untergeht und die Flut kommt.
-quarry: Steine zerlegen mit Ball und Schläger, Level für Level. Drei Leben hast du.
-rocket-drift: Schub, Trägheit, überleben. Lenk deine Rakete durch die Tore, ohne die Kontrolle zu verlieren.
-shiny-diamond: Dreh mit einem Tipp die Schwerkraft um und halte gedrückt, um zu schweben.
-snake: Der Klassiker: Wisch deine Schlange zum Futter und fahr nicht gegen die Wand.
-sonar: Steuer dein U-Boot blind durch die Tiefe. Nur dein Sonar zeigt dir kurz, wo die Wände sind.
-stack: Leg Block auf Block, so genau du kannst. Wer daneben liegt, hat bald keinen Platz mehr.
+quarry: Steine zerlegen mit Ball und Schläger. Spreng ganze Reihen, fang Laser, Feuerball und Extrabälle und schaff alle Level.
+rocket-drift: Drift deine Rakete gegen die Zeit durch die Tore. Je schräger du fliegst, desto mehr Punkte.
+shiny-diamond: Dreh mit einem Tipp die Schwerkraft um und flieg durch die Lücken. Fünf Splitter in Folge machen dich kurz unverwundbar.
+snake: Der Klassiker mit Extras: vier Spielarten, vom alten Feld mit Rand über Labyrinthe bis zum Duell gegen eine zweite Schlange.
+sonar: Ein U-Boot im Dunkeln. Dein Ping zeigt kurz die Wände, aber er weckt auch die Seemonster. Finde den Ausgang, bevor die Luft ausgeht.
+stack: Leg Block auf Block, von der Stadt bis ins Weltall. Perfekte Treffer in Folge machen den Turm wieder breiter.
 sturmsegler: Segle durch Wolkenwelten, sammle Kristalle und weich Möwen, Felsen und Gewittern aus. Am Ende wartet der Sturm.
 void: Kurv mit deinem Schiff durchs Nichts und schieß dich frei, bevor dich der Void verschluckt.
 ambossgrund: Zwei Schmieden teilen sich eine Mine. Leg die Gänge so, dass die Erzträger bei dir ankommen und nicht beim Gegner.
@@ -52,7 +52,7 @@ manegenwurf: Der Zirkus hat zu, aber die Glocken hängen noch. Wirf Bälle über
 murmelwerk: Roll, spring und sammle dich mit deiner Murmel durch fünf Welten.
 ofenmaus: Du bist die Maus in der Backstube. Hol Teig, back ihn fertig und bedien die Kunden, bevor die drei Minuten um sind.
 plaetzchenwirbel: Ausstechen, backen, verzieren: Mach bis Feierabend so viele Plätzchen fertig, wie du kannst.
-smithy: Triff mit dem Hammer genau die glühende Zone. Je besser der Schlag, desto länger deine Combo.
+smithy: Schmiede Dolche, Schwerter und Kronen für deine Kundschaft. Triff die glühende Zone genau, dann zahlen sie am meisten.
 wabenpuck: Schnipp den Honig-Puck über die Waben und lass ihn langsam im Honigtopf landen.
 blutbasar: Auf dem Monstermarkt geht ein Mörder um. Such Spuren, befrag die Händler und klag den Richtigen an.
 flimmerflure: Gelbe Flure ohne Ende, und etwas ist mit dir hier drin. Sammle die Lichtsplitter und versteck dich im Dunkeln.
@@ -60,17 +60,17 @@ hollow-toll: Angekettet vor einer Spielmaschine, während die Decke sinkt. Zieh 
 nachtlandung: Nachtschicht auf einem einsamen Flugplatz im Wald. Prüf die Papiere, denn nicht jeder Gast ist, wer er sagt.
 tiefschicht: Film in den U-Bahn-Schächten das Unheimliche und komm lebend wieder raus. Jedes Wesen hat seine eigenen Regeln.
 ride-the-bus: Das Kartenspiel in vier Runden. Setz dein Spielgeld, rate die nächste Karte und steig rechtzeitig aus.
-cipher: Die Wörter stehen verschlüsselt da. Finde unter vier Antworten die richtige, bevor es schwerer wird.
-echo: Schau dir die Reihenfolge an und wiederhol sie. Jede Runde wird sie länger.
-fold: Schiebepuzzle: Bring die Kacheln über das leere Feld in die richtige Reihenfolge.
-memory: Deck Karten auf und finde alle Paare in so wenigen Zügen wie möglich.
+cipher: Knack Geheimschriften gegen die Zeit: rückwärts, verschoben, durcheinander. Alle fünf Wörter kommt eine neue dazu.
+echo: Merk dir, in welcher Reihenfolge die Kristalle leuchten. Auch rückwärts oder als Karussell, bei dem sie wandern.
+fold: Schiebepuzzle mit den Bildern der anderen Spiele, von 3 mal 3 bis 5 mal 5.
+memory: Finde alle Paare. Alleine, gegen den Bot oder zu zweit an einem Gerät, und mit Wirbel tauschen die Karten heimlich den Platz.
 nature-puzzle: Tausch die Puzzleteile, bis das Tierbild wieder stimmt.
 schrottgarten: Robo Rosti macht aus dem Schrottplatz einen Garten. Schieb jedes Schrottteil auf ein Beet.
-signal: Du sitzt an Station 7 und empfängst Morsezeichen. Entziffere das Wort, bevor die Zeit abläuft.
-static: Geister wandern durch die Funkfrequenzen. Dreh am Regler und fang in 90 Sekunden so viele wie möglich.
-thread: Führ den Faden mit ruhiger Hand durch die Nadeln und lass ihn nicht reißen.
-trainswitch: Stell die Weichen, damit jeder Zug auf dem richtigen Gleis landet.
-volt: Dreh die Leitungen, bis der Strom vom Generator zur Glühbirne fließt.
+signal: Lern morsen! Schiffe im Nebel blinken dir Buchstaben, du lotst sie am Felsen vorbei.
+static: Fang Geister im Radio: Halt den Zeiger auf ihrem Signal, bis der Ring voll ist, und lass keinen Dämon entwischen.
+thread: Lenk die Nadel durch die Ösen und näh eine perfekte Naht, ohne an Stecknadeln oder Scheren zu kommen.
+trainswitch: Stell die Weichen, damit jeder Zug in den Bahnhof mit seiner Farbe kommt. Es werden immer mehr Züge und Bahnhöfe.
+volt: Dreh die Kabel, bis alle Lampen Strom haben. Auf Zeit, in Ruhe oder in der Nachtschicht fast im Dunkeln.
 wichtelglas: Kipp die Schneekugel, damit Pim zu den Geschenken rutscht. Sechs Gläser, vier Minuten.
 wortballon: Rate das Wort und halte deinen Ballon in der Luft. Jeder falsche Buchstabe lässt ihn sinken.
 zimmerpirsch: Nachts im Kinderzimmer schleicht Chamäleon Tupf an Aufzieh-Wächtern vorbei. Nimm die Farbe des Teppichs an.
