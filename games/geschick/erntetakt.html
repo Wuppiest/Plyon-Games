@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head>
+<script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Erntetakt</title>
@@ -1138,8 +1139,8 @@ const SCHIRME = {
   start: () => {
     const weiter = S.gespielt > 0;
     return `<div class="panel titel"><div class="schild"><h1>Erntetakt</h1><p>Fang die Ernte im Takt!</p></div>
-      ${weiter ? knopf('weiter', '▶ Weiterspielen', 'gross') : ''}
-      ${knopf('zu', weiter ? 'Lieder wählen' : '▶ Spielen', weiter ? '' : 'gross', 'feste')}
+      ${weiter ? knopf('weiter', ' Weiterspielen', 'gross') : ''}
+      ${knopf('zu', weiter ? 'Lieder wählen' : ' Spielen', weiter ? '' : 'gross', 'feste')}
       <div class="reihe">${knopf('zu', 'So geht\'s', '', 'hilfe')}${knopf('zu', 'Hofladen', '', 'laden')}</div>
       <div class="reihe">${knopf('zu', 'Pims Hüte', '', 'huete')}${knopf('zu', 'Rezeptbuch', '', 'rezepte')}</div>
       ${einstellKnoepfe()}${leiste()}</div>`;
@@ -1196,7 +1197,7 @@ const SCHIRME = {
       return `<div class="rezept ${n ? '' : 'neu'}"><span class="rb">${bild}</span><span class="wl"><b>${n ? r.name : '???'}</b><small>${r.text || '3× ' + FRUCHT[r.need]} · ${r.p} Punkte</small></span><span class="anz">${n}×</span></div>`; }).join('');
     return `<div class="panel breit"><h2>Rezeptbuch</h2><p class="welttext">Jedes volle Körbchen wird zu einem Gericht.</p><div class="liste">${z}</div>${zurueck()}</div>`;
   },
-  pause: () => `<div class="panel"><h2>Pause</h2>${knopf('fortsetzen', '▶ Weiter', 'gross')}${knopf('nochmal', 'Neu starten')}
+  pause: () => `<div class="panel"><h2>Pause</h2>${knopf('fortsetzen', ' Weiter', 'gross')}${knopf('nochmal', 'Neu starten')}
     ${einstellKnoepfe()}${knopf('aufgeben', 'Zurück zum Menü', 'klein')}</div>`,
   ergebnis: (d) => {
     const def = G.def;
@@ -1211,7 +1212,7 @@ const SCHIRME = {
       tipp = `<div class="info">${tipp}${upg('scheuche') < 3 ? '<br>Tipp: Die Vogelscheuche im Hofladen fängt Fehler ab.' : ''}</div>`;
     }
     const rez = Object.entries(G.rez).map(([k, n]) => REZEPTE.find(r => r.id === k).name + ' ×' + n).join(', ') || 'keine';
-    const weiter = !def.endlos && d.geschafft && def.i < 4 ? knopf('naechstes', 'Nächstes Lied ▶', 'gross') : '';
+    const weiter = !def.endlos && d.geschafft && def.i < 4 ? knopf('naechstes', 'Nächstes Lied ', 'gross') : '';
     return `<div class="panel">${kopf}${def.endlos ? '' : `<div class="grossSterne">${sternHtml(d.sterne)}</div>`}
       <div class="werte"><span>Punkte</span><b>${G.score}${d.rekord ? ' <em>Rekord!</em>' : ''}</b>
       <span>Genauigkeit</span><b>${Math.round(d.acc * 100)} %</b><span>Längste Kette</span><b>${G.maxCombo}</b>

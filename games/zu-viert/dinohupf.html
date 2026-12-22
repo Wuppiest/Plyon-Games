@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8">
+<html lang="de"><head>
+<script src="../../assets/icons.js"></script><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Dinohupf</title>
 <style>
@@ -37,12 +38,12 @@ button.s{background:rgba(255,255,255,.9);color:#2b4a10;box-shadow:0 4px 0 #9a9}
 <div id="charge"><i id="chargeI"></i></div>
 <button id="hop">Hüpfen</button><button id="turnL">⟲</button><button id="turnR">⟳</button>
 <button id="bStart">Mein Lauf!</button>
-<div id="btns"><button class="s" id="bSnd">🔊</button><button class="s" id="bPause">II</button></div>
+<div id="btns"><button class="s" id="bSnd"></button><button class="s" id="bPause">II</button></div>
 <div class="ov" id="ovStart"><div class="card">
 <h1>Dinohupf</h1>
 <p>Vier kleine Dinos, ein blubbernder Lavasee. Hüpf von Stein zu Stein, hol Eier von der Eierinsel und bring sie sicher in dein Nest!</p>
 <div id="how"><svg viewBox="0 0 300 120"><rect width="300" height="120" rx="14" fill="#ff8a2a"/><rect y="70" width="300" height="50" fill="#e0461a"/><ellipse cx="70" cy="86" rx="30" ry="9" fill="#6b6258"/><ellipse cx="170" cy="86" rx="30" ry="9" fill="#6b6258"/><ellipse cx="260" cy="88" rx="26" ry="9" fill="#8bc34a"/><ellipse cx="260" cy="76" rx="8" ry="11" fill="#fff7dc"/><g id="hdino"><ellipse cx="70" cy="66" rx="16" ry="12" fill="#5fbf3a"/><circle cx="84" cy="52" r="9" fill="#5fbf3a"/><circle cx="87" cy="50" r="2" fill="#000"/><path d="M54 66 L40 70 L56 72Z" fill="#5fbf3a"/></g></svg></div>
-<p>👉 <b>Drehen</b>: ⟲ ⟳ Knöpfe, links/rechts ziehen oder <b>←/→ (A/D)</b>.<br><b>Hüpfen</b> gedrückt halten (oder <b>Leertaste</b>) = weiter springen, loslassen = Sprung!<br>🥚 Ei ins Nest = 3 Punkte, 🍓 Beere = 1 Punkt.<br>Plumps in die Lava? Kein Problem, du landest wieder am Start (das Ei rollt zurück). Jeder hüpft <b>35 Sekunden</b> pro Runde.</p>
+<p> <b>Drehen</b>: ⟲ ⟳ Knöpfe, links/rechts ziehen oder <b>←/→ (A/D)</b>.<br><b>Hüpfen</b> gedrückt halten (oder <b>Leertaste</b>) = weiter springen, loslassen = Sprung!<br> Ei ins Nest = 3 Punkte,  Beere = 1 Punkt.<br>Plumps in die Lava? Kein Problem, du landest wieder am Start (das Ei rollt zurück). Jeder hüpft <b>35 Sekunden</b> pro Runde.</p>
 <div class="row"><button id="bGo">Los geht's</button></div>
 <p style="font-size:14px">Grafik: <button class="s" data-g="0">Niedrig</button> <button class="s" data-g="1">Mittel</button> <button class="s" data-g="2">Hoch</button></p>
 </div></div>
@@ -90,7 +91,7 @@ function botMaybe(){if(!G.test||G.status!=='play'||G.turn===G.seat)return;var b=
 // ---------- 3D ----------
 var cv=$('c'),R,scene,cam,sun,ok=true;
 try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true});if(!R.getContext())throw 0}catch(e){ok=false}
-if(!ok){document.body.innerHTML='<div style="padding:30px;text-align:center;font-size:20px">Dein Gerät kann leider kein 3D (WebGL). Probier es auf einem anderen Gerät! 🦕</div>';return}
+if(!ok){document.body.innerHTML='<div style="padding:30px;text-align:center;font-size:20px">Dein Gerät kann leider kein 3D (WebGL). Probier es auf einem anderen Gerät! </div>';return}
 cv.addEventListener('webglcontextlost',function(e){e.preventDefault();paused=true;msg('Kurze Pause','Die Grafik musste neu starten. Lade das Spiel bitte neu.',function(){})});
 scene=new THREE.Scene();scene.background=new THREE.Color('#ffb070');scene.fog=new THREE.Fog('#ffb070',22,60);
 cam=new THREE.PerspectiveCamera(65,1,.1,120);
@@ -185,7 +186,7 @@ function update(dt){time+=dt;lt.offset.x=time*.02;lt.offset.y=time*.015;drawSton
   if(showAim){arrow.position.set(P.x+Math.sin(P.a)*1.4,.6+P.y-.3,P.z-Math.cos(P.a)*1.4);arrow.rotation.set(-Math.PI/2,0,-P.a);
    var d=aimDist();aimRing.position.set(P.x+Math.sin(P.a)*d,.45,P.z-Math.cos(P.a)*d)}
   $('chargeI').style.width=(charging?Math.min(1,chargeT/.9)*100:0)+'%';
-  if(sayT>0)sayT-=dt;else $('top').textContent='⏱ '+Math.ceil(Math.max(0,P.t))+' s · '+P.pts+' Punkte'+(P.egg?' · 🥚 trägst du':'');
+  if(sayT>0)sayT-=dt;else $('top').textContent=' '+Math.ceil(Math.max(0,P.t))+' s · '+P.pts+' Punkte'+(P.egg?' ·  trägst du':'');
   var tx=P.x,tz=P.z;}
  else{arrow.visible=aimRing.visible=false;var b=dinos[G.turn]||dinos[0];b.visible=true;b.scale.set(1,1,1);b.position.set(0,Math.abs(Math.sin(time*3))*.5,3);b.rotation.y=Math.sin(time*.7)*.6;b.userData.egg.visible=false;tx=0;tz=-2}
  cam.position.x+=(tx*.6-cam.position.x)*Math.min(1,dt*3);cam.position.y+=(9-cam.position.y)*Math.min(1,dt*3);cam.position.z+=(tz+9-cam.position.z)*Math.min(1,dt*3);
@@ -196,7 +197,7 @@ function refresh(){var s=G.state;if(!s)return;var h='';for(var i=0;i<4;i++)h+='<
  $('bStart').style.display=mine&&!run?'block':'none';['hop','turnL','turnR','charge'].forEach(function(id){$(id).style.display=run?'block':'none'});
  if(!run)$('top').textContent=G.status!=='play'?'Spiel vorbei':mine?'Runde '+s.round+'/'+s.maxR+' · Du bist dran!':esc(G.names[G.turn])+' ist am Zug … (Runde '+s.round+'/'+s.maxR+')';
  if(!run)build(s.seed+s.round*7919)}
-function showEnd(){refresh();var s=G.state,rk=ranking(s),m=['🥇','🥈','🥉','4.'],h='';rk.forEach(function(p,i){h+='<p style="font-size:19px"><b>'+m[i]+' '+esc(G.names[p])+'</b> – '+s.scores[p]+' Punkte'+(s.out[p]?' (aufgegeben)':'')+'</p>'});
+function showEnd(){refresh();var s=G.state,rk=ranking(s),m=['','','','4.'],h='';rk.forEach(function(p,i){h+='<p style="font-size:19px"><b>'+m[i]+' '+esc(G.names[p])+'</b> – '+s.scores[p]+' Punkte'+(s.out[p]?' (aufgegeben)':'')+'</p>'});
  $('endL').innerHTML=h;$('ovEnd').classList.remove('hide');tone(523,.2,'triangle');setTimeout(function(){tone(784,.4,'triangle')},200)}
 var flashT=null;function flash(t){if(mode==='run')return;$('top').innerHTML=t;clearTimeout(flashT);flashT=setTimeout(refresh,1600)}
 function msg(t,p,cb){$('msgT').textContent=t;$('msgP').innerHTML=p;$('ovMsg').classList.remove('hide');$('msgB').onclick=function(){$('ovMsg').classList.add('hide');cb&&cb()}}
@@ -207,7 +208,7 @@ $('bPause').onclick=function(){togglePause()};$('bResume').onclick=function(){to
 $('bResign').onclick=function(){$('resignAsk').classList.remove('hide')};$('bResNo').onclick=function(){$('resignAsk').classList.add('hide')};
 $('bResYes').onclick=function(){togglePause(false);if(G.status!=='play'||!G.state)return;if(!G.test)post({type:'plyon:mp:resign'});
  var s=G.state;s.out[G.seat]=true;if(mode==='run'){mode='idle'}if(G.test||G.turn===G.seat){if(G.turn===G.seat)advance(s,G.seat);else refresh()}else refresh()};
-$('bSnd').onclick=function(){save.snd^=1;store();$('bSnd').textContent=save.snd?'🔊':'🔇'};$('bSnd').textContent=save.snd?'🔊':'🔇';
+$('bSnd').onclick=function(){save.snd^=1;store();$('bSnd').textContent=save.snd?'':''};$('bSnd').textContent=save.snd?'':'';
 document.querySelectorAll('[data-g]').forEach(function(b){b.onclick=function(){save.gfx=+b.dataset.g;store();applyGfx()}});
 $('bGo').onclick=function(){audio();$('ovStart').classList.add('hide');refresh()};
 $('bStart').onclick=startRun;

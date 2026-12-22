@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de" style="--a:#b48cff">
 <head>
+<script src="../../assets/icons.js"></script>
 <script src="../../assets/retro.js" data-px="3" data-light="0.93"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1">
@@ -132,10 +133,10 @@ canvas{display:block;}
   <div style="font-family:'Crimson Pro',serif;font-style:italic;font-size:14px;color:rgba(148,116,186,.65);letter-spacing:2px;">Wählet Eure Steuerung</div>
   <div style="display:flex;gap:20px;flex-wrap:wrap;justify-content:center;">
     <button id="modeSelectKey" style="font-family:'Cinzel',serif;font-size:13px;letter-spacing:3px;padding:18px 40px;background:linear-gradient(135deg,#3818a0,#6830c0);border:1px solid rgba(110,65,195,.5);border-radius:10px;color:#f0e8ff;cursor:pointer;box-shadow:0 4px 26px rgba(60,30,180,.5);min-width:180px;">
-      ⌨ Tastatur
+       Tastatur
     </button>
     <button id="modeSelectTouch" style="font-family:'Cinzel',serif;font-size:13px;letter-spacing:3px;padding:18px 40px;background:linear-gradient(135deg,#1a3060,#2858a0);border:1px solid rgba(50,100,180,.5);border-radius:10px;color:#e0eeff;cursor:pointer;box-shadow:0 4px 26px rgba(20,60,160,.5);min-width:180px;">
-      📱 Wischen
+       Wischen
     </button>
   </div>
   <div style="font-family:'Cinzel',serif;font-size:8px;letter-spacing:2px;color:rgba(96,76,138,.38);">Tastatur: ← → Springen Ducken &nbsp;·&nbsp; Wischen: Finger-Gesten</div>
@@ -155,8 +156,8 @@ canvas{display:block;}
     <button class="big-btn" id="startBtn">REITEN</button>
   </div>
   <div class="btn-row">
-    <button class="mode-btn active" id="modeKeyBtn">⌨ Tastatur</button>
-    <button class="mode-btn" id="modeTouchBtn">📱 Wischgesten</button>
+    <button class="mode-btn active" id="modeKeyBtn"> Tastatur</button>
+    <button class="mode-btn" id="modeTouchBtn"> Wischgesten</button>
   </div>
   <div class="controls-hint" id="controlsHint">← → Ausweichen &nbsp;·&nbsp; Leertaste/↑ Springen &nbsp;·&nbsp; ↓/Strg Ducken</div>
 
@@ -658,7 +659,7 @@ function update(dt){
   G.speedMult=(1+G.elapsed/TOTAL_TIME*0.9)*G.speedFactor*wheatMult;
   if(G.wheatBoost>0){
     G.wheatBoost=Math.max(0,G.wheatBoost-dt);
-    document.getElementById('wheatBoost').textContent=G.wheatBoost>0 ? '⚡ BESCHLEUNIGT' : '';
+    document.getElementById('wheatBoost').textContent=G.wheatBoost>0 ? ' BESCHLEUNIGT' : '';
     if(G.wheatBoost===0) document.getElementById('wheatBoost').textContent='';
   }
 
@@ -706,7 +707,7 @@ function update(dt){
     if(Math.abs(G.wx-LANE_X[w.lane])>LANE_X[2]*0.5) continue;
     w.collected=true; G.wheatBoost=6; sfxWheat();
     const wp=proj(w.wx,0,0); if(wp) spawnPart(wp.sx,wp.sy,'#f0c030',10);
-    document.getElementById('wheatBoost').textContent='⚡ BESCHLEUNIGT';
+    document.getElementById('wheatBoost').textContent=' BESCHLEUNIGT';
   }
 
   // Particles

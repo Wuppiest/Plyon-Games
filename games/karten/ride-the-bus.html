@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de" style="--a:#e8b84e">
 <head>
+<script src="../../assets/icons.js"></script>
 <script src="../../assets/retro.js" data-px="3"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -323,7 +324,7 @@ body::before{
       <span class="custom-label">Eigener Einsatz</span>
       <input class="bet-input" id="betInput" type="number" min="1" placeholder="€">
     </div>
-    <button class="start-btn" id="startBtn" onclick="startGame()">▶ SPIEL STARTEN</button>
+    <button class="start-btn" id="startBtn" onclick="startGame()"> SPIEL STARTEN</button>
   </div>
 
   <!-- GAME TABLE -->
@@ -363,7 +364,7 @@ body::before{
 
     <!-- Cashout: only unlocked at level 3+ -->
     <button class="cashout-btn" id="cashoutBtn" onclick="cashOut()" disabled>
-      💰 AUSZAHLEN — <span id="cashoutAmount">—</span>
+       AUSZAHLEN — <span id="cashoutAmount">—</span>
     </button>
 
     <div class="odds-hint" id="oddsHint"></div>
@@ -372,7 +373,7 @@ body::before{
   <!-- CUSTOM MODAL -->
   <div class="modal-overlay hidden" id="modalOverlay">
     <div class="modal-box">
-      <span class="modal-icon"  id="modalIcon">🚌</span>
+      <span class="modal-icon"  id="modalIcon"></span>
       <div class="modal-title"  id="modalTitle">RIDE THE BUS</div>
       <div class="modal-text"   id="modalText"></div>
       <div style="display:flex;flex-direction:column;gap:8px;align-items:center;">
@@ -449,7 +450,7 @@ const SFX={
 };
 
 // ─── DECK (A,2–10 only — no face cards) ─────────────────────────────────────
-const SUITS      = ['♥','♦','♠','♣'];
+const SUITS      = ['','','',''];
 const SUIT_NAMES = ['Herz','Karo','Pik','Kreuz'];
 const VALUES     = ['A','2','3','4','5','6','7','8','9','10'];
 const VALUE_NUMS = [14, 2, 3, 4, 5, 6, 7, 8, 9, 10];   // 40 cards
@@ -495,7 +496,7 @@ function goToBet(){
 function setupBet(){
   const broke=account<=0;
   document.getElementById('brokeMsgWrap').innerHTML=broke
-    ?'<div class="broke-msg">⚠ Konto leer! Drücke ↺ oben rechts für 1.000 €.</div>':'';
+    ?'<div class="broke-msg"> Konto leer! Drücke ↺ oben rechts für 1.000 €.</div>':'';
   [10,50,100,500].forEach(v=>{
     const b=document.getElementById('pre'+v);
     if(b){b.disabled=v>account;b.classList.remove('sel');}
@@ -514,8 +515,8 @@ function selPreset(btn,val){
 function startGame(){
   SFX.click();
   const raw=parseFloat(document.getElementById('betInput').value);
-  if(!raw||raw<1){showModal('🎲','KEIN EINSATZ','Steig nicht ohne Einsatz in den Bus! Gib einen Betrag ein, bevor du loslegst.');return;}
-  if(raw>account){showModal('💸','NICHT GENUG KOHLE','Dein Konto reicht nicht für diesen Einsatz. Setz weniger oder drück ↺ für einen Neustart.');return;}
+  if(!raw||raw<1){showModal('','KEIN EINSATZ','Steig nicht ohne Einsatz in den Bus! Gib einen Betrag ein, bevor du loslegst.');return;}
+  if(raw>account){showModal('','NICHT GENUG KOHLE','Dein Konto reicht nicht für diesen Einsatz. Setz weniger oder drück ↺ für einen Neustart.');return;}
   deck=shuffle(buildDeck());
   drawn=[];pot=raw;initialBet=raw;round=1;busy=false;
   account-=raw;updateAcct(false);
@@ -567,7 +568,7 @@ function cardFaceInner(c){
 function cardSlotHTML(c,isNew){
   return `<div class="card-slot${isNew?' new-slot':''}">
     <div class="card-inner flipped">
-      <div class="card-back"><div class="card-back-logo">🃏</div></div>
+      <div class="card-back"><div class="card-back-logo"></div></div>
       <div class="card-face ${c.color}">${cardFaceInner(c)}</div>
     </div>
   </div>`;
@@ -575,7 +576,7 @@ function cardSlotHTML(c,isNew){
 function facedownSlotHTML(){
   return `<div class="card-slot new-slot" id="pendingSlot">
     <div class="card-inner" id="pendingInner">
-      <div class="card-back"><div class="card-back-logo">🃏</div></div>
+      <div class="card-back"><div class="card-back-logo"></div></div>
       <div class="card-face" id="pendingFace"></div>
     </div>
   </div>`;
@@ -616,7 +617,7 @@ function showRound(){
   const hiName=hi3?valName(hi3):'?';
 
   const descs=['',
-    'Ist die nächste Karte Rot (♥/♦) oder Schwarz (♠/♣)?',
+    'Ist die nächste Karte Rot (/) oder Schwarz (/)?',
     prev?`Ist die nächste Karte höher oder tiefer als ${prev.value}${prev.suit}?`:'…',
     drawn.length>=2
       ?`INNEN = 2, 3, 4, 5, 6 · AUSSEN = 7, 8, 9, 10, Ass`
@@ -639,8 +640,8 @@ function valName(n){const i=VALUE_NUMS.indexOf(n);return i>=0?VALUES[i]:String(n
 function renderChoices(){
   let html='';
   if(round===1){
-    html=`<button class="choice-btn red-btn"   onclick="pick('red')">♥ ♦ &nbsp;ROT</button>
-          <button class="choice-btn black-btn" onclick="pick('black')">♠ ♣ &nbsp;SCHWARZ</button>`;
+    html=`<button class="choice-btn red-btn"   onclick="pick('red')">  &nbsp;ROT</button>
+          <button class="choice-btn black-btn" onclick="pick('black')">  &nbsp;SCHWARZ</button>`;
   } else if(round===2){
     html=`<button class="choice-btn" onclick="pick('higher')">▲ HÖHER</button>
           <button class="choice-btn" onclick="pick('lower')">▼ TIEFER</button>`;
@@ -648,13 +649,13 @@ function renderChoices(){
     // Fixed split: Inside = 2–6, Outside = 7–Ass
     const ins=deck.filter(c=>c.num>=2&&c.num<=6).length;
     const out=deck.filter(c=>c.num>=7||c.num===14).length;
-    html=`<button class="choice-btn" onclick="pick('inside')">↔ INNEN (2–6)<br><small style="font-size:.65rem;opacity:.6">${ins} Karten</small></button>
-          <button class="choice-btn" onclick="pick('outside')">↕ AUSSEN (7–A)<br><small style="font-size:.65rem;opacity:.6">${out} Karten</small></button>`;
+    html=`<button class="choice-btn" onclick="pick('inside')"> INNEN (2–6)<br><small style="font-size:.65rem;opacity:.6">${ins} Karten</small></button>
+          <button class="choice-btn" onclick="pick('outside')"> AUSSEN (7–A)<br><small style="font-size:.65rem;opacity:.6">${out} Karten</small></button>`;
   } else if(round===4){
-    html=`<button class="choice-btn red-btn"   onclick="pick('♥')">♥ HERZ</button>
-          <button class="choice-btn red-btn"   onclick="pick('♦')">♦ KARO</button>
-          <button class="choice-btn black-btn" onclick="pick('♠')">♠ PIK</button>
-          <button class="choice-btn black-btn" onclick="pick('♣')">♣ KREUZ</button>`;
+    html=`<button class="choice-btn red-btn"   onclick="pick('')"> HERZ</button>
+          <button class="choice-btn red-btn"   onclick="pick('')"> KARO</button>
+          <button class="choice-btn black-btn" onclick="pick('')"> PIK</button>
+          <button class="choice-btn black-btn" onclick="pick('')"> KREUZ</button>`;
   }
   document.getElementById('choiceArea').innerHTML=html;
 }
@@ -755,7 +756,7 @@ function endGame(won,cashed){
   document.getElementById('gameTable').classList.add('hidden');
   document.getElementById('resultPanel').classList.remove('hidden');
 
-  document.getElementById('resultIcon').textContent=won?(cashed?'💰':'🏆'):'💸';
+  document.getElementById('resultIcon').textContent=won?(cashed?'':''):'';
   const tEl=document.getElementById('resultTitle');
   tEl.textContent=won?(cashed?'ABGEHOBEN!':'JACKPOT!'):'VERLOREN!';
   tEl.className='result-title '+(won?'win':'lose');

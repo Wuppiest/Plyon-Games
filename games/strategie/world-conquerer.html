@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
+<script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2142,7 +2143,7 @@ function launchMissile(C, type, target) {
     }
     const D = G.countries[to];
     addRel(to, C.id, -Wp.hate); D.lastAtkBy = C.id; D.lastAtkT = G.time;
-    if (D.isPlayer) { logMsg(Wp.nuke || type === 'neutron' ? `☢ ${Wp.name.replace('­', '')} von ${C.name} im Anflug!` : Wp.noSilo ? `${C.name} feuert einen Orbitalschlag auf dich!` : `${C.name} feuert eine ${Wp.name.replace('­', '')} auf dich!`, Wp.nuke ? 'nuke' : 'bad'); SFX.play('alarm'); }
+    if (D.isPlayer) { logMsg(Wp.nuke || type === 'neutron' ? ` ${Wp.name.replace('­', '')} von ${C.name} im Anflug!` : Wp.noSilo ? `${C.name} feuert einen Orbitalschlag auf dich!` : `${C.name} feuert eine ${Wp.name.replace('­', '')} auf dich!`, Wp.nuke ? 'nuke' : 'bad'); SFX.play('alarm'); }
   }
   if (Wp.nuke) for (const O of G.countries) if (O && O.alive && O.id !== C.id) addRel(O.id, C.id, type === 'anti' ? -12 : -6);
   G.missiles.push(M);
@@ -2191,7 +2192,7 @@ function impact(M) {
       const l = lost.get(o) || 0, f = l / Math.max(1, C.cells + l), k = (prot.has(o) ? 0.5 : 1) * C.mods.civil;
       const base = kind === 'orbital' ? 0.03 : 0.08;
       C.troops *= 1 - Math.min(0.75, (f * 2.5 + base) * k); C.pop *= 1 - Math.min(0.75, (f * 2 + base + 0.02) * k);
-      if (C.isPlayer && l) logMsg(kind === 'orbital' ? `Orbitalschlag! Du hast ${fmt(l)} Felder Land verloren.` : `☢ ${kind === 'anti' ? 'Antimaterie' : 'Atom'}schlag! Du hast ${fmt(l)} Felder Land verloren.`, 'nuke');
+      if (C.isPlayer && l) logMsg(kind === 'orbital' ? `Orbitalschlag! Du hast ${fmt(l)} Felder Land verloren.` : ` ${kind === 'anti' ? 'Antimaterie' : 'Atom'}schlag! Du hast ${fmt(l)} Felder Land verloren.`, 'nuke');
     }
     return;
   }
@@ -2202,7 +2203,7 @@ function impact(M) {
       const C = G.countries[o]; if (!C.alive) continue;
       const f = n / Math.max(1, C.cells), k = C.mods.civil;
       C.troops *= 1 - Math.min(0.8, (f * 4 + 0.2) * k); C.pop *= 1 - Math.min(0.7, (f * 3 + 0.15) * k);
-      if (C.isPlayer) logMsg('☢ Neutronenbombe! Deine Truppen und Einwohner im Gebiet sind tot.', 'nuke');
+      if (C.isPlayer) logMsg(' Neutronenbombe! Deine Truppen und Einwohner im Gebiet sind tot.', 'nuke');
     }
     return;
   }
@@ -2210,7 +2211,7 @@ function impact(M) {
     let n = 0;
     forDisk(tx, ty, R, i => { addHit(i); if (bldAt[i]) { const b = G.buildings.get(bldAt[i]); if (b) { b.off = 60; n++; } } });
     G.lastCause = 0;
-    for (const [o] of hit) { const C = G.countries[o]; if (!C.alive) continue; C.troops *= 0.97; if (C.isPlayer && n) logMsg('⚡ EMP-Treffer! Deine Gebäude im Gebiet sind 60 s außer Betrieb.', 'bad'); }
+    for (const [o] of hit) { const C = G.countries[o]; if (!C.alive) continue; C.troops *= 0.97; if (C.isPlayer && n) logMsg(' EMP-Treffer! Deine Gebäude im Gebiet sind 60 s außer Betrieb.', 'bad'); }
     return;
   }
   // konventionell: Rakete, Streurakete, Bunkerbrecher
@@ -3336,11 +3337,11 @@ UI.updateHUD = function () {
   const al = $('#attackList'); h = '';
   for (const at of G.attacks) {
     if (!at.alive) continue;
-    if (at.a === G.player) h += `<div class="atk"><span class="nm">⚔ ${at.t ? esc(G.countries[at.t].name) : 'Neutrales Land'}: <b>${fmt(at.troops)}</b></span><button class="btn small" data-ret="${at.id}">Rückzug</button></div>`;
-    else if (at.t === G.player) h += `<div class="atk def"><span class="nm">🛡 ${esc(G.countries[at.a].name)} greift an: <b>${fmt(at.troops)}</b></span></div>`;
+    if (at.a === G.player) h += `<div class="atk"><span class="nm"> ${at.t ? esc(G.countries[at.t].name) : 'Neutrales Land'}: <b>${fmt(at.troops)}</b></span><button class="btn small" data-ret="${at.id}">Rückzug</button></div>`;
+    else if (at.t === G.player) h += `<div class="atk def"><span class="nm"> ${esc(G.countries[at.a].name)} greift an: <b>${fmt(at.troops)}</b></span></div>`;
   }
   for (const b of G.boats) if (b.kind === 'inv' && (b.owner === G.player || owner[b.land] === G.player)) {
-    h += `<div class="atk${b.owner === G.player ? '' : ' def'}"><span class="nm">⚓ ${b.owner === G.player ? 'Flotte unterwegs' : 'Feindliche Flotte von ' + esc(G.countries[b.owner].name)}: <b>${fmt(b.troops)}</b></span></div>`;
+    h += `<div class="atk${b.owner === G.player ? '' : ' def'}"><span class="nm"> ${b.owner === G.player ? 'Flotte unterwegs' : 'Feindliche Flotte von ' + esc(G.countries[b.owner].name)}: <b>${fmt(b.troops)}</b></span></div>`;
   }
   al.innerHTML = h;
   al.querySelectorAll('[data-ret]').forEach(b => b.onclick = () => { const at = G.attacks.find(a => a.id === +b.dataset.ret); if (at) { retreat(at); SFX.play('click'); UI.updateHUD(); } });
@@ -3399,13 +3400,13 @@ UI.refreshCards = function () {
     const k = d.dataset.b, cost = bCost(me, k), un = bUnlocked(me, k);
     d.querySelector('.cost span').textContent = fmt(cost); d.querySelector('.cnt').textContent = me.bc[k] ? 'x' + me.bc[k] : '';
     d.classList.toggle('locked', !un); d.classList.toggle('poor', un && me.money < cost);
-    d.querySelector('.lk').textContent = un ? '' : '🔒 ' + RESEARCH[BUILDINGS[k].req].name;
+    d.querySelector('.lk').textContent = un ? '' : ' ' + RESEARCH[BUILDINGS[k].req].name;
     d.classList.toggle('sel', !!(UI.mode && UI.mode.kind === 'build' && UI.mode.type === k));
   });
   $$('#tabBody .card[data-a]').forEach(d => {
     const k = d.dataset.a, A = ABILITIES[k], un = abilityUnlocked(me, k), rdy = abilityReady(me, k);
     d.classList.toggle('locked', !un); d.classList.toggle('poor', un && me.money < A.cost); d.classList.toggle('cool', un && rdy > 0);
-    d.querySelector('.lk').textContent = un ? '' : '🔒 ' + RESEARCH[A.req].name;
+    d.querySelector('.lk').textContent = un ? '' : ' ' + RESEARCH[A.req].name;
     d.querySelector('.cd').textContent = un && rdy > 0 ? fmtTime(rdy) : '';
     d.classList.toggle('sel', !!(UI.mode && UI.mode.kind === 'ability' && UI.mode.type === k));
   });
@@ -3413,7 +3414,7 @@ UI.refreshCards = function () {
     const k = d.dataset.w, un = weaponUnlocked(me, k);
     const oc = WEAPONS[k].noSilo && me.orbCd > 0; d.querySelector('.cd').textContent = un && oc ? fmtTime(me.orbCd) : ''; d.classList.toggle('cool', un && oc);
     d.classList.toggle('locked', !un); d.classList.toggle('poor', un && me.money < WEAPONS[k].cost);
-    d.querySelector('.lk').textContent = un ? '' : '🔒 ' + RESEARCH[WEAPONS[k].req].name;
+    d.querySelector('.lk').textContent = un ? '' : ' ' + RESEARCH[WEAPONS[k].req].name;
     d.classList.toggle('sel', !!(UI.mode && UI.mode.kind === 'weapon' && UI.mode.type === k));
   });
   const si = $('#siloInfo');
@@ -3495,7 +3496,7 @@ function showIndex(tab) {
       h += `<div class="idx${un ? '' : ' locked'}"><div class="top"><div class="ic"><img src="${SPR_URL[k]}" alt=""></div>
         <div><div class="nm">${B.name}</div><div class="cat">${I.cat}</div></div></div>
         <div class="meta"><span>Kosten: <b>${fmt(cost)}</b></span><span>Gebaut: <b>${me.bc[k]}</b></span>
-        ${B.req ? `<span class="${un ? 'ok' : 'lock'}">${un ? '✔' : '🔒'} ${RESEARCH[B.req].name}</span>` : ''}${B.coast ? '<span>Nur an der Küste</span>' : ''}</div>
+        ${B.req ? `<span class="${un ? 'ok' : 'lock'}">${un ? '' : ''} ${RESEARCH[B.req].name}</span>` : ''}${B.coast ? '<span>Nur an der Küste</span>' : ''}</div>
         <ul>${I.fx.map(t => `<li>${t}</li>`).join('')}</ul><div class="tip">${I.tip}</div>
         ${un ? `<button class="btn small green" data-bld="${k}">Bauen</button>` : `<button class="btn small" data-res="1">Zur Forschung</button>`}</div>`;
     }
@@ -3509,7 +3510,7 @@ function showIndex(tab) {
       h += `<div class="idx${un ? '' : ' locked'}"><div class="top"><div class="ic"><img src="${SPR_URL[A.icon]}" alt=""></div>
         <div><div class="nm">${A.name}</div><div class="cat">Aktion${A.target ? ' · Ziel auf der Karte wählen' : ' · wirkt sofort'}</div></div></div>
         <div class="meta"><span>Kosten: <b>${A.cost ? fmt(A.cost) : 'gratis'}</b></span><span>Abklingzeit: <b>${fmtTime(A.cd)}</b></span>
-        <span class="${un ? 'ok' : 'lock'}">${un ? '✔' : '🔒'} ${RESEARCH[A.req].name}</span>${A.bld ? `<span>Braucht ${BUILDINGS[A.bld].name}</span>` : ''}</div>
+        <span class="${un ? 'ok' : 'lock'}">${un ? '' : ''} ${RESEARCH[A.req].name}</span>${A.bld ? `<span>Braucht ${BUILDINGS[A.bld].name}</span>` : ''}</div>
         <ul><li>${A.desc}</li></ul></div>`;
     }
     h += `</div><div class="idxRules"><b>Aktionen</b> findest du unten im Reiter „Aktionen“. Sie geben dir keine %-Boni, sondern lösen sofort etwas aus – danach müssen sie sich wieder aufladen.</div>`;
@@ -3521,7 +3522,7 @@ function showIndex(tab) {
       h += `<div class="idx${un ? '' : ' locked'}"><div class="top"><div class="ic"><img src="${SPR_URL[Wp.icon]}" alt=""></div>
         <div><div class="nm">${Wp.name}</div><div class="cat">Waffe · ${Wp.noSilo ? 'braucht kein Silo' : 'braucht Raketensilo'}</div></div></div>
         <div class="meta"><span>Kosten: <b>${fmt(Wp.cost)}</b></span><span>Radius: <b>${r}</b></span><span>Nachladen: <b>${Wp.cd} s</b></span>
-        <span class="${un ? 'ok' : 'lock'}">${un ? '✔' : '🔒'} ${RESEARCH[Wp.req].name}</span></div>
+        <span class="${un ? 'ok' : 'lock'}">${un ? '' : ''} ${RESEARCH[Wp.req].name}</span></div>
         <ul>${fx.map(t => `<li>${t}</li>`).join('')}</ul><div class="tip">${Wp.icpt ? `Abfangchance durch gegnerische Raketenabwehr: ${Math.round(Wp.icpt * 100)}%, durch Laserabwehr: ${k === 'anti' ? 40 : 75}%.` : 'Kann nicht abgefangen werden.'}</div></div>`;
     }
     h += `</div><div class="idxRules"><b>Weg zu den Atomwaffen:</b> Raketentechnik → Lenkraketen → Urananreicherung → Kernspaltung (Atombombe) → Kernfusion (Wasserstoffbombe).
@@ -3547,7 +3548,7 @@ function showResearch() {
       const done = me.research.has(k), av = researchAvail(me, k), can = av && me.rp >= R.cost;
       const reqs = R.req.filter(r => !me.research.has(r)).map(r => RESEARCH[r].name).join(', ');
       h += `<div class="rnode ${done ? 'done' : av ? 'avail' : 'locked'}${can ? ' can' : ''}" data-r="${k}"><div class="nm">${R.name}</div><div class="ds">${R.desc}</div>
-        <div class="cs">${done ? '✔ Erforscht' : (reqs ? '🔒 ' + reqs : fmt(R.cost) + ' FP')}</div></div>`;
+        <div class="cs">${done ? ' Erforscht' : (reqs ? ' ' + reqs : fmt(R.cost) + ' FP')}</div></div>`;
     }
     h += '</div>';
   });
@@ -3713,7 +3714,7 @@ function updateTooltip(x, y) {
   }
   if (!land[i]) { tipShow(0, 0, null); return; }
   const o = owner[i]; let h = `<b>${esc(regionName(region[i]))}</b>`;
-  if (rad[i]) h += `<br>☢ Verstrahlt (${Math.ceil(rad[i] / 2)}s)`;
+  if (rad[i]) h += `<br> Verstrahlt (${Math.ceil(rad[i] / 2)}s)`;
   if (o > 0) { const C = G.countries[o]; h += `<br>${esc(C.name)} · ${fmt(C.troops)} Truppen`; if (P().allies.has(o)) h += ' · Verbündet'; }
   else if (!rad[i]) h += '<br>Neutrales Land';
   if (bldAt[i]) { const b = G.buildings.get(bldAt[i]); if (b) h += `<br>Gebäude: ${BUILDINGS[b.type].name}`; }

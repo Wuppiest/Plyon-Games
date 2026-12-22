@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head>
+<script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Schollensprung Solo</title>
@@ -62,20 +63,20 @@ button.hide{display:none}
 <div id="bottom">
   <div id="hint">Einen Moment …</div>
   <div id="bar">
-    <button class="ic" id="bHelp" title="So geht's (H)" aria-label="So geht's">❔</button>
-    <button class="ic" id="bSnd" title="Ton an/aus (M)" aria-label="Ton an/aus">🔊</button>
-    <button class="ic" id="bFlag" title="Aufgeben" aria-label="Aufgeben">🏳️</button>
+    <button class="ic" id="bHelp" title="So geht's (H)" aria-label="So geht's"></button>
+    <button class="ic" id="bSnd" title="Ton an/aus (M)" aria-label="Ton an/aus"></button>
+    <button class="ic" id="bFlag" title="Aufgeben" aria-label="Aufgeben"></button>
     <div class="sp"></div>
-    <button class="ic hide" id="bBack" title="Zurück (Esc)" aria-label="Zurück">↩</button>
-    <button class="go hide" id="bGo" title="Zug machen (Enter)">✔ Zug machen</button>
+    <button class="ic hide" id="bBack" title="Zurück (Esc)" aria-label="Zurück"></button>
+    <button class="go hide" id="bGo" title="Zug machen (Enter)"> Zug machen</button>
   </div>
 </div>
 
 <div class="ov" id="ovHelp"><div class="card">
-  <h2>🐧 So geht's – du gegen den Bot</h2>
+  <h2> So geht's – du gegen den Bot</h2>
   <div class="steps" id="steps"></div>
   <p style="text-align:center;font-size:14px;opacity:.85;margin-top:10px">Wer anfängt, lässt im allerersten Zug noch keine Scholle versinken. So ist es fair.</p>
-  <div class="opt"><span>✨ Effekte</span><button id="bFx">viel</button></div>
+  <div class="opt"><span> Effekte</span><button id="bFx">viel</button></div>
   <div class="row">
     <button id="bPractice" style="display:none"></button>
     <button class="go" id="bHelpClose">Los geht's!</button>
@@ -309,7 +310,7 @@ var EMBED = window.parent && window.parent !== window;
 
 function makeBotGame(kind) {
   var first = SV.games++ % 2;
-  return { kind: kind, seat: 0, names: ['Du', '🤖 Pingu-Bot'], st: newState(first), ver: 0, turn: first,
+  return { kind: kind, seat: 0, names: ['Du', ' Pingu-Bot'], st: newState(first), ver: 0, turn: first,
     status: 'play', clock: null, result: null, pending: null, endSent: -1 };
 }
 function myTurn() { var g = cur; return g && g.st && g.status === 'play' && g.turn === g.seat && g.st.t === g.seat && !busyAnim(); }
@@ -673,7 +674,7 @@ function draw(ts) {
       hexPath(P[0], P[1] + bobY, SZ * 0.72); cx.stroke(); cx.setLineDash([]);
       cx.fillStyle = legalMap[i].j ? 'rgba(140,90,255,.35)' : hexA(COL[g.seat], 0.35);
       cx.beginPath(); cx.arc(P[0], P[1] + bobY, SZ * 0.16, 0, 7); cx.fill();
-      if (legalMap[i].j) { cx.fillStyle = '#fff'; cx.font = '800 ' + Math.round(SZ * 0.32) + 'px system-ui,sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText('🦭', P[0], P[1] + bobY - SZ * 0.42); }
+      if (legalMap[i].j) { cx.fillStyle = '#fff'; cx.font = '800 ' + Math.round(SZ * 0.32) + 'px system-ui,sans-serif'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText('', P[0], P[1] + bobY - SZ * 0.42); }
     }
     if (preview && sel.phase !== 'move' && st.n > 0 && isFree(preview, i) && !chosen) {
       cx.fillStyle = 'rgba(30,90,150,.16)'; cx.beginPath(); cx.arc(P[0], P[1] + bobY, SZ * 0.12, 0, 7); cx.fill();
@@ -771,7 +772,7 @@ function updateUI() {
     var el = $(pair[0]), s = pair[1];
     el.querySelector('.dot').style.background = COL[s];
     el.querySelector('.nm').textContent = (s === me ? (g.kind === 'online' ? g.names[s] + ' (du)' : 'Du') : g.names[s]);
-    el.querySelector('.sub').textContent = (g.st.j[s] ? '🦭 Sprung bereit' : '🦭 Sprung weg');
+    el.querySelector('.sub').textContent = (g.st.j[s] ? ' Sprung bereit' : ' Sprung weg');
     var on = g.status === 'play' && g.st.t === s;
     el.classList.toggle('on', on);
     el.style.borderColor = on ? COL[s] : 'rgba(255,255,255,.08)';
@@ -781,8 +782,8 @@ function updateUI() {
   var h = '';
   if (g.status === 'done') {
     var w = g.result ? g.result.winner : null;
-    h = w === null || w === undefined ? 'Partie vorbei – unentschieden.' : (w === me ? 'Partie vorbei – du hast gewonnen! 🎉' : 'Partie vorbei – ' + g.names[w] + ' hat gewonnen.');
-  } else if (g.st.t !== me || g.turn !== me) h = '🤖 überlegt …';
+    h = w === null || w === undefined ? 'Partie vorbei – unentschieden.' : (w === me ? 'Partie vorbei – du hast gewonnen! ' : 'Partie vorbei – ' + g.names[w] + ' hat gewonnen.');
+  } else if (g.st.t !== me || g.turn !== me) h = ' überlegt …';
   else if (busyAnim()) h = g.names[other] + ' hat gezogen.';
   else if (sel.phase === 'move') h = g.st.n === 0 ? 'Du fängst an! Tipp eine leuchtende Scholle an. (Im ersten Zug versinkt noch nichts.)' : 'Du bist dran: Tipp eine leuchtende Scholle an.';
   else if (sel.phase === 'sink') h = 'Jetzt eine freie Scholle antippen – sie versinkt.';
@@ -792,9 +793,9 @@ function updateUI() {
   $('bBack').classList.toggle('hide', !showBack);
   $('bGo').classList.toggle('hide', !(myTurn() && sel.phase === 'confirm'));
   $('bFlag').disabled = !g || g.status !== 'play';
-  $('bSnd').textContent = SET.snd ? '🔊' : '🔇';
+  $('bSnd').textContent = SET.snd ? '' : '';
   $('bFx').textContent = SET.fx ? 'viel' : 'wenig';
-  $('bPractice').textContent = g.kind === 'online' ? '🎯 Üben gegen den Computer' : '🎯 Neue Übungspartie';
+  $('bPractice').textContent = g.kind === 'online' ? ' Üben gegen den Computer' : ' Neue Übungspartie';
   dirty();
 }
 function updateClock() {
@@ -804,7 +805,7 @@ function updateClock() {
     if (!g || !g.clock) { el.textContent = ''; return; }
     var s = k === 0 ? g.seat : 1 - g.seat, ms = g.clock.left[s];
     if (g.status === 'play' && g.turn === s) ms -= performance.now() - g.clock.at;
-    el.textContent = '⏱ ' + fmtClock(ms);
+    el.textContent = ' ' + fmtClock(ms);
   });
 }
 setInterval(function () { if (cur && cur.clock) updateClock(); }, 500);
@@ -921,7 +922,7 @@ function showEnd(g) {
   if (cur !== g) return;
   var w = g.result ? g.result.winner : null, reason = (g.result && g.result.reason) || '';
   var me = g.seat;
-  $('endTitle').textContent = w === null || w === undefined ? 'Unentschieden 🤝' : (w === me ? 'Gewonnen! 🎉' : 'Knapp vorbei! 🐧');
+  $('endTitle').textContent = w === null || w === undefined ? 'Unentschieden ' : (w === me ? 'Gewonnen! ' : 'Knapp vorbei! ');
   var txt;
   if (reason === 'Aufgegeben') txt = w === me ? g.names[1 - me] + ' hat aufgegeben.' : 'Du hast aufgegeben.';
   else if (reason === 'Eingeschlossen' || !reason) txt = w === me ? g.names[1 - me] + ' kann nicht mehr springen. Stark eingesperrt!' : 'Dein Pinguin kann nicht mehr springen. Nächstes Mal klappt\'s!';
@@ -970,7 +971,7 @@ function miniSvg(rad, spec) {
   var steps = [
     [miniSvg(2, a), '1. Springen', 'Dein Pinguin springt 1 oder 2 Schollen geradeaus – in 6 Richtungen. Nicht über Wasser.'],
     [miniSvg(2, b), '2. Versenken', 'Dann tippst du eine freie Scholle an. Sie bricht und versinkt für immer.'],
-    [miniSvg(2, d), '3. Robbensprung 🦭', 'Einmal pro Partie: 2 oder 3 weit springen, sogar über Wasser!'],
+    [miniSvg(2, d), '3. Robbensprung ', 'Einmal pro Partie: 2 oder 3 weit springen, sogar über Wasser!'],
     [miniSvg(2, c), '4. Gewinnen', 'Wer zu Beginn seines Zugs nicht mehr springen kann, verliert. Sperr den anderen ein!']
   ];
   $('steps').innerHTML = steps.map(function (s) { return '<div class="step">' + s[0] + '<div><b>' + s[1] + '</b>' + s[2] + '</div></div>'; }).join('');

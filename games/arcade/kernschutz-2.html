@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
+<script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Kernschutz 2</title>
@@ -233,27 +234,27 @@ const Arcade = { legacy(def) { DEF = def; } };
   const AIM_TURN = [0, 360, 480, 600, 780, 1080];  // Drehtempo der Zielhilfe in °/s
   const novaCd = l => Math.max(2.5, 7.5 - l);
   const SKILLS = [
-    { id: 'aim', name: 'Zielhilfe', icon: '🎯', cat: 'Angriff', max: 5, desc: 'Der Kern zielt von selbst auf den nächsten Gegner (Fernkämpfer zuerst). Ohne diesen Skill zielst du mit Maus oder Finger.',
+    { id: 'aim', name: 'Zielhilfe', icon: '', cat: 'Angriff', max: 5, desc: 'Der Kern zielt von selbst auf den nächsten Gegner (Fernkämpfer zuerst). Ohne diesen Skill zielst du mit Maus oder Finger.',
       eff: l => `Drehtempo ${AIM_TURN[l]}°/s${l >= 3 ? ' · zielt vor (trifft schnelle Gegner)' : ''}${l >= 5 ? ' · Kugeln 30 % schneller' : ''}` },
-    { id: 'rate', name: 'Schnellfeuer', icon: '⚡', cat: 'Angriff', max: 8, desc: 'Der Kern schießt schneller.', eff: l => `+${18 * l} % Feuerrate` },
-    { id: 'dmg', name: 'Wucht', icon: '💥', cat: 'Angriff', max: 10, desc: 'Alle Angriffe richten mehr Schaden an (auch Klingen, Nova, Blitze, Raketen, Feuer).', eff: l => `+${25 * l} % Schaden` },
-    { id: 'multi', name: 'Streuschuss', icon: '🔱', cat: 'Angriff', max: 5, desc: 'Mehr Kugeln pro Schuss, leicht aufgefächert.', eff: l => `${1 + l} Kugeln pro Schuss` },
-    { id: 'pierce', name: 'Durchschlag', icon: '🗡️', cat: 'Angriff', max: 5, desc: 'Kugeln fliegen durch Gegner hindurch und treffen weitere.', eff: l => `durchbohrt ${l} Gegner` },
-    { id: 'crit', name: 'Volltreffer', icon: '🎲', cat: 'Angriff', max: 5, desc: 'Manche Kugeln sind kritische Treffer.', eff: l => `${7 * l} % Chance auf 2,5-fachen Schaden` },
-    { id: 'blade', name: 'Klingenring', icon: '🌀', cat: 'Angriff', max: 6, desc: 'Klingen kreisen um den Kern, schneiden Gegner und blocken feindliche Geschosse.', eff: l => `${l} Klinge${l > 1 ? 'n' : ''} · je 22 Schaden/s` },
-    { id: 'nova', name: 'Nova', icon: '💫', cat: 'Angriff', max: 5, desc: 'Eine Schockwelle trifft alle Gegner in der Nähe und stößt sie zurück.', eff: l => `alle ${novaCd(l)} s · ${25 + 10 * l} Schaden · Radius ${200 + 15 * l}` },
-    { id: 'chain', name: 'Kettenblitz', icon: '🌩️', cat: 'Angriff', max: 5, desc: 'Ein Blitz springt von Gegner zu Gegner.', eff: l => `alle ${(2.6 - 0.2 * l).toFixed(1).replace('.', ',')} s · ${2 + l} Ziele · 18 Schaden` },
-    { id: 'rocket', name: 'Raketen', icon: '🚀', cat: 'Angriff', max: 5, desc: 'Zielsuchende Raketen, die beim Einschlag explodieren.', eff: l => `${l} Rakete${l > 1 ? 'n' : ''} alle ${(3.4 - 0.3 * l).toFixed(1).replace('.', ',')} s · 35 Schaden im Umkreis 60` },
-    { id: 'frost', name: 'Frostfeld', icon: '❄️', cat: 'Angriff', max: 5, desc: 'Gegner in der Nähe des Kerns werden langsamer.', eff: l => `−${15 * l} % Tempo im Umkreis 170` },
-    { id: 'burn', name: 'Brandmunition', icon: '🔥', cat: 'Angriff', max: 5, desc: 'Kugeln setzen Gegner in Brand.', eff: l => `${4 * l} Schaden/s für 3 s` },
-    { id: 'shield', name: 'Schutzschild', icon: '🛡️', cat: 'Abwehr', max: 6, desc: 'Ein Schild fängt Schaden ab, bevor er die HP trifft. Lädt sich wieder auf, wenn der Kern 3 s keinen Treffer bekommt.', eff: l => `${20 * l} Schildpunkte · lädt mit ${6 + 2 * l}/s` },
-    { id: 'plate', name: 'Panzerplatten', icon: '🧱', cat: 'Abwehr', max: 5, desc: 'Der Kern bekommt weniger Schaden.', eff: l => `−${7 * l} % Schaden` },
-    { id: 'reflect', name: 'Reflektor', icon: '🪞', cat: 'Abwehr', max: 4, desc: 'Feindliche Geschosse prallen manchmal ab und fliegen zurück.', eff: l => `${15 * l} % Chance · zurück mit 3-fachem Schaden` },
-    { id: 'push', name: 'Rückstoß', icon: '💨', cat: 'Abwehr', max: 4, desc: 'Kugeln stoßen Gegner zurück.', eff: l => `${8 * l} Pixel Rückstoß pro Treffer` },
-    { id: 'wavefix', name: 'Wellenreparatur', icon: '🔧', cat: 'Heilung', max: 5, desc: 'Repariert den Kern nach jeder geschafften Welle.', eff: l => `+${5 * l} HP pro geschaffter Welle` },
-    { id: 'souls', name: 'Seelensammler', icon: '👻', cat: 'Heilung', max: 5, desc: 'Sammelt die Seelen besiegter Gegner.', eff: l => `+${2 * l} HP alle 20 besiegten Gegner` },
-    { id: 'emergency', name: 'Notfallprotokoll', icon: '🚨', cat: 'Heilung', max: 3, desc: 'Springt ein, wenn es knapp wird – einmal pro Welle.', eff: l => `unter 30 HP: +${15 * l} HP und 3 s unverwundbar` },
-    { id: 'trophy', name: 'Trophäenjäger', icon: '🏆', cat: 'Heilung', max: 4, desc: 'Belohnt das Besiegen starker Gegner (★ im Lexikon) und Bosse.', eff: l => `+${3 * l} HP pro starkem Gegner · +${25 * l} HP pro Boss` },
+    { id: 'rate', name: 'Schnellfeuer', icon: '', cat: 'Angriff', max: 8, desc: 'Der Kern schießt schneller.', eff: l => `+${18 * l} % Feuerrate` },
+    { id: 'dmg', name: 'Wucht', icon: '', cat: 'Angriff', max: 10, desc: 'Alle Angriffe richten mehr Schaden an (auch Klingen, Nova, Blitze, Raketen, Feuer).', eff: l => `+${25 * l} % Schaden` },
+    { id: 'multi', name: 'Streuschuss', icon: '', cat: 'Angriff', max: 5, desc: 'Mehr Kugeln pro Schuss, leicht aufgefächert.', eff: l => `${1 + l} Kugeln pro Schuss` },
+    { id: 'pierce', name: 'Durchschlag', icon: '', cat: 'Angriff', max: 5, desc: 'Kugeln fliegen durch Gegner hindurch und treffen weitere.', eff: l => `durchbohrt ${l} Gegner` },
+    { id: 'crit', name: 'Volltreffer', icon: '', cat: 'Angriff', max: 5, desc: 'Manche Kugeln sind kritische Treffer.', eff: l => `${7 * l} % Chance auf 2,5-fachen Schaden` },
+    { id: 'blade', name: 'Klingenring', icon: '', cat: 'Angriff', max: 6, desc: 'Klingen kreisen um den Kern, schneiden Gegner und blocken feindliche Geschosse.', eff: l => `${l} Klinge${l > 1 ? 'n' : ''} · je 22 Schaden/s` },
+    { id: 'nova', name: 'Nova', icon: '', cat: 'Angriff', max: 5, desc: 'Eine Schockwelle trifft alle Gegner in der Nähe und stößt sie zurück.', eff: l => `alle ${novaCd(l)} s · ${25 + 10 * l} Schaden · Radius ${200 + 15 * l}` },
+    { id: 'chain', name: 'Kettenblitz', icon: '', cat: 'Angriff', max: 5, desc: 'Ein Blitz springt von Gegner zu Gegner.', eff: l => `alle ${(2.6 - 0.2 * l).toFixed(1).replace('.', ',')} s · ${2 + l} Ziele · 18 Schaden` },
+    { id: 'rocket', name: 'Raketen', icon: '', cat: 'Angriff', max: 5, desc: 'Zielsuchende Raketen, die beim Einschlag explodieren.', eff: l => `${l} Rakete${l > 1 ? 'n' : ''} alle ${(3.4 - 0.3 * l).toFixed(1).replace('.', ',')} s · 35 Schaden im Umkreis 60` },
+    { id: 'frost', name: 'Frostfeld', icon: '', cat: 'Angriff', max: 5, desc: 'Gegner in der Nähe des Kerns werden langsamer.', eff: l => `−${15 * l} % Tempo im Umkreis 170` },
+    { id: 'burn', name: 'Brandmunition', icon: '', cat: 'Angriff', max: 5, desc: 'Kugeln setzen Gegner in Brand.', eff: l => `${4 * l} Schaden/s für 3 s` },
+    { id: 'shield', name: 'Schutzschild', icon: '', cat: 'Abwehr', max: 6, desc: 'Ein Schild fängt Schaden ab, bevor er die HP trifft. Lädt sich wieder auf, wenn der Kern 3 s keinen Treffer bekommt.', eff: l => `${20 * l} Schildpunkte · lädt mit ${6 + 2 * l}/s` },
+    { id: 'plate', name: 'Panzerplatten', icon: '', cat: 'Abwehr', max: 5, desc: 'Der Kern bekommt weniger Schaden.', eff: l => `−${7 * l} % Schaden` },
+    { id: 'reflect', name: 'Reflektor', icon: '', cat: 'Abwehr', max: 4, desc: 'Feindliche Geschosse prallen manchmal ab und fliegen zurück.', eff: l => `${15 * l} % Chance · zurück mit 3-fachem Schaden` },
+    { id: 'push', name: 'Rückstoß', icon: '', cat: 'Abwehr', max: 4, desc: 'Kugeln stoßen Gegner zurück.', eff: l => `${8 * l} Pixel Rückstoß pro Treffer` },
+    { id: 'wavefix', name: 'Wellenreparatur', icon: '', cat: 'Heilung', max: 5, desc: 'Repariert den Kern nach jeder geschafften Welle.', eff: l => `+${5 * l} HP pro geschaffter Welle` },
+    { id: 'souls', name: 'Seelensammler', icon: '', cat: 'Heilung', max: 5, desc: 'Sammelt die Seelen besiegter Gegner.', eff: l => `+${2 * l} HP alle 20 besiegten Gegner` },
+    { id: 'emergency', name: 'Notfallprotokoll', icon: '', cat: 'Heilung', max: 3, desc: 'Springt ein, wenn es knapp wird – einmal pro Welle.', eff: l => `unter 30 HP: +${15 * l} HP und 3 s unverwundbar` },
+    { id: 'trophy', name: 'Trophäenjäger', icon: '', cat: 'Heilung', max: 4, desc: 'Belohnt das Besiegen starker Gegner (★ im Lexikon) und Bosse.', eff: l => `+${3 * l} HP pro starkem Gegner · +${25 * l} HP pro Boss` },
   ];
   const SK = Object.fromEntries(SKILLS.map(s => [s.id, s]));
   const CAT_COL = { Angriff: C.orange, Abwehr: C.cyan, Heilung: C.green };
@@ -448,7 +449,7 @@ const Arcade = { legacy(def) { DEF = def; } };
 
   /* ---------------------------------------------------------------- Spiel */
   const game = {
-    id: 'defense2', name: 'Kernschutz 2', cat: 'Shooter', glyph: '🛡️', colors: [C.cyan, C.red],
+    id: 'defense2', name: 'Kernschutz 2', cat: 'Shooter', glyph: '', colors: [C.cyan, C.red],
     desc: 'Verteidige den Kern (100 HP) gegen 30 Gegnerarten. Nach jeder Welle wählst du einen Skill – auch Zielhilfe, Schilde und Heilung. Lexika: [Q] Gegner, [E] Skills.',
     controls: '[Maus] / Finger zielen | Skill: Klick oder [1][2][3] | [Q] Gegner-Lexikon | [E] Skill-Lexikon',
     touch: null, lives: 0, comboTime: 1.5, w: 900, h: 560, goal: 6000,
@@ -973,7 +974,7 @@ const Arcade = { legacy(def) { DEF = def; } };
       if (shMax) g.text(`Schild ${Math.floor(s.shield)}`, x + w + 10, y + h + 7, { size: 11, color: C.cyan, align: 'left', weight: 700 });
       const left = s.toSpawn + s.foes.length + (s.bossQ ? 1 : 0);
       g.text(`Welle ${s.wave}${s.choice ? ' geschafft' : ` · noch ${left}`}${armorBase(s.wave) ? ` · Panzerung ${armorBase(s.wave)}` : ''}`, x, y + h + (shMax ? 26 : 18), { size: 13, color: 'rgba(255,255,255,.6)', align: 'left', weight: 600 });
-      for (const [r, label] of [[UI.btnFoes, '📖 Gegner  Q'], [UI.btnSkills, '✨ Skills  E']]) {
+      for (const [r, label] of [[UI.btnFoes, ' Gegner  Q'], [UI.btnSkills, ' Skills  E']]) {
         const hov = inRect(g.ptr, r) && !coarse();
         g.rect(r.x, r.y, r.w, r.h, hov ? 'rgba(34,211,238,.28)' : 'rgba(255,255,255,.09)', 0, 10);
         g.text(label, r.x + r.w / 2, r.y + r.h / 2 + 1, { size: 13, color: C.white, weight: 700 });
@@ -1008,7 +1009,7 @@ const Arcade = { legacy(def) { DEF = def; } };
       c.fillStyle = 'rgba(3,4,8,.82)'; c.fillRect(0, 0, g.W, g.H);
       g.rect(P.x, P.y, P.w, P.h, '#10121c', 0, 18);
       c.strokeStyle = 'rgba(255,255,255,.12)'; c.lineWidth = 1; c.beginPath(); c.roundRect(P.x, P.y, P.w, P.h, 18); c.stroke();
-      g.text(b.tab === 'foes' ? '📖 Gegner-Lexikon' : '✨ Skill-Lexikon', 44, 50, { size: 18, color: C.white, align: 'left' });
+      g.text(b.tab === 'foes' ? ' Gegner-Lexikon' : ' Skill-Lexikon', 44, 50, { size: 18, color: C.white, align: 'left' });
       for (const [r, label, on] of [[UI.tabFoes, 'Gegner [Q]', b.tab === 'foes'], [UI.tabSkills, 'Skills [E]', b.tab === 'skills']]) {
         g.rect(r.x, r.y, r.w, r.h, on ? 'rgba(34,211,238,.25)' : 'rgba(255,255,255,.06)', 0, 10);
         g.text(label, r.x + r.w / 2, r.y + r.h / 2 + 1, { size: 13, color: on ? C.white : 'rgba(255,255,255,.6)' });
@@ -1032,7 +1033,7 @@ const Arcade = { legacy(def) { DEF = def; } };
         if (known) drawFoe(c, F, cx, cy, rr, t, -Math.PI / 2);
         else { drawFoe(c, F, cx, cy, rr, 0, -Math.PI / 2, { col: '#2a2d3a', alpha: 1 }); g.text('?', cx, cy + 1, { size: 15, color: 'rgba(255,255,255,.5)' }); }
         g.text(known ? F.name : '???', cx, r.y + r.h - 11, { size: 9.5, color: known ? 'rgba(255,255,255,.75)' : 'rgba(255,255,255,.35)', weight: 600 });
-        if (F.boss || F.elite) g.text(F.boss ? '👑' : '★', r.x + r.w - 9, r.y + 9, { size: 10, color: C.gold });
+        if (F.boss || F.elite) g.text(F.boss ? '' : '★', r.x + r.w - 9, r.y + 9, { size: 10, color: C.gold });
       }
       // Detailseite
       const X = 500, W = 350, F = FOES[b.sel], w = s.wave;
@@ -1058,7 +1059,7 @@ const Arcade = { legacy(def) { DEF = def; } };
       }
       drawFoe(c, F, cx, 150, Math.min(44, F.r * (F.boss ? 1 : 1.9)), t, 0);
       g.text(F.name, cx, 228, { size: 22, color: C.white });
-      g.text(F.boss ? '👑 Boss · alle 10 Wellen' : F.elite ? `★ Starker Gegner · ab Welle ${F.wave}` : `ab Welle ${F.wave}`, cx, 250, { size: 12, color: F.boss || F.elite ? C.gold : 'rgba(255,255,255,.5)', weight: 600 });
+      g.text(F.boss ? ' Boss · alle 10 Wellen' : F.elite ? `★ Starker Gegner · ab Welle ${F.wave}` : `ab Welle ${F.wave}`, cx, 250, { size: 12, color: F.boss || F.elite ? C.gold : 'rgba(255,255,255,.5)', weight: 600 });
       const rows = [
         ['Leben', fmtN(F.hp), fmtN(F.hp * hpMult(w))],
         ['Angriffsschaden', fmtN(F.dmg), fmtN(F.dmg * dmgMult(w))],
@@ -1446,7 +1447,7 @@ const CFG = {
     $('hWave').textContent = g.s.wave;
     $('hBest').textContent = Math.max(SAVE.best, sc).toLocaleString('de-DE');
     $('hLivesBox').style.display = DEF.lives ? '' : 'none';
-    if (DEF.lives) $('lives').textContent = '♥'.repeat(Math.min(lv, 8)) || '–';
+    if (DEF.lives) $('lives').textContent = ''.repeat(Math.min(lv, 8)) || '–';
   }
 
   /* ---------- Größe: Spielfläche passt sich dem Fenster an, scharf gezeichnet ---------- */

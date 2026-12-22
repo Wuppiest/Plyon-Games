@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
+<script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -121,7 +122,7 @@
   <div id="banner" class="shadow"><div class="small">GEBIET</div><div class="big">Schrottplatz</div></div>
   <div id="charge" class="hidden"><div id="chargeBar"><div></div></div></div>
   <div id="grind" class="shadow hidden">GRIND<div id="grindBar"><div></div></div></div>
-  <div id="flagInfo" class="shadow">🚩 Flagge: in der Hand</div>
+  <div id="flagInfo" class="shadow"> Flagge: in der Hand</div>
   <div id="keysHint" class="shadow"><kbd>E</kbd> Flagge &nbsp; <kbd>R</kbd> Respawn &nbsp; <kbd>Esc</kbd> Pause</div>
 </div>
 
@@ -144,8 +145,8 @@
       <tr><td><b>Linker Daumen</b></td><td>Joystick: rollen / Sprungrichtung</td></tr>
       <tr><td><b>Rechts wischen</b></td><td>Umschauen</td></tr>
       <tr><td><b>⤒ SPRUNG</b></td><td><b>Halten</b> = aufladen, <b>loslassen</b> = springen. In der Luft an einer Wand halten = <b>grinden</b></td></tr>
-      <tr><td><b>🦶 SCHLEICH</b></td><td>An/aus: langsamer, du rollst nicht über Kanten</td></tr>
-      <tr><td><b>🚩 FLAGGE</b></td><td>Checkpoint setzen / aufheben</td></tr>
+      <tr><td><b> SCHLEICH</b></td><td>An/aus: langsamer, du rollst nicht über Kanten</td></tr>
+      <tr><td><b> FLAGGE</b></td><td>Checkpoint setzen / aufheben</td></tr>
       <tr><td><b>↺ RESPAWN</b></td><td>Zurück zur Flagge (oder zum Start)</td></tr>
       <tr><td colspan="2" style="text-align:center;opacity:.75;padding-top:8px">Tipp: Querformat. Für Vollbild in Safari „Zum Home-Bildschirm“ hinzufügen.</td></tr>
     </table>
@@ -172,7 +173,7 @@
 
 <div id="win" class="overlay hidden">
   <div class="panel">
-    <h2>🦆 Geschafft!</h2>
+    <h2> Geschafft!</h2>
     <div class="sub">Die Ente ist (fast) beeindruckt.</div>
     <div class="bigtime" id="winTime">00:00.00</div>
     <div id="winRecord" class="record hidden">NEUE BESTZEIT!</div>
@@ -192,16 +193,16 @@
 <div id="touch">
   <div id="stickHint">Joystick<br>(Daumen<br>hier hin)</div>
   <div id="stickBase"><div id="stickKnob"></div></div>
-  <div class="tbtn" id="tPause"><span class="ic">⏸</span></div>
+  <div class="tbtn" id="tPause"><span class="ic"></span></div>
   <div class="tbtn" id="tRespawn"><span class="ic">↺</span>RESPAWN</div>
-  <div class="tbtn" id="tFlag"><span class="ic">🚩</span>FLAGGE</div>
-  <div class="tbtn" id="tSneak"><span class="ic">🦶</span>SCHLEICH</div>
+  <div class="tbtn" id="tFlag"><span class="ic"></span>FLAGGE</div>
+  <div class="tbtn" id="tSneak"><span class="ic"></span>SCHLEICH</div>
   <div class="tbtn" id="tJump"><span class="ic">⤒</span>SPRUNG</div>
-  <div class="tbtn hidden" id="tTalk">🦆 Mit der Ente reden</div>
+  <div class="tbtn hidden" id="tTalk"> Mit der Ente reden</div>
 </div>
 
 <div id="dialog" class="hidden">
-  <div class="name">🦆 DIE GUMMIENTE</div>
+  <div class="name"> DIE GUMMIENTE</div>
   <div class="text" id="dlgText"></div>
   <div class="opts" id="dlgOpts"></div>
 </div>
@@ -1540,7 +1541,7 @@ function landTime(v, dy, g) { return (v + Math.sqrt(Math.max(0, v * v - 2 * g * 
 
 const TOUCH_DEVICE = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches) || (navigator.maxTouchPoints > 0 && 'ontouchstart' in window);
 function makeSign(lines, x, y, z, faceX, faceZ, accent = '#ffb52e') {
-  if (TOUCH_DEVICE) lines = lines.map((l) => l.replace('LEERTASTE', 'SPRUNG-KNOPF').replace('E = ', '🚩 = ').replace('R = ', '↺ = ').replace(' (F)', ''));
+  if (TOUCH_DEVICE) lines = lines.map((l) => l.replace('LEERTASTE', 'SPRUNG-KNOPF').replace('E = ', ' = ').replace('R = ', '↺ = ').replace(' (F)', ''));
   const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 512;
   const c = cv.getContext('2d');
   c.fillStyle = '#1b1f33'; c.strokeStyle = accent; c.lineWidth = 22;
@@ -2536,7 +2537,7 @@ function tryPlaceFlag() {
   flag.pos.copy(P.landPoint); flag.carried = false; flag.pending = false;
   flagGroup.position.copy(flag.pos); flagGroup.visible = true;
   flagPlane.position.set(flag.pos.x, flag.pos.y + 0.03, flag.pos.z);
-  toast('🚩 Flagge gesetzt!');
+  toast(' Flagge gesetzt!');
   SFX.flagSet();
 }
 function pressE() {
@@ -2548,7 +2549,7 @@ function pressE() {
   } else {
     const d = Math.hypot(P.pos.x - flag.pos.x, P.pos.z - flag.pos.z);
     if (d < 2.6 && Math.abs(P.pos.y - flag.pos.y) < 3) {
-      flag.carried = true; flagGroup.visible = false; toast('🚩 Flagge aufgehoben.'); SFX.flagPick();
+      flag.carried = true; flagGroup.visible = false; toast(' Flagge aufgehoben.'); SFX.flagPick();
     } else { toast('Zu weit weg von der Flagge (' + Math.round(P.pos.distanceTo(flag.pos)) + ' m).'); SFX.error(); }
   }
 }
@@ -2667,12 +2668,12 @@ function updateHUD(dt) {
   $('height').firstChild.textContent = Math.max(0, Math.round(P.pos.y)) + ' m';
   $('height').querySelector('small').textContent = 'Ziel: ' + Math.round(WORLD.goalY) + ' m';
   const fi = $('flagInfo');
-  if (flag.carried) fi.textContent = flag.pending ? '🚩 Flagge: wird bei Landung gesetzt…' : '🚩 Flagge: in der Hand';
-  else { const dy = Math.round(flag.pos.y - P.pos.y); fi.textContent = '🚩 Flagge: gesetzt (' + (dy > 0 ? '+' : '') + dy + ' m)'; }
+  if (flag.carried) fi.textContent = flag.pending ? ' Flagge: wird bei Landung gesetzt…' : ' Flagge: in der Hand';
+  else { const dy = Math.round(flag.pos.y - P.pos.y); fi.textContent = ' Flagge: gesetzt (' + (dy > 0 ? '+' : '') + dy + ' m)'; }
   fi.classList.toggle('pending', flag.pending);
   let prompt = '';
   if (!dlg.open && nearDuck()) prompt = TOUCH.enabled ? '' : '<kbd>F</kbd> Mit der Ente reden';
-  else if (!flag.carried && Math.hypot(P.pos.x - flag.pos.x, P.pos.z - flag.pos.z) < 2.6 && Math.abs(P.pos.y - flag.pos.y) < 3) prompt = TOUCH.enabled ? '🚩-Knopf: Flagge aufheben' : '<kbd>E</kbd> Flagge aufheben';
+  else if (!flag.carried && Math.hypot(P.pos.x - flag.pos.x, P.pos.z - flag.pos.z) < 2.6 && Math.abs(P.pos.y - flag.pos.y) < 3) prompt = TOUCH.enabled ? '-Knopf: Flagge aufheben' : '<kbd>E</kbd> Flagge aufheben';
   const pe = $('prompt'); pe.classList.toggle('hidden', !prompt); if (prompt && pe.innerHTML !== prompt) pe.innerHTML = prompt;
   const ch = P.state === 'ground' && P.charge > 0;
   $('charge').classList.toggle('hidden', !ch);
@@ -2858,7 +2859,7 @@ function pressKey(code, repeat = false) {
     case 'Space': if (P.state === 'ground') P.tap = true; break; // very short taps between two physics steps still jump
     case 'KeyE': pressE(); break;
     case 'KeyR': setConfirm(true); SFX.click(); break;
-    case 'KeyM': toast(SFX.toggleMute() ? '🔇 Ton aus (M)' : '🔊 Ton an (M)'); break;
+    case 'KeyM': toast(SFX.toggleMute() ? ' Ton aus (M)' : ' Ton an (M)'); break;
     case 'KeyF': if (!dlg.open && nearDuck()) openDialog('start'); break;
     case 'Digit1': case 'Numpad1': chooseOption(0); break;
     case 'Digit2': case 'Numpad2': chooseOption(1); break;

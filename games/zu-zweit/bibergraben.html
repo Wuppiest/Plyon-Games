@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8">
+<html lang="de"><head>
+<script src="../../assets/icons.js"></script><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Bibergraben</title>
 <style>
@@ -26,14 +27,14 @@ button.sel{background:#ffd75e}button:disabled{opacity:.45}
 <canvas id="c"></canvas>
 <div class="hud"><div class="pl p0" id="h0"></div><div class="pl p1" id="h1"></div></div>
 <div id="msg"></div>
-<div class="top"><button id="bs">🔊</button><button id="bg">▲</button><button id="bp">⏸</button></div>
-<div class="bar" id="bar"><button id="tDig">⛏ Graben</button><button id="tDam">🪵 Damm</button><button id="undo">↶</button><button id="ok">✔ Fertig</button></div>
+<div class="top"><button id="bs"></button><button id="bg">▲</button><button id="bp"></button></div>
+<div class="bar" id="bar"><button id="tDig"> Graben</button><button id="tDam"> Damm</button><button id="undo">↶</button><button id="ok"> Fertig</button></div>
 <div class="ov" id="start"><div class="box"><h1>Bibergraben</h1>
 <svg viewBox="0 0 200 90" width="100%" height="110"><rect width="200" height="90" rx="10" fill="#5c9a48"/><circle cx="100" cy="10" r="9" fill="#5ab8f0"/><path d="M100 18 V45 H30 V78" stroke="#5ab8f0" stroke-width="9" fill="none"/><path d="M100 45 H150" stroke="#5ab8f0" stroke-width="9" fill="none"/><rect x="152" y="39" width="12" height="13" fill="#7a4e24"/><ellipse cx="30" cy="80" rx="18" ry="8" fill="#ffb26b"/><ellipse cx="170" cy="80" rx="18" ry="8" fill="#9fd8ff"/></svg>
 <p><b>So geht's:</b> Oben sprudelt die Quelle. Unten hat jeder Biber seinen Teich.</p>
-<p>⛏ <b>Graben:</b> Grabe 2 Felder neben Wasser oder neben deinem Teich. Wasser fließt durch alle Gräben, die mit der Quelle verbunden sind.</p>
-<p>🪵 <b>Damm:</b> Statt zu graben baust du 1 Damm. Er sperrt das Feld für immer. Jeder hat 6 Dämme.</p>
-<p>💧 Nach jedem Zug bekommt jeder Teich, zu dem Wasser fließt, 1 Tropfen. Wer zuerst genug Tropfen hat, gewinnt!</p>
+<p> <b>Graben:</b> Grabe 2 Felder neben Wasser oder neben deinem Teich. Wasser fließt durch alle Gräben, die mit der Quelle verbunden sind.</p>
+<p> <b>Damm:</b> Statt zu graben baust du 1 Damm. Er sperrt das Feld für immer. Jeder hat 6 Dämme.</p>
+<p> Nach jedem Zug bekommt jeder Teich, zu dem Wasser fließt, 1 Tropfen. Wer zuerst genug Tropfen hat, gewinnt!</p>
 <button id="go">Los geht's</button></div></div>
 <div class="ov hide" id="pause"><div class="box"><h1>Pause</h1><button id="cont">Weiter</button><button id="res">Aufgeben</button></div></div>
 <div class="ov hide" id="conf"><div class="box"><h1>Aufgeben?</h1><p style="text-align:center">Willst du wirklich aufgeben?</p><button id="cy">Ja</button><button id="cn">Nein</button></div></div>
@@ -138,9 +139,9 @@ function curG(){let g=S.g;for(const a of acts)g=setC(g,a.i,a.t=='g'?'~':'#');ret
 function myTurn(){return S&&status=='play'&&turn==seat&&!paused}
 function used(){return acts.reduce((s,a)=>s+(a.t=='g'?1:2),0)}
 function legal(i){if(!myTurn())return false;const g=curG(),left=budget(S)-used();if(tool=='g')return left>=1&&canDig(g,i,seat);return left>=2&&S.dm[seat]-acts.filter(a=>a.t=='d').length>0&&canDam(g,i)}
-function hud(){for(let p=0;p<2;p++){const e=$('h'+p);e.className='pl p'+p+(turn==p&&status=='play'?' on':'');let t='';if(clock&&clock.left){const ms=clock.left[p];t=' ⏱'+Math.floor(ms/60000)+':'+String(Math.floor(ms/1000)%60).padStart(2,'0')}
-  e.innerHTML='<b>'+esc(names[p])+(p==seat?' (du)':'')+'</b><br>💧 '+S.s[p]+' / '+S.ziel+' · 🪵 '+S.dm[p]+t}
- const m=$('msg');if(status!='play')m.textContent='Partie vorbei';else if(turn!=seat)m.textContent=names[turn]+' ist am Zug …';else{const l=budget(S)-used();m.textContent=l>0?(S.n==0?'Erster Zug: nur 1 Graben.':'Du bist dran! Noch '+l+(l==1?' Graben':' Gräben oder 1 Damm')):'Tippe auf ✔ Fertig'}
+function hud(){for(let p=0;p<2;p++){const e=$('h'+p);e.className='pl p'+p+(turn==p&&status=='play'?' on':'');let t='';if(clock&&clock.left){const ms=clock.left[p];t=' '+Math.floor(ms/60000)+':'+String(Math.floor(ms/1000)%60).padStart(2,'0')}
+  e.innerHTML='<b>'+esc(names[p])+(p==seat?' (du)':'')+'</b><br> '+S.s[p]+' / '+S.ziel+' ·  '+S.dm[p]+t}
+ const m=$('msg');if(status!='play')m.textContent='Partie vorbei';else if(turn!=seat)m.textContent=names[turn]+' ist am Zug …';else{const l=budget(S)-used();m.textContent=l>0?(S.n==0?'Erster Zug: nur 1 Graben.':'Du bist dran! Noch '+l+(l==1?' Graben':' Gräben oder 1 Damm')):'Tippe auf  Fertig'}
  $('bar').style.visibility=myTurn()?'visible':'hidden';$('ok').disabled=!used();$('undo').disabled=!acts.length;$('tDam').disabled=S.dm[seat]<=0||S.n==0;
  $('tDig').classList.toggle('sel',tool=='g');$('tDam').classList.toggle('sel',tool=='d')}
 function esc(s){return String(s).replace(/[<>&"]/g,c=>'&#'+c.charCodeAt(0)+';')}
@@ -163,14 +164,14 @@ function commit(ns,p){const prevW=wet(S.g);S=ns;const o=over(S);const nt=1-p;
  turn=nt;afterMove(prevW);if(o){status='done';showEnd(o.w)}else if(test&&turn==1)setTimeout(botTurn,900)}
 function afterMove(prevW){const w=wet(S.g);for(let p=0;p<2;p++)if(w[PD[p]]){puff(PD[p],10);if(!prevW[PD[p]])beep(700,.2)}draw()}
 function botTurn(){if(status!='play'||turn!=1)return;if(paused||panic){setTimeout(botTurn,500);return}const a=botMove(S,1);let ns=applyActs(S,1,a);if(!ns)ns=applyActs(S,1,a.slice(0,1));if(!ns){ns=Object.assign({},S,{n:S.n+1,last:[],s:score(S)})}commit(ns,1)}
-function showEnd(w){$('et').textContent=w==null?'Unentschieden!':w==seat?'Gewonnen! 🎉':names[w]+' gewinnt';$('ed').textContent='Tropfen: '+S.s[0]+' : '+S.s[1];$('end').classList.remove('hide');if(w==seat){for(let k=0;k<3;k++)setTimeout(()=>beep(500+k*150,.2),k*180);puff(PD[seat],30)}draw()}
+function showEnd(w){$('et').textContent=w==null?'Unentschieden!':w==seat?'Gewonnen! ':names[w]+' gewinnt';$('ed').textContent='Tropfen: '+S.s[0]+' : '+S.s[1];$('end').classList.remove('hide');if(w==seat){for(let k=0;k<3;k++)setTimeout(()=>beep(500+k*150,.2),k*180);puff(PD[seat],30)}draw()}
 $('eb').onclick=()=>$('end').classList.add('hide');
 // Partikel
 function puff(i,n=6){const p=pos(i);for(let k=0;k<n;k++)parts.pl.push({x:p.x,y:.1,z:p.z,vx:(Math.random()-.5)*1.5,vy:1.5+Math.random()*1.5,vz:(Math.random()-.5)*1.5,t:1});if(parts.pl.length>60)parts.pl.splice(0,parts.pl.length-60)}
 // Ton
 let AC=null;function audioInit(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state=='suspended')AC.resume()}
 function beep(f,d){if(!snd||panic||!AC)return;const o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=f;o.frequency.exponentialRampToValueAtTime(f*1.4,AC.currentTime+d);g.gain.setValueAtTime(.15,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+d)}
-$('bs').onclick=()=>{snd=!snd;$('bs').textContent=snd?'🔊':'🔇';saveSet();audioInit()};$('bs').textContent=snd?'🔊':'🔇';
+$('bs').onclick=()=>{snd=!snd;$('bs').textContent=snd?'':'';saveSet();audioInit()};$('bs').textContent=snd?'':'';
 $('bg').onclick=()=>{setGfx((gfx+2)%3);saveSet()};
 function setPause(v){paused=v;$('pause').classList.toggle('hide',!v);if(S)draw()}
 $('bp').onclick=()=>setPause(true);$('cont').onclick=()=>setPause(false);

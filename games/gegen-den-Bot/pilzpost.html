@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8">
+<html lang="de"><head>
+<script src="../../assets/icons.js"></script><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Pilzpost Solo</title>
 <style>
@@ -22,8 +23,8 @@ html,body{margin:0;width:100vw;height:100vh;overflow:hidden;background:#1d2b1a;f
 <div class="hud"><div class="pl" id="p0"></div><div class="pl" id="p1" style="text-align:right"></div></div>
 <div id="msg">Lade …</div>
 <div id="tools"><button class="btn g" id="bPause">II</button></div>
-<div class="ov" id="ovStart"><div class="box"><h1>🍄 Pilzpost Solo</h1>
-<p>Du gegen den Pilzbot 🤖 im Pilzwald! Wer bringt zuerst <b id="zielT">5</b> Briefe nach Hause?</p>
+<div class="ov" id="ovStart"><div class="box"><h1> Pilzpost Solo</h1>
+<p>Du gegen den Pilzbot  im Pilzwald! Wer bringt zuerst <b id="zielT">5</b> Briefe nach Hause?</p>
 <ul><li><b>Hol Briefe</b> am gelben Postpilz in der Mitte (du trägst höchstens 2).</li>
 <li>Jeder Brief hat die <b>Farbe eines Pilzhauses</b>. Bleib auf dem Haus stehen – zugestellt!</li>
 <li>In deinem Zug: <b>1–2 Schritte</b> gehen, danach darfst du neben dir einen <b>Lila-Pilz</b> pflanzen. Er versperrt 2 Runden lang den Weg.</li>
@@ -103,7 +104,7 @@ function botMoveAsync(s,done){var p=s.turn,v=view(s),root=ordered(v,p,botLv==2?1
     if(i<root.length)setTimeout(step,0);else done(best);})();}
 
 // ===== Solo gegen Bot =====
-var S=null,me=0,names=['Du','Pilzbot 🤖'],status='play',clock=null,lastGood=null,botBusy=false;
+var S=null,me=0,names=['Du','Pilzbot '],status='play',clock=null,lastGood=null,botBusy=false;
 var STAT={};BOTS.forEach(function(b){STAT[b]={s:0,n:0,u:0};});var serie=0,best=0,nextStart=0,started=false;
 function send(o){try{parent.postMessage(o,'*');}catch(e){}}
 window.addEventListener('message',function(e){var d=e.data;if(!d||typeof d.type!='string'||d.type.indexOf('plyon:')!=0)return;
@@ -175,13 +176,13 @@ function myTurn(){return S&&status=='play'&&S.turn==me&&!paused;}
 function showHL(list){hl=list;if(!R)return;var m4=new THREE.Matrix4();hlMesh.count=list.length;list.forEach(function(c,i){m4.makeTranslation((c[0]-3)*GW,.03,(c[1]-3)*GW);hlMesh.setMatrixAt(i,m4);});hlMesh.instanceMatrix.needsUpdate=true;}
 function refresh(){if(!S)return;
   for(var p=0;p<2;p++){var el=$('p'+p),dots=S.carry[p].map(function(h){return '<span style="background:'+HCOL[h]+'"></span>';}).join('')||'<small>keine Briefe</small>';
-    el.innerHTML='<b>'+(p==0?'🟠 ':'🔵 ')+esc(names[p])+(p==me?' (du)':'')+'</b><div class="s">'+S.score[p]+' / '+S.ziel+'</div><div class="dots">'+dots+'</div>'+(clock&&clock.left?'<small>⏱ '+fmt(clock.left[p])+'</small>':'');
+    el.innerHTML='<b>'+(p==0?' ':' ')+esc(names[p])+(p==me?' (du)':'')+'</b><div class="s">'+S.score[p]+' / '+S.ziel+'</div><div class="dots">'+dots+'</div>'+(clock&&clock.left?'<small> '+fmt(clock.left[p])+'</small>':'');
     el.classList.toggle('on',S.turn==p&&status=='play');
     letterMesh[p]&&letterMesh[p].forEach(function(l,j){var h=S.carry[p][j];l.visible=h!=null;if(h!=null)l.material.color.set(HCOL[h]);});}
   $('zielT').textContent=S.ziel;
   if(status!='play'){showHL([]);say('Partie vorbei.');return;}
   if(myTurn()){if(phase==0){showHL(reach(S,me));say(S.carry[me].length<2?'Du bist dran: Geh zum Postpilz oder zu einem Haus!':'Du bist dran: Bring deine Briefe zu den passenden Häusern!');}}
-  else{showHL([]);phase=0;say(S.turn!=me?'🤖 überlegt …':esc(names[S.turn])+' ist am Zug …');}}
+  else{showHL([]);phase=0;say(S.turn!=me?' überlegt …':esc(names[S.turn])+' ist am Zug …');}}
 function esc(t){return String(t).replace(/[<>&]/g,'');}
 function fmt(ms){ms=Math.max(0,ms|0);var s=Math.floor(ms/1000);return Math.floor(s/60)+':'+('0'+s%60).slice(-2);}
 function say(t){$('msg').innerHTML=t;}
@@ -227,7 +228,7 @@ if(saved){$('bCont').classList.remove('hid');$('bGo').textContent='Neue Partie';
 $('bAuf').onclick=function(){$('ovAsk').classList.remove('hid');};$('bNein').onclick=function(){$('ovAsk').classList.add('hid');};
 $('bJa').onclick=function(){$('ovAsk').classList.add('hid');togglePause();if(status=='play')finish(1-me);};
 function showEnd(r){var w=r&&r.winner!==undefined?r.winner:winner(S);$('ovEnd').classList.remove('hid');
-  $('endT').textContent=w==null?'Gleichstand!':w==me?'🎉 Gewonnen!':'Knapp verloren!';$('endP').textContent=S?('Briefe: '+S.score[0]+' : '+S.score[1]):'';if(w==me){beep(523,.2);beep(659,.2,.18);beep(784,.4,.36);}}
+  $('endT').textContent=w==null?'Gleichstand!':w==me?' Gewonnen!':'Knapp verloren!';$('endP').textContent=S?('Briefe: '+S.score[0]+' : '+S.score[1]):'';if(w==me){beep(523,.2);beep(659,.2,.18);beep(784,.4,.36);}}
 document.addEventListener('visibilitychange',function(){if(document.hidden&&!paused)togglePause();});
 lbl();setup();statText();
 // ===== Schleife =====

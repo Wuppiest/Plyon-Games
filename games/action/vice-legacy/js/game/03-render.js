@@ -242,8 +242,8 @@ class Environment {
   get weather() { return CFG.WEATHER[this.wIdx]; }
   get wet() { return this.w.wet; }
   clockStr() { const h = Math.floor(this.time), m = Math.floor((this.time - h) * 60); return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`; }
-  nextTime() { this.time = (this.time + 3) % 24; UI.notify(`☀ Uhrzeit: ${this.clockStr()}`); }
-  setWeather(i) { this.wIdx = i % CFG.WEATHER.length; UI.notify(`☁ Wetter: ${this.weather.name}`); if (this.weather.lightning) this.lightT = 1.5; }
+  nextTime() { this.time = (this.time + 3) % 24; UI.notify(` Uhrzeit: ${this.clockStr()}`); }
+  setWeather(i) { this.wIdx = i % CFG.WEATHER.length; UI.notify(` Wetter: ${this.weather.name}`); if (this.weather.lightning) this.lightT = 1.5; }
   nextWeather() { this.setWeather(this.wIdx + 1); }
   initRain() {
     const N = CFG.QUALITY.ultra.rain; this.rainPos = new Float32Array(N * 6); this.drops = new Float32Array(N * 3); this.rainInit = false;

@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head>
+<script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Kometenkurier</title>
@@ -169,19 +170,19 @@ kbd{background:var(--panel2);border:1px solid var(--line);border-bottom-width:3p
 <div id="hud" class="hidden">
   <button class="hbtn" id="bPause" aria-label="Pause">II</button>
   <div class="bars">
-    <div class="bar" id="fuelBar"><div class="fill" id="fuelFill"></div><div class="lbl"><span>⛽ Tank</span><span id="fuelTxt">100%</span></div></div>
+    <div class="bar" id="fuelBar"><div class="fill" id="fuelFill"></div><div class="lbl"><span> Tank</span><span id="fuelTxt">100%</span></div></div>
     <div id="hearts"></div>
   </div>
   <div class="stats">
-    <div id="tPacks">📦 0/0</div>
-    <div id="tTimer">⏱ 0:00</div>
+    <div id="tPacks"> 0/0</div>
+    <div id="tTimer"> 0:00</div>
     <div id="cargo"></div>
   </div>
 </div>
-<button id="brake" class="hidden" aria-label="Bremse"><b>🛑</b>Bremse</button>
+<button id="brake" class="hidden" aria-label="Bremse"><b></b>Bremse</button>
 <div id="msg"></div>
 <div id="hint" class="hidden fade"></div>
-<div id="toast"><b id="toastIc">🏅</b><div><span id="toastT"></span><small id="toastS"></small></div></div>
+<div id="toast"><b id="toastIc"></b><div><span id="toastT"></span><small id="toastS"></small></div></div>
 
 <!-- Startbildschirm -->
 <div class="screen clear" id="scrStart">
@@ -190,11 +191,11 @@ kbd{background:var(--panel2);border:1px solid var(--line);border-bottom-width:3p
     <div class="sub">Pakete. Planeten. Schwerkraft.</div>
     <div class="col">
       <button class="btn primary" id="bPlay">Spielen</button>
-      <button class="btn ghost hidden" id="bMapStart">🗺️ Sternenkarte</button>
-      <button class="btn ghost" id="bHelpStart">❓ So geht's</button>
+      <button class="btn ghost hidden" id="bMapStart"> Sternenkarte</button>
+      <button class="btn ghost" id="bHelpStart"> So geht's</button>
       <div class="tog">
-        <button class="btn ghost small" id="bSnd1">🔊 Ton an</button>
-        <button class="btn ghost small" id="bMus1">🎵 Musik an</button>
+        <button class="btn ghost small" id="bSnd1"> Ton an</button>
+        <button class="btn ghost small" id="bMus1"> Musik an</button>
       </div>
       <button class="btn ghost small hidden" id="bReset">Neues Spiel beginnen</button>
     </div>
@@ -205,7 +206,7 @@ kbd{background:var(--panel2);border:1px solid var(--line);border-bottom-width:3p
 <!-- Sternenkarte -->
 <div class="screen hidden" id="scrMap">
   <div class="panel wide">
-    <div class="topbar"><button class="back" id="bMapBack" aria-label="Zurück">←</button><h2>Sternenkarte</h2><span class="pill" id="mapStars">⭐ 0</span><span class="pill" id="mapFunken">✦ 0</span></div>
+    <div class="topbar"><button class="back" id="bMapBack" aria-label="Zurück">←</button><h2>Sternenkarte</h2><span class="pill" id="mapStars"> 0</span><span class="pill" id="mapFunken">✦ 0</span></div>
     <div class="tabs" id="sysTabs"></div>
     <div class="scroll">
       <div class="sysinfo"><span id="sysName"></span><span class="muted" id="sysStars"></span></div>
@@ -213,10 +214,10 @@ kbd{background:var(--panel2);border:1px solid var(--line);border-bottom-width:3p
       <div class="grid" id="lvGrid"></div>
     </div>
     <div class="mapnav">
-      <button class="btn" id="bShop"><b>🛠️</b>Werft</button>
-      <button class="btn" id="bHangar"><b>🚀</b>Hangar</button>
-      <button class="btn" id="bBadges"><b>🏅</b>Abzeichen</button>
-      <button class="btn" id="bEndless"><b>♾️</b>Dauer&shy;lieferung</button>
+      <button class="btn" id="bShop"><b></b>Werft</button>
+      <button class="btn" id="bHangar"><b></b>Hangar</button>
+      <button class="btn" id="bBadges"><b></b>Abzeichen</button>
+      <button class="btn" id="bEndless"><b></b>Dauer&shy;lieferung</button>
     </div>
   </div>
 </div>
@@ -233,7 +234,7 @@ kbd{background:var(--panel2);border:1px solid var(--line);border-bottom-width:3p
 <!-- Hangar -->
 <div class="screen hidden" id="scrHangar">
   <div class="panel wide">
-    <div class="topbar"><button class="back" data-back="scrMap" aria-label="Zurück">←</button><h2>Hangar</h2><span class="pill" id="hangStars">⭐ 0</span></div>
+    <div class="topbar"><button class="back" data-back="scrMap" aria-label="Zurück">←</button><h2>Hangar</h2><span class="pill" id="hangStars"> 0</span></div>
     <p class="muted" style="font-size:14px">Tippe auf ein Schiff, um damit zu fliegen. Neue Schiffe schaltest du mit Sternen frei.</p>
     <div class="scroll"><div class="skins" id="skinList"></div></div>
   </div>
@@ -264,7 +265,7 @@ kbd{background:var(--panel2);border:1px solid var(--line);border-bottom-width:3p
     <div class="lvtitle"><span class="nr" id="inNr"></span><h2 id="inName"></h2></div>
     <div class="goals" id="inGoals"></div>
     <div class="tip hidden" id="inTip"></div>
-    <div class="btnrow"><button class="btn small" id="bInMap">🗺️ Karte</button><button class="btn primary" id="bGo">Los! 🚀</button></div>
+    <div class="btnrow"><button class="btn small" id="bInMap"> Karte</button><button class="btn primary" id="bGo">Los! </button></div>
   </div>
 </div>
 
@@ -272,22 +273,22 @@ kbd{background:var(--panel2);border:1px solid var(--line);border-bottom-width:3p
 <div class="screen hidden" id="scrWin">
   <div class="panel">
     <h2 id="winTitle">Geliefert!</h2>
-    <div class="bigstars" id="winStars"><span>⭐</span><span>⭐</span><span>⭐</span></div>
+    <div class="bigstars" id="winStars"><span></span><span></span><span></span></div>
     <div class="goals" id="winGoals"></div>
     <div class="res" id="winRes"></div>
     <div class="unl" id="winUnl"></div>
-    <div class="btnrow"><button class="btn small" id="bWinMap">🗺️ Karte</button><button class="btn small" id="bWinAgain">↻ Nochmal</button><button class="btn primary" id="bWinNext">Weiter ▶</button></div>
+    <div class="btnrow"><button class="btn small" id="bWinMap"> Karte</button><button class="btn small" id="bWinAgain">↻ Nochmal</button><button class="btn primary" id="bWinNext">Weiter </button></div>
   </div>
 </div>
 
 <!-- Verloren -->
 <div class="screen hidden" id="scrFail">
   <div class="panel">
-    <div class="failic" id="failIc">💥</div>
+    <div class="failic" id="failIc"></div>
     <h2 id="failTitle"></h2>
     <p id="failText" style="text-align:center"></p>
     <div class="tip" id="failTip"></div>
-    <div class="btnrow"><button class="btn small" id="bFailMap">🗺️ Karte</button><button class="btn primary" id="bFailAgain">↻ Nochmal</button></div>
+    <div class="btnrow"><button class="btn small" id="bFailMap"> Karte</button><button class="btn primary" id="bFailAgain">↻ Nochmal</button></div>
   </div>
 </div>
 
@@ -297,11 +298,11 @@ kbd{background:var(--panel2);border:1px solid var(--line);border-bottom-width:3p
     <h2>Pause</h2>
     <p class="muted" id="pauseInfo" style="text-align:center"></p>
     <div class="col">
-      <button class="btn primary" id="bResume">▶ Weiter</button>
+      <button class="btn primary" id="bResume"> Weiter</button>
       <button class="btn" id="bRestart">↻ Neu starten</button>
-      <button class="btn" id="bHelpPause">❓ Anleitung</button>
-      <div class="tog"><button class="btn small" id="bSnd2">🔊 Ton an</button><button class="btn small" id="bMus2">🎵 Musik an</button></div>
-      <button class="btn small" id="bQuit">🗺️ Zur Sternenkarte</button>
+      <button class="btn" id="bHelpPause"> Anleitung</button>
+      <div class="tog"><button class="btn small" id="bSnd2"> Ton an</button><button class="btn small" id="bMus2"> Musik an</button></div>
+      <button class="btn small" id="bQuit"> Zur Sternenkarte</button>
     </div>
   </div>
 </div>
@@ -335,7 +336,7 @@ const COLORS = [
 
 // ---------- Die 5 Sonnensysteme ----------
 const SYSTEMS = [
-  { name: 'Kieselnest', icon: '🪨', need: 0,
+  { name: 'Kieselnest', icon: '', need: 0,
     text: 'Hier lernst du fliegen: Pakete holen, Schwerkraft nutzen, sanft bremsen.',
     bg: ['#101a3e', '#050816'], neb: ['46,180,170', '90,108,255', '255,150,90'],
     pal: [['#c98b5a', '#f3c38f', '#5b3423'], ['#5fb3a1', '#b2f0de', '#22504a'], ['#9a8fd6', '#ddd6ff', '#3f3577'], ['#d6a15f', '#ffe3a8', '#6a4318']],
@@ -343,7 +344,7 @@ const SYSTEMS = [
     music: { key: 60, tempo: 92, prog: [[0, 'M'], [9, 'm'], [5, 'M'], [7, 'M']] },
     levels: ['Erste Lieferung', 'Sanfter Bogen', 'Bremsklotz', 'Zwei Farben', 'Pfeile am Rand', 'Planetenslalom',
       'Tankstopp', 'Umweg lohnt sich', 'Kristallsuche', 'Schwerkraft-Schaukel', 'Kieselchaos', 'Nest-Prüfung'] },
-  { name: 'Frostschleier', icon: '❄️', need: 14,
+  { name: 'Frostschleier', icon: '', need: 14,
     text: 'Monde kreisen um eisige Planeten, Eisbrocken treiben herum, und manche Stationen fliegen mit.',
     bg: ['#0e2a4a', '#040a18'], neb: ['120,200,255', '170,150,255', '90,255,230'],
     pal: [['#8fd3ff', '#eaf8ff', '#2f5f88'], ['#b8c4ff', '#f1f2ff', '#4a5398'], ['#7fe0e8', '#dcfcff', '#246f78'], ['#d8e6f2', '#ffffff', '#6a7f96']],
@@ -351,7 +352,7 @@ const SYSTEMS = [
     music: { key: 62, tempo: 80, prog: [[0, 'm'], [8, 'M'], [3, 'M'], [10, 'M']] },
     levels: ['Mondtanz', 'Eisige Ringe', 'Kreisende Station', 'Frostflocken', 'Zwischen den Monden', 'Gletscherpost',
       'Schneegestöber', 'Polarlicht', 'Kalter Kreisel', 'Eiszapfen-Express', 'Frostgewimmel', 'Schleier-Prüfung'] },
-  { name: 'Glutkrone', icon: '☀️', need: 36,
+  { name: 'Glutkrone', icon: '', need: 36,
     text: 'Heiße Sonnen! Ihr Hitzering kostet Schild-Herzen. Ihr Sog ist stark – nutze ihn für Schwung.',
     bg: ['#3a1424', '#0c0410'], neb: ['255,120,60', '255,70,110', '255,200,90'],
     pal: [['#d8644a', '#ffb592', '#5e1f14'], ['#c77a3a', '#ffd08e', '#542b0f'], ['#8a5a8f', '#dbb0df', '#36203a'], ['#b8484f', '#ff9ea4', '#4e171c']],
@@ -359,7 +360,7 @@ const SYSTEMS = [
     music: { key: 57, tempo: 100, prog: [[0, 'm'], [5, 'm'], [8, 'M'], [7, 'M']] },
     levels: ['Sonnenaufgang', 'Heißer Draht', 'Glutgürtel', 'Funkenregen', 'Zwei Sonnen', 'Hitzewelle',
       'Lavalicht', 'Sonnenwind', 'Feuerring', 'Glutlabyrinth', 'Sonnensturm', 'Kronen-Prüfung'] },
-  { name: 'Strudelmeer', icon: '🌀', need: 62,
+  { name: 'Strudelmeer', icon: '', need: 62,
     text: 'Strudel ziehen dich mit voller Kraft an. Wurmlöcher bringen dich in Sekunden ans andere Ende.',
     bg: ['#24124a', '#07041a'], neb: ['150,90,255', '90,140,255', '220,90,255'],
     pal: [['#7a5cff', '#cbbdff', '#2a1c70'], ['#4f7bd8', '#b0c8ff', '#1b2f66'], ['#a95cc9', '#ebbcff', '#431b55'], ['#5cc9c0', '#c8fff8', '#1c514d']],
@@ -367,8 +368,8 @@ const SYSTEMS = [
     music: { key: 59, tempo: 76, prog: [[0, 'm'], [1, 'M'], [0, 'm'], [10, 'M']] },
     levels: ['Erster Strudel', 'Tor zum Tor', 'Sog und Schwung', 'Wurmlochwege', 'Strudelsurfen', 'Doppelsog',
       'Tiefer Wirbel', 'Abkürzung', 'Spiralpost', 'Wirbelwind', 'Am Rand des Rings', 'Meeres-Prüfung'] },
-  { name: 'Kristallkrone', icon: '💎', need: 90,
-    text: 'Alles auf einmal – und Eilpakete ⏱, die du schnell liefern musst. Die große Abschluss-Tour!',
+  { name: 'Kristallkrone', icon: '', need: 90,
+    text: 'Alles auf einmal – und Eilpakete , die du schnell liefern musst. Die große Abschluss-Tour!',
     bg: ['#3a1440', '#0a0414'], neb: ['255,120,200', '255,210,110', '120,255,210'],
     pal: [['#ff8fc7', '#ffe3f2', '#7c2858'], ['#ffd36b', '#fff5c8', '#7c5812'], ['#7ff0c8', '#e3fff4', '#1b6e52'], ['#b39cff', '#efe8ff', '#4a3796']],
     rock: ['#b084c9', '#f3d6ff'],
@@ -380,31 +381,31 @@ const LEVELS_PER_SYS = 12;
 
 // Kurze Tipps, die am Anfang eines Levels erscheinen
 const HINTS = {
-  '0-0': 'Leg den Finger auf den Bildschirm und zieh in eine Richtung – dorthin fliegt dein Schiff. (PC: Pfeiltasten/WASD oder Maustaste halten.) Hol das Paket 📦 und flieg damit durch die Station mit gleicher Farbe!',
+  '0-0': 'Leg den Finger auf den Bildschirm und zieh in eine Richtung – dorthin fliegt dein Schiff. (PC: Pfeiltasten/WASD oder Maustaste halten.) Hol das Paket  und flieg damit durch die Station mit gleicher Farbe!',
   '0-1': 'Planeten ziehen dich an! Die gepunktete Linie vor deinem Schiff zeigt, wohin du gerade fliegst.',
-  '0-2': 'Zu schnell? Halte die Bremse 🛑 (Leertaste). Sanft auf einem Planeten landen tut nicht weh – nur harte Stöße kosten ein Herz ❤️.',
+  '0-2': 'Zu schnell? Halte die Bremse  (Leertaste). Sanft auf einem Planeten landen tut nicht weh – nur harte Stöße kosten ein Herz .',
   '0-3': 'Zwei Farben: Jedes Paket gehört zur Station mit derselben Farbe und demselben Zeichen (● ▲ ■).',
   '0-4': 'Siehst du ein Ziel nicht? Die Pfeile am Bildschirmrand zeigen, wo Pakete und Stationen liegen.',
-  '0-6': 'Grüne Tankzellen ⚡ füllen deinen Tank wieder auf.',
-  '0-8': 'Der Bonus-Kristall 💎 liegt oft an kniffligen Stellen – nah an Planeten. Er bringt dir einen Stern!',
+  '0-6': 'Grüne Tankzellen  füllen deinen Tank wieder auf.',
+  '0-8': 'Der Bonus-Kristall  liegt oft an kniffligen Stellen – nah an Planeten. Er bringt dir einen Stern!',
   '1-0': 'Monde kreisen um Planeten. Weich ihnen aus – oder flieg hinter ihnen her.',
   '1-1': 'Eisbrocken treiben im Kreis. Ein Zusammenstoß kostet ein Herz.',
   '1-2': 'Diese Station fliegt um einen Planeten herum. Flieg ihr entgegen oder warte auf sie.',
   '2-0': 'Eine Sonne! Im orangen Hitzering verlierst du nach kurzer Zeit Herzen. Flieg zügig vorbei.',
   '3-0': 'Ein Strudel! Innerhalb des roten Rings ist sein Sog stärker als dein Triebwerk. Bleib draußen!',
   '3-1': 'Wurmlöcher: Flieg hinein, und du kommst beim Partner-Wurmloch mit gleicher Farbe wieder heraus.',
-  '4-0': 'Eilpakete ⏱ haben eine Uhr. Lieferst du nicht rechtzeitig, fliegt das Paket zurück an seinen Platz.',
+  '4-0': 'Eilpakete  haben eine Uhr. Lieferst du nicht rechtzeitig, fliegt das Paket zurück an seinen Platz.',
 };
 
 // ---------- Werft (Upgrades) ----------
 const UPG = [
-  { id: 'thrust', name: 'Triebwerk', icon: '🔥', max: 5, cost: [40, 90, 160, 260, 400], fx: l => 'Schub ' + (100 + l * 10) + ' %' },
-  { id: 'fuel',   name: 'Tank',      icon: '⛽', max: 5, cost: [40, 90, 160, 260, 400], fx: l => 'Tank ' + (100 + l * 20) + ' %' },
-  { id: 'hull',   name: 'Schild',    icon: '❤️', max: 5, cost: [60, 130, 220, 340, 500], fx: l => (3 + l) + ' Herzen' },
-  { id: 'cargo',  name: 'Laderaum',  icon: '📦', max: 3, cost: [80, 180, 320], fx: l => (2 + l) + ' Pakete gleichzeitig' },
-  { id: 'magnet', name: 'Greifarm',  icon: '🧲', max: 4, cost: [50, 110, 200, 320], fx: l => 'Greif-Reichweite ' + (100 + l * 35) + ' %' },
-  { id: 'brake',  name: 'Bremse',    icon: '🛑', max: 3, cost: [50, 120, 220], fx: l => 'Bremskraft ' + (100 + l * 35) + ' %' },
-  { id: 'navi',   name: 'Bahn-Navi', icon: '🧭', max: 4, cost: [40, 100, 180, 300], fx: l => 'Flugbahn ' + (1 + l * 0.5).toFixed(1).replace('.', ',') + ' Sek. voraus' },
+  { id: 'thrust', name: 'Triebwerk', icon: '', max: 5, cost: [40, 90, 160, 260, 400], fx: l => 'Schub ' + (100 + l * 10) + ' %' },
+  { id: 'fuel',   name: 'Tank',      icon: '', max: 5, cost: [40, 90, 160, 260, 400], fx: l => 'Tank ' + (100 + l * 20) + ' %' },
+  { id: 'hull',   name: 'Schild',    icon: '', max: 5, cost: [60, 130, 220, 340, 500], fx: l => (3 + l) + ' Herzen' },
+  { id: 'cargo',  name: 'Laderaum',  icon: '', max: 3, cost: [80, 180, 320], fx: l => (2 + l) + ' Pakete gleichzeitig' },
+  { id: 'magnet', name: 'Greifarm',  icon: '', max: 4, cost: [50, 110, 200, 320], fx: l => 'Greif-Reichweite ' + (100 + l * 35) + ' %' },
+  { id: 'brake',  name: 'Bremse',    icon: '', max: 3, cost: [50, 120, 220], fx: l => 'Bremskraft ' + (100 + l * 35) + ' %' },
+  { id: 'navi',   name: 'Bahn-Navi', icon: '', max: 4, cost: [40, 100, 180, 300], fx: l => 'Flugbahn ' + (1 + l * 0.5).toFixed(1).replace('.', ',') + ' Sek. voraus' },
 ];
 
 function shipStats(save) {
@@ -444,22 +445,22 @@ function skinUnlocked(save, k) {
 
 // ---------- Abzeichen ----------
 const BADGES = [
-  { id: 'first',  icon: '📦', name: 'Erste Lieferung',    desc: 'Schließe das erste Level ab.' },
-  { id: 's0',     icon: '🪨', name: 'Kieselnest-Profi',   desc: 'Schließe alle 12 Level im Kieselnest ab.' },
-  { id: 's1',     icon: '❄️', name: 'Frost-Profi',        desc: 'Schließe alle 12 Level im Frostschleier ab.' },
-  { id: 's2',     icon: '☀️', name: 'Glut-Profi',         desc: 'Schließe alle 12 Level in der Glutkrone ab.' },
-  { id: 's3',     icon: '🌀', name: 'Strudel-Profi',      desc: 'Schließe alle 12 Level im Strudelmeer ab.' },
-  { id: 's4',     icon: '👑', name: 'Kristallkrone',      desc: 'Schließe alle 12 Level in der Kristallkrone ab.' },
-  { id: 'nohit',  icon: '🕊️', name: 'Ohne Kratzer',       desc: 'Schließe 10 Level ohne einen einzigen Stoß ab.' },
-  { id: 'fast',   icon: '⚡', name: 'Blitzkurier',        desc: 'Hol dir 20-mal den Zeit-Stern.' },
-  { id: 'cry',    icon: '🔷', name: 'Kristalljäger',      desc: 'Finde 25 Bonus-Kristalle.' },
-  { id: 'worm',   icon: '🌌', name: 'Tunnelflieger',      desc: 'Flieg 15-mal durch ein Wurmloch.' },
-  { id: 'tank',   icon: '🍃', name: 'Sparflieger',        desc: 'Beende ein Level ab Frostschleier mit mehr als 75 % im Tank.' },
-  { id: 'end10',  icon: '♾️', name: 'Dauerläufer',        desc: 'Schaffe 10 Lieferungen in einer Dauerlieferung.' },
-  { id: 'end30',  icon: '🏆', name: 'Lieferlegende',      desc: 'Schaffe 30 Lieferungen in einer Dauerlieferung.' },
-  { id: 'del100', icon: '🚚', name: 'Vielflieger',        desc: 'Liefere insgesamt 100 Pakete aus.' },
-  { id: 'werft',  icon: '🛠️', name: 'Werftmeister',       desc: 'Bau alle Upgrades in der Werft voll aus.' },
-  { id: 'stars',  icon: '🌟', name: 'Sternenkönig',       desc: 'Sammle alle 180 Sterne.' },
+  { id: 'first',  icon: '', name: 'Erste Lieferung',    desc: 'Schließe das erste Level ab.' },
+  { id: 's0',     icon: '', name: 'Kieselnest-Profi',   desc: 'Schließe alle 12 Level im Kieselnest ab.' },
+  { id: 's1',     icon: '', name: 'Frost-Profi',        desc: 'Schließe alle 12 Level im Frostschleier ab.' },
+  { id: 's2',     icon: '', name: 'Glut-Profi',         desc: 'Schließe alle 12 Level in der Glutkrone ab.' },
+  { id: 's3',     icon: '', name: 'Strudel-Profi',      desc: 'Schließe alle 12 Level im Strudelmeer ab.' },
+  { id: 's4',     icon: '', name: 'Kristallkrone',      desc: 'Schließe alle 12 Level in der Kristallkrone ab.' },
+  { id: 'nohit',  icon: '', name: 'Ohne Kratzer',       desc: 'Schließe 10 Level ohne einen einzigen Stoß ab.' },
+  { id: 'fast',   icon: '', name: 'Blitzkurier',        desc: 'Hol dir 20-mal den Zeit-Stern.' },
+  { id: 'cry',    icon: '', name: 'Kristalljäger',      desc: 'Finde 25 Bonus-Kristalle.' },
+  { id: 'worm',   icon: '', name: 'Tunnelflieger',      desc: 'Flieg 15-mal durch ein Wurmloch.' },
+  { id: 'tank',   icon: '', name: 'Sparflieger',        desc: 'Beende ein Level ab Frostschleier mit mehr als 75 % im Tank.' },
+  { id: 'end10',  icon: '', name: 'Dauerläufer',        desc: 'Schaffe 10 Lieferungen in einer Dauerlieferung.' },
+  { id: 'end30',  icon: '', name: 'Lieferlegende',      desc: 'Schaffe 30 Lieferungen in einer Dauerlieferung.' },
+  { id: 'del100', icon: '', name: 'Vielflieger',        desc: 'Liefere insgesamt 100 Pakete aus.' },
+  { id: 'werft',  icon: '', name: 'Werftmeister',       desc: 'Bau alle Upgrades in der Werft voll aus.' },
+  { id: 'stars',  icon: '', name: 'Sternenkönig',       desc: 'Sammle alle 180 Sterne.' },
 ];
 
 // ---------- Spielstand ----------
@@ -800,12 +801,12 @@ function calcPar(lv) {
 // =====================================================================
 
 const FAIL = {
-  planet: { ic: '💥', title: 'Schild kaputt!', text: 'Dein Schiff ist zu oft hart gegen Planeten oder Monde geprallt.', tip: 'Bremse 🛑 rechtzeitig, bevor du einen Planeten berührst. Langsam landen tut nicht weh!' },
-  rock:   { ic: '🪨', title: 'Schild kaputt!', text: 'Die treibenden Brocken haben dein Schild zerbeult.', tip: 'Brocken fliegen immer im Kreis. Warte kurz, bis einer vorbei ist, und flieg dann hinter ihm her.' },
-  heat:   { ic: '🔥', title: 'Zu heiß!', text: 'Du warst zu lange im Hitzering der Sonne.', tip: 'Im orangen Ring verlierst du alle 1,2 Sekunden ein Herz. Flieg schnell hindurch oder außen herum.' },
-  hole:   { ic: '🌀', title: 'Eingesaugt!', text: 'Der Strudel hat dich verschluckt.', tip: 'Im roten Ring ist der Sog stärker als dein Triebwerk. Halte Abstand – und nutze den Sog außen nur für Schwung.' },
-  fuel:   { ic: '⛽', title: 'Tank leer!', text: 'Ohne Treibstoff kann dein Schiff nicht mehr steuern.', tip: 'Nicht dauernd Gas geben: Einmal anschieben und dann gleiten. Grüne Tankzellen ⚡ füllen nach.' },
-  time:   { ic: '⏰', title: 'Schicht vorbei!', text: 'Die Zeit ist abgelaufen.', tip: 'Jede Lieferung gibt dir neue Zeit. Plane kurze Wege!' },
+  planet: { ic: '', title: 'Schild kaputt!', text: 'Dein Schiff ist zu oft hart gegen Planeten oder Monde geprallt.', tip: 'Bremse  rechtzeitig, bevor du einen Planeten berührst. Langsam landen tut nicht weh!' },
+  rock:   { ic: '', title: 'Schild kaputt!', text: 'Die treibenden Brocken haben dein Schild zerbeult.', tip: 'Brocken fliegen immer im Kreis. Warte kurz, bis einer vorbei ist, und flieg dann hinter ihm her.' },
+  heat:   { ic: '', title: 'Zu heiß!', text: 'Du warst zu lange im Hitzering der Sonne.', tip: 'Im orangen Ring verlierst du alle 1,2 Sekunden ein Herz. Flieg schnell hindurch oder außen herum.' },
+  hole:   { ic: '', title: 'Eingesaugt!', text: 'Der Strudel hat dich verschluckt.', tip: 'Im roten Ring ist der Sog stärker als dein Triebwerk. Halte Abstand – und nutze den Sog außen nur für Schwung.' },
+  fuel:   { ic: '', title: 'Tank leer!', text: 'Ohne Treibstoff kann dein Schiff nicht mehr steuern.', tip: 'Nicht dauernd Gas geben: Einmal anschieben und dann gleiten. Grüne Tankzellen  füllen nach.' },
+  time:   { ic: '', title: 'Schicht vorbei!', text: 'Die Zeit ist abgelaufen.', tip: 'Jede Lieferung gibt dir neue Zeit. Plane kurze Wege!' },
 };
 
 function makeRun(lv, S, mode, seed) {
@@ -1417,7 +1418,7 @@ function drawPack(x, y, c, t, rush, scale, rushT) {
     ctx.strokeStyle = '#ffe27a'; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.arc(0, 0, 22, -Math.PI / 2, -Math.PI / 2 + TAU * (rushT === undefined ? 1 : Math.max(0, Math.min(1, rushT)))); ctx.stroke();
     ctx.font = '900 13px system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#ffe27a';
-    ctx.fillText('⏱', 17, -17);
+    ctx.fillText('', 17, -17);
   }
   ctx.restore();
 }
@@ -1820,8 +1821,8 @@ $('dlgNo').onclick = () => { Sound.click(); $('scrDialog').classList.add('hidden
 $('dlgYes').onclick = () => { Sound.click(); $('scrDialog').classList.add('hidden'); if (dlgYes) dlgYes(); };
 
 function syncSoundBtns() {
-  for (const id of ['bSnd1', 'bSnd2']) $(id).textContent = save.sound ? '🔊 Ton an' : '🔇 Ton aus';
-  for (const id of ['bMus1', 'bMus2']) $(id).textContent = save.music ? '🎵 Musik an' : '🎵 Musik aus';
+  for (const id of ['bSnd1', 'bSnd2']) $(id).textContent = save.sound ? ' Ton an' : ' Ton aus';
+  for (const id of ['bMus1', 'bMus2']) $(id).textContent = save.music ? ' Musik an' : ' Musik aus';
 }
 function toggleSound() { save.sound = !save.sound; Sound.setSfx(save.sound); syncSoundBtns(); persist(); Sound.click(); }
 function toggleMusic() { save.music = !save.music; Sound.setMusic(save.music); syncSoundBtns(); persist(); Sound.click(); }
@@ -1832,7 +1833,7 @@ function toggleMusic() { save.music = !save.music; Sound.setMusic(save.music); s
 function hasProgress() { return Object.keys(save.lv).length > 0; }
 function toStart() {
   mode = 'menu'; G = null; menuSys = 0; Sound.setSystem(0, true);
-  $('bPlay').textContent = hasProgress() ? '▶ Weiterspielen' : '▶ Spielen';
+  $('bPlay').textContent = hasProgress() ? ' Weiterspielen' : ' Spielen';
   $('bReset').classList.toggle('hidden', !hasProgress());
   syncSoundBtns(); show('scrStart');
 }
@@ -1861,21 +1862,21 @@ function toMap(sys) {
 }
 function renderMap() {
   const tot = totalStars(save);
-  $('mapStars').textContent = '⭐ ' + tot; $('mapFunken').textContent = '✦ ' + save.funken;
+  $('mapStars').textContent = ' ' + tot; $('mapFunken').textContent = '✦ ' + save.funken;
   const tabs = $('sysTabs'); tabs.innerHTML = '';
   SYSTEMS.forEach((S, i) => {
     const b = document.createElement('button'), un = sysUnlocked(save, i);
     b.className = 'tab' + (i === mapSys ? ' on' : '') + (un ? '' : ' lock');
-    b.innerHTML = (un ? S.icon : '🔒') + '<small>' + (un ? sysStars(save, i) + '/36' : '⭐' + S.need) + '</small>';
+    b.innerHTML = (un ? S.icon : '') + '<small>' + (un ? sysStars(save, i) + '/36' : '' + S.need) + '</small>';
     b.onclick = () => {
       Sound.click();
-      if (!un) { msg('🔒 ' + S.name + ': Sammle ' + S.need + ' Sterne (du hast ' + tot + ').', 'warn', 2800); return; }
+      if (!un) { msg(' ' + S.name + ': Sammle ' + S.need + ' Sterne (du hast ' + tot + ').', 'warn', 2800); return; }
       mapSys = i; menuSys = i; Sound.setSystem(i, true); renderMap();
     };
     tabs.appendChild(b);
   });
   const S = SYSTEMS[mapSys];
-  $('sysName').textContent = S.icon + ' ' + S.name; $('sysStars').textContent = '⭐ ' + sysStars(save, mapSys) + ' / 36';
+  $('sysName').textContent = S.icon + ' ' + S.name; $('sysStars').textContent = ' ' + sysStars(save, mapSys) + ' / 36';
   $('sysText').textContent = S.text;
   const grid = $('lvGrid'); grid.innerHTML = '';
   const nx = nextOpenLevel();
@@ -1888,11 +1889,11 @@ function renderMap() {
       b.innerHTML = (l + 1) + '<span class="st">' + st + '</span>';
       b.setAttribute('aria-label', 'Level ' + (l + 1) + ': ' + S.levels[l]);
       b.onclick = () => { Sound.click(); startLevel(mapSys, l); };
-    } else { b.textContent = '🔒'; b.onclick = () => { Sound.click(); msg('Schaffe zuerst Level ' + l + '.', 'warn'); }; }
+    } else { b.textContent = ''; b.onclick = () => { Sound.click(); msg('Schaffe zuerst Level ' + l + '.', 'warn'); }; }
     grid.appendChild(b);
   }
   const eu = endlessUnlocked(save);
-  $('bEndless').innerHTML = '<b>' + (eu ? '♾️' : '🔒') + '</b>' + (eu ? 'Dauer&shy;lieferung' : 'Dauer&shy;lieferung');
+  $('bEndless').innerHTML = '<b>' + (eu ? '' : '') + '</b>' + (eu ? 'Dauer&shy;lieferung' : 'Dauer&shy;lieferung');
   $('bEndless').title = eu ? '' : 'Schalte sie mit Level 12 im Kieselnest frei';
 }
 $('bMapBack').onclick = () => { Sound.click(); toStart(); };
@@ -1901,7 +1902,7 @@ $('bHangar').onclick = () => { Sound.click(); renderHangar(); show('scrHangar');
 $('bBadges').onclick = () => { Sound.click(); renderBadges(); show('scrBadges'); };
 $('bEndless').onclick = () => {
   Sound.click();
-  if (!endlessUnlocked(save)) { msg('🔒 Schaffe Level 12 im Kieselnest, dann öffnet die Dauerlieferung.', 'warn', 3000); return; }
+  if (!endlessUnlocked(save)) { msg(' Schaffe Level 12 im Kieselnest, dann öffnet die Dauerlieferung.', 'warn', 3000); return; }
   startEndless();
 };
 document.querySelectorAll('[data-back]').forEach(b => b.onclick = () => { Sound.click(); renderMap(); show(b.dataset.back); });
@@ -1929,7 +1930,7 @@ function renderShop() {
 
 // ---------- Hangar ----------
 function renderHangar() {
-  $('hangStars').textContent = '⭐ ' + totalStars(save);
+  $('hangStars').textContent = ' ' + totalStars(save);
   const list = $('skinList'); list.innerHTML = '';
   for (const k of SKINS) {
     const un = skinUnlocked(save, k);
@@ -1938,11 +1939,11 @@ function renderHangar() {
     const g = c.getContext('2d');
     drawShip(g, k, 120, 80, -0.35, 0.7, 1.3, 3.2, false);
     d.appendChild(c);
-    const n = document.createElement('div'); n.textContent = (un ? '' : '🔒 ') + k.name; d.appendChild(n);
+    const n = document.createElement('div'); n.textContent = (un ? '' : ' ') + k.name; d.appendChild(n);
     const sm = document.createElement('small'); sm.textContent = save.skin === k.id ? 'Ausgewählt ✓' : un ? 'Tippen zum Auswählen' : skinNeedText(k); d.appendChild(sm);
     d.onclick = () => {
       Sound.click();
-      if (!un) { msg('🔒 ' + k.name + ': ' + skinNeedText(k), 'warn'); return; }
+      if (!un) { msg(' ' + k.name + ': ' + skinNeedText(k), 'warn'); return; }
       save.skin = k.id; persist(); renderHangar();
     };
     list.appendChild(d);
@@ -1956,7 +1957,7 @@ function renderBadges() {
   for (const b of BADGES) {
     const got = !!save.badges[b.id]; if (got) n++;
     const d = document.createElement('div'); d.className = 'card ' + (got ? 'got' : 'no');
-    d.innerHTML = '<div class="ic">' + (got ? b.icon : '🔒') + '</div><div class="tx"><b>' + b.name + '</b><small>' + b.desc + '</small></div>' + (got ? '<div style="font-size:24px">✅</div>' : '');
+    d.innerHTML = '<div class="ic">' + (got ? b.icon : '') + '</div><div class="tx"><b>' + b.name + '</b><small>' + b.desc + '</small></div>' + (got ? '<div style="font-size:24px"></div>' : '');
     list.appendChild(d);
   }
   $('badgeCount').textContent = n + '/' + BADGES.length;
@@ -1986,28 +1987,28 @@ const SVGBG = '<rect width="300" height="160" fill="#0b1230"/><g fill="#fff" opa
 const SVGSHIP = '<g><path d="M14,0 Q4,-8 -8,-8 L-4,0 L-8,8 Q4,8 14,0Z" fill="#ff8a3d" stroke="#000" stroke-opacity=".3"/><ellipse cx="4" cy="0" rx="4" ry="3" fill="#8fe9ff"/><path d="M-6,-3 Q-18,0 -6,3Z" fill="#ffd27a"><animate attributeName="d" values="M-6,-3 Q-18,0 -6,3Z;M-6,-3 Q-24,0 -6,3Z;M-6,-3 Q-18,0 -6,3Z" dur=".2s" repeatCount="indefinite"/></path></g>';
 const BOX = (x, y, col) => '<g transform="translate(' + x + ',' + y + ')"><rect x="-10" y="-9" width="20" height="18" rx="4" fill="' + col + '" stroke="#fff" stroke-opacity=".7" stroke-width="1.5"/><circle r="3.5" fill="#fff"/></g>';
 const HELP = [
-  { t: 'Dein Auftrag 📦', p: 'Du bist Kurier im Weltall! Hol die Pakete ab und flieg damit <b>durch die Station mit derselben Farbe</b> und demselben Zeichen (● ▲ ■). Sind alle Pakete geliefert, ist das Level geschafft.',
+  { t: 'Dein Auftrag ', p: 'Du bist Kurier im Weltall! Hol die Pakete ab und flieg damit <b>durch die Station mit derselben Farbe</b> und demselben Zeichen (● ▲ ■). Sind alle Pakete geliefert, ist das Level geschafft.',
     s: SVGBG + '<g opacity="1"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.18;.2;.97;1" dur="4s" repeatCount="indefinite"/>' + BOX(70, 110, '#ff9a3c') + '</g>' +
       '<g transform="translate(240,70)"><circle r="26" fill="#ff9a3c" fill-opacity=".12" stroke="#ff9a3c" stroke-width="5" stroke-dasharray="30 14"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="5s" repeatCount="indefinite"/></circle><circle r="5" fill="#fff"/></g>' +
       '<g><animateMotion dur="4s" repeatCount="indefinite" rotate="auto" path="M30,130 Q60,110 70,110 Q160,100 200,60 Q225,50 240,70"/>' + SVGSHIP +
       '<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.18;.2;.9;1" dur="4s" repeatCount="indefinite"/><rect x="-30" y="-6" width="12" height="11" rx="3" fill="#ff9a3c"/></g></g>' +
       '<text x="240" y="125" fill="#fff" font-size="13" font-weight="800" text-anchor="middle" font-family="system-ui">Station</text><text x="70" y="140" fill="#fff" font-size="13" font-weight="800" text-anchor="middle" font-family="system-ui">Paket</text>' },
-  { t: 'Fliegen 👆', p: '<b>Touch:</b> Finger irgendwo auflegen und ziehen – dein Schiff gibt Schub in diese Richtung. Je weiter du ziehst, desto stärker. <b>Tastatur:</b> Pfeiltasten oder <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>. <b>Maus:</b> Taste gedrückt halten, das Schiff fliegt zum Zeiger.',
+  { t: 'Fliegen ', p: '<b>Touch:</b> Finger irgendwo auflegen und ziehen – dein Schiff gibt Schub in diese Richtung. Je weiter du ziehst, desto stärker. <b>Tastatur:</b> Pfeiltasten oder <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>. <b>Maus:</b> Taste gedrückt halten, das Schiff fliegt zum Zeiger.',
     s: SVGBG + '<g transform="translate(90,95)"><circle r="40" fill="#fff" fill-opacity=".06" stroke="#fff" stroke-opacity=".35" stroke-width="2"/><circle r="15" fill="#ffb347" fill-opacity=".8"><animate attributeName="cx" values="0;30;30;0" dur="3s" repeatCount="indefinite"/><animate attributeName="cy" values="0;-22;-22;0" dur="3s" repeatCount="indefinite"/></circle></g>' +
       '<g><animateMotion dur="3s" repeatCount="indefinite" path="M190,120 L250,60 L250,60 L190,120" keyPoints="0;0.5;0.5;1" keyTimes="0;.45;.55;1" calcMode="linear"/><g transform="rotate(-38)">' + SVGSHIP + '</g></g>' +
       '<text x="90" y="30" fill="#fff" font-size="13" font-weight="800" text-anchor="middle" font-family="system-ui">ziehen</text>' },
-  { t: 'Schwerkraft 🪐', p: 'Planeten ziehen dich an. Die <b>gepunktete Linie</b> zeigt, wohin du fliegst, wenn du nichts tust. Profi-Trick: Einmal Schwung holen und dann um den Planeten herum gleiten – das spart Treibstoff!',
+  { t: 'Schwerkraft ', p: 'Planeten ziehen dich an. Die <b>gepunktete Linie</b> zeigt, wohin du fliegst, wenn du nichts tust. Profi-Trick: Einmal Schwung holen und dann um den Planeten herum gleiten – das spart Treibstoff!',
     s: SVGBG + '<defs><radialGradient id="hp" cx=".35" cy=".35"><stop offset="0" stop-color="#b2f0de"/><stop offset=".6" stop-color="#5fb3a1"/><stop offset="1" stop-color="#22504a"/></radialGradient></defs>' +
       '<circle cx="150" cy="85" r="34" fill="url(#hp)"/><path d="M20,30 Q130,20 175,70 Q200,110 150,130 Q90,140 60,150" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round" opacity=".7"/>' +
       '<g><animateMotion dur="4.5s" repeatCount="indefinite" rotate="auto" path="M20,30 Q130,20 175,70 Q200,110 150,130 Q90,140 60,150"/>' + SVGSHIP + '</g>' },
-  { t: 'Vorsicht! ❤️', p: 'Harte Stöße gegen Planeten, Monde oder Brocken kosten ein <b>Herz</b>. Langsam aufsetzen ist erlaubt. Halte die <b>Bremse 🛑</b> (Knopf unten rechts oder <kbd>Leertaste</kbd>). Achte auf den <b>Tank ⛽</b> – grüne Tankzellen füllen nach.',
+  { t: 'Vorsicht! ', p: 'Harte Stöße gegen Planeten, Monde oder Brocken kosten ein <b>Herz</b>. Langsam aufsetzen ist erlaubt. Halte die <b>Bremse </b> (Knopf unten rechts oder <kbd>Leertaste</kbd>). Achte auf den <b>Tank </b> – grüne Tankzellen füllen nach.',
     s: SVGBG + '<circle cx="210" cy="95" r="38" fill="#c98b5a"/><circle cx="198" cy="85" r="8" fill="#000" opacity=".15"/>' +
       '<g><animateMotion dur="3s" repeatCount="indefinite" path="M40,95 L164,95 L90,70" keyPoints="0;0.62;1" keyTimes="0;.5;1" calcMode="linear"/>' + SVGSHIP + '</g>' +
       '<circle cx="168" cy="95" r="6" fill="#ffd27a" opacity="0"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;.48;.5;.65;1" dur="3s" repeatCount="indefinite"/><animate attributeName="r" values="4;4;6;22;22" keyTimes="0;.48;.5;.65;1" dur="3s" repeatCount="indefinite"/></circle>' +
-      '<text x="30" y="30" font-size="20">❤️❤️<tspan>🤍<animate attributeName="opacity" values="1;1;.2;.2" keyTimes="0;.5;.52;1" dur="3s" repeatCount="indefinite"/></tspan></text>' },
-  { t: 'Sterne & Werft ⭐', p: 'Jedes Level hat 3 Sterne: <b>⭐ alles geliefert</b>, <b>⏱ schnell genug</b> und <b>💎 Bonus-Kristall</b> gefunden. Sterne öffnen neue Sonnensysteme und Schiffe im Hangar. Mit Funken ✦ baust du in der Werft dein Schiff aus.',
-    s: SVGBG + [70, 150, 230].map((x, i) => '<text x="' + x + '" y="88" font-size="46" text-anchor="middle">' + ['⭐', '⏱', '💎'][i] + '<animate attributeName="font-size" values="30;52;46;46" keyTimes="0;' + (0.1 + i * 0.15) + ';' + (0.2 + i * 0.15) + ';1" dur="3s" repeatCount="indefinite"/></text>').join('') +
-      '<text x="150" y="140" fill="#46e6d2" font-size="16" font-weight="900" text-anchor="middle" font-family="system-ui">✦ Werft: 🔥 ⛽ ❤️ 📦 🧲 🛑 🧭</text>' },
+      '<text x="30" y="30" font-size="20"><tspan><animate attributeName="opacity" values="1;1;.2;.2" keyTimes="0;.5;.52;1" dur="3s" repeatCount="indefinite"/></tspan></text>' },
+  { t: 'Sterne & Werft ', p: 'Jedes Level hat 3 Sterne: <b> alles geliefert</b>, <b> schnell genug</b> und <b> Bonus-Kristall</b> gefunden. Sterne öffnen neue Sonnensysteme und Schiffe im Hangar. Mit Funken ✦ baust du in der Werft dein Schiff aus.',
+    s: SVGBG + [70, 150, 230].map((x, i) => '<text x="' + x + '" y="88" font-size="46" text-anchor="middle">' + ['', '', ''][i] + '<animate attributeName="font-size" values="30;52;46;46" keyTimes="0;' + (0.1 + i * 0.15) + ';' + (0.2 + i * 0.15) + ';1" dur="3s" repeatCount="indefinite"/></text>').join('') +
+      '<text x="150" y="140" fill="#46e6d2" font-size="16" font-weight="900" text-anchor="middle" font-family="system-ui">✦ Werft:       </text>' },
 ];
 function openHelp(ret) { helpReturn = ret; helpPage = 0; renderHelp(); show('scrHelp'); }
 function renderHelp() {
@@ -2030,7 +2031,7 @@ function beginRun(lv, m, seed) {
   lastFuelWarn = false; lastEmptyWarn = false; endTimer = 0; introT = 0;
   joy = null; mouse.down = false; brakeBtn = false;
 }
-function goalRow(ic, text, ok) { return '<div class="goal"><span class="gi">' + ic + '</span><span>' + text + '</span><span class="ok">' + (ok ? '✅' : '') + '</span></div>'; }
+function goalRow(ic, text, ok) { return '<div class="goal"><span class="gi">' + ic + '</span><span>' + text + '</span><span class="ok">' + (ok ? '' : '') + '</span></div>'; }
 function startLevel(s, l) {
   cur = { s, l, endless: false };
   const lv = getLevel(s, l);
@@ -2039,10 +2040,10 @@ function startLevel(s, l) {
   const bits = lvBits(save, s, l), S = SYSTEMS[s];
   $('inNr').textContent = S.icon + ' ' + (l + 1) + '/12';
   $('inName').textContent = S.levels[l];
-  $('inGoals').innerHTML = goalRow('⭐', lv.packs.length === 1 ? 'Das Paket liefern' : 'Alle ' + lv.packs.length + ' Pakete liefern', bits & 1) +
-    goalRow('⏱', 'Schneller als ' + fmtTime(lv.par), bits & 2) + goalRow('💎', 'Bonus-Kristall einsammeln', bits & 4);
+  $('inGoals').innerHTML = goalRow('', lv.packs.length === 1 ? 'Das Paket liefern' : 'Alle ' + lv.packs.length + ' Pakete liefern', bits & 1) +
+    goalRow('', 'Schneller als ' + fmtTime(lv.par), bits & 2) + goalRow('', 'Bonus-Kristall einsammeln', bits & 4);
   const h = HINTS[lvKey(s, l)];
-  $('inTip').classList.toggle('hidden', !h); $('inTip').textContent = h ? '💡 ' + h : '';
+  $('inTip').classList.toggle('hidden', !h); $('inTip').textContent = h ? ' ' + h : '';
   showIntro();
 }
 function showIntro() {
@@ -2062,11 +2063,11 @@ function startEndless() {
   cur = { s: sys, l: 0, endless: true };
   beginRun(genLevel(sys, 0, seed), 'endless', seed);
   mode = 'intro'; menuSys = sys; Sound.setSystem(sys, false);
-  $('inNr').textContent = '♾️ ' + SYSTEMS[sys].name;
+  $('inNr').textContent = ' ' + SYSTEMS[sys].name;
   $('inName').textContent = 'Dauerlieferung';
-  $('inGoals').innerHTML = goalRow('📦', 'Liefere so viele Pakete wie möglich', 0) + goalRow('⏱', 'Jede Lieferung gibt +11 Sekunden', 0) +
-    goalRow('🏆', 'Dein Rekord: ' + (save.st.bestEndless || 0) + ' Lieferungen', 0);
-  $('inTip').classList.remove('hidden'); $('inTip').textContent = '💡 Tankzellen kommen nach 25 Sekunden wieder. Ab und zu gibt es Eilpakete ⏱.';
+  $('inGoals').innerHTML = goalRow('', 'Liefere so viele Pakete wie möglich', 0) + goalRow('', 'Jede Lieferung gibt +11 Sekunden', 0) +
+    goalRow('', 'Dein Rekord: ' + (save.st.bestEndless || 0) + ' Lieferungen', 0);
+  $('inTip').classList.remove('hidden'); $('inTip').textContent = ' Tankzellen kommen nach 25 Sekunden wieder. Ab und zu gibt es Eilpakete .';
   showIntro();
 }
 function go() {
@@ -2079,7 +2080,7 @@ function go() {
   const h = cur.endless ? null : HINTS[lvKey(cur.s, cur.l)];
   const hint = $('hint');
   if (h && !(lvBits(save, cur.s, cur.l) & 1)) {
-    hint.textContent = '💡 ' + h; hint.classList.remove('hidden', 'fade'); hintT = 9;
+    hint.textContent = ' ' + h; hint.classList.remove('hidden', 'fade'); hintT = 9;
   } else { hint.classList.add('fade'); hintT = 0; }
 }
 $('bGo').onclick = go;
@@ -2095,15 +2096,15 @@ function updateHud() {
   $('fuelFill').style.width = (f * 100).toFixed(1) + '%';
   setText('fuelTxt', Math.ceil(f * 100) + '%');
   $('fuelBar').classList.toggle('low', f < 0.2);
-  let h = ''; for (let i = 0; i < S.hull; i++) h += '<span class="' + (i < s.hull ? '' : 'off') + '">❤️</span>';
+  let h = ''; for (let i = 0; i < S.hull; i++) h += '<span class="' + (i < s.hull ? '' : 'off') + '"></span>';
   setText('hearts', h);
-  setText('tPacks', '📦 ' + G.delivered + '/' + (G.mode === 'endless' ? '∞' : G.total));
+  setText('tPacks', ' ' + G.delivered + '/' + (G.mode === 'endless' ? '∞' : G.total));
   const tt = $('tTimer');
   if (G.mode === 'endless') {
-    setText('tTimer', '⏱ ' + fmtTime(Math.ceil(G.timeLeft)));
+    setText('tTimer', ' ' + fmtTime(Math.ceil(G.timeLeft)));
     tt.className = G.timeLeft < 10 ? 'warn' : '';
   } else {
-    setText('tTimer', '⏱ ' + fmtTime(G.t) + '<span style="opacity:.6;font-size:12px"> / ' + fmtTime(G.lv.par) + '</span>');
+    setText('tTimer', ' ' + fmtTime(G.t) + '<span style="opacity:.6;font-size:12px"> / ' + fmtTime(G.lv.par) + '</span>');
     tt.className = G.t > G.lv.par ? 'muted' : '';
   }
   let c = '';
@@ -2121,24 +2122,24 @@ function handleEvents() {
   for (const e of G.ev) {
     const col = e.c !== undefined ? COLORS[e.c] : null;
     switch (e.t) {
-      case 'pick': Sound.pick(e.rush); burst(e.x, e.y, 16, col.rgb, 160, 6, 0.6); floatText(e.x, e.y - 20, e.rush ? '⏱ Eilpaket!' : '+ Paket', col.c);
-        if (e.rush) msg('⏱ Eilpaket! Schnell zur ' + col.name + '-Station!', 'warn', 2500);
+      case 'pick': Sound.pick(e.rush); burst(e.x, e.y, 16, col.rgb, 160, 6, 0.6); floatText(e.x, e.y - 20, e.rush ? ' Eilpaket!' : '+ Paket', col.c);
+        if (e.rush) msg(' Eilpaket! Schnell zur ' + col.name + '-Station!', 'warn', 2500);
         else if (G.cargo.length >= G.S.cargo && G.packs.some(p => p.state === 0)) msg('Laderaum voll – erst abliefern!', '', 2000);
         break;
       case 'deliver': Sound.deliver(); burst(e.x, e.y, 30, col.rgb, 260, 7, 0.9); ringFx(e.x, e.y, col.rgb, 90); cam.shake = Math.max(cam.shake, 5);
         floatText(e.x, e.y - 40, G.mode === 'endless' ? 'Geliefert! +11 s' : 'Geliefert!', '#fff');
-        if (G.mode !== 'endless' && G.delivered < G.total) msg('📦 ' + G.delivered + ' von ' + G.total + ' geliefert!', 'good', 1500);
+        if (G.mode !== 'endless' && G.delivered < G.total) msg(' ' + G.delivered + ' von ' + G.total + ' geliefert!', 'good', 1500);
         break;
       case 'fuel': Sound.fuel(); burst(e.x, e.y, 18, '94,230,138', 150, 6, 0.6); floatText(e.x, e.y - 20, '+ Tank', '#7dffa8'); lastFuelWarn = false; lastEmptyWarn = false; break;
-      case 'crystal': Sound.crystal(); burst(e.x, e.y, 26, '150,240,255', 200, 6, 0.9); ringFx(e.x, e.y, '150,240,255', 70); floatText(e.x, e.y - 24, '💎 Bonus-Stern!', '#bff6ff'); break;
+      case 'crystal': Sound.crystal(); burst(e.x, e.y, 26, '150,240,255', 200, 6, 0.9); ringFx(e.x, e.y, '150,240,255', 70); floatText(e.x, e.y - 24, ' Bonus-Stern!', '#bff6ff'); break;
       case 'hit': Sound.hit(); cam.shake = 16; V.flash = 0.55; V.flashCol = e.kind === 'heat' ? '255,140,40' : '255,70,100';
         burst(e.x, e.y, 22, e.kind === 'heat' ? '255,170,60' : '255,220,150', 220, 5, 0.6);
-        if (G.ship.hull > 0) msg((HITMSG[e.kind] || 'Treffer!') + ' (❤️ ' + G.ship.hull + ' übrig)', 'warn', 2000);
+        if (G.ship.hull > 0) msg((HITMSG[e.kind] || 'Treffer!') + ' ( ' + G.ship.hull + ' übrig)', 'warn', 2000);
         break;
       case 'bump': if (!e.hard) { Sound.bump(); burst(e.x, e.y, 5, '220,220,220', 60, 3, 0.4); } break;
       case 'wall': Sound.wall(); ringFx(e.x, e.y, '120,180,255', 30); break;
       case 'worm': Sound.worm(); ringFx(e.x, e.y, '200,140,255', 60); ringFx(e.x2, e.y2, '200,140,255', 80); V.flash = 0.35; V.flashCol = '170,120,255'; burst(e.x2, e.y2, 20, '200,160,255', 200, 6, 0.6); break;
-      case 'rushfail': Sound.rushfail(); msg('⏱ Zu spät! Das Eilpaket ist zurück an seinem Platz.', 'warn', 2800); break;
+      case 'rushfail': Sound.rushfail(); msg(' Zu spät! Das Eilpaket ist zurück an seinem Platz.', 'warn', 2800); break;
       case 'spawn': ringFx(e.x, e.y, COLORS[e.c].rgb, 60); break;
       case 'fail': Sound.fail(); cam.shake = 22; burst(e.x, e.y, 50, '255,200,120', 300, 7, 1.1); burst(e.x, e.y, 30, '255,255,255', 180, 4, 0.8); break;
       case 'win': Sound.win(); burst(e.x, e.y, 40, '255,220,120', 260, 6, 1.2); break;
@@ -2147,8 +2148,8 @@ function handleEvents() {
   G.ev.length = 0;
   if (mode !== 'play') return;
   const s = G.ship, f = s.fuel / G.S.fuel;
-  if (f < 0.2 && f > 0 && !lastFuelWarn) { lastFuelWarn = true; Sound.warn(); msg('⛽ Tank fast leer! Gleiten statt Gas geben.', 'warn', 2500); }
-  if (f <= 0 && !lastEmptyWarn) { lastEmptyWarn = true; Sound.warn(); msg('⛽ Tank leer! Gleite zu einer Tankzelle ⚡ …', 'warn', 3500); }
+  if (f < 0.2 && f > 0 && !lastFuelWarn) { lastFuelWarn = true; Sound.warn(); msg(' Tank fast leer! Gleiten statt Gas geben.', 'warn', 2500); }
+  if (f <= 0 && !lastEmptyWarn) { lastEmptyWarn = true; Sound.warn(); msg(' Tank leer! Gleite zu einer Tankzelle  …', 'warn', 3500); }
   if (s.inHeat) { heatBeep -= 1 / 60; if (heatBeep <= 0) { heatBeep = 0.35; Sound.heat(); } }
 }
 
@@ -2180,13 +2181,13 @@ function finishLevel() {
   save.last = [s, l];
   // Freischaltungen
   const unl = [];
-  SYSTEMS.forEach((S, i) => { if (!sysBefore[i] && sysUnlocked(save, i)) unl.push('🔓 Neues Sonnensystem: ' + S.icon + ' ' + S.name + '!'); });
-  SKINS.forEach((k, i) => { if (!skinsBefore[i] && skinUnlocked(save, k)) { unl.push('🚀 Neues Schiff im Hangar: ' + k.name); toast('🚀', 'Neues Schiff: ' + k.name, 'Wähle es im Hangar aus!'); } });
-  if (!endBefore && endlessUnlocked(save)) unl.push('♾️ Dauerlieferung freigeschaltet!');
+  SYSTEMS.forEach((S, i) => { if (!sysBefore[i] && sysUnlocked(save, i)) unl.push(' Neues Sonnensystem: ' + S.icon + ' ' + S.name + '!'); });
+  SKINS.forEach((k, i) => { if (!skinsBefore[i] && skinUnlocked(save, k)) { unl.push(' Neues Schiff im Hangar: ' + k.name); toast('', 'Neues Schiff: ' + k.name, 'Wähle es im Hangar aus!'); } });
+  if (!endBefore && endlessUnlocked(save)) unl.push(' Dauerlieferung freigeschaltet!');
   checkBadges(); persist();
 
   $('winTitle').textContent = G.hits === 0 ? 'Perfekt geliefert!' : 'Geliefert!';
-  $('winGoals').innerHTML = goalRow('⭐', 'Alle Pakete geliefert', 1) + goalRow('⏱', 'Zeit ' + fmtTime(G.t) + ' (Ziel ' + fmtTime(lv.par) + ')', bits & 2) + goalRow('💎', 'Bonus-Kristall', bits & 4);
+  $('winGoals').innerHTML = goalRow('', 'Alle Pakete geliefert', 1) + goalRow('', 'Zeit ' + fmtTime(G.t) + ' (Ziel ' + fmtTime(lv.par) + ')', bits & 2) + goalRow('', 'Bonus-Kristall', bits & 4);
   $('winRes').innerHTML = '<div>✦ +' + reward + '<small>Funken</small></div><div>' + fmtTime(old.t) + '<small>Bestzeit</small></div>';
   $('winUnl').innerHTML = unl.join('<br>');
   const nx = nextLevelOf(s, l);
@@ -2211,18 +2212,18 @@ function finishEndless() {
   st.del += n;
   const reward = n * 4;
   save.funken += reward;
-  SKINS.forEach((k, i) => { if (!skinsBefore[i] && skinUnlocked(save, k)) toast('🚀', 'Neues Schiff: ' + k.name, 'Wähle es im Hangar aus!'); });
+  SKINS.forEach((k, i) => { if (!skinsBefore[i] && skinUnlocked(save, k)) toast('', 'Neues Schiff: ' + k.name, 'Wähle es im Hangar aus!'); });
   checkBadges(); persist();
   const F = FAIL[G.reason] || FAIL.time;
-  $('failIc').textContent = rec && n > 0 ? '🏆' : '♾️';
+  $('failIc').textContent = rec && n > 0 ? '' : '';
   $('failTitle').textContent = rec && n > 0 ? 'Neuer Rekord!' : 'Schicht vorbei!';
   $('failText').innerHTML = 'Du hast <b>' + n + '</b> Pakete geliefert. Rekord: <b>' + st.bestEndless + '</b><br>✦ +' + reward + ' Funken';
-  $('failTip').textContent = (G.reason === 'time' ? '⏰ Die Zeit war um. ' : F.ic + ' ' + F.text + ' ') + 'Tipp: ' + F.tip;
+  $('failTip').textContent = (G.reason === 'time' ? ' Die Zeit war um. ' : F.ic + ' ' + F.text + ' ') + 'Tipp: ' + F.tip;
   pendingScreen = () => show('scrFail');
 }
 function showFail() {
   const F = FAIL[G.reason] || FAIL.planet;
-  $('failIc').textContent = F.ic; $('failTitle').textContent = F.title; $('failText').textContent = F.text; $('failTip').textContent = '💡 ' + F.tip;
+  $('failIc').textContent = F.ic; $('failTitle').textContent = F.title; $('failText').textContent = F.text; $('failTip').textContent = ' ' + F.tip;
   show('scrFail');
 }
 function restart() { if (cur.endless) startEndless(); else startLevel(cur.s, cur.l); }

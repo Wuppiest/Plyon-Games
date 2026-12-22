@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de" style="--a:#6fe8d5">
 <head>
+<script src="../../assets/icons.js"></script>
 <script src="../../assets/retro.js" data-px="3"></script>
 <meta charset="UTF-8">
 <meta name="plyon:size" content="620x560">
@@ -147,11 +148,11 @@ canvas{display:block;}
 
       <div style="font-size:12px;color:rgba(0,200,100,0.55);line-height:1.8;margin-bottom:18px;border:1px solid rgba(0,255,136,0.1);padding:16px 20px;">
         <div style="color:var(--p);font-family:'VT323',monospace;font-size:18px;letter-spacing:2px;margin-bottom:8px;">▸ GEISTERTYPEN</div>
-        <span style="color:#00ff88;">▪ GEIST</span> — Wandert langsam. Verschwindet nach Zeit.<br>
-        <span style="color:#44ddff;">▪ WANDERER</span> — Driftet schnell quer durch alle Frequenzen.<br>
-        <span style="color:#ff4488;">▪ DÄMON</span> — Immer sichtbar. Greift an wenn er entwischt — Energie verloren!<br>
-        <span style="color:#ffdd00;">▪ GOLDGEIST</span> — Selten &amp; kurzlebig. Riesige Bonuspunkte.<br>
-        <span style="color:#cc88ff;">▪ ANKER</span> — Steht still, aber Trefffenster schrumpft rasant.
+        <span style="color:#00ff88;"> GEIST</span> — Wandert langsam. Verschwindet nach Zeit.<br>
+        <span style="color:#44ddff;"> WANDERER</span> — Driftet schnell quer durch alle Frequenzen.<br>
+        <span style="color:#ff4488;"> DÄMON</span> — Immer sichtbar. Greift an wenn er entwischt — Energie verloren!<br>
+        <span style="color:#ffdd00;"> GOLDGEIST</span> — Selten &amp; kurzlebig. Riesige Bonuspunkte.<br>
+        <span style="color:#cc88ff;"> ANKER</span> — Steht still, aber Trefffenster schrumpft rasant.
       </div>
 
       <div style="font-size:12px;color:rgba(0,200,100,0.55);line-height:1.8;border:1px solid rgba(0,255,136,0.1);padding:16px 20px;">
@@ -433,7 +434,7 @@ function update(){
 
 function attackPlayer(g){
   energy--;SFX.attack();interfereTimer=60;
-  log("⚠ "+g.label+" ANGRIFF · ENERGIE VERLOREN");
+  log(" "+g.label+" ANGRIFF · ENERGIE VERLOREN");
   showBanner("ANGRIFF!","#ff4488");
   updateHUD();
   if(energy<=0)endGame();
@@ -549,7 +550,7 @@ function render(){
       ctx.font=isEvil?"14px 'VT323'":"11px 'VT323'";ctx.textAlign="center";
       ctx.fillStyle=g.col;ctx.shadowBlur=isEvil?12:6;
       // pulsing warning symbol for evil
-      var labelTxt=isEvil?"⚠ "+g.label+" ⚠":g.label;
+      var labelTxt=isEvil?" "+g.label+" ":g.label;
       ctx.fillText(labelTxt,g.freq*W,H-28-gi*14);
     }
 
@@ -676,10 +677,10 @@ function renderDial(){
       if(isEvil2){
         dctx.strokeStyle=g.col;dctx.lineWidth=2;dctx.shadowColor=g.col;dctx.shadowBlur=8;
         dctx.beginPath();dctx.moveTo(gx,2);dctx.lineTo(gx,DH-2);dctx.stroke();
-        // ⚠ label on dial
+        //  label on dial
         dctx.globalAlpha=0.8*g.life;
         dctx.fillStyle=g.col;dctx.font="11px 'VT323'";dctx.textAlign="center";
-        dctx.fillText("⚠",gx,DH-2);
+        dctx.fillText("",gx,DH-2);
       }
       dctx.restore();
     }

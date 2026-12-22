@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head>
+<script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Ambossgrund</title>
@@ -40,18 +41,18 @@ button.gross{background:#c8661c;border-color:#ffc070;font-weight:bold}
   <div class="reihe" id="markt"></div>
   <div class="reihe">
     <button id="bDreh">⟳ Drehen</button>
-    <button id="bGer">🪨 Geröll</button>
+    <button id="bGer"> Geröll</button>
     <button id="bPass">Passen</button>
-    <button id="bOk" class="gross">✔ Bestätigen</button>
+    <button id="bOk" class="gross"> Bestätigen</button>
   </div>
 </div>
 <div class="dlg zeig" id="dStart"><div class="box">
   <h1>Ambossgrund</h1>
   <p>Tief im Berg teilen sich zwei Zwerginnen-Schmieden eine Mine. Zwei Erzträger laufen ganz von allein – immer zur <b>nächsten</b> Schmiede.</p>
   <div class="bild" id="anleitBild"></div>
-  <p>⛏ <b>Dein Zug:</b> Leg eine Gang-Kachel an (Gang muss an Gang passen) <b>oder</b> versperre einen Gang mit Geröll.</p>
-  <p>🛒 Danach laufen beide Träger 3 Felder. Volle Träger gehen zur näheren Schmiede, leere zur Erzader.</p>
-  <p>🔨 Wer zuerst <b>5 Barren</b> schmiedet, gewinnt. Bau die Wege so, dass deine Schmiede näher ist!</p>
+  <p> <b>Dein Zug:</b> Leg eine Gang-Kachel an (Gang muss an Gang passen) <b>oder</b> versperre einen Gang mit Geröll.</p>
+  <p> Danach laufen beide Träger 3 Felder. Volle Träger gehen zur näheren Schmiede, leere zur Erzader.</p>
+  <p> Wer zuerst <b>5 Barren</b> schmiedet, gewinnt. Bau die Wege so, dass deine Schmiede näher ist!</p>
   <p>Ziehen = Kamera drehen, zwei Finger oder Mausrad = Zoom.</p>
   <button class="gross" id="bLos">Los geht's</button>
 </div></div>
@@ -605,14 +606,14 @@ function kachelSVG(t, r) {
   return '<svg viewBox="0 0 64 64" width="100%" height="100%"><rect x="2" y="2" width="60" height="60" rx="8" fill="#5b4637"/><g stroke="#e6b070" stroke-width="16" stroke-linecap="square">' + l + '</g></svg>';
 }
 function meinZug() { return G.s && !G.s.ende && G.status === 'play' && !G.anim && R.amZug(G.s) === G.seat && !G.gesendet; }
-function zeit(ms) { if (ms == null) return ''; ms = Math.max(0, ms); var m = Math.floor(ms / 60000), s = Math.floor(ms / 1000) % 60; return ' ⏱' + m + ':' + (s < 10 ? '0' : '') + s; }
+function zeit(ms) { if (ms == null) return ''; ms = Math.max(0, ms); var m = Math.floor(ms / 60000), s = Math.floor(ms / 1000) % 60; return ' ' + m + ':' + (s < 10 ? '0' : '') + s; }
 function hud() {
   var s = G.s; if (!s) return;
   for (var p = 0; p < 2; p++) {
     var el = $('sp' + p), dran = !s.ende && R.amZug(s) === p;
     el.className = 'sp' + (dran ? ' dran' : '');
     var left = G.clock && G.clock.left ? G.clock.left[p] - (dran && G.status === 'play' ? Date.now() - G.clockT : 0) : null;
-    el.innerHTML = '<b class="p' + p + '">' + esc(G.names[p]) + (p === G.seat && G.names[p] !== 'Du' ? ' (du)' : '') + '</b> 🔨' + s.bars[p] + '/' + R.ZIEL + ' 🪨' + s.ger[p] + zeit(left);
+    el.innerHTML = '<b class="p' + p + '">' + esc(G.names[p]) + (p === G.seat && G.names[p] !== 'Du' ? ' (du)' : '') + '</b> ' + s.bars[p] + '/' + R.ZIEL + ' ' + s.ger[p] + zeit(left);
   }
   var info;
   if (s.ende) info = s.ende.w === null ? 'Unentschieden – ' + s.ende.why : esc(G.names[s.ende.w]) + ' gewinnt! (' + s.ende.why + ')';
@@ -707,7 +708,7 @@ function pruefeEndeAnzeige() {
   var s = G.s; if (!s || !s.ende || G.anim || endeGezeigt === s.n) return;
   endeGezeigt = s.n;
   var w = s.ende.w;
-  $('eTitel').textContent = w === null ? 'Unentschieden' : (w === G.seat ? 'Sieg! 🔨' : 'Verloren');
+  $('eTitel').textContent = w === null ? 'Unentschieden' : (w === G.seat ? 'Sieg! ' : 'Verloren');
   $('eText').textContent = s.ende.why + ' · Barren ' + s.bars[0] + ' : ' + s.bars[1];
   $('dEnde').classList.add('zeig');
   if (w === G.seat) { ton(523, 0.2); setTimeout(function () { ton(784, 0.4); }, 180); spruehen(welt(R.SCHMIEDE[G.seat]), 60); }

@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head>
+<script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Würgranke</title>
@@ -82,7 +83,7 @@ html,body{margin:0;width:100vw;height:100vh;overflow:hidden;background:#040807;c
     <button class="btn" data-a="lamp"><svg viewBox="0 0 24 24"><path d="M12 1v5" stroke="#999" stroke-width="2"/><path d="M6 12l3-6h6l3 6z" fill="#556"/><circle cx="12" cy="13" r="2.5" fill="#ffd36a"/><path d="M8 15l-4 8h16l-4-8z" fill="#ffd36a" opacity=".45"/></svg>Lampe<small>schwenken</small></button>
     <button class="btn" data-a="bait"><svg viewBox="0 0 24 24"><ellipse cx="11" cy="15" rx="8" ry="6" fill="#b0182a"/><path d="M6 14c3-2 6 2 9-1" stroke="#f3c9c9" stroke-width="1.5" fill="none"/><rect x="16" y="6" width="3" height="8" rx="1.5" fill="#efe6cf" transform="rotate(30 17 10)"/><circle cx="6" cy="6" r="1.2" fill="#222"/><circle cx="13" cy="4" r="1.2" fill="#222"/></svg>Köder<small>kostet 2</small></button>
   </div>
-  <div id="conf"><button class="btn x" id="cancelB">✕</button><button class="btn go" id="okB">✔ Zug bestätigen</button></div>
+  <div id="conf"><button class="btn x" id="cancelB">✕</button><button class="btn go" id="okB"> Zug bestätigen</button></div>
 </div>
 <div id="toast"></div>
 
@@ -715,7 +716,7 @@ function refreshUI(){
   $('info').innerHTML=t;
 }
 function updClocks(){if(!clock||!clock.left||mode!=='plyon')return;for(let i=0;i<3;i++){const el=$('ck'+i);if(!el)continue;let ms=clock.left[i];if(typeof ms!=='number')continue;
-  if(i===turnMsg&&status==='play')ms-=performance.now()-clockAt;ms=Math.max(0,ms);const s=Math.ceil(ms/1000);el.textContent='⏱ '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}}
+  if(i===turnMsg&&status==='play')ms-=performance.now()-clockAt;ms=Math.max(0,ms);const s=Math.ceil(ms/1000);el.textContent=' '+Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 let toastT=0;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('show'),2600);}
 

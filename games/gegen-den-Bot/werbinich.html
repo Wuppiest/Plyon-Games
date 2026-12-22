@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
+<script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Wer bin ich? Solo</title>
@@ -80,7 +81,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0}
   <div id="top">
     <div class="pl" id="p0"><div><b id="n0">Du</b><small id="s0"></small></div><span class="clk" id="c0"></span></div>
     <span class="vs">?</span>
-    <div class="pl" id="p1"><div><b id="n1">🤖 Bot</b><small id="s1"></small></div><span class="clk" id="c1"></span></div>
+    <div class="pl" id="p1"><div><b id="n1"> Bot</b><small id="s1"></small></div><span class="clk" id="c1"></span></div>
     <button id="menuBtn" aria-label="Menü">☰</button>
   </div>
   <div id="mid">
@@ -92,9 +93,9 @@ button{font:inherit;color:inherit;cursor:pointer;border:0}
   </div>
   <div id="bar">
     <div id="status">Lade …</div>
-    <button class="btn main" id="bAsk">❓ Frage stellen</button>
-    <button class="btn" id="bGuess">🎯 Raten</button>
-    <button class="btn" id="bAuto" title="Alle Figuren umklappen, die nicht mehr passen">🪄 Umklappen</button>
+    <button class="btn main" id="bAsk"> Frage stellen</button>
+    <button class="btn" id="bGuess"> Raten</button>
+    <button class="btn" id="bAuto" title="Alle Figuren umklappen, die nicht mehr passen"> Umklappen</button>
   </div>
 </div>
 
@@ -103,8 +104,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:0}
   <p>Du und der Bot bekommt je eine <b>geheime Figur</b> aus der Monster-Bande. Wer zuerst die Figur des anderen errät, gewinnt!</p>
   <div class="how">
     <div><b>1</b><span>Stell eine Ja/Nein-Frage, z. B. „Trägt deine Figur einen Hut?“. Der Bot antwortet sofort und ehrlich. Danach fragt er dich – deine Antwort gibt das Spiel automatisch.</span></div>
-    <div><b>2</b><span>Tippe Figuren an, die nicht mehr passen – sie klappen um. „🪄 Umklappen“ macht das für dich.</span></div>
-    <div><b>3</b><span>Bist du sicher? „🎯 Raten“, Figur antippen, bestätigen. Richtig = gewonnen. Falsch = verloren!</span></div>
+    <div><b>2</b><span>Tippe Figuren an, die nicht mehr passen – sie klappen um. „ Umklappen“ macht das für dich.</span></div>
+    <div><b>3</b><span>Bist du sicher? „ Raten“, Figur antippen, bestätigen. Richtig = gewonnen. Falsch = verloren!</span></div>
   </div>
   <p id="startInfo"></p>
   <div class="row"><button class="btn main" id="bStart">Los geht's</button></div>
@@ -123,9 +124,9 @@ button{font:inherit;color:inherit;cursor:pointer;border:0}
 
 <div id="scrMenu" class="scr"><div class="box">
   <h2>Menü</h2>
-  <div class="toggle"><button id="tSound">🔊 Ton an</button></div>
+  <div class="toggle"><button id="tSound"> Ton an</button></div>
   <div class="toggle" id="tGfx"><button data-g="niedrig">Niedrig</button><button data-g="mittel">Mittel</button><button data-g="hoch">Hoch</button></div>
-  <div class="row"><button class="btn" id="bHelp">So geht's</button><button class="btn" id="bResign">🏳️ Aufgeben</button></div>
+  <div class="row"><button class="btn" id="bHelp">So geht's</button><button class="btn" id="bResign"> Aufgeben</button></div>
   <div class="row"><button class="btn main" data-close>Weiter</button></div>
 </div></div>
 
@@ -195,7 +196,7 @@ function beep(f, d = .12, type = 'sine', v = .15) {
 const SND = { flip: () => beep(520, .08, 'triangle'), yes: () => { beep(660); setTimeout(() => beep(880), 110); }, no: () => { beep(300, .2, 'sawtooth', .08); }, win: () => [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => beep(f, .18), i * 120)), lose: () => [392, 330, 262].forEach((f, i) => setTimeout(() => beep(f, .22, 'triangle'), i * 160)), ask: () => beep(740, .1, 'square', .06) };
 /* ---------- Zustand ---------- */
 // game = {me, bot, turn:0|1 (0=du), log:[{by,k|guess,a}], flips:[], e:{w,why}|null}
-const G = { panic: false, pickGuess: false, sel: null, thinking: false, names: ['Du', '🤖 Bot'] };
+const G = { panic: false, pickGuess: false, sel: null, thinking: false, names: ['Du', ' Bot'] };
 const STUFE = { leicht: 'leicht', mittel: 'mittel', schwer: 'schwer' };
 function candidates(s, by) { return DECK.filter(c => s.log.every(l => l.by !== by || (l.k != null ? ans(c, l.k) === l.a : l.a ? c.id === l.guess : c.id !== l.guess))); }
 function newGame() {
@@ -228,7 +229,7 @@ function myTurn() { const s = st(); return s && !s.e && s.turn === 0 && !G.think
 function statLine() { const t = SAVE.stats[SAVE.bot] || { s: 0, n: 0, u: 0 }; return `Bot ${SAVE.bot}: ${t.s} Siege · ${t.n} Niederlagen · Serie ${SAVE.serie}`; }
 function render() {
   const s = st();
-  $('n0').textContent = 'Du'; $('n1').textContent = '🤖 Bot (' + SAVE.bot + ')';
+  $('n0').textContent = 'Du'; $('n1').textContent = ' Bot (' + SAVE.bot + ')';
   $('p0').classList.toggle('on', !!s && !s.e && s.turn === 0);
   $('p1').classList.toggle('on', !!s && !s.e && s.turn === 1);
   const flips = new Set(s ? s.flips : []);
@@ -241,18 +242,18 @@ function render() {
   $('c0').textContent = ''; $('c1').textContent = '';
   $('log').innerHTML = s ? s.log.slice().reverse().map(l => {
     const q = l.k != null ? QTEXT[l.k] : `Ist es ${DECK[l.guess].name}?`;
-    return `<div class="lg ${l.by === 0 ? 'me' : ''}"><b>${l.by === 0 ? 'Du' : '🤖 Bot'}:</b> ${q} → <span class="${l.a ? 'yes' : 'no'}">${l.a ? 'Ja' : 'Nein'}</span></div>`;
+    return `<div class="lg ${l.by === 0 ? 'me' : ''}"><b>${l.by === 0 ? 'Du' : ' Bot'}:</b> ${q} → <span class="${l.a ? 'yes' : 'no'}">${l.a ? 'Ja' : 'Nein'}</span></div>`;
   }).join('') || '<div class="lg">Noch keine Fragen. ' + statLine() + '</div>' : '';
   const mt = myTurn();
   $('bAsk').disabled = !mt || G.pickGuess; $('bGuess').disabled = !mt;
-  $('bGuess').textContent = G.pickGuess ? '✖ Doch nicht raten' : '🎯 Raten';
+  $('bGuess').textContent = G.pickGuess ? ' Doch nicht raten' : ' Raten';
   $('bAuto').disabled = !s || !s.log.some(l => l.by === 0);
   let t;
   if (!s) t = '';
-  else if (s.e) t = s.e.w === 0 ? '🏆 Du hast gewonnen!' : '😵 Verloren';
-  else if (G.thinking) t = '🤖 überlegt …';
-  else if (mt) t = G.pickGuess ? '🎯 Tippe die Figur an, die du raten willst' : 'Du bist dran: Frage stellen oder raten';
-  else t = '🤖 Bot ist dran …';
+  else if (s.e) t = s.e.w === 0 ? ' Du hast gewonnen!' : ' Verloren';
+  else if (G.thinking) t = ' überlegt …';
+  else if (mt) t = G.pickGuess ? ' Tippe die Figur an, die du raten willst' : 'Du bist dran: Frage stellen oder raten';
+  else t = ' Bot ist dran …';
   $('status').textContent = t;
   fit();
 }
@@ -272,7 +273,7 @@ function ask(k) {
   const s = st(), a = ans(DECK[s.bot], k);
   s.log.push({ by: 0, k, a }); s.turn = 1; saveNow();
   SND.ask(); hide('scrAsk');
-  bubble(`„${QTEXT[k]}“<br><span class="${a ? 'yes' : 'no'}">🤖 Bot: ${a ? 'Ja!' : 'Nein!'}</span>`, 2000);
+  bubble(`„${QTEXT[k]}“<br><span class="${a ? 'yes' : 'no'}"> Bot: ${a ? 'Ja!' : 'Nein!'}</span>`, 2000);
   setTimeout(() => (a ? SND.yes : SND.no)(), 300);
   render(); setTimeout(botTurn, 1600);
 }
@@ -329,12 +330,12 @@ function botTurn() {
     if (m.guess != null) {
       const right = m.guess === s.me;
       s.log.push({ by: 1, guess: m.guess, a: right });
-      bubble(`🤖 Bot rät:<br>„Ist es ${DECK[m.guess].name}?“<br><span class="${right ? 'yes' : 'no'}">${right ? 'Ja!' : 'Nein!'}</span>`, 2200);
+      bubble(` Bot rät:<br>„Ist es ${DECK[m.guess].name}?“<br><span class="${right ? 'yes' : 'no'}">${right ? 'Ja!' : 'Nein!'}</span>`, 2200);
       return endGame(right ? 1 : 0, right ? `Der Bot hat ${DECK[s.me].name} erraten` : 'Der Bot hat falsch geraten');
     }
     const a = ans(DECK[s.me], m.k);
     s.log.push({ by: 1, k: m.k, a }); s.turn = 0; saveNow();
-    bubble(`🤖 Bot fragt:<br>„${QTEXT[m.k]}“<br><span class="${a ? 'yes' : 'no'}">Deine Antwort: ${a ? 'Ja' : 'Nein'}</span>`, 2600);
+    bubble(` Bot fragt:<br>„${QTEXT[m.k]}“<br><span class="${a ? 'yes' : 'no'}">Deine Antwort: ${a ? 'Ja' : 'Nein'}</span>`, 2600);
     render();
   }, 500 + rnd(1000));
 }
@@ -398,14 +399,14 @@ $('bResign').onclick = () => {
 };
 $('bAgain').onclick = () => { hide('scrEnd'); document.querySelectorAll('.cd.win').forEach(x => x.classList.remove('win')); G.pickGuess = false; newGame(); render(); go(); };
 document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => { b.closest('.scr').classList.remove('show'); if (G.pickGuess && b.closest('#scrConfirm')) { G.sel = null; render(); } });
-function syncMenu() { $('tSound').textContent = soundOn ? '🔊 Ton an' : '🔇 Ton aus'; document.querySelectorAll('#tGfx button').forEach(b => b.classList.toggle('on', b.dataset.g === SAVE.gfx)); }
+function syncMenu() { $('tSound').textContent = soundOn ? ' Ton an' : ' Ton aus'; document.querySelectorAll('#tGfx button').forEach(b => b.classList.toggle('on', b.dataset.g === SAVE.gfx)); }
 $('tSound').onclick = () => { soundOn = !soundOn; LS.set('snd', soundOn); syncMenu(); };
 $('tGfx').onclick = e => { const b = e.target.closest('[data-g]'); if (b) { LS.set('gfx', b.dataset.g); syncMenu(); } };
 addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.scr.show').forEach(x => x.id !== 'scrStart' && x.classList.remove('show')); });
 document.addEventListener('visibilitychange', () => { try { AC && (document.hidden ? AC.suspend() : AC.resume()); } catch (e) {} });
 
 buildBoard(); syncMenu();
-if (st() && !st().e) { $('bStart').textContent = '▶ Weiterspielen'; $('startInfo').textContent = 'Deine angefangene Partie wartet. ' + statLine(); }
+if (st() && !st().e) { $('bStart').textContent = ' Weiterspielen'; $('startInfo').textContent = 'Deine angefangene Partie wartet. ' + statLine(); }
 else $('startInfo').textContent = statLine();
 render(); setTimeout(fit, 300);
 try { parent.postMessage({ type: 'plyon:ready', game: 'wer-bin-ich-solo' }, '*'); } catch (e) {}

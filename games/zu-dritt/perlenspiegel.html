@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
+<script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Perlenspiegel</title>
@@ -52,7 +53,7 @@ h2{margin:0 0 8px;font-size:22px}
 <body>
 <canvas id="cv"></canvas>
 <div class="hud" id="top"><div id="cards"></div><button class="ib" id="bPause" aria-label="Pause">☰</button></div>
-<div id="cam"><button class="ib" id="bRot" aria-label="Kamera zurück">⟳</button><button class="ib" id="bSnd" aria-label="Ton">🔊</button></div>
+<div id="cam"><button class="ib" id="bRot" aria-label="Kamera zurück">⟳</button><button class="ib" id="bSnd" aria-label="Ton"></button></div>
 <div class="hud" id="bot"><div id="msg">…</div></div>
 <div id="toast"></div>
 
@@ -585,9 +586,9 @@ function botPlay() {
 }
 function showEnd() {
   G.over = true; clearTimeout(botT); var T = G.S, rk = ranking(T), w = winnerOf(T);
-  $('eT').textContent = w === G.seat ? '🏆 Du hast gewonnen!' : w === null ? 'Unentschieden!' : G.names[w] + ' gewinnt!';
+  $('eT').textContent = w === G.seat ? ' Du hast gewonnen!' : w === null ? 'Unentschieden!' : G.names[w] + ' gewinnt!';
   $('eR').textContent = T.sc[rk[0]] >= WIN ? 'Genug Perlen heimgebracht.' : 'Die Ebbe kommt – die meisten Perlen gewinnen.';
-  $('eList').innerHTML = rk.map(function (s, i) { return '<div class="rank"><span class="pl">' + ['🥇', '🥈', '🥉'][i] + '</span><span class="dot" style="--pc:' + COL[s] + '"></span><span style="flex:1">' + esc(G.names[s]) + ' <small>(' + TIER[s] + ')</small></span><span>' + T.sc[s] + ' Perlen</span></div>'; }).join('');
+  $('eList').innerHTML = rk.map(function (s, i) { return '<div class="rank"><span class="pl">' + ['', '', ''][i] + '</span><span class="dot" style="--pc:' + COL[s] + '"></span><span style="flex:1">' + esc(G.names[s]) + ' <small>(' + TIER[s] + ')</small></span><span>' + T.sc[s] + ' Perlen</span></div>'; }).join('');
   $('eAgain').style.display = G.mode === 'test' ? 'block' : 'none';
   if (w === G.seat) SFX.win(); else SFX.score();
   setTimeout(function () { show('ovEnd'); }, 700); hud();
@@ -599,7 +600,7 @@ function fmtT(ms) { ms = Math.max(0, ms | 0); var s = Math.ceil(ms / 1000), m = 
 function hud() {
   var S = G.S, h = '';
   for (var s = 0; s < 3; s++) {
-    var sc = S ? S.sc[s] : 0, cr = S ? carried(S, s) : 0, ck = G.clock && G.clock.left ? ' ⏱ ' + fmtT(G.clock.left[s]) : '';
+    var sc = S ? S.sc[s] : 0, cr = S ? carried(S, s) : 0, ck = G.clock && G.clock.left ? '  ' + fmtT(G.clock.left[s]) : '';
     h += '<div class="pc' + (G.turn === s && !G.over && S ? ' on' : '') + '" style="--pc:' + COL[s] + '"><span class="dot"></span><div style="min-width:0"><div class="pn">' + esc(G.names[s]) + (s === G.seat ? ' (du)' : '') + '</div><div class="ps"><b>' + sc + '</b>/' + WIN + (cr ? ' · trägt ' + cr : '') + ck + '</div></div></div>';
   }
   $('cards').innerHTML = h;
@@ -609,7 +610,7 @@ function hud() {
   else if (G.turn !== G.seat) m.textContent = G.names[G.turn] + ' ist am Zug …';
   else {
     m.classList.add('me');
-    var extra = G.seat === 2 ? (jumpReady(S) ? ' · Spiegelsprung bereit ✨' : '') : '';
+    var extra = G.seat === 2 ? (jumpReady(S) ? ' · Spiegelsprung bereit ' : '') : '';
     m.textContent = (G.sel < 0 ? 'Du bist dran – tippe eine deiner Figuren an' : 'Tippe ein leuchtendes Feld') + extra;
   }
 }
@@ -620,7 +621,7 @@ var HOW = [
     svg: '<svg viewBox="0 0 300 120"><rect width="300" height="120" rx="12" fill="#1a6f8f"/><circle cx="60" cy="60" r="22" fill="none" stroke="#3aa7f0" stroke-width="6"/><ellipse cx="60" cy="62" rx="14" ry="7" fill="#3aa7f0"/><path d="M95 60 H200" stroke="#fff" stroke-dasharray="6 6" stroke-width="3"/><circle cx="230" cy="60" r="14" fill="#fff0f6"/><circle cx="224" cy="54" r="4" fill="#fff"/></svg>' },
   { t: 'Das Meer ist gespiegelt', x: 'Neue Perlen tauchen <b>immer paarweise</b> auf – links und rechts der hellen Mittelachse. Auf der Achse wächst eine <b>Goldperle</b> (2 Punkte).',
     svg: '<svg viewBox="0 0 300 120"><rect width="300" height="120" rx="12" fill="#1a6f8f"/><rect x="144" y="6" width="12" height="108" fill="#cdeff5"/><circle cx="70" cy="40" r="12" fill="#fff0f6"/><circle cx="230" cy="40" r="12" fill="#fff0f6"/><circle cx="110" cy="85" r="12" fill="#fff0f6"/><circle cx="190" cy="85" r="12" fill="#fff0f6"/><circle cx="150" cy="60" r="16" fill="#ffcf3a"/></svg>' },
-  { t: 'Drei Tiere, drei Fähigkeiten', x: '<b>🔵 Rochen</b> gleiten bis zu 3 Felder gerade, tragen 1 Perle.<br><b>🟠 Krebse</b> gehen 1 Feld in alle 8 Richtungen, tragen 2 Perlen.<br><b>🟣 Quallen</b> schweben 1 Feld und springen alle 2 Züge aufs <b>Spiegelfeld</b>, tragen 3 Perlen.',
+  { t: 'Drei Tiere, drei Fähigkeiten', x: '<b> Rochen</b> gleiten bis zu 3 Felder gerade, tragen 1 Perle.<br><b> Krebse</b> gehen 1 Feld in alle 8 Richtungen, tragen 2 Perlen.<br><b> Quallen</b> schweben 1 Feld und springen alle 2 Züge aufs <b>Spiegelfeld</b>, tragen 3 Perlen.',
     svg: '<svg viewBox="0 0 300 120"><rect width="300" height="120" rx="12" fill="#1a6f8f"/><ellipse cx="50" cy="60" rx="30" ry="12" fill="#3aa7f0"/><path d="M85 60 H125" stroke="#fff" stroke-width="3"/><ellipse cx="150" cy="62" rx="22" ry="14" fill="#f58c3b"/><circle cx="124" cy="52" r="8" fill="#f58c3b"/><circle cx="176" cy="52" r="8" fill="#f58c3b"/><path d="M225 70 a22 22 0 0 1 44 0z" fill="#b565f0"/><path d="M233 72v18M247 72v22M261 72v18" stroke="#b565f0" stroke-width="4"/></svg>' },
   { t: 'Ziehen & Schubsen', x: 'Tippe eine eigene Figur an, dann ein <b>leuchtendes Feld</b>. Grün = frei, gelb = Perle, rot = du schubst eine fremde Figur heim und <b>klaust ihre Perlen</b>! Auf der eigenen Kuppel bist du sicher. Die Kamera drehst du mit dem Finger, zoomen mit zwei Fingern.',
     svg: '<svg viewBox="0 0 300 120"><rect width="300" height="120" rx="12" fill="#1a6f8f"/><rect x="40" y="30" width="60" height="60" rx="8" fill="#3aa3b4"/><circle cx="70" cy="60" r="14" fill="#3aa7f0"/><circle cx="150" cy="60" r="20" fill="none" stroke="#8affc8" stroke-width="5"/><circle cx="215" cy="60" r="20" fill="none" stroke="#ffd24a" stroke-width="5"/><circle cx="215" cy="60" r="8" fill="#fff0f6"/><circle cx="270" cy="60" r="20" fill="none" stroke="#ff5a5a" stroke-width="5"/></svg>' }
@@ -722,14 +723,14 @@ $('bHow').onclick = function () { ac(); openHow(); };
 $('bPause').onclick = function () { SFX.tap(); openPause(); };
 $('pWeiter').onclick = closePause;
 $('pHow').onclick = function () { closePause(); openHow(); };
-$('pSnd').onclick = $('bSnd').onclick = function () { SAVE.snd = SAVE.snd ? 0 : 1; save(); $('bSnd').textContent = SAVE.snd ? '🔊' : '🔇'; $('pSnd').textContent = 'Ton: ' + (SAVE.snd ? 'an' : 'aus'); if (SAVE.snd) { ac(); SFX.tap(); } };
+$('pSnd').onclick = $('bSnd').onclick = function () { SAVE.snd = SAVE.snd ? 0 : 1; save(); $('bSnd').textContent = SAVE.snd ? '' : ''; $('pSnd').textContent = 'Ton: ' + (SAVE.snd ? 'an' : 'aus'); if (SAVE.snd) { ac(); SFX.tap(); } };
 $('bRot').onclick = camHome;
 $('pResign').onclick = function () { dlg('Wirklich aufgeben?', 'Die anderen spielen weiter, deine Züge werden übersprungen.', function () { closePause(); G.resigned = true; if (G.mode === 'plyon') post({ type: 'plyon:mp:resign' }); else { G.over = true; clearTimeout(botT); $('eT').textContent = 'Aufgegeben'; $('eR').textContent = 'Beim nächsten Mal klappt es!'; $('eList').innerHTML = ''; $('eAgain').style.display = 'block'; show('ovEnd'); } }); };
 $('eAgain').onclick = function () { show('ovEnd', false); startTest(); };
 document.querySelectorAll('#segGfx button').forEach(function (b) { b.onclick = function () { setGfx(+b.dataset.g); }; });
 document.addEventListener('visibilitychange', function () { if (document.hidden && G.started && !G.over && !anyDlg()) openPause(); });
 addEventListener('resize', function () { resize(); camHome(); });
-$('bSnd').textContent = SAVE.snd ? '🔊' : '🔇';
+$('bSnd').textContent = SAVE.snd ? '' : '';
 if (initGL()) {
   setupInput(); resize(); camHome(); CAMS.th = CAMS.tth; CAMS.ph = CAMS.tph; CAMS.d = CAMS.td;
   hud(); requestAnimationFrame(loop);

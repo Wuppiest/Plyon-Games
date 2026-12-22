@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head>
+<script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -77,7 +78,7 @@ body.land #status{font-size:14px}
 <div id="hudBot" class="hud">
   <div id="status">Warte auf Plyon …</div>
   <div class="card" id="cardMe"></div>
-  <div id="acts"><button id="bCut">🪢 Faden</button><button id="bBack">↩ Zurück</button><button id="bOk" class="main">✔ Bestätigen</button></div>
+  <div id="acts"><button id="bCut"> Faden</button><button id="bBack"> Zurück</button><button id="bOk" class="main"> Bestätigen</button></div>
 </div>
 <div id="testTag">TESTMODUS</div>
 <div id="toast"></div>
@@ -89,7 +90,7 @@ body.land #status{font-size:14px}
     <button id="sPlay" class="main">Zur Partie</button>
     <button id="sHow">So geht's</button>
     <button id="sNew" style="display:none">Neue Testpartie</button>
-    <button id="sTon" class="ghost">🔊 Ton: an</button>
+    <button id="sTon" class="ghost"> Ton: an</button>
   </div>
   <div id="sInfo" class="lbl" style="text-align:center;margin-top:12px"></div>
   <div class="age">ab 16 · Blut · Schockmomente</div>
@@ -100,7 +101,7 @@ body.land #status{font-size:14px}
   <canvas id="howCv"></canvas>
   <p id="howX"></p>
   <div class="dots" id="howD"></div>
-  <div class="row"><button id="hPrev">◀ Zurück</button><button id="hNext" class="main">Weiter ▶</button></div>
+  <div class="row"><button id="hPrev"> Zurück</button><button id="hNext" class="main">Weiter </button></div>
 </div></div>
 
 <div id="scrPause" class="scr"><div class="box">
@@ -108,11 +109,11 @@ body.land #status{font-size:14px}
   <div class="col">
     <button id="pGo" class="main">Weiterspielen</button>
     <button id="pHow">So geht's</button>
-    <button id="pTon">🔊 Ton: an</button>
+    <button id="pTon"> Ton: an</button>
     <div class="lbl">Grafik</div>
     <div class="row" id="pGfx"><button data-g="lo">Niedrig</button><button data-g="mid">Mittel</button><button data-g="hi">Hoch</button></div>
     <button id="pNew" style="display:none">Neue Testpartie</button>
-    <button id="pRes">🏳 Aufgeben</button>
+    <button id="pRes"> Aufgeben</button>
   </div>
 </div></div>
 
@@ -711,7 +712,7 @@ function draw(){
   if(pv){const mid=pv.mid,end=pv.end;
     for(let p=0;p<2;p++)mid.f[p].forEach((c1,i)=>{const c0=G.S.f[p][i];if(c0<0)return;const[x1,y1]=cxy(c1);
       if(c1!==c0){const[x0,y0]=cxy(c0);arrow(g,x0,y0+s*.2,x1,y1+s*.2,COL[p],3);drawFigAt(g,SP,x1,y1,p,p*5+i,s,.8,false);}
-      if(end.f[p][i]<0){g.font=`900 ${Math.round(s*.42)}px system-ui`;g.textAlign='center';g.textBaseline='middle';g.fillStyle='#ff2030';g.fillText('☠',x1,y1-s*.45+Math.sin(T*6)*2);}});
+      if(end.f[p][i]<0){g.font=`900 ${Math.round(s*.42)}px system-ui`;g.textAlign='center';g.textBaseline='middle';g.fillStyle='#ff2030';g.fillText('',x1,y1-s*.45+Math.sin(T*6)*2);}});
     if(U.pend.k==='r'){const[x,y]=cxy(U.pend.a);arrow(g,x,y-s*1.1,x,y-s*.55,'#ffcf6a',4);}}
   // Puppen + Fäden
   L.P.sort((a,b)=>a.y-b.y).forEach(p=>{let cnt=p.cnt,h=p.h;if(pv&&U.pend.k==='r'&&p.c===U.pend.a){cnt=p.cnt-1;h=cnt*HU*s;}drawPupAt(g,SP,p.x,p.y,h,cnt,p.c,s,p.fall);});
@@ -733,7 +734,7 @@ function card(el,p,isMe){
   const S=G.S,alive=S?S.f[p].map(c=>c>=0):[1,1,1,1,1],cut=S?S.r[p]:2;
   el.style.setProperty('--cc',COL[p]);el.classList.toggle('on',G.status==='play'&&G.turn===p&&!!S);
   el.innerHTML=`<div class="nm">${esc(G.names[p]||'?')}${isMe&&G.names[p]!=='Du'?' (Du)':''} <span class="vk">${VOLK[p]}</span></div><div class="clk" data-p="${p}"></div>`+
-    `<div class="pips">${alive.map(a=>`<i class="pip${a?'':' d'}"></i>`).join('')}</div><div class="cut">🪢 ${cut}× Faden</div>`;
+    `<div class="pips">${alive.map(a=>`<i class="pip${a?'':' d'}"></i>`).join('')}</div><div class="cut"> ${cut}× Faden</div>`;
 }
 function esc(t){return String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 let lastHud='';
@@ -750,7 +751,7 @@ function updHud(){
     const danger=S.p.some(q=>q[1]===1&&S.f[G.seat].includes(q[0]));
     if(U.pend){const k=U.pend.k;txt=k==='x'?'Keine Figur kann ziehen – du musst aussetzen.':k==='r'?'An diesem Faden reißen?':'Diesen Zug machen?';txt+=' Dann „Bestätigen“.';}
     else if(U.mode==='r')txt='Tippe eine Puppe mit 2 oder 3 an.';
-    else if(danger){txt='⚠ Eine Puppe hängt am letzten Faden über dir! Weg da!';warn=true;FX.danger=1;}
+    else if(danger){txt=' Eine Puppe hängt am letzten Faden über dir! Weg da!';warn=true;FX.danger=1;}
     else if(U.sel>=0)txt='Tippe ein grünes Feld (ziehen) oder einen Pfeil (schieben).';
     else txt='Du bist am Zug. Tippe eine deiner Figuren an.';
   }
@@ -758,14 +759,14 @@ function updHud(){
   const my=myTurn();
   const canCut=my&&S.r[G.seat]>0&&S.p.some(q=>q[1]>=2)&&!U.pend;
   $('bCut').disabled=!canCut&&U.mode!=='r';$('bCut').classList.toggle('sel',U.mode==='r');
-  $('bCut').textContent='🪢 Faden'+(S?' ·'+S.r[G.seat]:'');
+  $('bCut').textContent=' Faden'+(S?' ·'+S.r[G.seat]:'');
   $('bBack').disabled=!my||(U.sel<0&&!U.pend&&U.mode==='n')||(U.pend&&U.pend.k==='x');
   $('bOk').disabled=!my||!U.pend;
   $('pRes').style.display=(G.status==='play'&&S)?'':'none';
 }
 function updClock(){
   document.querySelectorAll('.clk').forEach(el=>{const p=+el.dataset.p;if(!G.clock){el.textContent='';return;}
-    let ms=G.clock.left[p];if(G.status==='play'&&G.turn===p&&G.S)ms-=performance.now()-G.clockAt;el.textContent='⏱ '+fmt(ms);el.classList.toggle('low',ms<60000);});
+    let ms=G.clock.left[p];if(G.status==='play'&&G.turn===p&&G.S)ms-=performance.now()-G.clockAt;el.textContent=' '+fmt(ms);el.classList.toggle('low',ms<60000);});
 }
 let toastT=0;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('show'),2600);}
 
@@ -892,7 +893,7 @@ document.addEventListener('visibilitychange',()=>{PZ.vis=document.hidden;PZ.appl
 // ================= Bildschirme =================
 function anyScr(){return['scrStart','scrHow','scrPause','scrDlg','scrEnd'].some(i=>$(i).classList.contains('show'));}
 function show(id,v){$(id).classList.toggle('show',v);}
-function tonTxt(){const t=(SV.ton?'🔊 Ton: an':'🔇 Ton: aus');$('sTon').textContent=t;$('pTon').textContent=t;}
+function tonTxt(){const t=(SV.ton?' Ton: an':' Ton: aus');$('sTon').textContent=t;$('pTon').textContent=t;}
 function toggleTon(){SV.ton=!SV.ton;AU.setOn(SV.ton);save();tonTxt();SFX.click();}
 function gfxBtns(){document.querySelectorAll('#pGfx button').forEach(b=>b.classList.toggle('sel',b.dataset.g===SV.gfx));}
 function infoStart(){
@@ -940,7 +941,7 @@ const HS=[
 const HW={on:false,i:0,t:0,cv:$('howCv'),g:null,sp:null,cs:40,ox:0,oy:0,P:[],fired:{},w:0,h:0};
 function openHow(){HW.on=true;HW.i=0;HW.t=0;show('scrHow',true);howResize();howPage();}
 function closeHow(){HW.on=false;show('scrHow',false);}
-function howPage(){$('howT').textContent=HS[HW.i][0];$('howX').textContent=HS[HW.i][1];$('howD').innerHTML=HS.map((_,i)=>`<i class="${i===HW.i?'on':''}"></i>`).join('');$('hNext').textContent=HW.i===HS.length-1?"Los geht's!":'Weiter ▶';$('hPrev').disabled=HW.i===0;HW.t=0;HW.P=[];HW.fired={};}
+function howPage(){$('howT').textContent=HS[HW.i][0];$('howX').textContent=HS[HW.i][1];$('howD').innerHTML=HS.map((_,i)=>`<i class="${i===HW.i?'on':''}"></i>`).join('');$('hNext').textContent=HW.i===HS.length-1?"Los geht's!":'Weiter ';$('hPrev').disabled=HW.i===0;HW.t=0;HW.P=[];HW.fired={};}
 function howResize(){const r=HW.cv.getBoundingClientRect();HW.w=r.width;HW.h=r.height;HW.cv.width=Math.round(r.width*DPR);HW.cv.height=Math.round(r.height*DPR);HW.g=HW.cv.getContext('2d');
   HW.cs=Math.floor(Math.min(r.width/4.4,r.height/(3+1.2)));HW.ox=(r.width-4*HW.cs)/2;HW.oy=(r.height-4.15*HW.cs)/2+1.15*HW.cs;HW.sp=makeSprites(HW.cs);}
 $('hNext').onclick=()=>{SFX.click();if(HW.i<HS.length-1){HW.i++;howPage();}else closeHow();};

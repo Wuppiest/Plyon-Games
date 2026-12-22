@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head>
+<script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Skizzo</title>
@@ -190,7 +191,7 @@ body.gfx-low *,body.panic *{animation:none!important;transition:none!important}
     <div id="word"><div id="wordLbl"></div><div id="wordIn"></div></div>
     <div id="timer"><svg viewBox="0 0 46 46"><circle class="tbg" cx="23" cy="23" r="19"/><circle id="tring" class="tfg" cx="23" cy="23" r="19" stroke-dasharray="119.4" stroke-dashoffset="0"/></svg><b id="tnum">–</b></div>
     <button id="bHelp" class="ib" aria-label="So geht's">?</button>
-    <button id="bMenu" class="ib" aria-label="Ton und Grafik">⚙</button>
+    <button id="bMenu" class="ib" aria-label="Ton und Grafik"></button>
   </header>
   <main id="main">
     <section id="guess"><form id="gform" autocomplete="off"><input id="gin" maxlength="32" placeholder="Was wird gemalt?" enterkeyhint="send" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="btn blue" id="gbtn">Raten</button></form></section>
@@ -208,19 +209,19 @@ body.gfx-low *,body.panic *{animation:none!important;transition:none!important}
         <button class="tb" data-z="0" aria-label="Dünn"><span class="dot" style="width:6px;height:6px"></span></button>
         <button class="tb on" data-z="1" aria-label="Mittel"><span class="dot" style="width:12px;height:12px"></span></button>
         <button class="tb" data-z="2" aria-label="Dick"><span class="dot" style="width:20px;height:20px"></span></button>
-        <button class="tb" data-t="erase" aria-label="Radierer">🧽</button>
-        <button class="tb" data-t="fill" aria-label="Füll-Eimer">🪣</button>
-        <button class="tb" data-a="undo" aria-label="Rückgängig">↩️</button>
-        <button class="tb" data-a="clear" aria-label="Alles löschen">🗑️</button>
+        <button class="tb" data-t="erase" aria-label="Radierer"></button>
+        <button class="tb" data-t="fill" aria-label="Füll-Eimer"></button>
+        <button class="tb" data-a="undo" aria-label="Rückgängig"></button>
+        <button class="tb" data-a="clear" aria-label="Alles löschen"></button>
       </div>
       <div id="colors"></div>
     </section>
-    <section id="logbox"><div id="log" aria-live="polite"></div><button id="bReport">🚩 Meldet: Buchstaben gemalt</button></section>
+    <section id="logbox"><div id="log" aria-live="polite"></div><button id="bReport"> Meldet: Buchstaben gemalt</button></section>
   </main>
 </div>
 <div id="toasts"></div>
 <div id="dlg" class="modal hidden"><div class="card" id="dlgCard"></div></div>
-<div id="final" class="hidden"><h1>🏆 Siegerehrung</h1><div id="podium"></div><div id="fourth"></div><div id="finalBtns"></div></div>
+<div id="final" class="hidden"><h1> Siegerehrung</h1><div id="podium"></div><div id="fourth"></div><div id="finalBtns"></div></div>
 <canvas id="fx"></canvas>
 <div id="testbar" class="hidden">Testmodus · 3 Computer <button id="bTestNeu">Neu starten</button></div>
 <div id="boot"><div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="15" width="26" height="10" rx="2" transform="rotate(-35 20 20)" fill="#ffd23f" stroke="#22284a" stroke-width="2.5"/><path d="M8.5 31.5l2-7 5 5z" fill="#22284a"/><rect x="26" y="5" width="6" height="10" rx="2" transform="rotate(-35 20 20)" fill="#ff7eb6" stroke="#22284a" stroke-width="2.5"/></svg>Skizzo</div><div id="bootTxt">Warte auf Plyon …</div></div>
@@ -329,7 +330,7 @@ const SCHIMPF = ['arsch', 'scheis', 'scheiss', 'fick', 'fotze', 'hure', 'wichs',
 function sauber(t) {
   t = String(t).replace(/[\u0000-\u001f<>]/g, '').slice(0, 32);
   const n = norm(t);
-  return SCHIMPF.some(s => n.includes(s)) ? '🙊 ***' : t;
+  return SCHIMPF.some(s => n.includes(s)) ? ' ***' : t;
 }
 function rangliste(sc) { return sc.map((s, i) => i).sort((a, b) => sc[b] - sc[a] || a - b); }
 
@@ -1011,7 +1012,7 @@ class Ansicht {
       $('result').classList.add('hidden');
       const c = g.cur, r = Math.floor(c.t / g.n) + 1;
       if (c.t % g.n === 0 || !this.schonRunde || this.schonRunde !== r) { this.eintrag('sys', `Runde ${r} von ${g.st.cfg.runden}`); this.schonRunde = r; }
-      this.eintrag('sys', g.me === c.p ? 'Du bist dran mit Malen! ✏️' : `${g.names[c.p]} malt jetzt.`);
+      this.eintrag('sys', g.me === c.p ? 'Du bist dran mit Malen! ' : `${g.names[c.p]} malt jetzt.`);
       if (g.me === c.p) { Ton.dran(); this.werkzeug = 'pen'; }
       this.alles();
     });
@@ -1022,15 +1023,15 @@ class Ansicht {
     on('ink', () => this.tinte());
     on('mine', t => this.eintrag('mine', 'Du: ' + t));
     on('no', d => this.eintrag('', null, d.s, d.g));
-    on('near', () => { this.eintrag('near', `„${sauber(g.myLast || '')}“ ist fast richtig! 🔥`); toast('Fast! 🔥', 'near'); Ton.fast(); });
+    on('near', () => { this.eintrag('near', `„${sauber(g.myLast || '')}“ ist fast richtig! `); toast('Fast! ', 'near'); Ton.fast(); });
     on('ok', s => {
-      if (s === g.me) { toast('Richtig! ✅', 'ok'); Ton.richtig(); this.eintrag('ok', 'Du hast es! ✅'); }
-      else { this.eintrag('ok', `${g.names[s]} hat's! ✅`); Ton.andere(); if (g.me === g.cur.p) toast(`${g.names[s]} hat's! ✅`, 'ok'); }
+      if (s === g.me) { toast('Richtig! ', 'ok'); Ton.richtig(); this.eintrag('ok', 'Du hast es! '); }
+      else { this.eintrag('ok', `${g.names[s]} hat's! `); Ton.andere(); if (g.me === g.cur.p) toast(`${g.names[s]} hat's! `, 'ok'); }
       const chip = $('players').children[s];
       if (chip) { const r = chip.getBoundingClientRect(); Fx.funken(r.left + r.width / 2, r.top + r.height / 2, s === g.me ? 40 : 16); }
       this.alles();
     });
-    on('rep', s => this.eintrag('rep', `🚩 ${g.names[s]} meldet: Buchstaben gemalt`));
+    on('rep', s => this.eintrag('rep', ` ${g.names[s]} meldet: Buchstaben gemalt`));
     on('end', () => { this.alles(); this.ergebnis(); Ton.ende(); });
     on('rev', () => { this.ergebnisWort(); this.wort(); });
     on('final', () => this.siegerehrung());
@@ -1090,7 +1091,7 @@ class Ansicht {
     $('frame').classList.toggle('malen', g.darfMalen());
     const kann = g.darfRaten();
     $('gin').disabled = !kann; $('gbtn').disabled = !kann;
-    $('gin').placeholder = ph === 'draw' && c && c.ok.includes(g.me) ? 'Richtig geraten! ✅' : maler ? 'Du malst gerade' : ph === 'draw' ? 'Was wird gemalt?' : 'Gleich geht es los …';
+    $('gin').placeholder = ph === 'draw' && c && c.ok.includes(g.me) ? 'Richtig geraten! ' : maler ? 'Du malst gerade' : ph === 'draw' ? 'Was wird gemalt?' : 'Gleich geht es los …';
     $('bReport').classList.toggle('hidden', !!maler || ph !== 'draw');
     $('bReport').disabled = !!(c && c.reps.includes(g.me));
     // Wortwahl
@@ -1108,8 +1109,8 @@ class Ansicht {
     } else ch.classList.add('hidden');
     // Text auf dem Bild
     const m = $('stageMsg'); m.innerHTML = '';
-    if (ph === 'wait') m.append(el('div', 'big', '✏️'), el('div', '', 'Gleich geht es los …'));
-    else if (ph === 'choose' && !maler) m.append(el('div', 'big', '🤔'), el('div', '', `${g.names[c.p]} sucht ein Wort aus …`));
+    if (ph === 'wait') m.append(el('div', 'big', ''), el('div', '', 'Gleich geht es los …'));
+    else if (ph === 'choose' && !maler) m.append(el('div', 'big', ''), el('div', '', `${g.names[c.p]} sucht ein Wort aus …`));
     else if (ph === 'choose' && maler && g.sec && g.sec.word) m.append(el('div', '', 'Los geht’s …'));
     m.classList.toggle('hidden', !m.childNodes.length);
     this.spieler(); this.wort(); this.tinte(); this.werkzeugeZeigen();
@@ -1127,7 +1128,7 @@ class Ansicht {
       const av = el('div', 'av', (g.names[i] || '?').slice(0, 1).toUpperCase()); av.style.background = SPIELER_FARBEN[i];
       const nm = el('div', 'nm', g.names[i]); nm.appendChild(el('small', '', g.weg(i) ? 'weg' : `Platz ${rang.indexOf(i) + 1}` + (i === g.me ? ' · du' : '')));
       d.append(av, nm, el('div', 'sc', String(g.st.sc[i])));
-      if (paint) d.appendChild(el('div', 'bd', '✏️')); else if (got) d.appendChild(el('div', 'bd', '✅')); else if (g.weg(i)) d.appendChild(el('div', 'bd', '💤'));
+      if (paint) d.appendChild(el('div', 'bd', '')); else if (got) d.appendChild(el('div', 'bd', '')); else if (g.weg(i)) d.appendChild(el('div', 'bd', ''));
       d.title = g.names[i];
     }
   }
@@ -1141,7 +1142,7 @@ class Ansicht {
     let text = null, mask = null, cls = '';
     if (g.phase === 'result' && c.word) { text = c.word; cls = 'rv'; lbl.textContent = 'Das Wort war'; }
     else if (maler && g.sec && g.sec.word) { text = g.sec.word; lbl.textContent = 'Dein Wort'; }
-    else if (g.myOk && g.phase === 'draw') { text = g.myOk; lbl.textContent = 'Richtig geraten ✅'; }
+    else if (g.myOk && g.phase === 'draw') { text = g.myOk; lbl.textContent = 'Richtig geraten '; }
     else if (c.pat) { mask = c.pat; lbl.textContent = `${Array.from(c.pat).filter(x => x === '_').length} Buchstaben`; }
     if (text === null && mask === null) { msg(g.phase === 'choose' ? (maler ? 'Wähle dein Wort!' : `${g.names[c.p]} wählt …`) : ''); return; }
     const zeichen = Array.from(text !== null ? text : mask);
@@ -1205,7 +1206,7 @@ class Ansicht {
     if (this.g && this.g.rate(v)) i.value = '';
   }
   async meldenFragen() {
-    const ok = await dialog('Wirklich melden?', 'Melde nur, wenn der Maler Buchstaben, Zahlen oder Wörter malt. Melden es 2 Rater, endet der Zug ohne Punkte für den Maler.', [{ t: 'Abbrechen', v: false, cls: 'grey' }, { t: '🚩 Melden', v: true }]);
+    const ok = await dialog('Wirklich melden?', 'Melde nur, wenn der Maler Buchstaben, Zahlen oder Wörter malt. Melden es 2 Rater, endet der Zug ohne Punkte für den Maler.', [{ t: 'Abbrechen', v: false, cls: 'grey' }, { t: ' Melden', v: true }]);
     if (ok && this.g) this.g.melde(); this.alles();
   }
   async loeschenFragen() {
@@ -1217,7 +1218,7 @@ class Ansicht {
   ergebnis() {
     const g = this.g, c = g.cur, box = $('result');
     box.classList.remove('hidden'); $('choose').classList.add('hidden');
-    const why = { all: 'Alle haben es erraten! 🎉', time: 'Die Zeit ist um! ⏰', report: '🚩 Gemeldet: Buchstaben gemalt – keine Punkte für den Maler', gone: `${g.names[c.p]} ist nicht mehr da.`, stuck: `${g.names[c.p]} hat sich nicht gemeldet.` }[c.why] || '';
+    const why = { all: 'Alle haben es erraten! ', time: 'Die Zeit ist um! ', report: ' Gemeldet: Buchstaben gemalt – keine Punkte für den Maler', gone: `${g.names[c.p]} ist nicht mehr da.`, stuck: `${g.names[c.p]} hat sich nicht gemeldet.` }[c.why] || '';
     $('resWhy').textContent = why;
     this.ergebnisWort();
     const list = $('resList'); list.innerHTML = '';
@@ -1225,7 +1226,7 @@ class Ansicht {
     const order = rangliste(add);
     order.forEach((s, i) => {
       const r = el('div'); r.style.animationDelay = (0.3 + i * 0.12) + 's';
-      let name = g.names[s] + (s === c.p ? ' ✏️' : '');
+      let name = g.names[s] + (s === c.p ? ' ' : '');
       if (s === c.p && c.bonus) name += ` (Tinten-Bonus +${c.bonus})`;
       const b = el('b', add[s] ? '' : 'z', add[s] ? '+' + add[s] : '±0');
       r.append(el('span', '', name), b); list.appendChild(r);
@@ -1254,7 +1255,7 @@ class Ansicht {
       const s = rank[i]; if (s === undefined) return;
       const p = platz(s), d = el('div', 'pod p' + (i + 1));
       const av = el('div', 'av', g.names[s].slice(0, 1).toUpperCase()); av.style.background = SPIELER_FARBEN[s];
-      const blk = el('div', 'blk', ['🥇', '🥈', '🥉'][p - 1] || String(p)); blk.appendChild(el('small', '', sc[s] + ' P.'));
+      const blk = el('div', 'blk', ['', '', ''][p - 1] || String(p)); blk.appendChild(el('small', '', sc[s] + ' P.'));
       d.append(el('div', '', ''), av, el('div', 'nm', g.names[s] + (s === g.me ? ' (du)' : '')), blk); pod.appendChild(d);
     });
     if (rank[3] !== undefined) $('fourth').textContent = `${platz(rank[3])}. Platz: ${g.names[rank[3]]}${rank[3] === g.me ? ' (du)' : ''} · ${sc[rank[3]]} P.`;
@@ -1268,11 +1269,11 @@ class Ansicht {
       <p><b>Einer malt, die anderen raten!</b> Es gibt ${c.runden} Runden. In jeder Runde malt jeder genau einmal.</p>
       <ul>
         <li><b>Maler:</b> Wähle in ${c.wahl} Sekunden eins von 3 Wörtern (leicht, mittel, schwer). Dann hast du ${c.zeit} Sekunden zum Malen.</li>
-        <li><b>Verboten:</b> Buchstaben, Zahlen oder Wörter malen. Rater können das mit 🚩 melden. Melden es 2, bekommt der Maler 0 Punkte.</li>
+        <li><b>Verboten:</b> Buchstaben, Zahlen oder Wörter malen. Rater können das mit  melden. Melden es 2, bekommt der Maler 0 Punkte.</li>
         <li><b>Rater:</b> Tippe deine Vermutung ein. Groß/klein, Leerzeichen und ä/ae sind egal. Falsche Vermutungen sehen alle, richtige niemand. Bei „Fast!“ fehlt nur noch ein kleines Stück – das siehst nur du.</li>
         <li><b>Tipps:</b> Mit der Zeit werden 1–2 Buchstaben aufgedeckt.</li>
       </ul>
-      <p><b>🖋️ Der Tinten-Tank</b> (das Besondere an Skizzo): Der Maler hat einen Tank Tinte. Dicke Striche und der Eimer verbrauchen mehr. Je mehr Tinte noch übrig ist, wenn der Erste richtig rät, desto größer der <b>Tinten-Bonus (bis +100)</b>. Ist der Tank leer, darfst du weitermalen – nur ohne Bonus. Rückgängig und Löschen geben Tinte zurück, der Radierer kostet nichts.</p>
+      <p><b> Der Tinten-Tank</b> (das Besondere an Skizzo): Der Maler hat einen Tank Tinte. Dicke Striche und der Eimer verbrauchen mehr. Je mehr Tinte noch übrig ist, wenn der Erste richtig rät, desto größer der <b>Tinten-Bonus (bis +100)</b>. Ist der Tank leer, darfst du weitermalen – nur ohne Bonus. Rückgängig und Löschen geben Tinte zurück, der Radierer kostet nichts.</p>
       <table class="pts">
         <tr><td>Rater, sofort richtig</td><td><b>bis 300</b></td></tr>
         <tr><td>… später</td><td>weniger, mindestens 50</td></tr>
@@ -1290,7 +1291,7 @@ class Ansicht {
       werte.forEach(([v, t]) => { const b = el('button', v === aktuell() ? 'on' : '', t); b.onclick = () => { setzen(v); [...s.children].forEach(x => x.classList.toggle('on', x === b)); }; s.appendChild(b); });
       d.appendChild(s);
     };
-    seg('Ton', [['an', '🔊 An'], ['aus', '🔇 Aus']], () => Ton.an ? 'an' : 'aus', v => { Ton.an = v === 'an'; Merk.set('ton', v); if (Ton.an) { Ton.wecken(); Ton.andere(); } });
+    seg('Ton', [['an', ' An'], ['aus', ' Aus']], () => Ton.an ? 'an' : 'aus', v => { Ton.an = v === 'an'; Merk.set('ton', v); if (Ton.an) { Ton.wecken(); Ton.andere(); } });
     seg('Grafik', [['niedrig', 'Niedrig'], ['mittel', 'Mittel'], ['hoch', 'Hoch']], () => this.grafik, v => this.grafikSetzen(v));
     dialog('Einstellungen', d, [{ t: 'Fertig', v: true, cls: 'blue' }]);
   }

@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head>
+<script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#1b1611">
@@ -222,33 +223,33 @@ button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulat
 <canvas id="c"></canvas>
 <div id="ui">
   <section id="scrStart" class="scr">
-    <div class="title"><span class="crown">👑</span><h1>Kronenfeste</h1><p>Baue deine Festung aus – und erobere das Reich!</p></div>
+    <div class="title"><span class="crown"></span><h1>Kronenfeste</h1><p>Baue deine Festung aus – und erobere das Reich!</p></div>
     <div class="startcol">
       <button id="sPlay" class="btn gold big">Spielen</button>
       <button id="sNew" class="btn ghost hidden">Neues Spiel</button>
-      <div class="row"><button id="sHelp" class="btn">So geht's</button><button id="sSnd" class="btn ghost">🔊 Ton an</button></div>
+      <div class="row"><button id="sHelp" class="btn">So geht's</button><button id="sSnd" class="btn ghost"> Ton an</button></div>
     </div>
   </section>
 
   <section id="scrMap" class="scr">
     <div class="topbar">
       <button id="mMenu" class="ib" aria-label="Menü">☰</button>
-      <div class="pill">💰 <b id="mGold">0</b></div>
-      <div class="pill">⭐ <b id="mStars">0</b></div>
+      <div class="pill"> <b id="mGold">0</b></div>
+      <div class="pill"> <b id="mStars">0</b></div>
       <div class="sp"></div>
-      <button id="mTreas" class="pill">🏦 <b id="mTreasN">0</b></button>
+      <button id="mTreas" class="pill"> <b id="mTreasN">0</b></button>
     </div>
     <div class="botbar">
-      <button id="mFort">🏰<span>Festung</span></button>
-      <button id="mEnd">🛡️<span>Belagerung</span></button>
-      <button id="mBadge">🏅<span>Abzeichen</span></button>
-      <button id="mSkin">🚩<span>Wappen</span></button>
+      <button id="mFort"><span>Festung</span></button>
+      <button id="mEnd"><span>Belagerung</span></button>
+      <button id="mBadge"><span>Abzeichen</span></button>
+      <button id="mSkin"><span>Wappen</span></button>
     </div>
   </section>
 
   <section id="scrBattle" class="scr">
     <div class="btop">
-      <button id="bPause" class="ib" aria-label="Pause">⏸</button>
+      <button id="bPause" class="ib" aria-label="Pause"></button>
       <div class="gbar mine" id="gMine"><i></i><span></span></div>
       <div id="bInfo"></div>
       <div class="gbar foe" id="gFoe"><i></i><span></span></div>
@@ -303,10 +304,10 @@ const UNIT_ORDER = ['knappe', 'bogen', 'speer', 'ritter', 'ramme', 'feuer'];
 const UNLOCK_U = { knappe: 0, bogen: 1, speer: 2, ritter: 3, ramme: 6, feuer: 9 };
 
 const ABILS = {
-  pfeil: { name: 'Pfeilregen', icon: '🏹', cd: 16, target: true, desc: 'Ein Hagel aus Pfeilen trifft alle Gegner in einem Bereich.' },
-  schild: { name: 'Schildwall', icon: '🛡️', cd: 26, desc: 'Deine Truppen bekommen kurz nur halben Schaden.' },
-  horn: { name: 'Kriegshorn', icon: '📯', cd: 30, desc: 'Deine Truppen werden kurz schneller und stärker.' },
-  kata: { name: 'Katapult', icon: '🪨', cd: 34, target: true, desc: 'Ein Felsbrocken trifft Gegner – und auch Burgtore!' },
+  pfeil: { name: 'Pfeilregen', icon: '', cd: 16, target: true, desc: 'Ein Hagel aus Pfeilen trifft alle Gegner in einem Bereich.' },
+  schild: { name: 'Schildwall', icon: '', cd: 26, desc: 'Deine Truppen bekommen kurz nur halben Schaden.' },
+  horn: { name: 'Kriegshorn', icon: '', cd: 30, desc: 'Deine Truppen werden kurz schneller und stärker.' },
+  kata: { name: 'Katapult', icon: '', cd: 34, target: true, desc: 'Ein Felsbrocken trifft Gegner – und auch Burgtore!' },
 };
 const ABIL_ORDER = ['pfeil', 'schild', 'horn', 'kata'];
 const UNLOCK_A = { pfeil: 1, schild: 4, horn: 7, kata: 12 };
@@ -322,10 +323,10 @@ function abilPower(id, lv) {
 
 // ---------- Festung ----------
 const BUILD = {
-  mauer: { name: 'Burgmauer', icon: '🧱', base: 60, desc: 'Dein Tor hält mehr aus.' },
-  turm: { name: 'Wachturm', icon: '🎯', base: 70, desc: 'Der Turm schießt öfter und stärker auf Gegner am Tor.' },
-  speicher: { name: 'Kornspeicher', icon: '🌾', base: 60, desc: 'Mehr Vorrat in der Schlacht – und er füllt sich schneller.' },
-  schatz: { name: 'Schatzkammer', icon: '💎', base: 50, desc: 'Deine Gebiete bringen mehr Gold, und die Kammer fasst mehr.' },
+  mauer: { name: 'Burgmauer', icon: '', base: 60, desc: 'Dein Tor hält mehr aus.' },
+  turm: { name: 'Wachturm', icon: '', base: 70, desc: 'Der Turm schießt öfter und stärker auf Gegner am Tor.' },
+  speicher: { name: 'Kornspeicher', icon: '', base: 60, desc: 'Mehr Vorrat in der Schlacht – und er füllt sich schneller.' },
+  schatz: { name: 'Schatzkammer', icon: '', base: 50, desc: 'Deine Gebiete bringen mehr Gold, und die Kammer fasst mehr.' },
 };
 const BUILD_ORDER = ['mauer', 'turm', 'speicher', 'schatz'];
 const BUILD_MAX = 10, UNIT_MAX = 10;
@@ -1633,7 +1634,7 @@ function updStart() {
   const st = S.started;
   $('sPlay').textContent = st ? 'Weiterspielen' : 'Spielen';
   $('sNew').classList.toggle('hidden', !st);
-  $('sSnd').textContent = Snd.on ? '🔊 Ton an' : '🔇 Ton aus';
+  $('sSnd').textContent = Snd.on ? ' Ton an' : ' Ton aus';
 }
 
 // ---------- Fenster (eigene Dialoge statt alert/confirm) ----------
@@ -1674,8 +1675,8 @@ function onAct(a, el) {
     case 'hPrev': openHelp(helpPage - 1, helpBack); break;
     case 'hNext': if (helpPage >= HELP.length - 1) { helpDone(); } else openHelp(helpPage + 1, helpBack); break;
     case 'hDone': helpDone(); break;
-    case 'snd': S.snd = !S.snd; Snd.unlock(); Snd.setOn(S.snd); save(); el.textContent = S.snd ? '🔊 Ton: an' : '🔇 Ton: aus'; updStart(); break;
-    case 'mus': S.mus = !S.mus; Snd.setMusic(S.mus); save(); el.textContent = S.mus ? '🎵 Musik: an' : '🎵 Musik: aus'; break;
+    case 'snd': S.snd = !S.snd; Snd.unlock(); Snd.setOn(S.snd); save(); el.textContent = S.snd ? ' Ton: an' : ' Ton: aus'; updStart(); break;
+    case 'mus': S.mus = !S.mus; Snd.setMusic(S.mus); save(); el.textContent = S.mus ? ' Musik: an' : ' Musik: aus'; break;
     case 'toStart': closeModal(); setMode('start'); break;
     case 'attack': closeModal(); startBattle('conquest', +el.dataset.i); break;
     case 'endless': closeModal(); startBattle('endless', 0); break;
@@ -1727,26 +1728,26 @@ function hideHint() { $('hint').classList.remove('on'); hintEl = null; }
 
 // ---------- Abzeichen ----------
 const BADGES = [
-  { id: 'sieg1', e: '⚔️', n: 'Erster Sieg', d: 'Gewinne deine erste Schlacht.', f: () => S.st.wins >= 1 },
-  { id: 'sieg25', e: '🎖️', n: 'Feldherr', d: 'Gewinne 25 Schlachten.', f: () => S.st.wins >= 25 },
-  { id: 'r0', e: '🌳', n: 'Herr von Grünland', d: 'Erobere alle 6 Gebiete im Grünland.', f: () => [0, 1, 2, 3, 4, 5].every(i => S.owned.includes(i)) },
-  { id: 'r1', e: '🐸', n: 'Herr vom Moorland', d: 'Erobere alle 6 Gebiete im Moorland.', f: () => [6, 7, 8, 9, 10, 11].every(i => S.owned.includes(i)) },
-  { id: 'r2', e: '❄️', n: 'Herr der Frostgipfel', d: 'Erobere alle 6 Gebiete der Frostgipfel.', f: () => [12, 13, 14, 15, 16, 17].every(i => S.owned.includes(i)) },
-  { id: 'boss', e: '👑', n: 'Bossbezwinger', d: 'Besiege alle drei Bosse.', f: () => [5, 11, 17].every(i => S.owned.includes(i)) },
-  { id: 'st10', e: '⭐', n: 'Sternensammler', d: 'Hole in 10 Gebieten 3 Sterne.', f: () => Object.values(S.stars).filter(v => v >= 3).length >= 10 },
-  { id: 'st54', e: '🌟', n: 'Perfektes Reich', d: 'Hole alle 54 Sterne.', f: () => totalStars() >= 54 },
-  { id: 'k100', e: '🏳️', n: 'Hundert vertrieben', d: 'Vertreibe 100 Gegner.', f: () => S.st.kills >= 100 },
-  { id: 'k1000', e: '💯', n: 'Tausend vertrieben', d: 'Vertreibe 1000 Gegner.', f: () => S.st.kills >= 1000 },
-  { id: 'ram', e: '🪵', n: 'Torbrecher', d: 'Triff 50-mal mit dem Rammbock ein Tor.', f: () => S.st.ramHits >= 50 },
-  { id: 'abil', e: '🏹', n: 'Pfeilhagel', d: 'Vertreibe 50 Gegner mit Pfeilregen oder Katapult.', f: () => S.st.abilKills >= 50 },
-  { id: 'flaw', e: '✨', n: 'Ohne Kratzer', d: 'Gewinne, ohne dass dein Tor Schaden nimmt.', f: () => S.st.flawless >= 1 },
-  { id: 'fort5', e: '🏰', n: 'Prachtfestung', d: 'Baue alle Bauwerke auf Stufe 5.', f: () => BUILD_ORDER.every(k => S.b[k] >= 5) },
-  { id: 'fort10', e: '🧱', n: 'Uneinnehmbar', d: 'Baue alle Bauwerke auf Stufe 10.', f: () => BUILD_ORDER.every(k => S.b[k] >= 10) },
-  { id: 'army', e: '🐎', n: 'Eliteheer', d: 'Bringe alle Truppen auf Stufe 6.', f: () => UNIT_ORDER.every(k => S.u[k] >= 6) },
-  { id: 'rich', e: '💰', n: 'Schatzmeister', d: 'Verdiene insgesamt 10.000 Gold.', f: () => S.st.gold >= 10000 },
-  { id: 'end10', e: '🛡️', n: 'Standhaft', d: 'Erreiche Welle 10 in der Belagerung.', f: () => S.st.best >= 10 },
-  { id: 'end20', e: '⛰️', n: 'Eiserne Mauer', d: 'Erreiche Welle 20 in der Belagerung.', f: () => S.st.best >= 20 },
-  { id: 'wappen', e: '🚩', n: 'Wappenträger', d: 'Schalte alle Wappen frei.', f: () => totalStars() >= SKINS[SKINS.length - 1].need },
+  { id: 'sieg1', e: '', n: 'Erster Sieg', d: 'Gewinne deine erste Schlacht.', f: () => S.st.wins >= 1 },
+  { id: 'sieg25', e: '', n: 'Feldherr', d: 'Gewinne 25 Schlachten.', f: () => S.st.wins >= 25 },
+  { id: 'r0', e: '', n: 'Herr von Grünland', d: 'Erobere alle 6 Gebiete im Grünland.', f: () => [0, 1, 2, 3, 4, 5].every(i => S.owned.includes(i)) },
+  { id: 'r1', e: '', n: 'Herr vom Moorland', d: 'Erobere alle 6 Gebiete im Moorland.', f: () => [6, 7, 8, 9, 10, 11].every(i => S.owned.includes(i)) },
+  { id: 'r2', e: '', n: 'Herr der Frostgipfel', d: 'Erobere alle 6 Gebiete der Frostgipfel.', f: () => [12, 13, 14, 15, 16, 17].every(i => S.owned.includes(i)) },
+  { id: 'boss', e: '', n: 'Bossbezwinger', d: 'Besiege alle drei Bosse.', f: () => [5, 11, 17].every(i => S.owned.includes(i)) },
+  { id: 'st10', e: '', n: 'Sternensammler', d: 'Hole in 10 Gebieten 3 Sterne.', f: () => Object.values(S.stars).filter(v => v >= 3).length >= 10 },
+  { id: 'st54', e: '', n: 'Perfektes Reich', d: 'Hole alle 54 Sterne.', f: () => totalStars() >= 54 },
+  { id: 'k100', e: '', n: 'Hundert vertrieben', d: 'Vertreibe 100 Gegner.', f: () => S.st.kills >= 100 },
+  { id: 'k1000', e: '', n: 'Tausend vertrieben', d: 'Vertreibe 1000 Gegner.', f: () => S.st.kills >= 1000 },
+  { id: 'ram', e: '', n: 'Torbrecher', d: 'Triff 50-mal mit dem Rammbock ein Tor.', f: () => S.st.ramHits >= 50 },
+  { id: 'abil', e: '', n: 'Pfeilhagel', d: 'Vertreibe 50 Gegner mit Pfeilregen oder Katapult.', f: () => S.st.abilKills >= 50 },
+  { id: 'flaw', e: '', n: 'Ohne Kratzer', d: 'Gewinne, ohne dass dein Tor Schaden nimmt.', f: () => S.st.flawless >= 1 },
+  { id: 'fort5', e: '', n: 'Prachtfestung', d: 'Baue alle Bauwerke auf Stufe 5.', f: () => BUILD_ORDER.every(k => S.b[k] >= 5) },
+  { id: 'fort10', e: '', n: 'Uneinnehmbar', d: 'Baue alle Bauwerke auf Stufe 10.', f: () => BUILD_ORDER.every(k => S.b[k] >= 10) },
+  { id: 'army', e: '', n: 'Eliteheer', d: 'Bringe alle Truppen auf Stufe 6.', f: () => UNIT_ORDER.every(k => S.u[k] >= 6) },
+  { id: 'rich', e: '', n: 'Schatzmeister', d: 'Verdiene insgesamt 10.000 Gold.', f: () => S.st.gold >= 10000 },
+  { id: 'end10', e: '', n: 'Standhaft', d: 'Erreiche Welle 10 in der Belagerung.', f: () => S.st.best >= 10 },
+  { id: 'end20', e: '', n: 'Eiserne Mauer', d: 'Erreiche Welle 20 in der Belagerung.', f: () => S.st.best >= 20 },
+  { id: 'wappen', e: '', n: 'Wappenträger', d: 'Schalte alle Wappen frei.', f: () => totalStars() >= SKINS[SKINS.length - 1].need },
 ];
 S = loadSave();
 Snd.on = S.snd !== false; Snd.musicOn = S.mus !== false;
@@ -1839,11 +1840,11 @@ function updMapHud() {
 function collectTreasury() {
   treasTick();
   const t = Math.floor(S.treas || 0);
-  if (!S.owned.length) { toast('🏦', 'Erobere Gebiete – dann bringen sie dir Gold!'); return; }
-  if (t < 1) { toast('🏦', `Die Schatzkammer füllt sich: ${incomePerMin(S).toFixed(1).replace('.', ',')} Gold pro Minute.`); return; }
+  if (!S.owned.length) { toast('', 'Erobere Gebiete – dann bringen sie dir Gold!'); return; }
+  if (t < 1) { toast('', `Die Schatzkammer füllt sich: ${incomePerMin(S).toFixed(1).replace('.', ',')} Gold pro Minute.`); return; }
   S.gold += t; S.st.gold += t; S.treas -= t;
   Snd.play('coin'); setTimeout(() => Snd.play('coin'), 120);
-  toast('💰', `+${fmt(t)} Gold aus deinen Gebieten!`);
+  toast('', `+${fmt(t)} Gold aus deinen Gebieten!`);
   save(); checkBadges(); updMapHud();
 }
 
@@ -1865,25 +1866,25 @@ function openLevel(i) {
   const T0 = TERR[i], st = nodeState(i);
   if (st === 'locked') {
     const need = T0.req.map(r => r < 0 ? 'deine Festung' : TERR[r].n).join(' oder ');
-    toast('🔒', `${T0.n} ist noch zu weit weg. Erobere zuerst ${need}.`);
+    toast('', `${T0.n} ist noch zu weit weg. Erobere zuerst ${need}.`);
     return;
   }
   const E = enemyFor(i), owned = st === 'owned', n = S.stars[i] || 0;
   const cfg = playerCfg(S), my = avgLevel(cfg);
   const diff = my + 0.5 >= E.lv ? '<span style="color:#2f9a3e">Gut machbar</span>' : my + 2 >= E.lv ? '<span style="color:#c98a0c">Etwas schwer</span>' : '<span style="color:#c0352b">Sehr schwer – rüste auf!</span>';
-  const goldTxt = owned ? `💰 ${goldReward(i, false)} Gold` : `💰 ${goldReward(i, true)} Gold + 🏦 ${(1 + i * 0.25).toFixed(2).replace('.', ',')} Gold pro Minute`;
+  const goldTxt = owned ? ` ${goldReward(i, false)} Gold` : ` ${goldReward(i, true)} Gold +  ${(1 + i * 0.25).toFixed(2).replace('.', ',')} Gold pro Minute`;
   openModal('level', `${X_BTN}<header>${T0.n}<small>${REGION_NAMES[T0.r]} · ${FACTION_NAMES[T0.r]}${T0.boss ? ' · Boss: ' + BOSSES[i].name : ''}</small></header>
     <div class="body">
-      <div class="stars">${[1, 2, 3].map(k => `<span class="s ${k <= n ? 'on' : ''}">⭐</span>`).join('')}</div>
-      <div class="goal"><span class="gs">⭐</span>Burg erobern</div>
-      <div class="goal"><span class="gs">⭐⭐</span>… und dein Tor hat noch mindestens 50 % Leben</div>
-      <div class="goal"><span class="gs">⭐⭐⭐</span>… und dein Tor hat noch mindestens 85 % Leben</div>
+      <div class="stars">${[1, 2, 3].map(k => `<span class="s ${k <= n ? 'on' : ''}"></span>`).join('')}</div>
+      <div class="goal"><span class="gs"></span>Burg erobern</div>
+      <div class="goal"><span class="gs"></span>… und dein Tor hat noch mindestens 50 % Leben</div>
+      <div class="goal"><span class="gs"></span>… und dein Tor hat noch mindestens 85 % Leben</div>
       <div class="reward">${owned ? 'Nochmal kämpfen: ' : 'Belohnung: '}${goldTxt}</div>
       <p class="muted" style="text-align:center">Gegner (Stufe ${E.lv}) · Deine Truppen: Stufe ${my.toFixed(1).replace('.', ',')} · ${diff}</p>
       <div class="foes">${enemyIcons(i)}</div>
-      ${T0.boss ? '<div class="tip">👑 In dieser Burg wartet ein Boss! Speerträger machen Bossen extra Schaden.</div>' : ''}
+      ${T0.boss ? '<div class="tip"> In dieser Burg wartet ein Boss! Speerträger machen Bossen extra Schaden.</div>' : ''}
     </div>
-    <footer><button class="btn gold big pri" data-act="attack" data-i="${i}">⚔️ ${owned ? 'Nochmal' : 'Angreifen'}</button></footer>`);
+    <footer><button class="btn gold big pri" data-act="attack" data-i="${i}"> ${owned ? 'Nochmal' : 'Angreifen'}</button></footer>`);
   fillIcons($('mcard'));
 }
 
@@ -1894,8 +1895,8 @@ function openFort(tab) {
   treasTick();
   const old = $('mcard').querySelector('.body');
   const keep = modalKind === 'fort' && old ? old.scrollTop : 0;
-  openModal('fort', `${X_BTN}<header>Deine Festung<small>💰 ${fmt(S.gold)} Gold</small></header>
-    <div class="tabs"><button class="${fortTab === 'bau' ? 'on' : ''}" data-act="tab" data-t="bau">🏰 Bauwerke</button><button class="${fortTab === 'tr' ? 'on' : ''}" data-act="tab" data-t="tr">⚔️ Truppen</button><button class="${fortTab === 'kr' ? 'on' : ''}" data-act="tab" data-t="kr">✨ Kräfte</button></div>
+  openModal('fort', `${X_BTN}<header>Deine Festung<small> ${fmt(S.gold)} Gold</small></header>
+    <div class="tabs"><button class="${fortTab === 'bau' ? 'on' : ''}" data-act="tab" data-t="bau"> Bauwerke</button><button class="${fortTab === 'tr' ? 'on' : ''}" data-act="tab" data-t="tr"> Truppen</button><button class="${fortTab === 'kr' ? 'on' : ''}" data-act="tab" data-t="kr"> Kräfte</button></div>
     <div class="body">${fortTab === 'bau' ? '<canvas class="fortpic" id="fortPic"></canvas>' : ''}${fortRows()}</div>`, 'wide tall');
   fillIcons($('mcard'));
   if (fortTab === 'bau') drawFortPic();
@@ -1903,9 +1904,9 @@ function openFort(tab) {
 }
 function lvBar(l, m) { return `<div class="lv"><i style="width:${l / m * 100}%"></i></div>`; }
 function buyBtn(kind, id, cost, max, locked) {
-  if (locked) return `<button class="btn ghost" disabled>🔒</button>`;
+  if (locked) return `<button class="btn ghost" disabled></button>`;
   if (max) return `<button class="btn ghost" disabled>MAX</button>`;
-  return `<button class="btn ${S.gold >= cost ? 'ok' : 'ghost'}" data-act="buy" data-k="${kind}" data-id="${id}" ${S.gold >= cost ? '' : 'disabled'}>⬆ ${fmt(cost)}</button>`;
+  return `<button class="btn ${S.gold >= cost ? 'ok' : 'ghost'}" data-act="buy" data-k="${kind}" data-id="${id}" ${S.gold >= cost ? '' : 'disabled'}> ${fmt(cost)}</button>`;
 }
 function fortRows() {
   let h = '';
@@ -1926,7 +1927,7 @@ function fortRows() {
     for (const t of UNIT_ORDER) {
       const D = UNITS[t], l = S.u[t], locked = n < UNLOCK_U[t], max = l >= UNIT_MAX;
       const a = unitStats(t, l), b = unitStats(t, l + 1);
-      const eff = locked ? `🔒 Frei nach ${UNLOCK_U[t]} eroberten Gebieten` : `❤️ ${a.hp}${max ? '' : ' → ' + b.hp}  ·  ⚔️ ${String(a.atk).replace('.', ',')}${max ? '' : ' → ' + String(b.atk).replace('.', ',')}  ·  🌾 ${D.cost}`;
+      const eff = locked ? ` Frei nach ${UNLOCK_U[t]} eroberten Gebieten` : ` ${a.hp}${max ? '' : ' → ' + b.hp}  ·   ${String(a.atk).replace('.', ',')}${max ? '' : ' → ' + String(b.atk).replace('.', ',')}  ·   ${D.cost}`;
       h += `<div class="urow ${locked ? 'locked' : ''}"><div class="ic"><canvas data-ico="${t}"></canvas></div><div class="tx"><b>${D.name}</b> · Stufe ${l}/${UNIT_MAX}${lvBar(l, UNIT_MAX)}<div class="muted">${D.desc} Stark gegen: ${D.good}.<br>${eff}</div></div>${buyBtn('u', t, unitCost(t, l), max, locked)}</div>`;
     }
   } else {
@@ -1935,7 +1936,7 @@ function fortRows() {
       const D = ABILS[id], l = S.a[id], locked = n < UNLOCK_A[id], max = l >= ABIL_MAX;
       const a = abilPower(id, l), b = abilPower(id, l + 1);
       let eff;
-      if (locked) eff = `🔒 Frei nach ${UNLOCK_A[id]} eroberten Gebieten`;
+      if (locked) eff = ` Frei nach ${UNLOCK_A[id]} eroberten Gebieten`;
       else if (id === 'pfeil') eff = `${Math.round(a.dmg)} Schaden${max ? '' : ' → ' + Math.round(b.dmg)} · alle ${D.cd} s`;
       else if (id === 'kata') eff = `${Math.round(a.dmg)} Schaden, ${Math.round(a.gate)} am Tor${max ? '' : ' → ' + Math.round(b.dmg) + ' / ' + Math.round(b.gate)} · alle ${D.cd} s`;
       else eff = `${a.time.toFixed(1).replace('.', ',')} Sekunden${max ? '' : ' → ' + b.time.toFixed(1).replace('.', ',')} · alle ${D.cd} s`;
@@ -1983,11 +1984,11 @@ function drawFortPic() {
 // ---------- Wappen ----------
 function openSkins() {
   const st = totalStars();
-  openModal('skins', `${X_BTN}<header>Wappen<small>Mit Sternen schaltest du neue Farben frei · ⭐ ${st}</small></header>
+  openModal('skins', `${X_BTN}<header>Wappen<small>Mit Sternen schaltest du neue Farben frei ·  ${st}</small></header>
     <div class="body"><div class="grid">${SKINS.map(k => {
       const ok = st >= k.need, sel = S.skin === k.id;
       return `<div class="bd ${ok ? '' : 'off'} ${sel ? 'sel' : ''}"><canvas data-flag="${k.id}"></canvas><b>${k.name}</b>
-        ${sel ? '<button class="btn ghost" disabled>✔ Gewählt</button>' : ok ? `<button class="btn ok" data-act="skin" data-id="${k.id}">Wählen</button>` : `<button class="btn ghost" disabled>🔒 ${k.need} ⭐</button>`}</div>`;
+        ${sel ? '<button class="btn ghost" disabled> Gewählt</button>' : ok ? `<button class="btn ok" data-act="skin" data-id="${k.id}">Wählen</button>` : `<button class="btn ghost" disabled> ${k.need} </button>`}</div>`;
     }).join('')}</div></div>`, 'wide');
   $('mcard').querySelectorAll('canvas[data-flag]').forEach(c => {
     const k = SKINS.find(s => s.id === c.dataset.flag);
@@ -2007,31 +2008,31 @@ function openBadges() {
 // ---------- Menüs ----------
 function openMenu() {
   openModal('menu', `${X_BTN}<header>Menü</header><div class="body"><div class="menu">
-    <button class="btn" data-act="help">📖 So geht's</button>
-    <button class="btn ghost" data-act="snd">${S.snd ? '🔊 Ton: an' : '🔇 Ton: aus'}</button>
-    <button class="btn ghost" data-act="mus">${S.mus ? '🎵 Musik: an' : '🎵 Musik: aus'}</button>
-    <button class="btn ghost" data-act="toStart">🏠 Startbildschirm</button></div></div>`);
+    <button class="btn" data-act="help"> So geht's</button>
+    <button class="btn ghost" data-act="snd">${S.snd ? ' Ton: an' : ' Ton: aus'}</button>
+    <button class="btn ghost" data-act="mus">${S.mus ? ' Musik: an' : ' Musik: aus'}</button>
+    <button class="btn ghost" data-act="toStart"> Startbildschirm</button></div></div>`);
 }
 function openPause() {
   if (!B || resultShown) return;
   paused = true; targeting = null; updAbilSel();
   openModal('pause', `${X_BTN}<header>Pause</header><div class="body"><div class="menu">
-    <button class="btn gold pri" data-act="resume">▶ Weiter</button>
-    <button class="btn" data-act="restart">🔄 Neu starten</button>
-    <button class="btn" data-act="help">📖 So geht's</button>
-    <button class="btn ghost" data-act="snd">${S.snd ? '🔊 Ton: an' : '🔇 Ton: aus'}</button>
-    <button class="btn ghost" data-act="mus">${S.mus ? '🎵 Musik: an' : '🎵 Musik: aus'}</button>
-    <button class="btn red" data-act="quit">🏳️ Aufgeben</button></div></div>`);
+    <button class="btn gold pri" data-act="resume"> Weiter</button>
+    <button class="btn" data-act="restart"> Neu starten</button>
+    <button class="btn" data-act="help"> So geht's</button>
+    <button class="btn ghost" data-act="snd">${S.snd ? ' Ton: an' : ' Ton: aus'}</button>
+    <button class="btn ghost" data-act="mus">${S.mus ? ' Musik: an' : ' Musik: aus'}</button>
+    <button class="btn red" data-act="quit"> Aufgeben</button></div></div>`);
 }
 function resumeBattle() { closeModal(); paused = false; }
 
 // ---------- Anleitung ----------
 const HELP = [
-  { h: 'Truppen losschicken', t: 'Tippe unten auf eine Karte. Das kostet <b>Vorrat 🌾</b>, der sich von selbst wieder füllt. Deine Truppen laufen allein los und kämpfen.' },
+  { h: 'Truppen losschicken', t: 'Tippe unten auf eine Karte. Das kostet <b>Vorrat </b>, der sich von selbst wieder füllt. Deine Truppen laufen allein los und kämpfen.' },
   { h: 'Wer schlägt wen?', t: '<b>Speerträger</b> stoppen Ritter. <b>Ritter</b> überrennen Bogenschützen. <b>Knappen</b> sind gut gegen Bogenschützen und Rammböcke. Schau, was der Gegner schickt!' },
-  { h: 'Burg erobern', t: 'Brich das <b>Tor</b> der gegnerischen Burg! Pass auf dein eigenes Tor auf: Je mehr Leben es am Ende hat, desto mehr <b>Sterne ⭐</b> bekommst du.' },
-  { h: 'Spezialkräfte', t: 'Tippe auf 🏹 oder 🪨 und dann aufs Feld, wo es einschlagen soll. 🛡️ und 📯 wirken sofort auf alle deine Truppen.' },
-  { h: 'Festung & Reich', t: 'Eroberte Gebiete füllen deine <b>Schatzkammer 🏦</b> mit Gold. Damit baust du in der <b>Festung</b> aus und verbesserst Truppen und Kräfte.' },
+  { h: 'Burg erobern', t: 'Brich das <b>Tor</b> der gegnerischen Burg! Pass auf dein eigenes Tor auf: Je mehr Leben es am Ende hat, desto mehr <b>Sterne </b> bekommst du.' },
+  { h: 'Spezialkräfte', t: 'Tippe auf  oder  und dann aufs Feld, wo es einschlagen soll.  und  wirken sofort auf alle deine Truppen.' },
+  { h: 'Festung & Reich', t: 'Eroberte Gebiete füllen deine <b>Schatzkammer </b> mit Gold. Damit baust du in der <b>Festung</b> aus und verbesserst Truppen und Kräfte.' },
   { h: 'Niemand wird verletzt', t: 'Besiegte Soldaten schwenken die <b>weiße Fahne</b> und laufen nach Hause. Steuerung am PC: <b>1–6</b> Truppen, <b>Q E R F</b> Kräfte, <b>Pfeile</b> Kamera, <b>Esc</b> Pause.' },
 ];
 let helpPage = 0, helpBack = null;
@@ -2040,7 +2041,7 @@ function openHelp(p, back) {
   const P = HELP[helpPage], last = helpPage === HELP.length - 1;
   openModal('help', `${X_BTN}<header>So geht's<small>${helpPage + 1} / ${HELP.length}: ${P.h}</small></header>
     <div class="body help"><canvas id="helpCv"></canvas><p>${P.t}</p><div class="dots">${HELP.map((_, k) => `<i class="${k === helpPage ? 'on' : ''}"></i>`).join('')}</div></div>
-    <footer>${helpPage > 0 ? '<button class="btn ghost" data-act="hPrev">◀ Zurück</button>' : ''}<button class="btn ${last ? 'gold' : ''} pri" data-act="hNext">${last ? 'Los geht\'s!' : 'Weiter ▶'}</button></footer>`);
+    <footer>${helpPage > 0 ? '<button class="btn ghost" data-act="hPrev"> Zurück</button>' : ''}<button class="btn ${last ? 'gold' : ''} pri" data-act="hNext">${last ? 'Los geht\'s!' : 'Weiter '}</button></footer>`);
   // Schließen-Knopf der Anleitung führt zurück
   $('mcard').querySelector('.x').dataset.act = 'hDone';
 }
@@ -2154,7 +2155,7 @@ function buildHud() {
   B.pl.units.forEach((t, k) => {
     const b = document.createElement('button');
     b.className = 'uc'; b.dataset.t = t;
-    b.innerHTML = `<canvas width="96" height="96"></canvas><span class="k">${k + 1}</span><b>🌾${UNITS[t].cost}</b><i class="cd"></i>`;
+    b.innerHTML = `<canvas width="96" height="96"></canvas><span class="k">${k + 1}</span><b>${UNITS[t].cost}</b><i class="cd"></i>`;
     b.querySelector('canvas').getContext('2d').drawImage(unitIcon(t, sk, 96), 0, 0);
     b.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); trySpawn(t); });
     cards.appendChild(b);
@@ -2198,15 +2199,15 @@ function updAbilSel() { document.querySelectorAll('.ab').forEach(b => b.classLis
 function updHud() {
   const set = (k, v, f) => { if (hudCache[k] !== v) { hudCache[k] = v; f(v); } };
   const g0 = B.gate[0] / B.gateMax[0];
-  set('g0', Math.ceil(g0 * 100), v => { $('gMine').querySelector('i').style.width = v + '%'; $('gMine').querySelector('span').textContent = `🏰 Dein Tor ${v} %`; });
+  set('g0', Math.ceil(g0 * 100), v => { $('gMine').querySelector('i').style.width = v + '%'; $('gMine').querySelector('span').textContent = ` Dein Tor ${v} %`; });
   if (!B.endless) {
     const g1 = B.gate[1] / B.gateMax[1];
-    set('g1', Math.ceil(g1 * 100), v => { $('gFoe').querySelector('i').style.width = v + '%'; $('gFoe').querySelector('span').textContent = `Burg ${v} % 🏯`; });
+    set('g1', Math.ceil(g1 * 100), v => { $('gFoe').querySelector('i').style.width = v + '%'; $('gFoe').querySelector('span').textContent = `Burg ${v} % `; });
     set('info', Math.floor(B.t), v => { $('bInfo').textContent = `${Math.floor(v / 60)}:${String(v % 60).padStart(2, '0')}`; });
   } else set('info', B.wave, v => { $('bInfo').textContent = `Welle ${v}`; });
   set('v', Math.floor(B.vorrat) + '/' + B.pl.vMax, () => {
     document.querySelector('.vbar i').style.width = (B.vorrat / B.pl.vMax * 100) + '%';
-    document.querySelector('.vbar span').textContent = `🌾 ${Math.floor(B.vorrat)} / ${B.pl.vMax}`;
+    document.querySelector('.vbar span').textContent = ` ${Math.floor(B.vorrat)} / ${B.pl.vMax}`;
   });
   document.querySelectorAll('.uc').forEach(b => {
     const t = b.dataset.t, cd = B.cool[t] / UNITS[t].cd, no = B.vorrat < UNITS[t].cost;
@@ -2258,7 +2259,7 @@ function handleEvents() {
       case 'kata': Snd.play('launch'); fx.push({ k: 'stone', x0: GATE[0] - 70, x1: e.x, t: 0, T: 1.3 }); break;
       case 'boom': Snd.play('boom'); shake = Math.max(shake, 9); debris(e.x, -6, 16); puff(e.x, -10, 14, 'rgba(170,150,120,.85)', 70, 0.9, 9); break;
       case 'schild': Snd.play('shield'); break;
-      case 'horn': Snd.play('horn'); banner('📯 Kriegshorn!', 'Deine Truppen sind schneller und stärker.', 1.6); break;
+      case 'horn': Snd.play('horn'); banner(' Kriegshorn!', 'Deine Truppen sind schneller und stärker.', 1.6); break;
       case 'pop': Snd.play('pop', 0.1); fireworks(e.x, e.y * 0.55 - 24); break;
     }
   }
@@ -2380,7 +2381,7 @@ function drawBattle(BB, sc, isDemo) {
     }
     if (big && u.st !== 'flee' && u.bd) {
       ctx.font = 'bold 12px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.strokeStyle = 'rgba(0,0,0,.7)'; ctx.lineWidth = 3;
-      ctx.strokeText('👑 ' + u.bd.name, 0, -106); ctx.fillText('👑 ' + u.bd.name, 0, -106);
+      ctx.strokeText(' ' + u.bd.name, 0, -106); ctx.fillText(' ' + u.bd.name, 0, -106);
     }
     ctx.restore();
   }
@@ -2482,9 +2483,9 @@ function loseTips() {
   else if (top === 'knappe') tips.push('Viele <b>Knappen</b>! Bogenschützen und Feuerwerker helfen gegen Fußvolk.');
   else if (top === 'boss') tips.push('Der <b>Boss</b> ist sehr stark. <b>Speerträger</b> machen ihm extra Schaden – nutze auch Pfeilregen und Katapult!');
   else if (top === 'turm') tips.push('Der <b>Burgturm</b> schießt auf alles nah am Tor. <b>Rammböcke</b> halten viel aus.');
-  if (st.fullT > 15) tips.push('Dein <b>Vorrat 🌾</b> war oft voll. Schick öfter Truppen los, dann geht nichts verloren!');
+  if (st.fullT > 15) tips.push('Dein <b>Vorrat </b> war oft voll. Schick öfter Truppen los, dann geht nichts verloren!');
   const my = avgLevel(B.pl);
-  if (my + 0.5 < B.en.lv) tips.push(`Die Gegner sind Stufe ${B.en.lv}, deine Truppen im Schnitt Stufe ${my.toFixed(1).replace('.', ',')}. Verbessere sie in der <b>Festung 🏰</b>.`);
+  if (my + 0.5 < B.en.lv) tips.push(`Die Gegner sind Stufe ${B.en.lv}, deine Truppen im Schnitt Stufe ${my.toFixed(1).replace('.', ',')}. Verbessere sie in der <b>Festung </b>.`);
   const r = B.gate[1] / B.gateMax[1];
   if (!B.endless && r < 0.35) tips.push(`Die Burg hatte nur noch ${Math.ceil(r * 100)} % – fast geschafft!`);
   const cheapest = Math.min(...BUILD_ORDER.map(k => S.b[k] < BUILD_MAX ? buildCost(k, S.b[k]) : 1e9), ...B.pl.units.map(t => S.u[t] < UNIT_MAX ? unitCost(t, S.u[t]) : 1e9));
@@ -2526,33 +2527,33 @@ function endBattle() {
   let unl = '';
   for (const t of newU) unl += `<div class="urow"><div class="ic"><canvas data-ico="${t}"></canvas></div><div class="tx"><b>Neu: ${UNITS[t].name}!</b><div class="muted">${UNITS[t].desc}</div></div></div>`;
   for (const a of newA) unl += `<div class="urow"><div class="ic">${ABILS[a].icon}</div><div class="tx"><b>Neue Kraft: ${ABILS[a].name}!</b><div class="muted">${ABILS[a].desc}</div></div></div>`;
-  if (newT.length) unl += `<p class="muted" style="text-align:center">🗺️ Neue Gebiete auf der Karte: ${newT.map(k => TERR[k].n).join(', ')}</p>`;
-  if (first && i === 5) unl += `<div class="tip">🛡️ Die <b>Belagerung</b> ist jetzt frei! Halte endlose Wellen aus und sammle Gold.</div>`;
-  if (first && i === 17) unl += `<div class="tip">👑 Du hast das ganze Reich erobert! Hol dir jetzt alle Sterne und versuche die Belagerung.</div>`;
+  if (newT.length) unl += `<p class="muted" style="text-align:center"> Neue Gebiete auf der Karte: ${newT.map(k => TERR[k].n).join(', ')}</p>`;
+  if (first && i === 5) unl += `<div class="tip"> Die <b>Belagerung</b> ist jetzt frei! Halte endlose Wellen aus und sammle Gold.</div>`;
+  if (first && i === 17) unl += `<div class="tip"> Du hast das ganze Reich erobert! Hol dir jetzt alle Sterne und versuche die Belagerung.</div>`;
   if (B.endless) {
     html = `<header>Belagerung vorbei<small>Dein Tor ist gefallen</small></header><div class="body">
-      <p style="text-align:center;font-size:22px;font-weight:800">🛡️ Welle ${B.wave}${newRec ? ' – neuer Rekord!' : ''}</p>
+      <p style="text-align:center;font-size:22px;font-weight:800"> Welle ${B.wave}${newRec ? ' – neuer Rekord!' : ''}</p>
       <p style="text-align:center" class="muted">Rekord: Welle ${S.st.best} · ${st.kills} Gegner vertrieben</p>
-      <div class="reward" style="text-align:center">💰 +${fmt(gold)} Gold</div></div>
-      <footer><button class="btn ghost" data-act="resMap">🗺️ Karte</button><button class="btn gold pri" data-act="resAgain">🔄 Nochmal</button></footer>`;
+      <div class="reward" style="text-align:center"> +${fmt(gold)} Gold</div></div>
+      <footer><button class="btn ghost" data-act="resMap"> Karte</button><button class="btn gold pri" data-act="resAgain"> Nochmal</button></footer>`;
   } else if (win) {
     html = `<header>${first ? 'Burg erobert!' : 'Sieg!'}<small>${TERR[i].n} gehört ${first ? 'jetzt ' : ''}dir</small></header><div class="body">
-      <div class="stars">${[1, 2, 3].map(k => `<span class="s ${k <= stars ? 'on' : ''}" style="animation-delay:${0.2 + k * 0.25}s">⭐</span>`).join('')}</div>
+      <div class="stars">${[1, 2, 3].map(k => `<span class="s ${k <= stars ? 'on' : ''}" style="animation-delay:${0.2 + k * 0.25}s"></span>`).join('')}</div>
       <p style="text-align:center" class="muted">Dein Tor: ${Math.ceil(B.gate[0] / B.gateMax[0] * 100)} % · ${st.kills} Gegner vertrieben · Zeit ${Math.floor(B.t / 60)}:${String(Math.floor(B.t % 60)).padStart(2, '0')}</p>
-      <div class="reward" style="text-align:center">💰 +${fmt(gold)} Gold${first ? ` · 🏦 +${(1 + i * 0.25).toFixed(2).replace('.', ',')} Gold pro Minute` : ''}</div>
+      <div class="reward" style="text-align:center"> +${fmt(gold)} Gold${first ? ` ·  +${(1 + i * 0.25).toFixed(2).replace('.', ',')} Gold pro Minute` : ''}</div>
       ${unl}</div>
-      <footer><button class="btn ghost" data-act="resAgain">🔄 Nochmal</button><button class="btn gold pri" data-act="resMap">Weiter ▶</button></footer>`;
+      <footer><button class="btn ghost" data-act="resAgain"> Nochmal</button><button class="btn gold pri" data-act="resMap">Weiter </button></footer>`;
   } else {
     html = `<header>Dein Tor ist gefallen<small>${TERR[i].n} hat sich gewehrt – versuch es nochmal!</small></header><div class="body">
-      ${loseTips().map(t => `<div class="tip">💡 ${t}</div>`).join('')}
-      <div class="reward" style="text-align:center">💰 +${fmt(gold)} Gold als Trost</div></div>
-      <footer><button class="btn ghost" data-act="resFort">🏰 Festung</button><button class="btn gold pri" data-act="resAgain">🔄 Nochmal</button><button class="btn ghost" data-act="resMap">🗺️ Karte</button></footer>`;
+      ${loseTips().map(t => `<div class="tip"> ${t}</div>`).join('')}
+      <div class="reward" style="text-align:center"> +${fmt(gold)} Gold als Trost</div></div>
+      <footer><button class="btn ghost" data-act="resFort"> Festung</button><button class="btn gold pri" data-act="resAgain"> Nochmal</button><button class="btn ghost" data-act="resMap"> Karte</button></footer>`;
   }
   openModal('result', html);
   fillIcons($('mcard'));
   if (win) [1, 2, 3].forEach(k => { if (k <= stars) setTimeout(() => Snd.play('star', 0), 200 + k * 250); });
   if (newU.length || newA.length) setTimeout(() => Snd.play('unlock'), 1100);
-  for (const k of newSkins) setTimeout(() => toast('🚩', `Neues Wappen: ${k.name}!`), 1400);
+  for (const k of newSkins) setTimeout(() => toast('', `Neues Wappen: ${k.name}!`), 1400);
   checkBadges();
 }
 function afterResultHints() {
@@ -2571,7 +2572,7 @@ function tutStart() {
     setTimeout(() => { if (tutStep === 1 && mode === 'battle') { const c = document.querySelector('.uc'); c && c.classList.add('pulse'); showHint('Tippe auf den Knappen, um ihn loszuschicken!', c); } }, 1500);
   } else if (B.pl.abil.pfeil && S.tut < 2) {
     tutStep = 10;
-    setTimeout(() => { if (tutStep === 10 && mode === 'battle') { const a = document.querySelector('.ab'); a && showHint('Neu: Pfeilregen! Tippe auf 🏹 und dann aufs Feld.', a, 7); } }, 6000);
+    setTimeout(() => { if (tutStep === 10 && mode === 'battle') { const a = document.querySelector('.ab'); a && showHint('Neu: Pfeilregen! Tippe auf  und dann aufs Feld.', a, 7); } }, 6000);
   }
 }
 function tutEvent(k) {
@@ -2587,7 +2588,7 @@ function tutUpdate(dt) {
   if (hintEl) placeHint();
   if (tutStep === 2 || tutStep === 3) {
     tutT += dt;
-    if (tutStep === 2 && tutT > 4.5) { tutStep = 3; tutT = 0; showHint('Der Vorrat 🌾 füllt sich von selbst. Schick immer mehr Truppen los!', document.querySelector('.vbar'), 4.5); }
+    if (tutStep === 2 && tutT > 4.5) { tutStep = 3; tutT = 0; showHint('Der Vorrat  füllt sich von selbst. Schick immer mehr Truppen los!', document.querySelector('.vbar'), 4.5); }
     else if (tutStep === 3 && tutT > 5) { tutStep = 0; S.tut = 1; save(); showHint('Tipp: Wische über das Feld, um dich umzusehen.', () => ({ x: W / 2, y: cam.gy - 150 * cam.s }), 4); }
   }
 }
@@ -2666,11 +2667,11 @@ $('mBadge').addEventListener('click', () => { Snd.play('click'); openBadges(); }
 $('mSkin').addEventListener('click', () => { Snd.play('click'); openSkins(); });
 $('mEnd').addEventListener('click', () => {
   Snd.play('click');
-  if (!S.owned.includes(5)) { toast('🔒', 'Die Belagerung ist frei, sobald du Burg Grimmzahn eroberst.'); return; }
+  if (!S.owned.includes(5)) { toast('', 'Die Belagerung ist frei, sobald du Burg Grimmzahn eroberst.'); return; }
   openModal('endl', `${X_BTN}<header>Belagerung<small>Endlos-Modus · Rekord: Welle ${S.st.best}</small></header><div class="body">
     <p>Die Gegner greifen deine Festung in <b>Wellen</b> an – jede Welle stärker als die davor. Alle 5 Wellen kommt ein <b>Hauptmann</b>.</p>
     <p>Du bekommst <b>Gold</b> für jede überstandene Welle und jeden vertriebenen Gegner. Wie lange hält dein Tor?</p></div>
-    <footer><button class="btn gold big pri" data-act="endless">🛡️ Los!</button></footer>`);
+    <footer><button class="btn gold big pri" data-act="endless"> Los!</button></footer>`);
 });
 $('bPause').addEventListener('click', () => { Snd.play('click'); openPause(); });
 function goMap() {

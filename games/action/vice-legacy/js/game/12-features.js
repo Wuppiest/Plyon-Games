@@ -12,9 +12,9 @@
 const Feat = { fp: false, fy: 0, fpp: 0, fpIdle: 0, idleT: 0, idleAct: false, tickT: 0, prevSpd: 0, smokeT: 0, bfT: 0 };
 
 // ---------- RADIALMENÜ (Waffen & Emotes) ----------
-const EMOTES = [['wave', '👋', 'Winken'], ['hello', '🙋', 'Hallo'], ['dance', '💃', 'Tanzen'], ['cheer', '🙌', 'Jubeln'], ['clap', '👏', 'Klatschen'], ['point', '👉', 'Zeigen'], ['shrug', '🤷', 'Achselzucken'],
-  ['facepalm', '🤦', 'Facepalm'], ['think', '🤔', 'Nachdenken'], ['stretch', '🙆', 'Strecken'], ['sitGround', '🧘', 'Hinsetzen'], ['pushup', '💪', 'Liegestütze'], ['salute', '🫡', 'Salutieren'], ['bow', '🙇', 'Verbeugen'], ['smoke', '🚬', 'Rauchen']];
-const WICON = { fists: '👊', pistol: '🔫', smg: '⚡', shotgun: '💥', rifle: '🎯' };
+const EMOTES = [['wave', '', 'Winken'], ['hello', '', 'Hallo'], ['dance', '', 'Tanzen'], ['cheer', '', 'Jubeln'], ['clap', '', 'Klatschen'], ['point', '', 'Zeigen'], ['shrug', '', 'Achselzucken'],
+  ['facepalm', '', 'Facepalm'], ['think', '', 'Nachdenken'], ['stretch', '', 'Strecken'], ['sitGround', '', 'Hinsetzen'], ['pushup', '', 'Liegestütze'], ['salute', '', 'Salutieren'], ['bow', '', 'Verbeugen'], ['smoke', '', 'Rauchen']];
+const WICON = { fists: '', pistol: '', smg: '', shotgun: '', rifle: '' };
 const Radial = {
   el: null, open: false, kind: null, sel: -1, items: [], ax: 0, ay: 0, tap: false,
   build() {
@@ -29,7 +29,7 @@ body.photo #hud,body.photo #touch,body.photo #notify{display:none!important}
 #photoHint{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);color:#fff;background:rgba(0,0,0,.55);padding:8px 14px;border-radius:10px;font:13px Arial;z-index:61;display:none}
 body.photo #photoHint{display:block}`; document.head.appendChild(st);
     this.el = document.createElement('div'); this.el.id = 'radial'; document.body.appendChild(this.el);
-    const ph = document.createElement('div'); ph.id = 'photoHint'; ph.innerHTML = '📷 <b>Fotomodus</b> · WASD + Maus bewegen · Shift schnell · Q/E runter/hoch · Mausrad Zoom · F Filter · O beenden'; document.body.appendChild(ph);
+    const ph = document.createElement('div'); ph.id = 'photoHint'; ph.innerHTML = ' <b>Fotomodus</b> · WASD + Maus bewegen · Shift schnell · Q/E runter/hoch · Mausrad Zoom · F Filter · O beenden'; document.body.appendChild(ph);
   },
   show(kind, tap = false) {
     if (!this.el) this.build(); const c = Player.active; this.kind = kind; this.open = true; this.tap = tap; this.ax = this.ay = 0;
@@ -94,7 +94,7 @@ Player.update = function (dt) {
     if (!Radial.open && In.hit('Tab')) Radial.show('weapon'); else if (Radial.open && Radial.kind === 'weapon' && !Radial.tap && !In.is('Tab')) Radial.close(true);
     if (!c.vehicle && !Radial.open && In.hit('KeyB')) Radial.show('emote'); else if (Radial.open && Radial.kind === 'emote' && !Radial.tap && !In.is('KeyB')) Radial.close(true);
     Radial.update(); if (Radial.open) { In.lmb = false; In.lmbPressed = false; }
-    if (In.hit('KeyV')) { Feat.fp = !Feat.fp; UI.notify(Feat.fp ? '👁 Ego-Perspektive' : '🎥 Verfolgerkamera'); }
+    if (In.hit('KeyV')) { Feat.fp = !Feat.fp; UI.notify(Feat.fp ? ' Ego-Perspektive' : ' Verfolgerkamera'); }
     if (In.hit('KeyO')) Photo.toggle();
   } else if (Radial.open) Radial.close(false);
   _pUpdate(dt);
@@ -106,11 +106,11 @@ Feat.driving = function (c, v, dt) {
   if (v.cls === 'car' && !v.dead) {
     if (In.hit('KeyQ')) { v.blink = v.blink === -1 ? 0 : -1; v.blinkYaw = v.yaw; Audio.click(1400); }
     if (In.hit('KeyX')) { v.blink = v.blink === 1 ? 0 : 1; v.blinkYaw = v.yaw; Audio.click(1400); }
-    if (In.hit('KeyB')) { v.blink = v.blink === 2 ? 0 : 2; Audio.click(1200); UI.notify(v.blink === 2 ? '⚠ Warnblinker an' : 'Warnblinker aus', 1.5); }
+    if (In.hit('KeyB')) { v.blink = v.blink === 2 ? 0 : 2; Audio.click(1200); UI.notify(v.blink === 2 ? ' Warnblinker an' : 'Warnblinker aus', 1.5); }
     if ((v.blink === 1 || v.blink === -1) && Math.abs(wrapAngle(v.yaw - (v.blinkYaw ?? v.yaw))) > 0.9 && Math.abs(v.steer) < 0.12) v.blink = 0;
     if (v.blink) { const ph = Math.floor(GameTime * 3) % 2; if (ph !== this.tickPh) { this.tickPh = ph; Audio.click(ph ? 1500 : 1100); } }
-    if (In.hit('KeyL')) { v.lightMode = ((v.lightMode || 0) + 1) % 4; UI.notify('💡 Licht: ' + ['Automatik', 'An', 'Fernlicht', 'Aus'][v.lightMode], 1.6); Audio.click(800); }
-    if (In.hit('KeyJ')) { v.cruise = v.cruise ? 0 : Math.max(v.vF, 5); UI.notify(v.cruise ? `🛞 Tempomat ${Math.round(v.cruise * 3.6)} km/h` : 'Tempomat aus', 1.6); }
+    if (In.hit('KeyL')) { v.lightMode = ((v.lightMode || 0) + 1) % 4; UI.notify(' Licht: ' + ['Automatik', 'An', 'Fernlicht', 'Aus'][v.lightMode], 1.6); Audio.click(800); }
+    if (In.hit('KeyJ')) { v.cruise = v.cruise ? 0 : Math.max(v.vF, 5); UI.notify(v.cruise ? ` Tempomat ${Math.round(v.cruise * 3.6)} km/h` : 'Tempomat aus', 1.6); }
     if (v.cruise) { if (inp.brake > 0 || inp.handbrake) { v.cruise = 0; UI.notify('Tempomat aus', 1.2); } else if (inp.throttle < 0.05) inp.throttle = clamp((v.cruise - v.vF) * 0.35 + 0.15, 0, 1); }
     // Fehlzündungen bei Sportwagen & Motorrädern, Abgaswolken im Stand
     const sport = /sport|muscle|bike|sportsedan/.test(v.type); this.bfT -= dt;
@@ -119,7 +119,7 @@ Feat.driving = function (c, v, dt) {
     if (v.hspeed < 2 && this.smokeT <= 0) { this.smokeT = 0.5; FX.smoke(tmpV2.set(v.pos.x - Math.sin(v.yaw) * (v.halfL + 0.1), v.pos.y + 0.35, v.pos.z - Math.cos(v.yaw) * (v.halfL + 0.1)), 1, true, 0.4); }
     // Sturz vom Motorrad bei hartem Aufprall
     const sp = v.hspeed; if (v.isBike && this.prevSpd > 13 && this.prevSpd - sp > 8 && !Admin.god) { const pv = this.prevSpd, fx = Math.sin(v.yaw), fz = Math.cos(v.yaw); Player.exitVehicle(true); c.pos.y += 1.2; c.vel.set(fx * pv * 0.55, 6, fz * pv * 0.55); c.onGround = false; c.downT = 2.2; c.damage(8 + pv * 0.8);
-      UI.notify('💥 Vom Motorrad geschleudert!'); Cam.shake = 0.8; this.prevSpd = 0; return; }
+      UI.notify(' Vom Motorrad geschleudert!'); Cam.shake = 0.8; this.prevSpd = 0; return; }
     this.prevSpd = sp;
   } else this.prevSpd = 0;
 };
@@ -172,7 +172,7 @@ BigMap.draw = function () { _bmDraw(); const cv = $('bigMapCanvas'), g = cv.getC
     g.font = 'bold 13px Arial'; g.lineWidth = 3; g.strokeStyle = 'rgba(0,0,0,.75)'; g.strokeText(name, T(x), T(z) + 27); g.fillText(name, T(x), T(z) + 27); }
   // Legende
   g.textAlign = 'left'; g.font = 'bold 15px Arial'; g.fillStyle = 'rgba(10,14,22,.7)'; g.fillRect(12, S - 92, 330, 80); g.fillStyle = '#fff';
-  g.fillText('✈ Flugzeuge: Flugplatz (frei) · Militärbasis (Fahndung)', 22, S - 70); g.fillText('🚁 Hubschrauber: Heliport, Flugplatz, Dächer', 22, S - 48); g.fillText('⚓ Boote: Marina, Strand, Hafen, Sumpf', 22, S - 26); g.textAlign = 'center'; };
+  g.fillText(' Flugzeuge: Flugplatz (frei) · Militärbasis (Fahndung)', 22, S - 70); g.fillText(' Hubschrauber: Heliport, Flugplatz, Dächer', 22, S - 48); g.fillText(' Boote: Marina, Strand, Hafen, Sumpf', 22, S - 26); g.textAlign = 'center'; };
 const _drawMM = UI.drawMinimap.bind(UI);
 UI.drawMinimap = function () { _drawMM(); const g = this.mm, S = 420, R = S / 2, c = Player.active, p = Player.targetPos(), v = c.vehicle;
   const zoom = v ? (v.air ? lerp(1.2, 0.35, clamp((p.y - terrainHeight(p.x, p.z)) / 400, 0, 1)) : lerp(2.2, 1.0, clamp(v.hspeed / 50, 0, 1))) : 3.0, cs = Math.cos(Cam.yaw), sn = Math.sin(Cam.yaw);
@@ -226,13 +226,13 @@ const Ambient2 = {
     // Passanten winken zurück
     for (const n of NPCS.list) if (n.waveT > 0) { n.waveT -= dt; if (n.alive && n.state !== 'flee') n.yaw = turnToward(n.yaw, Math.atan2(Player.active.pos.x - n.pos.x, Player.active.pos.z - n.pos.z), dt * 5); }
     // Seilbahn-Hinweis
-    if (GS.playing && Cable.near()) UI.help('🚡 <b>Mt. Leona Seilbahn</b><br>Drücke <kbd>E</kbd> für eine Fahrt ($20).', 0.3);
+    if (GS.playing && Cable.near()) UI.help(' <b>Mt. Leona Seilbahn</b><br>Drücke <kbd>E</kbd> für eine Fahrt ($20).', 0.3);
   },
 };
 const _actInteract = Act.interact.bind(Act); Act.interact = function () { if (Cable.interact()) return true; return _actInteract(); };
 const _bmInit = BigMap.init.bind(BigMap);
 BigMap.init = function () { _bmInit(); Radial.build(); { const vl = document.createElement('div'); vl.id = 'verLabel'; vl.textContent = 'Version ' + (window.__VER || '?'); vl.style.cssText = 'position:fixed;right:8px;bottom:4px;font:11px Arial,sans-serif;color:rgba(255,255,255,.55);z-index:70;pointer-events:none;text-shadow:0 1px 2px #000'; document.body.appendChild(vl); } Ambient2.init(); World.anim.push((dt) => Ambient2.update(dt));
-  if (LOC.base) blip('✈', '#6a7a4a', LOC.base.x, LOC.base.z, 'Militärbasis'); if (LOC.marina) blip('⚓', '#2a8ad8', LOC.marina.x, LOC.marina.z, 'Marina');
-  if (LOC.swamp) blip('🐊', '#4a6a2a', LOC.swamp.x, LOC.swamp.z, 'Airboat-Touren'); if (LOC.beach) blip('🏄', '#22b5d8', LOC.beach.x, LOC.beach.z, 'Jetski-Verleih'); if (LOC.quay) blip('🚢', '#5a6a7a', LOC.quay.x, LOC.quay.z, 'Hafen');
+  if (LOC.base) blip('', '#6a7a4a', LOC.base.x, LOC.base.z, 'Militärbasis'); if (LOC.marina) blip('', '#2a8ad8', LOC.marina.x, LOC.marina.z, 'Marina');
+  if (LOC.swamp) blip('', '#4a6a2a', LOC.swamp.x, LOC.swamp.z, 'Airboat-Touren'); if (LOC.beach) blip('', '#22b5d8', LOC.beach.x, LOC.beach.z, 'Jetski-Verleih'); if (LOC.quay) blip('', '#5a6a7a', LOC.quay.x, LOC.quay.z, 'Hafen');
   // Touch: Waffen- & Emote-Rad, Kamera, Licht
   const tz = $('touch'); if (tz) for (const [k, txt, css] of [['emote', 'GESTE', 'right:330px;bottom:160px'], ['KeyV', 'KAMERA', 'left:330px;top:14px'], ['KeyL', 'LICHT', 'right:270px;bottom:200px']]) { const b = document.createElement('div'); b.className = 'tbtn small'; b.dataset.t = k; b.style.cssText = css; b.textContent = txt; tz.appendChild(b); } };

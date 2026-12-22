@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head>
+<script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Nachtzug 13</title>
@@ -178,15 +179,15 @@ var R = (function () {
   var R = {};
 
   R.ITEMS = {
-    lampe:   { n: 'Taschenlampe',   e: '🔦', d: 'Du leuchtest in die Trommel und siehst geheim, ob die nächste Patrone echt oder leer ist.' },
-    kaffee:  { n: 'Bitterer Kaffee', e: '☕', d: 'Du bekommst 1 Leben zurück (nicht über das Maximum).' },
-    ratte:   { n: 'Ratte',          e: '🐀', d: 'Die Ratte schleppt die nächste Patrone weg. Beide sehen, ob sie echt oder leer war.' },
-    kugel:   { n: 'Rostige Kugel',  e: '🩸', d: 'Der nächste Schuss macht doppelten Schaden (2 Leben).' },
-    messer:  { n: 'Messer',         e: '🔪', d: 'Du nagelst die Hand des Gegners fest: Er setzt seinen nächsten Zug aus.' },
-    mano:    { n: 'Manometer',      e: '🌡️', d: 'Die alte Bremsdruck-Anzeige verrät dir geheim die Sorte einer zufälligen späteren Patrone.' },
-    spritze: { n: 'Spritze',        e: '💉', d: 'Du klaust dem Gegner einen Gegenstand und benutzt ihn sofort. Eine Spritze kann man nicht klauen.' },
-    pilz:    { n: 'Fliegenpilz',    e: '🍄', d: 'Riskant: 50 % Chance auf +2 Leben, 50 % Chance auf −1 Leben.' },
-    weiche:  { n: 'Weiche',         e: '🔁', d: 'Die nächste Patrone wird umgestellt: echt wird leer, leer wird echt.' }
+    lampe:   { n: 'Taschenlampe',   e: '', d: 'Du leuchtest in die Trommel und siehst geheim, ob die nächste Patrone echt oder leer ist.' },
+    kaffee:  { n: 'Bitterer Kaffee', e: '', d: 'Du bekommst 1 Leben zurück (nicht über das Maximum).' },
+    ratte:   { n: 'Ratte',          e: '', d: 'Die Ratte schleppt die nächste Patrone weg. Beide sehen, ob sie echt oder leer war.' },
+    kugel:   { n: 'Rostige Kugel',  e: '', d: 'Der nächste Schuss macht doppelten Schaden (2 Leben).' },
+    messer:  { n: 'Messer',         e: '', d: 'Du nagelst die Hand des Gegners fest: Er setzt seinen nächsten Zug aus.' },
+    mano:    { n: 'Manometer',      e: '', d: 'Die alte Bremsdruck-Anzeige verrät dir geheim die Sorte einer zufälligen späteren Patrone.' },
+    spritze: { n: 'Spritze',        e: '', d: 'Du klaust dem Gegner einen Gegenstand und benutzt ihn sofort. Eine Spritze kann man nicht klauen.' },
+    pilz:    { n: 'Fliegenpilz',    e: '', d: 'Riskant: 50 % Chance auf +2 Leben, 50 % Chance auf −1 Leben.' },
+    weiche:  { n: 'Weiche',         e: '', d: 'Die nächste Patrone wird umgestellt: echt wird leer, leer wird echt.' }
   };
   // Welche Gegenstände in welcher Stufe dazukommen (Stufe 0, 1, 2)
   R.STUFEN = [['lampe', 'ratte', 'kaffee', 'messer'], ['kugel', 'mano'], ['pilz', 'spritze', 'weiche']];
@@ -1565,7 +1566,7 @@ var V = (function () {
 
   // ---------- Anzeige ----------
   function D() { return G && G.P ? G.P : (G && G.S); }  // was gerade gilt (im eigenen Zug: der Zwischenstand)
-  function herzen(n, max) { var s = ''; for (var i = 0; i < max; i++) s += i < n ? '♥' : '<span class="leer">♥</span>'; return s; }
+  function herzen(n, max) { var s = ''; for (var i = 0; i < max; i++) s += i < n ? '' : '<span class="leer"></span>'; return s; }
   var anzeige = null; // was die Animation gerade zeigt: {hp, it}
   function zeichne() {
     var S = D();
@@ -1591,10 +1592,10 @@ var V = (function () {
     var st;
     if (S.ende || G.vorbei) st = 'Die Partie ist vorbei.';
     else if (G.busy) st = '';
-    else if (S.turn === me) st = 'Du bist dran. ' + (S.dbl ? '🩸 Doppelter Schaden geladen. ' : '');
+    else if (S.turn === me) st = 'Du bist dran. ' + (S.dbl ? ' Doppelter Schaden geladen. ' : '');
     else st = name(du) + ' ist dran …';
     if (st && !S.ende) st += ' · Trommel: noch ' + R.rest(S) + ' Patrone' + (R.rest(S) === 1 ? '' : 'n') + ' (geladen: ' + S.mag.e + ' echt, ' + S.mag.l + ' leer)';
-    if (S.hand[me]) st = (S.hand[me] === 1 ? '🔪 Deine Hand ist festgenagelt. ' : '') + st;
+    if (S.hand[me]) st = (S.hand[me] === 1 ? ' Deine Hand ist festgenagelt. ' : '') + st;
     $('status').textContent = st;
     // Geheimes Wissen
     var w = R.wissen(S, me);
@@ -1614,7 +1615,7 @@ var V = (function () {
     [G.seat, 1 - G.seat].forEach(function (p, i) {
       var ms = c.left[p] - (p === S.turn && !S.ende ? lauf : 0); ms = Math.max(0, ms);
       var t = Math.floor(ms / 60000) + ':' + ('0' + Math.floor(ms / 1000) % 60).slice(-2);
-      $(i === 0 ? 'ichUhr' : 'duUhr').textContent = '⏱ ' + t;
+      $(i === 0 ? 'ichUhr' : 'duUhr').textContent = ' ' + t;
     });
   }
   setInterval(function () { if (!panik) zeigeUhr(); }, 1000);
@@ -1654,7 +1655,7 @@ var V = (function () {
         }).then(function () { return V.zurück(); });
       }
       if (e.e === 'nochmal') return meldung('Leer – nochmal!', ich(e.p) ? 'Du bist gleich wieder dran.' : name(e.p) + ' ist nochmal dran.', 1.5);
-      if (e.e === 'aussetzen') return meldung('🔪 Festgenagelt', (ich(e.p) ? 'Du musst' : name(e.p) + ' muss') + ' diesen Zug aussetzen.', 1.7);
+      if (e.e === 'aussetzen') return meldung(' Festgenagelt', (ich(e.p) ? 'Du musst' : name(e.p) + ' muss') + ' diesen Zug aussetzen.', 1.7);
       if (e.e === 'runde') {
         var gew = ich(e.w);
         var tot = gew ? V.gegnerTot(true) : V.schwarz(true, 0.6);
@@ -1684,7 +1685,7 @@ var V = (function () {
     if (e.k === 'pilz') return [t, e.gut ? (ich(e.p) ? 'Gut vertragen: +2 Leben!' : wer + ' verträgt ihn: +2 Leben.') : (ich(e.p) ? 'Giftig! −1 Leben.' : 'Giftig! ' + wer + ' verliert 1 Leben.')];
     if (e.k === 'kugel') return [t, 'Der nächste Schuss macht doppelten Schaden.'];
     if (e.k === 'messer') return [t, (ich(e.p) ? name(1 - e.p) + ' muss' : 'Du musst') + ' den nächsten Zug aussetzen.'];
-    if (e.k === 'weiche') return [t, 'Die nächste Patrone ist umgestellt: echt ↔ leer.'];
+    if (e.k === 'weiche') return [t, 'Die nächste Patrone ist umgestellt: echt  leer.'];
     return [t, ''];
   }
 

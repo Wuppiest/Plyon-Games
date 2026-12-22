@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
@@ -1255,7 +1256,7 @@ const DRAW = {
     g.fillStyle=lg(g,-30,0,30,0,[[0,'#a8925e'],[.5,'#ecdcb0'],[1,'#a8925e']]); g.fillRect(-26,-32,52,62);
     g.fillStyle=lg(g,0,-40,0,-26,[[0,'#d8c494'],[1,'#7a6438']]); rrect(g,-32,-42,64,12,6); g.fill(); rrect(g,-32,26,64,12,6); g.fill();
     g.shadowBlur=0; g.strokeStyle='rgba(90,20,10,.8)'; g.lineWidth=1.4; for(let y=-20;y<14;y+=7){ g.beginPath(); g.moveTo(-18,y); for(let x=-18;x<18;x+=4) g.lineTo(x+4,y+(rnd()-.5)*2); g.stroke(); }
-    g.fillStyle=rg(g,10,22,1,11,[[0,'#d8301e'],[1,'#5a0606']]); circ(g,10,22,10); g.fill(); g.fillStyle='#3a0404'; g.font='bold 11px Georgia'; g.textAlign='center'; g.textBaseline='middle'; g.fillText('✝',10,22);
+    g.fillStyle=rg(g,10,22,1,11,[[0,'#d8301e'],[1,'#5a0606']]); circ(g,10,22,10); g.fill(); g.fillStyle='#3a0404'; g.font='bold 11px Georgia'; g.textAlign='center'; g.textBaseline='middle'; g.fillText('',10,22);
     g.restore();
   },
 };

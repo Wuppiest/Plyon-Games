@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head>
+<script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Faltfeld</title>
@@ -95,7 +96,7 @@ body.side #menuBtn{position:absolute;top:max(10px,env(safe-area-inset-top));left
   <canvas class="demo" id="helpDemo"></canvas>
   <div class="dots" id="helpDots"></div>
   <p id="helpTxt"></p>
-  <div class="row"><button id="helpPrev">◀</button><button class="pri" id="helpNext">Weiter</button></div>
+  <div class="row"><button id="helpPrev"></button><button class="pri" id="helpNext">Weiter</button></div>
 </div></div>
 
 <div class="ov" id="ovPause"><div class="panel">
@@ -802,7 +803,7 @@ function setPanic(on) {
 /* ---- Anleitung (animiert) ---- */
 const HELP = [
   { t: 'Schieben', p: 'Tipp einen Pfeil am Rand: Die ganze Reihe rutscht ein Feld weiter. Was über den Rand rutscht, fällt raus – egal, wem es gehört!' },
-  { t: 'Schatten', p: 'Die Sonne wirft Schatten. Steht eine Figur im Schatten eines Gegners, ist sie festgeklemmt 📎: Ihre Reihe und Spalte darf niemand schieben.' },
+  { t: 'Schatten', p: 'Die Sonne wirft Schatten. Steht eine Figur im Schatten eines Gegners, ist sie festgeklemmt : Ihre Reihe und Spalte darf niemand schieben.' },
   { t: 'Sonne drehen', p: 'Nach dem Schieben drehst du die Sonne eine Stufe weiter (↺ oder ↻). So baust du deinem Gegner Schatten-Fallen.' },
   { t: 'Gewinnen', p: 'Wer zuerst 3 gegnerische Figuren rausschiebt, gewinnt! Den letzten Zug darf man nicht direkt zurückschieben.' }];
 let helpIdx = 0;

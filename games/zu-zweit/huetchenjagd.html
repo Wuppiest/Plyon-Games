@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head>
+<script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Hütchenjagd zu zweit</title>
@@ -67,9 +68,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 <body>
 <div id="gl"></div>
 <div id="oben"><div id="spieler"></div>
-  <div id="rechts"><button class="knopf" id="blickBtn" title="Blick zurücksetzen">🧭</button><button class="knopf" id="tonBtn" title="Ton">🔊</button><button class="knopf" id="menuBtn" title="Menü">⏸</button></div></div>
+  <div id="rechts"><button class="knopf" id="blickBtn" title="Blick zurücksetzen"></button><button class="knopf" id="tonBtn" title="Ton"></button><button class="knopf" id="menuBtn" title="Menü"></button></div></div>
 <div id="unten"><div id="status"></div>
-  <div id="aktionen"><button class="knopf haupt versteckt" id="wuerfelBtn">🎲 Würfeln</button><button class="knopf haupt versteckt" id="zieheBtn">✓ Ziehen</button></div></div>
+  <div id="aktionen"><button class="knopf haupt versteckt" id="wuerfelBtn"> Würfeln</button><button class="knopf haupt versteckt" id="zieheBtn">✓ Ziehen</button></div></div>
 <div id="zahl"></div>
 <div id="toast"></div>
 <div id="ov"><div id="karte"></div></div>
@@ -882,7 +883,7 @@ function zeigeEnde(rang, sieger, grund) {
     var drin = G.S.pcs[s].filter(function (p) { return p >= L; }).length;
     return '<div class="platz"><span class="nr">' + (i + 1) + '.</span><span class="punkt" style="background:' + farbe(s) + '"></span><b>' + name(s) + '</b><span style="margin-left:auto;color:var(--leise)">' + drin + ' im Haus</span></div>';
   }).join('');
-  var titel = typeof sieger !== 'number' || sieger < 0 ? 'Partie vorbei' : ich ? '🏆 Gewonnen!' : name(sieger) + ' gewinnt!';
+  var titel = typeof sieger !== 'number' || sieger < 0 ? 'Partie vorbei' : ich ? ' Gewonnen!' : name(sieger) + ' gewinnt!';
   var k = [];
   if (G.modus === 'test') k.push({ t: 'Nochmal spielen', art: 'haupt', f: function () { zu(); starteTest(); } });
   k.push({ t: 'Brett ansehen', f: zu });
@@ -940,7 +941,7 @@ function aufgebenFragen() {
 function tonUm() {
   SAVE.ton = SAVE.ton ? 0 : 1; speichern(); tonStart();
   if (MASTER) MASTER.gain.value = SAVE.ton ? 0.5 : 0;
-  $('tonBtn').textContent = SAVE.ton ? '🔊' : '🔇';
+  $('tonBtn').textContent = SAVE.ton ? '' : '';
 }
 
 // ---------- Eingabe ----------
@@ -1002,7 +1003,7 @@ function eingabe() {
   $('menuBtn').onclick = function () { tonStart(); SFX.klick(); menue(); };
   $('tonBtn').onclick = tonUm;
   $('blickBtn').onclick = function () { SFX.klick(); standardBlick(); };
-  $('tonBtn').textContent = SAVE.ton ? '🔊' : '🔇';
+  $('tonBtn').textContent = SAVE.ton ? '' : '';
   window.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') { if (DIALOG && DIALOG !== 'start' && DIALOG !== 'ende') zu(); else if (!DIALOG) menue(); return; }
     if (DIALOG) return;

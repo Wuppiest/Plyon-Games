@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
+<script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
@@ -219,22 +220,22 @@ body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; co
   <div id="hud" class="weg">
     <div id="hOben">
       <div class="hBox" id="hSplitter"><span class="dia">◆</span> <b id="hSpl">0/3</b></div>
-      <div class="hBox" id="hMut">♥♥♥</div>
+      <div class="hBox" id="hMut"></div>
       <div class="hBox" id="hZeit">0:00</div>
       <button id="bPause" class="rund" aria-label="Pause">❚❚</button>
     </div>
     <div id="hUnten">
-      <div class="leiste"><span>🔦</span><div class="bar"><i id="barAkku"></i></div></div>
-      <div class="leiste"><span>💨</span><div class="bar"><i id="barPuste"></i></div></div>
+      <div class="leiste"><span></span><div class="bar"><i id="barAkku"></i></div></div>
+      <div class="leiste"><span></span><div class="bar"><i id="barPuste"></i></div></div>
     </div>
     <div id="kompass" class="weg"><div id="kPfeil">▲</div></div>
-    <div id="gespuer" class="weg"><div id="gRing"><span>👁️</span></div></div>
+    <div id="gespuer" class="weg"><div id="gRing"><span></span></div></div>
     <div id="hMeldung"></div>
   </div>
   <div id="touch" class="weg">
     <div id="stick"><div id="knopf"></div></div>
-    <button id="bLampe" class="tKnopf an" aria-label="Lampe an/aus">🔦<small>Lampe</small></button>
-    <button id="bRennen" class="tKnopf" aria-label="Rennen an/aus">🏃<small>Rennen</small></button>
+    <button id="bLampe" class="tKnopf an" aria-label="Lampe an/aus"><small>Lampe</small></button>
+    <button id="bRennen" class="tKnopf" aria-label="Rennen an/aus"><small>Rennen</small></button>
   </div>
   <div id="erwischt"></div>
   <div id="menu"></div>
@@ -269,16 +270,16 @@ function rng(seed) {
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 
 const WELTEN = [
-  { name: 'Gelbe Flure', icon: '🟨', text: 'Summende Lampen und endlose gelbe Tapeten.',
+  { name: 'Gelbe Flure', icon: '', text: 'Summende Lampen und endlose gelbe Tapeten.',
     tipp: 'Rennen ist laut! Lauf nur, wenn es sein muss.',
     nebel: 0x2b2611, licht: 0xfff0c0, amb: 0.52, lampe: 0xfff4c8, mech: '' },
-  { name: 'Rohrkeller', icon: '🔧', text: 'Kalter Beton und klopfende Rohre.',
+  { name: 'Rohrkeller', icon: '', text: 'Kalter Beton und klopfende Rohre.',
     tipp: 'Stromausfall! Wenn das Licht flackert, wird es gleich dunkel. Im Dunkeln sieht dich der Schatten schlechter.',
     nebel: 0x14171a, licht: 0xc9d6df, amb: 0.5, lampe: 0xffc887, mech: 'strom' },
-  { name: 'Stille Becken', icon: '💧', text: 'Weiße Fliesen und flaches, stilles Wasser.',
+  { name: 'Stille Becken', icon: '', text: 'Weiße Fliesen und flaches, stilles Wasser.',
     tipp: 'Wasser plätschert laut und bremst dich. Lauf lieber drumherum!',
     nebel: 0x0f2229, licht: 0xd6f3ff, amb: 0.42, lampe: 0xe0f8ff, mech: 'wasser' },
-  { name: 'Nachtbüro', icon: '🌙', text: 'Dunkle Büros, in denen zwei Schatten wandern.',
+  { name: 'Nachtbüro', icon: '', text: 'Dunkle Büros, in denen zwei Schatten wandern.',
     tipp: 'Hier wandern ZWEI Schatten. Schau dich oft um!',
     nebel: 0x0c0b16, licht: 0xb8b2ff, amb: 0.4, lampe: 0xc2c8ff, mech: 'zwei' },
 ];
@@ -310,12 +311,12 @@ function levelParam(i, welt, endlos) {
 }
 
 const UPGRADES = [
-  { id: 'akku', icon: '🔋', name: 'Großer Akku', text: 'Deine Lampe hält länger.', preise: [40, 90, 150] },
-  { id: 'puste', icon: '💨', name: 'Lange Puste', text: 'Du kannst länger rennen.', preise: [40, 90, 150] },
-  { id: 'sohle', icon: '👟', name: 'Leise Sohlen', text: 'Deine Schritte sind leiser.', preise: [50, 100, 170] },
-  { id: 'mut', icon: '💛', name: 'Extra-Mut', text: 'Ein Herz mehr in jedem Level.', preise: [80, 180] },
-  { id: 'kompass', icon: '🧭', name: 'Splitter-Kompass', text: 'Ein Pfeil zeigt zum nächsten Splitter.', preise: [70] },
-  { id: 'gespuer', icon: '👁️', name: 'Gänsehaut', text: 'Du spürst, aus welcher Richtung der Schatten kommt.', preise: [150] },
+  { id: 'akku', icon: '', name: 'Großer Akku', text: 'Deine Lampe hält länger.', preise: [40, 90, 150] },
+  { id: 'puste', icon: '', name: 'Lange Puste', text: 'Du kannst länger rennen.', preise: [40, 90, 150] },
+  { id: 'sohle', icon: '', name: 'Leise Sohlen', text: 'Deine Schritte sind leiser.', preise: [50, 100, 170] },
+  { id: 'mut', icon: '', name: 'Extra-Mut', text: 'Ein Herz mehr in jedem Level.', preise: [80, 180] },
+  { id: 'kompass', icon: '', name: 'Splitter-Kompass', text: 'Ein Pfeil zeigt zum nächsten Splitter.', preise: [70] },
+  { id: 'gespuer', icon: '', name: 'Gänsehaut', text: 'Du spürst, aus welcher Richtung der Schatten kommt.', preise: [150] },
 ];
 const FARBEN = [
   { id: 'warm', name: 'Warmweiß', c: 0xfff1d0, preis: 0 },
@@ -326,20 +327,20 @@ const FARBEN = [
   { id: 'flieder', name: 'Flieder', c: 0xcfa8ff, preis: 200 },
 ];
 const ABZEICHEN = [
-  { id: 'erster', icon: '🚪', name: 'Raus hier!', text: 'Schaffe das erste Level.' },
-  { id: 'w0', icon: '🟨', name: 'Gelb gesehen', text: 'Schaffe alle Level der Gelben Flure.' },
-  { id: 'w1', icon: '🔧', name: 'Kellerkind', text: 'Schaffe alle Level im Rohrkeller.' },
-  { id: 'w2', icon: '💧', name: 'Trockene Füße', text: 'Schaffe alle Level der Stillen Becken.' },
-  { id: 'w3', icon: '🌙', name: 'Feierabend', text: 'Schaffe alle Level im Nachtbüro.' },
-  { id: 'geist', icon: '👻', name: 'Wie ein Geist', text: 'Schaffe 5 Level, ohne erwischt zu werden.' },
-  { id: 'flink', icon: '⚡', name: 'Flink', text: 'Schaffe ein Level ab Welt 2 in unter 2 Minuten.' },
-  { id: 'dunkel', icon: '🌑', name: 'Dunkelgänger', text: 'Schaffe ein Level mit weniger als 15 Sekunden Lampe.' },
-  { id: 'leser', icon: '📜', name: 'Leseratte', text: 'Finde 10 Notizen.' },
-  { id: 'chronist', icon: '📚', name: 'Chronist', text: 'Finde alle 20 Notizen.' },
-  { id: 'endlos5', icon: '♾️', name: 'Tief drin', text: 'Schaffe 5 Ebenen im Endlosflur.' },
-  { id: 'endlos15', icon: '🌀', name: 'Nie verloren', text: 'Schaffe 15 Ebenen im Endlosflur.' },
-  { id: 'reich', icon: '✨', name: 'Glimmerschatz', text: 'Sammle insgesamt 1000 Glimmer.' },
-  { id: 'sterne', icon: '⭐', name: 'Sternenfänger', text: 'Sammle alle 60 Sterne.' },
+  { id: 'erster', icon: '', name: 'Raus hier!', text: 'Schaffe das erste Level.' },
+  { id: 'w0', icon: '', name: 'Gelb gesehen', text: 'Schaffe alle Level der Gelben Flure.' },
+  { id: 'w1', icon: '', name: 'Kellerkind', text: 'Schaffe alle Level im Rohrkeller.' },
+  { id: 'w2', icon: '', name: 'Trockene Füße', text: 'Schaffe alle Level der Stillen Becken.' },
+  { id: 'w3', icon: '', name: 'Feierabend', text: 'Schaffe alle Level im Nachtbüro.' },
+  { id: 'geist', icon: '', name: 'Wie ein Geist', text: 'Schaffe 5 Level, ohne erwischt zu werden.' },
+  { id: 'flink', icon: '', name: 'Flink', text: 'Schaffe ein Level ab Welt 2 in unter 2 Minuten.' },
+  { id: 'dunkel', icon: '', name: 'Dunkelgänger', text: 'Schaffe ein Level mit weniger als 15 Sekunden Lampe.' },
+  { id: 'leser', icon: '', name: 'Leseratte', text: 'Finde 10 Notizen.' },
+  { id: 'chronist', icon: '', name: 'Chronist', text: 'Finde alle 20 Notizen.' },
+  { id: 'endlos5', icon: '', name: 'Tief drin', text: 'Schaffe 5 Ebenen im Endlosflur.' },
+  { id: 'endlos15', icon: '', name: 'Nie verloren', text: 'Schaffe 15 Ebenen im Endlosflur.' },
+  { id: 'reich', icon: '', name: 'Glimmerschatz', text: 'Sammle insgesamt 1000 Glimmer.' },
+  { id: 'sterne', icon: '', name: 'Sternenfänger', text: 'Sammle alle 60 Sterne.' },
 ];
 const NOTIZEN = [
   'Hallo? Falls du das liest: Du bist nicht allein. Ich bin Ida. Ich bin im Schulkeller durch eine Tür gestolpert – und plötzlich war alles gelb.',
@@ -1335,7 +1336,7 @@ const Game = (() => {
     // Lampe
     if (S.lampe) {
       S.akku -= 1.25 * akkuFaktor() * dt; G.lampeZeit += dt;
-      if (S.akku <= 0) { S.akku = 0; S.lampe = false; UI.lampeKnopf(false); UI.meldung('Akku leer! Such eine Batterie 🔋', 3); }
+      if (S.akku <= 0) { S.akku = 0; S.lampe = false; UI.lampeKnopf(false); UI.meldung('Akku leer! Such eine Batterie ', 3); }
     }
     // Kreidekreuz auf neue Kacheln
     if (tx !== S.ktx || ty !== S.kty) {
@@ -1379,14 +1380,14 @@ const Game = (() => {
       s.da = false; G.gesammelt++; G.glimmer += 5;
       Gfx.item('splitter', k, false); Gfx.funke(s.x, 1.1, s.z, 0x8ff8ff); Ton.splitter();
       const n = items.splitter.length;
-      if (G.gesammelt >= n) { G.tuerOffen = true; Gfx.tuer(true); Ton.tuerAuf(); UI.meldung('Alle Splitter! Die Ausgangstür ist offen 🚪', 4); }
-      else UI.meldung(`Lichtsplitter ${G.gesammelt}/${n} ◆  +5 ✨`, 2);
+      if (G.gesammelt >= n) { G.tuerOffen = true; Gfx.tuer(true); Ton.tuerAuf(); UI.meldung('Alle Splitter! Die Ausgangstür ist offen ', 4); }
+      else UI.meldung(`Lichtsplitter ${G.gesammelt}/${n} ◆  +5 `, 2);
     });
     items.batt.forEach((b, k) => {
       if (!b.da || !nah(b, 1.0)) return;
       b.da = false; S.akku = Math.min(100, S.akku + 45);
       Gfx.item('batt', k, false); Gfx.funke(b.x, 0.55, b.z, 0x6dff8e); Ton.batterie();
-      UI.meldung('Batterie! Lampe aufgeladen 🔋', 2);
+      UI.meldung('Batterie! Lampe aufgeladen ', 2);
     });
     const no = items.notiz;
     if (no && no.da && nah(no, 1.0)) {
@@ -1681,7 +1682,7 @@ const Game = (() => {
   }
   function lampeUm() {
     if (!S) return;
-    if (!S.lampe && S.akku <= 0) { UI.meldung('Kein Akku mehr! Such eine Batterie 🔋', 2); return; }
+    if (!S.lampe && S.akku <= 0) { UI.meldung('Kein Akku mehr! Such eine Batterie ', 2); return; }
     S.lampe = !S.lampe; Ton.lampe(S.lampe); UI.lampeKnopf(S.lampe);
   }
   function rennenUm() { inp.touchRennen = !inp.touchRennen; UI.rennKnopf(inp.touchRennen); }
@@ -1729,25 +1730,25 @@ const UI = (() => {
   function titel() {
     const nl = naechstesLevel(), hatFortschritt = geschafftAnz() > 0;
     const weiter = hatFortschritt && nl >= 0
-      ? `<button class="btn haupt" data-a="level" data-v="${nl}">▶ Weiterspielen <small>Level ${Math.floor(nl / 5) + 1}-${nl % 5 + 1}</small></button>
-         <button class="btn" data-a="ebenen">🗺️ Level wählen</button>`
+      ? `<button class="btn haupt" data-a="level" data-v="${nl}"> Weiterspielen <small>Level ${Math.floor(nl / 5) + 1}-${nl % 5 + 1}</small></button>
+         <button class="btn" data-a="ebenen"> Level wählen</button>`
       : hatFortschritt
-        ? `<button class="btn haupt" data-a="ebenen">▶ Weiterspielen</button>`
-        : `<button class="btn haupt" data-a="level" data-v="0">▶ Spielen</button>`;
+        ? `<button class="btn haupt" data-a="ebenen"> Weiterspielen</button>`
+        : `<button class="btn haupt" data-a="level" data-v="0"> Spielen</button>`;
     zeige('titel', `
       <div class="titel">Flimmerflure</div>
       <div class="unter">Finde den Ausgang. Bleib unbemerkt.</div>
       <div class="knoepfe">
         ${weiter}
-        <button class="btn" data-a="werkstatt">🔧 Werkstatt <small>✨ ${save.glimmer}</small></button>
-        <button class="btn" data-a="abz">🏅 Abzeichen &amp; Notizen</button>
+        <button class="btn" data-a="werkstatt"> Werkstatt <small> ${save.glimmer}</small></button>
+        <button class="btn" data-a="abz"> Abzeichen &amp; Notizen</button>
         <div class="reihe">
-          <button class="btn" data-a="anleitung">❓ So geht's</button>
-          <button class="btn" data-a="optionen">⚙️ Optionen</button>
+          <button class="btn" data-a="anleitung"> So geht's</button>
+          <button class="btn" data-a="optionen"> Optionen</button>
         </div>
       </div>
-      <button class="btn rund ecke" data-a="ton" aria-label="Ton an/aus">${save.ton ? '🔊' : '🔇'}</button>
-      <div class="fuss">⭐ ${sterneGesamt()}/60 · 🏅 ${save.abz.length}/${ABZEICHEN.length}</div>`, 'titelPanel');
+      <button class="btn rund ecke" data-a="ton" aria-label="Ton an/aus">${save.ton ? '' : ''}</button>
+      <div class="fuss"> ${sterneGesamt()}/60 ·  ${save.abz.length}/${ABZEICHEN.length}</div>`, 'titelPanel');
   }
 
   // ---------- Levelauswahl ----------
@@ -1759,12 +1760,12 @@ const UI = (() => {
         const i = w * 5 + k, frei = levelFrei(i), st = save.sterne[i];
         h += frei
           ? `<button class="lv${st && st[0] ? ' fertig' : ''}" data-a="level" data-v="${i}"><b>${w + 1}-${k + 1}</b><span class="mini">${sterneHtml(st)}</span></button>`
-          : `<button class="lv zu" disabled aria-label="gesperrt">🔒</button>`;
+          : `<button class="lv zu" disabled aria-label="gesperrt"></button>`;
       }
       h += '</div></div>';
     }
     const endlosFrei = geschafftAnz() >= 10;
-    h += `</div><button class="btn${endlosFrei ? '' : ' aus'}" data-a="${endlosFrei ? 'endlos' : 'endlosZu'}">♾️ Endlosflur ${endlosFrei ? `<small>Rekord: ${save.endlos} Ebenen</small>` : '<small>🔒 ab 10 geschafften Leveln</small>'}</button>
+    h += `</div><button class="btn${endlosFrei ? '' : ' aus'}" data-a="${endlosFrei ? 'endlos' : 'endlosZu'}"> Endlosflur ${endlosFrei ? `<small>Rekord: ${save.endlos} Ebenen</small>` : '<small> ab 10 geschafften Leveln</small>'}</button>
       <button class="btn" data-a="titel">← Zurück</button>`;
     zeige('ebenen', h);
   }
@@ -1774,8 +1775,8 @@ const UI = (() => {
     zeige('karte', `
       <div class="kWelt">${WELTEN[w].icon} ${WELTEN[w].name} · Level ${w + 1}-${i % 5 + 1}</div>
       <h2>${LEVELNAMEN[i]}</h2>
-      <p class="ziel">Sammle <b>${p.splitter} Lichtsplitter ◆</b> und finde die <b>Ausgangstür 🚪</b>.</p>
-      ${neueWelt || i === 0 ? `<p class="tipp">${i === 0 ? 'Tipp: Am Anfang schläft der Schatten noch. Erkunde in Ruhe!' : '💡 ' + WELTEN[w].tipp}</p>` : `<p class="tipp leise">💡 ${WELTEN[w].tipp}</p>`}
+      <p class="ziel">Sammle <b>${p.splitter} Lichtsplitter ◆</b> und finde die <b>Ausgangstür </b>.</p>
+      ${neueWelt || i === 0 ? `<p class="tipp">${i === 0 ? 'Tipp: Am Anfang schläft der Schatten noch. Erkunde in Ruhe!' : ' ' + WELTEN[w].tipp}</p>` : `<p class="tipp leise"> ${WELTEN[w].tipp}</p>`}
       <div class="sterneZeile">${sterneHtml(st, true)}</div>
       <div class="sterneInfo"><span>★ Entkommen</span><span>★ Notiz gefunden</span><span>★ Nie erwischt</span></div>
       ${save.zeit[i] ? `<p class="leise">Bestzeit: ${zeitText(save.zeit[i])}</p>` : ''}
@@ -1785,18 +1786,18 @@ const UI = (() => {
 
   // ---------- Werkstatt ----------
   function werkstatt() {
-    let h = `<h2>Werkstatt</h2><div class="glimmer">✨ ${save.glimmer} Glimmer</div><p class="leise">Glimmer bekommst du für Splitter, Notizen, Sterne und jedes geschaffte Level.</p><div class="liste">`;
+    let h = `<h2>Werkstatt</h2><div class="glimmer"> ${save.glimmer} Glimmer</div><p class="leise">Glimmer bekommst du für Splitter, Notizen, Sterne und jedes geschaffte Level.</p><div class="liste">`;
     for (const u of UPGRADES) {
       const st = upg(u.id), max = u.preise.length, preis = u.preise[st];
       h += `<div class="zeile"><div class="zIcon">${u.icon}</div><div class="zText"><b>${u.name}</b><small>${u.text}</small>
         <span class="pips">${u.preise.map((_, k) => `<i class="${k < st ? 'an' : ''}"></i>`).join('')}</span></div>
-        ${st >= max ? '<span class="max">Fertig ✓</span>' : `<button class="btn klein${save.glimmer >= preis ? '' : ' aus'}" data-a="kaufen" data-v="${u.id}">✨ ${preis}</button>`}</div>`;
+        ${st >= max ? '<span class="max">Fertig ✓</span>' : `<button class="btn klein${save.glimmer >= preis ? '' : ' aus'}" data-a="kaufen" data-v="${u.id}"> ${preis}</button>`}</div>`;
     }
     h += '</div><h3>Lampenfarbe</h3><div class="farben">';
     for (const f of FARBEN) {
       const hat = save.farben.includes(f.id), aktiv = save.farbe === f.id;
       h += `<button class="farbe${aktiv ? ' aktiv' : ''}" data-a="farbe" data-v="${f.id}" style="--f:#${f.c.toString(16).padStart(6, '0')}">
-        <i></i><span>${f.name}</span><small>${aktiv ? 'aktiv' : hat ? 'wählen' : '✨ ' + f.preis}</small></button>`;
+        <i></i><span>${f.name}</span><small>${aktiv ? 'aktiv' : hat ? 'wählen' : ' ' + f.preis}</small></button>`;
     }
     h += `</div><button class="btn" data-a="titel">← Zurück</button>`;
     zeige('werkstatt', h);
@@ -1804,7 +1805,7 @@ const UI = (() => {
   function kaufen(id) {
     const u = UPGRADES.find(x => x.id === id), st = upg(id), preis = u.preise[st];
     if (preis === undefined) return;
-    if (save.glimmer < preis) { toast(`Dir fehlen noch ${preis - save.glimmer} Glimmer ✨`); return; }
+    if (save.glimmer < preis) { toast(`Dir fehlen noch ${preis - save.glimmer} Glimmer `); return; }
     save.glimmer -= preis; save.upg[id] = st + 1; speichern(); Ton.kauf();
     toast(`${u.icon} ${u.name} verbessert!`);
     werkstatt();
@@ -1812,7 +1813,7 @@ const UI = (() => {
   function farbe(id) {
     const f = FARBEN.find(x => x.id === id);
     if (!save.farben.includes(id)) {
-      if (save.glimmer < f.preis) { toast(`Dir fehlen noch ${f.preis - save.glimmer} Glimmer ✨`); return; }
+      if (save.glimmer < f.preis) { toast(`Dir fehlen noch ${f.preis - save.glimmer} Glimmer `); return; }
       save.glimmer -= f.preis; save.farben.push(id); Ton.kauf();
     }
     save.farbe = id; speichern();
@@ -1824,17 +1825,17 @@ const UI = (() => {
     let h = `<h2>Abzeichen</h2><div class="abzGrid">`;
     for (const a of ABZEICHEN) {
       const hat = save.abz.includes(a.id);
-      h += `<div class="abz${hat ? ' hat' : ''}"><div class="aIcon">${hat ? a.icon : '🔒'}</div><b>${a.name}</b><small>${a.text}</small></div>`;
+      h += `<div class="abz${hat ? ' hat' : ''}"><div class="aIcon">${hat ? a.icon : ''}</div><b>${a.name}</b><small>${a.text}</small></div>`;
     }
     h += `</div><h3>Idas Notizen (${save.notizen.length}/20)</h3><div class="notizGrid">`;
     for (let i = 0; i < 20; i++) {
-      h += save.notizen.includes(i) ? `<button class="nz" data-a="lies" data-v="${i}">📜 ${i + 1}</button>` : `<button class="nz zu" disabled>?</button>`;
+      h += save.notizen.includes(i) ? `<button class="nz" data-a="lies" data-v="${i}"> ${i + 1}</button>` : `<button class="nz zu" disabled>?</button>`;
     }
     h += `</div><p class="leise">In jedem Level liegt eine Notiz versteckt.</p><button class="btn" data-a="titel">← Zurück</button>`;
     zeige('abz', h);
   }
   function notiz(i, neu, ausMenue) {
-    zeige('notiz', `<div class="papier"><div class="pKopf">Notiz ${i + 1} von 20${neu ? ' · <b>+15 ✨</b>' : ''}</div><p>${NOTIZEN[i]}</p></div>
+    zeige('notiz', `<div class="papier"><div class="pKopf">Notiz ${i + 1} von 20${neu ? ' · <b>+15 </b>' : ''}</div><p>${NOTIZEN[i]}</p></div>
       <button class="btn haupt" data-a="${ausMenue ? 'abz' : 'notizZu'}">Weiter</button>`, 'notizPanel');
   }
 
@@ -1850,10 +1851,10 @@ const UI = (() => {
       x: 'Sammle alle <b>Lichtsplitter ◆</b>. Dann leuchtet die <b>Ausgangstür</b> grün und geht auf. Lauf hinein!<br>Kreidekreuze am Boden zeigen dir, wo du schon warst.' },
     { t: 'Der Schatten', bild: `<svg viewBox="0 0 200 120"><g class="anSchwank"><ellipse cx="60" cy="72" rx="16" ry="36" class="sSchatten"/><circle cx="60" cy="30" r="12" class="sSchatten"/>
         <circle cx="55" cy="30" r="2.5" class="sAuge"/><circle cx="65" cy="30" r="2.5" class="sAuge"/></g>
-        <circle cx="150" cy="65" r="14" class="sWelle anWelle"/><circle cx="150" cy="65" r="14" class="sWelle anWelle2"/><text x="150" y="70" class="sText">👟</text></svg>`,
-      x: 'Er <b>hört</b> dich, wenn du rennst oder durch Wasser läufst. Er <b>sieht</b> dich doppelt so weit, wenn deine Lampe an ist.<br>Lampe aus (<b>🔦 / Leertaste</b>) und hinter einer Ecke warten = versteckt!' },
-    { t: 'Mut & Sterne', bild: `<svg viewBox="0 0 200 120"><text x="50" y="70" class="sGross anPuls">💛</text><text x="100" y="70" class="sGross">⭐</text><text x="150" y="70" class="sGross anPuls">✨</text></svg>`,
-      x: 'Erwischt? Dann wachst du am Start auf und verlierst ein <b>Herz</b>. Deine Splitter behältst du.<br>Sterne gibt es fürs Entkommen, für die versteckte Notiz und fürs Nie-erwischt-werden. Mit <b>Glimmer ✨</b> kaufst du Upgrades.' },
+        <circle cx="150" cy="65" r="14" class="sWelle anWelle"/><circle cx="150" cy="65" r="14" class="sWelle anWelle2"/><text x="150" y="70" class="sText"></text></svg>`,
+      x: 'Er <b>hört</b> dich, wenn du rennst oder durch Wasser läufst. Er <b>sieht</b> dich doppelt so weit, wenn deine Lampe an ist.<br>Lampe aus (<b> / Leertaste</b>) und hinter einer Ecke warten = versteckt!' },
+    { t: 'Mut & Sterne', bild: `<svg viewBox="0 0 200 120"><text x="50" y="70" class="sGross anPuls"></text><text x="100" y="70" class="sGross"></text><text x="150" y="70" class="sGross anPuls"></text></svg>`,
+      x: 'Erwischt? Dann wachst du am Start auf und verlierst ein <b>Herz</b>. Deine Splitter behältst du.<br>Sterne gibt es fürs Entkommen, für die versteckte Notiz und fürs Nie-erwischt-werden. Mit <b>Glimmer </b> kaufst du Upgrades.' },
   ];
   function anleitung(seite, ausPause) {
     if (ausPause !== undefined) anlAusPause = ausPause;
@@ -1873,11 +1874,11 @@ const UI = (() => {
       <h3>Grafik</h3><div class="reihe">${[0, 1, 2].map(n => `<button class="btn${save.grafik === n ? ' gewaehlt' : ''}" data-a="grafik" data-v="${n}">${Gfx.qName(n)}</button>`).join('')}</div>
       <p class="leise">Wenn es ruckelt, wird die Grafik automatisch gesenkt.</p>
       <h3>Umschau-Tempo</h3><div class="reihe">${['Langsam', 'Normal', 'Schnell'].map((t, n) => `<button class="btn${save.blick === n ? ' gewaehlt' : ''}" data-a="blick" data-v="${n}">${t}</button>`).join('')}</div>
-      <h3>Ton</h3><button class="btn" data-a="tonOpt">${save.ton ? '🔊 Ton ist an' : '🔇 Ton ist aus'}</button>
+      <h3>Ton</h3><button class="btn" data-a="tonOpt">${save.ton ? ' Ton ist an' : ' Ton ist aus'}</button>
       <h3>Spielstand</h3>
       ${frage ? `<p class="warn">Wirklich alles löschen? Sterne, Glimmer und Upgrades sind dann weg.</p>
         <div class="reihe"><button class="btn rot" data-a="loeschenJa">Ja, löschen</button><button class="btn" data-a="optionen">Nein</button></div>`
-        : `<button class="btn" data-a="loeschen">🗑️ Spielstand löschen</button>`}
+        : `<button class="btn" data-a="loeschen"> Spielstand löschen</button>`}
       <button class="btn" data-a="titel">← Zurück</button>`);
   }
 
@@ -1887,11 +1888,11 @@ const UI = (() => {
     Game.pausieren();
     zeige('pause', `<h2>Pause</h2>
       <p class="leise">${Game.G.endlos >= 0 ? 'Endlosflur · Ebene ' + (Game.G.endlos + 1) : LEVELNAMEN[Game.G.i]} · ◆ ${Game.G.gesammelt}/${Game.items.splitter.length}</p>
-      <button class="btn haupt" data-a="pWeiter">▶ Weiter</button>
+      <button class="btn haupt" data-a="pWeiter"> Weiter</button>
       <button class="btn" data-a="pNeu">↻ Neu starten</button>
-      <button class="btn" data-a="pAnl">❓ Anleitung</button>
-      <button class="btn" data-a="tonPause">${save.ton ? '🔊 Ton an' : '🔇 Ton aus'}</button>
-      <button class="btn" data-a="pMenu">🏠 Zum Menü</button>`);
+      <button class="btn" data-a="pAnl"> Anleitung</button>
+      <button class="btn" data-a="tonPause">${save.ton ? ' Ton an' : ' Ton aus'}</button>
+      <button class="btn" data-a="pMenu"> Zum Menü</button>`);
   }
   function weiter() { schliesse(); Game.fortsetzen(); }
 
@@ -1906,32 +1907,32 @@ const UI = (() => {
     const nb = e.abz && e.abz.length ? `<div class="neuAbz">${e.abz.map(id => { const a = ABZEICHEN.find(x => x.id === id); return `<span>${a.icon} ${a.name}</span>`; }).join('')}</div>` : '';
     if (e.gewonnen && e.endlos !== undefined) {
       zeige('ende', `<h2>Ebene ${e.endlos + 1} geschafft!</h2><p>Es geht immer tiefer …</p>
-        <p class="glimmer">+${e.glimmer} ✨</p><p class="leise">Rekord: ${save.endlos} Ebenen · 💛 ${e.mut}</p>${nb}
-        <button class="btn haupt" data-a="tiefer" data-v="${e.endlos + 1}">⬇ Tiefer hinein</button>
-        <button class="btn" data-a="menu">🏠 Menü</button>`);
+        <p class="glimmer">+${e.glimmer} </p><p class="leise">Rekord: ${save.endlos} Ebenen ·  ${e.mut}</p>${nb}
+        <button class="btn haupt" data-a="tiefer" data-v="${e.endlos + 1}"> Tiefer hinein</button>
+        <button class="btn" data-a="menu"> Menü</button>`);
       endlosMut = e.mut + ((e.endlos + 1) % 3 === 0 ? 1 : 0);
       if (endlosMut > maxMut() + 2) endlosMut = maxMut() + 2;
       return;
     }
     if (e.gewonnen) {
       const letztes = e.i === LEVEL_ANZ - 1;
-      zeige('ende', `<h2>${letztes ? 'Du bist draußen! 🌅' : 'Entkommen!'}</h2>
+      zeige('ende', `<h2>${letztes ? 'Du bist draußen! ' : 'Entkommen!'}</h2>
         ${letztes ? '<p>Du hast die Flimmerflure verlassen. Ida wäre stolz! Im <b>Endlosflur</b> kannst du weiter erkunden.</p>' : ''}
         <div class="sterneZeile gross">${sterneHtml(e.sterne, true)}</div>
         <div class="sterneInfo"><span class="${e.sterne[0] ? 'ok' : ''}">★ Entkommen</span><span class="${e.sterne[1] ? 'ok' : ''}">★ Notiz</span><span class="${e.sterne[2] ? 'ok' : ''}">★ Nie erwischt</span></div>
         <p>Zeit: <b>${zeitText(e.zeit)}</b>${e.rekord ? ' · <span class="neu">Neue Bestzeit!</span>' : ''}</p>
-        <p class="glimmer">+${e.glimmer} ✨</p>${nb}
-        ${!letztes ? `<button class="btn haupt" data-a="level" data-v="${e.i + 1}">Nächstes Level →</button>` : `<button class="btn haupt" data-a="endlos">♾️ Endlosflur</button>`}
+        <p class="glimmer">+${e.glimmer} </p>${nb}
+        ${!letztes ? `<button class="btn haupt" data-a="level" data-v="${e.i + 1}">Nächstes Level →</button>` : `<button class="btn haupt" data-a="endlos"> Endlosflur</button>`}
         <button class="btn" data-a="los" data-v="${e.i}">↻ Nochmal</button>
-        <button class="btn" data-a="menu">🏠 Menü</button>`);
+        <button class="btn" data-a="menu"> Menü</button>`);
       return;
     }
     zeige('ende', `<h2>Gefangen in den Fluren</h2>
       <p>Dein Mut ist aufgebraucht. ${e.endlos >= 0 ? `Du hast <b>${e.endlos} Ebenen</b> geschafft.` : `Du hattest ${e.gesammelt} von ${e.von} Splittern.`}</p>
-      <p class="tipp">💡 ${TIPPS[e.grund] || TIPPS.nah}</p>
-      ${e.glimmer ? `<p class="glimmer">+${e.glimmer} ✨ behalten</p>` : ''}${nb}
+      <p class="tipp"> ${TIPPS[e.grund] || TIPPS.nah}</p>
+      ${e.glimmer ? `<p class="glimmer">+${e.glimmer}  behalten</p>` : ''}${nb}
       ${e.endlos >= 0 ? `<button class="btn haupt" data-a="endlos">↻ Neuer Versuch</button>` : `<button class="btn haupt" data-a="los" data-v="${e.i}">↻ Nochmal versuchen</button>`}
-      <button class="btn" data-a="menu">🏠 Menü</button>`);
+      <button class="btn" data-a="menu"> Menü</button>`);
   }
   let endlosMut = 0;
 
@@ -2003,7 +2004,7 @@ const UI = (() => {
   }
   function hudUpdate(S, G, ziel) {
     setz('spl', G.gesammelt + '/' + Game.items.splitter.length, v => { el.spl.textContent = v; });
-    setz('mut', S.mut, v => { el.mut.textContent = '♥'.repeat(Math.max(0, v)) + '♡'.repeat(Math.max(0, maxMut() - v)); });
+    setz('mut', S.mut, v => { el.mut.textContent = ''.repeat(Math.max(0, v)) + '♡'.repeat(Math.max(0, maxMut() - v)); });
     setz('zeit', Math.floor(G.zeit), v => { el.zeit.textContent = zeitText(v); });
     setz('akku', Math.round(S.akku), v => { el.akku.style.width = v + '%'; el.akku.classList.toggle('niedrig', v < 20); });
     setz('puste', Math.round(S.puste / pusteMax() * 100), v => { el.puste.style.width = v + '%'; el.puste.classList.toggle('niedrig', S.erschoepft); });
@@ -2030,7 +2031,7 @@ const UI = (() => {
   }
   function erwischt(an, mut) {
     el.erw.classList.toggle('zeig', an);
-    if (an) el.erw.innerHTML = `<div><b>Erwischt!</b><span>Du wachst am Anfang wieder auf.</span><span class="herzen">${'♥'.repeat(mut)} übrig</span></div>`;
+    if (an) el.erw.innerHTML = `<div><b>Erwischt!</b><span>Du wachst am Anfang wieder auf.</span><span class="herzen">${''.repeat(mut)} übrig</span></div>`;
   }
   let toastT = 0;
   function toast(text) {

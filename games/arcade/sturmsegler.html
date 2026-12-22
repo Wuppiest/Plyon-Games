@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
+<script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#8ec8ff">
@@ -173,7 +174,7 @@ h3{font-size:18px;font-weight:900;margin:18px 0 8px}
   <div id="hudMid"><div id="hearts"></div><div id="prog"><div id="progFill"></div></div><div id="progLbl"></div></div>
   <div class="pill"><i class="cr"></i><span id="crN">0</span></div>
  </div>
- <button id="bTurbo" aria-label="Turbo"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="rb"/><circle id="turboRing" cx="50" cy="50" r="44" class="rg"/></svg>⚡<small>Turbo</small></button>
+ <button id="bTurbo" aria-label="Turbo"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="rb"/><circle id="turboRing" cx="50" cy="50" r="44" class="rg"/></svg><small>Turbo</small></button>
 </div>
 <div id="ui"></div>
 <div id="dlg"></div>
@@ -207,11 +208,11 @@ const NEWHZ=['Neu: Kreischmöwen fliegen quer über den Himmel. Ein gelbes „!�
 const HZN={wolke:'eine Gewitterwolke',fels:'ein Schwebefelsen',vogel:'eine Kreischmöwe',blitz:'ein Blitz',komet:'eine Sternschnuppe'};
 const TIPS={wolke:'Gewitterwolken siehst du schon früh. Such dir rechtzeitig die Lücke – Kristalle zeigen oft den sicheren Weg.',fels:'Bei Felsen gibt es immer eine Lücke. Achte auf die Kristalle darin!',vogel:'Ein gelbes „!“ am Rand zeigt, auf welcher Höhe gleich eine Möwe kommt. Flieg höher oder tiefer.',blitz:'Gelbe Streifen warnen vor einem Blitz. Flieg schnell zur Seite!',komet:'Ein gelber Pfeil oben zeigt, wo eine Sternschnuppe fällt.'};
 const UPS=[
- {id:'motor',n:'Motor',ic:'⚙️',max:5,base:30,d:l=>'Tempo '+(100+l*17)+' %'},
- {id:'huelle',n:'Hülle',ic:'❤️',max:3,base:70,d:l=>(3+l)+' Herzen'},
- {id:'schild',n:'Blasenschild',ic:'🛡️',max:5,base:50,d:l=>l?'Fängt 1 Treffer ab, lädt in '+SHT[l]+' s':'Noch nicht gebaut'},
- {id:'magnet',n:'Kristall-Magnet',ic:'🧲',max:5,base:25,d:l=>l?'Reichweite '+(28+l*22):'Noch nicht gebaut'},
- {id:'turbo',n:'Turbo',ic:'⚡',max:5,base:40,d:l=>(0.8+l*.12).toFixed(1).replace('.',',')+' s schnell, lädt in '+(9-l)+' s'}
+ {id:'motor',n:'Motor',ic:'',max:5,base:30,d:l=>'Tempo '+(100+l*17)+' %'},
+ {id:'huelle',n:'Hülle',ic:'',max:3,base:70,d:l=>(3+l)+' Herzen'},
+ {id:'schild',n:'Blasenschild',ic:'',max:5,base:50,d:l=>l?'Fängt 1 Treffer ab, lädt in '+SHT[l]+' s':'Noch nicht gebaut'},
+ {id:'magnet',n:'Kristall-Magnet',ic:'',max:5,base:25,d:l=>l?'Reichweite '+(28+l*22):'Noch nicht gebaut'},
+ {id:'turbo',n:'Turbo',ic:'',max:5,base:40,d:l=>(0.8+l*.12).toFixed(1).replace('.',',')+' s schnell, lädt in '+(9-l)+' s'}
 ];
 const COSTM=[1,2,4,7,11];
 const SHT=[0,22,18,15,12,9];
@@ -230,26 +231,26 @@ const COLORS=[
  {id:'nacht',n:'Nachtblau',c:'#353a6c',cost:150},{id:'regen',n:'Regenbogen',c:'rainbow',cost:-1}
 ];
 const BADGES=[
- {id:'erst',n:'Abgehoben',d:'Schaffe dein erstes Level.',ic:'🎈'},
- {id:'kr500',n:'Kristallsammler',d:'Sammle insgesamt 500 Kristalle.',ic:'💎'},
- {id:'kr5000',n:'Kristallkönig',d:'Sammle insgesamt 5000 Kristalle.',ic:'👑'},
- {id:'clean',n:'Unberührt',d:'Schaffe ein Level ohne Treffer.',ic:'✨'},
- {id:'knapp',n:'Puh, knapp!',d:'Schaffe ein Level mit nur 1 Herz.',ic:'😅'},
- {id:'boss1',n:'Sturmbezwinger',d:'Vertreibe den ersten Sturm.',ic:'🌤️'},
- {id:'w2',n:'Nebelläufer',d:'Schaffe Welt 2.',ic:'🌫️'},
- {id:'w3',n:'Blitzableiter',d:'Schaffe Welt 3.',ic:'⚡'},
- {id:'w4',n:'Windreiter',d:'Schaffe Welt 4.',ic:'🌬️'},
- {id:'w5',n:'Sternenfahrer',d:'Schaffe Welt 5.',ic:'🌠'},
- {id:'turbo50',n:'Vollgas',d:'Zünde 50-mal den Turbo.',ic:'🚀'},
- {id:'up1',n:'Bastler',d:'Kaufe dein erstes Upgrade.',ic:'🔧'},
- {id:'upmax',n:'Meisterbauer',d:'Baue alle Upgrades voll aus.',ic:'🏗️'},
- {id:'ships',n:'Flottenchef',d:'Besitze alle 6 Luftschiffe.',ic:'🛩️'},
- {id:'colors',n:'Farbenfroh',d:'Besitze 6 Farben.',ic:'🎨'},
- {id:'end2k',n:'Ausdauer',d:'Fliege im Endlos-Flug 2000 m.',ic:'🏁'},
- {id:'end6k',n:'Endlos-Legende',d:'Fliege im Endlos-Flug 6000 m.',ic:'🏆'},
- {id:'st60',n:'Sternensammler',d:'Sammle 60 Sterne.',ic:'⭐'},
- {id:'st120',n:'Alles Gold',d:'Sammle alle 120 Sterne.',ic:'🌟'},
- {id:'perf10',n:'Perfektionist',d:'Hole in 10 Leveln 3 Sterne.',ic:'💯'}
+ {id:'erst',n:'Abgehoben',d:'Schaffe dein erstes Level.',ic:''},
+ {id:'kr500',n:'Kristallsammler',d:'Sammle insgesamt 500 Kristalle.',ic:''},
+ {id:'kr5000',n:'Kristallkönig',d:'Sammle insgesamt 5000 Kristalle.',ic:''},
+ {id:'clean',n:'Unberührt',d:'Schaffe ein Level ohne Treffer.',ic:''},
+ {id:'knapp',n:'Puh, knapp!',d:'Schaffe ein Level mit nur 1 Herz.',ic:''},
+ {id:'boss1',n:'Sturmbezwinger',d:'Vertreibe den ersten Sturm.',ic:''},
+ {id:'w2',n:'Nebelläufer',d:'Schaffe Welt 2.',ic:''},
+ {id:'w3',n:'Blitzableiter',d:'Schaffe Welt 3.',ic:''},
+ {id:'w4',n:'Windreiter',d:'Schaffe Welt 4.',ic:''},
+ {id:'w5',n:'Sternenfahrer',d:'Schaffe Welt 5.',ic:''},
+ {id:'turbo50',n:'Vollgas',d:'Zünde 50-mal den Turbo.',ic:''},
+ {id:'up1',n:'Bastler',d:'Kaufe dein erstes Upgrade.',ic:''},
+ {id:'upmax',n:'Meisterbauer',d:'Baue alle Upgrades voll aus.',ic:''},
+ {id:'ships',n:'Flottenchef',d:'Besitze alle 6 Luftschiffe.',ic:''},
+ {id:'colors',n:'Farbenfroh',d:'Besitze 6 Farben.',ic:''},
+ {id:'end2k',n:'Ausdauer',d:'Fliege im Endlos-Flug 2000 m.',ic:''},
+ {id:'end6k',n:'Endlos-Legende',d:'Fliege im Endlos-Flug 6000 m.',ic:''},
+ {id:'st60',n:'Sternensammler',d:'Sammle 60 Sterne.',ic:''},
+ {id:'st120',n:'Alles Gold',d:'Sammle alle 120 Sterne.',ic:''},
+ {id:'perf10',n:'Perfektionist',d:'Hole in 10 Leveln 3 Sterne.',ic:''}
 ];
 
 // ===== Spielstand (localStorage, Schlüssel "save") =====
@@ -859,7 +860,7 @@ function overlay(){
  ctx.setTransform(V.dpr,0,0,V.dpr,0,0);ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';
  for(const o of G.objs){let p;
   if(o.k==='vogel'&&o.warn>0){p=proj((o.side<0?-1:1)*(FW/2-14),12,o.y-V.line);if(p)warnIcon(p.x,p.y,'!',.55+.45*Math.sin(o.warn*22));}
-  else if(o.k==='blitz'&&o.warn>0){p=proj(o.x-FW/2,40,-140);if(p)warnIcon(p.x,p.y,'⚡',1);}
+  else if(o.k==='blitz'&&o.warn>0){p=proj(o.x-FW/2,40,-140);if(p)warnIcon(p.x,p.y,'',1);}
   else if(o.k==='komet'&&o.warn>0){p=proj(o.x-FW/2,30,-300);if(p)warnIcon(p.x,p.y,'▼',.55+.45*Math.sin(o.warn*22));}
   else if(o.k==='tor'){p=proj(0,135,o.y-V.line);if(p)label(p.x,p.y,'ZIEL',26);}
  }
@@ -907,42 +908,42 @@ function hudTick(){
 const ui=$('ui');let scr='',scrArg=null,backTo='title',backArg=null;
 const crI='<i class="cr"></i>';
 const starsTxt=n=>[0,1,2].map(i=>'<i class="'+(i<n?'on':'')+'">★</i>').join('');
-const sndBtns=()=>'<button class="ibtn'+(S.sound?'':' off')+'" data-a="snd" aria-label="Ton an/aus">'+(S.sound?'🔊':'🔇')+'</button><button class="ibtn'+(S.music?'':' off')+'" data-a="mus" aria-label="Musik an/aus">🎵</button>';
+const sndBtns=()=>'<button class="ibtn'+(S.sound?'':' off')+'" data-a="snd" aria-label="Ton an/aus">'+(S.sound?'':'')+'</button><button class="ibtn'+(S.music?'':' off')+'" data-a="mus" aria-label="Musik an/aus"></button>';
 const hdr=(t,cr)=>'<div class="hdr"><button class="ibtn" data-a="back" aria-label="Zurück">‹</button><h2>'+t+'</h2>'+(cr?'<div class="pill">'+crI+' '+S.cr+'</div>':'')+'</div>';
 function critList(boss,r){
  const L=boss?['Sturm vertreiben','Höchstens 2 Treffer','Ganz ohne Treffer']:['Ziel erreichen','Mindestens 60 % der Kristalle','Ganz ohne Treffer'];
  let ok=[false,false,false];
  if(r){ok[0]=r.won;ok[1]=r.won&&(boss?r.hits<=2:r.crTot?r.cr/r.crTot>=.6:true);ok[2]=r.won&&r.hits===0;}
- return'<div class="crit">'+L.map((t,i)=>'<div>'+(r?(ok[i]?'✅ ':'⬜ '):'⭐ ')+t+(r&&i===1&&!boss?' ('+(r.crTot?Math.round(r.cr/r.crTot*100):100)+' %)':'')+'</div>').join('')+'</div>';
+ return'<div class="crit">'+L.map((t,i)=>'<div>'+(r?(ok[i]?' ':' '):' ')+t+(r&&i===1&&!boss?' ('+(r.crTot?Math.round(r.cr/r.crTot*100):100)+' %)':'')+'</div>').join('')+'</div>';
 }
 const SCR={
  title(){
   const n=nextLevel(),prog=Object.keys(S.lv).length>0;
   return '<div class="topbar"><div class="pill">'+crI+' '+S.cr+'</div><div class="sp"></div>'+sndBtns()+'</div>'+
   '<div class="title"><div class="logo">Sturm<span>segler</span></div><div class="tag">Bau dein Luftschiff. Erobere den Himmel!</div><div class="menu">'+
-  (prog&&n?'<button class="btn big good" data-a="cont">▶ Weiterspielen<small>'+(n.l===7?'Sturm: '+BOSSN[n.w]:WORLDS[n.w].n+' · Level '+(n.l+1))+'</small></button>':'')+
-  '<button class="btn big'+(prog&&n?' b2':' good')+'" data-a="map">'+(prog?'🗺️ Spielen':'▶ Spielen')+'</button>'+
-  '<div class="g2"><button class="btn b3" data-a="werft">🔧 Werft</button><button class="btn b3" data-a="hangar">🎈 Hangar</button><button class="btn b3" data-a="badges">🏅 Abzeichen</button><button class="btn b3" data-a="help">❓ So geht\'s</button></div></div>'+
-  '<div class="foot">⭐ '+totalStars()+'/120 · 🏅 '+S.badges.length+'/20'+(prog?'<button class="link" data-a="reset">Neu anfangen</button>':'')+'</div></div>';
+  (prog&&n?'<button class="btn big good" data-a="cont"> Weiterspielen<small>'+(n.l===7?'Sturm: '+BOSSN[n.w]:WORLDS[n.w].n+' · Level '+(n.l+1))+'</small></button>':'')+
+  '<button class="btn big'+(prog&&n?' b2':' good')+'" data-a="map">'+(prog?' Spielen':' Spielen')+'</button>'+
+  '<div class="g2"><button class="btn b3" data-a="werft"> Werft</button><button class="btn b3" data-a="hangar"> Hangar</button><button class="btn b3" data-a="badges"> Abzeichen</button><button class="btn b3" data-a="help"> So geht\'s</button></div></div>'+
+  '<div class="foot"> '+totalStars()+'/120 ·  '+S.badges.length+'/20'+(prog?'<button class="link" data-a="reset">Neu anfangen</button>':'')+'</div></div>';
  },
  map(){
   const ts=totalStars();let h='<div class="panel wide">'+hdr('Weltkarte')+'';
   WORLDS.forEach((W,w)=>{const un=worldOpen(w);
-   h+='<div class="world'+(un?'':' locked')+'" style="--wa:'+W.ac+'"><div class="wh"><b>'+(w+1)+'. '+W.n+'</b><span>'+worldStars(w)+'/24 ⭐</span></div>';
-   if(!un){h+='<div class="wd">🔒 Besiege den Sturm in Welt '+w+' und sammle '+STARREQ[w]+' ⭐ (du hast '+ts+').</div></div>';return;}
+   h+='<div class="world'+(un?'':' locked')+'" style="--wa:'+W.ac+'"><div class="wh"><b>'+(w+1)+'. '+W.n+'</b><span>'+worldStars(w)+'/24 </span></div>';
+   if(!un){h+='<div class="wd"> Besiege den Sturm in Welt '+w+' und sammle '+STARREQ[w]+'  (du hast '+ts+').</div></div>';return;}
    h+='<div class="wd">'+W.desc+'</div><div class="lvls">';
    for(let l=0;l<8;l++){const o=levelOpen(w,l),s=S.lv[w+'-'+l]|0;
-    h+='<button class="lvb'+(l===7?' boss':'')+'" data-a="lv" data-w="'+w+'" data-l="'+l+'"'+(o?'':' disabled')+' aria-label="Level '+(l+1)+'">'+(o?(l===7?'🌩️':(l+1)):'🔒')+'<span class="st">'+starsTxt(s)+'</span></button>';}
+    h+='<button class="lvb'+(l===7?' boss':'')+'" data-a="lv" data-w="'+w+'" data-l="'+l+'"'+(o?'':' disabled')+' aria-label="Level '+(l+1)+'">'+(o?(l===7?'':(l+1)):'')+'<span class="st">'+starsTxt(s)+'</span></button>';}
    h+='</div></div>';});
   const eo=!!S.lv['0-7'];
-  h+='<div class="world'+(eo?'':' locked')+'" style="--wa:#ff9f1c"><div class="wh"><b>♾️ Endlos-Flug</b><span>Rekord '+S.endless+' m</span></div><div class="wd">'+(eo?'Wie weit kommst du? Alle Welten wechseln sich ab – und es wird immer schneller.':'🔒 Besiege zuerst den Sturm in Welt 1.')+'</div>'+(eo?'<button class="btn" data-a="endless" style="width:100%">Endlos-Flug starten</button>':'')+'</div>';
+  h+='<div class="world'+(eo?'':' locked')+'" style="--wa:#ff9f1c"><div class="wh"><b> Endlos-Flug</b><span>Rekord '+S.endless+' m</span></div><div class="wd">'+(eo?'Wie weit kommst du? Alle Welten wechseln sich ab – und es wird immer schneller.':' Besiege zuerst den Sturm in Welt 1.')+'</div>'+(eo?'<button class="btn" data-a="endless" style="width:100%">Endlos-Flug starten</button>':'')+'</div>';
   return h+'</div>';
  },
  level(a){
   const {w,l}=a,boss=l===7,st=S.lv[w+'-'+l]|0;
   return '<div class="panel narrow">'+hdr(boss?'Sturm: '+BOSSN[w]:'Level '+(w+1)+'-'+(l+1))+
   '<div class="sub">'+WORLDS[w].n+(boss?' · Endgegner':'')+'</div><div class="stars sm">'+starsTxt(st)+'</div>'+critList(boss,null)+
-  (boss?'<div class="newhz">🌩️ Der Sturm pustet Wolken und mehr auf dich. Sammle die leuchtenden <b>Sonnenfunken</b>, bis der Himmel wieder klar ist!</div>':l===0?'<div class="newhz">'+NEWHZ[w]+'</div>':'')+
+  (boss?'<div class="newhz"> Der Sturm pustet Wolken und mehr auf dich. Sammle die leuchtenden <b>Sonnenfunken</b>, bis der Himmel wieder klar ist!</div>':l===0?'<div class="newhz">'+NEWHZ[w]+'</div>':'')+
   '<div class="btns"><button class="btn big good" data-a="go" data-w="'+w+'" data-l="'+l+'">Los geht\'s!</button></div></div>';
  },
  werft(){
@@ -956,10 +957,10 @@ const SCR={
   let h='<div class="panel wide">'+hdr('Hangar',true)+'<div class="ships">';
   for(const s of SHIPS){const own=S.ships.includes(s.id),sel=S.ship===s.id;
    h+='<div class="ship'+(sel?' sel':'')+'"><canvas width="192" height="192" data-ship="'+s.id+'"></canvas><b>'+s.n+'</b><div class="d">'+s.d+'</div><div class="chips">'+s.tags.map(t=>'<span class="chip">'+t+'</span>').join('')+'</div>'+
-   (sel?'<div class="selb">✔ Im Einsatz</div>':own?'<button class="btn b2" data-a="ship" data-id="'+s.id+'">Wählen</button>':'<button class="btn'+(S.cr>=s.cost?' good':'')+'" data-a="ship" data-id="'+s.id+'"'+(S.cr>=s.cost?'':' disabled')+'>'+s.cost+' '+crI+'</button>')+'</div>';}
+   (sel?'<div class="selb"> Im Einsatz</div>':own?'<button class="btn b2" data-a="ship" data-id="'+s.id+'">Wählen</button>':'<button class="btn'+(S.cr>=s.cost?' good':'')+'" data-a="ship" data-id="'+s.id+'"'+(S.cr>=s.cost?'':' disabled')+'>'+s.cost+' '+crI+'</button>')+'</div>';}
   h+='</div><h3>Farbe</h3><div class="colors">';
   for(const c of COLORS){const own=S.colors.includes(c.id),bg=c.c==='rainbow'?'conic-gradient(#ff5a5f,#ffd23f,#3ddc97,#4d96ff,#9b5de5,#ff5a5f)':c.c;
-   h+='<button class="sw'+(S.color===c.id?' sel':'')+'" data-a="col" data-id="'+c.id+'" style="background:'+bg+'" aria-label="'+c.n+'">'+(own?'':c.cost<0?'🏅15':c.cost)+'</button>';}
+   h+='<button class="sw'+(S.color===c.id?' sel':'')+'" data-a="col" data-id="'+c.id+'" style="background:'+bg+'" aria-label="'+c.n+'">'+(own?'':c.cost<0?'15':c.cost)+'</button>';}
   return h+'</div><p class="sub" style="margin-top:10px">Regenbogen gibt es ab 15 Abzeichen.</p></div>';
  },
  badges(){
@@ -972,30 +973,30 @@ const SCR={
   const cloud='<g><circle cx="0" cy="0" r="14" fill="#5a5c7c"/><circle cx="-12" cy="4" r="10" fill="#5a5c7c"/><circle cx="12" cy="4" r="10" fill="#5a5c7c"/><circle cx="-5" cy="-1" r="3" fill="#fff"/><circle cx="5" cy="-1" r="3" fill="#fff"/></g>';
   const card=(svg,t,p)=>'<div class="hc"><svg viewBox="0 0 110 90">'+svg+'</svg><div><b>'+t+'</b><p>'+p+'</p></div></div>';
   return '<div class="panel">'+hdr('So geht\'s')+'<div class="help">'+
-  card('<g class="an-lr">'+bal+'<text x="55" y="86" font-size="20" text-anchor="middle">👆</text></g>','Ziehen zum Fliegen','Leg den Finger irgendwo hin und zieh. Dein Luftschiff folgt deiner Bewegung – in alle Richtungen.')+
+  card('<g class="an-lr">'+bal+'<text x="55" y="86" font-size="20" text-anchor="middle"></text></g>','Ziehen zum Fliegen','Leg den Finger irgendwo hin und zieh. Dein Luftschiff folgt deiner Bewegung – in alle Richtungen.')+
   card('<g class="an-down"><path d="M35 0 44 9 35 22 26 9Z" fill="#3fd2ff" stroke="#1c2246" stroke-width="2"/><path d="M75 -20 84 -11 75 2 66 -11Z" fill="#ff6fd8" stroke="#1c2246" stroke-width="2"/></g>','Kristalle sammeln','Mit Kristallen baust du in der Werft Upgrades, neue Schiffe und Farben. Pinke Kristalle zählen 5-fach.')+
   card('<g transform="translate(40 30)">'+cloud+'</g><g class="an-dodge" transform="translate(0 10)">'+bal+'</g>','Gewitterwolken meiden','Wolken mit Gesicht und Felsen kosten ein Herz. Es gibt immer eine Lücke – oft zeigen Kristalle den Weg.')+
   card('<rect class="an-blink" x="18" y="0" width="26" height="90" fill="#ffd23f" opacity=".6"/><g class="an-blink"><circle cx="90" cy="45" r="12" fill="#ffd23f" stroke="#1c2246" stroke-width="2"/><text x="90" y="52" font-size="18" font-weight="900" text-anchor="middle" fill="#1c2246">!</text></g>','Auf Warnungen achten','Blinkt es gelb, kommt gleich ein Blitz, eine Möwe oder eine Sternschnuppe. Dann schnell weg da!')+
-  card('<circle class="an-pulse" cx="55" cy="45" r="30" fill="rgba(190,240,255,.5)" stroke="#5bc8f5" stroke-width="3"/><g transform="translate(0 4)">'+bal+'</g><text x="92" y="24" font-size="20" text-anchor="middle">⚡</text>','Turbo & Schild','Tippe ⚡ (oder Leertaste): kurz superschnell und unverwundbar. Das Blasenschild aus der Werft fängt einen Treffer ab.')+
+  card('<circle class="an-pulse" cx="55" cy="45" r="30" fill="rgba(190,240,255,.5)" stroke="#5bc8f5" stroke-width="3"/><g transform="translate(0 4)">'+bal+'</g><text x="92" y="24" font-size="20" text-anchor="middle"></text>','Turbo & Schild','Tippe  (oder Leertaste): kurz superschnell und unverwundbar. Das Blasenschild aus der Werft fängt einen Treffer ab.')+
   card('<text x="55" y="56" font-size="28" text-anchor="middle" fill="#ffb800" stroke="#1c2246" stroke-width="1">★★★</text>','Sterne & Welten','Pro Level gibt es bis zu 3 Sterne. Mit Sternen und einem besiegten Sturm öffnest du die nächste Welt.')+
-  '<p class="sub">⌨️ Am PC: Pfeiltasten oder WASD zum Fliegen, Leertaste = Turbo, Esc = Pause. Mit der Maus: klicken und ziehen.</p>'+
+  '<p class="sub"> Am PC: Pfeiltasten oder WASD zum Fliegen, Leertaste = Turbo, Esc = Pause. Mit der Maus: klicken und ziehen.</p>'+
   '</div></div>';
  },
  pause(){
   return '<div class="panel narrow"><h2 style="text-align:center;margin-bottom:4px">Pause</h2><p class="sub" style="text-align:center">'+(G.endless?'Endlos-Flug · '+Math.floor(G.meters)+' m':G.boss?'Sturm: '+BOSSN[G.w]:WORLDS[G.w].n+' · Level '+(G.l+1))+'</p>'+
-  '<div class="btns"><button class="btn big good" data-a="resume">▶ Weiter</button><div class="row2"><button class="btn b2" data-a="restart">↻ Neu starten</button><button class="btn b3" data-a="help">❓ Anleitung</button></div><button class="btn b3" data-a="quit">🗺️ Zur Karte</button></div>'+
+  '<div class="btns"><button class="btn big good" data-a="resume"> Weiter</button><div class="row2"><button class="btn b2" data-a="restart">↻ Neu starten</button><button class="btn b3" data-a="help"> Anleitung</button></div><button class="btn b3" data-a="quit"> Zur Karte</button></div>'+
   '<div style="display:flex;gap:10px;justify-content:center;margin-top:14px">'+sndBtns()+'</div></div>';
  },
  result(r){
-  const why=r.won?'':'<div class="why">💥 Erwischt hat dich '+HZN[r.last]+'.</div><p class="sub">💡 '+(TIPS[r.last]||'')+'</p>';
-  if(r.endless)return '<div class="panel narrow res"><h2>'+(r.rec?'🏆 Neuer Rekord!':'Flug vorbei!')+'</h2><div class="bigm">'+r.meters+' m</div><div class="sub">Dein Rekord: '+S.endless+' m</div>'+why+
-   '<div class="gain">+'+r.cr+' '+crI+'</div><div class="btns"><button class="btn big good" data-a="again">↻ Nochmal</button><div class="row2"><button class="btn b3" data-a="werft">🔧 Werft</button><button class="btn b3" data-a="map">🗺️ Karte</button></div></div></div>';
+  const why=r.won?'':'<div class="why"> Erwischt hat dich '+HZN[r.last]+'.</div><p class="sub"> '+(TIPS[r.last]||'')+'</p>';
+  if(r.endless)return '<div class="panel narrow res"><h2>'+(r.rec?' Neuer Rekord!':'Flug vorbei!')+'</h2><div class="bigm">'+r.meters+' m</div><div class="sub">Dein Rekord: '+S.endless+' m</div>'+why+
+   '<div class="gain">+'+r.cr+' '+crI+'</div><div class="btns"><button class="btn big good" data-a="again">↻ Nochmal</button><div class="row2"><button class="btn b3" data-a="werft"> Werft</button><button class="btn b3" data-a="map"> Karte</button></div></div></div>';
   if(!r.won)return '<div class="panel narrow res"><h2>Abgestürzt!</h2>'+why+'<div class="gain">+'+r.cr+' '+crI+' <span class="sub">(darfst du behalten)</span></div>'+
    (S.cr>=30?'<p class="sub">Tipp: In der Werft kannst du mehr Herzen oder ein Schild bauen.</p>':'')+
-   '<div class="btns"><button class="btn big good" data-a="again">↻ Nochmal</button><div class="row2"><button class="btn b3" data-a="werft">🔧 Werft</button><button class="btn b3" data-a="map">🗺️ Karte</button></div></div></div>';
-  return '<div class="panel narrow res"><h2>'+(r.boss?'Himmel geklärt! ☀️':'Geschafft!')+'</h2><div class="stars">'+[0,1,2].map(i=>'<i class="'+(i<r.stars?'on':'')+'" style="animation-delay:'+(.3+i*.3)+'s">★</i>').join('')+'</div>'+
+   '<div class="btns"><button class="btn big good" data-a="again">↻ Nochmal</button><div class="row2"><button class="btn b3" data-a="werft"> Werft</button><button class="btn b3" data-a="map"> Karte</button></div></div></div>';
+  return '<div class="panel narrow res"><h2>'+(r.boss?'Himmel geklärt! ':'Geschafft!')+'</h2><div class="stars">'+[0,1,2].map(i=>'<i class="'+(i<r.stars?'on':'')+'" style="animation-delay:'+(.3+i*.3)+'s">★</i>').join('')+'</div>'+
    critList(r.boss,r)+'<div class="gain">+'+r.cr+' '+crI+(r.bonus?' · +'+r.bonus+' '+crI+' für neue Sterne':'')+'</div>'+
-   '<div class="btns"><button class="btn big good" data-a="next">Weiter ▶</button><div class="row2"><button class="btn b2" data-a="again">↻ Nochmal</button><button class="btn b3" data-a="map">🗺️ Karte</button></div></div></div>';
+   '<div class="btns"><button class="btn big good" data-a="next">Weiter </button><div class="row2"><button class="btn b2" data-a="again">↻ Nochmal</button><button class="btn b3" data-a="map"> Karte</button></div></div></div>';
  }
 };
 const SUBS=['werft','hangar','badges','help','level'];
@@ -1033,14 +1034,14 @@ function pauseGame(){if(mode!=='play'||!G||G.end)return;mode='pause';keysClear()
 function resume(){if(mode!=='pause')return;closeUI();mode='play';drag.id=null;last=performance.now();}
 const ACT={
  title:()=>show('title'),map:()=>show('map'),back:()=>show(backTo,backArg),
- cont(){const n=nextLevel();if(n)startLevel(n.w,n.l,false);else{show('map');toast('<span class="ti">⭐</span><div>Sammle mehr Sterne, um die nächste Welt zu öffnen!</div>');}},
+ cont(){const n=nextLevel();if(n)startLevel(n.w,n.l,false);else{show('map');toast('<span class="ti"></span><div>Sammle mehr Sterne, um die nächste Welt zu öffnen!</div>');}},
  lv:d=>show('level',{w:+d.w,l:+d.l}),go:d=>startLevel(+d.w,+d.l,false),endless:()=>startLevel(0,0,true),
  werft:()=>show('werft'),hangar:()=>show('hangar'),badges:()=>show('badges'),help:()=>show('help'),
  snd(){S.sound=!S.sound;applyVol();save();show(scr,scrArg);},
  mus(){S.music=!S.music;applyVol();save();show(scr,scrArg);},
  buy(d){const u=UPS.find(x=>x.id===d.id),lv=S.up[u.id];if(lv>=u.max)return;const c=upCost(u,lv);if(S.cr<c)return;S.cr-=c;S.up[u.id]++;SFX.buy();checkBadges();save();show('werft');},
  ship(d){const s=SHIPS.find(x=>x.id===d.id);if(!S.ships.includes(s.id)){if(S.cr<s.cost)return;S.cr-=s.cost;S.ships.push(s.id);SFX.buy();}S.ship=s.id;checkBadges();save();show('hangar');},
- col(d){const c=COLORS.find(x=>x.id===d.id);if(!S.colors.includes(c.id)){if(c.cost<0){if(S.badges.length<15){toast('<span class="ti">🌈</span><div>Regenbogen gibt es ab 15 Abzeichen!<br><small>Du hast '+S.badges.length+'.</small></div>');return;}}else{if(S.cr<c.cost){toast('<span class="ti">💎</span><div>Dafür brauchst du '+c.cost+' Kristalle.</div>');return;}S.cr-=c.cost;}S.colors.push(c.id);SFX.buy();}S.color=c.id;checkBadges();save();show('hangar');},
+ col(d){const c=COLORS.find(x=>x.id===d.id);if(!S.colors.includes(c.id)){if(c.cost<0){if(S.badges.length<15){toast('<span class="ti"></span><div>Regenbogen gibt es ab 15 Abzeichen!<br><small>Du hast '+S.badges.length+'.</small></div>');return;}}else{if(S.cr<c.cost){toast('<span class="ti"></span><div>Dafür brauchst du '+c.cost+' Kristalle.</div>');return;}S.cr-=c.cost;}S.colors.push(c.id);SFX.buy();}S.color=c.id;checkBadges();save();show('hangar');},
  resume:()=>resume(),
  restart(){const g=G;startLevel(g.w,g.l,g.endless);},
  quit(){save();show('map');},

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
+<script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Eis-Racer</title>
@@ -162,13 +163,13 @@
   <div id="demoBox" class="hidden"><!-- TEST ONLY -->
     <div id="dTitle"></div>
     <div class="dSub">Zeitlupe 0,4× · Esc = abbrechen</div>
-    <div class="dKeys"><span id="kHook">E / Maus</span><span id="kWheel">Leertaste</span><span id="kAim">🎯 Zielen</span></div>
+    <div class="dKeys"><span id="kHook">E / Maus</span><span id="kWheel">Leertaste</span><span id="kAim"> Zielen</span></div>
     <div id="dLog"></div>
   </div>
   <div id="hint"><span class="kbOnly"><kbd>E</kbd> / <kbd>Linksklick</kbd> halten = Greifhaken &nbsp;·&nbsp; <kbd>Leertaste</kbd> halten = Räder</span><span class="touchOnly">Wischen = umschauen &nbsp;·&nbsp; <kbd>HAKEN</kbd> halten = ranziehen &nbsp;·&nbsp; <kbd>RÄDER</kbd> halten = Räder</span></div>
   <div id="speedo"><div class="v"><span id="spd">0</span><small>km/h</small></div><div class="l"><span id="lapTxt">RUNDE 1/3</span> &nbsp;·&nbsp; <span id="timeTxt">0:00.00</span></div></div>
-  <button id="tHook" class="touchOnly"><b>🪝</b>HAKEN</button>
-  <button id="tWheels" class="touchOnly"><b>🛞</b>RÄDER</button>
+  <button id="tHook" class="touchOnly"><b></b>HAKEN</button>
+  <button id="tWheels" class="touchOnly"><b></b>RÄDER</button>
   <button id="tPause" class="touchOnly">❚❚</button>
 </div>
 <div id="count" class="hidden"></div>
@@ -180,9 +181,9 @@
     <div class="tag">Du sitzt auf einer Eisscholle mitten in einer Kart-Halle. Kein Gas, keine Lenkung, nur dein <b>Greifhaken</b>.<br>Häng dich irgendwo ein, zieh dich ran und schleuder dich durch die Kurven. 3 Runden, auf Zeit.</div>
     <div class="curMap"><small>STRECKE</small><b id="curMap"></b></div>
     <div class="best"><div><small>BESTZEIT</small><b id="bestTotal">–:––.––</b></div><div><small>BESTE RUNDE</small><b id="bestLap">–:––.––</b></div></div>
-    <button class="btn" id="bStart"><span class="ic">🗺️</span>Strecke wählen</button>
-    <button class="btn ice" id="bQuick"><span class="ic">🏁</span>Los geht's</button>
-    <button class="btn grey" id="bOpts"><span class="ic">⚙️</span>Einstellungen</button>
+    <button class="btn" id="bStart"><span class="ic"></span>Strecke wählen</button>
+    <button class="btn ice" id="bQuick"><span class="ic"></span>Los geht's</button>
+    <button class="btn grey" id="bOpts"><span class="ic"></span>Einstellungen</button>
     <div class="keys">
       <kbd>Maus</kbd> umschauen / zielen<br>
       <kbd>E</kbd> oder <kbd>Linksklick</kbd> halten: Haken schießen &amp; ranziehen, loslassen: lösen<br>
@@ -202,9 +203,9 @@
       <span>Sichtfeld (FOV)</span><input type="range" id="sFov" min="65" max="100" step="1">
       <span>Maus invertieren</span><input type="checkbox" id="sInv">
     </div>
-    <div id="adminBox" class="adminBox"><small>🛠 TEST: Glitch vorführen (an der nächsten passenden Stelle)</small><div id="adminGrid"></div></div><!-- TEST ONLY -->
-    <button class="btn ice" id="bResume">▶ Weiter</button>
-    <div class="row2"><button class="btn" id="bRestart">↻ Neustart</button><button class="btn grey" id="bPauseMaps">🗺️ Strecken</button></div>
+    <div id="adminBox" class="adminBox"><small> TEST: Glitch vorführen (an der nächsten passenden Stelle)</small><div id="adminGrid"></div></div><!-- TEST ONLY -->
+    <button class="btn ice" id="bResume"> Weiter</button>
+    <div class="row2"><button class="btn" id="bRestart">↻ Neustart</button><button class="btn grey" id="bPauseMaps"> Strecken</button></div>
     <button class="btn grey" id="bMenu">Hauptmenü</button>
   </div>
 </div>
@@ -215,8 +216,8 @@
     <div id="resTotal">0:00.00</div>
     <div id="resRec"></div>
     <ul id="resLaps"></ul>
-    <div class="row2"><button class="btn ice" id="bAgain">↻ Nochmal</button><button class="btn" id="bNext">Nächste Strecke ▶</button></div>
-    <div class="row2"><button class="btn grey" id="bMaps">🗺️ Strecken</button><button class="btn grey" id="bMenu2">Hauptmenü</button></div>
+    <div class="row2"><button class="btn ice" id="bAgain">↻ Nochmal</button><button class="btn" id="bNext">Nächste Strecke </button></div>
+    <div class="row2"><button class="btn grey" id="bMaps"> Strecken</button><button class="btn grey" id="bMenu2">Hauptmenü</button></div>
   </div>
 </div>
 
@@ -227,9 +228,9 @@
     <button class="btn grey" id="bMapsBack">← Zurück</button>
   </div>
 </div>
-<div id="loading" class="overlay panelWrap hidden"><div class="loadBox"><div class="spin">🧊</div><div>Strecke wird aufgebaut …</div><b id="loadName"></b></div></div>
+<div id="loading" class="overlay panelWrap hidden"><div class="loadBox"><div class="spin"></div><div>Strecke wird aufgebaut …</div><b id="loadName"></b></div></div>
 
-<div id="lockMsg" class="hidden">🖱️ Klicken, um weiterzufahren</div>
+<div id="lockMsg" class="hidden"> Klicken, um weiterzufahren</div>
 
 <script>0,
 /**
@@ -520,7 +521,7 @@ function cloverCP() {
 const MAPS = [
   // ---------------------------------------------------------------- 1
   {
-    id: 'arena', name: 'Kart Arena', sub: 'Der Klassiker mit Brücke', icon: '🏁',
+    id: 'arena', name: 'Kart Arena', sub: 'Der Klassiker mit Brücke', icon: '',
     theme: { decor: 'arena', barrier: 'tires' },
     elements: [],
     width: 13, hall: { x0: -96, x1: 96, z0: -70, z1: 70, h: 17 },
@@ -533,7 +534,7 @@ const MAPS = [
   },
   // ---------------------------------------------------------------- 2
   {
-    id: 'night', name: 'Nachtschicht', sub: 'Neon-Acht mit Kreuzung', icon: '🌙',
+    id: 'night', name: 'Nachtschicht', sub: 'Neon-Acht mit Kreuzung', icon: '',
     theme: {
       decor: 'night', barrier: 'neon', neon: ['#ff3bd4', '#29e6ff'], fog: '#0b0c18', fogNear: 30, fogFar: 170,
       hemi: 0.6, hemiSky: '#8a7cff', hemiGround: '#1a1030', sun: 0.5, sunCol: '#a9b4ff', bg: '#0b0c18',
@@ -542,10 +543,10 @@ const MAPS = [
         sky: '#3a2a7a', concrete: '#3a3f52', concreteDark: '#2a2e3d', under: '#1d2030', deckStripe: '#29e6ff', kerbA: '#ff3bd4', kerbB: '#29e6ff', edge: '#29e6ff',
         barA: '#ff3bd4', barB: '#0e1018', lampHouse: '#0e1018' },
       sponsors: [
-        { text: 'NACHTSCHICHT', sub: 'Rennen bis 6 Uhr früh', bg: '#0e1018', fg: '#ff3bd4', stripe: '#29e6ff', icon: '🌙' },
-        { text: 'NEON-NUDELN', sub: 'leuchten im Dunkeln', bg: '#1a0f2e', fg: '#29e6ff', icon: '🍜' },
-        { text: 'BASS-BUDE', sub: 'Lautsprecher & Licht', bg: '#ff3bd4', fg: '#0e1018', icon: '🔊' },
-        { text: 'POLARSTERN', sub: 'Energy Drink', bg: '#12c7c0', fg: '#0b2540', icon: '⭐' },
+        { text: 'NACHTSCHICHT', sub: 'Rennen bis 6 Uhr früh', bg: '#0e1018', fg: '#ff3bd4', stripe: '#29e6ff', icon: '' },
+        { text: 'NEON-NUDELN', sub: 'leuchten im Dunkeln', bg: '#1a0f2e', fg: '#29e6ff', icon: '' },
+        { text: 'BASS-BUDE', sub: 'Lautsprecher & Licht', bg: '#ff3bd4', fg: '#0e1018', icon: '' },
+        { text: 'POLARSTERN', sub: 'Energy Drink', bg: '#12c7c0', fg: '#0b2540', icon: '' },
       ],
     },
     elements: [
@@ -562,7 +563,7 @@ const MAPS = [
   },
   // ---------------------------------------------------------------- 3
   {
-    id: 'cold', name: 'Kühlhaus', sub: 'Serpentinen auf Blankeis', icon: '❄️',
+    id: 'cold', name: 'Kühlhaus', sub: 'Serpentinen auf Blankeis', icon: '',
     theme: {
       decor: 'cold', barrier: 'ice', fog: '#dcecf8', fogNear: 50, fogFar: 200, bg: '#dcecf8', hemi: 1.9, hemiSky: '#f4fbff', hemiGround: '#9fb8cc', sunCol: '#eaf6ff',
       pal: { floor1: '#e4ecf3', floor2: '#dbe5ee', floorLine: '#3d8bff', asphalt: '#56677d', wallLow: '#f4f8fb', wallUp: '#d6e7f4', wallRib: '#c4d9ea', wallStripe: '#3d8bff',
@@ -585,17 +586,17 @@ const MAPS = [
   },
   // ---------------------------------------------------------------- 4
   {
-    id: 'factory', name: 'Fabrikhalle', sub: 'Förderbänder, Pressen, Kran', icon: '🏭',
+    id: 'factory', name: 'Fabrikhalle', sub: 'Förderbänder, Pressen, Kran', icon: '',
     theme: {
       decor: 'factory', barrier: 'concrete', fog: '#bdb6a8', fogNear: 50, fogFar: 190, bg: '#bdb6a8', hemi: 1.6, hemiSky: '#fff1d8', hemiGround: '#6f6a60', sunCol: '#ffe2b8',
       pal: { floor1: '#8f908b', floor2: '#888984', floorLine: '#ffcc1f', asphalt: '#3a3c40', wallLow: '#9a9ea4', wallUp: '#5d6b52', wallRib: '#4f5c45', wallStripe: '#ffcc1f',
         column: '#d9a521', ceiling: '#3e4148', truss: '#c9a227', purlin: '#8a7a3a', lamp: '#ffe0a8', window: '#e8dcc0', kerbA: '#ffcc1f', kerbB: '#1d2029',
         barA: '#ffcc1f', barB: '#1d2029', curbA: '#ffcc1f', curbB: '#1d2029', deckStripe: '#ffcc1f' },
       sponsors: [
-        { text: 'SCHRAUBE & MUTTER', sub: 'Industriebedarf', bg: '#ffcc1f', fg: '#1d2029', icon: '🔩' },
-        { text: 'BAND-AG', sub: 'Förderanlagen', bg: '#2c3a5c', fg: '#ffffff', stripe: '#ff8a3d', icon: '🏭' },
-        { text: 'KRAN-KARL', sub: 'hebt alles', bg: '#ff8a3d', fg: '#ffffff', icon: '🏗️' },
-        { text: 'HAKEN-HANNES', sub: 'Seile & Haken seit 1987', bg: '#ffffff', fg: '#1f2a44', stripe: '#ffcc1f', icon: '🪝' },
+        { text: 'SCHRAUBE & MUTTER', sub: 'Industriebedarf', bg: '#ffcc1f', fg: '#1d2029', icon: '' },
+        { text: 'BAND-AG', sub: 'Förderanlagen', bg: '#2c3a5c', fg: '#ffffff', stripe: '#ff8a3d', icon: '' },
+        { text: 'KRAN-KARL', sub: 'hebt alles', bg: '#ff8a3d', fg: '#ffffff', icon: '' },
+        { text: 'HAKEN-HANNES', sub: 'Seile & Haken seit 1987', bg: '#ffffff', fg: '#1f2a44', stripe: '#ffcc1f', icon: '' },
       ],
     },
     elements: [
@@ -613,17 +614,17 @@ const MAPS = [
   },
   // ---------------------------------------------------------------- 5
   {
-    id: 'fair', name: 'Kirmes', sub: 'Drehscheiben & Karussell', icon: '🎡',
+    id: 'fair', name: 'Kirmes', sub: 'Drehscheiben & Karussell', icon: '',
     theme: {
       decor: 'fair', barrier: 'blocks', neon: ['#ffd84a', '#ff5ab0'], fog: '#2a1638', fogNear: 50, fogFar: 180, bg: '#2a1638', hemi: 1.25, hemiSky: '#ffd8f0', hemiGround: '#4a2a3a', sun: 1.2, sunCol: '#ffe8c8',
       pal: { floor1: '#d8c39a', floor2: '#cfb98f', floorLine: '#ff5ab0', asphalt: '#4a3c56', wallLow: '#7a2a55', wallUp: '#4a2266', wallRib: '#3c1c55', wallStripe: '#ffd84a',
         ceiling: '#2a1238', truss: '#d8d0e8', purlin: '#a89cc0', column: '#ffd84a', lamp: '#ffe9a8', window: '#ffb8e0', sky: '#ffd8f0', kerbA: '#ff5ab0', kerbB: '#ffd84a',
         barA: '#e8322b', barB: '#ffd84a' },
       sponsors: [
-        { text: 'ZUCKERWATTE', sub: 'rosa & blau', bg: '#ff9ad5', fg: '#ffffff', icon: '🍭' },
-        { text: 'AUTOSCOOTER', sub: 'gleich nebenan', bg: '#2a6fdb', fg: '#ffd84a', icon: '🎢' },
-        { text: 'LOSBUDE', sub: 'jedes Los gewinnt', bg: '#ffd84a', fg: '#7a2a55', icon: '🎟️' },
-        { text: 'BRATWURST-BERND', bg: '#e8322b', fg: '#ffffff', stripe: '#ffd84a', icon: '🌭' },
+        { text: 'ZUCKERWATTE', sub: 'rosa & blau', bg: '#ff9ad5', fg: '#ffffff', icon: '' },
+        { text: 'AUTOSCOOTER', sub: 'gleich nebenan', bg: '#2a6fdb', fg: '#ffd84a', icon: '' },
+        { text: 'LOSBUDE', sub: 'jedes Los gewinnt', bg: '#ffd84a', fg: '#7a2a55', icon: '' },
+        { text: 'BRATWURST-BERND', bg: '#e8322b', fg: '#ffffff', stripe: '#ffd84a', icon: '' },
       ],
     },
     elements: [
@@ -636,16 +637,16 @@ const MAPS = [
   },
   // ---------------------------------------------------------------- 6
   {
-    id: 'hangar', name: 'Flugzeughangar', sub: 'Breit, schnell, Triebwerks-Wind', icon: '✈️',
+    id: 'hangar', name: 'Flugzeughangar', sub: 'Breit, schnell, Triebwerks-Wind', icon: '',
     theme: {
       decor: 'hangar', barrier: 'blocks', floor: 'grid', fog: '#d8dee4', fogNear: 80, fogFar: 260, bg: '#d8dee4', hemi: 1.85, sunCol: '#ffffff',
       pal: { floor1: '#c7cbd0', floor2: '#c1c6cb', floorLine: '#ffcc1f', asphalt: '#454a53', wallLow: '#b8c4cf', wallUp: '#9fb0bf', wallRib: '#93a4b4', wallStripe: '#e8322b',
         column: '#e8edf2', ceiling: '#7d8896', truss: '#eef2f6', purlin: '#c9d2dc', barA: '#e8322b', barB: '#f3f4f6' },
       sponsors: [
-        { text: 'FLUGHAFEN FROST', sub: 'Abflug Gate B', bg: '#2a6fdb', fg: '#ffffff', stripe: '#ffcc1f', icon: '✈️' },
-        { text: 'KEROSIN-KIOSK', sub: 'Kaffee für Piloten', bg: '#ffffff', fg: '#2a6fdb', icon: '☕' },
-        { text: 'TURBINEN-TOM', sub: 'Windmaschinen', bg: '#1d2029', fg: '#ffcc1f', icon: '🌀' },
-        { text: 'SCHOLLE24', sub: 'Eisschollen-Verleih', bg: '#3d8bff', fg: '#ffffff', stripe: '#8be9ff', icon: '🧊' },
+        { text: 'FLUGHAFEN FROST', sub: 'Abflug Gate B', bg: '#2a6fdb', fg: '#ffffff', stripe: '#ffcc1f', icon: '' },
+        { text: 'KEROSIN-KIOSK', sub: 'Kaffee für Piloten', bg: '#ffffff', fg: '#2a6fdb', icon: '' },
+        { text: 'TURBINEN-TOM', sub: 'Windmaschinen', bg: '#1d2029', fg: '#ffcc1f', icon: '' },
+        { text: 'SCHOLLE24', sub: 'Eisschollen-Verleih', bg: '#3d8bff', fg: '#ffffff', stripe: '#8be9ff', icon: '' },
       ],
     },
     elements: [
@@ -663,17 +664,17 @@ const MAPS = [
   },
   // ---------------------------------------------------------------- 7
   {
-    id: 'garage', name: 'Parkhaus', sub: 'Hochstraße und Schranken', icon: '🅿️',
+    id: 'garage', name: 'Parkhaus', sub: 'Hochstraße und Schranken', icon: '',
     theme: {
       decor: 'garage', barrier: 'concrete', floor: 'parking', fog: '#9ea3a8', fogNear: 30, fogFar: 150, bg: '#9ea3a8', hemi: 1.45, hemiSky: '#e8f2ff', hemiGround: '#5a5d62', sun: 1.2, sunCol: '#eaf4ff',
       pal: { floor1: '#7d8085', floor2: '#777a7f', floorLine: '#ffcc1f', asphalt: '#55585e', wallLow: '#a3a6aa', wallUp: '#8d9196', wallRib: '#85898e', wallStripe: '#ffcc1f',
         column: '#c9ccd0', ceiling: '#6a6d72', truss: '#9a9da2', purlin: '#8a8d92', lamp: '#e8f6ff', window: '#9fb4c4', kerbA: '#ffcc1f', kerbB: '#1d2029',
         barA: '#ffcc1f', barB: '#1d2029', curbA: '#ffcc1f', curbB: '#c9ccd0', deckStripe: '#ffcc1f', concrete: '#b5b8bd' },
       sponsors: [
-        { text: 'P1 PARKEN', sub: 'erste Stunde gratis', bg: '#2a6fdb', fg: '#ffffff', icon: '🅿️' },
-        { text: 'AUSFAHRT', sub: 'bitte Ticket bereithalten', bg: '#2bb24a', fg: '#ffffff', icon: '⬅️' },
-        { text: 'WASCHSTRASSE', sub: 'Glanz & Wachs', bg: '#8be9ff', fg: '#0b2540', icon: '🧽' },
-        { text: 'REIFEN-RUDI', sub: 'Winterreifen? Wozu!', bg: '#1d2029', fg: '#ffcc1f', icon: '🛞' },
+        { text: 'P1 PARKEN', sub: 'erste Stunde gratis', bg: '#2a6fdb', fg: '#ffffff', icon: '' },
+        { text: 'AUSFAHRT', sub: 'bitte Ticket bereithalten', bg: '#2bb24a', fg: '#ffffff', icon: '' },
+        { text: 'WASCHSTRASSE', sub: 'Glanz & Wachs', bg: '#8be9ff', fg: '#0b2540', icon: '' },
+        { text: 'REIFEN-RUDI', sub: 'Winterreifen? Wozu!', bg: '#1d2029', fg: '#ffcc1f', icon: '' },
       ],
     },
     elements: [
@@ -691,17 +692,17 @@ const MAPS = [
   },
   // ---------------------------------------------------------------- 8
   {
-    id: 'gym', name: 'Turnhalle', sub: 'Eng, verwinkelt, Medizinbälle', icon: '🏀',
+    id: 'gym', name: 'Turnhalle', sub: 'Eng, verwinkelt, Medizinbälle', icon: '',
     theme: {
       decor: 'gym', barrier: 'mats', floor: 'planks', fog: '#efe6d6', fogNear: 40, fogFar: 150, bg: '#efe6d6', hemi: 1.8, hemiSky: '#fff6e8', hemiGround: '#9a7a50', sunCol: '#fff0d8',
       pal: { floor1: '#d9a65f', floor2: '#cf9b55', floorLine: '#ffffff', asphalt: '#3d6fb8', wallLow: '#efe9dd', wallUp: '#e2dacb', wallRib: '#d6cdbd', wallStripe: '#e8322b',
         column: '#c0392b', ceiling: '#e8e2d6', truss: '#bfb8aa', purlin: '#ada698', lamp: '#fff4dc', kerbA: '#ffffff', kerbB: '#e8322b', edge: '#ffffff',
         barA: '#2a6fdb', barB: '#e8322b' },
       sponsors: [
-        { text: 'TV EISBERG 1899', sub: 'Abteilung Schollensport', bg: '#ffffff', fg: '#c0392b', stripe: '#2a6fdb', icon: '🏅' },
-        { text: 'APFELSCHORLE', sub: 'nur am Kiosk', bg: '#2bb24a', fg: '#ffffff', icon: '🍏' },
-        { text: 'MEDIZINBALL-MAX', sub: '5 kg pure Freude', bg: '#a5714a', fg: '#ffffff', icon: '🏐' },
-        { text: 'HALLENSCHUHE', sub: 'keine Straßenschuhe!', bg: '#ffcc1f', fg: '#1d2029', icon: '👟' },
+        { text: 'TV EISBERG 1899', sub: 'Abteilung Schollensport', bg: '#ffffff', fg: '#c0392b', stripe: '#2a6fdb', icon: '' },
+        { text: 'APFELSCHORLE', sub: 'nur am Kiosk', bg: '#2bb24a', fg: '#ffffff', icon: '' },
+        { text: 'MEDIZINBALL-MAX', sub: '5 kg pure Freude', bg: '#a5714a', fg: '#ffffff', icon: '' },
+        { text: 'HALLENSCHUHE', sub: 'keine Straßenschuhe!', bg: '#ffcc1f', fg: '#1d2029', icon: '' },
       ],
     },
     elements: [
@@ -719,16 +720,16 @@ const MAPS = [
   },
   // ---------------------------------------------------------------- 9
   {
-    id: 'pinball', name: 'Flipper', sub: 'Bumper und Flipperarme', icon: '🕹️',
+    id: 'pinball', name: 'Flipper', sub: 'Bumper und Flipperarme', icon: '',
     theme: {
       decor: 'pinball', barrier: 'neon', neon: ['#ffcc1f', '#ff3bd4'], fog: '#120c2a', fogNear: 40, fogFar: 170, bg: '#120c2a', hemi: 0.85, hemiSky: '#9a7cff', hemiGround: '#200a30', sun: 0.7, sunCol: '#c8b8ff',
       pal: { floor1: '#1a1440', floor2: '#1f1850', floorLine: '#ffcc1f', asphalt: '#2b2160', wallLow: '#1b1238', wallUp: '#140f30', wallRib: '#100b28', wallStripe: '#ff3bd4',
         kick: '#0b0820', ceiling: '#0e0a22', truss: '#3a2c6a', purlin: '#2a2050', column: '#251a50', lamp: '#ffe066', window: '#2a1f5a', sky: '#3a2a7a',
         kerbA: '#ffcc1f', kerbB: '#ff3bd4', edge: '#ffcc1f', barA: '#ff3bd4', barB: '#0e0a22', lampHouse: '#0e0a22' },
       sponsors: [
-        { text: 'EXTRA BALL', sub: 'bei 1.000.000 Punkten', bg: '#ff3bd4', fg: '#ffffff', icon: '🎱' },
-        { text: 'TILT!', sub: 'nicht so fest rütteln', bg: '#ffcc1f', fg: '#1a1440', icon: '⚠️' },
-        { text: 'HIGHSCORE', sub: 'trag dich ein', bg: '#29e6ff', fg: '#1a1440', icon: '🏆' },
+        { text: 'EXTRA BALL', sub: 'bei 1.000.000 Punkten', bg: '#ff3bd4', fg: '#ffffff', icon: '' },
+        { text: 'TILT!', sub: 'nicht so fest rütteln', bg: '#ffcc1f', fg: '#1a1440', icon: '' },
+        { text: 'HIGHSCORE', sub: 'trag dich ein', bg: '#29e6ff', fg: '#1a1440', icon: '' },
       ],
     },
     elements: [
@@ -746,7 +747,7 @@ const MAPS = [
   },
   // ---------------------------------------------------------------- 10
   {
-    id: 'rink', name: 'Eisstadion', sub: 'Das Finale: alles auf einmal', icon: '🏆',
+    id: 'rink', name: 'Eisstadion', sub: 'Das Finale: alles auf einmal', icon: '',
     theme: {
       decor: 'rink', barrier: 'boards', floor: 'ice', ice: 0.55, fog: '#d8e8f2', fogNear: 60, fogFar: 220, bg: '#d8e8f2', hemi: 1.9, hemiSky: '#ffffff', hemiGround: '#a8c4d8', sunCol: '#f2f8ff',
       pal: { floor1: '#eef7fc', floor2: '#e6f2f9', floorLine: '#e8322b', asphalt: '#cbe3f1', wallLow: '#ffffff', wallUp: '#1f4fa0', wallRib: '#1a4590', wallStripe: '#e8322b',
@@ -849,14 +850,14 @@ function drawSign(g, w, h, o) {
   if (o.sub) { g.globalAlpha = 0.85; fitText(g, o.sub, cx, h * 0.72, w - x0 - h * 0.2, h * 0.2, 800); g.globalAlpha = 1; }
 }
 const SPONSORS = [
-  { text: 'FROSTY KART', sub: 'Leihkarts ab 9,90 €', bg: '#1f6fe0', fg: '#ffffff', stripe: '#ffcc1f', icon: '🏎️' },
-  { text: 'PINGUIN PIZZA', sub: 'heiß auf Eis', bg: '#ffffff', fg: '#e8322b', stripe: '#e8322b', icon: '🍕' },
-  { text: 'GLETSCHER-GRILL', bg: '#2b2f3a', fg: '#ffcc1f', stripe: '#e8322b', icon: '🌭' },
-  { text: 'POLARSTERN', sub: 'Energy Drink', bg: '#12c7c0', fg: '#0b2540', icon: '⭐' },
-  { text: 'KUFE & KO', sub: 'Schlittschuh-Service', bg: '#ff8a3d', fg: '#ffffff', stripe: '#ffffff', icon: '⛸️' },
-  { text: 'EISZEIT', sub: 'Softeis · Slush · Shakes', bg: '#ffe066', fg: '#2b2f3a', stripe: '#3d8bff', icon: '🍦' },
-  { text: 'HAKEN-HANNES', sub: 'Seile & Haken seit 1987', bg: '#ffffff', fg: '#1f2a44', stripe: '#ffcc1f', icon: '🪝' },
-  { text: 'SCHOLLE24', sub: 'Eisschollen-Verleih', bg: '#3d8bff', fg: '#ffffff', stripe: '#8be9ff', icon: '🧊' },
+  { text: 'FROSTY KART', sub: 'Leihkarts ab 9,90 €', bg: '#1f6fe0', fg: '#ffffff', stripe: '#ffcc1f', icon: '' },
+  { text: 'PINGUIN PIZZA', sub: 'heiß auf Eis', bg: '#ffffff', fg: '#e8322b', stripe: '#e8322b', icon: '' },
+  { text: 'GLETSCHER-GRILL', bg: '#2b2f3a', fg: '#ffcc1f', stripe: '#e8322b', icon: '' },
+  { text: 'POLARSTERN', sub: 'Energy Drink', bg: '#12c7c0', fg: '#0b2540', icon: '' },
+  { text: 'KUFE & KO', sub: 'Schlittschuh-Service', bg: '#ff8a3d', fg: '#ffffff', stripe: '#ffffff', icon: '' },
+  { text: 'EISZEIT', sub: 'Softeis · Slush · Shakes', bg: '#ffe066', fg: '#2b2f3a', stripe: '#3d8bff', icon: '' },
+  { text: 'HAKEN-HANNES', sub: 'Seile & Haken seit 1987', bg: '#ffffff', fg: '#1f2a44', stripe: '#ffcc1f', icon: '' },
+  { text: 'SCHOLLE24', sub: 'Eisschollen-Verleih', bg: '#3d8bff', fg: '#ffffff', stripe: '#8be9ff', icon: '' },
 ];
 
 // ============================================================
@@ -1341,7 +1342,7 @@ function decorArena(D, G, scene, theme) {
     }
     D.addObj(o);
     hitBox(9, 3.2, 3.6, x, 1.6, z);
-    const m = signMesh(6, 1.1, 96, (g, w, h) => drawSign(g, w, h, { text: 'SNACK-BAR', bg: '#ffe066', fg: '#2b1b10', icon: '🍟', border: '#e8322b' }));
+    const m = signMesh(6, 1.1, 96, (g, w, h) => drawSign(g, w, h, { text: 'SNACK-BAR', bg: '#ffe066', fg: '#2b1b10', icon: '', border: '#e8322b' }));
     m.position.set(x, 3.75, z - 1.85); m.rotation.y = PI; scene.add(m);
     const b = new Obj(); b.box(6.2, 1.3, 0.12, x, 3.75, z - 1.75, PAL.black); D.addObj(b);
     hitBox(6.2, 1.3, 0.3, x, 3.75, z - 1.75);
@@ -2713,7 +2714,7 @@ function glitch(name) {
   SFX.glitch(); (window.__glitch || (window.__glitch = [])).push(name);
   if (!GLITCH_DEBUG) return;
   const el = document.getElementById('glitchTag');
-  el.textContent = '🐛 BUG: ' + (GLITCH_NAMES[name] || name);
+  el.textContent = ' BUG: ' + (GLITCH_NAMES[name] || name);
   el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
   clearTimeout(glitchTimer); glitchTimer = setTimeout(() => el.classList.remove('show'), 1800);
 }
@@ -3119,7 +3120,7 @@ function physStep(dt) {
     // wrong way?
     const fwd = P.vx * _q.tx + P.vz * _q.tz;
     race.wrongT = fwd < -3 ? race.wrongT + dt : Math.max(0, race.wrongT - dt * 2);
-    if (race.wrongT > 1.2 && race.wrongT - dt <= 1.2) { toast('⚠️ FALSCHE RICHTUNG!', 1800, true); SFX.wrong(); }
+    if (race.wrongT > 1.2 && race.wrongT - dt <= 1.2) { toast(' FALSCHE RICHTUNG!', 1800, true); SFX.wrong(); }
   }
 }
 // laps: crossing the line only counts if every quarter of the lap was visited (small corner cuts are fine)
@@ -3150,7 +3151,7 @@ function checkCut(cur) {
   let d = cur - race.ep; if (d < -NS * 0.15) d += NS; else if (d > NS * 0.85) d -= NS;
   const saved = d * DS - race.flown;
   if (saved > race.skip) race.skip = saved;
-  if (saved > Math.max(MAX_SKIP, TLEN * 0.5)) toast('✂️ ABKÜRZUNG ZU GROSS – diese Runde zählt nicht!', 2400, true);
+  if (saved > Math.max(MAX_SKIP, TLEN * 0.5)) toast(' ABKÜRZUNG ZU GROSS – diese Runde zählt nicht!', 2400, true);
 }
 // the bridge deck right above / around us (after slipping through it)
 function deckPiece(x, z, h) {
@@ -3255,7 +3256,7 @@ const D = {
 function demoStart(title, steps) {
   ADMIN.jobs = [];
   Object.assign(DEMO, { active: true, steps, cur: 0, t0: simT, stepT: simT, aim: null, lastInput: -9 });
-  document.getElementById('dTitle').textContent = '🛠 DEMO: ' + title;
+  document.getElementById('dTitle').textContent = ' DEMO: ' + title;
   document.getElementById('dLog').innerHTML = '';
   for (const k of ['hook', 'wheel', 'aim']) demoKey(k, false);
   document.getElementById('demoBox').classList.remove('hidden', 'fade');
@@ -3433,7 +3434,7 @@ function adminRun(name) {
   if (state !== 'race') return;
   ADMIN.jobs = []; demoStop();
   const r = ADMIN_RUN[name]();
-  if (!r) { toast('🛠 Auf dieser Strecke gibt es dafür keine Stelle', 2200, true); return; }
+  if (!r) { toast(' Auf dieser Strecke gibt es dafür keine Stelle', 2200, true); return; }
   demoStart(r[0], r[1]);
 }
 // nearest piece of track below the floe (after hopping across the infield)
@@ -3511,9 +3512,9 @@ function finishRace() {
   store('eisracer_best2', BESTS);
   if (rec.length && !race.admin) SFX.record();
   document.getElementById('resTotal').textContent = fmt(total);
-  document.getElementById('resRec').textContent = rec.length ? '🏆 ' + rec.join(' · ') : 'Bestzeit: ' + fmt(BEST.total);
+  document.getElementById('resRec').textContent = rec.length ? ' ' + rec.join(' · ') : 'Bestzeit: ' + fmt(BEST.total);
   document.getElementById('resLaps').innerHTML = race.laps.map((t, i) => `<li class="${t === fastest ? 'fast' : ''}"><span>Runde ${i + 1}</span>${fmt(t)}</li>`).join('');
-  toast('🏁 ZIEL! &nbsp;<b>' + fmt(total) + '</b>', 1800);
+  toast(' ZIEL! &nbsp;<b>' + fmt(total) + '</b>', 1800);
   setTimeout(() => {
     if (state !== 'finished') return;
     show('result');
@@ -3588,7 +3589,7 @@ function openMaps() {
   }
   document.querySelectorAll('.mapCard').forEach((b) => {
     const m = MAPS[+b.dataset.i], bt = BESTS[m.id];
-    b.querySelector('.bt').innerHTML = bt && bt.total != null ? '🏆 ' + fmt(bt.total) : '<i>noch keine Zeit</i>';
+    b.querySelector('.bt').innerHTML = bt && bt.total != null ? ' ' + fmt(bt.total) : '<i>noch keine Zeit</i>';
     b.classList.toggle('cur', +b.dataset.i === mapIdx);
   });
   paused = false;
@@ -3639,7 +3640,7 @@ let settingsFromMenu = false;
 function openSettings(inGame) {
   settingsFromMenu = !inGame;
   $('sSens').value = SETTINGS.sens; $('sVol').value = SETTINGS.vol; $('sFov').value = SETTINGS.fov; $('sInv').checked = SETTINGS.inv;
-  $('bResume').textContent = inGame ? '▶ Weiter' : '← Zurück';
+  $('bResume').textContent = inGame ? ' Weiter' : '← Zurück';
   document.querySelector('#pause h2').textContent = inGame ? 'Pause' : 'Einstellungen';
   document.querySelector('#pause .row2').classList.toggle('hidden', !inGame);
   $('bMenu').classList.toggle('hidden', !inGame);

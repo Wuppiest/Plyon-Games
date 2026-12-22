@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8">
+<html lang="de"><head>
+<script src="../../assets/icons.js"></script><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Schrottgarten</title>
 <style>
@@ -37,7 +38,7 @@ button:disabled{opacity:.4}
 <canvas id="c"></canvas>
 <div class="hud hide" id="hud"><span class="t" id="hl">Beet 1</span><span class="t" id="hm">Schritte 0</span><span class="sp"></span><button id="bp">II</button></div>
 <div id="tools" class="hide"><button id="bu">↶</button><button id="br">⟳</button></div>
-<div id="pad" class="hide"><span></span><button data-d="0,-1">▲</button><span></span><button data-d="-1,0">◀</button><button data-d="0,1">▼</button><button data-d="1,0">▶</button></div>
+<div id="pad" class="hide"><span></span><button data-d="0,-1">▲</button><span></span><button data-d="-1,0"></button><button data-d="0,1">▼</button><button data-d="1,0"></button></div>
 <div class="ov" id="start"><h1>Schrottgarten</h1>
 <p>Der kleine Robo Rosti will aus dem Schrottplatz einen Garten machen. Schiebe jedes Schrottteil auf ein Beet – dann wächst dort eine Blume!</p>
 <div class="demo"><i class="r"></i><i class="s"></i><i class="b"></i></div>
@@ -180,7 +181,7 @@ function sieg(){const st=Logik.sterne(S.i,S.zuege);save.sterne[S.i]=Math.max(sav
   $('ws').textContent='★'.repeat(st)+'☆'.repeat(3-st);$('wp').textContent=S.zuege+' Schritte · Rekord-Ziel: '+BESTE[S.i]+(st<3?' – geht es kürzer?':' – perfekt!');
   const letzt=S.i===LEVELS.length-1;$('wt').textContent=letzt?'Der ganze Garten blüht!':'Es blüht!';$('wn').classList.toggle('hide',letzt);knopfText();zeige('win');}
 function levelGitter(){const g=$('grid');g.innerHTML='';LEVELS.forEach((_,i)=>{const b=document.createElement('button');const st=save.sterne[i]||0;
-  b.innerHTML=(i+1)+'<small>'+(i<save.frei?'★'.repeat(st)+'☆'.repeat(3-st):'🔒')+'</small>';b.disabled=i>=save.frei;b.onclick=()=>starte(i);g.appendChild(b);});zeige('levels');}
+  b.innerHTML=(i+1)+'<small>'+(i<save.frei?'★'.repeat(st)+'☆'.repeat(3-st):'')+'</small>';b.disabled=i>=save.frei;b.onclick=()=>starte(i);g.appendChild(b);});zeige('levels');}
 // Knöpfe
 $('bw').onclick=()=>{Ton.start();starte(Math.min(save.akt||0,save.frei-1));};
 $('bl').onclick=()=>{Ton.start();levelGitter();};$('lb').onclick=()=>zeige('start');

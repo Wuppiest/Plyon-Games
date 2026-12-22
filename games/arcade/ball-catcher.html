@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de" style="--a:#6fe8d5">
 <head>
+<script src="../../assets/icons.js"></script>
 <script src="../../assets/retro.js" data-px="3" data-scene="city"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -253,7 +254,7 @@
   </div>
   <div class="hud-cell">
     <div class="hud-lbl">Leben</div>
-    <div class="hud-val" id="livesVal">♥♥♥</div>
+    <div class="hud-val" id="livesVal"></div>
   </div>
   <div class="hud-cell">
     <div class="hud-lbl">Best</div>
@@ -578,7 +579,7 @@
     ctx.fillStyle  = '#ff003c';
     ctx.font = `bold ${Math.round(o.r*1.1)}px monospace`;
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText('💣', o.x, o.y+1);
+    ctx.fillText('', o.x, o.y+1);
 
     ctx.restore();
   }
@@ -671,7 +672,7 @@
     loseLife();
     playBombCatch();
     spawnParticles(o.x, o.y, '#ff003c', true);
-    floatText(o.x, o.y, '💥 -1', '#ff003c');
+    floatText(o.x, o.y, ' -1', '#ff003c');
   }
 
   function onMiss(o) {
@@ -740,7 +741,7 @@
     document.getElementById('hsVal').textContent    = hs;
     document.getElementById('hsOver').textContent   = hs;
     document.getElementById('finalScore').textContent = score;
-    const hearts = '♥'.repeat(Math.max(0,lives)) + '♡'.repeat(Math.max(0,3-lives));
+    const hearts = ''.repeat(Math.max(0,lives)) + '♡'.repeat(Math.max(0,3-lives));
     document.getElementById('livesVal').textContent = hearts;
   }
 
@@ -799,7 +800,7 @@
     pauseOverlay.classList.remove('visible');
     playGameOver();
     updateHUD();
-    document.getElementById('finalTime').textContent = '⏱ ' + fmtTime(elapsedSecs);
+    document.getElementById('finalTime').textContent = ' ' + fmtTime(elapsedSecs);
     setTimeout(()=>
       document.getElementById('gameOverScreen').classList.remove('hidden'), 700);
   }

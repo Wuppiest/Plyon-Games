@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head>
+<script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Polarmix Solo</title>
@@ -143,7 +144,7 @@ button { font: inherit; color: inherit; border: 0; cursor: pointer; touch-action
   <button id="kMenue" class="rund" aria-label="Menü">☰</button>
   <button id="kBlick" class="rund" aria-label="Blick zurücksetzen">⟲</button>
   <div id="runde">Runde 1</div>
-  <div id="testband" class="versteckt">🤖 Bot</div>
+  <div id="testband" class="versteckt"> Bot</div>
   <div id="unten">
     <div id="status">…</div>
     <div id="knoepfe">
@@ -222,7 +223,7 @@ button { font: inherit; color: inherit; border: 0; cursor: pointer; touch-action
 
 <div id="ohne3d" class="schicht">
   <div class="box">
-    <h2>Oh, keine 3D-Grafik 🥶</h2>
+    <h2>Oh, keine 3D-Grafik </h2>
     <p id="o3Text">Dein Gerät oder Browser kann gerade keine 3D-Grafik (WebGL) anzeigen. Versuch es mit einem anderen Browser oder starte das Gerät neu.</p>
   </div>
 </div>
@@ -1729,8 +1730,8 @@ var Ton = (function () {
     if (G.kaputt) txt = 'Spielstand kann nicht geladen werden';
     else if (G.status === 'done' || P.ende) txt = 'Partie vorbei';
     else if (!G.S) txt = 'Warte auf den ersten Zug von ' + gegnerName() + ' …';
-    else if (G.beschaeftigt && !meinZug() && !G.gesendet) txt = '🤖 ' + gegnerName() + ' zieht …';
-    else if (G.gesendet || G.botDenkt) txt = '🤖 ' + gegnerName() + ' überlegt …';
+    else if (G.beschaeftigt && !meinZug() && !G.gesendet) txt = ' ' + gegnerName() + ' zieht …';
+    else if (G.gesendet || G.botDenkt) txt = ' ' + gegnerName() + ' überlegt …';
     else if (meinZug()) {
       st.classList.add('meins');
       var u = schritteUebrig(), max = R.schritteErlaubt(G.P);
@@ -1746,7 +1747,7 @@ var Ton = (function () {
         st.appendChild(sp);
       }
       txt = null;
-    } else txt = '🤖 ' + gegnerName() + ' überlegt …';
+    } else txt = ' ' + gegnerName() + ' überlegt …';
     if (txt !== null) st.textContent = txt;
     var zeigZ = meinZug() && G.entwurf.length > 0;
     $('kZurueck').classList.toggle('versteckt', !zeigZ);
@@ -1755,7 +1756,7 @@ var Ton = (function () {
     $('kFertig').textContent = kannPassen() ? 'Passen' : '✓ Fertig';
     $('kFertig').classList.toggle('puls', zeigF && schritteUebrig() <= 0);
     $('kFertig').disabled = G.beschaeftigt; $('kZurueck').disabled = G.beschaeftigt;
-    $('testband').textContent = '🤖 Bot: ' + STUFE_NAME[botStufe()];
+    $('testband').textContent = ' Bot: ' + STUFE_NAME[botStufe()];
     $('testband').classList.toggle('versteckt', G.modus !== 'solo');
     $('mAufgeben').classList.toggle('versteckt', !(G.S && G.status === 'play' && !G.P.ende));
     uhrAnzeige();
@@ -1770,7 +1771,7 @@ var Ton = (function () {
       var laeuft = G.status === 'play' && G.turn === a[1] && G.P && !G.P.ende;
       var ms = c[a[1]] - (laeuft ? performance.now() - G.clockZeit : 0);
       el.classList.remove('versteckt');
-      el.textContent = '⏱ ' + zeit(ms);
+      el.textContent = ' ' + zeit(ms);
       el.classList.toggle('laeuft', laeuft);
       el.classList.toggle('knapp', laeuft && ms < 30000);
     });
@@ -1795,8 +1796,8 @@ var Ton = (function () {
     else if (G.result) grund = G.result.reason || G.result.text || '';
     var ich = G.P.sc[G.sitz], er = G.P.sc[1 - G.sitz];
     $('eIch').textContent = ich; $('eEr').textContent = er;
-    if (sieger === G.sitz) { $('eTitel').textContent = 'Gewonnen! 🎉'; Ton.spiel('sieg'); konfetti(); }
-    else if (sieger === null) { $('eTitel').textContent = 'Unentschieden 🤝'; Ton.spiel('fertig'); }
+    if (sieger === G.sitz) { $('eTitel').textContent = 'Gewonnen! '; Ton.spiel('sieg'); konfetti(); }
+    else if (sieger === null) { $('eTitel').textContent = 'Unentschieden '; Ton.spiel('fertig'); }
     else { $('eTitel').textContent = 'Knapp vorbei!'; Ton.spiel('niederlage'); }
     var t = grund === 'Aufgegeben' ? (sieger === G.sitz ? gegnerName() + ' hat aufgegeben.' : 'Du hast aufgegeben.') : grund ? grund + '.' : '';
     if (sieger !== G.sitz && sieger !== null) t += ' Nächstes Mal mischst du ' + gegnerName() + ' auf!';

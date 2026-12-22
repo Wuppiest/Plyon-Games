@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
+<script src="../../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -52,7 +53,7 @@
   <div id="vignette"></div>
   <div id="policeEdge"></div>
   <div id="lockHint" class="hidden">Klicke ins Spielfeld, um die Maus zu fangen (oder mit gedrückter Maustaste ziehen)</div>
-  <button id="muteBtn" title="Ton an/aus (N)">🔊</button>
+  <button id="muteBtn" title="Ton an/aus (N)"></button>
 </div>
 
 <div id="touch">
@@ -120,13 +121,13 @@
 <div id="pause" class="overlay hidden">
   <div class="menuBox">
     <div class="logo"><span class="l2" style="letter-spacing:.2em">PAUSE</span></div>
-    <div class="btnRow" style="margin-top:16px"><button class="big" id="btnResume">▶ WEITER</button></div>
+    <div class="btnRow" style="margin-top:16px"><button class="big" id="btnResume"> WEITER</button></div>
     <div class="btnRow">
-      <button class="mid" id="btnTime">☀ Tageszeit +3h</button>
-      <button class="mid" id="btnWeather">☁ Wetter</button>
+      <button class="mid" id="btnTime"> Tageszeit +3h</button>
+      <button class="mid" id="btnWeather"> Wetter</button>
       <button class="mid" id="btnMissions">★ Missionen</button>
-      <button class="mid" id="btnMap">🗺 Karte</button>
-      <button class="mid" id="btnAdmin">🛠 Admin</button>
+      <button class="mid" id="btnMap"> Karte</button>
+      <button class="mid" id="btnAdmin"> Admin</button>
       <button class="mid" id="btnMainMenu">⌂ Hauptmenü</button>
     </div>
     <h3 class="sec">Optionen</h3>
@@ -140,7 +141,7 @@
   <div class="menuBox">
     <div class="logo"><span class="l2" style="letter-spacing:.2em">MISSIONEN</span></div>
     <div class="missionList" id="missionList"></div>
-    <div class="btnRow"><button class="mid" id="btnAbort">✖ Aktive Mission abbrechen</button><button class="mid" id="btnCloseMissions">Schließen (ESC)</button></div>
+    <div class="btnRow"><button class="mid" id="btnAbort"> Aktive Mission abbrechen</button><button class="mid" id="btnCloseMissions">Schließen (ESC)</button></div>
   </div>
 </div>
 
@@ -158,11 +159,11 @@
   window.__fatal=function(title,detail){
     if(window.__fatalShown) return; window.__fatalShown=true;
     var f=document.getElementById('fatal');
-    f.innerHTML='<div class="fbox"><h2>⚠ '+esc(title)+'</h2><pre>'+esc(detail)+'</pre><p>Tipps: Aktuellen Browser (Chrome, Edge, Firefox, Safari) verwenden, Hardwarebeschleunigung aktivieren und die Seite über die GitHub-Pages-Adresse öffnen (nicht als lokale Datei).</p><button onclick="location.reload()">Neu laden</button></div>';
+    f.innerHTML='<div class="fbox"><h2> '+esc(title)+'</h2><pre>'+esc(detail)+'</pre><p>Tipps: Aktuellen Browser (Chrome, Edge, Firefox, Safari) verwenden, Hardwarebeschleunigung aktivieren und die Seite über die GitHub-Pages-Adresse öffnen (nicht als lokale Datei).</p><button onclick="location.reload()">Neu laden</button></div>';
     f.style.display='flex'; var l=document.getElementById('loading'); if(l) l.style.display='none';
   };
   window.__diag=function(msg){
-    var d=document.getElementById('diag'); if(!d) return; d.style.display='block'; d.textContent='⚠ '+msg;
+    var d=document.getElementById('diag'); if(!d) return; d.style.display='block'; d.textContent=' '+msg;
     clearTimeout(window.__diagT); window.__diagT=setTimeout(function(){d.style.display='none';},7000);
   };
   window.addEventListener('error',function(e){

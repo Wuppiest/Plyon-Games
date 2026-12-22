@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head>
+<script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Wichtelglas</title>
@@ -65,7 +66,7 @@ h2 { margin:4px 0 8px; font-size:26px; }
 .mz { width:48px; height:48px; border-radius:50%; border:3px solid #fff; cursor:pointer; position:relative; box-shadow:0 2px 0 #0003; }
 .mz.an { outline:4px solid var(--rot); }
 .mz.zu { opacity:.35; cursor:default; }
-.mz.zu::after { content:"🔒"; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:18px; }
+.mz.zu::after { content:""; position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:18px; }
 .mini { font-size:12px; font-weight:700; opacity:.7; margin-top:6px; }
 table.erg { width:100%; border-collapse:collapse; font-size:14px; font-weight:800; margin:6px 0; }
 table.erg td { padding:3px 4px; border-bottom:1px solid #1d2a4f22; }
@@ -83,7 +84,7 @@ table.erg td:last-child { text-align:right; }
     <div id="mitte"><div id="punkte">0</div><div id="stand">Glas 1/6</div></div>
     <div id="zeit">4:00</div>
   </div>
-  <div id="zuege">Züge <b id="zNow">0</b> · Bestwert <span id="zPar">0</span> · 🎁 <span id="zGift">0</span></div>
+  <div id="zuege">Züge <b id="zNow">0</b> · Bestwert <span id="zPar">0</span> ·  <span id="zGift">0</span></div>
   <div id="pops"></div>
   <div id="unten">
     <div id="links">
@@ -98,7 +99,7 @@ table.erg td:last-child { text-align:right; }
     </div>
     <div id="kreuz">
       <span class="leer"></span><button data-d="0" aria-label="nach hinten kippen">▲</button><span class="leer"></span>
-      <button data-d="3" aria-label="nach links kippen">◀</button><span class="leer"></span><button data-d="1" aria-label="nach rechts kippen">▶</button>
+      <button data-d="3" aria-label="nach links kippen"></button><span class="leer"></span><button data-d="1" aria-label="nach rechts kippen"></button>
       <span class="leer"></span><button data-d="2" aria-label="nach vorne kippen">▼</button><span class="leer"></span>
     </div>
   </div>
@@ -440,7 +441,7 @@ function animSchritt(dt) {
     const gi = L.gifts.findIndex(q => q[0] === g.p[0] && q[1] === g.p[1]);
     if (geschenkObj[gi]) geschenkObj[gi].visible = false;
     glitzer(welt(g.p[0], g.p[1])); geschenkTon(L.gifts.length - a.r.gesammelt.length + a.geholt + (L.gifts.length - st.gifts.length));
-    save.geschenke++; popup3d(welt(g.p[0], g.p[1]), '🎁', 'gold');
+    save.geschenke++; popup3d(welt(g.p[0], g.p[1]), '', 'gold');
   }
   if (k >= 1) {
     st = a.r.neu; anim = null; kippZiel.set(0, 0); zeigeStellung();
@@ -511,7 +512,7 @@ function rundeEnde(alle) {
   zeigeSchirm(`<h2>${alle ? 'Alle Gläser geschafft!' : 'Die Zeit ist um!'}</h2>
     <div class="sterne">${[0, 1, 2].map(i => i < sterne ? '★' : '<span class="leer">★</span>').join('')}</div>
     <div class="gross">${p.toLocaleString('de-DE')}</div>
-    <div class="info">${neu ? '🎉 Neuer Rekord!' : 'Rekord: ' + alt.toLocaleString('de-DE')}</div>
+    <div class="info">${neu ? ' Neuer Rekord!' : 'Rekord: ' + alt.toLocaleString('de-DE')}</div>
     <table class="erg">${zeilen}</table>
     <div class="info">Restzeit: ${Math.max(0, Math.round(spiel.zeit))} s</div>
     <button class="knopf haupt" id="nochmal">Nochmal</button>
@@ -558,7 +559,7 @@ const BILD = {
 function startSchirm() {
   spiel && (spiel.laeuft = false); $('#hud').classList.remove('an');
   const mz = MUETZEN.map((m, i) => `<div class="mz ${save.geschenke >= m.ab ? '' : 'zu'} ${save.muetze === i ? 'an' : ''}" data-i="${i}" title="${m.n} (ab ${m.ab} Geschenken)" style="background:${m.css}"></div>`).join('');
-  const pk = PAKETE.map((p, i) => `<div class="paket"><button class="knopf ${i === 0 ? 'haupt' : ''}" data-p="${i}" ${freiPaket(i) ? '' : 'disabled'}>${freiPaket(i) ? '' : '🔒 '}${i + 1}. ${p.name}<small>${freiPaket(i) ? 'Rekord ' + save.rekord[i].toLocaleString('de-DE') : 'Erst 1 Stern im Paket davor'}</small></button><div class="sterne" style="font-size:20px">${[0, 1, 2].map(k => k < save.sterne[i] ? '★' : '<span class="leer">★</span>').join('')}</div></div>`).join('');
+  const pk = PAKETE.map((p, i) => `<div class="paket"><button class="knopf ${i === 0 ? 'haupt' : ''}" data-p="${i}" ${freiPaket(i) ? '' : 'disabled'}>${freiPaket(i) ? '' : ' '}${i + 1}. ${p.name}<small>${freiPaket(i) ? 'Rekord ' + save.rekord[i].toLocaleString('de-DE') : 'Erst 1 Stern im Paket davor'}</small></button><div class="sterne" style="font-size:20px">${[0, 1, 2].map(k => k < save.sterne[i] ? '★' : '<span class="leer">★</span>').join('')}</div></div>`).join('');
   zeigeSchirm(`<div class="logo">Wichtelglas</div><div class="unter">Kipp die Schneekugel – Pim rutscht zu den Geschenken!</div>
     ${pk}
     <div class="reihe"><button class="knopf" id="sogeht">So geht's</button><button class="knopf" id="tonK">Ton: ${save.ton ? 'an' : 'aus'}</button><button class="knopf" id="grafK">${grafikName()}</button></div>

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
+<script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Kernschutz</title>
@@ -108,7 +109,7 @@
 </div>
   <h1>Kernschutz</h1>
   <p class="sub">Verteidige den Kern gegen Wellen von Drohnen.</p>
-  <div class="how"><div><svg viewBox="0 0 34 34"><rect width="34" height="34" rx="9" fill="#22d3ee" fill-opacity=".18"/><circle cx="17" cy="17" r="7" fill="none" stroke="#22d3ee" stroke-width="2.5"/><circle cx="17" cy="17" r="3" fill="#fff"/><path d="M22 12l6-5" stroke="#22d3ee" stroke-width="3" stroke-linecap="round"/></svg><span>Dein Kern schießt von selbst. Mit der Maus zielst du, am Handy zielt er auf den nächsten Gegner.</span></div><div><svg viewBox="0 0 34 34"><rect width="34" height="34" rx="9" fill="#f472b6" fill-opacity=".18"/><path d="M8 10l10 4-8 6z" fill="#f472b6"/><path d="M26 22l-8-1 4-7z" fill="#22d3ee"/><polygon points="22,6 26,8 26,12 22,14 18,12 18,8" fill="#fbbf24"/></svg><span>Drohnen kommen von allen Seiten. Berührt eine den Kern, verliert er ein Leben (♥).</span></div><div><svg viewBox="0 0 34 34"><rect width="34" height="34" rx="9" fill="#8b5cf6" fill-opacity=".18"/><rect x="6" y="9" width="6" height="16" rx="2" fill="#8b5cf6"/><rect x="14" y="9" width="6" height="16" rx="2" fill="#22d3ee"/><rect x="22" y="9" width="6" height="16" rx="2" fill="#8b5cf6"/></svg><span>Nach jeder Welle wählst du ein Upgrade: antippen oder Taste 1, 2, 3.</span></div></div>
+  <div class="how"><div><svg viewBox="0 0 34 34"><rect width="34" height="34" rx="9" fill="#22d3ee" fill-opacity=".18"/><circle cx="17" cy="17" r="7" fill="none" stroke="#22d3ee" stroke-width="2.5"/><circle cx="17" cy="17" r="3" fill="#fff"/><path d="M22 12l6-5" stroke="#22d3ee" stroke-width="3" stroke-linecap="round"/></svg><span>Dein Kern schießt von selbst. Mit der Maus zielst du, am Handy zielt er auf den nächsten Gegner.</span></div><div><svg viewBox="0 0 34 34"><rect width="34" height="34" rx="9" fill="#f472b6" fill-opacity=".18"/><path d="M8 10l10 4-8 6z" fill="#f472b6"/><path d="M26 22l-8-1 4-7z" fill="#22d3ee"/><polygon points="22,6 26,8 26,12 22,14 18,12 18,8" fill="#fbbf24"/></svg><span>Drohnen kommen von allen Seiten. Berührt eine den Kern, verliert er ein Leben ().</span></div><div><svg viewBox="0 0 34 34"><rect width="34" height="34" rx="9" fill="#8b5cf6" fill-opacity=".18"/><rect x="6" y="9" width="6" height="16" rx="2" fill="#8b5cf6"/><rect x="14" y="9" width="6" height="16" rx="2" fill="#22d3ee"/><rect x="22" y="9" width="6" height="16" rx="2" fill="#8b5cf6"/></svg><span>Nach jeder Welle wählst du ein Upgrade: antippen oder Taste 1, 2, 3.</span></div></div>
   <button class="btn" id="bCont" style="display:none">Weiterspielen</button>
   <button class="btn" id="bNew">Spielen</button>
   <div class="row"><span class="lbl">Ton</span><div class="seg" data-set="ton"><button data-v="1">An</button><button data-v="0">Aus</button></div></div>
@@ -231,7 +232,7 @@ const Arcade = { legacy(def) { DEF = def; } };
     splitter: { r: 15, sp: 55, hp: 2, col: C.green, pts: 25 },
   };
   Arcade.legacy({
-    id: 'defense', name: 'Kernschutz', cat: 'Shooter', glyph: '🔰', colors: [C.violet, C.cyan],
+    id: 'defense', name: 'Kernschutz', cat: 'Shooter', glyph: '', colors: [C.violet, C.cyan],
     desc: 'Verteidige den Kern gegen Wellen von Drohnen. Nach jeder Welle wählst du ein Upgrade.',
     controls: '[Maus] zielen (Dauerfeuer) | Upgrade: Klick oder [1][2][3]', touch: null,
     lives: 5, comboTime: 1.5,
@@ -704,7 +705,7 @@ const CFG = {
     $('hWave').textContent = g.s.wave;
     $('hBest').textContent = Math.max(SAVE.best, sc).toLocaleString('de-DE');
     $('hLivesBox').style.display = DEF.lives ? '' : 'none';
-    if (DEF.lives) $('lives').textContent = '♥'.repeat(Math.min(lv, 8)) || '–';
+    if (DEF.lives) $('lives').textContent = ''.repeat(Math.min(lv, 8)) || '–';
   }
 
   /* ---------- Größe: Spielfläche passt sich dem Fenster an, scharf gezeichnet ---------- */

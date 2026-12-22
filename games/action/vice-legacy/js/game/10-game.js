@@ -107,7 +107,7 @@ const Missions = {
   },
   m1(dt, P, pos) {
     const car = this.d.car; if (!car || car.dead || car.sinking || car.removed) return 'fail:Der Cometa GT wurde zerstört.'; const inCar = P.vehicle === car;
-    if (this.step === 0) { this.objective = 'Stiehl den <b>goldenen Cometa GT</b> auf dem Parkplatz in Palm Heights.'; this.setWP(car.pos); if (inCar) { this.step = 1; Wanted.set(Math.max(Wanted.level, 2)); UI.notify('🚨 Alarmanlage! Die Polizei ist unterwegs.'); } return; }
+    if (this.step === 0) { this.objective = 'Stiehl den <b>goldenen Cometa GT</b> auf dem Parkplatz in Palm Heights.'; this.setWP(car.pos); if (inCar) { this.step = 1; Wanted.set(Math.max(Wanted.level, 2)); UI.notify(' Alarmanlage! Die Polizei ist unterwegs.'); } return; }
     if (!inCar) { this.objective = 'Steig wieder in den <b>Cometa GT</b>.'; this.setWP(car.pos); return; }
     if (this.step === 1) { this.objective = 'Hänge die <b>Polizei</b> ab.'; this.setWP(null); if (Wanted.level === 0) this.step = 2; return; }
     if (Wanted.level > 0) { this.objective = 'Zuerst die <b>Polizei</b> abhängen!'; this.setWP(null); return; }
@@ -116,11 +116,11 @@ const Missions = {
   },
   m2(dt, P, pos) {
     const CPS = this.d.cps;
-    if (this.step === 0) { this.objective = 'Hol das <b>Paket</b> am Neon Plaza ab.'; this.setWP(LOC.plaza); if (Math.hypot(pos.x - LOC.plaza.x, pos.z - LOC.plaza.z) < 4) { this.step = 1; this.timer = 110; UI.notify('📦 Paket erhalten! Schnapp dir ein Fahrzeug – die Zeit läuft.'); Audio.pickup(); } return; }
+    if (this.step === 0) { this.objective = 'Hol das <b>Paket</b> am Neon Plaza ab.'; this.setWP(LOC.plaza); if (Math.hypot(pos.x - LOC.plaza.x, pos.z - LOC.plaza.z) < 4) { this.step = 1; this.timer = 110; UI.notify(' Paket erhalten! Schnapp dir ein Fahrzeug – die Zeit läuft.'); Audio.pickup(); } return; }
     this.timer -= dt; if (this.timer <= 0) return 'fail:Die Zeit ist abgelaufen.';
     const i = this.step - 1, cp = CPS[i], last = i === CPS.length - 1;
     this.objective = last ? 'Übergib das Paket an <b>Kais Safehouse</b>.' : `Fahre durch <b>Checkpoint ${i + 1}/${CPS.length - 1}</b>.`; this.setWP(cp, 9);
-    if (Math.hypot(pos.x - cp.x, pos.z - cp.z) < 10) { if (last) { this.d.bonus = Math.floor(this.timer) * 40; return 'done'; } this.step++; this.timer += 25; Audio.click(990); UI.notify(`✔ Checkpoint ${i + 1} · +25 s`); }
+    if (Math.hypot(pos.x - cp.x, pos.z - cp.z) < 10) { if (last) { this.d.bonus = Math.floor(this.timer) * 40; return 'done'; } this.step++; this.timer += 25; Audio.click(990); UI.notify(` Checkpoint ${i + 1} · +25 s`); }
   },
   m3(dt, P, pos) {
     const Y = LOC.portYard;
@@ -130,7 +130,7 @@ const Missions = {
         this.pkgMesh.position.set(Y.x, terrainHeight(Y.x, Y.z) + 0.3, Y.z); this.pkgMesh.visible = true; UI.notify('Die Cuervos-Crew bewacht das Paket!'); } return; }
     if (this.step === 1) { const alive = this.d.gang.filter(n => n.alive && n.kind === 'gang' && NPCS.list.includes(n)).length, killed = this.d.gang.length - alive;
       this.objective = `Schalte die <b>Cuervos-Crew</b> aus <i>(${killed}/${this.d.gang.length})</i>.`; this.setWP(null); if (alive === 0) { this.step = 2; UI.notify('Crew ausgeschaltet – hol dir das Paket!'); } return; }
-    if (this.step === 2) { this.objective = 'Sichere das <b>Paket</b>.'; this.setWP(Y, 2.5); this.pkgMesh.rotation.y += dt; if (Math.hypot(pos.x - Y.x, pos.z - Y.z) < (P.vehicle ? 3.5 : 2.2)) { this.step = 3; this.pkgMesh.visible = false; Audio.pickup(); UI.notify('📦 Paket gesichert!'); } return; }
+    if (this.step === 2) { this.objective = 'Sichere das <b>Paket</b>.'; this.setWP(Y, 2.5); this.pkgMesh.rotation.y += dt; if (Math.hypot(pos.x - Y.x, pos.z - Y.z) < (P.vehicle ? 3.5 : 2.2)) { this.step = 3; this.pkgMesh.visible = false; Audio.pickup(); UI.notify(' Paket gesichert!'); } return; }
     this.objective = 'Bring das Paket zu <b>Kais Safehouse</b>.' + (Wanted.level > 0 ? ' <i>(Polizei vorher abhängen)</i>' : ''); this.setWP(LOC.safehouse, 4);
     if (Math.hypot(pos.x - LOC.safehouse.x, pos.z - LOC.safehouse.z) < 6 && Wanted.level === 0) return 'done';
   },
@@ -141,7 +141,7 @@ const Missions = {
     this.timer -= dt; if (this.timer <= 0) return 'fail:Zu langsam!';
     const R = this.d.rings, i = this.step - 1;
     if (i < R.length) { const r = R[i]; this.d.ringMode = true; this.objective = `Fliege durch <b>Ring ${i + 1}/${R.length}</b>.`; this.setWP(r, 14); this.ringMarker.show(true); this.ringMarker.group.position.copy(r);
-      if (pos.distanceTo(r) < 15) { this.step++; Audio.click(1200); UI.notify(`✔ Ring ${i + 1}`); } return; }
+      if (pos.distanceTo(r) < 15) { this.step++; Audio.click(1200); UI.notify(` Ring ${i + 1}`); } return; }
     this.ringMarker.show(false); this.d.ringMode = false; const hp = LOC.helipads[1]; this.objective = 'Lande auf dem <b>Helipad</b> der Air Base.'; this.setWP(hp, 8);
     if (Math.hypot(pos.x - hp.x, pos.z - hp.z) < 12 && heli.onGround) { this.d.bonus = Math.floor(this.timer) * 20; return 'done'; }
   },
@@ -152,7 +152,7 @@ const Missions = {
     if (GS.state === STATES.MISSION_ACTIVE) GS.set(STATES.PLAYING);
   },
   complete() { setTimeout(() => Save.save(true), 100); const m = this.active, reward = m.reward + (this.d.bonus || 0); GS.addMoney(reward); this.done.add(m.id); UI.bigText('MISSION ERFOLGREICH', `${m.title} · +$${reward.toLocaleString('de-DE')}`, 'passed', 4); Audio.jingle(true); this.cleanup(); UI.buildMissionList(); },
-  fail(reason, silent = false) { if (!this.active) return; const m = this.active; this.cleanup(); if (silent) UI.notify(`✖ ${m.title} fehlgeschlagen`); else { UI.bigText('MISSION FEHLGESCHLAGEN', reason, 'failed', 3.5); Audio.jingle(false); } },
+  fail(reason, silent = false) { if (!this.active) return; const m = this.active; this.cleanup(); if (silent) UI.notify(` ${m.title} fehlgeschlagen`); else { UI.bigText('MISSION FEHLGESCHLAGEN', reason, 'failed', 3.5); Audio.jingle(false); } },
 };
 
 // ---------- KAMERA ----------
@@ -197,7 +197,7 @@ const Cam = {
   applyShake(dt) { if (this.shake > 0) { const s = this.shake * 0.35; camera.position.x += rand(-s, s); camera.position.y += rand(-s, s); camera.position.z += rand(-s, s); this.shake = Math.max(0, this.shake - dt * 2.5); } },
   setFov(f) { if (Math.abs(camera.fov - f) > 0.01) { camera.fov = f; camera.updateProjectionMatrix(); } },
   startSwitch() {
-    if (GS.switching || this.sw) return; if (Wanted.level > 0) { UI.notify('✖ Wechsel nicht möglich – du wirst gesucht!'); Audio.empty(); return; }
+    if (GS.switching || this.sw) return; if (Wanted.level > 0) { UI.notify(' Wechsel nicht möglich – du wirst gesucht!'); Audio.empty(); return; }
     const toIdx = 1 - Player.idx; Audio.setHorn(false); this.sw = { t: 0, from: camera.position.clone(), look: this.pivot.clone(), toIdx, swapped: false }; GS.switching = true; Audio.whoosh(); UI.switchOverlay(toIdx);
   },
   updateSwitch(dt) {
@@ -248,9 +248,9 @@ const UI = {
     el.querySelector('[data-o=touch]').onchange = (e) => { Settings.touch = e.target.checked; saveSettings(); $('touch').classList.toggle('on', Settings.touch && GS.state !== STATES.MENU); };
     this.syncOptions();
   },
-  syncOptions() { for (const el of document.querySelectorAll('[data-o]')) { const k = el.dataset.o; if (k === 'sound') el.textContent = Settings.sound ? 'AN' : 'AUS'; else if (el.type === 'checkbox') el.checked = !!Settings[k]; else el.value = Settings[k]; } $('muteBtn').textContent = Settings.sound ? '🔊' : '🔇'; },
+  syncOptions() { for (const el of document.querySelectorAll('[data-o]')) { const k = el.dataset.o; if (k === 'sound') el.textContent = Settings.sound ? 'AN' : 'AUS'; else if (el.type === 'checkbox') el.checked = !!Settings[k]; else el.value = Settings[k]; } $('muteBtn').textContent = Settings.sound ? '' : ''; },
   buildMissionList() {
-    $('missionList').innerHTML = Missions.defs.map(d => `<div class="missionItem" data-m="${d.id}"><div class="num">${d.id}</div><div><h4>${d.title} ${Missions.done.has(d.id) ? '✔' : ''}</h4><p>${d.desc}</p></div><div class="rew">$${d.reward.toLocaleString('de-DE')}</div></div>`).join('');
+    $('missionList').innerHTML = Missions.defs.map(d => `<div class="missionItem" data-m="${d.id}"><div class="num">${d.id}</div><div><h4>${d.title} ${Missions.done.has(d.id) ? '' : ''}</h4><p>${d.desc}</p></div><div class="rew">$${d.reward.toLocaleString('de-DE')}</div></div>`).join('');
     for (const el of document.querySelectorAll('.missionItem')) el.onclick = () => { Missions.start(+el.dataset.m); Game.resume(); };
   },
   set(id, val, prop = 'textContent') { if (this.last[id] !== val) { this.last[id] = val; $(id)[prop] = val; } },
@@ -268,13 +268,13 @@ const UI = {
     $('hpFill').style.width = Math.max(0, c.health) + '%'; $('armorFill').style.width = Math.max(0, c.armor) + '%';
     CFG.CHARACTERS.forEach((_, i) => { const a = i === Player.idx; if (this.last['chip' + i] !== a) { this.last['chip' + i] = a; $('chip' + i).classList.toggle('active', a); } });
     const v = c.vehicle, air = v && v.air; $('speedo').classList.toggle('hidden', !v || air); $('flightHud').classList.toggle('hidden', !air); $('horizon').style.display = air && v.cls === 'plane' ? 'block' : 'none';
-    if (v && !air) { this.set('vehName', v.spec.name + (v.cls === 'car' && !v.isBike ? ` · ${v.gear < 0 ? 'R' : v.gear}. Gang` : '')); this.set('speedVal', String(Math.round(v.hspeed * 3.6))); $('vehHp').style.width = (v.health / v.spec.hp * 100) + '%'; $('nitroFill').style.width = (v.nitro * 100) + '%'; this.set('radioName', Audio.station ? '📻 ' + RADIO[Audio.station].name : ''); }
+    if (v && !air) { this.set('vehName', v.spec.name + (v.cls === 'car' && !v.isBike ? ` · ${v.gear < 0 ? 'R' : v.gear}. Gang` : '')); this.set('speedVal', String(Math.round(v.hspeed * 3.6))); $('vehHp').style.width = (v.health / v.spec.hp * 100) + '%'; $('nitroFill').style.width = (v.nitro * 100) + '%'; this.set('radioName', Audio.station ? ' ' + RADIO[Audio.station].name : ''); }
     if (air) { const agl = v.pos.y - Math.max(0, terrainHeight(v.pos.x, v.pos.z)); this.set('fhName', v.spec.name); this.set('fhSpeed', String(Math.round(v.speed * 3.6))); this.set('fhAlt', String(Math.round(agl))); this.set('fhVs', v.vel.y.toFixed(1));
       this.set('fhThr', v.cls === 'heli' ? String(Math.round(v.rotorSpin * 100)) : String(Math.round(v.thr * 100))); this.set('fhWarn', v.stall && !v.onGround ? 'STALL!' : agl < 40 && v.vel.y < -8 ? 'PULL UP!' : v.boosting ? 'NACHBRENNER' : '');
       $('fhHp').style.width = (v.health / v.spec.hp * 100) + '%'; if (v.cls === 'plane') { const roll = Math.atan2(v.right.y, v.up.y); $('horizon').style.transform = `rotate(${-roll}rad) translateY(${clamp(Math.asin(clamp(v.fwd.y, -1, 1)) * 300, -150, 150)}px)`; } }
     this.set('clock', Env.clockStr()); this.set('weatherName', Env.weather.name); const tp = Player.targetPos(); this.set('zoneName', zoneLabel(tp.x, tp.z));
     this.set('objective', Missions.objective || Act.objective, 'innerHTML');
-    if (Missions.timer != null) { const t = Math.max(0, Missions.timer); this.set('timerBox', `⏱ ${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`); $('timerBox').classList.toggle('low', t < 10); } else this.set('timerBox', '');
+    if (Missions.timer != null) { const t = Math.max(0, Missions.timer); this.set('timerBox', ` ${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`); $('timerBox').classList.toggle('low', t < 10); } else this.set('timerBox', '');
     const aimingNow = c.aiming && !c.weapon.melee, ah = Player.aimHit, onT = aimingNow && ah && ((ah.npc && ah.npc.alive) || (ah.vehicle && !ah.vehicle.dead));
     const cls = (aimingNow || (v && v.spec.guns) ? '' : 'small') + (onT ? ' target' : ''); if (this.last.ch !== cls) { this.last.ch = cls; $('crosshair').className = cls; }
     $('crosshair').style.display = (c.swim || GS.switching || (air && !v.spec.guns)) ? 'none' : '';
@@ -302,7 +302,7 @@ const UI = {
     const to = (x, z, cl = true) => { const dx = (x - p.x) * zoom, dy = (z - p.z) * zoom; let rx = dx * cs - dy * sn, ry = dx * sn + dy * cs; const l = Math.hypot(rx, ry); if (cl && l > R - 14) { rx *= (R - 14) / l; ry *= (R - 14) / l; } return [R + rx, R + ry, l]; };
     const dot = (x, z, color, r = 6, cl = false) => { const [sx, sy, l] = to(x, z, cl); if (!cl && l > R) return; g.beginPath(); g.arc(sx, sy, r, 0, Math.PI * 2); g.fillStyle = color; g.fill(); g.lineWidth = 2; g.strokeStyle = '#000'; g.stroke(); };
     const icon = (x, z, color, txt, cl = false) => { const [sx, sy, l] = to(x, z, cl); if (!cl && l > R) return; g.beginPath(); g.arc(sx, sy, 11, 0, Math.PI * 2); g.fillStyle = color; g.fill(); g.lineWidth = 2.5; g.strokeStyle = '#fff'; g.stroke(); g.fillStyle = '#fff'; g.font = 'bold 13px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(txt, sx, sy + 1); };
-    for (const [L, col2, t] of [[LOC.hospital, '#d22', '+'], [LOC.police, '#2a5bd8', '★'], [LOC.safehouse, '#1fb5a8', 'K'], [LOC.base, '#6a7a4a', '✈'], [LOC.marina, '#2a8ad8', '⚓']]) if (L) icon(L.x, L.z, col2, t);
+    for (const [L, col2, t] of [[LOC.hospital, '#d22', '+'], [LOC.police, '#2a5bd8', '★'], [LOC.safehouse, '#1fb5a8', 'K'], [LOC.base, '#6a7a4a', ''], [LOC.marina, '#2a8ad8', '']]) if (L) icon(L.x, L.z, col2, t);
     if (!Missions.active) Missions.defs.forEach((d, i) => { const m = Missions.startMarkers[i].pos; icon(m.x, m.z, d.color, String(d.id), true); });
     for (const o of VS.list) { if (o.ai && (o.ai.mode === 'police' || o.ai.mode === 'polboat') && Wanted.level > 0 || o.policeHeli) dot(o.pos.x, o.pos.z, Math.floor(GameTime * 5) % 2 ? '#ff2040' : '#2a6aff', 7, true); else if (o.air && !o.driver && !o.dead) dot(o.pos.x, o.pos.z, '#cfd8e0', 4.5); }
     for (const n of NPCS.list) { if (!n.alive) continue; if (n.kind === 'cop' && Wanted.level > 0) dot(n.pos.x, n.pos.z, '#4a8aff', 4.5); else if (n.kind === 'gang' && n.missionTarget) dot(n.pos.x, n.pos.z, '#ff2a2a', 6, true); }
@@ -337,7 +337,7 @@ const BigMap = {
   close() { $('bigMap').classList.add('hidden'); this.isOpen = false; if (GS.playing) In.lock(); },
   init() {
     const cv = $('bigMapCanvas'); cv.addEventListener('pointerdown', (e) => { const r = cv.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width * 2 * WS - WS, z = (e.clientY - r.top) / r.height * 2 * WS - WS;
-      if (e.shiftKey || this.tp) { Player.teleport(x, z); this.close(); } else { Missions.userWP = V3(x, terrainHeight(x, z), z); UI.notify('📍 Wegpunkt gesetzt'); this.draw(); } });
+      if (e.shiftKey || this.tp) { Player.teleport(x, z); this.close(); } else { Missions.userWP = V3(x, terrainHeight(x, z), z); UI.notify(' Wegpunkt gesetzt'); this.draw(); } });
     $('mapClose').onclick = () => this.close(); $('mapTp').onclick = () => { this.tp = !this.tp; $('mapTp').textContent = 'Teleport-Modus: ' + (this.tp ? 'AN' : 'AUS'); };
   },
   draw() {
@@ -367,10 +367,10 @@ const AdminUI = {
   build() {
     const el = $('admin'), P = Player.active; const tg = (key, label) => `<button data-tg="${key}" class="${Admin[key] ? 'on' : ''}">${label}</button>`;
     const locs = [['Downtown', DOWNTOWN.x, DOWNTOWN.z], ['Strand', LOC.beach.x - 30, LOC.beach.z], ['Marina', LOC.marina.x - 25, LOC.marina.z], ['Hafen', LOC.portYard.x, LOC.portYard.z - 30], ['Air Base', LOC.base.x, LOC.base.z], ['Rollbahn', LOC.runway.x, LOC.runway.z], ['Gipfel', LOC.summit.x + 8, LOC.summit.z + 8], ['Leuchtturm', LOC.lighthouse.x - 12, LOC.lighthouse.z], ['Safehouse', LOC.safehouse.x, LOC.safehouse.z], ['Krankenhaus', LOC.hospital.x, LOC.hospital.z], ['Polizei', LOC.police.x, LOC.police.z], ['Neon Plaza', LOC.plaza.x, LOC.plaza.z], ['Little Havana', MIDTOWN.x, MIDTOWN.z], ['Altstadt', OLDTOWN.x + 30, OLDTOWN.z], ['Kendall', SUBURB2.x, SUBURB2.z], ['Everglades', LOC.swamp ? LOC.swamp.x : SWAMP.x, LOC.swamp ? LOC.swamp.z : SWAMP.z], ['Star Island', STAR.x, STAR.z], ['Pier', LOC.pier.x - 20, LOC.pier.z]];
-    el.innerHTML = `<h2>🛠 ADMIN <button class="close" data-a="close">✕</button></h2>
+    el.innerHTML = `<h2> ADMIN <button class="close" data-a="close">✕</button></h2>
       <h3>Spieler</h3><div class="grid">${tg('god', 'Godmode')}${tg('infAmmo', 'Unendl. Munition')}${tg('noclip', 'Noclip / Fliegen')}${tg('oneHit', 'One-Hit-Kill')}${tg('noWanted', 'Nie gesucht')}<button data-a="heal">Heilen + Weste</button><button data-a="money">+$100.000</button><button data-a="ammo">Munition voll</button><button data-a="switch">Figur wechseln</button></div>
       <h3>Fahndung</h3><div class="grid">${[0, 1, 2, 3, 4, 5].map(i => `<button data-w="${i}">${i} ★</button>`).join('')}</div>
-      <h3>Teleport</h3><div class="grid">${locs.map((l, i) => `<button data-tp="${i}">${l[0]}</button>`).join('')}<button data-a="tpwp">→ Wegpunkt</button><button data-a="map">🗺 Karte (Klick-Teleport)</button></div>
+      <h3>Teleport</h3><div class="grid">${locs.map((l, i) => `<button data-tp="${i}">${l[0]}</button>`).join('')}<button data-a="tpwp">→ Wegpunkt</button><button data-a="map"> Karte (Klick-Teleport)</button></div>
       <h3>Fahrzeug spawnen</h3><div class="grid">${Object.entries(CFG.VEHICLES).map(([k, v]) => `<button data-sp="${k}">${v.name}</button>`).join('')}</div>
       <h3>Fahrzeug</h3><div class="grid"><button data-a="repair">Reparieren</button><button data-a="flip">Aufrichten</button>${tg('infNitro', 'Nitro unendlich')}<button data-a="boom">Fahrzeuge in Nähe sprengen</button><button data-a="clearv">Fahrzeuge entfernen</button></div>
       <h3>Welt</h3>
@@ -448,7 +448,7 @@ const MainMenu = {
     $('btnNew').classList.toggle('hidden', !(GS.started || d));
     const src = GS.started ? { money: GS.money, done: [...Missions.done], collected: [...Act.collected], garage: Act.garage } : d;
     const shells = (Act.shells || []).length || 30;
-    $('mmSave').innerHTML = src ? `<span class="chip">💵 <b>$${(src.money || 0).toLocaleString('de-DE')}</b></span><span class="chip">🎬 <b>${(src.done || []).length}</b>/${nM} Missionen</span><span class="chip">🐚 <b>${(src.collected || []).length}</b>/${shells} Muscheln</span><span class="chip">🚗 <b>${(src.garage || []).length}</b> ${(src.garage || []).length === 1 ? 'Fahrzeug' : 'Fahrzeuge'}</span>` : '';
+    $('mmSave').innerHTML = src ? `<span class="chip"> <b>$${(src.money || 0).toLocaleString('de-DE')}</b></span><span class="chip"> <b>${(src.done || []).length}</b>/${nM} Missionen</span><span class="chip"> <b>${(src.collected || []).length}</b>/${shells} Muscheln</span><span class="chip"> <b>${(src.garage || []).length}</b> ${(src.garage || []).length === 1 ? 'Fahrzeug' : 'Fahrzeuge'}</span>` : '';
     $('mmHint').textContent = Settings.touch ? 'Tippe auf SPIELEN' : 'Pfeiltasten + Enter oder Klick';
   },
   // Missions-/Shop-Marker im Titelbild ausblenden und danach exakt wiederherstellen
@@ -487,15 +487,15 @@ const Game = {
   overT: 0, pausedFrom: null, pausedAt: 0, errors: 0,
   start() {
     Audio.init(); Audio.applyVolume(); MainMenu.openPanel(null); $('menu').classList.add('hidden'); MainMenu.restoreMarkers(); Env.time = this.savedTime ?? CFG.START_TIME; $('hud').classList.remove('hidden'); $('touch').classList.toggle('on', !!Settings.touch);
-    if (!GS.started) { GS.started = true; if (Save.has() && Save.load()) setTimeout(() => UI.notify('💾 Spielstand geladen'), 3600); Cam.yaw = Player.active.yaw + Math.PI; Cam.snap = true; UI.bigText('SOLARA ISLAND', 'Kai & Elena · Vice Legacy', 'title', 3.5);
-      UI.help(`Willkommen auf Solara Island!<br>${Settings.touch ? 'Linker Stick: laufen · rechts wischen: Kamera · <b>EIN/AUS</b>: Fahrzeug' : '<kbd>WASD</kbd> laufen · <kbd>F</kbd> Fahrzeug · <kbd>E</kbd> Interaktion · <kbd>U</kbd> Handy · <kbd>TAB</kbd> Figur · <kbd>K</kbd> Karte'}<br>Story-Missionen <b>M1–M7</b>, Shops, Jobs, Zeitrennen ⏱, Stuntsprünge und 30 goldene Muscheln warten. Das <b>HANDY</b> liefert deine Fahrzeuge.`, 12); Audio.setStation(1); }
+    if (!GS.started) { GS.started = true; if (Save.has() && Save.load()) setTimeout(() => UI.notify(' Spielstand geladen'), 3600); Cam.yaw = Player.active.yaw + Math.PI; Cam.snap = true; UI.bigText('SOLARA ISLAND', 'Kai & Elena · Vice Legacy', 'title', 3.5);
+      UI.help(`Willkommen auf Solara Island!<br>${Settings.touch ? 'Linker Stick: laufen · rechts wischen: Kamera · <b>EIN/AUS</b>: Fahrzeug' : '<kbd>WASD</kbd> laufen · <kbd>F</kbd> Fahrzeug · <kbd>E</kbd> Interaktion · <kbd>U</kbd> Handy · <kbd>TAB</kbd> Figur · <kbd>K</kbd> Karte'}<br>Story-Missionen <b>M1–M7</b>, Shops, Jobs, Zeitrennen , Stuntsprünge und 30 goldene Muscheln warten. Das <b>HANDY</b> liefert deine Fahrzeuge.`, 12); Audio.setStation(1); }
     GS.set(Missions.active ? STATES.MISSION_ACTIVE : STATES.PLAYING); Cam.snap = true; In.lock(); renderer.domElement.focus();
   },
   pause() { if (!GS.playing) return; this.pausedFrom = GS.state; GS.set(STATES.PAUSED); this.pausedAt = performance.now(); $('pause').classList.remove('hidden'); UI.syncOptions(); In.unlock(); Audio.setHorn(false); },
   resume() { $('pause').classList.add('hidden'); $('missionMenu').classList.add('hidden'); if (GS.state !== STATES.PAUSED) return; GS.set(Missions.active ? STATES.MISSION_ACTIVE : STATES.PLAYING); In.lock(); },
   openMissions() { if (GS.playing) { this.pausedFrom = GS.state; GS.set(STATES.PAUSED); this.pausedAt = performance.now(); } else if (GS.state !== STATES.PAUSED) return; $('pause').classList.add('hidden'); UI.buildMissionList(); $('missionMenu').classList.remove('hidden'); In.unlock(); },
   mainMenu() { this.savedTime = Env.time; MainMenu.refresh(); MainMenu.openPanel(null); $('pause').classList.add('hidden'); $('missionMenu').classList.add('hidden'); $('hud').classList.add('hidden'); $('touch').classList.remove('on'); GS.set(STATES.MENU); $('menu').classList.remove('hidden'); UI.syncOptions(); },
-  toggleSound() { Settings.sound = !Settings.sound; saveSettings(); Audio.init(); Audio.applyVolume(); UI.syncOptions(); UI.notify(Settings.sound ? '🔊 Ton an' : '🔇 Ton aus'); },
+  toggleSound() { Settings.sound = !Settings.sound; saveSettings(); Audio.init(); Audio.applyVolume(); UI.syncOptions(); UI.notify(Settings.sound ? ' Ton an' : ' Ton aus'); },
   applyQuality() {
     const q = Q(); renderer.setPixelRatio(q.pr); renderer.setSize(innerWidth, innerHeight); renderer.shadowMap.enabled = q.shadows; Env.applyQuality();
     if (Env.sun.shadow.map) { Env.sun.shadow.map.dispose(); Env.sun.shadow.map = null; } Env.sun.shadow.mapSize.set(q.shadowSize, q.shadowSize);
@@ -506,7 +506,7 @@ const Game = {
   busted() { if (!GS.playing) return; GS.set(STATES.BUSTED); GS.timeScale = 0.4; this.overT = 4; $('gameRoot').classList.add('gray'); const fine = Math.min(GS.money, Math.max(200, Math.round(GS.money * 0.1))); GS.addMoney(-fine); UI.bigText('BUSTED', `Kaution: -$${fine.toLocaleString('de-DE')}`, 'busted', 3.8); Audio.wasted(); Audio.setHorn(false); if (Missions.active) Missions.fail('', true); },
   respawn() {
     const wasWasted = GS.state === STATES.WASTED; $('gameRoot').classList.remove('gray'); GS.timeScale = 1;
-    if (wasWasted) { const fee = Math.min(GS.money, 500); GS.addMoney(-fee); UI.notify(`🏥 Krankenhausrechnung: -$${fee}`); }
+    if (wasWasted) { const fee = Math.min(GS.money, 500); GS.addMoney(-fee); UI.notify(` Krankenhausrechnung: -$${fee}`); }
     Player.respawn(wasWasted ? LOC.hospital : LOC.police); Wanted.clear(true); for (const n of [...NPCS.list]) if (n.kind === 'cop') NPCS.remove(n); GS.set(STATES.PLAYING);
   },
   update(realDt) {

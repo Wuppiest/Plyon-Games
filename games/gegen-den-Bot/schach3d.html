@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head>
+<script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Schach 3D Solo</title>
@@ -145,17 +146,17 @@ button { font: inherit; color: inherit; cursor: pointer; border: none; }
 
 <div class="schicht" id="menue"><div class="fenster">
   <h2 style="text-align:center">Menü</h2>
-  <button class="eintrag" data-m="hilfe"><span class="ico">📖</span>So geht's</button>
-  <button class="eintrag" data-m="statistik"><span class="ico">📊</span>Statistik</button>
-  <button class="eintrag" data-m="stufe"><span class="ico">🤖</span>Bot-Stärke<span class="wert" id="wStufe"></span></button>
-  <button class="eintrag" data-m="liste"><span class="ico">📜</span>Zugliste</button>
-  <button class="eintrag" data-m="bestaetigen"><span class="ico">✅</span>Züge bestätigen<span class="wert" id="wBest"></span></button>
-  <button class="eintrag" data-m="ansicht"><span class="ico">👁️</span>Ansicht<span class="wert" id="wAnsicht"></span></button>
-  <button class="eintrag" data-m="grafik"><span class="ico">✨</span>Grafik<span class="wert" id="wGrafik"></span></button>
-  <button class="eintrag" data-m="ton"><span class="ico">🔊</span>Ton<span class="wert" id="wTon"></span></button>
-  <button class="eintrag" data-m="remis"><span class="ico">🤝</span>Remis anbieten</button>
-  <button class="eintrag" data-m="neu"><span class="ico">🔄</span>Neue Partie</button>
-  <button class="eintrag" data-m="aufgeben"><span class="ico">🏳️</span>Aufgeben</button>
+  <button class="eintrag" data-m="hilfe"><span class="ico"></span>So geht's</button>
+  <button class="eintrag" data-m="statistik"><span class="ico"></span>Statistik</button>
+  <button class="eintrag" data-m="stufe"><span class="ico"></span>Bot-Stärke<span class="wert" id="wStufe"></span></button>
+  <button class="eintrag" data-m="liste"><span class="ico"></span>Zugliste</button>
+  <button class="eintrag" data-m="bestaetigen"><span class="ico"></span>Züge bestätigen<span class="wert" id="wBest"></span></button>
+  <button class="eintrag" data-m="ansicht"><span class="ico"></span>Ansicht<span class="wert" id="wAnsicht"></span></button>
+  <button class="eintrag" data-m="grafik"><span class="ico"></span>Grafik<span class="wert" id="wGrafik"></span></button>
+  <button class="eintrag" data-m="ton"><span class="ico"></span>Ton<span class="wert" id="wTon"></span></button>
+  <button class="eintrag" data-m="remis"><span class="ico"></span>Remis anbieten</button>
+  <button class="eintrag" data-m="neu"><span class="ico"></span>Neue Partie</button>
+  <button class="eintrag" data-m="aufgeben"><span class="ico"></span>Aufgeben</button>
   <div class="reihe" style="margin-top:8px"><button class="knopf" data-m="zu">Schließen</button></div>
 </div></div>
 
@@ -1338,7 +1339,7 @@ var Grafik = (function () {
   function aktiv() { return P; }
   function farbe(G, sitz) { return sitz === G.weiss ? 'w' : 'b'; }
   function sitzVon(G, f) { return f === 'w' ? G.weiss : 1 - G.weiss; }
-  function botName(G) { return '🤖 Bot · ' + STUFE_NAME[G.stufe]; }
+  function botName(G) { return ' Bot · ' + STUFE_NAME[G.stufe]; }
   function gegnerName() { return 'Der Bot'; }
   function binIchDran(G) {
     if (!G || !G.gestartet || G.status !== 'play' || G.rp.ende || G.denkt) return false;
@@ -1434,7 +1435,7 @@ var Grafik = (function () {
     if (G.status !== 'play' || G.rp.ende) t = 'Partie vorbei' + (endeText(G) ? ' – ' + endeText(G).grund : '');
     else if (offen) { t = 'Zug machen?'; kl = 'meins'; }
     else if (binIchDran(G)) { t = schach ? 'Schach! Rette deinen König' : 'Du bist am Zug'; kl = schach ? 'schach' : 'meins'; }
-    else t = '🤖 überlegt …';
+    else t = ' überlegt …';
     if (!offen && G.rp.zuege.length && G.status === 'play' && !G.rp.ende) {
       var n = G.rp.zuege.length - 1;
       t += ' <small>' + Regeln.notation(G.rp.stellungen[n], G.rp.zuege[n]) + '</small>';
@@ -1479,7 +1480,7 @@ var Grafik = (function () {
     if (offen) { if (q === offen.m.t) bestaetige(); else zurueck(); return; }
     if (!binIchDran(G)) {
       if (G.status !== 'play' || G.rp.ende) toast('Die Partie ist vorbei.');
-      else toast('🤖 Der Bot überlegt noch …');
+      else toast(' Der Bot überlegt noch …');
       return;
     }
     var pos = G.rp.pos, p = pos.b[q];
@@ -1611,11 +1612,11 @@ var Grafik = (function () {
     if (endeGezeigt === schluessel) return;
     endeGezeigt = schluessel;
     var meine = farbe(G, G.sitz), titel, text, gewonnen = false;
-    if (e.sieger === meine) { titel = 'Du hast gewonnen! 🎉'; text = e.grund + '. Stark gespielt!'; gewonnen = true; }
-    else if (e.sieger === null) { titel = 'Unentschieden 🤝'; text = e.grund + '. Ihr wart gleich stark!'; }
+    if (e.sieger === meine) { titel = 'Du hast gewonnen! '; text = e.grund + '. Stark gespielt!'; gewonnen = true; }
+    else if (e.sieger === null) { titel = 'Unentschieden '; text = e.grund + '. Ihr wart gleich stark!'; }
     else if (e.sieger) { titel = 'Der Bot hat gewonnen'; text = e.grund + '. Gut gekämpft – beim nächsten Mal klappt es!'; }
     else { titel = 'Partie vorbei'; text = e.grund; }
-    text += '\n' + (META.serie > 1 ? '🔥 Siegesserie: ' + META.serie : 'Beste Serie: ' + META.besteSerie) + ' · ' + statZeile(G.stufe);
+    text += '\n' + (META.serie > 1 ? ' Siegesserie: ' + META.serie : 'Beste Serie: ' + META.besteSerie) + ' · ' + statZeile(G.stufe);
     $('sTitel').textContent = titel; $('sText').textContent = text;
     var sk = $('sKnoepfe'); sk.innerHTML = '';
     knopf(sk, 'Brett ansehen', '', function () { schliesse('sieg'); });
@@ -1702,12 +1703,12 @@ var Grafik = (function () {
     if (ja) {
       G.ergebnis = { sieger: null, grund: 'Remis vereinbart' };
       allesZeigen(); partieEnde(G);
-    } else zeigeDialog('Remis abgelehnt', '🤖 Der Bot möchte weiterspielen.', [['OK', 'haupt']]);
+    } else zeigeDialog('Remis abgelehnt', ' Der Bot möchte weiterspielen.', [['OK', 'haupt']]);
   }
   function zeigeStatistik() {
-    var t = STUFEN.map(statZeile).join('\n') + '\n\n🔥 Siegesserie: ' + META.serie + ' · Beste Serie: ' + META.besteSerie +
+    var t = STUFEN.map(statZeile).join('\n') + '\n\n Siegesserie: ' + META.serie + ' · Beste Serie: ' + META.besteSerie +
       '\n(S = Siege, N = Niederlagen, U = Unentschieden)';
-    zeigeDialog('📊 Statistik', t, [['OK', 'haupt']]);
+    zeigeDialog(' Statistik', t, [['OK', 'haupt']]);
   }
 
   // ---------- Schichten, Dialoge, Hinweise ----------

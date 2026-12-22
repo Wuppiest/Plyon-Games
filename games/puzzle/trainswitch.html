@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de" style="--a:#ff9a3d">
 <head>
+<script src="../../assets/icons.js"></script>
 <script src="../../assets/retro.js" data-px="3" data-scene="grid"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="plyon:size" content="600x620">
@@ -48,7 +49,7 @@ canvas{display:block;border:2px solid #3a3428;cursor:pointer;}
     <div class="hb"><div class="hl">Level</div><div class="hv" id="levelEl">1</div></div>
     <div class="hb"><div class="hl">Punkte</div><div class="hv" id="scoreEl">0</div></div>
     <div class="hb"><div class="hl">Combo</div><div class="hv" id="comboEl">×1</div></div>
-    <div class="hb"><div class="hl">Leben</div><div class="hv" id="livesEl">♥♥♥</div></div>
+    <div class="hb"><div class="hl">Leben</div><div class="hv" id="livesEl"></div></div>
     <div class="hb"><div class="hl">Züge OK</div><div class="hv" id="okEl">0</div></div>
   </div>
   <canvas id="gc" width="600" height="500"></canvas>
@@ -225,7 +226,7 @@ function updateHUD(){
   levelEl.textContent=level;
   scoreEl.textContent=score;
   comboEl.textContent="×"+combo;
-  var h="";for(var i=0;i<lives;i++)h+="♥";
+  var h="";for(var i=0;i<lives;i++)h+="";
   livesEl.textContent=h||"—";
   okEl.textContent=trainOk;
 }

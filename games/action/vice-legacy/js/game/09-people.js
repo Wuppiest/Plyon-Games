@@ -179,7 +179,7 @@ const Wanted = {
     if (l > before) { UI.notify(`★ Fahndungslevel ${l}`); Audio.click(520); VS.copT = 0; this.evadeT = 0; this.seen = true; this.seenT = 2; } },
   spot() { this.seenT = 0.8; this.evadeT = 0; this.lastSeen.copy(Player.targetPos()); },
   arrestPressure(dt) { this.arrestT += dt * 2; },
-  clear(silent) { const had = this.level > 0; this.heat = 0; this.level = 0; this.evadeT = 0; this.arrestT = 0; if (had && !silent) { UI.notify('✔ Fahndung abgeschüttelt'); Audio.jingle(true); } },
+  clear(silent) { const had = this.level > 0; this.heat = 0; this.level = 0; this.evadeT = 0; this.arrestT = 0; if (had && !silent) { UI.notify(' Fahndung abgeschüttelt'); Audio.jingle(true); } },
   update(dt) {
     this.arrestT = Math.max(0, this.arrestT - dt); if (Admin.noWanted && this.level) this.clear(true);
     if (this.level === 0) { this.flash = false; return; }
@@ -241,9 +241,9 @@ const Player = {
       const n = NPCS.spawn(kind, best.pos.x + co * 2.2, best.pos.z - s * 2.2); if (kind === 'civ') n.panic(c.pos, false); else Wanted.set(Math.max(Wanted.level, 2));
       Wanted.crime(best.isPolice ? 'steal_police' : 'carjack', best.pos); best.ai = null; best.aiInput = null; UI.notify('Fahrzeug gekapert!'); }
     else if (best.isPolice) Wanted.crime('steal_police', best.pos);
-    else if (best.military && Math.abs(best.pos.x - BASE.x) < BASE.hx + 30 && Math.abs(best.pos.z - BASE.z) < BASE.hz + 30) { Wanted.crime('steal_military', best.pos); UI.notify('🚨 Militärfahrzeug gestohlen!'); }
+    else if (best.military && Math.abs(best.pos.x - BASE.x) < BASE.hx + 30 && Math.abs(best.pos.z - BASE.z) < BASE.hz + 30) { Wanted.crime('steal_military', best.pos); UI.notify(' Militärfahrzeug gestohlen!'); }
     c.vehicle = best; best.driver = c; best.setOccupant(c.h, best.m.pose); best.input = NOINPUT; c.crouch = false; c.swim = false; c.reloadT = 0; c.chute = false; CHUTE.visible = false;
-    Audio.door(); UI.notify(`${best.air ? '✈' : best.boat ? '⛵' : '🚗'} ${best.spec.name}`); bus.emit('enterVehicle', best);
+    Audio.door(); UI.notify(`${best.air ? '' : best.boat ? '' : ''} ${best.spec.name}`); bus.emit('enterVehicle', best);
     if (best.cls === 'plane') UI.help('<b>Flugzeug</b>: <kbd>Shift</kbd>/<kbd>C</kbd> Schub · <kbd>W</kbd>/<kbd>S</kbd> Nase runter/hoch · <kbd>A</kbd>/<kbd>D</kbd> Rollen · <kbd>Q</kbd>/<kbd>E</kbd> Seitenruder · <kbd>Leertaste</kbd> Nachbrenner/Bremse' + (best.spec.guns ? ' · <kbd>LMB</kbd> Bordkanone · <kbd>RMB</kbd> Rakete' : ''), 9);
     else if (best.cls === 'heli') UI.help('<b>Helikopter</b>: <kbd>Shift</kbd> steigen · <kbd>C</kbd> sinken · <kbd>W</kbd>/<kbd>S</kbd> neigen · <kbd>A</kbd>/<kbd>D</kbd> drehen · <kbd>Q</kbd>/<kbd>E</kbd> seitwärts', 8);
     else if (best.isPolice) UI.help('Polizeiwagen: <kbd>H</kbd> schaltet die Sirene.', 4);
@@ -257,7 +257,7 @@ const Player = {
     if (!placed) c.pos.copy(v.pos);
     v.setOccupant(null); scene.add(c.h.group); c.h.group.visible = true;
     const agl = v.pos.y - groundHeight(v.pos.x, v.pos.z, v.pos.y);
-    if (v.air && agl > 12) { c.pos.copy(v.pos).add(tmpV3.set(0, -2, 0)); c.vel.copy(v.vel).multiplyScalar(0.5); c.onGround = false; c.chute = true; UI.notify('🪂 Fallschirm geöffnet'); }
+    if (v.air && agl > 12) { c.pos.copy(v.pos).add(tmpV3.set(0, -2, 0)); c.vel.copy(v.vel).multiplyScalar(0.5); c.onGround = false; c.chute = true; UI.notify(' Fallschirm geöffnet'); }
     else { if (v.boat || forced) c.pos.y = Math.max(groundHeight(c.pos.x, c.pos.z, v.pos.y + 1), CFG.WATER_Y - 0.3); c.vel.set(v.vel.x * 0.4, 0, v.vel.z * 0.4); if (sp > 9 && !forced && !v.air) { c.damage(6 + sp * 0.4); c.downT = 0.9; UI.notify('Abgesprungen!'); } }
     c.yaw = v.yaw; v.driver = null; v.input = sp > 2 && !v.air ? NOINPUT : PARKINPUT; if (v.isPolice && !v.ai) v.sirenOn = false;
     c.vehicle = null; Audio.door(); Audio.setHorn(false); bus.emit('exitVehicle', v);
@@ -269,9 +269,9 @@ const Player = {
     else if (v.cls === 'plane') { inp.pitch = ay; inp.roll = ax; inp.yaw = (In.is('KeyQ') ? 1 : 0) - (In.is('KeyE') ? 1 : 0); inp.up = In.is('ShiftLeft') ? 1 : 0; inp.down = In.is('KeyC') ? 1 : 0; inp.boost = In.is('Space'); inp.handbrake = In.is('Space'); }
     else { inp.pitch = ay; inp.yaw = -ax; inp.roll = (In.is('KeyE') ? 1 : 0) - (In.is('KeyQ') ? 1 : 0); inp.up = In.is('ShiftLeft') || In.is('Space') ? 1 : 0; inp.down = In.is('KeyC') ? 1 : 0; }
     v.input = inp;
-    if (In.hit('KeyR') && !v.air) { if (v.flipped || (v.hspeed < 1 && Math.abs(v.roll) > 0.6)) { v.resetUpright(); UI.notify('Fahrzeug zurückgesetzt'); } else { const st = (Audio.station + 1) % RADIO.length; Audio.setStation(st); UI.notify(st ? `📻 ${RADIO[st].name}` : '📻 Radio aus'); } }
-    if (In.hit('KeyR') && v.air) { const st = (Audio.station + 1) % RADIO.length; Audio.setStation(st); UI.notify(st ? `📻 ${RADIO[st].name}` : '📻 Radio aus'); }
-    if (v.isPolice) { if (In.hit('KeyH')) { v.sirenOn = !v.sirenOn; UI.notify(v.sirenOn ? '🚨 Sirene an' : 'Sirene aus'); } Audio.setHorn(false); } else Audio.setHorn(In.is('KeyH') && !v.air);
+    if (In.hit('KeyR') && !v.air) { if (v.flipped || (v.hspeed < 1 && Math.abs(v.roll) > 0.6)) { v.resetUpright(); UI.notify('Fahrzeug zurückgesetzt'); } else { const st = (Audio.station + 1) % RADIO.length; Audio.setStation(st); UI.notify(st ? ` ${RADIO[st].name}` : ' Radio aus'); } }
+    if (In.hit('KeyR') && v.air) { const st = (Audio.station + 1) % RADIO.length; Audio.setStation(st); UI.notify(st ? ` ${RADIO[st].name}` : ' Radio aus'); }
+    if (v.isPolice) { if (In.hit('KeyH')) { v.sirenOn = !v.sirenOn; UI.notify(v.sirenOn ? ' Sirene an' : 'Sirene aus'); } Audio.setHorn(false); } else Audio.setHorn(In.is('KeyH') && !v.air);
     if (In.is('KeyH') && !v.isPolice) NPCS.panicAround(v.pos, 6, v.pos);
     if (v.flipped) UI.help('Fahrzeug liegt auf dem Dach – <kbd>R</kbd> zum Zurücksetzen', 0.5);
     c.aiming = In.rmb && !c.weapon.melee && !v.air; c.crouch = false; c.pos.copy(v.pos);
@@ -365,7 +365,7 @@ const Player = {
     const c = this.active; const gh = y ?? Math.max(groundHeight(x, z, 500), terrainHeight(x, z));
     if (c.vehicle) { const v = c.vehicle; v.pos.set(x, v.boat ? 0 : v.air ? gh + (v.onGround ? 0.05 : 0) : gh + 0.1, z); v.vel.set(0, 0, 0); if (!v.boat && terrainHeight(x, z) < -1 && !v.air) { this.exitVehicle(true); c.pos.set(x, 0, z); } }
     else { c.pos.set(x, gh + 0.1, z); c.vel.set(0, 0, 0); }
-    Cam.snap = true; UI.notify('⚡ Teleportiert');
+    Cam.snap = true; UI.notify(' Teleportiert');
   },
 };
 // Raketen des Jets (zielsuchend)
@@ -375,7 +375,7 @@ const Missiles = {
     v.axes(); const m = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 2, 8), MAT.chrome); m.rotation.x = Math.PI / 2; const g = new THREE.Group(); g.add(m); scene.add(g);
     const pos = v.pos.clone().addScaledVector(v.up, 1.2).addScaledVector(v.fwd, 4).addScaledVector(v.right, (this.list.length % 2 ? 1 : -1) * 3.5);
     let target = null, best = 0.9; for (const o of VS.list) { if (o === v || o.dead) continue; const d = tmpV2.subVectors(o.pos, pos); const L = d.length(); if (L > 900) continue; const dot = d.normalize().dot(v.fwd); if (dot > best) { best = dot; target = o; } }
-    this.list.push({ g, pos, vel: v.vel.clone().addScaledVector(v.fwd, 40), target, t: 0 }); Audio.whoosh(); if (target) UI.notify('🎯 Ziel erfasst');
+    this.list.push({ g, pos, vel: v.vel.clone().addScaledVector(v.fwd, 40), target, t: 0 }); Audio.whoosh(); if (target) UI.notify(' Ziel erfasst');
   },
   update(dt) {
     for (const r of [...this.list]) {

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8">
+<html lang="de"><head>
+<script src="../../assets/icons.js"></script><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Wabenpuck</title>
 <style>
@@ -43,12 +44,12 @@ button:disabled{opacity:.5}
 <p id="sTot" style="opacity:.85"></p></div>
 <div id="how" class="ov"><h2>So geht's</h2>
 <svg viewBox="0 0 360 240"><rect width="360" height="240" fill="#e8a317"/><circle cx="180" cy="40" r="22" fill="#4a2a00"/><circle cx="180" cy="40" r="14" fill="#ffd34d"/><circle cx="120" cy="110" r="16" fill="#7a4a10"/><circle cx="250" cy="100" r="16" fill="#7a4a10"/><g style="animation:pull 3s infinite"><circle cx="180" cy="190" r="14" fill="#fff"/></g><path d="M180 190 L150 224" stroke="#fff" stroke-width="4" stroke-dasharray="6 6" fill="none"/><path d="M180 190 Q215 110 180 54" stroke="#fff8" stroke-width="4" stroke-dasharray="3 9" stroke-linecap="round" fill="none"/></svg>
-<div class="card"><p>👆 <b>Ziehen:</b> Zieh hinter dem Puck zurück wie bei einer Schleuder. Je weiter, desto stärker.<br>🎯 <b>Loslassen:</b> Der Puck flitzt los.<br>🍯 Lande langsam im Honigtopf. Zu schnell, und er rauscht drüber!<br>🧲 Rote Magnete ziehen, blaue schieben. 🍯 Klebriger Honig bremst.<br>⭐ Wenige Schüsse = viele Sterne.</p></div><button id="bHowOk">Verstanden</button></div>
+<div class="card"><p> <b>Ziehen:</b> Zieh hinter dem Puck zurück wie bei einer Schleuder. Je weiter, desto stärker.<br> <b>Loslassen:</b> Der Puck flitzt los.<br> Lande langsam im Honigtopf. Zu schnell, und er rauscht drüber!<br> Rote Magnete ziehen, blaue schieben.  Klebriger Honig bremst.<br> Wenige Schüsse = viele Sterne.</p></div><button id="bHowOk">Verstanden</button></div>
 <div id="lvs" class="ov"><h2>Level wählen</h2><div id="worlds" class="row"></div><div id="grid"></div><button class="s" id="bLvBack">Zurück</button></div>
 <div id="shop" class="ov"><h2>Bienen-Laden</h2><p id="shS"></p><div class="card"><b>Puck-Farben</b><div class="shop" id="shSk"></div></div><div class="card"><b>Zielhilfe</b><p>Zeigt die Flugbahn viel länger.</p><div class="shop"><button id="bAid"></button></div></div><button class="s" id="bShBack">Zurück</button></div>
 <div id="pause" class="ov glass"><h2>Pause</h2><div class="row"><button id="bRes">Weiter</button><button class="s" id="bRetry">Neu starten</button></div><div class="row"><button class="s" id="bSnd2">Ton: an</button><button class="s" id="bGfx">Grafik: Hoch</button><button class="s" id="bMenu">Menü</button></div></div>
 <div id="win" class="ov glass"><h2 id="wT">Geschafft!</h2><div class="stars" id="wS"></div><p id="wP"></p><div class="row"><button id="bNext">Nächstes Level</button><button class="s" id="bAgain">Nochmal</button><button class="s" id="bWMenu">Level</button></div></div>
-<div id="err">Dein Gerät kann leider kein 3D (WebGL) zeigen. Probier einen anderen Browser aus. 🐝</div>
+<div id="err">Dein Gerät kann leider kein 3D (WebGL) zeigen. Probier einen anderen Browser aus. </div>
 <script>/**
  * @license
  * Copyright 2010-2021 Three.js Authors
@@ -204,7 +205,7 @@ function finish(){
  if(sr>pr){save.done[cur]=sr}store();sWin();burst(L.gx,L.gz,40);
  $('hud').classList.remove('on');
  $('wS').textContent='★'.repeat(sr)+'☆'.repeat(3-sr);
- $('wP').textContent=shots+(shots==1?' Schuss':' Schüsse')+' (Ziel: '+L.par+'). '+(sr==3?'Perfekt, Bienenkönig! 🐝':sr==2?'Fast perfekt!':'Geschafft – geht es mit weniger?')+(sr>pr?' Neue Sterne: +'+(sr-pr):'');
+ $('wP').textContent=shots+(shots==1?' Schuss':' Schüsse')+' (Ziel: '+L.par+'). '+(sr==3?'Perfekt, Bienenkönig! ':sr==2?'Fast perfekt!':'Geschafft – geht es mit weniger?')+(sr>pr?' Neue Sterne: +'+(sr-pr):'');
  $('bNext').style.display=cur<NL-1?'':'none';
  $('wT').textContent=cur==NL-1?'Alle Waben geschafft!':'Im Topf!';
  show('win')}
@@ -221,13 +222,13 @@ var panels=['start','how','lvs','shop','pause','win'];
 function show(id){panels.forEach(function(p){$(p).classList.toggle('on',p==id)})}
 function hideAll(){show('')}
 function toMenu(){st='menu';$('hud').classList.remove('on');refreshStart();show('start')}
-function refreshStart(){$('sTot').textContent='⭐ '+stars()+' von '+NL*3+' Sternen · Münzen: '+coins();$('bSnd').textContent='Ton: '+(save.snd?'an':'aus');$('bSnd2').textContent=$('bSnd').textContent}
+function refreshStart(){$('sTot').textContent=' '+stars()+' von '+NL*3+' Sternen · Münzen: '+coins();$('bSnd').textContent='Ton: '+(save.snd?'an':'aus');$('bSnd2').textContent=$('bSnd').textContent}
 function nextOpen(){for(var i=0;i<NL;i++)if(!save.done[i])return i;return NL-1}
 function unlocked(i){return i==0||!!save.done[i-1]||!!save.done[i]}
-function buildLv(){var g=$('grid');g.innerHTML='';for(var i=0;i<NL;i++){(function(i){var b=document.createElement('button'),s=save.done[i]||0,u=unlocked(i);b.innerHTML=(u?(i+1)+'<small>'+(s?'★'.repeat(s)+'☆'.repeat(3-s):'☆☆☆')+'</small>':'🔒');b.disabled=!u;b.className=i%PW?'s':'s';b.style.background='linear-gradient(#fff3c4,'+THEMES[Math.floor(i/PW)].f+')';b.onclick=function(){hideAll();loadLevel(i)};g.appendChild(b)})(i)}
+function buildLv(){var g=$('grid');g.innerHTML='';for(var i=0;i<NL;i++){(function(i){var b=document.createElement('button'),s=save.done[i]||0,u=unlocked(i);b.innerHTML=(u?(i+1)+'<small>'+(s?'★'.repeat(s)+'☆'.repeat(3-s):'☆☆☆')+'</small>':'');b.disabled=!u;b.className=i%PW?'s':'s';b.style.background='linear-gradient(#fff3c4,'+THEMES[Math.floor(i/PW)].f+')';b.onclick=function(){hideAll();loadLevel(i)};g.appendChild(b)})(i)}
  $('worlds').innerHTML='<p>'+THEMES.map(function(t,i){return '<b>'+(i*PW+1)+'-'+(i*PW+PW)+'</b> '+t.n}).join(' · ')+'</p>'}
-function buildShop(){$('shS').textContent='Du hast '+coins()+' Münzen (1 Stern = 1 Münze).';var d=$('shSk');d.innerHTML='';SKINS.forEach(function(s,i){var b=document.createElement('button'),own=save.own.indexOf(i)>=0;b.className='s';b.innerHTML='<span class="dot" style="background:'+s[1]+'"></span>'+(own?(save.skin==i?'✔':'Nehmen'):s[2]+' ⭐');b.disabled=!own&&coins()<s[2];b.onclick=function(){if(!own){save.own.push(i);aud();sWin()}save.skin=i;store();buildShop();refreshStart()};d.appendChild(b)});
- var a=$('bAid');a.textContent=save.aid?'Gekauft ✔':'Kaufen (6 ⭐)';a.disabled=!!save.aid||coins()<6;a.onclick=function(){save.aid=1;store();buildShop();refreshStart()}}
+function buildShop(){$('shS').textContent='Du hast '+coins()+' Münzen (1 Stern = 1 Münze).';var d=$('shSk');d.innerHTML='';SKINS.forEach(function(s,i){var b=document.createElement('button'),own=save.own.indexOf(i)>=0;b.className='s';b.innerHTML='<span class="dot" style="background:'+s[1]+'"></span>'+(own?(save.skin==i?'':'Nehmen'):s[2]+' ');b.disabled=!own&&coins()<s[2];b.onclick=function(){if(!own){save.own.push(i);aud();sWin()}save.skin=i;store();buildShop();refreshStart()};d.appendChild(b)});
+ var a=$('bAid');a.textContent=save.aid?'Gekauft ':'Kaufen (6 )';a.disabled=!!save.aid||coins()<6;a.onclick=function(){save.aid=1;store();buildShop();refreshStart()}}
 function pauseGame(){if(st=='play'||st=='sink'){st0=st;st='pause';paused2=true;show('pause')}}
 var st0='play';
 function resume(){if(st=='pause'){st=st0;paused2=false;hideAll();last=0}}

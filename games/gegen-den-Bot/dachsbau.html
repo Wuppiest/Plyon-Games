@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8">
+<html lang="de"><head>
+<script src="../../assets/icons.js"></script><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Dachsbau Solo</title>
 <style>
@@ -23,18 +24,18 @@ html,body{margin:0;width:100vw;height:100vh;overflow:hidden;background:#2a1d12;f
 </style></head><body>
 <canvas id="c"></canvas>
 <div class="hud"><div class="pl" id="p0"></div><div id="mid"></div><div class="pl" id="p1" style="text-align:right"></div></div>
-<div id="ltools"><button class="btn" id="bFill">⛏ Zuschütten</button><button class="btn on" id="bDone">✔ Zug fertig</button></div>
-<div id="tools"><button class="btn g" id="bPause">⏸</button></div>
+<div id="ltools"><button class="btn" id="bFill"> Zuschütten</button><button class="btn on" id="bDone"> Zug fertig</button></div>
+<div id="tools"><button class="btn g" id="bPause"></button></div>
 <div id="msg">Lade …</div>
-<div class="ov" id="ovStart"><div class="box"><h1>🦡 Dachsbau Solo</h1><p style="text-align:center">Du gegen den 🤖 Dachs-Bot</p>
+<div class="ov" id="ovStart"><div class="box"><h1> Dachsbau Solo</h1><p style="text-align:center">Du gegen den  Dachs-Bot</p>
 <svg viewBox="0 0 300 110" width="100%"><rect width="300" height="110" rx="12" fill="#6b4a2b"/><rect x="10" y="40" width="250" height="26" rx="10" fill="#2e1d10"/><circle cx="40" cy="53" r="13" fill="#888"/><rect x="33" y="44" width="4" height="18" fill="#fff"/><circle cx="130" cy="53" r="9" fill="#a8732f"/><circle cx="200" cy="53" r="10" fill="#e04a3a"/><rect x="240" y="20" width="50" height="70" rx="14" fill="#ff9a3c"/><path d="M70 53h40" stroke="#ffd54a" stroke-width="4" stroke-dasharray="6 5"/></svg>
 <ul><li>Der Winter kommt! Du bist ein Dachs (orange), der Dachs-Bot ist blau. Ihr grabt Tunnel durch den Hügel.</li>
 <li>Jeder Zug hat <b>3 Schritte</b>: im Tunnel laufen = 1 Schritt, Erde graben = 2 Schritte. Steine sind zu hart.</li>
-<li>Sammle Vorräte: 🌰 Eichel = 1, 🍎 Apfel = 2, 🍯 Honig = 3. Du trägst höchstens <b>2 Stück</b>.</li>
+<li>Sammle Vorräte:  Eichel = 1,  Apfel = 2,  Honig = 3. Du trägst höchstens <b>2 Stück</b>.</li>
 <li>Bring sie in <b>deine Höhle</b> (deine Farbe). Erst dort zählen sie!</li>
 <li>Trick: <b>Zuschütten</b> (3 Schritte) macht einen Tunnel neben dir wieder zu Erde.</li>
 <li>Nach den Runden schläft man ein: Wer am meisten Vorrat in der Höhle hat, gewinnt.</li></ul>
-<p id="stat" style="text-align:center"></p><p style="text-align:center"><button class="btn" id="bCont">▶ Weiterspielen</button><button class="btn" id="bGo">Neue Partie</button></p></div></div>
+<p id="stat" style="text-align:center"></p><p style="text-align:center"><button class="btn" id="bCont"> Weiterspielen</button><button class="btn" id="bGo">Neue Partie</button></p></div></div>
 <div class="ov hid" id="ovPause"><div class="box"><h1>Pause</h1><p style="text-align:center">
 <button class="btn" id="bRes">Weiter</button><br><button class="btn g" id="bSnd">Ton: an</button><button class="btn g" id="bGfx">Grafik: Mittel</button><br>
 <button class="btn g" id="bHelp">So geht's</button><button class="btn g" id="bGive">Aufgeben</button></p>
@@ -56,7 +57,7 @@ const N=7,AP=3,FILL=3,MAXC=2,$=id=>document.getElementById(id);
 let save={};try{save=JSON.parse(localStorage.getItem('save')||'{}')}catch(e){}
 function store(){try{localStorage.setItem('save',JSON.stringify(save))}catch(e){}}
 if(save.snd===undefined)save.snd=true;if(save.gfx===undefined)save.gfx=1;
-let S=null,seat=0,names=['Du','🤖 Dachs-Bot'],test=false,status='play',clock=null,ver=0,started=false,R=15;
+let S=null,seat=0,names=['Du',' Dachs-Bot'],test=false,status='play',clock=null,ver=0,started=false,R=15;
 let ap=AP,path=[],fillMode=false,paused=false,panic=false,turnStart=null;
 const HOME=[0,N*N-1];
 // ---------- Regeln ----------
@@ -199,7 +200,7 @@ function finishTurn(){if(!myTurn())return;S.last=path.map(i=>i<0?-1-i:i);S.t++;r
 function endScreen(w,why){if(status==='done')return;status='done';const st=save.st[BOT[botLvl]];
  if(w===0){st.w++;save.serie++;save.best=Math.max(save.best,save.serie)}else if(w===1){st.l++;save.serie=0}else st.d++;
  delete save.game;store();send({type:'plyon:score',game:'dachsbau-solo',score:save.serie,best:save.best,sieg:w===0,bot:BOT[botLvl]});ui();
- setTimeout(()=>{$('endT').textContent=w===null?'Unentschieden!':(w===0?'Gewonnen! 🎉':'Der Dachs-Bot gewinnt');
+ setTimeout(()=>{$('endT').textContent=w===null?'Unentschieden!':(w===0?'Gewonnen! ':'Der Dachs-Bot gewinnt');
  $('endP').innerHTML=why+'<br>Vorrat: Du '+S.h[0]+' · Dachs-Bot '+S.h[1]+'<br>Siegesserie: '+save.serie+' (beste: '+save.best+')<br>'+statTxt();
  $('ovEnd').classList.remove('hid');if(w===0)[523,659,784,1046].forEach((f,k)=>setTimeout(()=>beep(f,.2),k*150))},900)}
 function statTxt(){const s=save.st[BOT[botLvl]];return 'Bot '+BOT[botLvl]+': '+s.w+' Siege · '+s.l+' Niederlagen · '+s.d+' unentschieden'}
@@ -209,13 +210,13 @@ function newGame(){$('ovEnd').classList.add('hid');$('ovStart').classList.add('h
 function startScreen(){$('stat').innerHTML='Bot-Stärke: <b>'+BOT[botLvl]+'</b><br>'+statTxt()+'<br>Siegesserie: '+save.serie+' (beste: '+save.best+')';
  $('bCont').classList.toggle('hid',!game);$('ovStart').classList.remove('hid')}
 function ui(){if(!S){$('msg').textContent='Tippe auf „Neue Partie“.';return}
- for(let k=0;k<2;k++){const c=S.c[k].map(v=>['','🌰','🍎','🍯'][v]).join('')||'–';
-  $('p'+k).innerHTML='<b style="color:'+(k?'#7fb8ff':'#ffb06a')+'">'+names[k]+'</b><div class="s">🏠 '+S.h[k]+'</div>trägt: '+c;
+ for(let k=0;k<2;k++){const c=S.c[k].map(v=>['','','',''][v]).join('')||'–';
+  $('p'+k).innerHTML='<b style="color:'+(k?'#7fb8ff':'#ffb06a')+'">'+names[k]+'</b><div class="s"> '+S.h[k]+'</div>trägt: '+c;
   $('p'+k).classList.toggle('on',status==='play'&&mover(S)===k)}
  const left=Math.max(0,S.R-Math.floor(S.t/2));
- $('mid').innerHTML='❄ noch '+left+' Runde'+(left===1?'':'n')+(myTurn()?'<div class="ap">'+[0,1,2].map(k=>'<span class="'+(k<ap?'':'x')+'"></span>').join('')+'</div>':'');
+ $('mid').innerHTML=' noch '+left+' Runde'+(left===1?'':'n')+(myTurn()?'<div class="ap">'+[0,1,2].map(k=>'<span class="'+(k<ap?'':'x')+'"></span>').join('')+'</div>':'');
  $('bFill').classList.toggle('on',fillMode);$('bFill').disabled=!myTurn()||ap<FILL;$('bDone').disabled=!myTurn();$('bSnd').textContent='Ton: '+(save.snd?'an':'aus');
- $('msg').textContent=status==='done'?'Gute Nacht, ihr Dachse! 💤':thinking?'🤖 überlegt …':myTurn()?(fillMode?'Tippe einen Tunnel neben dir zum Zuschütten.':'Du bist dran: tippe ein leuchtendes Feld.'):'Der Dachs-Bot ist am Zug …'}
+ $('msg').textContent=status==='done'?'Gute Nacht, ihr Dachse! ':thinking?' überlegt …':myTurn()?(fillMode?'Tippe einen Tunnel neben dir zum Zuschütten.':'Du bist dran: tippe ein leuchtendes Feld.'):'Der Dachs-Bot ist am Zug …'}
 function say(t){$('msg').textContent=t}
 addEventListener('message',e=>{const m=e.data;if(!m||typeof m.type!=='string')return;
  if(m.type==='plyon:panic'){panic=!!m.on;if(AC)panic?AC.suspend():AC.resume();return}

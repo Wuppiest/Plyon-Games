@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head>
+<script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Polarmix</title>
@@ -220,7 +221,7 @@ button { font: inherit; color: inherit; border: 0; cursor: pointer; touch-action
 
 <div id="ohne3d" class="schicht">
   <div class="box">
-    <h2>Oh, keine 3D-Grafik 🥶</h2>
+    <h2>Oh, keine 3D-Grafik </h2>
     <p id="o3Text">Dein Gerät oder Browser kann gerade keine 3D-Grafik (WebGL) anzeigen. Versuch es mit einem anderen Browser oder starte das Gerät neu.</p>
   </div>
 </div>
@@ -1697,7 +1698,7 @@ var Ton = (function () {
       var laeuft = G.status === 'play' && G.turn === a[1] && G.P && !G.P.ende;
       var ms = c[a[1]] - (laeuft ? performance.now() - G.clockZeit : 0);
       el.classList.remove('versteckt');
-      el.textContent = '⏱ ' + zeit(ms);
+      el.textContent = ' ' + zeit(ms);
       el.classList.toggle('laeuft', laeuft);
       el.classList.toggle('knapp', laeuft && ms < 30000);
     });
@@ -1722,8 +1723,8 @@ var Ton = (function () {
     else if (G.result) grund = G.result.reason || G.result.text || '';
     var ich = G.P.sc[G.sitz], er = G.P.sc[1 - G.sitz];
     $('eIch').textContent = ich; $('eEr').textContent = er;
-    if (sieger === G.sitz) { $('eTitel').textContent = 'Gewonnen! 🎉'; Ton.spiel('sieg'); konfetti(); }
-    else if (sieger === null) { $('eTitel').textContent = 'Unentschieden 🤝'; Ton.spiel('fertig'); }
+    if (sieger === G.sitz) { $('eTitel').textContent = 'Gewonnen! '; Ton.spiel('sieg'); konfetti(); }
+    else if (sieger === null) { $('eTitel').textContent = 'Unentschieden '; Ton.spiel('fertig'); }
     else { $('eTitel').textContent = 'Knapp vorbei!'; Ton.spiel('niederlage'); }
     var t = grund === 'Aufgegeben' ? (sieger === G.sitz ? gegnerName() + ' hat aufgegeben.' : 'Du hast aufgegeben.') : grund ? grund + '.' : '';
     if (sieger !== G.sitz && sieger !== null) t += ' Nächstes Mal mischst du ' + gegnerName() + ' auf!';

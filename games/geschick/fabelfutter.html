@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head>
+<script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -260,12 +261,12 @@
 <div id="hud" class="hidden">
   <div id="hudL"><div id="dayLbl">TAG 1</div><div id="timeLbl">2:00</div></div>
   <div id="hudC">
-    <div id="delLbl">📦 <span id="delNum">0</span> <small>heute</small></div>
-    <div id="handLbl">🥫 in der Hand: <span id="handNum">0</span>/<span id="capNum">4</span></div>
+    <div id="delLbl"> <span id="delNum">0</span> <small>heute</small></div>
+    <div id="handLbl"> in der Hand: <span id="handNum">0</span>/<span id="capNum">4</span></div>
   </div>
   <div id="hudR">
-    <div id="moneyBox"><div>💰 <span id="moneyNum">0</span></div></div>
-    <button id="muteBtn" class="hbtn" aria-label="Ton">🔊</button>
+    <div id="moneyBox"><div> <span id="moneyNum">0</span></div></div>
+    <button id="muteBtn" class="hbtn" aria-label="Ton"></button>
     <button id="pauseBtn" class="hbtn" aria-label="Pause">❚❚</button>
   </div>
 </div>
@@ -277,7 +278,7 @@
 <div id="touch" class="hidden">
   <div id="joyBase"><div id="joyKnob"></div></div>
   <button id="btnJump" class="tbtn" aria-label="Springen">⤒</button>
-  <button id="btnWpn" class="tbtn" aria-label="Waffe wechseln">🔄</button>
+  <button id="btnWpn" class="tbtn" aria-label="Waffe wechseln"></button>
   <button id="btnGrab" class="tbtn">PACKEN</button>
   <button id="btnHit" class="tbtn">HAU!</button>
 </div>
@@ -289,7 +290,7 @@
       <div class="kicker">FABELFUTTER GMBH · LABOR 7 · SEIT 1987</div>
       <div class="logo">
         <div class="band"><span class="l1">FABEL</span><span class="l2">FUTTER</span></div>
-        <div class="can">🥫</div>
+        <div class="can"></div>
         <div class="drips"><i style="left:6%;--h:34px;--d:.2s"></i><i style="left:19%;--h:18px;--w:7px;--d:.9s"></i><i style="left:37%;--h:52px;--w:11px;--d:.4s"></i>
           <i style="left:58%;--h:24px;--d:1.3s"></i><i style="left:74%;--h:44px;--w:10px;--d:.6s"></i><i style="left:90%;--h:16px;--w:6px;--d:1.6s"></i></div>
       </div>
@@ -302,7 +303,7 @@
       <div class="controls" id="ctrlDesk"><b>WASD</b> laufen · <b>Shift</b> sprinten · <b>Maus</b> zielen · <b>Linksklick</b> hauen / schießen<br>
         <b>E / Rechtsklick</b> packen, werfen, zocken · <b>1–6 / Mausrad</b> Waffe · <b>R</b> nachladen · <b>Esc</b> Pause</div>
       <div class="controls hidden" id="ctrlTouch"><b>Links</b> wischen = laufen (ganz außen = sprinten) · <b>Rechts</b> wischen = umschauen<br>
-        <b>HAU!</b> = angreifen (halten) · <b>PACKEN</b> = aufheben, werfen · <b>🔄</b> = Waffe wechseln</div>
+        <b>HAU!</b> = angreifen (halten) · <b>PACKEN</b> = aufheben, werfen · <b></b> = Waffe wechseln</div>
     </div>
     <div class="memo">
       <div class="memoHead"><img id="menuFace" alt=""><div><b>DIREKTOR GRIMMBOLD</b><span>Rundschreiben an neues Personal</span></div></div>
@@ -334,12 +335,12 @@
   <div class="board">
     <div class="boardTop">
       <div><div class="kicker" id="shopDay">PERSONALABTEILUNG</div><h2>SKILLBOARD</h2></div>
-      <div class="money">💰 <span id="shopMoney">0</span> Taler</div>
+      <div class="money"> <span id="shopMoney">0</span> Taler</div>
     </div>
     <div class="boardMain">
       <div class="treeWrap"><svg id="tree" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet"></svg></div>
       <div class="info">
-        <div id="niIcon">📝</div>
+        <div id="niIcon"></div>
         <div class="txt">
           <div id="niBranch">START</div>
           <div id="niName">Arbeitsvertrag</div>
@@ -351,7 +352,7 @@
     </div>
     <div class="shopBar">
       <div class="note" id="shopNote">Knoten antippen, dann kaufen.</div>
-      <button class="btn gold hidden" id="shopSlot">🎰 AUTOMAT</button>
+      <button class="btn gold hidden" id="shopSlot"> AUTOMAT</button>
       <button class="btn" id="shopNext">TAG 1 STARTEN ▸</button>
     </div>
   </div>
@@ -360,12 +361,12 @@
 <div id="slotOv" class="overlay hidden">
   <div class="slot">
     <div class="slotTitle">GLÜCKS-DOSE</div>
-    <div class="slotInfo"><span>💰 <b id="slotMoney">0</b></span><span id="slotTime"></span></div>
-    <div class="reels"><div class="reel" id="r0">7️⃣</div><div class="reel" id="r1">7️⃣</div><div class="reel" id="r2">7️⃣</div></div>
+    <div class="slotInfo"><span> <b id="slotMoney">0</b></span><span id="slotTime"></span></div>
+    <div class="reels"><div class="reel" id="r0"></div><div class="reel" id="r1"></div><div class="reel" id="r2"></div></div>
     <div id="slotMsg">Einsatz wählen und drehen!</div>
     <div class="bets">Einsatz: <button data-bet="5" class="sel">5</button><button data-bet="20">20</button><button data-bet="50">50</button></div>
     <button class="btn gold" id="spinBtn">DREHEN</button>
-    <div class="paytable">7️⃣7️⃣7️⃣ ×50 · 🦄🦄🦄 ×20 · 🥫🥫🥫 ×10 · 👁️👁️👁️ ×8 · 🍄🍄🍄 ×5<br>zwei Gleiche ×1,5 · 💀 bringt Unglück</div>
+    <div class="paytable"> ×50 ·  ×20 ·  ×10 ·  ×8 ·  ×5<br>zwei Gleiche ×1,5 ·  bringt Unglück</div>
     <button class="btn alt" id="slotClose">ZURÜCK</button>
   </div>
 </div>
@@ -414,7 +415,7 @@ function fatal(msg) {
 }
 function showError(err) {
   const b = document.getElementById('errBar');
-  b.textContent = '⚠️ Fehler: ' + (err && err.message ? err.message : err);
+  b.textContent = ' Fehler: ' + (err && err.message ? err.message : err);
   b.classList.remove('hidden');
   console.error(err);
 }
@@ -1125,7 +1126,7 @@ function initAudio() {
 function setMuted(m) {
   muted = m;
   if (master) master.gain.setTargetAtTime(m ? 0 : 0.55, AC.currentTime, 0.02);
-  document.getElementById('muteBtn').textContent = m ? '🔇' : '🔊';
+  document.getElementById('muteBtn').textContent = m ? '' : '';
 }
 function env(g, t, a, peak, dur) {
   g.gain.setValueAtTime(0.0001, t);
@@ -1931,7 +1932,7 @@ function deliverCans() {
   const pay = n * canPrice();
   money += pay; earnedToday += pay;
   sfx.cash();
-  flash('+' + n + ' ABGEGEBEN  💰+' + pay, 'green');
+  flash('+' + n + ' ABGEGEBEN  +' + pay, 'green');
   delivLampT = 1.5;
   lastAction = time;
 }
@@ -1944,12 +1945,12 @@ let shake = 0, gameState = 'menu', time = 0;
 
 /* ---------- Waffen ---------- */
 const WEAPONS = [
-  { id: 'faust', name: 'FÄUSTE', icon: '👊', melee: true, dmg: 1, range: 2.2, cd: 0.5 },
-  { id: 'messer', name: 'MESSER', icon: '🔪', melee: true, dmg: 2, range: 2.4, cd: 0.3, need: 'messer' },
-  { id: 'keule', name: 'NAGELKEULE', icon: '🏏', melee: true, dmg: 3.5, range: 2.9, cd: 0.5, need: 'keule' },
-  { id: 'pistole', name: 'PISTOLE', icon: '🔫', gun: true, dmg: 4, cd: 0.28, mag: 8, reload: 1.3, spread: 0.01, need: 'pistole' },
-  { id: 'mg', name: 'MASCHINENGEWEHR', icon: '💥', gun: true, auto: true, dmg: 2.2, cd: 0.085, mag: 40, reload: 2.4, spread: 0.03, need: 'mg' },
-  { id: 'flamme', name: 'FLAMMENWERFER', icon: '🔥', flame: true, dps: 10, range: 7, need: 'flamme' },
+  { id: 'faust', name: 'FÄUSTE', icon: '', melee: true, dmg: 1, range: 2.2, cd: 0.5 },
+  { id: 'messer', name: 'MESSER', icon: '', melee: true, dmg: 2, range: 2.4, cd: 0.3, need: 'messer' },
+  { id: 'keule', name: 'NAGELKEULE', icon: '', melee: true, dmg: 3.5, range: 2.9, cd: 0.5, need: 'keule' },
+  { id: 'pistole', name: 'PISTOLE', icon: '', gun: true, dmg: 4, cd: 0.28, mag: 8, reload: 1.3, spread: 0.01, need: 'pistole' },
+  { id: 'mg', name: 'MASCHINENGEWEHR', icon: '', gun: true, auto: true, dmg: 2.2, cd: 0.085, mag: 40, reload: 2.4, spread: 0.03, need: 'mg' },
+  { id: 'flamme', name: 'FLAMMENWERFER', icon: '', flame: true, dps: 10, range: 7, need: 'flamme' },
 ];
 const ammo = {};
 let curW = 0, reloadT = 0, fuel = 0, flameSnd = 0, firing = false, kick = 0, muzzleT = 0;
@@ -2523,71 +2524,71 @@ const BRANCH = {
   buero: { name: 'BÜRO', col: '#c77dff' },
 };
 const NODES = [
-  { id: 'start', x: 0, y: 0, icon: '📝', name: 'Arbeitsvertrag', short: 'Vertrag', cost: 0, desc: 'Unterschrieben. Ausrüstung? Keine. Nur Ihre Fäuste.' },
+  { id: 'start', x: 0, y: 0, icon: '', name: 'Arbeitsvertrag', short: 'Vertrag', cost: 0, desc: 'Unterschrieben. Ausrüstung? Keine. Nur Ihre Fäuste.' },
   // Waffen (oben)
-  { id: 'messer', br: 'waffe', x: 0, y: -1, req: ['start'], stat: 'messer', icon: '🔪', name: 'Messer', short: 'Messer', cost: 60, desc: 'Doppelter Schaden, sehr schnell.', explain: 'Sie haben jetzt ein MESSER. Schnell und scharf. Waffen wechseln Sie mit Mausrad oder den Zahlen 1–6, auf dem iPad mit dem 🔄-Knopf.' },
-  { id: 'tempo1', br: 'waffe', x: 1, y: -2, req: ['messer'], stat: 'tempo', icon: '⚡', name: 'Schlagtempo', short: 'Tempo', cost: 180, desc: 'Nahkampf 15 % schneller.' },
-  { id: 'tempo2', br: 'waffe', x: 1, y: -3, req: ['tempo1'], stat: 'tempo', icon: '⚡', name: 'Prügelorkan', short: 'Tempo II', cost: 900, desc: 'Nahkampf nochmal 15 % schneller.' },
-  { id: 'keule', br: 'waffe', x: 0, y: -2, req: ['messer'], stat: 'keule', icon: '🏏', name: 'Nagelkeule', short: 'Keule', cost: 250, desc: 'Viel Schaden, große Reichweite, schleudert Leichen weit weg.', explain: 'Eine NAGELKEULE! Damit fliegen die Leichen richtig weit – praktisch, um sie direkt in die Häcksler zu dreschen.' },
-  { id: 'kraft1', br: 'waffe', x: -1, y: -2, req: ['keule'], stat: 'kraft', icon: '🔨', name: 'Muskelkraft', short: 'Kraft', cost: 400, desc: '+1 Schaden für alle Nahkampfwaffen.' },
-  { id: 'kraft2', br: 'waffe', x: -1, y: -3, req: ['kraft1'], stat: 'kraft', icon: '📌', name: 'Extra-Nägel', short: 'Kraft II', cost: 1500, desc: 'Nochmal +1 Schaden.' },
-  { id: 'kraft3', br: 'waffe', x: -1, y: -4, req: ['kraft2'], stat: 'kraft', icon: '🪓', name: 'Fleischhammer', short: 'Kraft III', cost: 5000, desc: 'Nochmal +1 Schaden.' },
-  { id: 'rund', br: 'waffe', x: -2, y: -3, req: ['kraft1'], stat: 'rund', icon: '🌀', name: 'Rundumschlag', short: 'Rundum', cost: 1200, desc: 'Nahkampf trifft ALLE Viecher vor dir.' },
-  { id: 'blut', br: 'waffe', x: -2, y: -4, req: ['rund'], stat: 'crit', icon: '🩸', name: 'Blutrausch', short: 'Blutrausch', cost: 3500, desc: 'Viel öfter VOLLTREFFER mit doppeltem Schaden.' },
-  { id: 'pistole', br: 'waffe', x: 0, y: -3, req: ['keule'], stat: 'pistole', icon: '🔫', name: 'Pistole', short: 'Pistole', cost: 900, desc: 'Fernkampf! 8 Schuss, dann nachladen.', explain: 'PISTOLE freigeschaltet. Zielen, klicken, fertig. Nachladen geht automatisch oder mit R.' },
-  { id: 'magazin', br: 'waffe', x: 1, y: -4, req: ['pistole'], stat: 'magazin', icon: '📦', name: 'Großes Magazin', short: 'Magazin', cost: 1400, desc: '+50 % Schuss pro Magazin.' },
-  { id: 'laden', br: 'waffe', x: 1, y: -5, req: ['magazin'], stat: 'laden', icon: '⏱️', name: 'Schnellladen', short: 'Laden', cost: 2500, desc: 'Nachladen 25 % schneller.' },
-  { id: 'mg', br: 'waffe', x: 0, y: -4, req: ['pistole'], stat: 'mg', icon: '💥', name: 'Maschinengewehr', short: 'MG', cost: 4000, desc: 'Dauerfeuer. 40 Schuss. Gedrückt halten.', explain: 'Das MASCHINENGEWEHR ist da. Einfach gedrückt halten. Und bitte nicht auf die Lampen.' },
-  { id: 'trommel', br: 'waffe', x: -1, y: -5, req: ['mg'], stat: 'trommel', icon: '🥁', name: 'Trommelmagazin', short: 'Trommel', cost: 6000, desc: 'Doppelt so viele Schuss im MG.' },
-  { id: 'flamme', br: 'waffe', x: 0, y: -5, req: ['mg'], stat: 'flamme', icon: '🔥', name: 'Flammenwerfer', short: 'Flammen', cost: 9000, desc: 'Setzt alles in Brand. Brennende Viecher rennen panisch rum.', explain: 'FLAMMENWERFER! Gedrückt halten. Brennende Viecher rennen herum, bis sie gar sind. Der Tank füllt sich wieder auf, wenn Sie loslassen.' },
-  { id: 'tank', br: 'waffe', x: 1, y: -6, req: ['flamme'], stat: 'tank', icon: '🛢️', name: 'Großer Tank', short: 'Tank', cost: 12000, desc: 'Länger am Stück brennen.' },
-  { id: 'napalm', br: 'waffe', x: -1, y: -6, req: ['flamme'], stat: 'napalm', icon: '☄️', name: 'Napalm', short: 'Napalm', cost: 18000, desc: 'Mehr Reichweite, brennt länger und heißer.' },
+  { id: 'messer', br: 'waffe', x: 0, y: -1, req: ['start'], stat: 'messer', icon: '', name: 'Messer', short: 'Messer', cost: 60, desc: 'Doppelter Schaden, sehr schnell.', explain: 'Sie haben jetzt ein MESSER. Schnell und scharf. Waffen wechseln Sie mit Mausrad oder den Zahlen 1–6, auf dem iPad mit dem -Knopf.' },
+  { id: 'tempo1', br: 'waffe', x: 1, y: -2, req: ['messer'], stat: 'tempo', icon: '', name: 'Schlagtempo', short: 'Tempo', cost: 180, desc: 'Nahkampf 15 % schneller.' },
+  { id: 'tempo2', br: 'waffe', x: 1, y: -3, req: ['tempo1'], stat: 'tempo', icon: '', name: 'Prügelorkan', short: 'Tempo II', cost: 900, desc: 'Nahkampf nochmal 15 % schneller.' },
+  { id: 'keule', br: 'waffe', x: 0, y: -2, req: ['messer'], stat: 'keule', icon: '', name: 'Nagelkeule', short: 'Keule', cost: 250, desc: 'Viel Schaden, große Reichweite, schleudert Leichen weit weg.', explain: 'Eine NAGELKEULE! Damit fliegen die Leichen richtig weit – praktisch, um sie direkt in die Häcksler zu dreschen.' },
+  { id: 'kraft1', br: 'waffe', x: -1, y: -2, req: ['keule'], stat: 'kraft', icon: '', name: 'Muskelkraft', short: 'Kraft', cost: 400, desc: '+1 Schaden für alle Nahkampfwaffen.' },
+  { id: 'kraft2', br: 'waffe', x: -1, y: -3, req: ['kraft1'], stat: 'kraft', icon: '', name: 'Extra-Nägel', short: 'Kraft II', cost: 1500, desc: 'Nochmal +1 Schaden.' },
+  { id: 'kraft3', br: 'waffe', x: -1, y: -4, req: ['kraft2'], stat: 'kraft', icon: '', name: 'Fleischhammer', short: 'Kraft III', cost: 5000, desc: 'Nochmal +1 Schaden.' },
+  { id: 'rund', br: 'waffe', x: -2, y: -3, req: ['kraft1'], stat: 'rund', icon: '', name: 'Rundumschlag', short: 'Rundum', cost: 1200, desc: 'Nahkampf trifft ALLE Viecher vor dir.' },
+  { id: 'blut', br: 'waffe', x: -2, y: -4, req: ['rund'], stat: 'crit', icon: '', name: 'Blutrausch', short: 'Blutrausch', cost: 3500, desc: 'Viel öfter VOLLTREFFER mit doppeltem Schaden.' },
+  { id: 'pistole', br: 'waffe', x: 0, y: -3, req: ['keule'], stat: 'pistole', icon: '', name: 'Pistole', short: 'Pistole', cost: 900, desc: 'Fernkampf! 8 Schuss, dann nachladen.', explain: 'PISTOLE freigeschaltet. Zielen, klicken, fertig. Nachladen geht automatisch oder mit R.' },
+  { id: 'magazin', br: 'waffe', x: 1, y: -4, req: ['pistole'], stat: 'magazin', icon: '', name: 'Großes Magazin', short: 'Magazin', cost: 1400, desc: '+50 % Schuss pro Magazin.' },
+  { id: 'laden', br: 'waffe', x: 1, y: -5, req: ['magazin'], stat: 'laden', icon: '', name: 'Schnellladen', short: 'Laden', cost: 2500, desc: 'Nachladen 25 % schneller.' },
+  { id: 'mg', br: 'waffe', x: 0, y: -4, req: ['pistole'], stat: 'mg', icon: '', name: 'Maschinengewehr', short: 'MG', cost: 4000, desc: 'Dauerfeuer. 40 Schuss. Gedrückt halten.', explain: 'Das MASCHINENGEWEHR ist da. Einfach gedrückt halten. Und bitte nicht auf die Lampen.' },
+  { id: 'trommel', br: 'waffe', x: -1, y: -5, req: ['mg'], stat: 'trommel', icon: '', name: 'Trommelmagazin', short: 'Trommel', cost: 6000, desc: 'Doppelt so viele Schuss im MG.' },
+  { id: 'flamme', br: 'waffe', x: 0, y: -5, req: ['mg'], stat: 'flamme', icon: '', name: 'Flammenwerfer', short: 'Flammen', cost: 9000, desc: 'Setzt alles in Brand. Brennende Viecher rennen panisch rum.', explain: 'FLAMMENWERFER! Gedrückt halten. Brennende Viecher rennen herum, bis sie gar sind. Der Tank füllt sich wieder auf, wenn Sie loslassen.' },
+  { id: 'tank', br: 'waffe', x: 1, y: -6, req: ['flamme'], stat: 'tank', icon: '', name: 'Großer Tank', short: 'Tank', cost: 12000, desc: 'Länger am Stück brennen.' },
+  { id: 'napalm', br: 'waffe', x: -1, y: -6, req: ['flamme'], stat: 'napalm', icon: '', name: 'Napalm', short: 'Napalm', cost: 18000, desc: 'Mehr Reichweite, brennt länger und heißer.' },
   // Tragen & Laufen (unten)
-  { id: 'tasche1', br: 'tragen', x: 0, y: 1, req: ['start'], stat: 'tasche', icon: '👖', name: 'Hosentaschen', short: '2 Dosen', cost: 30, desc: '2 Dosen auf einmal tragen.' },
-  { id: 'tasche2', br: 'tragen', x: 0, y: 2, req: ['tasche1'], stat: 'tasche', icon: '👜', name: 'Stoffbeutel', short: '4 Dosen', cost: 150, desc: '4 Dosen auf einmal tragen.' },
-  { id: 'tasche3', br: 'tragen', x: 0, y: 3, req: ['tasche2'], stat: 'tasche', icon: '🎒', name: 'Rucksack', short: '6 Dosen', cost: 600, desc: '6 Dosen auf einmal tragen.' },
-  { id: 'tasche4', br: 'tragen', x: 0, y: 4, req: ['tasche3'], stat: 'tasche', icon: '🛒', name: 'Sackkarre', short: '10 Dosen', cost: 2200, desc: '10 Dosen auf einmal tragen.' },
-  { id: 'tasche5', br: 'tragen', x: 0, y: 5, req: ['tasche4'], stat: 'tasche', icon: '🚜', name: 'Hubwagen', short: '16 Dosen', cost: 7000, desc: '16 Dosen auf einmal tragen.' },
-  { id: 'sprint', br: 'tragen', x: -1, y: 2, req: ['tasche1'], stat: 'sprint', icon: '🏃', name: 'Sprinten', short: 'Sprint', cost: 120, desc: 'Shift gedrückt halten (iPad: Joystick ganz nach außen) = rennen. Kostet Ausdauer.', explain: 'Sie können jetzt SPRINTEN: Shift gedrückt halten – auf dem iPad den Joystick ganz nach außen schieben. Der grüne Balken ist Ihre Puste.' },
-  { id: 'ausdauer1', br: 'tragen', x: -1, y: 3, req: ['sprint'], stat: 'ausdauer', icon: '🫁', name: 'Ausdauer', short: 'Ausdauer', cost: 450, desc: 'Länger und etwas schneller sprinten.' },
-  { id: 'ausdauer2', br: 'tragen', x: -1, y: 4, req: ['ausdauer1'], stat: 'ausdauer', icon: '🫁', name: 'Marathon', short: 'Ausdauer II', cost: 1600, desc: 'Noch länger sprinten.' },
-  { id: 'ausdauer3', br: 'tragen', x: -1, y: 5, req: ['ausdauer2'], stat: 'ausdauer', icon: '🦵', name: 'Eiserne Lunge', short: 'Ausdauer III', cost: 5000, desc: 'Fast endlos sprinten.' },
-  { id: 'schuhe1', br: 'tragen', x: -2, y: 3, req: ['sprint'], stat: 'schuhe', icon: '👟', name: 'Laufschuhe', short: 'Schuhe', cost: 350, desc: 'Immer schneller laufen.' },
-  { id: 'schuhe2', br: 'tragen', x: -2, y: 4, req: ['schuhe1'], stat: 'schuhe', icon: '🛼', name: 'Rollschuhe', short: 'Rollschuhe', cost: 1800, desc: 'Noch schneller laufen.' },
-  { id: 'magnet1', br: 'tragen', x: 1, y: 2, req: ['tasche1'], stat: 'magnet', icon: '🧲', name: 'Dosenmagnet', short: 'Magnet', cost: 250, desc: 'Dosen fliegen dir aus größerer Entfernung zu.' },
-  { id: 'magnet2', br: 'tragen', x: 1, y: 3, req: ['magnet1'], stat: 'magnet', icon: '🧲', name: 'Starkmagnet', short: 'Magnet II', cost: 1000, desc: 'Noch größerer Sammelradius.' },
-  { id: 'magnet3', br: 'tragen', x: 1, y: 4, req: ['magnet2'], stat: 'magnet', icon: '🌌', name: 'Dosen-Gravitation', short: 'Magnet III', cost: 3500, desc: 'Dosen kommen von weit her.' },
+  { id: 'tasche1', br: 'tragen', x: 0, y: 1, req: ['start'], stat: 'tasche', icon: '', name: 'Hosentaschen', short: '2 Dosen', cost: 30, desc: '2 Dosen auf einmal tragen.' },
+  { id: 'tasche2', br: 'tragen', x: 0, y: 2, req: ['tasche1'], stat: 'tasche', icon: '', name: 'Stoffbeutel', short: '4 Dosen', cost: 150, desc: '4 Dosen auf einmal tragen.' },
+  { id: 'tasche3', br: 'tragen', x: 0, y: 3, req: ['tasche2'], stat: 'tasche', icon: '', name: 'Rucksack', short: '6 Dosen', cost: 600, desc: '6 Dosen auf einmal tragen.' },
+  { id: 'tasche4', br: 'tragen', x: 0, y: 4, req: ['tasche3'], stat: 'tasche', icon: '', name: 'Sackkarre', short: '10 Dosen', cost: 2200, desc: '10 Dosen auf einmal tragen.' },
+  { id: 'tasche5', br: 'tragen', x: 0, y: 5, req: ['tasche4'], stat: 'tasche', icon: '', name: 'Hubwagen', short: '16 Dosen', cost: 7000, desc: '16 Dosen auf einmal tragen.' },
+  { id: 'sprint', br: 'tragen', x: -1, y: 2, req: ['tasche1'], stat: 'sprint', icon: '', name: 'Sprinten', short: 'Sprint', cost: 120, desc: 'Shift gedrückt halten (iPad: Joystick ganz nach außen) = rennen. Kostet Ausdauer.', explain: 'Sie können jetzt SPRINTEN: Shift gedrückt halten – auf dem iPad den Joystick ganz nach außen schieben. Der grüne Balken ist Ihre Puste.' },
+  { id: 'ausdauer1', br: 'tragen', x: -1, y: 3, req: ['sprint'], stat: 'ausdauer', icon: '', name: 'Ausdauer', short: 'Ausdauer', cost: 450, desc: 'Länger und etwas schneller sprinten.' },
+  { id: 'ausdauer2', br: 'tragen', x: -1, y: 4, req: ['ausdauer1'], stat: 'ausdauer', icon: '', name: 'Marathon', short: 'Ausdauer II', cost: 1600, desc: 'Noch länger sprinten.' },
+  { id: 'ausdauer3', br: 'tragen', x: -1, y: 5, req: ['ausdauer2'], stat: 'ausdauer', icon: '', name: 'Eiserne Lunge', short: 'Ausdauer III', cost: 5000, desc: 'Fast endlos sprinten.' },
+  { id: 'schuhe1', br: 'tragen', x: -2, y: 3, req: ['sprint'], stat: 'schuhe', icon: '', name: 'Laufschuhe', short: 'Schuhe', cost: 350, desc: 'Immer schneller laufen.' },
+  { id: 'schuhe2', br: 'tragen', x: -2, y: 4, req: ['schuhe1'], stat: 'schuhe', icon: '', name: 'Rollschuhe', short: 'Rollschuhe', cost: 1800, desc: 'Noch schneller laufen.' },
+  { id: 'magnet1', br: 'tragen', x: 1, y: 2, req: ['tasche1'], stat: 'magnet', icon: '', name: 'Dosenmagnet', short: 'Magnet', cost: 250, desc: 'Dosen fliegen dir aus größerer Entfernung zu.' },
+  { id: 'magnet2', br: 'tragen', x: 1, y: 3, req: ['magnet1'], stat: 'magnet', icon: '', name: 'Starkmagnet', short: 'Magnet II', cost: 1000, desc: 'Noch größerer Sammelradius.' },
+  { id: 'magnet3', br: 'tragen', x: 1, y: 4, req: ['magnet2'], stat: 'magnet', icon: '', name: 'Dosen-Gravitation', short: 'Magnet III', cost: 3500, desc: 'Dosen kommen von weit her.' },
   // Häcksler (rechts)
-  { id: 'sh2', br: 'haeck', x: 1, y: 0, req: ['start'], stat: 'shred', icon: '⚙️', name: 'Häcksler 2', short: 'Häcksler 2', cost: 250, desc: 'Entsperrt einen zweiten Bodenhäcksler.', explain: 'Ein zweiter HÄCKSLER läuft jetzt. Das Gitter ist weg.' },
-  { id: 'sh3', br: 'haeck', x: 2, y: 0, req: ['sh2'], stat: 'shred', icon: '⚙️', name: 'Häcksler 3', short: 'Häcksler 3', cost: 900, desc: 'Entsperrt einen dritten Häcksler.' },
-  { id: 'sh4', br: 'haeck', x: 3, y: 0, req: ['sh3'], stat: 'shred', icon: '⚙️', name: 'Häcksler 4', short: 'Häcksler 4', cost: 2500, desc: 'Entsperrt einen vierten Häcksler.' },
-  { id: 'sh5', br: 'haeck', x: 4, y: 0, req: ['sh4'], stat: 'shred', icon: '🏭', name: 'Volle Halle', short: 'Alle 5', cost: 6000, desc: 'Alle fünf Häcksler laufen.' },
-  { id: 'wurf1', br: 'haeck', x: 2, y: -1, req: ['sh2'], stat: 'wurf', icon: '💪', name: 'Wurfarm', short: 'Wurf', cost: 300, desc: 'Weiter werfen, bessere Zielhilfe zum Häcksler.' },
-  { id: 'wurf2', br: 'haeck', x: 3, y: -1, req: ['wurf1'], stat: 'wurf', icon: '🎯', name: 'Zielwurf', short: 'Wurf II', cost: 1200, desc: 'Triffst den Häcksler fast blind.' },
-  { id: 'turbo1', br: 'haeck', x: 2, y: 1, req: ['sh2'], stat: 'turbo', icon: '🔥', name: 'Turbo-Klingen', short: 'Turbo', cost: 600, desc: '+25 % Dosen aus jedem Wesen.' },
-  { id: 'turbo2', br: 'haeck', x: 3, y: 1, req: ['turbo1'], stat: 'turbo', icon: '🔥', name: 'Turbo II', short: 'Turbo II', cost: 2000, desc: 'Nochmal +25 % Dosen.' },
-  { id: 'turbo3', br: 'haeck', x: 4, y: 1, req: ['turbo2'], stat: 'turbo', icon: '☢️', name: 'Überdruck', short: 'Turbo III', cost: 6500, desc: 'Nochmal +25 % Dosen.' },
+  { id: 'sh2', br: 'haeck', x: 1, y: 0, req: ['start'], stat: 'shred', icon: '', name: 'Häcksler 2', short: 'Häcksler 2', cost: 250, desc: 'Entsperrt einen zweiten Bodenhäcksler.', explain: 'Ein zweiter HÄCKSLER läuft jetzt. Das Gitter ist weg.' },
+  { id: 'sh3', br: 'haeck', x: 2, y: 0, req: ['sh2'], stat: 'shred', icon: '', name: 'Häcksler 3', short: 'Häcksler 3', cost: 900, desc: 'Entsperrt einen dritten Häcksler.' },
+  { id: 'sh4', br: 'haeck', x: 3, y: 0, req: ['sh3'], stat: 'shred', icon: '', name: 'Häcksler 4', short: 'Häcksler 4', cost: 2500, desc: 'Entsperrt einen vierten Häcksler.' },
+  { id: 'sh5', br: 'haeck', x: 4, y: 0, req: ['sh4'], stat: 'shred', icon: '', name: 'Volle Halle', short: 'Alle 5', cost: 6000, desc: 'Alle fünf Häcksler laufen.' },
+  { id: 'wurf1', br: 'haeck', x: 2, y: -1, req: ['sh2'], stat: 'wurf', icon: '', name: 'Wurfarm', short: 'Wurf', cost: 300, desc: 'Weiter werfen, bessere Zielhilfe zum Häcksler.' },
+  { id: 'wurf2', br: 'haeck', x: 3, y: -1, req: ['wurf1'], stat: 'wurf', icon: '', name: 'Zielwurf', short: 'Wurf II', cost: 1200, desc: 'Triffst den Häcksler fast blind.' },
+  { id: 'turbo1', br: 'haeck', x: 2, y: 1, req: ['sh2'], stat: 'turbo', icon: '', name: 'Turbo-Klingen', short: 'Turbo', cost: 600, desc: '+25 % Dosen aus jedem Wesen.' },
+  { id: 'turbo2', br: 'haeck', x: 3, y: 1, req: ['turbo1'], stat: 'turbo', icon: '', name: 'Turbo II', short: 'Turbo II', cost: 2000, desc: 'Nochmal +25 % Dosen.' },
+  { id: 'turbo3', br: 'haeck', x: 4, y: 1, req: ['turbo2'], stat: 'turbo', icon: '', name: 'Überdruck', short: 'Turbo III', cost: 6500, desc: 'Nochmal +25 % Dosen.' },
   // Lieferung / LKW (links)
-  { id: 'lkw1', br: 'lkw', x: -1, y: 0, req: ['start'], stat: 'lkw', icon: '🚚', name: 'Größere Ladefläche', short: '2 pro Fahrt', cost: 100, desc: 'Der Laster bringt 2 Viecher pro Fahrt.', explain: 'Der LASTER hat jetzt mehr Platz: 2 Viecher pro Fahrt.' },
-  { id: 'lkw2', br: 'lkw', x: -2, y: 0, req: ['lkw1'], stat: 'lkw', icon: '🚚', name: 'Anhänger', short: '3 pro Fahrt', cost: 500, desc: '3 Viecher pro Fahrt.' },
-  { id: 'lkw3', br: 'lkw', x: -3, y: 0, req: ['lkw2'], stat: 'lkw', icon: '🚛', name: 'Sattelzug', short: '4 pro Fahrt', cost: 1800, desc: '4 Viecher pro Fahrt.' },
-  { id: 'lkw4', br: 'lkw', x: -4, y: 0, req: ['lkw3'], stat: 'lkw', icon: '🚛', name: 'Doppelsattel', short: '6 pro Fahrt', cost: 5500, desc: '6 Viecher pro Fahrt.' },
-  { id: 'fahrer1', br: 'lkw', x: -2, y: 1, req: ['lkw1'], stat: 'fahrer', icon: '🧑‍✈️', name: 'Eiliger Fahrer', short: 'Fahrer', cost: 200, desc: 'Der Laster kommt öfter.' },
-  { id: 'fahrer2', br: 'lkw', x: -3, y: 1, req: ['fahrer1'], stat: 'fahrer', icon: '🏎️', name: 'Raser', short: 'Fahrer II', cost: 900, desc: 'Der Laster kommt noch öfter.' },
-  { id: 'fahrer3', br: 'lkw', x: -4, y: 1, req: ['fahrer2'], stat: 'fahrer', icon: '🚀', name: 'Blaulicht', short: 'Fahrer III', cost: 3000, desc: 'Der Laster kommt fast pausenlos.' },
-  { id: 'art1', br: 'lkw', x: -2, y: -1, req: ['lkw1'], stat: 'art', icon: '🦄', name: 'Neue Art: Hupfhorn', short: 'Hupfhorn', cost: 350, desc: 'Der Laster bringt auch Hupfhörner. Zäher, aber 2 Dosen pro Stück.', explain: 'Ab heute liefert der Laster auch HUPFHÖRNER. Die halten mehr aus, geben aber doppelt so viele Dosen.' },
-  { id: 'art2', br: 'lkw', x: -3, y: -1, req: ['art1'], stat: 'art', icon: '🍄', name: 'Neue Art: Pilzbold', short: 'Pilzbold', cost: 1300, desc: 'Pilzbolde: sehr zäh, 3 Dosen pro Stück.', explain: 'Neue Lieferung: PILZBOLDE. Zäh wie Schuhsohle, aber 3 Dosen pro Stück.' },
-  { id: 'art3', br: 'lkw', x: -4, y: -1, req: ['art2'], stat: 'art', icon: '👁️', name: 'Neue Art: Glotzer', short: 'Glotzer', cost: 4000, desc: 'Glotzer: schnell, 5 Dosen pro Stück.', explain: 'Jetzt kommen auch GLOTZER. Schnell und unheimlich – aber 5 Dosen pro Stück.' },
-  { id: 'art4', br: 'lkw', x: -5, y: -1, req: ['art3'], stat: 'art', icon: '🦋', name: 'Neue Art: Flattermotte', short: 'Motte', cost: 10000, desc: 'Fliegende Motten, 8 Dosen pro Stück.', explain: 'FLATTERMOTTEN! Die fliegen. Dafür gibt jede 8 Dosen.' },
-  { id: 'schiller1', br: 'lkw', x: -5, y: 0, req: ['lkw4'], stat: 'lock', icon: '🌈', name: 'Schillerlinge', short: 'Schiller', cost: 4500, desc: 'Viel öfter regenbogenbunte Schillerlinge (×5 Dosen).' },
-  { id: 'schiller2', br: 'lkw', x: -6, y: 0, req: ['schiller1'], stat: 'lock', icon: '🌈', name: 'Regenbogen-Zucht', short: 'Schiller II', cost: 12000, desc: 'Noch mehr Schillerlinge.' },
+  { id: 'lkw1', br: 'lkw', x: -1, y: 0, req: ['start'], stat: 'lkw', icon: '', name: 'Größere Ladefläche', short: '2 pro Fahrt', cost: 100, desc: 'Der Laster bringt 2 Viecher pro Fahrt.', explain: 'Der LASTER hat jetzt mehr Platz: 2 Viecher pro Fahrt.' },
+  { id: 'lkw2', br: 'lkw', x: -2, y: 0, req: ['lkw1'], stat: 'lkw', icon: '', name: 'Anhänger', short: '3 pro Fahrt', cost: 500, desc: '3 Viecher pro Fahrt.' },
+  { id: 'lkw3', br: 'lkw', x: -3, y: 0, req: ['lkw2'], stat: 'lkw', icon: '', name: 'Sattelzug', short: '4 pro Fahrt', cost: 1800, desc: '4 Viecher pro Fahrt.' },
+  { id: 'lkw4', br: 'lkw', x: -4, y: 0, req: ['lkw3'], stat: 'lkw', icon: '', name: 'Doppelsattel', short: '6 pro Fahrt', cost: 5500, desc: '6 Viecher pro Fahrt.' },
+  { id: 'fahrer1', br: 'lkw', x: -2, y: 1, req: ['lkw1'], stat: 'fahrer', icon: '', name: 'Eiliger Fahrer', short: 'Fahrer', cost: 200, desc: 'Der Laster kommt öfter.' },
+  { id: 'fahrer2', br: 'lkw', x: -3, y: 1, req: ['fahrer1'], stat: 'fahrer', icon: '', name: 'Raser', short: 'Fahrer II', cost: 900, desc: 'Der Laster kommt noch öfter.' },
+  { id: 'fahrer3', br: 'lkw', x: -4, y: 1, req: ['fahrer2'], stat: 'fahrer', icon: '', name: 'Blaulicht', short: 'Fahrer III', cost: 3000, desc: 'Der Laster kommt fast pausenlos.' },
+  { id: 'art1', br: 'lkw', x: -2, y: -1, req: ['lkw1'], stat: 'art', icon: '', name: 'Neue Art: Hupfhorn', short: 'Hupfhorn', cost: 350, desc: 'Der Laster bringt auch Hupfhörner. Zäher, aber 2 Dosen pro Stück.', explain: 'Ab heute liefert der Laster auch HUPFHÖRNER. Die halten mehr aus, geben aber doppelt so viele Dosen.' },
+  { id: 'art2', br: 'lkw', x: -3, y: -1, req: ['art1'], stat: 'art', icon: '', name: 'Neue Art: Pilzbold', short: 'Pilzbold', cost: 1300, desc: 'Pilzbolde: sehr zäh, 3 Dosen pro Stück.', explain: 'Neue Lieferung: PILZBOLDE. Zäh wie Schuhsohle, aber 3 Dosen pro Stück.' },
+  { id: 'art3', br: 'lkw', x: -4, y: -1, req: ['art2'], stat: 'art', icon: '', name: 'Neue Art: Glotzer', short: 'Glotzer', cost: 4000, desc: 'Glotzer: schnell, 5 Dosen pro Stück.', explain: 'Jetzt kommen auch GLOTZER. Schnell und unheimlich – aber 5 Dosen pro Stück.' },
+  { id: 'art4', br: 'lkw', x: -5, y: -1, req: ['art3'], stat: 'art', icon: '', name: 'Neue Art: Flattermotte', short: 'Motte', cost: 10000, desc: 'Fliegende Motten, 8 Dosen pro Stück.', explain: 'FLATTERMOTTEN! Die fliegen. Dafür gibt jede 8 Dosen.' },
+  { id: 'schiller1', br: 'lkw', x: -5, y: 0, req: ['lkw4'], stat: 'lock', icon: '', name: 'Schillerlinge', short: 'Schiller', cost: 4500, desc: 'Viel öfter regenbogenbunte Schillerlinge (×5 Dosen).' },
+  { id: 'schiller2', br: 'lkw', x: -6, y: 0, req: ['schiller1'], stat: 'lock', icon: '', name: 'Regenbogen-Zucht', short: 'Schiller II', cost: 12000, desc: 'Noch mehr Schillerlinge.' },
   // Büro (unten rechts)
-  { id: 'ueber1', br: 'buero', x: 1, y: 1, req: ['start'], stat: 'ueber', icon: '⏰', name: 'Überstunden', short: '+20 s', cost: 150, desc: '+20 Sekunden pro Arbeitstag.' },
-  { id: 'ueber2', br: 'buero', x: 2, y: 2, req: ['ueber1'], stat: 'ueber', icon: '⏰', name: 'Überstunden II', short: '+40 s', cost: 700, desc: 'Nochmal +20 Sekunden.' },
-  { id: 'ueber3', br: 'buero', x: 3, y: 2, req: ['ueber2'], stat: 'ueber', icon: '🕰️', name: 'Nachtschicht', short: '+60 s', cost: 2400, desc: 'Nochmal +20 Sekunden.' },
-  { id: 'slot', br: 'buero', x: 2, y: 3, req: ['ueber2'], stat: 'slot', icon: '🎰', name: 'Pausenraum', short: 'Automat', cost: 400, desc: 'Schaltet den Glücksautomaten frei.', explain: 'Der GLÜCKSAUTOMAT ist jetzt an. Hinlaufen und E drücken. Ich sehe allerdings alles.' },
-  { id: 'lohn1', br: 'buero', x: 3, y: 3, req: ['ueber3'], stat: 'lohn', icon: '💶', name: 'Gehaltserhöhung', short: 'Lohn +2', cost: 2000, desc: '+2 Taler pro abgegebener Dose.' },
-  { id: 'lohn2', br: 'buero', x: 4, y: 3, req: ['lohn1'], stat: 'lohn', icon: '💰', name: 'Akkordzuschlag', short: 'Lohn +4', cost: 7000, desc: 'Nochmal +2 Taler pro Dose.' },
+  { id: 'ueber1', br: 'buero', x: 1, y: 1, req: ['start'], stat: 'ueber', icon: '', name: 'Überstunden', short: '+20 s', cost: 150, desc: '+20 Sekunden pro Arbeitstag.' },
+  { id: 'ueber2', br: 'buero', x: 2, y: 2, req: ['ueber1'], stat: 'ueber', icon: '', name: 'Überstunden II', short: '+40 s', cost: 700, desc: 'Nochmal +20 Sekunden.' },
+  { id: 'ueber3', br: 'buero', x: 3, y: 2, req: ['ueber2'], stat: 'ueber', icon: '', name: 'Nachtschicht', short: '+60 s', cost: 2400, desc: 'Nochmal +20 Sekunden.' },
+  { id: 'slot', br: 'buero', x: 2, y: 3, req: ['ueber2'], stat: 'slot', icon: '', name: 'Pausenraum', short: 'Automat', cost: 400, desc: 'Schaltet den Glücksautomaten frei.', explain: 'Der GLÜCKSAUTOMAT ist jetzt an. Hinlaufen und E drücken. Ich sehe allerdings alles.' },
+  { id: 'lohn1', br: 'buero', x: 3, y: 3, req: ['ueber3'], stat: 'lohn', icon: '', name: 'Gehaltserhöhung', short: 'Lohn +2', cost: 2000, desc: '+2 Taler pro abgegebener Dose.' },
+  { id: 'lohn2', br: 'buero', x: 4, y: 3, req: ['lohn1'], stat: 'lohn', icon: '', name: 'Akkordzuschlag', short: 'Lohn +4', cost: 7000, desc: 'Nochmal +2 Taler pro Dose.' },
 ];
 const NODE = {};
 NODES.forEach((n) => { NODE[n.id] = n; n.req = n.req || []; });
@@ -2817,8 +2818,8 @@ function renderShop() {
     svgEl('circle', { r: 31, class: 'disc' }, g);
     const ic = svgEl('text', { class: 'ic', y: 2 }, g); ic.textContent = n.icon;
     const nm = svgEl('text', { class: 'nm', y: 47 }, g); nm.textContent = n.short;
-    if (st !== 'own') { const pr = svgEl('text', { class: 'pr' + (afford ? ' ok' : ''), y: 61 }, g); pr.textContent = n.cost + ' 💰'; }
-    else if (n.id !== 'start') { const ok = svgEl('text', { class: 'pr own', y: 61 }, g); ok.textContent = '✔'; }
+    if (st !== 'own') { const pr = svgEl('text', { class: 'pr' + (afford ? ' ok' : ''), y: 61 }, g); pr.textContent = n.cost + ' '; }
+    else if (n.id !== 'start') { const ok = svgEl('text', { class: 'pr own', y: 61 }, g); ok.textContent = ''; }
     svgEl('circle', { r: 46, class: 'hit' }, g);
     g.addEventListener('click', () => { selNode = n; initAudio(); sfx.tick(); renderShop(); });
   }
@@ -2834,9 +2835,9 @@ function renderNodeInfo() {
   ui.niDesc.textContent = n.desc;
   const b = ui.niBuy;
   b.disabled = true;
-  if (st === 'own') { b.textContent = n.id === 'start' ? 'UNTERSCHRIEBEN' : '✔ GEKAUFT'; ui.niHint.textContent = n.id === 'start' ? 'Tippe auf einen der Knoten daneben.' : ''; }
-  else if (money < n.cost) { b.textContent = `${n.cost} 💰 – ZU TEUER`; ui.niHint.textContent = `Dir fehlen ${n.cost - money} Taler.`; }
-  else { b.textContent = `KAUFEN – ${n.cost} 💰`; b.disabled = false; ui.niHint.textContent = ''; }
+  if (st === 'own') { b.textContent = n.id === 'start' ? 'UNTERSCHRIEBEN' : ' GEKAUFT'; ui.niHint.textContent = n.id === 'start' ? 'Tippe auf einen der Knoten daneben.' : ''; }
+  else if (money < n.cost) { b.textContent = `${n.cost}  – ZU TEUER`; ui.niHint.textContent = `Dir fehlen ${n.cost - money} Taler.`; }
+  else { b.textContent = `KAUFEN – ${n.cost} `; b.disabled = false; ui.niHint.textContent = ''; }
 }
 function buySelected() {
   const n = selNode;
@@ -2855,9 +2856,9 @@ function buySelected() {
 }
 
 // --- Glücksautomat ---
-const SYMS = ['🍄', '👁️', '🥫', '🦄', '💀', '7️⃣'];
+const SYMS = ['', '', '', '', '', ''];
 const SYM_W = [5, 4, 4, 2, 3, 1];
-const TRIPLE = { '🍄': 5, '👁️': 8, '🥫': 10, '🦄': 20, '7️⃣': 50 };
+const TRIPLE = { '': 5, '': 8, '': 10, '': 20, '': 50 };
 let slotFromShop = false, slotBet = 5, spinning = false;
 function rollSym() {
   let r = Math.random() * SYM_W.reduce((a, b) => a + b, 0);
@@ -2880,7 +2881,7 @@ function closeSlot() {
 }
 function updateSlotInfo() {
   ui.slotMoney.textContent = money;
-  ui.slotTime.textContent = slotFromShop ? 'Pause' : '⏱ ' + fmtTime(Math.ceil(timeLeft));
+  ui.slotTime.textContent = slotFromShop ? 'Pause' : ' ' + fmtTime(Math.ceil(timeLeft));
 }
 function spin() {
   if (spinning) return;
@@ -2918,10 +2919,10 @@ function spin() {
 function finishSpin(r) {
   spinning = false;
   let win = 0, txt;
-  const skulls = r.filter((s) => s === '💀').length;
+  const skulls = r.filter((s) => s === '').length;
   if (r[0] === r[1] && r[1] === r[2]) {
-    if (r[0] === '💀') txt = '💀💀💀 PECH! Alles weg.';
-    else { win = slotBet * TRIPLE[r[0]]; txt = (r[0] === '7️⃣' ? 'JACKPOT!!! ' : 'DREIER! ') + '+' + win + ' Taler'; }
+    if (r[0] === '') txt = ' PECH! Alles weg.';
+    else { win = slotBet * TRIPLE[r[0]]; txt = (r[0] === '' ? 'JACKPOT!!! ' : 'DREIER! ') + '+' + win + ' Taler'; }
   } else if ((r[0] === r[1] || r[1] === r[2] || r[0] === r[2]) && skulls < 2) {
     win = Math.floor(slotBet * 1.5); txt = 'Zwei Gleiche! +' + win + ' Taler';
   } else txt = skulls >= 2 ? 'Totenköpfe… Pech gehabt.' : 'Leider nichts.';
@@ -2946,7 +2947,7 @@ function toMenu() {
   ui.contBtn.classList.toggle('hidden', !s);
   if (s) ui.contBtn.textContent = 'WEITERARBEITEN · TAG ' + s.day;
   const b = getBest();
-  ui.bestLbl.textContent = b ? '🏆 Rekord: ' + b + ' Dosen' : '';
+  ui.bestLbl.textContent = b ? ' Rekord: ' + b + ' Dosen' : '';
 }
 function newGame() {
   initAudio();
@@ -3008,7 +3009,7 @@ function updateHUD() {
   }
   let am = '';
   if (W.gun) am = reloadT > 0 ? 'LÄDT …' : ammo[W.id] + ' / ' + magSize(W);
-  else if (W.flame) am = '⛽ ' + Math.round(fuel / fuelMax() * 100) + ' %';
+  else if (W.flame) am = ' ' + Math.round(fuel / fuelMax() * 100) + ' %';
   setText(ui.ammoLbl, 'ammo', am);
   ui.staBar.classList.toggle('hidden', !lv.sprint);
   if (lv.sprint) ui.staFill.style.width = (player.stamina / staminaMax() * 100).toFixed(0) + '%';

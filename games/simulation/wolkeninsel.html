@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
+<script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
@@ -229,7 +230,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
       <div id="chips"></div>
       <button id="taskbar"><span class="tbI"></span><span class="tbT"></span></button>
     </div>
-    <button class="rbtn" id="bPause" aria-label="Pause">⏸️</button>
+    <button class="rbtn" id="bPause" aria-label="Pause"></button>
   </div>
   <div id="ctrl">
     <button class="rbtn" id="cL" aria-label="Nach links drehen">⟲</button>
@@ -239,11 +240,11 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
   </div>
   <div id="placebar" class="hidden"><span id="placeTxt"></span><button class="btn ghost sm" id="placeCancel">Fertig</button></div>
   <nav id="bar">
-    <button class="tab" data-p="build"><b>🔨</b><span>Bauen</span></button>
-    <button class="tab" data-p="tasks"><b>📜</b><span>Aufträge</span><i class="dot hidden"></i></button>
-    <button class="tab" data-p="islands"><b>🗺️</b><span>Inseln</span><i class="dot hidden"></i></button>
-    <button class="tab" data-p="skills"><b>✨</b><span>Können</span><i class="dot hidden"></i></button>
-    <button class="tab" data-p="badges"><b>🏅</b><span>Erfolge</span><i class="dot hidden"></i></button>
+    <button class="tab" data-p="build"><b></b><span>Bauen</span></button>
+    <button class="tab" data-p="tasks"><b></b><span>Aufträge</span><i class="dot hidden"></i></button>
+    <button class="tab" data-p="islands"><b></b><span>Inseln</span><i class="dot hidden"></i></button>
+    <button class="tab" data-p="skills"><b></b><span>Können</span><i class="dot hidden"></i></button>
+    <button class="tab" data-p="badges"><b></b><span>Erfolge</span><i class="dot hidden"></i></button>
   </nav>
 </div>
 
@@ -251,28 +252,28 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
   <div class="sh-tabs" id="shTabs"></div><div class="sh-body" id="shB"></div></div>
 
 <div id="start" class="screen">
-  <div class="logo"><div class="cl">☁️</div><h1>Wolkeninsel</h1><div class="sub">Bau dein Inselreich über den Wolken</div></div>
+  <div class="logo"><div class="cl"></div><h1>Wolkeninsel</h1><div class="sub">Bau dein Inselreich über den Wolken</div></div>
   <div class="menu"><div id="startMenu" class="menu" style="width:100%"></div>
-    <div class="row"><button class="rbtn" id="sSnd" aria-label="Ton">🔊</button><button class="rbtn" id="sMus" aria-label="Musik">🎵</button></div></div>
+    <div class="row"><button class="rbtn" id="sSnd" aria-label="Ton"></button><button class="rbtn" id="sMus" aria-label="Musik"></button></div></div>
 </div>
 
 <div id="help" class="screen dim hidden"><div class="pcard">
   <div class="hpage" id="hPage"></div><div class="hdots" id="hDots"></div>
-  <div class="btns" style="margin-top:4px"><button class="btn ghost" id="hPrev">◀ Zurück</button><button class="btn" id="hNext">Weiter ▶</button></div>
+  <div class="btns" style="margin-top:4px"><button class="btn ghost" id="hPrev"> Zurück</button><button class="btn" id="hNext">Weiter </button></div>
 </div></div>
 
 <div id="pause" class="screen dim hidden"><div class="pcard">
-  <h2>⏸️ Pause</h2>
-  <button class="btn ok" id="pRes">▶ Weiterspielen</button>
-  <button class="btn ghost" id="pHelp">📖 So geht's</button>
-  <div class="row"><button class="btn ghost" style="flex:1" id="pSnd">🔊 Ton an</button><button class="btn ghost" style="flex:1" id="pMus">🎵 Musik an</button></div>
-  <button class="btn ghost" id="pMenu">🏠 Hauptmenü</button>
-  <button class="btn bad" id="pNew">🔄 Neu starten</button>
+  <h2> Pause</h2>
+  <button class="btn ok" id="pRes"> Weiterspielen</button>
+  <button class="btn ghost" id="pHelp"> So geht's</button>
+  <div class="row"><button class="btn ghost" style="flex:1" id="pSnd"> Ton an</button><button class="btn ghost" style="flex:1" id="pMus"> Musik an</button></div>
+  <button class="btn ghost" id="pMenu"> Hauptmenü</button>
+  <button class="btn bad" id="pNew"> Neu starten</button>
 </div></div>
 
 <div id="toasts"></div>
 <div id="modalWrap" class="hidden"><div class="modal" id="modal"></div></div>
-<div id="nogl" class="hidden"><div>☁️<br>Dein Gerät kann leider keine 3D-Grafik (WebGL) anzeigen.<br>Probiere es auf einem anderen Gerät oder Browser.</div></div>
+<div id="nogl" class="hidden"><div><br>Dein Gerät kann leider keine 3D-Grafik (WebGL) anzeigen.<br>Probiere es auf einem anderen Gerät oder Browser.</div></div>
 
 <script>
 'use strict';
@@ -652,7 +653,7 @@ function writeParts() {
    SPIELDATEN
    ========================================================= */
 const RES = ['holz', 'stein', 'beeren', 'kristall'];
-const RI = { holz: '🪵', stein: '🪨', beeren: '🫐', kristall: '💎', staub: '✨' };
+const RI = { holz: '', stein: '', beeren: '', kristall: '', staub: '' };
 const RN = { holz: 'Holz', stein: 'Stein', beeren: 'Beeren', kristall: 'Kristalle', staub: 'Sternenstaub' };
 const RCOL = { holz: hex('#c08a5a'), stein: hex('#b8b4ad'), beeren: hex('#7a6cff', .3), kristall: hex('#c69cff', .9), staub: hex('#fff1a0', 1) };
 
@@ -665,11 +666,11 @@ const MAPS = [
   ["  ..TT..   ", " .T....R.. ", "..B..W...T.", ".T.......B.", "..R..C..R..", "T.........T", "..B..W..C..", ".R.......T.", "..T..B..R..", " ..C...B.. ", "   .T.T.   "]
 ];
 const ISL = [
-  { name: 'Moosinsel', em: '🌿', pos: [0, 0, 0], pal: { grass: '#79c95f', dirt: '#9b6b45', rock: '#8b7b6b', tree: ['#4fae4a', '#73c95a'], trunk: '#8a5a3a', bush: '#4a9d46', berry: '#6a5cff', stone: '#aaa69f', water: '#5fb8ff' }, land: { holz: 10 }, bridge: null, txt: 'Deine erste kleine Insel mit Wald und Wiesen.' },
-  { name: 'Blütenhain', em: '🌸', pos: [17, 1.6, -7], pal: { grass: '#86d37a', dirt: '#a8775a', rock: '#93807a', tree: ['#ff9fc6', '#ffc3dc'], trunk: '#8a5a4a', bush: '#56b04e', berry: '#5d55f0', stone: '#b5aaa6', water: '#62c4ff' }, land: { holz: 50, stein: 25 }, bridge: { holz: 250, stein: 120, beeren: 80 }, txt: 'Blühende Bäume, viele Teiche und Beerenbüsche.' },
-  { name: 'Felsenzinne', em: '⛰️', pos: [31, 3.2, 5], pal: { grass: '#9fbf86', dirt: '#8f8378', rock: '#7d7b86', tree: ['#3f8f5a', '#55a56c'], trunk: '#6e5040', bush: '#4c8f4c', berry: '#6a5cff', stone: '#9d9aa3', water: '#5fb0ff' }, land: { holz: 120, stein: 120 }, bridge: { holz: 900, stein: 700, beeren: 300 }, txt: 'Viele Felsen und die ersten Kristalle.' },
-  { name: 'Kristallgrotte', em: '💎', pos: [22, 4.8, 21], pal: { grass: '#8fd3c0', dirt: '#7f7392', rock: '#6c6a8c', tree: ['#5ec8c0', '#8ce4da'], trunk: '#6a5a7a', bush: '#4fb3a0', berry: '#8a5cff', stone: '#a3a0b8', water: '#7fd0ff' }, land: { stein: 250, kristall: 8 }, bridge: { holz: 2200, stein: 2500, beeren: 800, kristall: 120 }, txt: 'Hier glitzert es überall.' },
-  { name: 'Sonnenkrone', em: '☀️', pos: [4, 6.4, 25], pal: { grass: '#c4dc68', dirt: '#b08a5a', rock: '#a08060', tree: ['#f2a93c', '#ffcf5a'], trunk: '#7a5030', bush: '#8fb24a', berry: '#6a5cff', stone: '#c2b49c', water: '#5fc0ff' }, land: { holz: 500, stein: 500, kristall: 25 }, bridge: { holz: 5000, stein: 5000, beeren: 2000, kristall: 400 }, txt: 'Die höchste Insel. Hier kannst du den Himmelsturm bauen.' }
+  { name: 'Moosinsel', em: '', pos: [0, 0, 0], pal: { grass: '#79c95f', dirt: '#9b6b45', rock: '#8b7b6b', tree: ['#4fae4a', '#73c95a'], trunk: '#8a5a3a', bush: '#4a9d46', berry: '#6a5cff', stone: '#aaa69f', water: '#5fb8ff' }, land: { holz: 10 }, bridge: null, txt: 'Deine erste kleine Insel mit Wald und Wiesen.' },
+  { name: 'Blütenhain', em: '', pos: [17, 1.6, -7], pal: { grass: '#86d37a', dirt: '#a8775a', rock: '#93807a', tree: ['#ff9fc6', '#ffc3dc'], trunk: '#8a5a4a', bush: '#56b04e', berry: '#5d55f0', stone: '#b5aaa6', water: '#62c4ff' }, land: { holz: 50, stein: 25 }, bridge: { holz: 250, stein: 120, beeren: 80 }, txt: 'Blühende Bäume, viele Teiche und Beerenbüsche.' },
+  { name: 'Felsenzinne', em: '', pos: [31, 3.2, 5], pal: { grass: '#9fbf86', dirt: '#8f8378', rock: '#7d7b86', tree: ['#3f8f5a', '#55a56c'], trunk: '#6e5040', bush: '#4c8f4c', berry: '#6a5cff', stone: '#9d9aa3', water: '#5fb0ff' }, land: { holz: 120, stein: 120 }, bridge: { holz: 900, stein: 700, beeren: 300 }, txt: 'Viele Felsen und die ersten Kristalle.' },
+  { name: 'Kristallgrotte', em: '', pos: [22, 4.8, 21], pal: { grass: '#8fd3c0', dirt: '#7f7392', rock: '#6c6a8c', tree: ['#5ec8c0', '#8ce4da'], trunk: '#6a5a7a', bush: '#4fb3a0', berry: '#8a5cff', stone: '#a3a0b8', water: '#7fd0ff' }, land: { stein: 250, kristall: 8 }, bridge: { holz: 2200, stein: 2500, beeren: 800, kristall: 120 }, txt: 'Hier glitzert es überall.' },
+  { name: 'Sonnenkrone', em: '', pos: [4, 6.4, 25], pal: { grass: '#c4dc68', dirt: '#b08a5a', rock: '#a08060', tree: ['#f2a93c', '#ffcf5a'], trunk: '#7a5030', bush: '#8fb24a', berry: '#6a5cff', stone: '#c2b49c', water: '#5fc0ff' }, land: { holz: 500, stein: 500, kristall: 25 }, bridge: { holz: 5000, stein: 5000, beeren: 2000, kristall: 400 }, txt: 'Die höchste Insel. Hier kannst du den Himmelsturm bauen.' }
 ];
 ISL.forEach((d, n) => d.map = MAPS[n]);
 const NODES = {
@@ -687,9 +688,9 @@ const B = {
   garten: { name: 'Beerengarten', cat: 'prod', cost: { holz: 20, stein: 8 }, up: { holz: 30, stein: 25 }, max: 5, w: 1, prod: 'beeren', rate: .25, near: ['busch', 'wasser'], nb: .25, sd: 'Erntet Beeren', desc: 'Erntet Beeren. Jeder Busch oder Teich daneben: +25 %.' },
   muehle: { name: 'Windmühle', cat: 'prod', cost: { holz: 60, stein: 40 }, up: { holz: 150, stein: 120 }, max: 3, sd: 'Macht Nachbarn schneller', desc: 'Gebäude direkt daneben arbeiten schneller: +15 % pro Stufe.' },
   mine: { name: 'Kristallmine', cat: 'prod', cost: { holz: 250, stein: 300 }, up: { holz: 400, stein: 500, kristall: 20 }, max: 5, w: 2, prod: 'kristall', rate: .05, near: ['kristall'], nb: .4, unlock: 2, sd: 'Gräbt Kristalle', desc: 'Findet Kristalle. Jeder Kristall daneben: +40 %. Braucht 2 Wesen.' },
-  sternwarte: { name: 'Sternwarte', cat: 'prod', cost: { stein: 600, kristall: 60 }, up: { stein: 900, kristall: 120 }, max: 5, w: 2, prod: 'staub', rate: .004, bufT: 1800, unlock: 3, sd: 'Sammelt Sternenstaub', desc: 'Fängt Sternenstaub ✨ aus dem Himmel. Braucht 2 Wesen.' },
+  sternwarte: { name: 'Sternwarte', cat: 'prod', cost: { stein: 600, kristall: 60 }, up: { stein: 900, kristall: 120 }, max: 5, w: 2, prod: 'staub', rate: .004, bufT: 1800, unlock: 3, sd: 'Sammelt Sternenstaub', desc: 'Fängt Sternenstaub  aus dem Himmel. Braucht 2 Wesen.' },
   haus: { name: 'Wolkenhütte', cat: 'haus', cost: { holz: 12 }, up: { holz: 30, stein: 15 }, max: 5, house: [2, 3, 4, 5, 6], sd: 'Zuhause für Wesen', desc: 'Hier wohnen Wolkenwesen. Neue Wesen ziehen ein, wenn du Beeren hast.' },
-  lager: { name: 'Wolkenspeicher', cat: 'haus', cost: { holz: 40, stein: 25 }, up: { holz: 80, stein: 60 }, max: 5, sd: 'Mehr Platz im Lager', desc: 'Mehr Platz für alle Rohstoffe: +400 pro Stufe (💎 +80).' },
+  lager: { name: 'Wolkenspeicher', cat: 'haus', cost: { holz: 40, stein: 25 }, up: { holz: 80, stein: 60 }, max: 5, sd: 'Mehr Platz im Lager', desc: 'Mehr Platz für alle Rohstoffe: +400 pro Stufe ( +80).' },
   brunnen: { name: 'Regenbrunnen', cat: 'haus', cost: { stein: 90, beeren: 40 }, up: { stein: 250, beeren: 120 }, max: 3, gem: 2, unlock: 1, sd: 'Hilft Gärten', desc: 'Beerengärten daneben: +30 % pro Stufe. Außerdem +2 Gemütlichkeit pro Stufe.' },
   turm: { name: 'Himmelsturm', cat: 'haus', cost: { holz: 3000, stein: 3000, beeren: 1200, kristall: 200 }, max: 5, gem: 20, unlock: 4, only: 4, uniq: 1, sd: 'Das große Ziel', desc: 'Ein Wunderwerk in 5 Stufen. Jede Stufe: +20 Gemütlichkeit. Nur auf der Sonnenkrone.' },
   blumen: { name: 'Blumenbeet', cat: 'deko', cost: { beeren: 6 }, gem: 1, sd: '+1 Gemütlichkeit', desc: 'Bunte Blumen. +1 Gemütlichkeit.' },
@@ -701,12 +702,12 @@ const B = {
   busch: { name: 'Busch pflanzen', cat: 'tool', cost: { holz: 12 }, plants: 'busch', sd: 'Neuer Beerenbusch', desc: 'Pflanzt einen Beerenbusch – gut neben Gärten.' },
   findling: { name: 'Felsen setzen', cat: 'tool', cost: { holz: 20, beeren: 10 }, plants: 'fels', sd: 'Neuer Felsen', desc: 'Setzt einen Felsen – gut neben Steinmetzen.' }
 };
-const CATS = [['prod', '⚙️ Arbeit'], ['haus', '🏠 Wohnen'], ['deko', '🌼 Deko'], ['tool', '🧭 Werkzeug']];
+const CATS = [['prod', ' Arbeit'], ['haus', ' Wohnen'], ['deko', ' Deko'], ['tool', ' Werkzeug']];
 
 const TASKS = [
-  [{ t: 'tap', r: 'holz', n: 8, x: 'Tippe auf Bäume und sammle 8 Holz', h: 'Tippe einfach auf einen Baum 🌳', rw: { holz: 10 } },
-  { t: 'build', k: 'haus', n: 1, x: 'Baue eine Wolkenhütte', h: 'Tippe auf 🔨 Bauen. Dort ziehen Wolkenwesen ein.', rw: { beeren: 5 } },
-  { t: 'tap', r: 'beeren', n: 5, x: 'Pflücke 5 Beeren von Büschen', h: 'Tippe auf einen Beerenbusch 🫐 – Wesen lieben Beeren!', rw: { beeren: 10 } },
+  [{ t: 'tap', r: 'holz', n: 8, x: 'Tippe auf Bäume und sammle 8 Holz', h: 'Tippe einfach auf einen Baum ', rw: { holz: 10 } },
+  { t: 'build', k: 'haus', n: 1, x: 'Baue eine Wolkenhütte', h: 'Tippe auf  Bauen. Dort ziehen Wolkenwesen ein.', rw: { beeren: 5 } },
+  { t: 'tap', r: 'beeren', n: 5, x: 'Pflücke 5 Beeren von Büschen', h: 'Tippe auf einen Beerenbusch  – Wesen lieben Beeren!', rw: { beeren: 10 } },
   { t: 'wesen', n: 2, x: 'Lass 2 Wolkenwesen einziehen', h: 'Wesen kommen von allein, wenn eine Hütte Platz hat und du Beeren hast.', rw: { holz: 10 } },
   { t: 'build', k: 'holzfaeller', n: 1, x: 'Baue eine Holzhütte', h: 'Neben Bäumen arbeitet sie schneller!', rw: { holz: 15 } },
   { t: 'build', k: 'steinmetz', n: 1, x: 'Baue einen Steinmetz', h: 'Am besten neben Felsen.', rw: { stein: 10 } },
@@ -716,7 +717,7 @@ const TASKS = [
   { t: 'tot', r: 'holz', n: 300, x: 'Sammle insgesamt 300 Holz', h: 'Tippe auf die Blasen über deinen Gebäuden.', rw: { staub: 3 } },
   { t: 'build', k: 'lager', n: 1, x: 'Baue einen Wolkenspeicher', h: 'Dann passt mehr in dein Lager.', rw: { holz: 40, stein: 20 } },
   { t: 'level', n: 3, x: 'Verbessere ein Gebäude auf Stufe 3', h: 'Tippe auf ein Gebäude und dann auf „Verbessern“.', rw: { staub: 5 } },
-  { t: 'gem', n: 8, x: 'Erreiche 8 Gemütlichkeit 💗', h: 'Baue Deko wie Blumen, Laternen und Bänke.', rw: { staub: 5 } },
+  { t: 'gem', n: 8, x: 'Erreiche 8 Gemütlichkeit ', h: 'Baue Deko wie Blumen, Laternen und Bänke.', rw: { staub: 5 } },
   { t: 'build', k: 'muehle', n: 1, x: 'Baue eine Windmühle', h: 'Sie macht Gebäude direkt daneben schneller.', rw: { staub: 5 } },
   { t: 'wesen', n: 8, x: '8 Wolkenwesen wohnen hier', h: 'Mehr Hütten = mehr Wesen.', rw: { staub: 5 } }],
   [{ t: 'build', k: 'haus', n: 2, x: 'Baue 2 Wolkenhütten auf Blütenhain', h: 'Jede Insel hat ihre eigenen Wesen.', rw: { holz: 60 } },
@@ -727,12 +728,12 @@ const TASKS = [
   { t: 'tot', r: 'beeren', n: 1500, x: 'Sammle insgesamt 1.500 Beeren', rw: { staub: 6 } },
   { t: 'level', k: 'garten', n: 4, x: 'Verbessere einen Beerengarten auf Stufe 4', rw: { staub: 6 } },
   { t: 'star', n: 3, x: 'Fange 3 Sternschnuppen', h: 'Manchmal fliegt eine über den Himmel – schnell antippen!', rw: { staub: 5 } },
-  { t: 'gem', n: 20, x: 'Erreiche 20 Gemütlichkeit 💗', rw: { staub: 8 } },
+  { t: 'gem', n: 20, x: 'Erreiche 20 Gemütlichkeit ', rw: { staub: 8 } },
   { t: 'build', k: 'lager', n: 2, x: 'Baue 2 Wolkenspeicher auf Blütenhain', rw: { stein: 150 } },
   { t: 'wesen', n: 10, x: '10 Wolkenwesen wohnen hier', rw: { staub: 8 } },
   { t: 'level', k: 'lager', n: 3, x: 'Verbessere einen Wolkenspeicher auf Stufe 3', rw: { staub: 8 } }],
   [{ t: 'build', k: 'steinmetz', n: 3, x: 'Baue 3 Steinmetze', h: 'Hier gibt es viele Felsen!', rw: { holz: 300 } },
-  { t: 'build', k: 'mine', n: 1, x: 'Baue eine Kristallmine', h: 'Am besten direkt neben Kristallen 💎', rw: { staub: 8 } },
+  { t: 'build', k: 'mine', n: 1, x: 'Baue eine Kristallmine', h: 'Am besten direkt neben Kristallen ', rw: { staub: 8 } },
   { t: 'tot', r: 'kristall', n: 50, x: 'Sammle 50 Kristalle', rw: { staub: 8 } },
   { t: 'wesen', n: 8, x: '8 Wolkenwesen wohnen hier', rw: { beeren: 200 } },
   { t: 'land', n: 8, x: 'Mach die Insel 8 Felder größer', rw: { holz: 300, stein: 300 } },
@@ -741,23 +742,23 @@ const TASKS = [
   { t: 'tot', r: 'stein', n: 5000, x: 'Sammle insgesamt 5.000 Stein', rw: { staub: 10 } },
   { t: 'build', k: 'mine', n: 2, x: 'Baue 2 Kristallminen', rw: { staub: 10 } },
   { t: 'wesen', n: 14, x: '14 Wolkenwesen wohnen hier', rw: { staub: 10 } },
-  { t: 'gem', n: 30, x: 'Erreiche 30 Gemütlichkeit 💗', rw: { staub: 10 } },
+  { t: 'gem', n: 30, x: 'Erreiche 30 Gemütlichkeit ', rw: { staub: 10 } },
   { t: 'ball', n: 3, x: 'Öffne 3 Geschenk-Ballons', h: 'Ab und zu schwebt ein Ballon vorbei – antippen!', rw: { staub: 8 } }],
-  [{ t: 'build', k: 'sternwarte', n: 1, x: 'Baue eine Sternwarte', h: 'Sie sammelt Sternenstaub ✨', rw: { staub: 10 } },
+  [{ t: 'build', k: 'sternwarte', n: 1, x: 'Baue eine Sternwarte', h: 'Sie sammelt Sternenstaub ', rw: { staub: 10 } },
   { t: 'build', k: 'mine', n: 3, x: 'Baue 3 Kristallminen hier', rw: { staub: 10 } },
   { t: 'tot', r: 'kristall', n: 600, x: 'Sammle insgesamt 600 Kristalle', rw: { staub: 12 } },
   { t: 'level', n: 5, x: 'Verbessere ein Gebäude auf Stufe 5', rw: { staub: 15 } },
   { t: 'wesen', n: 16, x: '16 Wolkenwesen wohnen hier', rw: { staub: 12 } },
   { t: 'land', n: 10, x: 'Mach die Insel 10 Felder größer', rw: { staub: 12 } },
   { t: 'tot', r: 'staub', n: 150, x: 'Sammle insgesamt 150 Sternenstaub', rw: { kristall: 100 } },
-  { t: 'gem', n: 40, x: 'Erreiche 40 Gemütlichkeit 💗', rw: { staub: 12 } },
+  { t: 'gem', n: 40, x: 'Erreiche 40 Gemütlichkeit ', rw: { staub: 12 } },
   { t: 'level', k: 'sternwarte', n: 3, x: 'Verbessere die Sternwarte auf Stufe 3', rw: { staub: 15 } },
   { t: 'star', n: 15, x: 'Fange insgesamt 15 Sternschnuppen', rw: { staub: 12 } }],
-  [{ t: 'build', k: 'turm', n: 1, x: 'Beginne den Himmelsturm', h: 'Du findest ihn unter 🔨 Bauen → Wohnen.', rw: { staub: 20 } },
+  [{ t: 'build', k: 'turm', n: 1, x: 'Beginne den Himmelsturm', h: 'Du findest ihn unter  Bauen → Wohnen.', rw: { staub: 20 } },
   { t: 'wesen', n: 12, x: '12 Wolkenwesen wohnen hier', rw: { staub: 12 } },
   { t: 'level', k: 'turm', n: 2, x: 'Himmelsturm Stufe 2', rw: { staub: 20 } },
   { t: 'land', n: 12, x: 'Mach die Insel 12 Felder größer', rw: { staub: 15 } },
-  { t: 'gem', n: 60, x: 'Erreiche 60 Gemütlichkeit 💗', rw: { staub: 20 } },
+  { t: 'gem', n: 60, x: 'Erreiche 60 Gemütlichkeit ', rw: { staub: 20 } },
   { t: 'level', k: 'turm', n: 3, x: 'Himmelsturm Stufe 3', rw: { staub: 25 } },
   { t: 'wesen', n: 20, x: '20 Wolkenwesen wohnen hier', rw: { staub: 20 } },
   { t: 'level', k: 'turm', n: 4, x: 'Himmelsturm Stufe 4', rw: { staub: 30 } },
@@ -765,39 +766,39 @@ const TASKS = [
 ];
 
 const SKILLS = [
-  { id: 'hand', n: 'Starke Hände', i: '💪', d: '+1 pro Tipp auf Bäume, Felsen, Büsche und Kristalle.', c: [5, 12, 25, 50, 100] },
-  { id: 'fleiss', n: 'Fleißige Wesen', i: '⚙️', d: '+10 % für alle Gebäude.', c: [15, 35, 70, 140, 280] },
-  { id: 'korb', n: 'Große Körbe', i: '🧺', d: 'Gebäude sammeln 50 % mehr, bevor sie voll sind.', c: [10, 30, 80] },
-  { id: 'lager', n: 'Wolkentaschen', i: '🎒', d: '+25 % Platz im Lager.', c: [12, 30, 70, 150] },
-  { id: 'flink', n: 'Flinke Wesen', i: '💨', d: 'Neue Wesen kommen schneller und brauchen weniger Beeren.', c: [8, 25, 60] },
-  { id: 'wind', n: 'Windbote', i: '🌬️', d: 'Der Wind sammelt alle Blasen auf allen Inseln von selbst ein.', c: [40], need: 2 },
-  { id: 'traum', n: 'Traumfabrik', i: '🌙', d: 'Deine Wesen arbeiten länger weiter, wenn du nicht spielst (1 → 2 → 4 → 8 Stunden).', c: [15, 40, 90] },
-  { id: 'glueck', n: 'Sternenglück', i: '🌠', d: 'Sternschnuppen kommen öfter und bringen +1 ✨ mehr.', c: [10, 30, 70] }
+  { id: 'hand', n: 'Starke Hände', i: '', d: '+1 pro Tipp auf Bäume, Felsen, Büsche und Kristalle.', c: [5, 12, 25, 50, 100] },
+  { id: 'fleiss', n: 'Fleißige Wesen', i: '', d: '+10 % für alle Gebäude.', c: [15, 35, 70, 140, 280] },
+  { id: 'korb', n: 'Große Körbe', i: '', d: 'Gebäude sammeln 50 % mehr, bevor sie voll sind.', c: [10, 30, 80] },
+  { id: 'lager', n: 'Wolkentaschen', i: '', d: '+25 % Platz im Lager.', c: [12, 30, 70, 150] },
+  { id: 'flink', n: 'Flinke Wesen', i: '', d: 'Neue Wesen kommen schneller und brauchen weniger Beeren.', c: [8, 25, 60] },
+  { id: 'wind', n: 'Windbote', i: '', d: 'Der Wind sammelt alle Blasen auf allen Inseln von selbst ein.', c: [40], need: 2 },
+  { id: 'traum', n: 'Traumfabrik', i: '', d: 'Deine Wesen arbeiten länger weiter, wenn du nicht spielst (1 → 2 → 4 → 8 Stunden).', c: [15, 40, 90] },
+  { id: 'glueck', n: 'Sternenglück', i: '', d: 'Sternschnuppen kommen öfter und bringen +1  mehr.', c: [10, 30, 70] }
 ];
 
 const WCOL = { weiss: ['Weiß', '#ffffff'], rosa: ['Rosa', '#ffd2e6'], blau: ['Himmelblau', '#cfe4ff'], minze: ['Minze', '#c6f3dd'], gold: ['Gold', '#ffe6a0'], lila: ['Flieder', '#e4d4ff'] };
 const HATS = { '': 'Ohne', blume: 'Blütenkranz', muetze: 'Zipfelmütze', schleife: 'Schleife', stern: 'Sternfühler', zylinder: 'Zylinder', krone: 'Krone' };
 
 const BADGES = [
-  { id: 'erst', n: 'Erster Bau', i: '🧱', d: 'Baue dein erstes Gebäude.', c: () => allB().length >= 1, rw: 5 },
-  { id: 'tap', n: 'Flinke Finger', i: '👆', d: 'Tippe 300-mal auf Bäume, Felsen oder Büsche.', c: () => G.st.taps >= 300, rw: 8 },
-  { id: 'w10', n: 'Wolkenfreunde', i: '☁️', d: '10 Wolkenwesen wohnen bei dir.', c: () => totW() >= 10, rw: 8, hat: 'blume' },
-  { id: 'i2', n: 'Brückenbauer', i: '🌉', d: 'Erreiche den Blütenhain.', c: () => G.open >= 2, rw: 10, hat: 'muetze' },
-  { id: 's10', n: 'Sternfänger', i: '🌠', d: 'Fange 10 Sternschnuppen.', c: () => G.st.stars >= 10, rw: 10, hat: 'stern' },
-  { id: 'w30', n: 'Wolkendorf', i: '🏘️', d: '30 Wolkenwesen wohnen bei dir.', c: () => totW() >= 30, rw: 15, col: 'rosa' },
-  { id: 'i3', n: 'Gipfelstürmer', i: '⛰️', d: 'Erreiche die Felsenzinne.', c: () => G.open >= 3, rw: 15, col: 'blau' },
-  { id: 'g50', n: 'Kuschelinsel', i: '💗', d: '50 Gemütlichkeit auf einer Insel.', c: () => G.isl.some(I => gem(I) >= 50), rw: 15, hat: 'schleife' },
-  { id: 'lv5', n: 'Meisterbau', i: '🏆', d: 'Verbessere ein Gebäude auf Stufe 5.', c: () => allB().some(b => b.l >= 5), rw: 15 },
-  { id: 'land', n: 'Landvermesser', i: '🧭', d: 'Schalte 40 neue Felder frei.', c: () => G.isl.reduce((s, I) => s + I.exp, 0) >= 40, rw: 15 },
-  { id: 'ball', n: 'Geschenkejäger', i: '🎈', d: 'Öffne 10 Geschenk-Ballons.', c: () => G.st.ball >= 10, rw: 10 },
-  { id: 'h10k', n: 'Holzwurm', i: '🪵', d: 'Sammle insgesamt 10.000 Holz.', c: () => tot('holz') >= 1e4, rw: 10 },
-  { id: 'st10k', n: 'Felsenfest', i: '🪨', d: 'Sammle insgesamt 10.000 Stein.', c: () => tot('stein') >= 1e4, rw: 10 },
-  { id: 'b10k', n: 'Beerenstark', i: '🫐', d: 'Sammle insgesamt 10.000 Beeren.', c: () => tot('beeren') >= 1e4, rw: 10, col: 'lila' },
-  { id: 'i4', n: 'Kristallfinder', i: '💎', d: 'Erreiche die Kristallgrotte.', c: () => G.open >= 4, rw: 20, hat: 'zylinder' },
-  { id: 'k1k', n: 'Glitzerglanz', i: '✨', d: 'Sammle insgesamt 1.000 Kristalle.', c: () => tot('kristall') >= 1000, rw: 15 },
-  { id: 'i5', n: 'Sonnenkind', i: '☀️', d: 'Erreiche die Sonnenkrone.', c: () => G.open >= 5, rw: 25, col: 'minze' },
-  { id: 'w60', n: 'Wolkenstadt', i: '🏙️', d: '60 Wolkenwesen wohnen bei dir.', c: () => totW() >= 60, rw: 30, col: 'gold' },
-  { id: 'turm', n: 'Himmelsbaumeister', i: '👑', d: 'Vollende den Himmelsturm.', c: () => allB().some(b => b.k === 'turm' && b.l >= 5), rw: 50, hat: 'krone' }
+  { id: 'erst', n: 'Erster Bau', i: '', d: 'Baue dein erstes Gebäude.', c: () => allB().length >= 1, rw: 5 },
+  { id: 'tap', n: 'Flinke Finger', i: '', d: 'Tippe 300-mal auf Bäume, Felsen oder Büsche.', c: () => G.st.taps >= 300, rw: 8 },
+  { id: 'w10', n: 'Wolkenfreunde', i: '', d: '10 Wolkenwesen wohnen bei dir.', c: () => totW() >= 10, rw: 8, hat: 'blume' },
+  { id: 'i2', n: 'Brückenbauer', i: '', d: 'Erreiche den Blütenhain.', c: () => G.open >= 2, rw: 10, hat: 'muetze' },
+  { id: 's10', n: 'Sternfänger', i: '', d: 'Fange 10 Sternschnuppen.', c: () => G.st.stars >= 10, rw: 10, hat: 'stern' },
+  { id: 'w30', n: 'Wolkendorf', i: '', d: '30 Wolkenwesen wohnen bei dir.', c: () => totW() >= 30, rw: 15, col: 'rosa' },
+  { id: 'i3', n: 'Gipfelstürmer', i: '', d: 'Erreiche die Felsenzinne.', c: () => G.open >= 3, rw: 15, col: 'blau' },
+  { id: 'g50', n: 'Kuschelinsel', i: '', d: '50 Gemütlichkeit auf einer Insel.', c: () => G.isl.some(I => gem(I) >= 50), rw: 15, hat: 'schleife' },
+  { id: 'lv5', n: 'Meisterbau', i: '', d: 'Verbessere ein Gebäude auf Stufe 5.', c: () => allB().some(b => b.l >= 5), rw: 15 },
+  { id: 'land', n: 'Landvermesser', i: '', d: 'Schalte 40 neue Felder frei.', c: () => G.isl.reduce((s, I) => s + I.exp, 0) >= 40, rw: 15 },
+  { id: 'ball', n: 'Geschenkejäger', i: '', d: 'Öffne 10 Geschenk-Ballons.', c: () => G.st.ball >= 10, rw: 10 },
+  { id: 'h10k', n: 'Holzwurm', i: '', d: 'Sammle insgesamt 10.000 Holz.', c: () => tot('holz') >= 1e4, rw: 10 },
+  { id: 'st10k', n: 'Felsenfest', i: '', d: 'Sammle insgesamt 10.000 Stein.', c: () => tot('stein') >= 1e4, rw: 10 },
+  { id: 'b10k', n: 'Beerenstark', i: '', d: 'Sammle insgesamt 10.000 Beeren.', c: () => tot('beeren') >= 1e4, rw: 10, col: 'lila' },
+  { id: 'i4', n: 'Kristallfinder', i: '', d: 'Erreiche die Kristallgrotte.', c: () => G.open >= 4, rw: 20, hat: 'zylinder' },
+  { id: 'k1k', n: 'Glitzerglanz', i: '', d: 'Sammle insgesamt 1.000 Kristalle.', c: () => tot('kristall') >= 1000, rw: 15 },
+  { id: 'i5', n: 'Sonnenkind', i: '', d: 'Erreiche die Sonnenkrone.', c: () => G.open >= 5, rw: 25, col: 'minze' },
+  { id: 'w60', n: 'Wolkenstadt', i: '', d: '60 Wolkenwesen wohnen bei dir.', c: () => totW() >= 60, rw: 30, col: 'gold' },
+  { id: 'turm', n: 'Himmelsbaumeister', i: '', d: 'Vollende den Himmelsturm.', c: () => allB().some(b => b.k === 'turm' && b.l >= 5), rw: 50, hat: 'krone' }
 ];
 
 /* =========================================================
@@ -1659,9 +1660,9 @@ function costHtml(c) { return Object.keys(c).map(r => `<span class="${have(r) >=
 function costTxt(c) { return Object.keys(c).map(r => RI[r] + ' ' + fmt(c[r])).join('  '); }
 function tapNode(I, idx, sx, sy) {
   const nd = I.nodes[idx], N = NODES[nd.k], p = tilePos(I, idx);
-  if (nd.c < 1) { ft(sx, sy, '⏳'); sfx('err'); toastOnce('regrow', N.name + ' wächst nach. Probier einen anderen!'); return; }
+  if (nd.c < 1) { ft(sx, sy, ''); sfx('err'); toastOnce('regrow', N.name + ' wächst nach. Probier einen anderen!'); return; }
   const got = addCapped(N.res, 1 + sl('hand'));
-  if (got <= 0) { toastOnce('full' + N.res, 'Dein Lager für ' + RN[N.res] + ' ist voll! Baue einen Wolkenspeicher 🏚️'); sfx('err'); return; }
+  if (got <= 0) { toastOnce('full' + N.res, 'Dein Lager für ' + RN[N.res] + ' ist voll! Baue einen Wolkenspeicher '); sfx('err'); return; }
   nd.c--; nd.t = 0; nd._w = T;
   G.st.tap[N.res] = (G.st.tap[N.res] || 0) + got; G.st.taps++;
   sfx(N.snd); spawnP(p[0], p[1] + .4, p[2], RCOL[N.res], 7, 1.6, .06, 7, .7, 2.5);
@@ -1679,7 +1680,7 @@ function collectAll(I, vis, quiet) {
     if (vis) { flyFrom(b, r, add); const p = tilePos(I, b.i); spawnP(p[0], p[1] + .8, p[2], RCOL[r], 5, 1, .05, 2, .6, 1.5); }
   }
   if (vis && any) { sfx(quiet ? 'soft' : 'collect'); }
-  if (vis && full && !quiet) toastOnce('fullc', 'Speicher voll! Baue oder verbessere einen Wolkenspeicher 🏚️');
+  if (vis && full && !quiet) toastOnce('fullc', 'Speicher voll! Baue oder verbessere einen Wolkenspeicher ');
   return any;
 }
 function placeAt(I, k, idx) {
@@ -1695,7 +1696,7 @@ function placeAt(I, k, idx) {
   sfx('build'); cam.shake = .45;
   spawnP(p[0], p[1] + .05, p[2], hex('#e8dcc8'), 14, 2.2, .07, 5, .7, 1.2);
   const nb = I._occ.get(idx);
-  if (nb && nb._idle) toastOnce('idle', '💤 Kein Wolkenwesen frei! Baue oder verbessere eine Wolkenhütte.');
+  if (nb && nb._idle) toastOnce('idle', ' Kein Wolkenwesen frei! Baue oder verbessere eine Wolkenhütte.');
   saveSoon();
   return true;
 }
@@ -1744,7 +1745,7 @@ function unlockLand(I, idx) {
 }
 function askLand(I, idx) {
   const c = landCost(I);
-  modal('☁️ Neues Land', `Diese Wolke wird zu Wiese, wenn du sie freischaltest.<br><br><b>${costHtml(c)}</b>`, [
+  modal(' Neues Land', `Diese Wolke wird zu Wiese, wenn du sie freischaltest.<br><br><b>${costHtml(c)}</b>`, [
     { t: 'Abbrechen', cls: 'ghost' }, { t: 'Freischalten', cls: 'ok', fn: () => unlockLand(I, idx) }]);
 }
 function buildBridge(n) {
@@ -1755,7 +1756,7 @@ function buildBridge(n) {
   pay(c);
   const I = newIsland(n); G.isl.push(I); G.open = G.isl.length; rebuildOcc(I); recalc(I);
   closeSheet(); goIsland(n); sfx('fanfare');
-  setTimeout(() => modal('🌉 Neue Insel!', `<div class="big">${ISL[n].em}</div>Willkommen auf <b>${ISL[n].name}</b>!<br>${ISL[n].txt}<br><br>Jede Insel hat eigene Wesen und Aufträge. Deine Rohstoffe teilst du mit allen Inseln.`, [{ t: 'Los geht\'s!', cls: 'ok' }]), 1300);
+  setTimeout(() => modal(' Neue Insel!', `<div class="big">${ISL[n].em}</div>Willkommen auf <b>${ISL[n].name}</b>!<br>${ISL[n].txt}<br><br>Jede Insel hat eigene Wesen und Aufträge. Deine Rohstoffe teilst du mit allen Inseln.`, [{ t: 'Los geht\'s!', cls: 'ok' }]), 1300);
   saveSoon();
 }
 function goIsland(n) {
@@ -1772,10 +1773,10 @@ function claimTask(I, q) {
   const parts = [];
   for (const r in t.rw) { const g = r === 'staub' ? (gain('staub', t.rw[r]), t.rw[r]) : addCapped(r, t.rw[r]); parts.push('+' + fmt(g) + ' ' + RI[r]); }
   sfx('task'); confetti();
-  toast('🎁 Belohnung: ' + parts.join('  '));
+  toast(' Belohnung: ' + parts.join('  '));
   if (allTasksDone(I)) {
     const n = I.n + 1;
-    if (n < ISL.length && !G.isl[n]) setTimeout(() => modal('🎉 Alle Aufträge geschafft!', `Super gemacht! Jetzt kannst du eine Brücke zur nächsten Insel bauen: <b>${ISL[n].em} ${ISL[n].name}</b>.<br><br>Kosten: <b>${costHtml(ISL[n].bridge)}</b>`, [{ t: 'Später', cls: 'ghost' }, { t: 'Zur Brücke', cls: 'ok', fn: () => openSheet('islands') }]), 500);
+    if (n < ISL.length && !G.isl[n]) setTimeout(() => modal(' Alle Aufträge geschafft!', `Super gemacht! Jetzt kannst du eine Brücke zur nächsten Insel bauen: <b>${ISL[n].em} ${ISL[n].name}</b>.<br><br>Kosten: <b>${costHtml(ISL[n].bridge)}</b>`, [{ t: 'Später', cls: 'ghost' }, { t: 'Zur Brücke', cls: 'ok', fn: () => openSheet('islands') }]), 500);
   }
   renderSheet(true); saveSoon();
 }
@@ -1784,20 +1785,20 @@ function buySkill(id) {
   if (l >= s.c.length) return;
   if (s.need && G.open < s.need) { toast('Erst ab Insel ' + s.need + ' verfügbar.'); return; }
   const c = s.c[l];
-  if (G.staub < c) { toast('Dir fehlen noch ' + Math.ceil(c - G.staub) + ' ✨'); sfx('err'); return; }
+  if (G.staub < c) { toast('Dir fehlen noch ' + Math.ceil(c - G.staub) + ' '); sfx('err'); return; }
   G.staub -= c; G.sk[id] = l + 1; for (const I of G.isl) recalc(I);
   sfx('up'); confetti(); toast(s.i + ' ' + s.n + ' – Stufe ' + (l + 1) + '!'); renderSheet(true); saveSoon();
 }
 function tapWes(w, x, y) {
   w.jump = .6; w.sq = .7; sfx('wesen');
   spawnP(w.x, w.y + .35, w.z, hex('#ff8fc0', .5), 6, .8, .06, -.5, .9, 1);
-  ft(x, y - 30, ['💗', '😊', '✨', '🎵'][(Math.random() * 4) | 0]);
+  ft(x, y - 30, ['', '', '', ''][(Math.random() * 4) | 0]);
 }
 function catchStar() {
   const s = EV.star; if (!s) return;
   const g = 2 + sl('glueck'); gain('staub', g); G.st.stars++;
   spawnP(s.x, s.y, s.z, hex('#fff2a0', 1), 30, 3, .07, 1, 1.2, 1);
-  const p = project(s.x, s.y, s.z); if (p) ft(p[0], p[1], '+' + g + ' ✨');
+  const p = project(s.x, s.y, s.z); if (p) ft(p[0], p[1], '+' + g + ' ');
   sfx('star'); EV.star = null; pulseChip('staub'); saveSoon();
 }
 function prodRate(r) { let s = 0; for (const I of G.isl) for (const b of I.b) if (b._on && B[b.k].prod === r) s += b._r; return s; }
@@ -1808,7 +1809,7 @@ function openBalloon() {
   for (const r of pick) { const a = Math.max(r === 'kristall' ? 5 : 15, Math.round(prodRate(r) * 50)); const g = addCapped(r, a); if (g > 0) parts.push('+' + fmt(g) + ' ' + RI[r]); }
   G.st.ball++;
   spawnP(b.x, b.y, b.z, hex('#ff7fb0', .3), 20, 3, .08, 4, 1, 2); confetti();
-  sfx('badge'); toast('🎈 Geschenk: ' + (parts.join('  ') || 'Dein Lager ist voll!')); EV.ball = null; saveSoon();
+  sfx('badge'); toast(' Geschenk: ' + (parts.join('  ') || 'Dein Lager ist voll!')); EV.ball = null; saveSoon();
 }
 function confetti() {
   const I = curI(), p = [cam.tx, cam.ty + 1.5, cam.tz];
@@ -1817,7 +1818,7 @@ function confetti() {
 }
 function finale() {
   sfx('fanfare'); confetti();
-  modal('👑 Geschafft!', '<div class="big">🏰</div>Du hast den <b>Himmelsturm</b> vollendet! Dein Inselreich ist das schönste über den Wolken.<br><br>Du kannst weiterspielen: Sammle alle Abzeichen, verbessere alles auf Stufe 5 und mach jede Insel richtig gemütlich.', [{ t: 'Juhu!', cls: 'gold' }]);
+  modal(' Geschafft!', '<div class="big"></div>Du hast den <b>Himmelsturm</b> vollendet! Dein Inselreich ist das schönste über den Wolken.<br><br>Du kannst weiterspielen: Sammle alle Abzeichen, verbessere alles auf Stufe 5 und mach jede Insel richtig gemütlich.', [{ t: 'Juhu!', cls: 'gold' }]);
 }
 // --- Simulation ---
 let slowT = 0, saveT = 0, windT = 0, chkT = 0, saveSoonT = -1;
@@ -1834,7 +1835,7 @@ function tick(dt) {
         const c = wesenCost();
         if (G.res.beeren >= c) {
           G.res.beeren -= c; I.w++; I.at = 0; recalc(I);
-          if (I === curI()) { if (WES.length < 40) WES.push(newWes(I, true)); sfx('arrive'); toastOnce('arr', '☁️ Ein Wolkenwesen ist eingezogen! (−' + c + ' 🫐)', 6); }
+          if (I === curI()) { if (WES.length < 40) WES.push(newWes(I, true)); sfx('arrive'); toastOnce('arr', ' Ein Wolkenwesen ist eingezogen! (−' + c + ' )', 6); }
         } else I.at = wesenInt();
       }
     } else I.at = 0;
@@ -1875,7 +1876,7 @@ function checkTasks() {
     const L = TASKS[I.n]; let shown = 0;
     for (let q = 0; q < L.length && shown < 4; q++) {
       const st = I.tk[q] || 0; if (st === 2) continue; shown++;
-      if (st === 0) { const [c, n] = taskProg(I, L[q]); if (c >= n) { I.tk[q] = 1; any = true; if (I === curI()) { toast('✅ Auftrag geschafft: ' + L[q].x); sfx('task'); } } }
+      if (st === 0) { const [c, n] = taskProg(I, L[q]); if (c >= n) { I.tk[q] = 1; any = true; if (I === curI()) { toast(' Auftrag geschafft: ' + L[q].x); sfx('task'); } } }
     }
   }
   if (any) { saveSoon(); if (SH.kind === 'tasks') renderSheet(true); }
@@ -1888,7 +1889,7 @@ function checkBadges() {
     if (b.hat) extra = '<br>Neu in der Garderobe: <b>' + HATS[b.hat] + '</b>!';
     if (b.col) extra = '<br>Neue Wesen-Farbe: <b>' + WCOL[b.col][0] + '</b>!';
     sfx('badge'); confetti();
-    toastHtml(`🏅 Abzeichen: <b>${b.n}</b> · +${b.rw} ✨${extra}`);
+    toastHtml(` Abzeichen: <b>${b.n}</b> · +${b.rw} ${extra}`);
     saveSoon();
   }
 }
@@ -1901,15 +1902,15 @@ function buildChips() {
   const c = $('#chips'); c.innerHTML = '';
   for (const r of [...RES, 'staub', 'wesen']) {
     const el = document.createElement('div'); el.className = 'chip';
-    el.innerHTML = `<span class="ic">${r === 'wesen' ? '☁️' : RI[r]}</span><span class="v">0</span>${RES.includes(r) ? '<span class="bar"><i></i></span>' : ''}`;
+    el.innerHTML = `<span class="ic">${r === 'wesen' ? '' : RI[r]}</span><span class="v">0</span>${RES.includes(r) ? '<span class="bar"><i></i></span>' : ''}`;
     el.addEventListener('click', () => chipInfo(r));
     c.appendChild(el); CH[r] = { el, v: el.querySelector('.v'), bar: el.querySelector('.bar i'), last: '' };
   }
 }
 function chipInfo(r) {
   sfx('click');
-  if (r === 'wesen') { const I = curI(); toast(`☁️ ${I.w} Wolkenwesen wohnen hier, Platz für ${housing(I)}. Arbeit für ${workersNeeded(I)}. Nächstes Wesen: ${wesenCost()} 🫐`); return; }
-  if (r === 'staub') { toast('✨ Sternenstaub: für neues Können. Du bekommst ihn für Aufträge, Abzeichen und Sternschnuppen.'); return; }
+  if (r === 'wesen') { const I = curI(); toast(` ${I.w} Wolkenwesen wohnen hier, Platz für ${housing(I)}. Arbeit für ${workersNeeded(I)}. Nächstes Wesen: ${wesenCost()} `); return; }
+  if (r === 'staub') { toast(' Sternenstaub: für neues Können. Du bekommst ihn für Aufträge, Abzeichen und Sternschnuppen.'); return; }
   toast(`${RI[r]} ${RN[r]}: ${fmt(G.res[r])} von ${fmt(capOf(r))} Platz · ${fmtR(prodRate(r))} pro Sek.`);
 }
 function pulseChip(r) { const c = CH[r]; if (!c) return; c.el.classList.remove('pulse'); void c.el.offsetWidth; c.el.classList.add('pulse'); }
@@ -1926,16 +1927,16 @@ function updHUD() {
   CH.wesen.v.textContent = I.w + '/' + housing(I);
   // Auftragsleiste
   const ot = openTasks(I), st = islandStars(I);
-  const head = `${ISL[I.n].em} ${ISL[I.n].name} · ${'★'.repeat(st)}${'☆'.repeat(3 - st)} · 💗 ${gem(I)}`;
+  const head = `${ISL[I.n].em} ${ISL[I.n].name} · ${'★'.repeat(st)}${'☆'.repeat(3 - st)} ·  ${gem(I)}`;
   let txt = '', claim = false;
   if (!ot.length) {
     const n = I.n + 1;
-    if (n < ISL.length && !G.isl[n]) { txt = '🌉 Alle Aufträge geschafft! Baue die Brücke'; claim = true; }
-    else txt = '🎉 Alle Aufträge auf dieser Insel geschafft!';
+    if (n < ISL.length && !G.isl[n]) { txt = ' Alle Aufträge geschafft! Baue die Brücke'; claim = true; }
+    else txt = ' Alle Aufträge auf dieser Insel geschafft!';
   } else {
     const q = ot[0], t = TASKS[I.n][q];
-    if (I.tk[q] === 1) { txt = '🎁 Belohnung abholen: ' + t.x; claim = true; }
-    else { const [c, n] = taskProg(I, t); txt = `📜 ${t.x} <em>${fmt(c)}/${fmt(n)}</em>`; }
+    if (I.tk[q] === 1) { txt = ' Belohnung abholen: ' + t.x; claim = true; }
+    else { const [c, n] = taskProg(I, t); txt = ` ${t.x} <em>${fmt(c)}/${fmt(n)}</em>`; }
   }
   const tb = $('#taskbar'), html = `<span class="tbI">${head}</span><span class="tbT">${txt}</span>`;
   if (tb._h !== html) { tb.innerHTML = html; tb._h = html; }
@@ -1994,7 +1995,7 @@ function updOverlay() {
     seen.add(b.id);
     let el = BUBS.get(b.id);
     if (!el) { el = document.createElement('div'); el.addEventListener('pointerdown', e => { e.stopPropagation(); AU.unlock(); if (state === 'play' && el._m === 'bub') collectAll(curI(), true); }); $('#layer').appendChild(el); BUBS.set(b.id, el); }
-    const html = mode === 'bub' ? RI[d.prod] + ' ' + fmt(b.buf) : '💤';
+    const html = mode === 'bub' ? RI[d.prod] + ' ' + fmt(b.buf) : '';
     const cls = 'bub' + (mode === 'zz' ? ' zz' : '') + (mode === 'bub' && b.buf >= b._cap - .01 ? ' full' : '');
     if (el._h !== html) { el.textContent = html; el._h = html; }
     if (el.className !== cls) el.className = cls;
@@ -2034,7 +2035,7 @@ function updOverlay() {
     }
   }
   if (hint !== null) {
-    if (!hintEl) { hintEl = document.createElement('div'); hintEl.className = 'hintf'; hintEl.textContent = '👇'; $('#layer').appendChild(hintEl); }
+    if (!hintEl) { hintEl = document.createElement('div'); hintEl.className = 'hintf'; hintEl.textContent = ''; $('#layer').appendChild(hintEl); }
     const p = tilePos(I, hint), s = project(p[0], p[1] + .8, p[2]);
     if (s) { hintEl.style.display = ''; place2(hintEl, s[0], s[1]); } else hintEl.style.display = 'none';
   } else if (hintEl) hintEl.style.display = 'none';
@@ -2121,22 +2122,22 @@ const SHEETS = {
     let body = tile >= 0 ? `<div class="ds" style="margin:0 2px 10px">Wähle aus, was auf das Feld soll.</div>` : '';
     body += '<div class="grid">';
     if (SH.tab === 'tool' && tile < 0) {
-      body += `<button class="card" data-act="land">${img('', '☁️')}<span class="nm">Land erweitern</span><span class="ds">Wolken am Rand zu Wiese machen</span><span class="cost">${costHtml(landCost(I))}</span></button>`;
-      body += `<button class="card" data-act="roden">${img('', '🪓')}<span class="nm">Roden</span><span class="ds">Bäume, Felsen, Büsche entfernen (+4)</span><span class="cost">gratis</span></button>`;
+      body += `<button class="card" data-act="land">${img('', '')}<span class="nm">Land erweitern</span><span class="ds">Wolken am Rand zu Wiese machen</span><span class="cost">${costHtml(landCost(I))}</span></button>`;
+      body += `<button class="card" data-act="roden">${img('', '')}<span class="nm">Roden</span><span class="ds">Bäume, Felsen, Büsche entfernen (+4)</span><span class="cost">gratis</span></button>`;
     }
     for (const k in B) {
       const d = B[k]; if (d.cat !== SH.tab) continue;
       const locked = d.unlock && G.open <= d.unlock;
-      if (locked) { body += `<div class="card locked">${img(THUMB[k], d.name)}<span class="nm">${d.name}</span><span class="ds">🔒 Ab ${ISL[d.unlock].em} ${ISL[d.unlock].name}</span></div>`; continue; }
+      if (locked) { body += `<div class="card locked">${img(THUMB[k], d.name)}<span class="nm">${d.name}</span><span class="ds"> Ab ${ISL[d.unlock].em} ${ISL[d.unlock].name}</span></div>`; continue; }
       if (d.uniq && countAll(k) > 0) continue;
       if (d.only !== undefined && I.n !== d.only) { body += `<div class="card locked">${img(THUMB[k], d.name)}<span class="nm">${d.name}</span><span class="ds">Nur auf ${ISL[d.only].name}</span></div>`; continue; }
       const c = costOf(k), aff = canAfford(c);
-      const tag = d.w ? `<span class="tag">☁️ ${d.w}</span>` : '';
+      const tag = d.w ? `<span class="tag"> ${d.w}</span>` : '';
       body += `<button class="card ${aff ? '' : 'poor'}" data-act="pick" data-arg="${k}">${tag}${img(THUMB[k], d.name)}<span class="nm">${d.name}</span><span class="ds">${d.sd}</span><span class="cost">${costHtml(c)}</span></button>`;
     }
     body += '</div>';
-    if (SH.tab === 'prod') body += `<div class="ds" style="margin:12px 4px 0">☁️ = so viele Wolkenwesen braucht das Gebäude zum Arbeiten.</div>`;
-    return { title: tile >= 0 ? '🔨 Hier bauen' : '🔨 Bauen', tabs: CATS.filter(c => !(tile >= 0 && c[0] === 'tool' && false)), body };
+    if (SH.tab === 'prod') body += `<div class="ds" style="margin:12px 4px 0"> = so viele Wolkenwesen braucht das Gebäude zum Arbeiten.</div>`;
+    return { title: tile >= 0 ? ' Hier bauen' : ' Bauen', tabs: CATS.filter(c => !(tile >= 0 && c[0] === 'tool' && false)), body };
   },
   info() {
     const I = curI(), b = I.b.find(x => x.id === SH.arg); if (!b) return null;
@@ -2145,10 +2146,10 @@ const SHEETS = {
     body += d.max ? `<div class="ds">Stufe ${b.l} von ${d.max}</div><div class="pips">${Array.from({ length: d.max }, (_, q) => `<i class="${q < b.l ? 'on' : ''}"></i>`).join('')}</div>` : '<div class="ds">Deko</div>';
     body += `<div class="ds" style="margin-top:6px">${d.desc}</div></div></div>`;
     if (d.w) {
-      if (b.off) body += `<div class="status">⏸️ Pausiert – das Wesen hat frei.</div>`;
-      else if (b._idle) body += `<div class="status warn">💤 Kein Wolkenwesen frei! Baue oder verbessere eine Wolkenhütte.</div>`;
-      else if (b.buf >= b._cap - .01) body += `<div class="status warn">📦 Voll! Tippe auf die Blase zum Einsammeln.</div>`;
-      else body += `<div class="status good">✔ Arbeitet fleißig</div>`;
+      if (b.off) body += `<div class="status"> Pausiert – das Wesen hat frei.</div>`;
+      else if (b._idle) body += `<div class="status warn"> Kein Wolkenwesen frei! Baue oder verbessere eine Wolkenhütte.</div>`;
+      else if (b.buf >= b._cap - .01) body += `<div class="status warn"> Voll! Tippe auf die Blase zum Einsammeln.</div>`;
+      else body += `<div class="status good"> Arbeitet fleißig</div>`;
     }
     const ri = rateInfo(I, b);
     if (ri) {
@@ -2156,23 +2157,23 @@ const SHEETS = {
       body += `<div class="kv"><span>Grundwert (Stufe ${b.l})</span><span>${fmtR(ri.base)}</span></div>`;
       if (d.near) body += `<div class="kv"><span>Nachbarn (${d.near.map(n => n === 'wasser' ? 'Teich' : NODES[n].name).join(', ')})</span><span>+${Math.round(ri.adj * 100)} %</span></div>`;
       if (ri.boost) body += `<div class="kv"><span>Mühle / Brunnen</span><span>+${Math.round(ri.boost * 100)} %</span></div>`;
-      body += `<div class="kv"><span>Gemütlichkeit 💗</span><span>+${Math.round((ri.gm - 1) * 100)} %</span></div>`;
+      body += `<div class="kv"><span>Gemütlichkeit </span><span>+${Math.round((ri.gm - 1) * 100)} %</span></div>`;
       if (ri.sk > 1) body += `<div class="kv"><span>Können</span><span>+${Math.round((ri.sk - 1) * 100)} %</span></div>`;
       body += `<div class="kv"><span>Passt hinein</span><span>${fmt(b._cap)}</span></div>`;
     }
-    if (b.k === 'haus') { body += `<div class="kv"><span>Platz für Wesen</span><span>☁️ ${d.house[b.l - 1]}</span></div><div class="kv"><span>Wesen auf der Insel</span><span>${I.w} / ${housing(I)}</span></div><div class="kv"><span>Nächstes Wesen kostet</span><span>🫐 ${wesenCost()}</span></div>`; }
-    if (b.k === 'lager') body += `<div class="kv"><span>Mehr Platz</span><span>+${400 * b.l} (💎 +${80 * b.l})</span></div>`;
+    if (b.k === 'haus') { body += `<div class="kv"><span>Platz für Wesen</span><span> ${d.house[b.l - 1]}</span></div><div class="kv"><span>Wesen auf der Insel</span><span>${I.w} / ${housing(I)}</span></div><div class="kv"><span>Nächstes Wesen kostet</span><span> ${wesenCost()}</span></div>`; }
+    if (b.k === 'lager') body += `<div class="kv"><span>Mehr Platz</span><span>+${400 * b.l} ( +${80 * b.l})</span></div>`;
     if (b.k === 'muehle') body += `<div class="kv"><span>Hilft Nachbarn</span><span>+${15 * b.l} %</span></div>`;
-    if (d.gem) body += `<div class="kv"><span>Gemütlichkeit</span><span>💗 +${d.gem * (d.cat === 'deko' ? 1 : b.l)}</span></div>`;
+    if (d.gem) body += `<div class="kv"><span>Gemütlichkeit</span><span> +${d.gem * (d.cat === 'deko' ? 1 : b.l)}</span></div>`;
     body += '<div class="btns">';
-    if (d.max && b.l < d.max) { const c = upCost(b); body += `<button class="btn ok" data-act="up" ${canAfford(c) ? '' : 'disabled'}>⬆️ Verbessern<br></button><div class="cost" style="flex-basis:100%;justify-content:center;margin-top:-4px">${costHtml(c)}</div>`; }
-    else if (d.max) body += `<div class="status good" style="flex-basis:100%">⭐ Höchste Stufe erreicht!</div>`;
+    if (d.max && b.l < d.max) { const c = upCost(b); body += `<button class="btn ok" data-act="up" ${canAfford(c) ? '' : 'disabled'}> Verbessern<br></button><div class="cost" style="flex-basis:100%;justify-content:center;margin-top:-4px">${costHtml(c)}</div>`; }
+    else if (d.max) body += `<div class="status good" style="flex-basis:100%"> Höchste Stufe erreicht!</div>`;
     if (d.prod && b.buf >= 1) body += `<button class="btn gold" data-act="collect">Einsammeln ${RI[d.prod]} ${fmt(b.buf)}</button>`;
-    if (d.w) body += `<button class="btn ghost" data-act="toggle">${b.off ? '▶️ Einschalten' : '⏸️ Pausieren'}</button>`;
-    body += `<button class="btn ghost" data-act="move">↔️ Umstellen</button>`;
-    if (b.k !== 'turm') body += `<button class="btn ghost" data-act="demo">🧨 Abreißen</button>`;
+    if (d.w) body += `<button class="btn ghost" data-act="toggle">${b.off ? ' Einschalten' : ' Pausieren'}</button>`;
+    body += `<button class="btn ghost" data-act="move"> Umstellen</button>`;
+    if (b.k !== 'turm') body += `<button class="btn ghost" data-act="demo"> Abreißen</button>`;
     body += '</div>';
-    return { title: 'ℹ️ ' + d.name, body };
+    return { title: ' ' + d.name, body };
   },
   tasks() {
     const I = curI(), L = TASKS[I.n];
@@ -2181,17 +2182,17 @@ const SHEETS = {
     body += '<div class="sec">Aktuelle Aufträge</div><div class="list">';
     if (!ot.length) {
       const n = I.n + 1;
-      if (n < ISL.length && !G.isl[n]) body += `<div class="item done"><div class="bigic">🌉</div><div class="grow"><div class="nm">Brücke nach ${ISL[n].name}</div><div class="cost">${costHtml(ISL[n].bridge)}</div></div><button class="btn ok sm" data-act="bridge" data-arg="${n}" ${canAfford(ISL[n].bridge) ? '' : 'disabled'}>Bauen</button></div>`;
-      else body += `<div class="item"><div class="bigic">🎉</div><div class="grow"><div class="nm">Alles geschafft!</div><div class="ds">Hol dir noch mehr Abzeichen oder verbessere deine Gebäude.</div></div></div>`;
+      if (n < ISL.length && !G.isl[n]) body += `<div class="item done"><div class="bigic"></div><div class="grow"><div class="nm">Brücke nach ${ISL[n].name}</div><div class="cost">${costHtml(ISL[n].bridge)}</div></div><button class="btn ok sm" data-act="bridge" data-arg="${n}" ${canAfford(ISL[n].bridge) ? '' : 'disabled'}>Bauen</button></div>`;
+      else body += `<div class="item"><div class="bigic"></div><div class="grow"><div class="nm">Alles geschafft!</div><div class="ds">Hol dir noch mehr Abzeichen oder verbessere deine Gebäude.</div></div></div>`;
     }
     ot.slice(0, 4).forEach(q => {
       const t = L[q], [c, n] = taskProg(I, t), done = I.tk[q] === 1;
       const rw = Object.keys(t.rw).map(r => RI[r] + ' ' + fmt(t.rw[r])).join(' ');
-      body += `<div class="item ${done ? 'done' : ''}"><div class="bigic">${done ? '🎁' : '📜'}</div><div class="grow"><div class="nm">${t.x}</div>${t.h && !done ? `<div class="ds">${t.h}</div>` : ''}<div class="pbar"><i style="width:${c / n * 100}%"></i></div><div class="ds" style="margin-top:4px">${fmt(c)} / ${fmt(n)} · Belohnung: ${rw}</div></div>${done ? `<button class="btn gold sm" data-act="claim" data-arg="${q}">Abholen</button>` : ''}</div>`;
+      body += `<div class="item ${done ? 'done' : ''}"><div class="bigic">${done ? '' : ''}</div><div class="grow"><div class="nm">${t.x}</div>${t.h && !done ? `<div class="ds">${t.h}</div>` : ''}<div class="pbar"><i style="width:${c / n * 100}%"></i></div><div class="ds" style="margin-top:4px">${fmt(c)} / ${fmt(n)} · Belohnung: ${rw}</div></div>${done ? `<button class="btn gold sm" data-act="claim" data-arg="${q}">Abholen</button>` : ''}</div>`;
     });
     if (ot.length > 4) body += `<div class="ds" style="text-align:center">… und noch ${ot.length - 4} weitere Aufträge</div>`;
     body += '</div>';
-    return { title: '📜 Aufträge', body };
+    return { title: ' Aufträge', body };
   },
   islands() {
     if (!SH.thumbs) { SH.thumbs = {}; for (let n = 0; n < ISL.length; n++) SH.thumbs[n] = thumbIsl(n); }
@@ -2201,27 +2202,27 @@ const SHEETS = {
       let right = '', sub = d.txt;
       if (I) {
         const st = islandStars(I);
-        sub = `${'★'.repeat(st)}${'☆'.repeat(3 - st)} · ☁️ ${I.w} · 💗 ${gem(I)}`;
+        sub = `${'★'.repeat(st)}${'☆'.repeat(3 - st)} ·  ${I.w} ·  ${gem(I)}`;
         right = n === G.cur ? '<span class="ds" style="font-weight:900">Hier bist du</span>' : `<button class="btn sm" data-act="go" data-arg="${n}">Hinfliegen</button>`;
       } else if (n === G.open) {
         const ready = allTasksDone(G.isl[n - 1]);
-        sub = ready ? `Brücke: <span class="cost" style="display:inline-flex">${costHtml(d.bridge)}</span>` : `🔒 Erst alle Aufträge auf ${ISL[n - 1].name} schaffen.`;
-        right = ready ? `<button class="btn ok sm" data-act="bridge" data-arg="${n}" ${canAfford(d.bridge) ? '' : 'disabled'}>🌉 Bauen</button>` : '';
-      } else sub = '🔒 Noch hinter den Wolken versteckt.';
-      body += `<div class="item">${SH.thumbs[n] ? `<img src="${SH.thumbs[n]}" style="width:74px;height:74px;flex:none" alt="">` : `<div class="bigic">${d.em}</div>`}<div class="grow"><div class="nm">${I || n === G.open ? d.em + ' ' + d.name : '❔ ???'}</div><div class="ds">${sub}</div></div>${right}</div>`;
+        sub = ready ? `Brücke: <span class="cost" style="display:inline-flex">${costHtml(d.bridge)}</span>` : ` Erst alle Aufträge auf ${ISL[n - 1].name} schaffen.`;
+        right = ready ? `<button class="btn ok sm" data-act="bridge" data-arg="${n}" ${canAfford(d.bridge) ? '' : 'disabled'}> Bauen</button>` : '';
+      } else sub = ' Noch hinter den Wolken versteckt.';
+      body += `<div class="item">${SH.thumbs[n] ? `<img src="${SH.thumbs[n]}" style="width:74px;height:74px;flex:none" alt="">` : `<div class="bigic">${d.em}</div>`}<div class="grow"><div class="nm">${I || n === G.open ? d.em + ' ' + d.name : ' ???'}</div><div class="ds">${sub}</div></div>${right}</div>`;
     });
     body += '</div>';
-    return { title: '🗺️ Inseln', body };
+    return { title: ' Inseln', body };
   },
   skills() {
-    let body = `<div class="item"><div class="bigic">✨</div><div class="grow"><div class="nm">${fmt(G.staub)} Sternenstaub</div><div class="ds">Gibt es für Aufträge, Abzeichen, Sternschnuppen und die Sternwarte.</div></div></div><div class="list" style="margin-top:10px">`;
+    let body = `<div class="item"><div class="bigic"></div><div class="grow"><div class="nm">${fmt(G.staub)} Sternenstaub</div><div class="ds">Gibt es für Aufträge, Abzeichen, Sternschnuppen und die Sternwarte.</div></div></div><div class="list" style="margin-top:10px">`;
     for (const s of SKILLS) {
       const l = sl(s.id), max = s.c.length, lock = s.need && G.open < s.need;
-      const btn = l >= max ? '<span class="ds" style="font-weight:900">Fertig ⭐</span>' : lock ? `<span class="ds">🔒 ab Insel ${s.need}</span>` : `<button class="btn sm ${G.staub >= s.c[l] ? 'ok' : ''}" data-act="skill" data-arg="${s.id}" ${G.staub >= s.c[l] ? '' : 'disabled'}>✨ ${s.c[l]}</button>`;
+      const btn = l >= max ? '<span class="ds" style="font-weight:900">Fertig </span>' : lock ? `<span class="ds"> ab Insel ${s.need}</span>` : `<button class="btn sm ${G.staub >= s.c[l] ? 'ok' : ''}" data-act="skill" data-arg="${s.id}" ${G.staub >= s.c[l] ? '' : 'disabled'}> ${s.c[l]}</button>`;
       body += `<div class="item"><div class="bigic">${s.i}</div><div class="grow"><div class="nm">${s.n}</div><div class="ds">${s.d}</div><div class="pips">${Array.from({ length: max }, (_, q) => `<i class="${q < l ? 'on' : ''}"></i>`).join('')}</div></div>${btn}</div>`;
     }
     body += '</div>';
-    return { title: '✨ Können', body };
+    return { title: ' Können', body };
   },
   badges() {
     if (!SH.tab) SH.tab = 'bd';
@@ -2229,7 +2230,7 @@ const SHEETS = {
     if (SH.tab === 'bd') {
       const n = BADGES.filter(b => G.bd[b.id]).length;
       body += `<div class="ds" style="margin:0 2px 10px;font-weight:800">${n} von ${BADGES.length} Abzeichen</div><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(105px,1fr))">`;
-      for (const b of BADGES) { const on = G.bd[b.id]; body += `<div class="badge ${on ? '' : 'off'}"><div class="bc">${b.i}</div><div class="nm" style="font-size:13.5px">${b.n}</div><div class="ds">${b.d}</div><div class="ds" style="font-weight:800">+${b.rw} ✨${b.hat ? ' · 🎩' : ''}${b.col ? ' · 🎨' : ''}</div></div>`; }
+      for (const b of BADGES) { const on = G.bd[b.id]; body += `<div class="badge ${on ? '' : 'off'}"><div class="bc">${b.i}</div><div class="nm" style="font-size:13.5px">${b.n}</div><div class="ds">${b.d}</div><div class="ds" style="font-weight:800">+${b.rw} ${b.hat ? ' · ' : ''}${b.col ? ' · ' : ''}</div></div>`; }
       body += '</div>';
       const m = Math.floor(G.st.play / 60);
       body += `<div class="sec">Statistik</div><div class="kv"><span>Spielzeit</span><span>${Math.floor(m / 60)} Std. ${m % 60} Min.</span></div><div class="kv"><span>Wolkenwesen</span><span>${totW()}</span></div><div class="kv"><span>Gebäude</span><span>${allB().length}</span></div><div class="kv"><span>Sternschnuppen</span><span>${G.st.stars}</span></div>` + RES.map(r => `<div class="kv"><span>${RI[r]} gesammelt</span><span>${fmt(tot(r))}</span></div>`).join('');
@@ -2238,12 +2239,12 @@ const SHEETS = {
       const hasH = h => h === '' || BADGES.some(b => b.hat === h && G.bd[b.id]);
       const by = (key, v) => { const b = BADGES.find(x => x[key] === v); return b ? b.n : ''; };
       body += '<div class="sec" style="margin-top:2px">Farbe</div><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(88px,1fr))">';
-      for (const c in WCOL) { const ok = hasC(c); body += `<button class="look ${G.look.c === c ? 'on' : ''} ${ok ? '' : 'lock'}" data-act="look" data-arg="c:${c}">${img(thumbW(c, G.look.h))}<small>${ok ? WCOL[c][0] : '🔒 ' + by('col', c)}</small></button>`; }
+      for (const c in WCOL) { const ok = hasC(c); body += `<button class="look ${G.look.c === c ? 'on' : ''} ${ok ? '' : 'lock'}" data-act="look" data-arg="c:${c}">${img(thumbW(c, G.look.h))}<small>${ok ? WCOL[c][0] : ' ' + by('col', c)}</small></button>`; }
       body += '</div><div class="sec">Hut</div><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(88px,1fr))">';
-      for (const h in HATS) { const ok = hasH(h); body += `<button class="look ${G.look.h === h ? 'on' : ''} ${ok ? '' : 'lock'}" data-act="look" data-arg="h:${h}">${img(thumbW(G.look.c, h))}<small>${ok ? HATS[h] : '🔒 ' + by('hat', h)}</small></button>`; }
+      for (const h in HATS) { const ok = hasH(h); body += `<button class="look ${G.look.h === h ? 'on' : ''} ${ok ? '' : 'lock'}" data-act="look" data-arg="h:${h}">${img(thumbW(G.look.c, h))}<small>${ok ? HATS[h] : ' ' + by('hat', h)}</small></button>`; }
       body += '</div>';
     }
-    return { title: '🏅 Erfolge', tabs: [['bd', '🏅 Abzeichen'], ['look', '🎩 Garderobe']], body };
+    return { title: ' Erfolge', tabs: [['bd', ' Abzeichen'], ['look', ' Garderobe']], body };
   }
 };
 function sheetAct(act, arg) {
@@ -2282,16 +2283,16 @@ function sheetAct(act, arg) {
    ANLEITUNG
    ========================================================= */
 const HELP = [
-  ['Sammeln', 'Tippe auf Bäume, Felsen und Büsche. So bekommst du Holz 🪵, Stein 🪨 und Beeren 🫐.',
-    `<svg viewBox="0 0 240 150"><ellipse cx="120" cy="128" rx="90" ry="14" fill="#7cc95f"/><rect x="112" y="78" width="16" height="50" rx="4" fill="#8a5a3a"/><circle cx="120" cy="62" r="36" fill="#4fae4a"/><circle cx="140" cy="48" r="20" fill="#73c95a"/><g class="a-rise"><text x="160" y="60" font-size="22" font-weight="900" fill="#fff" stroke="#3a6" stroke-width="1">+1 🪵</text></g><circle class="a-tap" cx="128" cy="70" r="14" fill="rgba(255,255,255,.7)" stroke="#5b8def" stroke-width="4"/></svg>`],
-  ['Bauen', 'Tippe auf „🔨 Bauen“, wähle ein Gebäude und tippe auf ein grünes Feld. Eine Holzhütte neben Bäumen arbeitet schneller!',
+  ['Sammeln', 'Tippe auf Bäume, Felsen und Büsche. So bekommst du Holz , Stein  und Beeren .',
+    `<svg viewBox="0 0 240 150"><ellipse cx="120" cy="128" rx="90" ry="14" fill="#7cc95f"/><rect x="112" y="78" width="16" height="50" rx="4" fill="#8a5a3a"/><circle cx="120" cy="62" r="36" fill="#4fae4a"/><circle cx="140" cy="48" r="20" fill="#73c95a"/><g class="a-rise"><text x="160" y="60" font-size="22" font-weight="900" fill="#fff" stroke="#3a6" stroke-width="1">+1 </text></g><circle class="a-tap" cx="128" cy="70" r="14" fill="rgba(255,255,255,.7)" stroke="#5b8def" stroke-width="4"/></svg>`],
+  ['Bauen', 'Tippe auf „ Bauen“, wähle ein Gebäude und tippe auf ein grünes Feld. Eine Holzhütte neben Bäumen arbeitet schneller!',
     `<svg viewBox="0 0 240 150"><g fill="#7cc95f" stroke="#5aa845" stroke-width="2"><path d="M120 70 L170 95 L120 120 L70 95Z"/><path d="M170 45 L220 70 L170 95 L120 70Z" fill="#9be07a"/><path d="M70 45 L120 70 L70 95 L20 70Z"/></g><g class="a-pop"><rect x="152" y="40" width="36" height="28" fill="#f6f8ff"/><path d="M146 42 L170 20 L194 42Z" fill="#6fa8ff"/><rect x="165" y="52" width="10" height="16" fill="#8a5a3c"/></g><circle cx="48" cy="62" r="13" fill="#4fae4a"/><rect x="45" y="68" width="6" height="12" fill="#8a5a3a"/></svg>`],
   ['Einsammeln', 'Gebäude arbeiten von allein. Wenn eine Blase erscheint, tippe sie an – dann landet alles in deinem Lager.',
-    `<svg viewBox="0 0 240 150"><ellipse cx="120" cy="130" rx="80" ry="12" fill="#7cc95f"/><rect x="92" y="84" width="56" height="44" fill="#c08a5a"/><path d="M84 86 L120 58 L156 86Z" fill="#d9634c"/><g class="a-bub"><rect x="96" y="18" width="48" height="30" rx="14" fill="#fff"/><text x="102" y="40" font-size="18" font-weight="900">🪵 12</text></g><g class="a-fly"><text x="110" y="40" font-size="22">🪵</text></g><circle class="a-tap" cx="132" cy="38" r="12" fill="rgba(255,255,255,.5)" stroke="#5b8def" stroke-width="4"/></svg>`],
+    `<svg viewBox="0 0 240 150"><ellipse cx="120" cy="130" rx="80" ry="12" fill="#7cc95f"/><rect x="92" y="84" width="56" height="44" fill="#c08a5a"/><path d="M84 86 L120 58 L156 86Z" fill="#d9634c"/><g class="a-bub"><rect x="96" y="18" width="48" height="30" rx="14" fill="#fff"/><text x="102" y="40" font-size="18" font-weight="900"> 12</text></g><g class="a-fly"><text x="110" y="40" font-size="22"></text></g><circle class="a-tap" cx="132" cy="38" r="12" fill="rgba(255,255,255,.5)" stroke="#5b8def" stroke-width="4"/></svg>`],
   ['Wolkenwesen', 'Wolkenwesen arbeiten in deinen Gebäuden. Baue Wolkenhütten und sammle Beeren – dann ziehen neue Wesen ein.',
-    `<svg viewBox="0 0 240 150"><ellipse cx="120" cy="132" rx="100" ry="12" fill="#7cc95f"/><rect x="22" y="84" width="44" height="40" rx="6" fill="#f6f8ff"/><path d="M14 86 L44 56 L74 86Z" fill="#6fa8ff"/><g class="a-hop"><circle cx="110" cy="112" r="16" fill="#fff" stroke="#cfd8ea" stroke-width="2"/><rect x="104" y="106" width="3" height="6" fill="#2b2f45"/><rect x="113" y="106" width="3" height="6" fill="#2b2f45"/></g><g class="a-hop2"><circle cx="152" cy="112" r="16" fill="#ffd2e6" stroke="#f0b8d0" stroke-width="2"/><rect x="146" y="106" width="3" height="6" fill="#2b2f45"/><rect x="155" y="106" width="3" height="6" fill="#2b2f45"/></g><g class="a-hop3"><circle cx="194" cy="112" r="16" fill="#cfe4ff" stroke="#b0cbee" stroke-width="2"/><rect x="188" y="106" width="3" height="6" fill="#2b2f45"/><rect x="197" y="106" width="3" height="6" fill="#2b2f45"/></g><text x="150" y="60" font-size="26">🫐➜☁️</text></svg>`],
+    `<svg viewBox="0 0 240 150"><ellipse cx="120" cy="132" rx="100" ry="12" fill="#7cc95f"/><rect x="22" y="84" width="44" height="40" rx="6" fill="#f6f8ff"/><path d="M14 86 L44 56 L74 86Z" fill="#6fa8ff"/><g class="a-hop"><circle cx="110" cy="112" r="16" fill="#fff" stroke="#cfd8ea" stroke-width="2"/><rect x="104" y="106" width="3" height="6" fill="#2b2f45"/><rect x="113" y="106" width="3" height="6" fill="#2b2f45"/></g><g class="a-hop2"><circle cx="152" cy="112" r="16" fill="#ffd2e6" stroke="#f0b8d0" stroke-width="2"/><rect x="146" y="106" width="3" height="6" fill="#2b2f45"/><rect x="155" y="106" width="3" height="6" fill="#2b2f45"/></g><g class="a-hop3"><circle cx="194" cy="112" r="16" fill="#cfe4ff" stroke="#b0cbee" stroke-width="2"/><rect x="188" y="106" width="3" height="6" fill="#2b2f45"/><rect x="197" y="106" width="3" height="6" fill="#2b2f45"/></g><text x="150" y="60" font-size="26">➜</text></svg>`],
   ['Aufträge & Inseln', 'Oben siehst du deinen nächsten Auftrag. Schaffst du alle, baust du eine Brücke zur nächsten Insel. Es gibt 5 Inseln!',
-    `<svg viewBox="0 0 240 150"><path d="M20 90 Q40 80 70 90 L60 120 Z" fill="#7cc95f"/><path d="M20 90 L70 90 L45 140Z" fill="#8b7b6b"/><path d="M170 70 Q195 60 225 70 L215 100Z" fill="#ff9fc6"/><path d="M170 70 L225 70 L198 125Z" fill="#93807a"/><path class="a-draw" d="M68 92 Q120 120 172 72" fill="none" stroke="#b88a5c" stroke-width="7" stroke-linecap="round"/><text x="96" y="40" font-size="30">📜</text></svg>`],
+    `<svg viewBox="0 0 240 150"><path d="M20 90 Q40 80 70 90 L60 120 Z" fill="#7cc95f"/><path d="M20 90 L70 90 L45 140Z" fill="#8b7b6b"/><path d="M170 70 Q195 60 225 70 L215 100Z" fill="#ff9fc6"/><path d="M170 70 L225 70 L198 125Z" fill="#93807a"/><path class="a-draw" d="M68 92 Q120 120 172 72" fill="none" stroke="#b88a5c" stroke-width="7" stroke-linecap="round"/><text x="96" y="40" font-size="30"></text></svg>`],
   ['Steuerung', 'Ziehen: Insel drehen. Zwei Finger: zoomen und verschieben. Am PC: Maus, Mausrad, WASD und Pfeile. Leertaste = alles einsammeln, Esc = Pause.',
     `<svg viewBox="0 0 240 150"><ellipse cx="120" cy="118" rx="80" ry="16" fill="#7cc95f"/><path d="M60 60 Q120 30 180 60" fill="none" stroke="#5b8def" stroke-width="5" stroke-linecap="round" marker-end="url(#ar)"/><defs><marker id="ar" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#5b8def"/></marker></defs><g class="a-swing"><circle cx="120" cy="88" r="14" fill="rgba(255,255,255,.8)" stroke="#5b8def" stroke-width="4"/></g></svg>`]
 ];
@@ -2302,7 +2303,7 @@ function showHelp() {
   $('#hPage').innerHTML = h[2] + `<h3>${h[0]}</h3><p>${h[1]}</p>`;
   $('#hDots').innerHTML = HELP.map((_, q) => `<i class="${q === helpP ? 'on' : ''}"></i>`).join('');
   $('#hPrev').style.visibility = helpP ? 'visible' : 'hidden';
-  $('#hNext').textContent = helpP === HELP.length - 1 ? '✔ Verstanden' : 'Weiter ▶';
+  $('#hNext').textContent = helpP === HELP.length - 1 ? ' Verstanden' : 'Weiter ';
 }
 function closeHelp() { $('#help').classList.add('hidden'); state = helpBack; if (helpBack === 'pause') $('#pause').classList.remove('hidden'); }
 
@@ -2313,18 +2314,18 @@ let OFF_RES = null;
 function setSnd(v) { SET.snd = v; updSoundBtns(); saveNow(); }
 function setMus(v) { SET.mus = v; updSoundBtns(); saveNow(); }
 function updSoundBtns() {
-  $('#sSnd').textContent = SET.snd ? '🔊' : '🔇'; $('#sMus').textContent = SET.mus ? '🎵' : '🔕';
+  $('#sSnd').textContent = SET.snd ? '' : ''; $('#sMus').textContent = SET.mus ? '' : '';
   $('#sSnd').style.opacity = SET.snd ? 1 : .6; $('#sMus').style.opacity = SET.mus ? 1 : .6;
-  $('#pSnd').textContent = SET.snd ? '🔊 Ton an' : '🔇 Ton aus'; $('#pMus').textContent = SET.mus ? '🎵 Musik an' : '🔕 Musik aus';
+  $('#pSnd').textContent = SET.snd ? ' Ton an' : ' Ton aus'; $('#pMus').textContent = SET.mus ? ' Musik an' : ' Musik aus';
 }
 function startMenu() {
   const m = $('#startMenu'); m.innerHTML = '';
   const add = (t, cls, fn) => { const b = document.createElement('button'); b.className = 'btn ' + cls; b.textContent = t; b.addEventListener('click', () => { AU.unlock(); sfx('click'); fn(); }); m.appendChild(b); };
   if (LOADED_G) {
-    add('▶ Weiterspielen', 'ok', () => enterPlay(false));
-    add('✨ Neues Spiel', 'ghost', () => modal('Neues Spiel?', 'Dein bisheriger Spielstand wird dabei gelöscht. Bist du sicher?', [{ t: 'Abbrechen', cls: 'ghost' }, { t: 'Ja, neu anfangen', cls: 'bad', fn: () => enterPlay(true) }]));
-  } else add('▶ Spielen', 'ok', () => enterPlay(true));
-  add('📖 So geht\'s', 'ghost', () => openHelp('start'));
+    add(' Weiterspielen', 'ok', () => enterPlay(false));
+    add(' Neues Spiel', 'ghost', () => modal('Neues Spiel?', 'Dein bisheriger Spielstand wird dabei gelöscht. Bist du sicher?', [{ t: 'Abbrechen', cls: 'ghost' }, { t: 'Ja, neu anfangen', cls: 'bad', fn: () => enterPlay(true) }]));
+  } else add(' Spielen', 'ok', () => enterPlay(true));
+  add(' So geht\'s', 'ghost', () => openHelp('start'));
 }
 function demoGame() {
   const g = newGame(); g._demo = true; g.day = .22;
@@ -2343,14 +2344,14 @@ function enterPlay(fresh) {
   EV.starT = 50; EV.ballT = 160; EV.star = EV.ball = null;
   updHUD();
   if (fresh) {
-    modal('☁️ Willkommen!', '<div class="big">🏝️</div>Hoch über den Wolken schwebt eine kleine Insel – und sie gehört dir!<br><br>Tippe auf einen <b>Baum 🌳</b>, um Holz zu sammeln. Oben siehst du immer deinen nächsten Auftrag.', [{ t: 'Los geht\'s!', cls: 'ok' }]);
+    modal(' Willkommen!', '<div class="big"></div>Hoch über den Wolken schwebt eine kleine Insel – und sie gehört dir!<br><br>Tippe auf einen <b>Baum </b>, um Holz zu sammeln. Oben siehst du immer deinen nächsten Auftrag.', [{ t: 'Los geht\'s!', cls: 'ok' }]);
   } else if (OFF_RES) { welcomeBack(OFF_RES); OFF_RES = null; }
 }
 function welcomeBack(o) {
-  const parts = Object.keys(o.got).filter(r => o.got[r] >= 1).map(r => `<b>+${fmt(o.got[r])} ${r === 'wesen' ? '☁️' : RI[r]}</b>`);
+  const parts = Object.keys(o.got).filter(r => o.got[r] >= 1).map(r => `<b>+${fmt(o.got[r])} ${r === 'wesen' ? '' : RI[r]}</b>`);
   if (!parts.length) return;
   const min = Math.round(o.sec / 60), tt = min >= 60 ? Math.floor(min / 60) + ' Std. ' + (min % 60) + ' Min.' : min + ' Min.';
-  modal('👋 Willkommen zurück!', `Du warst ${tt} weg. Deine Wolkenwesen haben fleißig gearbeitet:<br><br>${parts.join(' &nbsp; ')}<br><br>${sl('wind') ? 'Der Windbote hat alles eingesammelt.' : 'Tippe auf die Blasen, um alles einzusammeln.'}`, [{ t: 'Super!', cls: 'ok' }]);
+  modal(' Willkommen zurück!', `Du warst ${tt} weg. Deine Wolkenwesen haben fleißig gearbeitet:<br><br>${parts.join(' &nbsp; ')}<br><br>${sl('wind') ? 'Der Windbote hat alles eingesammelt.' : 'Tippe auf die Blasen, um alles einzusammeln.'}`, [{ t: 'Super!', cls: 'ok' }]);
 }
 function pauseGame() { if (state !== 'play') return; state = 'pause'; closeSheet(); $('#pause').classList.remove('hidden'); saveNow(); sfx('click'); }
 function resumeGame() { $('#pause').classList.add('hidden'); state = 'play'; }

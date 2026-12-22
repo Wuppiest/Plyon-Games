@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head>
+<script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Lichtgärtner</title>
@@ -142,7 +143,7 @@ input[type=range]{width:160px;height:40px;accent-color:#ffb22e}
 <div id="hud" class="hide">
   <div id="hudTop">
     <div class="chip" id="hLights"></div>
-    <div class="chip" id="hSeeds">🌱 0</div>
+    <div class="chip" id="hSeeds"> 0</div>
     <div class="chip" id="hBerries"><span class="dot"></span> 0/0</div>
     <div class="chip hide" id="hLamp"><div id="hLampFill"></div></div>
     <button id="bPause" data-act="pause" aria-label="Pause"><i></i><i></i></button>
@@ -150,7 +151,7 @@ input[type=range]{width:160px;height:40px;accent-color:#ffb22e}
   <div id="joyHint">ziehen<br>zum Laufen</div>
   <div id="joy"><div id="joyKnob"></div></div>
   <button class="tbtn" id="bJump" aria-label="Springen">⤒</button>
-  <button class="tbtn hide" id="bAct" aria-label="Aktion">🏮</button>
+  <button class="tbtn hide" id="bAct" aria-label="Aktion"></button>
   <div id="keysHint">WASD laufen · Leertaste springen · F Aktion · Maus ziehen/klicken: umschauen · Esc Pause</div>
   <div id="banner"><div id="banTitle"></div><div id="banText"></div></div>
   <div id="toast"></div>
@@ -158,14 +159,14 @@ input[type=range]{width:160px;height:40px;accent-color:#ffb22e}
 </div>
 
 <div class="screen" id="sStart">
-  <button id="bSound" data-act="sound" aria-label="Ton an oder aus">🔊</button>
+  <button id="bSound" data-act="sound" aria-label="Ton an oder aus"></button>
   <div id="title">Lichtgärtner</div>
   <div id="sub">Bring das Licht zurück in den Wald!</div>
   <div id="startBtns">
-    <button class="btn main big pulse" data-act="play" id="bPlay">▶ Spielen</button>
-    <div class="two"><button class="btn" data-act="worlds">🗺️ Welten</button><button class="btn" data-act="shop">🏡 Baumhaus</button></div>
-    <div class="two"><button class="btn" data-act="badges">🏅 Abzeichen</button><button class="btn" data-act="help">❓ So geht's</button></div>
-    <button class="btn" data-act="opts">⚙️ Optionen</button>
+    <button class="btn main big pulse" data-act="play" id="bPlay"> Spielen</button>
+    <div class="two"><button class="btn" data-act="worlds"> Welten</button><button class="btn" data-act="shop"> Baumhaus</button></div>
+    <div class="two"><button class="btn" data-act="badges"> Abzeichen</button><button class="btn" data-act="help"> So geht's</button></div>
+    <button class="btn" data-act="opts"> Optionen</button>
   </div>
   <div id="startStats"></div>
 </div>
@@ -217,34 +218,34 @@ input[type=range]{width:160px;height:40px;accent-color:#ffb22e}
   <p class="center" id="pLevel" style="font-weight:800"></p>
   <div class="goals" id="pGoals"></div>
   <div class="list">
-    <button class="btn main wide" data-act="resume">▶ Weiter</button>
-    <button class="btn wide" data-act="toStart">🏠 Zurück zum Start des Levels</button>
-    <button class="btn wide" data-act="resetPuz" id="bResetPuz">🔁 Rätsel zurücksetzen</button>
+    <button class="btn main wide" data-act="resume"> Weiter</button>
+    <button class="btn wide" data-act="toStart"> Zurück zum Start des Levels</button>
+    <button class="btn wide" data-act="resetPuz" id="bResetPuz"> Rätsel zurücksetzen</button>
     <button class="btn wide" data-act="restart">↺ Level neu starten</button>
-    <div class="two" style="display:flex;gap:10px"><button class="btn" style="flex:1" data-act="help">❓ Anleitung</button><button class="btn" style="flex:1" data-act="opts">⚙️ Optionen</button></div>
+    <div class="two" style="display:flex;gap:10px"><button class="btn" style="flex:1" data-act="help"> Anleitung</button><button class="btn" style="flex:1" data-act="opts"> Optionen</button></div>
     <button class="btn wide" data-act="menu">Hauptmenü</button>
   </div>
 </div></div>
 
 <div class="screen" id="sResult"><div class="panel center">
   <h2 id="rTitle">Geschafft!</h2>
-  <div id="rStars"><span>⭐</span><span>⭐</span><span>⭐</span></div>
+  <div id="rStars"><span></span><span></span><span></span></div>
   <div class="goals" id="rGoals"></div>
   <p id="rInfo"></p>
-  <div class="row"><button class="btn main big" data-act="next" id="bNext">Weiter ▶</button></div>
-  <div class="row"><button class="btn" data-act="restart">↺ Nochmal</button><button class="btn" data-act="worlds">🗺️ Welten</button></div>
+  <div class="row"><button class="btn main big" data-act="next" id="bNext">Weiter </button></div>
+  <div class="row"><button class="btn" data-act="restart">↺ Nochmal</button><button class="btn" data-act="worlds"> Welten</button></div>
 </div></div>
 
 <div class="screen" id="sFail"><div class="panel center">
-  <div class="owl">🕯️</div>
+  <div class="owl"></div>
   <h2>Dein Licht ist erloschen</h2>
   <p id="fText"></p>
   <div class="row"><button class="btn main big" data-act="cont">Ab Kontrollpunkt</button></div>
-  <div class="row"><button class="btn" data-act="restart">↺ Level neu</button><button class="btn" data-act="worlds">🗺️ Welten</button></div>
+  <div class="row"><button class="btn" data-act="restart">↺ Level neu</button><button class="btn" data-act="worlds"> Welten</button></div>
 </div></div>
 
 <div class="screen" id="sDialog"><div class="panel center">
-  <div class="owl">🦉</div>
+  <div class="owl"></div>
   <h2 id="dTitle">Ophelia</h2>
   <p id="dText" class="big"></p>
   <div class="row"><button class="btn main big" data-act="dialogOk">Weiter</button></div>
@@ -256,8 +257,8 @@ input[type=range]{width:160px;height:40px;accent-color:#ffb22e}
   <div class="row"><button class="btn" data-act="cNo">Nein</button><button class="btn main" data-act="cYes" id="cYes">Ja</button></div>
 </div></div>
 
-<div class="screen" id="sLost"><div class="panel center"><div class="owl">✨</div><h2>Einen Moment …</h2><p>Die Grafik wird neu geladen.</p></div></div>
-<div class="screen" id="nowebgl"><div class="panel center"><div class="owl">🦉</div><h2>Schade!</h2>
+<div class="screen" id="sLost"><div class="panel center"><div class="owl"></div><h2>Einen Moment …</h2><p>Die Grafik wird neu geladen.</p></div></div>
+<div class="screen" id="nowebgl"><div class="panel center"><div class="owl"></div><h2>Schade!</h2>
   <p>Dein Gerät oder Browser kann leider keine 3D-Grafik (WebGL) anzeigen. Probier es mit einem anderen Browser oder Gerät – zum Beispiel Safari auf dem iPad.</p></div></div>
 
 <script>
@@ -276,25 +277,25 @@ const T = 2;    // Breite einer Kachel
 const HU = 1;   // Höhe einer Stufe
 
 const WORLDS = [
-  { name: 'Dämmerwiese', icon: '🌼', style: 'baum',
+  { name: 'Dämmerwiese', icon: '', style: 'baum',
     sky0: 0x111733, sky1: 0x5d86c8, grass0: 0x3a4659, grass1: 0x7bd35a, rock0: 0x2c2a38, rock1: 0x7d5c45,
     crown0: 0x29334a, crown1: 0x49b04a, trunk: 0x6b4a32, bridge: 0x9fe07a,
     flowers: [0xffd84a, 0xff8fb1, 0xffffff, 0xa4d8ff], berry: 0xff5fa8, bloom: 0xffd84a,
     music: { root: 60, bpm: 84, scale: [0, 2, 4, 7, 9], chords: [[0, 4, 7], [-3, 0, 4], [-7, -3, 0], [-5, -1, 2]] },
     text: 'Eine stille Wiese im Dämmerlicht. Hier lernst du alles, was ein Lichtgärtner wissen muss.' },
-  { name: 'Pilzhain', icon: '🍄', style: 'pilz',
+  { name: 'Pilzhain', icon: '', style: 'pilz',
     sky0: 0x1a1030, sky1: 0x8a64c0, grass0: 0x403a58, grass1: 0x8fd27a, rock0: 0x2c2238, rock1: 0x6c4f70,
     crown0: 0x3a2a48, crown1: 0xf0648c, trunk: 0xf2e2c4, bridge: 0xffb0d0,
     flowers: [0xff5f7e, 0xffb347, 0xc08bff, 0xfff0a0], berry: 0x6fe8ff, bloom: 0xff7ab0,
     music: { root: 62, bpm: 90, scale: [0, 2, 3, 7, 9], chords: [[0, 3, 7], [-2, 2, 5], [-4, 0, 3], [-5, -2, 2]] },
     text: 'Riesige Pilze, federnde Hüte und schwere Steine. Dein Doppelsprung hilft dir hier!' },
-  { name: 'Kristallgrotte', icon: '💎', style: 'kristall',
+  { name: 'Kristallgrotte', icon: '', style: 'kristall',
     sky0: 0x07101f, sky1: 0x2a6a8c, grass0: 0x2f3e56, grass1: 0x5fd6c8, rock0: 0x1e2438, rock1: 0x47557a,
     crown0: 0x24324c, crown1: 0x8ff0ff, trunk: 0x3a4a66, bridge: 0x9ff7ff,
     flowers: [0x7ff7ff, 0xb38cff, 0x9dffb0, 0xffffff], berry: 0xffe066, bloom: 0x8ff0ff,
     music: { root: 57, bpm: 78, scale: [0, 3, 5, 7, 10], chords: [[0, 3, 7], [-4, 0, 3], [-2, 2, 5], [-7, -4, 0]] },
     text: 'Tief im Berg leuchten Kristalle. Lenke Lichtstrahlen mit Spiegeln und finde geheime Wege mit der Laterne.' },
-  { name: 'Nebelgipfel', icon: '🏔️', style: 'tanne',
+  { name: 'Nebelgipfel', icon: '', style: 'tanne',
     sky0: 0x1a1a3a, sky1: 0xe8a07a, grass0: 0x454a62, grass1: 0xa6dd7f, rock0: 0x302c3e, rock1: 0x80708e,
     crown0: 0x2c3448, crown1: 0x3f9a6a, trunk: 0x5a4030, bridge: 0xffe0a0,
     flowers: [0xffe08a, 0xff9b6b, 0xffffff, 0xffc0e0], berry: 0xb68cff, bloom: 0xffb86b,
@@ -311,7 +312,7 @@ const WORLDS = [
    > < ^ v Lichtquelle (Richtung)   M Spiegel /   N Spiegel \   K Kristall   k Brücke des Kristalls */
 const LEVELS = [
   // ---------- Welt 1: Dämmerwiese ----------
-  { w: 0, name: 'Erste Schritte', hint: 'Lauf zum goldenen Lichtsamen 🌱 und bring ihn ins Beet. Dann öffnet sich das Tor!',
+  { w: 0, name: 'Erste Schritte', hint: 'Lauf zum goldenen Lichtsamen  und bring ihn ins Beet. Dann öffnet sich das Tor!',
     rows: ['1. 1. 1. 1. 1.', '1. 1* 1@ 1* 1.', '1. 1. 1. 1. 1.', '.. .. 1* .. ..', '.. .. 1. .. ..',
       '1. 1. 1S 1. 1.', '1* 1. 1. 1. 1*', '1T 1. 1A 1. 1T', '.. .. 1. .. ..', '.. .. 1E .. ..'] },
   { w: 0, name: 'Kleine Hüpfer', hint: 'Mit ⤒ springst du. So kommst du auf Stufen und über kleine Lücken.',
@@ -360,10 +361,10 @@ const LEVELS = [
       '2* 2. 2. 2. 2X 2. 2. 2A', '2. .. .. .. .. .. .. 2.', '2. .. 3* 3. 3. .. .. 2.', '2B 2. 3. 3T 3. 2. 2. 2.',
       '.. .. 3. 3. 3. .. .. 2*', '.. .. 3E .. .. .. .. ..'] },
   // ---------- Welt 3: Kristallgrotte ----------
-  { w: 2, name: 'Lichtstrahl', hint: 'Stell dich neben den Spiegel und tipp auf 🔄. Lenk den Strahl auf den Kristall!',
+  { w: 2, name: 'Lichtstrahl', hint: 'Stell dich neben den Spiegel und tipp auf . Lenk den Strahl auf den Kristall!',
     rows: ['2@ 2. 2. 2. 2*', '2. 2. 2. 2. 2.', '2> 2. 2. 2. 2M', '2. 2S 2. 2. 2.', '2* 2. 2. 2. 2.',
       '2. 2. 2A 2. 2K', '.. .. 2k .. ..', '.. .. 2k .. ..', '.. .. 2k .. ..', '2* 2. 2. 2. 2*', '.. .. 2E .. ..'] },
-  { w: 2, name: 'Die Laterne', hint: 'Neu: Laterne! Tipp auf 🏮 – sie zeigt geheime Wege und verscheucht Schatten.',
+  { w: 2, name: 'Die Laterne', hint: 'Neu: Laterne! Tipp auf  – sie zeigt geheime Wege und verscheucht Schatten.',
     rows: ['2@ 2. 2. 2*', '2. 2S 2. 2.', '2* 2. 2. 2.', '.. 2h .. ..', '.. 2h .. ..', '.. 2h .. ..', '2. 2. 2. 2*',
       '2X 2. 2. 2.', '2. 2. 2A 2.', '.. .. 2h ..', '.. .. 2h ..', '.. .. 2h ..', '2* 2. 2E 2.'] },
   { w: 2, name: 'Spiegelgang', hint: 'Zwei Spiegel, ein Strahl. Probier aus, wie er läuft!',
@@ -444,10 +445,10 @@ const STORY = {
 
 // Baumhaus: Upgrades, Farben und Hüte (bezahlt wird mit Glühbeeren)
 const UPGRADES = [
-  { id: 'licht', icon: '✨', name: 'Lichtfunke', text: '+1 Lichtfunke (ein Leben mehr)', costs: [30, 60] },
-  { id: 'tempo', icon: '👟', name: 'Flinke Füße', text: 'Du läufst schneller', costs: [25, 50] },
-  { id: 'laterne', icon: '🏮', name: 'Große Laterne', text: 'Die Laterne leuchtet weiter und länger', costs: [40, 80] },
-  { id: 'magnet', icon: '🧲', name: 'Beerenmagnet', text: 'Glühbeeren fliegen zu dir', costs: [35] },
+  { id: 'licht', icon: '', name: 'Lichtfunke', text: '+1 Lichtfunke (ein Leben mehr)', costs: [30, 60] },
+  { id: 'tempo', icon: '', name: 'Flinke Füße', text: 'Du läufst schneller', costs: [25, 50] },
+  { id: 'laterne', icon: '', name: 'Große Laterne', text: 'Die Laterne leuchtet weiter und länger', costs: [40, 80] },
+  { id: 'magnet', icon: '', name: 'Beerenmagnet', text: 'Glühbeeren fliegen zu dir', costs: [35] },
 ];
 const SKINS = [
   { id: 'sonne', name: 'Sonnengelb', col: 0xffd35a, cost: 0 },
@@ -459,32 +460,32 @@ const SKINS = [
   { id: 'regen', name: 'Regenbogen', col: 0xffffff, cost: 80, rainbow: true },
 ];
 const HATS = [
-  { id: 'blatt', name: 'Blatt', icon: '🍃', cost: 0 },
-  { id: 'pilz', name: 'Pilzhut', icon: '🍄', cost: 20 },
-  { id: 'eichel', name: 'Eichelkappe', icon: '🌰', cost: 25 },
-  { id: 'bluete', name: 'Blütenkranz', icon: '🌸', cost: 30 },
-  { id: 'stern', name: 'Sternchen', icon: '⭐', cost: 50 },
-  { id: 'krone', name: 'Krone', icon: '👑', cost: 60 },
+  { id: 'blatt', name: 'Blatt', icon: '', cost: 0 },
+  { id: 'pilz', name: 'Pilzhut', icon: '', cost: 20 },
+  { id: 'eichel', name: 'Eichelkappe', icon: '', cost: 25 },
+  { id: 'bluete', name: 'Blütenkranz', icon: '', cost: 30 },
+  { id: 'stern', name: 'Sternchen', icon: '', cost: 50 },
+  { id: 'krone', name: 'Krone', icon: '', cost: 60 },
 ];
 
 const BADGES = [
-  { id: 'samen1', icon: '🌱', name: 'Erster Samen', text: 'Pflanze deinen ersten Lichtsamen.', ok: s => s.st.gepflanzt >= 1 },
-  { id: 'samen25', icon: '🌷', name: 'Gärtnerlehrling', text: 'Pflanze 25 Lichtsamen.', ok: s => s.st.gepflanzt >= 25 },
-  { id: 'samen80', icon: '🌻', name: 'Meistergärtner', text: 'Pflanze 80 Lichtsamen.', ok: s => s.st.gepflanzt >= 80 },
-  { id: 'beeren100', icon: '🍇', name: 'Naschkatze', text: 'Sammle 100 Glühbeeren.', ok: s => s.st.beeren >= 100 },
-  { id: 'beeren300', icon: '🧺', name: 'Beerenkorb', text: 'Sammle 300 Glühbeeren.', ok: s => s.st.beeren >= 300 },
-  { id: 'w0', icon: '🌼', name: 'Wiesenlicht', text: 'Schaffe alle Level der Dämmerwiese.', ok: s => worldDone(0) },
-  { id: 'w1', icon: '🍄', name: 'Pilzfreund', text: 'Schaffe alle Level im Pilzhain.', ok: s => worldDone(1) },
-  { id: 'w2', icon: '💎', name: 'Kristallherz', text: 'Schaffe alle Level der Kristallgrotte.', ok: s => worldDone(2) },
-  { id: 'w3', icon: '🌳', name: 'Lichtbaum', text: 'Bring den großen Lichtbaum zum Leuchten.', ok: s => worldDone(3) },
-  { id: 'ohne10', icon: '🛡️', name: 'Unberührt', text: 'Schaffe 10 Level ohne Treffer und Sturz.', ok: s => s.st.ohne >= 10 },
-  { id: 'sterne36', icon: '⭐', name: 'Sternenhimmel', text: 'Sammle 36 Sterne.', ok: s => totalStars() >= 36 },
-  { id: 'sterne72', icon: '🌟', name: 'Alle Sterne', text: 'Sammle alle 72 Sterne.', ok: s => totalStars() >= 72 },
-  { id: 'strahl', icon: '🔦', name: 'Spiegelmeister', text: 'Lenke 6-mal einen Lichtstrahl auf einen Kristall.', ok: s => s.st.strahl >= 6 },
-  { id: 'stein', icon: '💪', name: 'Steinschieber', text: 'Schiebe 40-mal einen Stein.', ok: s => s.st.steine >= 40 },
-  { id: 'schreck', icon: '🏮', name: 'Mutig', text: 'Verscheuche 25 Schattenwesen mit der Laterne.', ok: s => s.st.schreck >= 25 },
-  { id: 'flink', icon: '⏱️', name: 'Blitzgärtner', text: 'Schaffe ein Level in unter 30 Sekunden.', ok: s => s.st.flink >= 1 },
-  { id: 'mode', icon: '🎩', name: 'Modebewusst', text: 'Kauf dir 3 Farben oder Hüte im Baumhaus.', ok: s => s.skins.length + s.hats.length - 2 >= 3 },
+  { id: 'samen1', icon: '', name: 'Erster Samen', text: 'Pflanze deinen ersten Lichtsamen.', ok: s => s.st.gepflanzt >= 1 },
+  { id: 'samen25', icon: '', name: 'Gärtnerlehrling', text: 'Pflanze 25 Lichtsamen.', ok: s => s.st.gepflanzt >= 25 },
+  { id: 'samen80', icon: '', name: 'Meistergärtner', text: 'Pflanze 80 Lichtsamen.', ok: s => s.st.gepflanzt >= 80 },
+  { id: 'beeren100', icon: '', name: 'Naschkatze', text: 'Sammle 100 Glühbeeren.', ok: s => s.st.beeren >= 100 },
+  { id: 'beeren300', icon: '', name: 'Beerenkorb', text: 'Sammle 300 Glühbeeren.', ok: s => s.st.beeren >= 300 },
+  { id: 'w0', icon: '', name: 'Wiesenlicht', text: 'Schaffe alle Level der Dämmerwiese.', ok: s => worldDone(0) },
+  { id: 'w1', icon: '', name: 'Pilzfreund', text: 'Schaffe alle Level im Pilzhain.', ok: s => worldDone(1) },
+  { id: 'w2', icon: '', name: 'Kristallherz', text: 'Schaffe alle Level der Kristallgrotte.', ok: s => worldDone(2) },
+  { id: 'w3', icon: '', name: 'Lichtbaum', text: 'Bring den großen Lichtbaum zum Leuchten.', ok: s => worldDone(3) },
+  { id: 'ohne10', icon: '', name: 'Unberührt', text: 'Schaffe 10 Level ohne Treffer und Sturz.', ok: s => s.st.ohne >= 10 },
+  { id: 'sterne36', icon: '', name: 'Sternenhimmel', text: 'Sammle 36 Sterne.', ok: s => totalStars() >= 36 },
+  { id: 'sterne72', icon: '', name: 'Alle Sterne', text: 'Sammle alle 72 Sterne.', ok: s => totalStars() >= 72 },
+  { id: 'strahl', icon: '', name: 'Spiegelmeister', text: 'Lenke 6-mal einen Lichtstrahl auf einen Kristall.', ok: s => s.st.strahl >= 6 },
+  { id: 'stein', icon: '', name: 'Steinschieber', text: 'Schiebe 40-mal einen Stein.', ok: s => s.st.steine >= 40 },
+  { id: 'schreck', icon: '', name: 'Mutig', text: 'Verscheuche 25 Schattenwesen mit der Laterne.', ok: s => s.st.schreck >= 25 },
+  { id: 'flink', icon: '', name: 'Blitzgärtner', text: 'Schaffe ein Level in unter 30 Sekunden.', ok: s => s.st.flink >= 1 },
+  { id: 'mode', icon: '', name: 'Modebewusst', text: 'Kauf dir 3 Farben oder Hüte im Baumhaus.', ok: s => s.skins.length + s.hats.length - 2 >= 3 },
 ];
 
 // ---------- Spielstand ----------
@@ -1832,14 +1833,14 @@ function showResult(r) {
     for (let i = 0; i < 3; i++) { sp[i].classList.remove('on'); if (r.stars[i]) setTimeout(() => { sp[i].classList.add('on'); Snd.play('star', i); }, 350 + i * 380); }
     $('rGoals').innerHTML = goalsHTML([r.stars[0], r.stars[1], r.stars[2]], r.got, r.total, r.hits);
     const mm = Math.floor(r.time / 60), ss = Math.floor(r.time % 60);
-    $('rInfo').innerHTML = '⏱️ Zeit: <b>' + mm + ':' + String(ss).padStart(2, '0') + '</b>' + (r.rec ? ' · <b>Neuer Rekord!</b>' : '') +
+    $('rInfo').innerHTML = ' Zeit: <b>' + mm + ':' + String(ss).padStart(2, '0') + '</b>' + (r.rec ? ' · <b>Neuer Rekord!</b>' : '') +
       '<br>+' + r.got + ' Glühbeeren (jetzt ' + save.beeren + ')';
-    $('bNext').textContent = L.li + 1 < LEVELS.length ? 'Weiter ▶' : 'Zum Menü';
+    $('bNext').textContent = L.li + 1 < LEVELS.length ? 'Weiter ' : 'Zum Menü';
     checkBadges();
   }, 900);
 }
 function goalsHTML(ok, got, total, hits) {
-  const g = [['⭐', 'Tor erreichen', ''], ['⭐', 'Alle Glühbeeren', got + '/' + total], ['⭐', 'Ohne Treffer und Sturz', hits ? hits + '× erwischt' : '']];
+  const g = [['', 'Tor erreichen', ''], ['', 'Alle Glühbeeren', got + '/' + total], ['', 'Ohne Treffer und Sturz', hits ? hits + '× erwischt' : '']];
   return g.map((x, i) => '<div class="goal' + (ok[i] ? ' ok' : '') + '"><span class="s">' + x[0] + '</span><span style="flex:1;text-align:left">' + x[1] + '</span><span style="color:var(--ink2)">' + x[2] + '</span></div>').join('');
 }
 function showFail(why) {
@@ -1849,7 +1850,7 @@ function showFail(why) {
     hideScreens(); show('sFail', false);
     $('fText').textContent = why === 'sturz'
       ? 'Du bist zu oft in die Tiefe gefallen. Tipp: Der dunkle Fleck unter dir zeigt, wo du landest.'
-      : 'Ein Schattenwesen hat deinen letzten Lichtfunken ausgepustet. Tipp: Warte, bis es umdreht' + (G.ab.lantern ? ', oder verscheuch es mit der Laterne 🏮.' : ', und lauf dann schnell vorbei.');
+      : 'Ein Schattenwesen hat deinen letzten Lichtfunken ausgepustet. Tipp: Warte, bis es umdreht' + (G.ab.lantern ? ', oder verscheuch es mit der Laterne .' : ', und lauf dann schnell vorbei.');
   }, 700);
 }
 function afterResult() {
@@ -1866,16 +1867,16 @@ function confirmBox(title, text, yes, cb) { $('cTitle').textContent = title; $('
 // ---------- Inhalte der Menüs ----------
 function renderStart() {
   const any = Object.keys(save.lv).length > 0;
-  $('bPlay').textContent = any ? '▶ Weiterspielen' : '▶ Spielen';
-  $('bSound').textContent = save.opt.ton ? '🔊' : '🔇';
-  $('startStats').textContent = any ? '⭐ ' + totalStars() + '/72   ·   ' + '🏅 ' + Object.keys(save.badges).length + '/' + BADGES.length + '   ·   Beeren: ' + save.beeren : '';
+  $('bPlay').textContent = any ? ' Weiterspielen' : ' Spielen';
+  $('bSound').textContent = save.opt.ton ? '' : '';
+  $('startStats').textContent = any ? ' ' + totalStars() + '/72   ·   ' + ' ' + Object.keys(save.badges).length + '/' + BADGES.length + '   ·   Beeren: ' + save.beeren : '';
 }
 function starStr(i) { const l = save.lv[i]; let s = ''; for (let k = 0; k < 3; k++) s += l && l.s[k] ? '★' : '<span class="no">★</span>'; return '<span class="stars st">' + s + '</span>'; }
 function renderWorlds() {
   const w = UI.worldTab;
   $('wTabs').innerHTML = WORLDS.map((W, i) => {
     let st = 0; for (let k = i * 6; k < i * 6 + 6; k++) st += lvStars(k);
-    return '<button class="tab' + (i === w ? ' on' : '') + (worldOpen(i) ? '' : ' locked') + '" data-act="wtab" data-v="' + i + '">' + (worldOpen(i) ? W.icon : '🔒') + '<small>' + st + '/18 ★</small></button>';
+    return '<button class="tab' + (i === w ? ' on' : '') + (worldOpen(i) ? '' : ' locked') + '" data-act="wtab" data-v="' + i + '">' + (worldOpen(i) ? W.icon : '') + '<small>' + st + '/18 ★</small></button>';
   }).join('');
   const W = WORLDS[w];
   const abil = ['', ' Fähigkeit: Doppelsprung.', ' Fähigkeit: Laterne.', ' Fähigkeit: Gleiten.'][w];
@@ -1885,8 +1886,8 @@ function renderWorlds() {
   for (let i = w * 6; i < w * 6 + 6; i++) {
     const open = lvOpen(i), l = save.lv[i];
     h += '<button class="lv' + (open ? '' : ' locked') + (i === nx && open ? ' next' : '') + '" data-act="lv" data-v="' + i + '"' + (open ? '' : ' disabled') + '>' +
-      '<b>' + (open ? (w + 1) + '-' + (i % 6 + 1) : '🔒') + '</b><span>' + (open ? LEVELS[i].name : '') + '</span>' + (open ? starStr(i) : '') +
-      (l && l.t ? '<span class="tm">⏱️ ' + Math.floor(l.t / 60) + ':' + String(Math.floor(l.t % 60)).padStart(2, '0') + '</span>' : '') + '</button>';
+      '<b>' + (open ? (w + 1) + '-' + (i % 6 + 1) : '') + '</b><span>' + (open ? LEVELS[i].name : '') + '</span>' + (open ? starStr(i) : '') +
+      (l && l.t ? '<span class="tm"> ' + Math.floor(l.t / 60) + ':' + String(Math.floor(l.t % 60)).padStart(2, '0') + '</span>' : '') + '</button>';
   }
   $('wGrid').innerHTML = h;
 }
@@ -1949,9 +1950,9 @@ const HELP = [
     '<svg viewBox="0 0 220 120"><rect width="220" height="120" fill="#1b2245"/><rect x="20" y="90" width="80" height="20" fill="#7bd35a"/><rect x="100" y="64" width="100" height="46" fill="#7bd35a"/><rect x="100" y="70" width="100" height="40" fill="#7d5c45"/><rect x="20" y="96" width="80" height="14" fill="#7d5c45"/><circle class="an2" cx="50" cy="77" r="13" fill="#ffd35a"/></svg>'],
   ['Lichtsamen pflanzen', 'Sammle die goldenen Lichtsamen und lauf damit in ein Beet. Dann wird die Welt bunt und Brücken wachsen. Sind alle Beete bepflanzt, öffnet sich das Tor.',
     '<svg viewBox="0 0 220 120"><rect width="220" height="120" fill="#1b2245"/><rect x="10" y="92" width="200" height="18" fill="#7bd35a"/><ellipse cx="150" cy="94" rx="26" ry="7" fill="#5a3a28" stroke="#9a9aa8" stroke-width="4"/><g class="an3"><circle cx="70" cy="72" r="13" fill="#ffd35a"/><ellipse cx="70" cy="50" rx="6" ry="8" fill="#ffe27a"/></g><g class="an3b"><rect x="147" y="52" width="5" height="40" fill="#5fbf4a"/><circle cx="150" cy="50" r="14" fill="#ff8fb1"/><circle cx="150" cy="50" r="6" fill="#fff6c0"/></g></svg>'],
-  ['Rätsel', 'Lauf gegen Steine, um sie zu schieben. Liegt auf jeder Platte ein Stein, geht das Gitter auf. Neben Spiegeln tippst du auf 🔄, damit der Lichtstrahl den Kristall trifft.',
+  ['Rätsel', 'Lauf gegen Steine, um sie zu schieben. Liegt auf jeder Platte ein Stein, geht das Gitter auf. Neben Spiegeln tippst du auf , damit der Lichtstrahl den Kristall trifft.',
     '<svg viewBox="0 0 220 120"><rect width="220" height="120" fill="#1b2245"/><rect x="10" y="92" width="200" height="18" fill="#7bd35a"/><rect class="an4p" x="130" y="88" width="50" height="8" rx="3" fill="#ff9a5a"/><g class="an4"><circle cx="45" cy="78" r="13" fill="#ffd35a"/><polygon points="62,92 66,62 88,56 100,70 96,92" fill="#8c8f9e"/></g></svg>'],
-  ['Schattenwesen', 'Schattenwesen pusten deine Lichtfunken aus. Weich ihnen aus! Mit der Laterne 🏮 verscheuchst du sie. Die Laterne zeigt auch geheime Wege.',
+  ['Schattenwesen', 'Schattenwesen pusten deine Lichtfunken aus. Weich ihnen aus! Mit der Laterne  verscheuchst du sie. Die Laterne zeigt auch geheime Wege.',
     '<svg viewBox="0 0 220 120"><rect width="220" height="120" fill="#1b2245"/><rect x="10" y="92" width="200" height="18" fill="#7bd35a"/><circle class="an5r" cx="70" cy="78" r="55" fill="none" stroke="#ffe9a0" stroke-width="4"/><circle cx="70" cy="78" r="13" fill="#ffd35a"/><g class="an5"><circle cx="160" cy="74" r="17" fill="#2a1a48"/><circle cx="153" cy="71" r="3.5" fill="#fff2b0"/><circle cx="165" cy="71" r="3.5" fill="#fff2b0"/></g></svg>'],
   ['Sterne und Baumhaus', 'Jedes Level hat 3 Sterne: Tor erreichen, alle Glühbeeren sammeln, ohne Treffer und Sturz. Im Baumhaus kaufst du mit Glühbeeren Upgrades, Farben und Hüte.',
     '<svg viewBox="0 0 220 120"><rect width="220" height="120" fill="#1b2245"/><g fill="#ffbe2e"><polygon class="an6" points="55,40 62,58 81,58 66,70 72,88 55,77 38,88 44,70 29,58 48,58"/><polygon class="an6" style="animation-delay:.3s" points="110,30 118,50 139,50 122,63 129,83 110,71 91,83 98,63 81,50 102,50"/><polygon class="an6" style="animation-delay:.6s" points="165,40 172,58 191,58 176,70 182,88 165,77 148,88 154,70 139,58 158,58"/></g></svg>'],
@@ -2027,7 +2028,7 @@ function rebuildView() { if (!G.Lv) return; buildView(G.mode === 'menu'); }
 function checkBadges() {
   for (const b of BADGES) if (!save.badges[b.id] && b.ok(save)) {
     save.badges[b.id] = 1; saveNow();
-    setTimeout(() => { Snd.play('badge'); if (G.mode === 'menu') toastMenu('🏅 Neues Abzeichen: ' + b.name); else toast('🏅 Neues Abzeichen: ' + b.name, 3); }, 1400);
+    setTimeout(() => { Snd.play('badge'); if (G.mode === 'menu') toastMenu(' Neues Abzeichen: ' + b.name); else toast(' Neues Abzeichen: ' + b.name, 3); }, 1400);
   }
 }
 
@@ -2040,17 +2041,17 @@ function fx(n, o) {
     case 'land': if (o > 5) { Snd.play('land', o); burst(P.x, P.y + 0.1, P.z, Math.min(12, o | 0), 0xd8e8ff, { speed: 2, life: 0.4, size: 0.35, grav: 2 }); } break;
     case 'pad': Snd.play('pad'); burst(o.x, o.h * HU + 0.8, o.z, 18, 0xff7ab0, { speed: 4, life: 0.7, up: 3 }); break;
     case 'wind': Snd.play('wind'); break;
-    case 'seed': Snd.play('seed'); burst(o.x, o.y + 0.9, o.z, 20, 0xffe27a, { speed: 3, life: 0.8, size: 0.6 }); toast('🌱 Lichtsamen! Bring ihn zu einem Beet.'); break;
+    case 'seed': Snd.play('seed'); burst(o.x, o.y + 0.9, o.z, 20, 0xffe27a, { speed: 3, life: 0.8, size: 0.6 }); toast(' Lichtsamen! Bring ihn zu einem Beet.'); break;
     case 'berry': Snd.play('berry', L.got - 1); burst(o.x, o.y + 0.7, o.z, 10, W.berry, { speed: 2.5, life: 0.6, size: 0.5 }); break;
     case 'plant': {
       Snd.play('plant'); burst(o.x, o.y + 1, o.z, 50, W.bloom, { speed: 5, life: 1.3, size: 0.8, up: 2, grav: 1 }); burst(o.x, o.y + 1.3, o.z, 25, 0xffffff, { speed: 2, life: 1.5, size: 0.5, grav: -1 });
       const left = L.beds.length - L.planted;
-      if (left > 0) toast('🌷 Beet bepflanzt! Noch ' + left + (left === 1 ? ' Beet.' : ' Beete.')); break;
+      if (left > 0) toast(' Beet bepflanzt! Noch ' + left + (left === 1 ? ' Beet.' : ' Beete.')); break;
     }
     case 'bridge': Snd.play('bridge', L.groups[o.t.o].indexOf(o)); burst(o.t.x, o.t.h * HU, o.t.z, 8, W.bridge, { speed: 2, life: 0.6, up: 1.5 }); break;
-    case 'open': Snd.play('open'); toast('✨ Das Tor leuchtet! Lauf hinein!', 3); burst(L.exit.x, L.exit.y + 1.6, L.exit.z, 40, 0xfff0b0, { speed: 4, life: 1.2, size: 0.7 }); break;
+    case 'open': Snd.play('open'); toast(' Das Tor leuchtet! Lauf hinein!', 3); burst(L.exit.x, L.exit.y + 1.6, L.exit.z, 40, 0xfff0b0, { speed: 4, life: 1.2, size: 0.7 }); break;
     case 'mirror': Snd.play('mirror'); burst(o.x, o.t.h * HU + 1, o.z, 8, 0x9ff7ff, { speed: 2, life: 0.4 }); break;
-    case 'crystal': Snd.play('crystal'); toast('💎 Der Kristall leuchtet!'); burst(o.x, o.y + 1.5, o.z, 40, 0x9ff7ff, { speed: 4, life: 1.2, size: 0.7 }); break;
+    case 'crystal': Snd.play('crystal'); toast(' Der Kristall leuchtet!'); burst(o.x, o.y + 1.5, o.z, 40, 0x9ff7ff, { speed: 4, life: 1.2, size: 0.7 }); break;
     case 'lantern': Snd.play('lantern'); burst(P.x, P.y + 0.6, P.z, 16, 0xffe9a0, { speed: 3, life: 0.6 }); break;
     case 'lanternOff': Snd.play('lanternOff'); break;
     case 'scare': Snd.play('scare'); burst(o.x, o.y + 0.8, o.z, 10, 0xb090ff, { speed: 2.5, life: 0.6, size: 0.7 }); break;
@@ -2059,7 +2060,7 @@ function fx(n, o) {
     case 'push': Snd.play('push'); burst(o.fx, o.y + 0.2, o.fz, 8, 0xc8c0b0, { speed: 1.5, life: 0.5, size: 0.6, grav: 1 }); break;
     case 'stuck': if (!UI.stuckT || UI.stuckT < performance.now()) { UI.stuckT = performance.now() + 1500; Snd.play('no'); } break;
     case 'plate': Snd.play('plate'); break;
-    case 'gate': Snd.play('gate'); toast('🔓 Das Gitter ist offen!'); break;
+    case 'gate': Snd.play('gate'); toast(' Das Gitter ist offen!'); break;
     case 'win': Snd.play('win'); burst(P.x, P.y + 1, P.z, 60, 0xfff0b0, { speed: 6, life: 1.5, size: 0.8, up: 2 }); L.lightDirty = true; break;
     case 'fail': Snd.play('fail'); break;
   }
@@ -2076,12 +2077,12 @@ function updateHUD(dt) {
   const P = G.P, L = G.Lv;
   let f = ''; for (let i = 0; i < maxLights(); i++) f += '<span class="flame' + (i < P.lights ? '' : ' off') + '"></span>';
   setHud('hLights', f);
-  setHud('hSeeds', '🌱 ' + L.held + ' · Beete ' + L.planted + '/' + L.beds.length);
+  setHud('hSeeds', ' ' + L.held + ' · Beete ' + L.planted + '/' + L.beds.length);
   setHud('hBerries', '<span class="dot"></span> ' + L.got + '/' + L.berries.length);
   $('hLamp').classList.toggle('hide', !G.ab.lantern);
   if (G.ab.lantern) $('hLampFill').style.width = Math.round(P.energy / maxEnergy() * 100) + '%';
   const mir = nearMirror();
-  const lbl = mir ? '🔄' : G.ab.lantern ? '🏮' : '';
+  const lbl = mir ? '' : G.ab.lantern ? '' : '';
   if (lbl !== UI.actLabel) { UI.actLabel = lbl; $('bAct').textContent = lbl; $('bAct').classList.toggle('hide', !lbl); }
   $('bAct').classList.toggle('lit', !mir && P.lantern);
 }

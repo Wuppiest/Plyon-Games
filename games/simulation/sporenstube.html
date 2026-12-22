@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
+<script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#3b2a1e">
@@ -199,12 +200,12 @@ body.spiegel .spiegelBtn { background: linear-gradient(180deg, #ffd56a, #e8922a)
 <div id="tauch"></div>
 <div id="hud" class="hidden">
   <div class="oben">
-    <button class="rund" id="bPause" aria-label="Pause">⏸</button>
+    <button class="rund" id="bPause" aria-label="Pause"></button>
     <div class="pill" id="hTag"></div>
     <div class="pill" id="hFort"><span id="hFortTxt">0/5</span><span class="balken"><i></i></span></div>
     <div class="grow"></div>
     <div class="pill" id="hTaler"></div>
-    <button class="rund" id="bTon" aria-label="Ton">🔊</button>
+    <button class="rund" id="bTon" aria-label="Ton"></button>
   </div>
   <div id="hint" class="hidden"></div>
   <div class="unten">
@@ -302,7 +303,7 @@ const GAST = {
 const GAST_SP = { moos: 'Glimmling', gloeck: 'Sternglöckchen', morchel: 'Oma Schimmer', eil: 'Wirbelchen' };
 
 const SAISON = [
-  { n: 'Frühling', e: '🌱' }, { n: 'Sommer', e: '☀️' }, { n: 'Herbst', e: '🍂' }, { n: 'Winter', e: '❄️' },
+  { n: 'Frühling', e: '' }, { n: 'Sommer', e: '' }, { n: 'Herbst', e: '' }, { n: 'Winter', e: '' },
 ];
 const TAGE = 40;
 
@@ -2018,7 +2019,7 @@ const Game = (() => {
         if (key !== o.key) {
           o.key = key;
           o.e.className = 'ov dev ' + d.st + (d.kaputt ? ' kaputt' : '');
-          o.e.querySelector('.kern').innerHTML = d.kaputt ? '<b>kaputt</b>' : d.st === 'fertig' ? Ico.img('sternvoll') : d.st === 'verbrannt' ? '<b>💨</b>' : Ico.img(d.g);
+          o.e.querySelector('.kern').innerHTML = d.kaputt ? '<b>kaputt</b>' : d.st === 'fertig' ? Ico.img('sternvoll') : d.st === 'verbrannt' ? '<b></b>' : Ico.img(d.g);
           o.e.querySelector('.inh').innerHTML = d.items.map(z => '<img class="ico mini" src="' + Ico.zutat(z, true) + '">').join('');
         }
         const p = d.st === 'kocht' ? d.t / d.cook : d.st === 'fertig' ? d.t / d.burn : 0;
@@ -2167,11 +2168,11 @@ const UI = (() => {
     zeige('titel', `<div class="titleBox titelBox">
       <div class="logo">Sporenstube<span class="sp">Spiegelstube</span></div>
       <p class="untertitel">Koch für den Pilzwald – und für die Welt im Teich!</p>
-      ${stand ? '<button class="btn haupt gross" data-a="kalender">▶ Weiterspielen</button>' : '<button class="btn haupt gross" data-a="spielen">▶ Spielen</button>'}
-      <div class="zeile"><button class="btn" data-a="anleitung" data-v="titel">❓ So geht's</button><button class="btn" data-a="einst" data-v="titel">⚙️ Einstellungen</button></div>
-      ${stand ? '<div class="zeile"><button class="btn" data-a="laden" data-v="titel">' + Ico.img('taler') + ' Laden</button><button class="btn" data-a="schrank" data-v="titel">🎩 Schrank</button></div>' : ''}
+      ${stand ? '<button class="btn haupt gross" data-a="kalender"> Weiterspielen</button>' : '<button class="btn haupt gross" data-a="spielen"> Spielen</button>'}
+      <div class="zeile"><button class="btn" data-a="anleitung" data-v="titel"> So geht's</button><button class="btn" data-a="einst" data-v="titel"> Einstellungen</button></div>
+      ${stand ? '<div class="zeile"><button class="btn" data-a="laden" data-v="titel">' + Ico.img('taler') + ' Laden</button><button class="btn" data-a="schrank" data-v="titel"> Schrank</button></div>' : ''}
     </div>
-    <div class="titelEcke"><button class="rund" data-a="ton">${save.set.ton ? '🔊' : '🔇'}</button></div>`, true);
+    <div class="titelEcke"><button class="rund" data-a="ton">${save.set.ton ? '' : ''}</button></div>`, true);
   }
   // ---------- Anleitung ----------
   function anleitung(zur) {
@@ -2181,7 +2182,7 @@ const UI = (() => {
     zeige('anleitung', `<div class="panel"><h2><button class="zurueck" data-a="zurueck">←</button>So geht's</h2>
       ${s(Ico.img('rot') + pf + Ico.img('topf'), 'Tipp auf eine <b>Kiste</b>, um eine Zutat zu nehmen. Dann tipp auf einen <b>Topf</b>, um sie hineinzulegen.')}
       ${s(Ico.img('topf') + pf + Ico.img('sternvoll'), 'Der Ring zeigt, wie lange es noch kocht. Wird er <b>grün</b>, ist es fertig. Nimm es schnell heraus – wird er rot, <b>brennt es an</b>!')}
-      ${s('<span style="font-size:28px">🍲</span>' + pf + '<span style="font-size:28px">🍄</span>', 'Bring das Essen zu dem <b>Gast</b>, der genau das bestellt hat. Je schneller, desto mehr <b>Trinkgeld</b>.')}
+      ${s('<span style="font-size:28px"></span>' + pf + '<span style="font-size:28px"></span>', 'Bring das Essen zu dem <b>Gast</b>, der genau das bestellt hat. Je schneller, desto mehr <b>Trinkgeld</b>.')}
       ${s(Ico.img('kuerbis') + pf + Ico.img('brett'), 'Kürbis und Wurzeln müssen erst aufs <b>Schneidbrett</b>.')}
       ${s(Ico.img('spiegel') + pf + Ico.img('blau'), 'Ab Tag 4: Tipp auf <b>Spiegeln</b> (oder wisch nach oben/unten), um in die <b>Spiegelstube</b> zu tauchen. Was du trägst, wird dabei gespiegelt: Aus <b>Rotkappe</b> wird <b>Blaukappe</b>.')}
       ${s(Ico.img('teich') + pf + Ico.img('frost'), 'Wirf etwas in den <b>Spiegelteich</b> – es landet gespiegelt auf der <b>Teichschale</b> drüben. So hilfst du der anderen Stube, ohne selbst hinüberzugehen.')}
@@ -2199,15 +2200,15 @@ const UI = (() => {
     let tage = '';
     for (let d = saisonTab * 10 + 1; d <= saisonTab * 10 + 10; d++) {
       const frei = tagFrei(d), st = save.sterne[d - 1] || 0, info = tagInfo(d);
-      const mod = info.fest ? '🎉 Fest' : info.mods.includes('hitze') ? '☀️ Hitze' : info.mods.includes('eis') ? '❄️ Eis' : info.mods.includes('eile') ? '💨 Eile' : info.mods.includes('ansturm') ? '👥 Ansturm' : info.fehlt.length ? '📦 fehlt' : info.kaputt.length ? '🔧 kaputt' : '';
-      tage += `<button class="tag ${frei ? '' : 'zu'} ${d === hT && frei && !st ? 'neu' : ''}" data-a="${frei ? 'intro' : 'gesperrt'}" data-v="${d}">${frei ? d : '🔒'}<span class="st">${sternReihe(st)}</span><span class="mod">${frei ? mod : ''}</span></button>`;
+      const mod = info.fest ? ' Fest' : info.mods.includes('hitze') ? ' Hitze' : info.mods.includes('eis') ? ' Eis' : info.mods.includes('eile') ? ' Eile' : info.mods.includes('ansturm') ? ' Ansturm' : info.fehlt.length ? ' fehlt' : info.kaputt.length ? ' kaputt' : '';
+      tage += `<button class="tag ${frei ? '' : 'zu'} ${d === hT && frei && !st ? 'neu' : ''}" data-a="${frei ? 'intro' : 'gesperrt'}" data-v="${d}">${frei ? d : ''}<span class="st">${sternReihe(st)}</span><span class="mod">${frei ? mod : ''}</span></button>`;
     }
     zeige('kalender', `<div class="panel breit"><h2><button class="zurueck" data-a="titel">←</button>Kalender<span class="grow"></span><span class="pill">${T(save.taler)}</span></h2>
       <div class="tabs">${SAISON.map((x, i) => `<button class="${i === saisonTab ? 'an' : ''}" data-a="kalender" data-v="${i}">${x.e} ${x.n}</button>`).join('')}</div>
       <div class="tage">${tage}</div>
       <p class="muted" style="text-align:center;margin:10px 0">Sterne gesamt: <b>${summeSterne()}</b> / ${TAGE * 3}</p>
-      <div class="zeile"><button class="btn" data-a="laden" data-v="kalender">${Ico.img('taler')} Laden</button><button class="btn" data-a="schrank" data-v="kalender">🎩 Schrank</button>
-      <button class="btn" data-a="buch" data-v="kalender">📖 Rezepte</button><button class="btn" data-a="abz" data-v="kalender">🏅 Abzeichen</button></div></div>`);
+      <div class="zeile"><button class="btn" data-a="laden" data-v="kalender">${Ico.img('taler')} Laden</button><button class="btn" data-a="schrank" data-v="kalender"> Schrank</button>
+      <button class="btn" data-a="buch" data-v="kalender"> Rezepte</button><button class="btn" data-a="abz" data-v="kalender"> Abzeichen</button></div></div>`);
   }
   // ---------- Tag-Start ----------
   function intro(d) {
@@ -2220,7 +2221,7 @@ const UI = (() => {
     if (info.mods.includes('hitze')) zeilen.push(`<div class="karte">${Ico.img('feuer')}<div class="info"><b>Hitzetag</b><span>Alles kocht schneller und brennt schneller an.</span></div></div>`);
     if (info.mods.includes('eile')) zeilen.push(`<div class="karte">${Ico.img('herz')}<div class="info"><b>Eilige Gäste</b><span>Weniger Geduld, aber mehr Trinkgeld.</span></div></div>`);
     if (info.mods.includes('eis')) zeilen.push(`<div class="karte">${Ico.img('eis')}<div class="info"><b>Frost</b><span>Der Teich friert manchmal kurz zu. Dann geht kein Spiegeln.</span></div></div>`);
-    if (info.mods.includes('ansturm')) zeilen.push(`<div class="karte"><span style="font-size:36px">👥</span><div class="info"><b>Ansturm</b><span>Die Gäste kommen in Gruppen.</span></div></div>`);
+    if (info.mods.includes('ansturm')) zeilen.push(`<div class="karte"><span style="font-size:36px"></span><div class="info"><b>Ansturm</b><span>Die Gäste kommen in Gruppen.</span></div></div>`);
     const ziel = STERN_F.map(f => Math.ceil(G.max * f));
     const neueRez = REZ.filter(r => r.tag === d);
     zeige('intro', `<div class="panel"><h2>${SAISON[info.s].e} Tag ${d}<span class="grow"></span><span class="muted" style="font-size:16px">${SAISON[info.s].n}</span></h2>
@@ -2243,10 +2244,10 @@ const UI = (() => {
     const G = Game.G; if (!G || G.state !== 'spiel') return;
     G.pause = true;
     zeige('pause', `<div class="panel" style="width:min(400px,100%)"><h2>Pause</h2><div class="spalte">
-      <button class="btn haupt gross" data-a="weiter">▶ Weiter</button>
+      <button class="btn haupt gross" data-a="weiter"> Weiter</button>
       <button class="btn" data-a="neustart">↻ Tag neu starten</button>
-      <button class="btn" data-a="anleitung" data-v="pause">❓ Anleitung</button>
-      <div class="zeile"><button class="btn" data-a="ton">${save.set.ton ? '🔊 Ton an' : '🔇 Ton aus'}</button><button class="btn" data-a="musik" data-v="pause">${save.set.musik ? '🎵 Musik an' : '🎵 Musik aus'}</button></div>
+      <button class="btn" data-a="anleitung" data-v="pause"> Anleitung</button>
+      <div class="zeile"><button class="btn" data-a="ton">${save.set.ton ? ' Ton an' : ' Ton aus'}</button><button class="btn" data-a="musik" data-v="pause">${save.set.musik ? ' Musik an' : ' Musik aus'}</button></div>
       <button class="btn rot" data-a="abbrechen">Zum Kalender</button></div></div>`);
   }
   function weiter() { const G = Game.G; zu(); if (G && G.state === 'spiel') G.pause = false; }
@@ -2270,11 +2271,11 @@ const UI = (() => {
       ${sterne < 3 ? `<span>Ziel für ${sternReihe(sterne + 1)}</span><b>${T(ziel[sterne])}</b>` : ''}</div>
       ${sterne > alt && alt ? '<div class="box tipp">Neuer Rekord für diesen Tag!</div>' : ''}
       ${tipps.map(t => '<div class="box">' + t + '</div>').join('')}
-      ${neueAbz.map(id => { const a = ABZ.find(x => x.id === id); return '<div class="box tipp">🏅 Neues Abzeichen: <b>' + a.n + '</b> – ' + a.t + '</div>'; }).join('')}
+      ${neueAbz.map(id => { const a = ABZ.find(x => x.id === id); return '<div class="box tipp"> Neues Abzeichen: <b>' + a.n + '</b> – ' + a.t + '</div>'; }).join('')}
       <div class="stat"><span>Deine Taler</span><b>${T(save.taler)}</b></div>
-      <div class="zeile">${naechster ? '<button class="btn haupt gross" data-a="intro" data-v="' + (G.d + 1) + '">Nächster Tag ▶</button>' : ''}
+      <div class="zeile">${naechster ? '<button class="btn haupt gross" data-a="intro" data-v="' + (G.d + 1) + '">Nächster Tag </button>' : ''}
       <button class="btn" data-a="intro" data-v="${G.d}">↻ Nochmal</button></div>
-      <div class="zeile" style="margin-top:10px"><button class="btn" data-a="laden" data-v="kalender">${Ico.img('taler')} Laden</button><button class="btn" data-a="kalender">📅 Kalender</button></div></div>`);
+      <div class="zeile" style="margin-top:10px"><button class="btn" data-a="laden" data-v="kalender">${Ico.img('taler')} Laden</button><button class="btn" data-a="kalender"> Kalender</button></div></div>`);
     if (sterne) Snd.play('sieg');
   }
   // ---------- Laden ----------
@@ -2284,7 +2285,7 @@ const UI = (() => {
     const karten = UPG.map(u => {
       const hat = save.up[u.id], frei = u.tag <= hT && (!u.req || save.up[u.req]), genug = save.taler >= u.preis;
       return `<div class="karte ${frei ? '' : 'zu'}">${Ico.img(u.ico)}<div class="info"><b>${u.n}</b><span>${frei ? u.t : (u.req && !save.up[u.req] ? 'Kauf zuerst: ' + UPG_ID[u.req].n : 'Ab Tag ' + u.tag)}</span></div>
-        ${hat ? '<span class="besitzt">✔ gekauft</span>' : `<button class="btn ${genug && frei ? 'haupt' : ''}" data-a="kaufen" data-v="${u.id}" ${frei && genug ? '' : 'disabled'}>${T(u.preis)}</button>`}</div>`;
+        ${hat ? '<span class="besitzt"> gekauft</span>' : `<button class="btn ${genug && frei ? 'haupt' : ''}" data-a="kaufen" data-v="${u.id}" ${frei && genug ? '' : 'disabled'}>${T(u.preis)}</button>`}</div>`;
     }).join('');
     zeige('laden', `<div class="panel"><h2><button class="zurueck" data-a="zurueck">←</button>Laden<span class="grow"></span><span class="pill">${T(save.taler)}</span></h2>
       <p class="muted" style="margin-top:0">Alles hier gilt für beide Stuben.</p><div class="liste">${karten}</div></div>`);
@@ -2302,8 +2303,8 @@ const UI = (() => {
     const knopf = (typ, x, istAn) => {
       if (x.abz && !save.abz[x.abz]) return '<span class="muted" style="font-size:13px">Abzeichen nötig</span>';
       if (save.besitz[x.id] || (typ !== 'deko' && x.preis === 0 && !x.abz) || (x.abz && save.abz[x.abz])) {
-        if (typ === 'deko') return `<button class="btn ${save.deko[x.id] ? 'haupt' : ''}" data-a="deko" data-v="${x.id}">${save.deko[x.id] ? '✔ aufgestellt' : 'Aufstellen'}</button>`;
-        return istAn ? '<span class="besitzt">✔ trägt er</span>' : `<button class="btn" data-a="anziehen" data-v="${typ}:${x.id}">Anziehen</button>`;
+        if (typ === 'deko') return `<button class="btn ${save.deko[x.id] ? 'haupt' : ''}" data-a="deko" data-v="${x.id}">${save.deko[x.id] ? ' aufgestellt' : 'Aufstellen'}</button>`;
+        return istAn ? '<span class="besitzt"> trägt er</span>' : `<button class="btn" data-a="anziehen" data-v="${typ}:${x.id}">Anziehen</button>`;
       }
       return `<button class="btn ${save.taler >= x.preis ? 'haupt' : ''}" data-a="kaufKos" data-v="${typ}:${x.id}" ${save.taler >= x.preis ? '' : 'disabled'}>${T(x.preis)}</button>`;
     };
@@ -2311,7 +2312,7 @@ const UI = (() => {
     if (schrankTab === 'farbe') inhalt = FARBEN.map(f => `<div class="karte"><span style="width:44px;height:44px;border-radius:50%;background:${f.c};flex:none;box-shadow:inset 0 -6px 0 rgba(0,0,0,.2)"></span><div class="info"><b>${f.n}</b></div>${knopf('farbe', f, save.farbe === f.id)}</div>`).join('');
     if (schrankTab === 'deko') inhalt = '<p class="muted" style="margin-top:0">Jedes aufgestellte Deko-Stück macht die Stube gemütlicher: +3 % Trinkgeld.</p>' + DEKO.map(d => `<div class="karte">${Ico.img('d_' + d.id)}<div class="info"><b>${d.n}</b></div>${knopf('deko', d)}</div>`).join('');
     zeige('schrank', `<div class="panel"><h2><button class="zurueck" data-a="zurueck">←</button>Schrank<span class="grow"></span><span class="pill">${T(save.taler)}</span></h2>
-      <div class="tabs"><button class="${schrankTab === 'hut' ? 'an' : ''}" data-a="schrankTab" data-v="hut">🎩 Mützen</button><button class="${schrankTab === 'farbe' ? 'an' : ''}" data-a="schrankTab" data-v="farbe">🎨 Kappe</button><button class="${schrankTab === 'deko' ? 'an' : ''}" data-a="schrankTab" data-v="deko">🌼 Deko</button></div>
+      <div class="tabs"><button class="${schrankTab === 'hut' ? 'an' : ''}" data-a="schrankTab" data-v="hut"> Mützen</button><button class="${schrankTab === 'farbe' ? 'an' : ''}" data-a="schrankTab" data-v="farbe"> Kappe</button><button class="${schrankTab === 'deko' ? 'an' : ''}" data-a="schrankTab" data-v="deko"> Deko</button></div>
       <div class="liste">${inhalt}</div></div>`, true);
   }
   function kaufKos(v) {
@@ -2332,10 +2333,10 @@ const UI = (() => {
     const hT = hoechsterTag();
     const n = REZ.filter(r => save.rez[r.id + 0]).length + REZ.filter(r => save.rez[r.id + 1]).length;
     const karten = REZ.map(r => {
-      if (r.tag > hT) return `<div class="karte zu"><span style="font-size:36px">❔</span><div class="info"><b>Geheimes Rezept</b><span>Ab Tag ${r.tag}</span></div></div>`;
+      if (r.tag > hT) return `<div class="karte zu"><span style="font-size:36px"></span><div class="info"><b>Geheimes Rezept</b><span>Ab Tag ${r.tag}</span></div></div>`;
       const a = save.rez[r.id + 0], b = save.rez[r.id + 1];
-      return `<div class="karte"><div class="info"><b>${a ? r.n : '???'} ${a ? '✔' : ''}</b><div style="display:flex;gap:2px;margin:3px 0">${Game.rezIcons(r, 0, '')}</div>
-        <b style="font-size:15px;color:var(--sp)">${b ? r.m : '???'} ${b ? '✔' : ''}</b><div style="display:flex;gap:2px;margin-top:3px">${Game.rezIcons(r, 1, '')}</div></div><span>${T(rezPreis(r))}</span></div>`;
+      return `<div class="karte"><div class="info"><b>${a ? r.n : '???'} ${a ? '' : ''}</b><div style="display:flex;gap:2px;margin:3px 0">${Game.rezIcons(r, 0, '')}</div>
+        <b style="font-size:15px;color:var(--sp)">${b ? r.m : '???'} ${b ? '' : ''}</b><div style="display:flex;gap:2px;margin-top:3px">${Game.rezIcons(r, 1, '')}</div></div><span>${T(rezPreis(r))}</span></div>`;
     }).join('');
     zeige('buch', `<div class="panel"><h2><button class="zurueck" data-a="zurueck">←</button>Rezeptbuch<span class="grow"></span><span class="muted" style="font-size:16px">${n} / ${REZ.length * 2}</span></h2>
       <p class="muted" style="margin-top:0">Oben die Sonnenstube, unten die gespiegelte Version. Ein Rezept gilt als entdeckt, wenn du es einem Gast serviert hast.</p>
@@ -2345,7 +2346,7 @@ const UI = (() => {
   function abz(zur) {
     if (zur) zurueckZu = zur;
     zeige('abz', `<div class="panel"><h2><button class="zurueck" data-a="zurueck">←</button>Abzeichen<span class="grow"></span><span class="muted" style="font-size:16px">${ABZ.filter(a => save.abz[a.id]).length} / ${ABZ.length}</span></h2>
-      <div class="raster">${ABZ.map(a => `<div class="karte ${save.abz[a.id] ? '' : 'zu'}" style="flex-direction:column;text-align:center"><span style="font-size:34px">${save.abz[a.id] ? '🏅' : '🔒'}</span><div class="info"><b>${a.n}</b><span>${a.t}</span></div></div>`).join('')}</div>
+      <div class="raster">${ABZ.map(a => `<div class="karte ${save.abz[a.id] ? '' : 'zu'}" style="flex-direction:column;text-align:center"><span style="font-size:34px">${save.abz[a.id] ? '' : ''}</span><div class="info"><b>${a.n}</b><span>${a.t}</span></div></div>`).join('')}</div>
       <div class="stat" style="margin-top:14px"><span>Bediente Gäste</span><b>${save.stat.gaeste}</b><span>Durch den Teich</span><b>${save.stat.teich}</b><span>Geschnitten</span><b>${save.stat.schnitt}</b><span>Taler insgesamt</span><b>${T(save.gesamt)}</b></div></div>`);
   }
   // ---------- Einstellungen ----------
@@ -2383,7 +2384,7 @@ const UI = (() => {
       const set = save.set; save = neuerStand(); save.set = set; speichern(); Gfx.neuerKoch(); titel(); toast('Spielstand gelöscht.', '');
     }, 'Löschen'),
   };
-  function setTon(v) { save.set.ton = v; Snd.setAn(v); speichern(); $('bTon').textContent = v ? '🔊' : '🔇'; }
+  function setTon(v) { save.set.ton = v; Snd.setAn(v); speichern(); $('bTon').textContent = v ? '' : ''; }
   function musik() { const G = Game.G; Snd.musik(true, G ? G.welt : 0, G ? G.info.s : 0); }
 
   // ---------- Kleine Meldungen ----------
@@ -2453,7 +2454,7 @@ const UI = (() => {
   const cv = document.getElementById('c');
   if (!Gfx.init(cv)) {
     const d = document.createElement('div'); d.className = 'hinweisGross';
-    d.innerHTML = '<div>🍄<br><br>Hier kann die 3D-Grafik leider nicht starten (WebGL fehlt oder ist ausgeschaltet).<br><br>Probier es bitte in einem anderen Browser oder auf einem anderen Gerät.</div>';
+    d.innerHTML = '<div><br><br>Hier kann die 3D-Grafik leider nicht starten (WebGL fehlt oder ist ausgeschaltet).<br><br>Probier es bitte in einem anderen Browser oder auf einem anderen Gerät.</div>';
     document.body.appendChild(d); return;
   }
   let lostEl = null;
@@ -2488,8 +2489,8 @@ const UI = (() => {
 
   const $ = id => document.getElementById(id);
   $('bPause').addEventListener('click', () => { Snd.play('klick'); UI.pause(); });
-  $('bTon').addEventListener('click', () => { save.set.ton = !save.set.ton; Snd.setAn(save.set.ton); $('bTon').textContent = save.set.ton ? '🔊' : '🔇'; speichern(); });
-  $('bTon').textContent = save.set.ton ? '🔊' : '🔇';
+  $('bTon').addEventListener('click', () => { save.set.ton = !save.set.ton; Snd.setAn(save.set.ton); $('bTon').textContent = save.set.ton ? '' : ''; speichern(); });
+  $('bTon').textContent = save.set.ton ? '' : '';
   $('bSpiegel').addEventListener('click', () => Game.wechseln());
   $('bHand').addEventListener('click', () => {
     const G = Game.G; if (!G) return;

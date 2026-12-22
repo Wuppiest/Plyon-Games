@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head>
+<script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -167,7 +168,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 .skin img{width:100%;display:block}
 .skin.on{border-color:var(--accent)}
 .skin.off img{filter:grayscale(1) brightness(.6)}
-.skin.off::after{content:"🔒";position:absolute;left:50%;top:32%;transform:translate(-50%,-50%);font-size:22px}
+.skin.off::after{content:"";position:absolute;left:50%;top:32%;transform:translate(-50%,-50%);font-size:22px}
 .helpbox{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
 .helpbox canvas{width:min(100%,360px);aspect-ratio:16/9;border-radius:16px;background:#2d6b4c}
 .helpbox h3{margin:0;font-size:22px}
@@ -210,12 +211,12 @@ kbd{display:inline-block;min-width:28px;padding:3px 7px;border-radius:7px;backgr
 
 <div id="hud" hidden>
   <div id="top">
-    <div class="chip" id="chLives"><span class="ic">💡</span><span id="tLives">20</span></div>
-    <div class="chip"><span class="ic">✨</span><span id="tFunken">0</span></div>
-    <div class="chip"><span class="ic">🌊</span><span id="tWave">0/0</span></div>
+    <div class="chip" id="chLives"><span class="ic"></span><span id="tLives">20</span></div>
+    <div class="chip"><span class="ic"></span><span id="tFunken">0</span></div>
+    <div class="chip"><span class="ic"></span><span id="tWave">0/0</span></div>
     <div class="grow" id="tName"></div>
-    <button class="btn icon" id="bSpeed" data-act="speed" aria-label="Tempo">▶</button>
-    <button class="btn icon" id="bPause" data-act="pause" aria-label="Pause">⏸</button>
+    <button class="btn icon" id="bSpeed" data-act="speed" aria-label="Tempo"></button>
+    <button class="btn icon" id="bPause" data-act="pause" aria-label="Pause"></button>
   </div>
   <div id="hint" hidden></div>
   <div id="toast"></div>
@@ -226,22 +227,22 @@ kbd{display:inline-block;min-width:28px;padding:3px 7px;border-radius:7px;backgr
   <h1 class="logo">Nebel&shy;wächter</h1>
   <p class="tagline">Bunte Nebelgeister ziehen auf. Bau Türme aus Licht und beschütze deinen Leuchtturm!</p>
   <div class="btns col">
-    <button class="btn primary big" id="bContinue" data-act="continue">▶ Weiterspielen</button>
-    <button class="btn primary big" id="bPlay" data-act="play">▶ Spielen</button>
-    <button class="btn" data-act="shop">🛠️ Werkstatt <span id="shopStars"></span></button>
-    <button class="btn" data-act="badges">🏅 Abzeichen</button>
-    <button class="btn" data-act="help">❓ So geht's</button>
+    <button class="btn primary big" id="bContinue" data-act="continue"> Weiterspielen</button>
+    <button class="btn primary big" id="bPlay" data-act="play"> Spielen</button>
+    <button class="btn" data-act="shop"> Werkstatt <span id="shopStars"></span></button>
+    <button class="btn" data-act="badges"> Abzeichen</button>
+    <button class="btn" data-act="help"> So geht's</button>
   </div>
-  <button class="btn icon" id="bSound" data-act="sound" aria-label="Ton an/aus">🔊</button>
+  <button class="btn icon" id="bSound" data-act="sound" aria-label="Ton an/aus"></button>
   <div class="ver">Nebelwächter · Plyon Premium</div>
 </div>
 
 <div class="panel" id="pWorlds" hidden>
   <div class="card wide">
     <div class="phead">
-      <button class="btn icon" data-act="home" aria-label="Zurück">◀</button>
+      <button class="btn icon" data-act="home" aria-label="Zurück"></button>
       <h2 id="wTitle">Welt</h2>
-      <div class="chip">⭐ <span id="wStars">0</span></div>
+      <div class="chip"> <span id="wStars">0</span></div>
     </div>
     <p class="wdesc" id="wDesc"></p>
     <div class="scroll"><div class="lvgrid" id="lvGrid"></div></div>
@@ -259,8 +260,8 @@ kbd{display:inline-block;min-width:28px;padding:3px 7px;border-radius:7px;backgr
     <div class="phead"><h2 id="lvTitle"></h2><button class="btn icon" data-act="closeLevel" aria-label="Schließen">✕</button></div>
     <div class="lvinfo"><img class="map" id="lvMap" alt=""><div id="lvText" style="flex:1;min-width:180px"></div></div>
     <div class="btns">
-      <button class="btn primary big" data-act="startNormal">▶ Los geht's</button>
-      <button class="btn purple big" id="bStorm" data-act="startStorm">🌩️ Sturmmodus</button>
+      <button class="btn primary big" data-act="startNormal"> Los geht's</button>
+      <button class="btn purple big" id="bStorm" data-act="startStorm"> Sturmmodus</button>
     </div>
   </div>
 </div>
@@ -268,22 +269,22 @@ kbd{display:inline-block;min-width:28px;padding:3px 7px;border-radius:7px;backgr
 <div class="panel dim" id="pShop" hidden>
   <div class="card wide">
     <div class="phead">
-      <button class="btn icon" data-act="closeShop" aria-label="Zurück">◀</button>
+      <button class="btn icon" data-act="closeShop" aria-label="Zurück"></button>
       <h2>Werkstatt</h2>
-      <div class="chip">⭐ <span id="shStars">0</span></div>
+      <div class="chip"> <span id="shStars">0</span></div>
     </div>
     <p>Gib deine Sterne für dauerhafte Verbesserungen aus. Du kannst sie jederzeit zurückholen und neu verteilen.</p>
     <div class="scroll"><div class="shopgrid" id="shopGrid"></div></div>
-    <div class="btns"><button class="btn" data-act="shopReset">↩︎ Sterne zurückholen</button></div>
+    <div class="btns"><button class="btn" data-act="shopReset"> Sterne zurückholen</button></div>
   </div>
 </div>
 
 <div class="panel dim" id="pBadges" hidden>
   <div class="card wide">
     <div class="phead">
-      <button class="btn icon" data-act="closeBadges" aria-label="Zurück">◀</button>
+      <button class="btn icon" data-act="closeBadges" aria-label="Zurück"></button>
       <h2>Abzeichen</h2>
-      <div class="chip">🏅 <span id="bgCount">0</span></div>
+      <div class="chip"> <span id="bgCount">0</span></div>
     </div>
     <div class="scroll" style="display:flex;flex-direction:column;gap:12px">
       <div><b>Leuchtturm-Farben</b><p style="font-size:14px">Manche Abzeichen schalten neue Farben frei.</p></div>
@@ -309,14 +310,14 @@ kbd{display:inline-block;min-width:28px;padding:3px 7px;border-radius:7px;backgr
   <div class="card" style="max-width:380px">
     <div class="ttl">Pause</div>
     <div class="btns col">
-      <button class="btn primary big" data-act="resume">▶ Weiter</button>
+      <button class="btn primary big" data-act="resume"> Weiter</button>
       <button class="btn" data-act="restart">↻ Neu starten</button>
-      <button class="btn" data-act="help">❓ Anleitung</button>
+      <button class="btn" data-act="help"> Anleitung</button>
       <div class="toggles">
-        <button class="btn" id="bPSound" data-act="sound">🔊 Ton</button>
-        <button class="btn" id="bPMusic" data-act="music">🎵 Musik</button>
+        <button class="btn" id="bPSound" data-act="sound"> Ton</button>
+        <button class="btn" id="bPMusic" data-act="music"> Musik</button>
       </div>
-      <button class="btn" data-act="quit">🗺️ Zur Karte</button>
+      <button class="btn" data-act="quit"> Zur Karte</button>
     </div>
     <p style="text-align:center;font-size:13px">Dein Spiel wird gespeichert, wenn keine Welle läuft.</p>
   </div>
@@ -1529,38 +1530,38 @@ function save() {
 }
 
 const SHOP = [
-  { k: 'funken', icon: '✨', name: 'Volle Taschen', desc: '+25 Startfunken pro Stufe', cost: [2, 3, 4] },
-  { k: 'lives', icon: '💡', name: 'Starker Leuchtturm', desc: '+3 Lichter pro Stufe', cost: [2, 3, 4] },
-  { k: 'laterne', icon: '🏮', name: 'Helle Laternen', desc: 'Laternen machen +15 % Schaden', cost: [2, 3] },
-  { k: 'windrad', icon: '🌬️', name: 'Sturmflügel', desc: 'Windräder bremsen 8 % stärker', cost: [2, 3] },
-  { k: 'glocke', icon: '🔔', name: 'Laute Glocken', desc: 'Glocken machen +15 % Schaden', cost: [2, 3] },
-  { k: 'funkenT', icon: '🔥', name: 'Heiße Funken', desc: 'Funkenwerfer: +15 % Schaden und Fläche', cost: [3, 4] },
-  { k: 'prisma', icon: '💎', name: 'Klares Prisma', desc: 'Prismen machen +15 % Schaden', cost: [3, 4] },
-  { k: 'baum', icon: '🌳', name: 'Reiche Ernte', desc: 'Sternenbäume geben +20 % Funken', cost: [3, 4] },
-  { k: 'sell', icon: '🤝', name: 'Fairer Handel', desc: 'Verkaufen bringt +10 % mehr', cost: [2, 3] },
-  { k: 'rabatt', icon: '🧱', name: 'Baumeister', desc: 'Alle Türme 8 % billiger', cost: [4, 5] },
-  { k: 'blitz', icon: '⚡', name: 'Großer Lichtblitz', desc: 'Lichtblitz: +40 % Schaden, lädt schneller', cost: [3, 4] },
-  { k: 'eis', icon: '❄️', name: 'Langer Eisatem', desc: 'Eisatem hält 1,5 Sekunden länger', cost: [3, 4] },
-  { k: 'early', icon: '⏩', name: 'Frühstarter', desc: 'Doppelter Bonus, wenn du Wellen früh startest', cost: [3] },
+  { k: 'funken', icon: '', name: 'Volle Taschen', desc: '+25 Startfunken pro Stufe', cost: [2, 3, 4] },
+  { k: 'lives', icon: '', name: 'Starker Leuchtturm', desc: '+3 Lichter pro Stufe', cost: [2, 3, 4] },
+  { k: 'laterne', icon: '', name: 'Helle Laternen', desc: 'Laternen machen +15 % Schaden', cost: [2, 3] },
+  { k: 'windrad', icon: '', name: 'Sturmflügel', desc: 'Windräder bremsen 8 % stärker', cost: [2, 3] },
+  { k: 'glocke', icon: '', name: 'Laute Glocken', desc: 'Glocken machen +15 % Schaden', cost: [2, 3] },
+  { k: 'funkenT', icon: '', name: 'Heiße Funken', desc: 'Funkenwerfer: +15 % Schaden und Fläche', cost: [3, 4] },
+  { k: 'prisma', icon: '', name: 'Klares Prisma', desc: 'Prismen machen +15 % Schaden', cost: [3, 4] },
+  { k: 'baum', icon: '', name: 'Reiche Ernte', desc: 'Sternenbäume geben +20 % Funken', cost: [3, 4] },
+  { k: 'sell', icon: '', name: 'Fairer Handel', desc: 'Verkaufen bringt +10 % mehr', cost: [2, 3] },
+  { k: 'rabatt', icon: '', name: 'Baumeister', desc: 'Alle Türme 8 % billiger', cost: [4, 5] },
+  { k: 'blitz', icon: '', name: 'Großer Lichtblitz', desc: 'Lichtblitz: +40 % Schaden, lädt schneller', cost: [3, 4] },
+  { k: 'eis', icon: '', name: 'Langer Eisatem', desc: 'Eisatem hält 1,5 Sekunden länger', cost: [3, 4] },
+  { k: 'early', icon: '', name: 'Frühstarter', desc: 'Doppelter Bonus, wenn du Wellen früh startest', cost: [3] },
 ];
 const BADGES = [
-  { k: 'first', icon: '🔆', name: 'Erster Funke', desc: 'Gewinne dein erstes Level.' },
-  { k: 'perfect', icon: '💎', name: 'Makellos', desc: 'Gewinne ein Level, ohne ein Licht zu verlieren.' },
-  { k: 'builder', icon: '🏗️', name: 'Turmbauer', desc: 'Baue insgesamt 100 Türme.' },
-  { k: 'master', icon: '🛠️', name: 'Meisterhand', desc: 'Bring einen Turm auf Stufe 4.' },
-  { k: 'pop1', icon: '🌫️', name: 'Nebelfänger', desc: 'Löse 1.000 Nebelgeister auf.' },
-  { k: 'pop2', icon: '🌌', name: 'Nebelprofi', desc: 'Löse 10.000 Nebelgeister auf.' },
-  { k: 'boss', icon: '🗿', name: 'Riesenbezwinger', desc: 'Besiege einen Sturmriesen.' },
-  { k: 'eco', icon: '🦊', name: 'Sparfuchs', desc: 'Gewinne ein Level mit höchstens 5 gebauten Türmen.' },
-  { k: 'early', icon: '⏩', name: 'Mutig', desc: 'Starte in einem Level 5 Wellen früh.' },
-  { k: 'storm', icon: '🌩️', name: 'Sturmerprobt', desc: 'Gewinne ein Level im Sturmmodus.' },
-  { k: 'endless', icon: '♾️', name: 'Ausdauer', desc: 'Erreiche Welle 25 im Endlos-Modus.' },
-  { k: 'w1', icon: '🌼', name: 'Held vom Wiesental', desc: 'Alle Sterne in Welt 1.' },
-  { k: 'w2', icon: '🐸', name: 'Held vom Nebelmoor', desc: 'Alle Sterne in Welt 2.' },
-  { k: 'w3', icon: '🏔️', name: 'Held vom Frostgipfel', desc: 'Alle Sterne in Welt 3.' },
-  { k: 'w4', icon: '🌠', name: 'Held der Sternenküste', desc: 'Alle Sterne in Welt 4.' },
-  { k: 'collector', icon: '⭐', name: 'Sternensammler', desc: 'Sammle 50 Sterne.' },
-  { k: 'all', icon: '👑', name: 'Echter Nebelwächter', desc: 'Sammle alle 96 Sterne.' },
+  { k: 'first', icon: '', name: 'Erster Funke', desc: 'Gewinne dein erstes Level.' },
+  { k: 'perfect', icon: '', name: 'Makellos', desc: 'Gewinne ein Level, ohne ein Licht zu verlieren.' },
+  { k: 'builder', icon: '', name: 'Turmbauer', desc: 'Baue insgesamt 100 Türme.' },
+  { k: 'master', icon: '', name: 'Meisterhand', desc: 'Bring einen Turm auf Stufe 4.' },
+  { k: 'pop1', icon: '', name: 'Nebelfänger', desc: 'Löse 1.000 Nebelgeister auf.' },
+  { k: 'pop2', icon: '', name: 'Nebelprofi', desc: 'Löse 10.000 Nebelgeister auf.' },
+  { k: 'boss', icon: '', name: 'Riesenbezwinger', desc: 'Besiege einen Sturmriesen.' },
+  { k: 'eco', icon: '', name: 'Sparfuchs', desc: 'Gewinne ein Level mit höchstens 5 gebauten Türmen.' },
+  { k: 'early', icon: '', name: 'Mutig', desc: 'Starte in einem Level 5 Wellen früh.' },
+  { k: 'storm', icon: '', name: 'Sturmerprobt', desc: 'Gewinne ein Level im Sturmmodus.' },
+  { k: 'endless', icon: '', name: 'Ausdauer', desc: 'Erreiche Welle 25 im Endlos-Modus.' },
+  { k: 'w1', icon: '', name: 'Held vom Wiesental', desc: 'Alle Sterne in Welt 1.' },
+  { k: 'w2', icon: '', name: 'Held vom Nebelmoor', desc: 'Alle Sterne in Welt 2.' },
+  { k: 'w3', icon: '', name: 'Held vom Frostgipfel', desc: 'Alle Sterne in Welt 3.' },
+  { k: 'w4', icon: '', name: 'Held der Sternenküste', desc: 'Alle Sterne in Welt 4.' },
+  { k: 'collector', icon: '', name: 'Sternensammler', desc: 'Sammle 50 Sterne.' },
+  { k: 'all', icon: '', name: 'Echter Nebelwächter', desc: 'Sammle alle 96 Sterne.' },
 ];
 const MAX_STARS = LEVELS.length * 4;
 function meta() { const m = {}; for (const it of SHOP) m[it.k] = S.shop[it.k] || 0; return m; }
@@ -1665,8 +1666,8 @@ function checkBadges() {
 }
 function starsHTML(n, storm) {
   let s = '';
-  for (let i = 0; i < 3; i++) s += i < n ? '⭐' : '<span class="starOff">⭐</span>';
-  if (storm !== undefined) s += storm ? '🌩️' : '';
+  for (let i = 0; i < 3; i++) s += i < n ? '' : '<span class="starOff"></span>';
+  if (storm !== undefined) s += storm ? '' : '';
   return s;
 }
 
@@ -1676,15 +1677,15 @@ function goHome() {
   $('hud').hidden = true; $('pTitle').hidden = false;
   $('bContinue').hidden = !S.run;
   $('bPlay').className = S.run ? 'btn big' : 'btn primary big';
-  $('bPlay').textContent = S.run ? '🗺️ Level wählen' : '▶ Spielen';
-  $('shopStars').textContent = '⭐ ' + starsFree();
+  $('bPlay').textContent = S.run ? ' Level wählen' : ' Spielen';
+  $('shopStars').textContent = ' ' + starsFree();
   Snd.track = 'menu'; Snd.busy = false;
   soundBtns(); computeLayout();
 }
 function soundBtns() {
-  $('bSound').textContent = S.sound ? '🔊' : '🔇';
-  $('bPSound').textContent = (S.sound ? '🔊' : '🔇') + ' Ton ' + (S.sound ? 'an' : 'aus');
-  $('bPMusic').textContent = '🎵 Musik ' + (S.music ? 'an' : 'aus');
+  $('bSound').textContent = S.sound ? '' : '';
+  $('bPSound').textContent = (S.sound ? '' : '') + ' Ton ' + (S.sound ? 'an' : 'aus');
+  $('bPMusic').textContent = ' Musik ' + (S.music ? 'an' : 'aus');
   $('bPMusic').disabled = !S.sound;
 }
 
@@ -1704,22 +1705,22 @@ function renderWorld() {
   const w = curWorld, wd = WORLDS[w], open = levelUnlocked(w * 6);
   $('wTitle').textContent = `Welt ${w + 1}: ${wd.name}`;
   $('wStars').textContent = starsEarned() + '/' + MAX_STARS;
-  $('wDesc').textContent = open ? wd.desc : `🔒 Gewinne Level ${w}-6, um diese Welt zu öffnen.`;
+  $('wDesc').textContent = open ? wd.desc : ` Gewinne Level ${w}-6, um diese Welt zu öffnen.`;
   let next = -1;
   for (let i = 0; i < 6; i++) { const L = w * 6 + i; if (levelUnlocked(L) && !S.stars[L]) { next = L; break; } }
   let h = '';
   for (let i = 0; i < 6; i++) {
     const L = w * 6 + i, def = LEVELS[L], un = levelUnlocked(L);
     h += `<button class="lv${un ? '' : ' locked'}${L === next ? ' next' : ''}" data-act="level" data-l="${L}">
-      <img src="${thumb(L)}" alt="">${un ? '' : '<span class="lock">🔒</span>'}
+      <img src="${thumb(L)}" alt="">${un ? '' : '<span class="lock"></span>'}
       <div class="ln"><span>${def.label} ${def.name}</span></div>
-      <div class="ln"><span class="st">${starsHTML(S.stars[L] || 0, !!S.storm[L])}</span>${def.boss ? '<span>👑</span>' : ''}</div></button>`;
+      <div class="ln"><span class="st">${starsHTML(S.stars[L] || 0, !!S.storm[L])}</span>${def.boss ? '<span></span>' : ''}</div></button>`;
   }
   $('lvGrid').innerHTML = h;
   $('wDots').innerHTML = WORLDS.map((_, i) => `<span class="dot${i === w ? ' on' : ''}"></span>`).join('');
   const eb = $('bEndless'), eu = (S.stars[w * 6 + 5] || 0) > 0, rec = S.endless['w' + w] || 0;
   eb.disabled = !eu;
-  eb.textContent = eu ? `∞ Endlos${rec ? ' · Rekord ' + rec : ''}` : '∞ Endlos 🔒';
+  eb.textContent = eu ? `∞ Endlos${rec ? ' · Rekord ' + rec : ''}` : '∞ Endlos ';
 }
 function openLevel(L) {
   if (!levelUnlocked(L)) { Snd.play('error'); return; }
@@ -1728,13 +1729,13 @@ function openLevel(L) {
   $('lvTitle').textContent = `Level ${def.label}: ${def.name}`;
   $('lvMap').src = thumb(L);
   const towers = TOWER_ORDER.filter(t => TOWER_UNLOCK[t] <= L);
-  $('lvText').innerHTML = `<p><b>${def.waves} Wellen</b>${def.paths.length > 1 ? ' · 2 Wege' : ''}${def.boss ? ' · 👑 Endgegner!' : ''}</p>
+  $('lvText').innerHTML = `<p><b>${def.waves} Wellen</b>${def.paths.length > 1 ? ' · 2 Wege' : ''}${def.boss ? ' ·  Endgegner!' : ''}</p>
     <p style="font-size:22px;margin:4px 0">${starsHTML(st, !!S.storm[L])}</p>
     <p style="font-size:14px"><b>Nebelgeister:</b></p><div class="foes">${pool.concat(def.boss ? ['boss'] : []).map(t => `<img src="${EICON[t]}" title="${ENEMIES[t].name}" alt="${ENEMIES[t].name}">`).join('')}</div>
     <p style="font-size:14px;margin-top:6px"><b>Türme:</b></p><div class="foes">${towers.map(t => `<img src="${TICON[t]}" alt="${TOWERS[t].name}">`).join('')}</div>`;
   const sb = $('bStorm');
   sb.disabled = st < 3;
-  sb.innerHTML = st < 3 ? '🌩️ Sturm (erst 3 ⭐)' : (S.storm[L] ? '🌩️ Sturmmodus ✓' : '🌩️ Sturmmodus +1 ⭐');
+  sb.innerHTML = st < 3 ? ' Sturm (erst 3 )' : (S.storm[L] ? ' Sturmmodus ✓' : ' Sturmmodus +1 ');
   $('pLevel').hidden = false;
 }
 
@@ -1747,7 +1748,7 @@ function renderShop() {
     const l = S.shop[it.k] || 0, max = it.cost.length, c = it.cost[l];
     return `<div class="item"><div class="ii">${it.icon}</div><div class="tx"><b>${it.name}</b><small>${it.desc}</small>
       <div class="pips">${it.cost.map((_, i) => `<span class="pip${i < l ? ' on' : ''}"></span>`).join('')}</div></div>
-      ${l >= max ? '<span class="btn" style="pointer-events:none">✓</span>' : `<button class="btn primary" data-act="buy" data-k="${it.k}" ${free < c ? 'disabled' : ''}>⭐ ${c}</button>`}</div>`;
+      ${l >= max ? '<span class="btn" style="pointer-events:none">✓</span>' : `<button class="btn primary" data-act="buy" data-k="${it.k}" ${free < c ? 'disabled' : ''}> ${c}</button>`}</div>`;
   }).join('');
 }
 function openBadges() { hideAll(); $('pBadges').hidden = false; renderBadges(); }
@@ -1765,11 +1766,11 @@ function skinIcon(k) { return SKINICON[k] || (SKINICON[k] = iconURL((c, s) => dr
 
 // ---------- Anleitung ----------
 const HELP = [
-  { h: 'Der Nebel kommt!', p: 'Bunte Nebelgeister wandern über den Weg zu deinem Leuchtturm. Jeder Geist, der ankommt, löscht ein Licht 💡. Sind alle Lichter aus, ist das Level verloren.', draw: help1 },
-  { h: 'Türme bauen', p: 'Tippe auf ein freies Feld neben dem Weg und wähle einen Turm. Tippe ihn nochmal an, um ihn zu bauen. Türme kosten Funken ✨ – aufgelöste Geister bringen neue.', draw: help2 },
+  { h: 'Der Nebel kommt!', p: 'Bunte Nebelgeister wandern über den Weg zu deinem Leuchtturm. Jeder Geist, der ankommt, löscht ein Licht . Sind alle Lichter aus, ist das Level verloren.', draw: help1 },
+  { h: 'Türme bauen', p: 'Tippe auf ein freies Feld neben dem Weg und wähle einen Turm. Tippe ihn nochmal an, um ihn zu bauen. Türme kosten Funken  – aufgelöste Geister bringen neue.', draw: help2 },
   { h: 'Verbessern', p: 'Tippe auf einen Turm: Du kannst ihn verbessern (bis Stufe 4), sein Ziel wählen oder ihn verkaufen. Auf Stufe 4 bekommt jeder Turm eine Spezialkraft!', draw: help3 },
-  { h: 'Wellen & Sterne', p: 'Starte jede Welle mit ▶. Startest du früh, gibt es Bonus-Funken. Verlierst du höchstens 2 Lichter, gibt es 3 Sterne ⭐ – die gibst du in der Werkstatt aus.', draw: help4 },
-  { h: 'Fähigkeiten', p: 'Später bekommst du den Lichtblitz ⚡ (tippe auf ⚡ und dann auf die Karte) und den Eisatem ❄️, der alle Geister bremst. Beide laden sich wieder auf.', draw: help5 },
+  { h: 'Wellen & Sterne', p: 'Starte jede Welle mit . Startest du früh, gibt es Bonus-Funken. Verlierst du höchstens 2 Lichter, gibt es 3 Sterne  – die gibst du in der Werkstatt aus.', draw: help4 },
+  { h: 'Fähigkeiten', p: 'Später bekommst du den Lichtblitz  (tippe auf  und dann auf die Karte) und den Eisatem , der alle Geister bremst. Beide laden sich wieder auf.', draw: help5 },
   { h: 'Mit Tastatur & Maus', keys: true },
 ];
 function openHelp() {
@@ -1839,7 +1840,7 @@ function help3(c, w, h, t) {
   drawTower(c, 'glocke', lv, w / 2, h * 0.62, T * 1.9, t, { fire: ph < 0.3 ? 1 : 0 });
   c.fillStyle = '#fff'; c.font = '800 ' + Math.round(T * 0.42) + 'px system-ui,sans-serif'; c.textAlign = 'center';
   c.fillText('Stufe ' + (lv + 1) + (lv === 3 ? ' ★' : ''), w / 2, h * 0.94);
-  if (ph < 0.5) { c.fillStyle = 'rgba(123,224,138,' + (1 - ph * 2) + ')'; c.font = '900 ' + Math.round(T * 0.9) + 'px system-ui,sans-serif'; c.fillText('⬆', w * 0.75, h * 0.45 - ph * T); }
+  if (ph < 0.5) { c.fillStyle = 'rgba(123,224,138,' + (1 - ph * 2) + ')'; c.font = '900 ' + Math.round(T * 0.9) + 'px system-ui,sans-serif'; c.fillText('', w * 0.75, h * 0.45 - ph * T); }
 }
 function help4(c, w, h, t) {
   const T = helpGround(c, w, h, 4), ph = t % 3.2;
@@ -1850,7 +1851,7 @@ function help4(c, w, h, t) {
     else drawStar(c, w / 2 + (i - 1) * T * 1.4, h * 0.42 - (i === 1 ? T * 0.25 : 0), T * 0.55, 'rgba(0,0,0,.18)');
   }
   c.fillStyle = 'rgba(255,214,90,.95)'; rrect(c, w / 2 - T * 1.3, h * 0.72, T * 2.6, T * 0.75, T * 0.2); c.fill();
-  c.fillStyle = '#3a2800'; c.font = '800 ' + Math.round(T * 0.36) + 'px system-ui,sans-serif'; c.textAlign = 'center'; c.fillText('▶ Welle', w / 2, h * 0.72 + T * 0.5);
+  c.fillStyle = '#3a2800'; c.font = '800 ' + Math.round(T * 0.36) + 'px system-ui,sans-serif'; c.textAlign = 'center'; c.fillText(' Welle', w / 2, h * 0.72 + T * 0.5);
 }
 function help5(c, w, h, t) {
   const T = helpGround(c, w, h, 5), py = T * 2.5, ph = t % 4;
@@ -1860,22 +1861,22 @@ function help5(c, w, h, t) {
   if (ph < 0.5) { glow(c, 'rgba(255,240,150,1)', w * 0.45, py, T * 2.2 * (1 - ph), 1.5 * (1 - ph * 2)); }
   if (frozen) { c.fillStyle = 'rgba(180,225,255,.18)'; c.fillRect(0, 0, w, h); }
   c.font = Math.round(T * 0.9) + 'px system-ui,sans-serif'; c.textAlign = 'center';
-  c.fillText(frozen ? '❄️' : '⚡', w * 0.88, T * 1.1);
+  c.fillText(frozen ? '' : '', w * 0.88, T * 1.1);
 }
 
 // ---------- Neue Dinge vorstellen ----------
 function queueIntros(L) {
   const q = [];
   for (const t of TOWER_ORDER) if (TOWER_UNLOCK[t] === L && L > 0 && !S.seen['t_' + t])
-    q.push({ key: 't_' + t, tag: 'Neuer Turm', name: TOWERS[t].name, text: TOWERS[t].info + ' Kosten: ' + TOWERS[t].cost + ' ✨', draw: (c, s, t2) => drawTower(c, t, 1, s / 2, s * 0.68, s * 0.7, t2, { fire: Math.sin(t2 * 3) > 0.8 ? 1 : 0, spin: t2 * 3 }) });
+    q.push({ key: 't_' + t, tag: 'Neuer Turm', name: TOWERS[t].name, text: TOWERS[t].info + ' Kosten: ' + TOWERS[t].cost + ' ', draw: (c, s, t2) => drawTower(c, t, 1, s / 2, s * 0.68, s * 0.7, t2, { fire: Math.sin(t2 * 3) > 0.8 ? 1 : 0, spin: t2 * 3 }) });
   for (const t in ENEMY_INTRO) if (ENEMY_INTRO[t] === L && L > 0 && !S.seen['e_' + t])
     q.push({ key: 'e_' + t, tag: 'Neuer Nebelgeist', name: ENEMIES[t].name, text: ENEMIES[t].info + ' Tipp: ' + ENEMIES[t].tip, draw: (c, s, t2) => drawGhost(c, t, s / 2, s * 0.58, s * 0.28 / ENEMIES[t].r, t2, { dx: Math.sin(t2) > 0 ? 1 : -1 }) });
   if (LEVELS[L].boss && !S.seen['e_boss'])
     q.push({ key: 'e_boss', tag: 'Endgegner', name: ENEMIES.boss.name, text: ENEMIES.boss.info + ' Er kommt in der letzten Welle.', draw: (c, s, t2) => drawGhost(c, 'boss', s / 2, s * 0.6, s * 0.3 / ENEMIES.boss.r, t2, { dx: 1 }) });
   if (L === ABIL_UNLOCK.blitz && !S.seen.a_blitz)
-    q.push({ key: 'a_blitz', tag: 'Neue Fähigkeit', name: 'Lichtblitz ⚡', text: 'Tippe unten auf ⚡ und dann auf die Karte. Alle Geister dort bekommen viel Schaden. Danach muss er sich aufladen.', draw: abilDraw('⚡', 'rgba(255,240,150,1)') });
+    q.push({ key: 'a_blitz', tag: 'Neue Fähigkeit', name: 'Lichtblitz ', text: 'Tippe unten auf  und dann auf die Karte. Alle Geister dort bekommen viel Schaden. Danach muss er sich aufladen.', draw: abilDraw('', 'rgba(255,240,150,1)') });
   if (L === ABIL_UNLOCK.eis && !S.seen.a_eis)
-    q.push({ key: 'a_eis', tag: 'Neue Fähigkeit', name: 'Eisatem ❄️', text: 'Tippe auf ❄️: Alle Geister werden für ein paar Sekunden stark gebremst.', draw: abilDraw('❄️', 'rgba(150,220,255,1)') });
+    q.push({ key: 'a_eis', tag: 'Neue Fähigkeit', name: 'Eisatem ', text: 'Tippe auf : Alle Geister werden für ein paar Sekunden stark gebremst.', draw: abilDraw('', 'rgba(150,220,255,1)') });
   return q;
 }
 function abilDraw(em, col) {
@@ -1902,7 +1903,7 @@ function resumeRun() {
   try { sim = Sim.restore(S.run, meta()); }
   catch (e) { S.run = null; save(); goHome(); return; }
   beginPlay();
-  hint('Weiter geht\'s! Tippe auf ▶, wenn du bereit bist.', 4);
+  hint('Weiter geht\'s! Tippe auf , wenn du bereit bist.', 4);
 }
 function startEndless() {
   const L = curWorld * 6 + 5;
@@ -1914,7 +1915,7 @@ function beginPlay() {
   paused = false; speed = 1; acc = 0; parts = []; beams = []; sel = null; buildPick = null; aiming = false;
   lightHurt = 0; shakeT = 0; flashT = 0; wasCalm = true; tutStep = 0; clearTimeout(endTimer);
   Snd.track = sim.def.w; Snd.busy = false;
-  setText($('tName'), (sim.endless ? '∞ Endlos · ' : sim.storm ? '🌩️ Sturm · ' : '') + sim.def.label + ' ' + sim.def.name);
+  setText($('tName'), (sim.endless ? '∞ Endlos · ' : sim.storm ? ' Sturm · ' : '') + sim.def.label + ' ' + sim.def.name);
   setText($('bSpeed'), '1×');
   cursor = { x: 6, y: 3, show: false };
   setBar('main'); computeLayout(); bgDirty = true; positionHint(); hint(null);
@@ -1924,7 +1925,7 @@ function beginPlay() {
 }
 function startTutorial() {
   if (sim && sim.L === 0 && !sim.storm && !sim.endless && !S.tut && sim.wave === 0 && !sim.towers.length) {
-    tutStep = 1; hint('👆 Tippe auf ein leuchtendes Feld neben dem Weg.');
+    tutStep = 1; hint(' Tippe auf ein leuchtendes Feld neben dem Weg.');
   }
 }
 function bestTile() {
@@ -1952,22 +1953,22 @@ function setBar(m) {
   let h = '';
   if (m === 'main') {
     h = '<div class="row">' +
-      (sim.hasBlitz ? '<button class="abtn" id="aBlitz" data-act="blitz" aria-label="Lichtblitz">⚡<span class="cdn"></span></button>' : '') +
-      (sim.hasEis ? '<button class="abtn" id="aEis" data-act="eis" aria-label="Eisatem">❄️<span class="cdn"></span></button>' : '') +
-      '<div class="pv" id="pv"></div><button class="btn primary" id="bWave" data-act="wave"><span id="bWaveL">▶ Start</span><small id="bWaveS"></small></button></div>';
+      (sim.hasBlitz ? '<button class="abtn" id="aBlitz" data-act="blitz" aria-label="Lichtblitz"><span class="cdn"></span></button>' : '') +
+      (sim.hasEis ? '<button class="abtn" id="aEis" data-act="eis" aria-label="Eisatem"><span class="cdn"></span></button>' : '') +
+      '<div class="pv" id="pv"></div><button class="btn primary" id="bWave" data-act="wave"><span id="bWaveL"> Start</span><small id="bWaveS"></small></button></div>';
   } else if (m === 'build') {
     h = '<div class="row">' + TOWER_ORDER.map(t => {
       const lk = !sim.unlocked.includes(t);
-      return `<button class="tbtn${lk ? ' locked' : ''}" data-act="pick" data-t="${t}" aria-label="${TOWERS[t].name}"><img src="${TICON[t]}" alt=""><span class="cost">${lk ? '🔒 ' + LEVELS[TOWER_UNLOCK[t]].label : sim.costOf(t) + '✨'}</span></button>`;
+      return `<button class="tbtn${lk ? ' locked' : ''}" data-act="pick" data-t="${t}" aria-label="${TOWERS[t].name}"><img src="${TICON[t]}" alt=""><span class="cost">${lk ? ' ' + LEVELS[TOWER_UNLOCK[t]].label : sim.costOf(t) + ''}</span></button>`;
     }).join('') + '<button class="btn icon" data-act="desel" aria-label="Schließen">✕</button></div>';
   } else if (m === 'tower') {
     const tw = sel.tw, hasMode = ['laterne', 'funken', 'prisma'].includes(tw.type);
     h = `<div class="row"><div class="tinfo"><img src="${TICON[tw.type]}" alt=""><div><b>${TOWERS[tw.type].name} · St. ${tw.lv + 1}</b><small id="tStats"></small></div></div>` +
-      (hasMode ? '<button class="btn col" data-act="mode"><span>🎯</span><span class="sub" id="bModeL"></span></button>' : '') +
+      (hasMode ? '<button class="btn col" data-act="mode"><span></span><span class="sub" id="bModeL"></span></button>' : '') +
       '<button class="btn green col" id="bUp" data-act="upgrade"></button><button class="btn red col" id="bSell" data-act="sell"></button>' +
       '<button class="btn icon xclose" data-act="desel" aria-label="Schließen">✕</button></div>';
   } else if (m === 'aim') {
-    h = '<div class="row"><div class="aimtxt">⚡ Tippe auf die Karte, wo der Blitz einschlagen soll!</div><button class="btn" data-act="aimCancel">Abbrechen</button></div>';
+    h = '<div class="row"><div class="aimtxt"> Tippe auf die Karte, wo der Blitz einschlagen soll!</div><button class="btn" data-act="aimCancel">Abbrechen</button></div>';
   }
   $('bot').innerHTML = h;
   refreshBar();
@@ -1978,16 +1979,16 @@ function refreshBar() {
     const can = sim.canStart(), bonus = sim.earlyBonus(), bw = $('bWave');
     bw.disabled = !can;
     let l, s;
-    if (sim.wave >= sim.nWaves) { l = '⏳'; s = 'Letzte Welle!'; }
-    else if (!can) { l = '⏳'; s = 'Welle läuft'; }
-    else { l = sim.wave === 0 ? '▶ Start' : '▶ Welle ' + (sim.wave + 1); s = bonus ? '+' + bonus + '✨ Bonus' : (sim.endless ? 'Endlos' : (sim.wave + 1) + ' von ' + sim.nWaves); }
+    if (sim.wave >= sim.nWaves) { l = ''; s = 'Letzte Welle!'; }
+    else if (!can) { l = ''; s = 'Welle läuft'; }
+    else { l = sim.wave === 0 ? ' Start' : ' Welle ' + (sim.wave + 1); s = bonus ? '+' + bonus + ' Bonus' : (sim.endless ? 'Endlos' : (sim.wave + 1) + ' von ' + sim.nWaves); }
     setText($('bWaveL'), l); setText($('bWaveS'), s);
     bw.classList.toggle('pulse', can && (tutStep === 2 || (sim.wave === 0 && sim.towers.length > 0)));
     const key = sim.wave + '|' + sim.nWaves;
     const pv = $('pv');
     if (pv._k !== key) {
       pv._k = key;
-      pv.innerHTML = sim.wave >= sim.nWaves ? '<span>Halte durch! 💪</span>' :
+      pv.innerHTML = sim.wave >= sim.nWaves ? '<span>Halte durch! </span>' :
         '<span class="lbl">Nächste:</span>' + sim.preview().map(o => `<span class="it"><img src="${EICON[o.t]}" alt="${ENEMIES[o.t].name}">${o.n}</span>`).join('');
     }
     abil($('aBlitz'), sim.cdB, sim.blitzCd());
@@ -2001,9 +2002,9 @@ function refreshBar() {
   } else if (barMode === 'tower') {
     const tw = sel.tw, st = tw.s, c = sim.upCost(tw), up = $('bUp');
     if (tw.lv >= 3) { setHTML(up, '★<span class="sub">Max</span>'); up.disabled = true; }
-    else { setHTML(up, '⬆ ' + c + '<span class="sub">Verbessern</span>'); up.disabled = sim.funken < c; }
+    else { setHTML(up, ' ' + c + '<span class="sub">Verbessern</span>'); up.disabled = sim.funken < c; }
     const v = sim.sellVal(tw);
-    setHTML($('bSell'), (sellArm === tw.id ? 'Sicher?' : '💰 ' + v) + '<span class="sub">' + (sellArm === tw.id ? '💰 ' + v : (tw.fresh ? 'Voll zurück' : 'Verkaufen')) + '</span>');
+    setHTML($('bSell'), (sellArm === tw.id ? 'Sicher?' : ' ' + v) + '<span class="sub">' + (sellArm === tw.id ? ' ' + v : (tw.fresh ? 'Voll zurück' : 'Verkaufen')) + '</span>');
     if ($('bModeL')) setText($('bModeL'), TARGET_MODES[tw.mode]);
     setText($('tStats'), statLine(tw.type, st));
   }
@@ -2019,7 +2020,7 @@ function abil(el, cd, max) {
 }
 function fmt(n) { return (Math.round(n * 10) / 10).toString().replace('.', ','); }
 function statLine(type, s) {
-  if (type === 'baum') return `+${s.inc}✨ pro Welle · +${Math.round(s.buff * 100)} % Schaden daneben`;
+  if (type === 'baum') return `+${s.inc} pro Welle · +${Math.round(s.buff * 100)} % Schaden daneben`;
   if (type === 'windrad') return `Bremst ${Math.round(s.slow * 100)} % · Reichweite ${fmt(s.range)}`;
   return `Schaden ${Math.round(s.dmg)} · Reichweite ${fmt(s.range)}`;
 }
@@ -2033,7 +2034,7 @@ function deselect() {
 function selectTile(x, y) {
   sel = { kind: 'tile', x, y }; buildPick = null;
   setBar('build'); Snd.play('select');
-  hint(tutStep === 1 ? '👆 Tippe auf die <b>Laterne</b> und dann nochmal, um sie zu bauen.' : 'Wähle einen Turm.', tutStep === 1 ? 0 : 2.5);
+  hint(tutStep === 1 ? ' Tippe auf die <b>Laterne</b> und dann nochmal, um sie zu bauen.' : 'Wähle einen Turm.', tutStep === 1 ? 0 : 2.5);
 }
 function selectTower(tw) {
   sel = { kind: 'tower', tw }; buildPick = null; sellArm = 0;
@@ -2045,7 +2046,7 @@ function towerHint(tw) {
   if (tw.lv >= 3) { hint(`★ Höchste Stufe! Spezialkraft: ${T.l4}`, 4); return; }
   const a = tw.s, b = sim.stat(Object.assign({}, tw, { lv: tw.lv + 1 }));
   let txt = `Stufe ${tw.lv + 2}: `;
-  if (tw.type === 'baum') txt += `${a.inc} → ${b.inc} ✨ pro Welle, Stärkung ${Math.round(a.buff * 100)} → ${Math.round(b.buff * 100)} %`;
+  if (tw.type === 'baum') txt += `${a.inc} → ${b.inc}  pro Welle, Stärkung ${Math.round(a.buff * 100)} → ${Math.round(b.buff * 100)} %`;
   else if (tw.type === 'windrad') txt += `Bremsen ${Math.round(a.slow * 100)} → ${Math.round(b.slow * 100)} %, Reichweite ${fmt(a.range)} → ${fmt(b.range)}`;
   else txt += `Schaden ${Math.round(a.dmg)} → ${Math.round(b.dmg)}, Reichweite ${fmt(a.range)} → ${fmt(b.range)}`;
   if (tw.lv === 2) txt += `<br>★ Spezialkraft: ${T.l4}`;
@@ -2053,19 +2054,19 @@ function towerHint(tw) {
 }
 function pickTower(t) {
   if (!sel || sel.kind !== 'tile') return;
-  if (!sim.unlocked.includes(t)) { Snd.play('error'); hint(`🔒 ${TOWERS[t].name} gibt es ab Level ${LEVELS[TOWER_UNLOCK[t]].label}.`, 3); return; }
+  if (!sim.unlocked.includes(t)) { Snd.play('error'); hint(` ${TOWERS[t].name} gibt es ab Level ${LEVELS[TOWER_UNLOCK[t]].label}.`, 3); return; }
   if (buildPick === t) { tryBuild(t, sel.x, sel.y); return; }
   buildPick = t; Snd.play('select'); refreshBar();
-  hint(`<b>${TOWERS[t].name}</b> (${sim.costOf(t)} ✨): ${TOWERS[t].info}<br>Nochmal tippen zum Bauen.`);
+  hint(`<b>${TOWERS[t].name}</b> (${sim.costOf(t)} ): ${TOWERS[t].info}<br>Nochmal tippen zum Bauen.`);
 }
 function tryBuild(t, x, y) {
   const c = sim.costOf(t);
   if (!sim.unlocked.includes(t)) { Snd.play('error'); return; }
-  if (sim.funken < c) { Snd.play('error'); hint(`Nicht genug Funken! Dir fehlen ${Math.ceil(c - sim.funken)} ✨.`, 2.5); return; }
+  if (sim.funken < c) { Snd.play('error'); hint(`Nicht genug Funken! Dir fehlen ${Math.ceil(c - sim.funken)} .`, 2.5); return; }
   const tw = sim.build(t, x, y);
   if (!tw) { Snd.play('error'); return; }
   sel = null; buildPick = null; setBar('main');
-  if (tutStep === 1) { tutStep = 2; hint('Super! 🎉 Tippe jetzt unten rechts auf <b>▶ Start</b>.'); }
+  if (tutStep === 1) { tutStep = 2; hint('Super!  Tippe jetzt unten rechts auf <b> Start</b>.'); }
   else hint(null);
   if (sim.calm) saveRun();
 }
@@ -2092,13 +2093,13 @@ function onTap(px, py) {
 function waveBtn() {
   if (!sim.canStart()) return;
   sim.startWave();
-  if (tutStep === 2) { tutStep = 3; S.tut = 1; save(); hint('Gut gemacht! Baue mit neuen Funken ✨ weitere Türme. 💪', 5); }
+  if (tutStep === 2) { tutStep = 3; S.tut = 1; save(); hint('Gut gemacht! Baue mit neuen Funken  weitere Türme. ', 5); }
 }
 function doUpgrade() {
   if (!sel || sel.kind !== 'tower') return;
   const tw = sel.tw;
   if (tw.lv >= 3) return;
-  if (!sim.upgrade(tw)) { Snd.play('error'); hint(`Nicht genug Funken! Dir fehlen ${Math.ceil(sim.upCost(tw) - sim.funken)} ✨.`, 2.5); return; }
+  if (!sim.upgrade(tw)) { Snd.play('error'); hint(`Nicht genug Funken! Dir fehlen ${Math.ceil(sim.upCost(tw) - sim.funken)} .`, 2.5); return; }
   setBar('tower'); towerHint(tw);
   if (sim.calm) saveRun();
 }
@@ -2112,12 +2113,12 @@ function doSell() {
 function doBlitz() {
   if (!sim.hasBlitz) return;
   if (aiming) { aiming = false; setBar('main'); hint(null); return; }
-  if (sim.cdB > 0) { Snd.play('error'); hint(`⚡ lädt noch ${Math.ceil(sim.cdB)} Sekunden.`, 1.8); return; }
+  if (sim.cdB > 0) { Snd.play('error'); hint(` lädt noch ${Math.ceil(sim.cdB)} Sekunden.`, 1.8); return; }
   sel = null; buildPick = null; aiming = true; aimPos = null; setBar('aim'); hint(null);
 }
 function doEis() {
   if (!sim.hasEis) return;
-  if (!sim.eis()) { Snd.play('error'); hint(`❄️ lädt noch ${Math.ceil(sim.cdE)} Sekunden.`, 1.8); }
+  if (!sim.eis()) { Snd.play('error'); hint(` lädt noch ${Math.ceil(sim.cdE)} Sekunden.`, 1.8); }
 }
 function cycleSpeed() { speed = speed === 1 ? 2 : speed === 2 ? 3 : 1; setText($('bSpeed'), speed + '×'); }
 
@@ -2141,10 +2142,10 @@ function showEnd(win) {
     const key = 'w' + def.w, prev = S.endless[key] || 0, best = Math.max(prev, s.wave);
     S.endless[key] = best;
     checkBadges();
-    title = '♾️ Welle ' + s.wave + ' erreicht!';
-    body = `<div class="reason">${s.wave > prev ? '🏆 <b>Neuer Rekord!</b>' : 'Dein Rekord: Welle ' + best}</div>
+    title = ' Welle ' + s.wave + ' erreicht!';
+    body = `<div class="reason">${s.wave > prev ? ' <b>Neuer Rekord!</b>' : 'Dein Rekord: Welle ' + best}</div>
       <div class="stats"><span>Geister aufgelöst</span><span>${s.st.pop}</span><span>Türme gebaut</span><span>${s.st.built}</span></div>`;
-    btns = '<button class="btn" data-act="endMap">🗺️ Karte</button><button class="btn primary big" data-act="endRetry">↻ Nochmal</button>';
+    btns = '<button class="btn" data-act="endMap"> Karte</button><button class="btn primary big" data-act="endRetry">↻ Nochmal</button>';
     Snd.play(s.wave > prev ? 'win' : 'lose');
   } else if (win) {
     const lost = s.maxLives - s.lives, st = lost <= 2 ? 3 : lost <= 8 ? 2 : 1;
@@ -2157,19 +2158,19 @@ function showEnd(win) {
     if (s.st.early >= 5) award('early');
     checkBadges();
     const gained = starsEarned() - before;
-    title = s.storm ? '🌩️ Sturm besiegt!' : ['', 'Geschafft!', 'Super gemacht!', 'Perfekt! 🎉'][st];
-    for (let i = 0; i < 3; i++) stars += `<span style="animation-delay:${0.25 + i * 0.3}s"${i < st ? '' : ' class="starOff"'}>⭐</span>`;
-    if (s.storm) stars += '<span style="animation-delay:1.2s">🌩️</span>';
-    body = `<div class="stats"><span>Lichter übrig</span><span>💡 ${s.lives} / ${s.maxLives}</span><span>Geister aufgelöst</span><span>${s.st.pop}</span></div>`;
-    if (gained > 0) body += `<div class="reason">+${gained} ⭐ für die Werkstatt!</div>`;
+    title = s.storm ? ' Sturm besiegt!' : ['', 'Geschafft!', 'Super gemacht!', 'Perfekt! '][st];
+    for (let i = 0; i < 3; i++) stars += `<span style="animation-delay:${0.25 + i * 0.3}s"${i < st ? '' : ' class="starOff"'}></span>`;
+    if (s.storm) stars += '<span style="animation-delay:1.2s"></span>';
+    body = `<div class="stats"><span>Lichter übrig</span><span> ${s.lives} / ${s.maxLives}</span><span>Geister aufgelöst</span><span>${s.st.pop}</span></div>`;
+    if (gained > 0) body += `<div class="reason">+${gained}  für die Werkstatt!</div>`;
     if (st < 3 && !s.storm) body += `<p style="text-align:center;font-size:14px">Für 3 Sterne darfst du höchstens 2 Lichter verlieren.</p>`;
     if (wasNew && L + 1 < LEVELS.length) {
       const nx = L + 1, nt = TOWER_ORDER.filter(t => TOWER_UNLOCK[t] === nx);
-      body += `<div class="reason">🔓 Level ${LEVELS[nx].label} ist frei!${nt.length ? ' Neuer Turm: <b>' + TOWERS[nt[0]].name + '</b>' : ''}${LEVELS[nx].w !== def.w ? '<br>🌍 Neue Welt: <b>' + WORLDS[LEVELS[nx].w].name + '</b>' : ''}</div>`;
+      body += `<div class="reason"> Level ${LEVELS[nx].label} ist frei!${nt.length ? ' Neuer Turm: <b>' + TOWERS[nt[0]].name + '</b>' : ''}${LEVELS[nx].w !== def.w ? '<br> Neue Welt: <b>' + WORLDS[LEVELS[nx].w].name + '</b>' : ''}</div>`;
     }
-    if (L === LEVELS.length - 1 && wasNew) body += '<div class="reason">👑 Du hast den letzten Sturm besiegt! Hol dir jetzt alle Sterne und Sturmsterne.</div>';
-    btns = '<button class="btn" data-act="endMap">🗺️</button><button class="btn" data-act="endRetry">↻ Nochmal</button>' +
-      (L + 1 < LEVELS.length ? '<button class="btn primary big" data-act="endNext">Weiter ▶</button>' : '');
+    if (L === LEVELS.length - 1 && wasNew) body += '<div class="reason"> Du hast den letzten Sturm besiegt! Hol dir jetzt alle Sterne und Sturmsterne.</div>';
+    btns = '<button class="btn" data-act="endMap"></button><button class="btn" data-act="endRetry">↻ Nochmal</button>' +
+      (L + 1 < LEVELS.length ? '<button class="btn primary big" data-act="endNext">Weiter </button>' : '');
     Snd.play('win');
     for (let i = 0; i < st; i++) setTimeout(() => Snd.play('star'), 300 + i * 300);
   } else {
@@ -2178,10 +2179,10 @@ function showEnd(win) {
     for (const t in s.leaks) if (!worst || s.leaks[t] > s.leaks[worst]) worst = t;
     if (worst) {
       const E = ENEMIES[worst];
-      body = `<div class="reason foe"><img src="${EICON[worst]}" alt=""><div>Die meisten Lichter hast du an <b>${E.name}</b> verloren.<br><span style="font-size:14px">💡 Tipp: ${E.tip}</span></div></div>`;
+      body = `<div class="reason foe"><img src="${EICON[worst]}" alt=""><div>Die meisten Lichter hast du an <b>${E.name}</b> verloren.<br><span style="font-size:14px"> Tipp: ${E.tip}</span></div></div>`;
     }
     body += `<p style="text-align:center">Du hast Welle ${s.wave} von ${s.nWaves} erreicht.</p>`;
-    btns = '<button class="btn" data-act="endMap">🗺️ Karte</button><button class="btn primary big" data-act="endRetry">↻ Nochmal versuchen</button>';
+    btns = '<button class="btn" data-act="endMap"> Karte</button><button class="btn primary big" data-act="endRetry">↻ Nochmal versuchen</button>';
     Snd.play('lose');
   }
   save();
@@ -2229,12 +2230,12 @@ function handleEvents() {
       case 'bossPop': shake(1.2, 0.6); flashT = 0.25; S.stats.bosses++; toast('Sturmriese besiegt!'); Snd.play('boom'); break;
       case 'leak':
         shake(0.6, 0.3); lightHurt = 0.6; Snd.play('leak');
-        ftext(sim.light.x, sim.light.y - 0.8, '-' + ev.n + ' 💡', '#ff8a80', 0.36);
+        ftext(sim.light.x, sim.light.y - 0.8, '-' + ev.n + ' ', '#ff8a80', 0.36);
         { const ch = $('chLives'); ch.classList.remove('hurt'); void ch.offsetWidth; ch.classList.add('hurt'); }
         break;
       case 'build': burst(ev.x, ev.y + 0.2, 'rgba(230,220,200,1)', 10, 1.4, 0.07, 0.5); ring(ev.x, ev.y, 'rgba(255,255,255,.8)', 0.6, 0.3); S.stats.built++; Snd.play('build'); break;
       case 'up': sparkle(ev.x, ev.y, 10); ring(ev.x, ev.y, 'rgba(255,214,90,.9)', 0.8, 0.45); if (ev.lv === 3) S.stats.maxed++; Snd.play('up'); break;
-      case 'sell': burst(ev.x, ev.y, '#ffe066', 12, 1.8, 0.07, 0.6); ftext(ev.x, ev.y - 0.4, '+' + ev.n + ' ✨', '#ffe066', 0.3); Snd.play('sell'); break;
+      case 'sell': burst(ev.x, ev.y, '#ffe066', 12, 1.8, 0.07, 0.6); ftext(ev.x, ev.y - 0.4, '+' + ev.n + ' ', '#ffe066', 0.3); Snd.play('sell'); break;
       case 'shot': Snd.play('shot'); break;
       case 'hit': burst(ev.x, ev.y, '#fff3a0', 3, 1.2, 0.05, 0.25); break;
       case 'gust': ring(ev.x, ev.y, 'rgba(170,235,255,.75)', ev.r, 0.45); Snd.play('gust'); break;
@@ -2243,11 +2244,11 @@ function handleEvents() {
       case 'boom': burst(ev.x, ev.y, '#ff9a4a', 14, 2, 0.09, 0.5); ring(ev.x, ev.y, 'rgba(255,170,80,.9)', ev.r, 0.35); shake(0.15, 0.1); Snd.play('boom'); break;
       case 'beam': beams.push({ x1: ev.x1, y1: ev.y1, x2: ev.x2, y2: ev.y2, life: 0.22, max: 0.22 }); Snd.play('beam'); break;
       case 'wave': toast(sim.endless ? 'Welle ' + ev.n : 'Welle ' + ev.n + (ev.n === sim.nWaves ? ' – die letzte!' : '')); Snd.play('wave'); break;
-      case 'bonus': toast('+' + ev.n + ' ✨ Bonus!'); Snd.play('coin'); break;
-      case 'inc': ftext(ev.x, ev.y - 0.5, '+' + ev.n + ' ✨', '#b8ff9a', 0.28); sparkle(ev.x, ev.y - 0.4, 4); Snd.play('coin'); break;
+      case 'bonus': toast('+' + ev.n + '  Bonus!'); Snd.play('coin'); break;
+      case 'inc': ftext(ev.x, ev.y - 0.5, '+' + ev.n + ' ', '#b8ff9a', 0.28); sparkle(ev.x, ev.y - 0.4, 4); Snd.play('coin'); break;
       case 'heal': parts.push({ k: 2, x: ev.x, y: ev.y - 0.4, txt: '+', col: '#6dff9b', life: 0.6, max: 0.6, size: 0.35, vy: -0.8 }); Snd.play('heal'); break;
       case 'summon': burst(ev.x, ev.y, '#c9bbf5', 10, 1.5, 0.1, 0.5); break;
-      case 'bossIn': toast('⚠️ Der Sturmriese kommt!'); shake(0.8, 0.5); Snd.play('boss'); break;
+      case 'bossIn': toast(' Der Sturmriese kommt!'); shake(0.8, 0.5); Snd.play('boss'); break;
       case 'blitz': burst(ev.x, ev.y, '#fff6b0', 30, 3, 0.1, 0.6); ring(ev.x, ev.y, 'rgba(255,245,170,1)', 1.5, 0.45); flashT = 0.18; shake(1, 0.35); Snd.play('blitz'); break;
       case 'eis': for (let i = 0; i < 40; i++) parts.push({ k: 3, x: Math.random() * COLS, y: Math.random() * ROWS, vx: 0, vy: 0.3, life: 1.5, max: 1.5, size: 0.07, col: '#e6f7ff' }); Snd.play('eis'); break;
       case 'win': endLevel(true); break;

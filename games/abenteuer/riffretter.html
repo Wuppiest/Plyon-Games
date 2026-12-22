@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
+<script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Riffretter</title>
@@ -204,10 +205,10 @@ body.desk #lookhint,body.desk #movehint{display:none}
 <div id="flash"></div>
 <div id="hud" class="hidden">
   <div class="bar">
-    <button class="hbtn" id="hPause" aria-label="Pause">⏸</button>
-    <div class="akku" id="hAkku"><div class="lab"><span>🔋 Akku</span><span id="hAkkuT">120 s</span></div><div class="tr"><div class="fi" id="hAkkuF"></div></div></div>
-    <div class="hg" id="hPearl" style="margin-top:6px">🦪 0/0</div>
-    <button class="hbtn" id="hSound" aria-label="Ton">🔊</button>
+    <button class="hbtn" id="hPause" aria-label="Pause"></button>
+    <div class="akku" id="hAkku"><div class="lab"><span> Akku</span><span id="hAkkuT">120 s</span></div><div class="tr"><div class="fi" id="hAkkuF"></div></div></div>
+    <div class="hg" id="hPearl" style="margin-top:6px"> 0/0</div>
+    <button class="hbtn" id="hSound" aria-label="Ton"></button>
   </div>
   <div id="hgoals"></div>
   <div id="toast"></div>
@@ -216,43 +217,43 @@ body.desk #lookhint,body.desk #movehint{display:none}
 <div id="acts" class="hidden">
   <div id="updown"><button class="act small" id="aUp" aria-label="Hoch">▲</button><button class="act small" id="aDown" aria-label="Runter">▼</button></div>
   <div style="display:flex;flex-direction:column;gap:22px">
-    <button class="act" id="aSonar" aria-label="Sonar">📡<div class="cd"></div><small>Sonar</small></button>
-    <button class="act" id="aTurbo" aria-label="Turbo">⚡<div class="cd"></div><small>Turbo</small></button>
+    <button class="act" id="aSonar" aria-label="Sonar"><div class="cd"></div><small>Sonar</small></button>
+    <button class="act" id="aTurbo" aria-label="Turbo"><div class="cd"></div><small>Turbo</small></button>
   </div>
 </div>
 
 <!-- Startbildschirm -->
 <section class="screen" id="menu">
   <div class="top">
-    <span class="pill">🦪 <span class="perl" id="mPearls">0</span></span>
-    <span class="pill">⭐ <span id="mStars">0</span>/90</span>
-    <button class="iconbtn" id="mSound" aria-label="Ton an/aus">🔊</button>
+    <span class="pill"> <span class="perl" id="mPearls">0</span></span>
+    <span class="pill"> <span id="mStars">0</span>/90</span>
+    <button class="iconbtn" id="mSound" aria-label="Ton an/aus"></button>
   </div>
   <div class="title"><h1>Riffretter</h1><p>Rette das Riff – mit deinem kleinen U-Boot!</p></div>
   <div class="btns">
-    <button class="big gold" id="mPlay">▶ Spielen</button>
+    <button class="big gold" id="mPlay"> Spielen</button>
     <div class="grid2">
-      <button class="big" id="mMap">🗺️ Level</button>
-      <button class="big" id="mShop">🔧 Werft</button>
-      <button class="big" id="mBadges">🏅 Abzeichen</button>
-      <button class="big" id="mHelp">❓ So geht's</button>
+      <button class="big" id="mMap"> Level</button>
+      <button class="big" id="mShop"> Werft</button>
+      <button class="big" id="mBadges"> Abzeichen</button>
+      <button class="big" id="mHelp"> So geht's</button>
     </div>
-    <button class="big soft" id="mSet">⚙️ Einstellungen</button>
+    <button class="big soft" id="mSet"> Einstellungen</button>
   </div>
 </section>
 
 <section class="screen dim hidden" id="map">
   <div class="panel wide">
-    <div class="phead"><button class="back" data-back>←</button><h2>Level</h2><span class="pill">⭐ <span id="mapStars">0</span>/90</span></div>
+    <div class="phead"><button class="back" data-back>←</button><h2>Level</h2><span class="pill"> <span id="mapStars">0</span>/90</span></div>
     <div class="pbody"><div class="zones" id="zones"></div><div class="zinfo" id="zinfo"></div><div class="lgrid" id="lgrid"></div></div>
   </div>
 </section>
 
 <section class="screen dim hidden" id="shop">
   <div class="panel wide">
-    <div class="phead"><button class="back" data-back>←</button><h2>Werft</h2><span class="pill">🦪 <span class="perl" id="shopPearls">0</span></span></div>
+    <div class="phead"><button class="back" data-back>←</button><h2>Werft</h2><span class="pill"> <span class="perl" id="shopPearls">0</span></span></div>
     <div class="pbody">
-      <div class="tabs"><button id="tUpg" class="on">🔧 Upgrades</button><button id="tSkin">🎨 U-Boote</button></div>
+      <div class="tabs"><button id="tUpg" class="on"> Upgrades</button><button id="tSkin"> U-Boote</button></div>
       <div id="upgList"></div><div id="skinList" class="sgrid hidden"></div>
     </div>
   </div>
@@ -269,7 +270,7 @@ body.desk #lookhint,body.desk #movehint{display:none}
   <div class="panel">
     <div class="phead"><button class="back" data-back>←</button><h2>So geht's</h2></div>
     <div class="pbody"><div class="help" id="helpPage"></div><div class="dots" id="helpDots"></div>
-      <div class="row"><button class="big soft" id="helpPrev">◀ Zurück</button><button class="big" id="helpNext">Weiter ▶</button></div></div>
+      <div class="row"><button class="big soft" id="helpPrev"> Zurück</button><button class="big" id="helpNext">Weiter </button></div></div>
   </div>
 </section>
 
@@ -277,12 +278,12 @@ body.desk #lookhint,body.desk #movehint{display:none}
   <div class="panel">
     <div class="phead"><button class="back" data-back>←</button><h2>Einstellungen</h2></div>
     <div class="pbody">
-      <div class="set"><span>🔊 Ton</span><div class="seg" id="sTon"><button data-v="1">An</button><button data-v="0">Aus</button></div></div>
-      <div class="set"><span>🎵 Musik</span><div class="seg" id="sMus"><button data-v="1">An</button><button data-v="0">Aus</button></div></div>
-      <div class="set"><span>🖼️ Grafik</span><div class="seg" id="sGfx"><button data-v="niedrig">Niedrig</button><button data-v="mittel">Mittel</button><button data-v="hoch">Hoch</button></div></div>
-      <div class="set"><span>🎥 Kamera-Tempo</span><input type="range" id="sSens" min="0.4" max="2" step="0.1"></div>
-      <div class="set"><span>↕️ Kamera umkehren</span><div class="seg" id="sInv"><button data-v="0">Nein</button><button data-v="1">Ja</button></div></div>
-      <div class="set" style="border:0"><span>🗑️ Spielstand</span><button class="big soft" style="width:auto" id="sReset">Löschen</button></div>
+      <div class="set"><span> Ton</span><div class="seg" id="sTon"><button data-v="1">An</button><button data-v="0">Aus</button></div></div>
+      <div class="set"><span> Musik</span><div class="seg" id="sMus"><button data-v="1">An</button><button data-v="0">Aus</button></div></div>
+      <div class="set"><span> Grafik</span><div class="seg" id="sGfx"><button data-v="niedrig">Niedrig</button><button data-v="mittel">Mittel</button><button data-v="hoch">Hoch</button></div></div>
+      <div class="set"><span> Kamera-Tempo</span><input type="range" id="sSens" min="0.4" max="2" step="0.1"></div>
+      <div class="set"><span> Kamera umkehren</span><div class="seg" id="sInv"><button data-v="0">Nein</button><button data-v="1">Ja</button></div></div>
+      <div class="set" style="border:0"><span> Spielstand</span><button class="big soft" style="width:auto" id="sReset">Löschen</button></div>
       <p style="color:var(--muted);font-size:14px">Wenn das Spiel ruckelt, senkt es die Grafik automatisch.</p>
     </div>
   </div>
@@ -295,7 +296,7 @@ body.desk #lookhint,body.desk #movehint{display:none}
     <div class="goals" id="bGoals"></div>
     <div class="hint" id="bHint"></div>
     <div class="sub" id="bStars"></div>
-    <div class="btns"><button class="big gold" id="bGo">🚀 Los geht's!</button><button class="big soft" id="bBack">Zurück</button></div>
+    <div class="btns"><button class="big gold" id="bGo"> Los geht's!</button><button class="big soft" id="bBack">Zurück</button></div>
   </div>
 </section>
 
@@ -304,10 +305,10 @@ body.desk #lookhint,body.desk #movehint{display:none}
     <h2>Pause</h2>
     <div class="sub" id="pInfo"></div>
     <div class="btns">
-      <button class="big gold" id="pGo">▶ Weiter</button>
+      <button class="big gold" id="pGo"> Weiter</button>
       <button class="big" id="pRestart">↻ Neu starten</button>
-      <button class="big" id="pHelp">❓ Anleitung</button>
-      <div class="row"><button class="big soft" id="pSound">🔊 Ton</button><button class="big soft" id="pMap">🗺️ Level</button></div>
+      <button class="big" id="pHelp"> Anleitung</button>
+      <div class="row"><button class="big soft" id="pSound"> Ton</button><button class="big soft" id="pMap"> Level</button></div>
     </div>
   </div>
 </section>
@@ -315,26 +316,26 @@ body.desk #lookhint,body.desk #movehint{display:none}
 <section class="screen dim hidden" id="result">
   <div class="card">
     <h2 id="rTitle">Geschafft!</h2>
-    <div class="stars3" id="rStars"><span>⭐</span><span>⭐</span><span>⭐</span></div>
+    <div class="stars3" id="rStars"><span></span><span></span><span></span></div>
     <div class="slist" id="rList"></div>
-    <div class="goal" id="rPearls" style="display:inline-block">🦪 +0</div>
+    <div class="goal" id="rPearls" style="display:inline-block"> +0</div>
     <div class="btns">
-      <button class="big gold" id="rNext">Weiter ▶</button>
-      <div class="row"><button class="big soft" id="rAgain">↻ Nochmal</button><button class="big soft" id="rShop">🔧 Werft</button></div>
-      <button class="big soft" id="rMap">🗺️ Level</button>
+      <button class="big gold" id="rNext">Weiter </button>
+      <div class="row"><button class="big soft" id="rAgain">↻ Nochmal</button><button class="big soft" id="rShop"> Werft</button></div>
+      <button class="big soft" id="rMap"> Level</button>
     </div>
   </div>
 </section>
 
 <section class="screen dim hidden" id="fail">
   <div class="card">
-    <h2>Akku leer! 🔋</h2>
+    <h2>Akku leer! </h2>
     <div class="sub" id="fWhy"></div>
     <div class="hint" id="fTip"></div>
-    <div class="goal" id="fPearls" style="display:inline-block">🦪 +0</div>
+    <div class="goal" id="fPearls" style="display:inline-block"> +0</div>
     <div class="btns">
       <button class="big gold" id="fAgain">↻ Nochmal versuchen</button>
-      <div class="row"><button class="big soft" id="fShop">🔧 Werft</button><button class="big soft" id="fMap">🗺️ Level</button></div>
+      <div class="row"><button class="big soft" id="fShop"> Werft</button><button class="big soft" id="fMap"> Level</button></div>
     </div>
   </div>
 </section>
@@ -347,11 +348,11 @@ body.desk #lookhint,body.desk #movehint{display:none}
   </div>
 </section>
 
-<div id="bannerBadge"><span class="ic" id="bbIc">🏅</span><div><b>Neues Abzeichen!</b><div id="bbTx"></div></div></div>
+<div id="bannerBadge"><span class="ic" id="bbIc"></span><div><b>Neues Abzeichen!</b><div id="bbTx"></div></div></div>
 
-<div id="glmsg" class="hidden"><div class="card"><h2>Kurze Pause 🛠️</h2><div class="sub">Die Grafik wurde unterbrochen. Das passiert manchmal, wenn das Gerät viel zu tun hat.</div>
+<div id="glmsg" class="hidden"><div class="card"><h2>Kurze Pause </h2><div class="sub">Die Grafik wurde unterbrochen. Das passiert manchmal, wenn das Gerät viel zu tun hat.</div>
   <div class="btns"><button class="big gold" id="glRetry">Grafik neu laden</button></div></div></div>
-<div id="nogl" class="hidden"><div class="card"><h2>Oh nein! 🐠</h2><div class="sub">Dein Gerät oder Browser kann leider kein 3D (WebGL) anzeigen. Probier es in einem aktuellen Browser oder auf einem anderen Gerät.</div></div></div>
+<div id="nogl" class="hidden"><div class="card"><h2>Oh nein! </h2><div class="sub">Dein Gerät oder Browser kann leider kein 3D (WebGL) anzeigen. Probier es in einem aktuellen Browser oder auf einem anderen Gerät.</div></div></div>
 
 <script>
 /**
@@ -369,23 +370,23 @@ const SURF = 26;          // Höhe der Wasseroberfläche
 const TAU = Math.PI * 2;
 
 const ZONES = [
-  { id: 'sonnenriff', name: 'Sonnenriff', icon: '☀️', need: 0, text: 'Warmes, helles Wasser voller bunter Korallen.',
+  { id: 'sonnenriff', name: 'Sonnenriff', icon: '', need: 0, text: 'Warmes, helles Wasser voller bunter Korallen.',
     water: 0x2fa6cc, deep: 0x15628a, fogNear: 16, fogFar: 92, light: 0.85, amb: 0.6, caus: 0.32,
     sand: [0xdcc38a, 0xc4a56e], rock: [0xc7a575, 0xa4865b], rockCol: 0xb89a6c,
     coral: [0xff7a6b, 0xffb347, 0xff5fa2, 0xb57dff, 0xffe066, 0x5fe0c0], kelp: 18, rocks: 20, floorAmp: 5, ridge: 0 },
-  { id: 'tangwald', name: 'Tangwald', icon: '🌿', need: 6, text: 'Hohe Tangpflanzen und starke Strömungen.',
+  { id: 'tangwald', name: 'Tangwald', icon: '', need: 6, text: 'Hohe Tangpflanzen und starke Strömungen.',
     water: 0x2a9a86, deep: 0x15584f, fogNear: 12, fogFar: 74, light: 0.85, amb: 0.62, caus: 0.28,
     sand: [0xcfd39a, 0xa8b577], rock: [0x8a9a6a, 0x6c7b52], rockCol: 0x7d8a5e,
     coral: [0xffd166, 0xf4a261, 0xe9c46a, 0x90e0ef, 0xff8fab], kelp: 150, rocks: 14, floorAmp: 6, ridge: 0 },
-  { id: 'muschelschlucht', name: 'Muschelschlucht', icon: '🐚', need: 18, text: 'Tiefe Schluchten mit versteckten Schätzen.',
+  { id: 'muschelschlucht', name: 'Muschelschlucht', icon: '', need: 18, text: 'Tiefe Schluchten mit versteckten Schätzen.',
     water: 0x2f6fae, deep: 0x163a66, fogNear: 12, fogFar: 78, light: 0.9, amb: 0.7, caus: 0.35,
     sand: [0xe8c9b0, 0xc9a48c], rock: [0x9c7f8f, 0x7a6272], rockCol: 0x8c7080,
     coral: [0xff9ecd, 0xffc8dd, 0xcdb4db, 0xa2d2ff, 0xffafcc], kelp: 25, rocks: 24, floorAmp: 6, ridge: 11 },
-  { id: 'eisgrotte', name: 'Eisgrotte', icon: '❄️', need: 32, text: 'Kaltes, klares Wasser unter einer Eisdecke.',
+  { id: 'eisgrotte', name: 'Eisgrotte', icon: '', need: 32, text: 'Kaltes, klares Wasser unter einer Eisdecke.',
     water: 0x5aaed6, deep: 0x2b6c94, fogNear: 14, fogFar: 82, light: 0.7, amb: 0.55, caus: 0.2,
     sand: [0xb7d4e8, 0x92b6d0], rock: [0x9fc4dc, 0x7aa5c4], rockCol: 0xa9cde6,
     coral: [0x9ad1ff, 0xc5f0ff, 0xb8b8ff, 0x7ef0e0], kelp: 0, rocks: 12, floorAmp: 6, ridge: 0, ice: true },
-  { id: 'leuchttiefe', name: 'Leuchttiefe', icon: '🌌', need: 48, text: 'Stockdunkel – nur Leuchtkorallen und dein Licht.',
+  { id: 'leuchttiefe', name: 'Leuchttiefe', icon: '', need: 48, text: 'Stockdunkel – nur Leuchtkorallen und dein Licht.',
     water: 0x081a33, deep: 0x040c1c, fogNear: 3, fogFar: 30, light: 0.35, amb: 0.45, caus: 0,
     sand: [0x2a2f55, 0x1d2244], rock: [0x3a3567, 0x2a2550], rockCol: 0x3a3a70,
     coral: [0x37f7ff, 0xff4fd8, 0x9dff5c, 0xffe34f, 0x8d7bff], kelp: 30, rocks: 18, floorAmp: 7, ridge: 4, dark: true }
@@ -396,9 +397,9 @@ const ZONES = [
 const LEVELS = [
   // Sonnenriff
   { z: 0, name: 'Erster Tauchgang', t: 5, n: 12, R: 46, hint: 'Sammle 5 Müllteile ein. Links ziehen = tauchen, rechts wischen = umschauen.' },
-  { z: 0, name: 'Kleine Flossen', f: 2, t: 2, n: 14, R: 50, hint: 'Hol die Babyfische ab. Sie folgen dir – bring sie zur Heimatkuppel 🏠.' },
+  { z: 0, name: 'Kleine Flossen', f: 2, t: 2, n: 14, R: 50, hint: 'Hol die Babyfische ab. Sie folgen dir – bring sie zur Heimatkuppel .' },
   { z: 0, name: 'Glibberalarm', t: 6, j: 3, n: 16, hint: 'Quallen pieksen und kosten Akku. Schwimm um sie herum!' },
-  { z: 0, name: 'Sonar-Probe', g: 3, j: 3, n: 16, hint: 'Riffsteine sind gut versteckt. Tippe 📡 Sonar, dann siehst du, wo sie liegen.' },
+  { z: 0, name: 'Sonar-Probe', g: 3, j: 3, n: 16, hint: 'Riffsteine sind gut versteckt. Tippe  Sonar, dann siehst du, wo sie liegen.' },
   { z: 0, name: 'Riff-Runde', r: 8, j: 2, n: 18, hint: 'Schwimm durch alle Ringe. Der gelbe Ring ist immer der nächste.' },
   { z: 0, name: 'Großputz', t: 7, f: 2, j: 4, u: 4, n: 20, hint: 'Seeigel liegen am Boden. Nicht anfassen!' },
   // Tangwald
@@ -423,7 +424,7 @@ const LEVELS = [
   { z: 3, name: 'Eisrennen', r: 12, c: 4, p: 3, j: 5, n: 28 },
   { z: 3, name: 'Polarpatrouille', f: 4, g: 4, t: 5, j: 7, p: 4, n: 32 },
   // Leuchttiefe
-  { z: 4, name: 'Ins Dunkel', t: 6, j: 4, n: 24, hint: 'Hier ist es dunkel. Ein besserer Scheinwerfer 🔦 aus der Werft hilft!' },
+  { z: 4, name: 'Ins Dunkel', t: 6, j: 4, n: 24, hint: 'Hier ist es dunkel. Ein besserer Scheinwerfer  aus der Werft hilft!' },
   { z: 4, name: 'Glühfische', f: 5, j: 5, n: 26 },
   { z: 4, name: 'Tiefenecho', g: 6, j: 6, p: 3, n: 28 },
   { z: 4, name: 'Lichterkette', r: 12, c: 3, j: 6, n: 28 },
@@ -433,13 +434,13 @@ const LEVELS = [
 LEVELS.forEach((l, i) => { l.i = i; l.id = 'L' + (i + 1); });
 
 const UPGRADES = [
-  { id: 'motor', name: 'Motor', icon: '⚙️', text: 'Schneller tauchen.' },
-  { id: 'akku', name: 'Akku', icon: '🔋', text: 'Länger unter Wasser bleiben.' },
-  { id: 'licht', name: 'Scheinwerfer', icon: '🔦', text: 'Weiter sehen – vor allem im Dunkeln.' },
-  { id: 'magnet', name: 'Perlenmagnet', icon: '🧲', text: 'Zieht Perlen von weiter weg an.' },
-  { id: 'panzer', name: 'Panzerung', icon: '🛡️', text: 'Pieksen kostet weniger Akku.' },
-  { id: 'turbo', name: 'Turbo', icon: '⚡', text: 'Turbo lädt schneller und hält länger.' },
-  { id: 'sonar', name: 'Sonar', icon: '📡', text: 'Sonar lädt schneller und zeigt länger an.' }
+  { id: 'motor', name: 'Motor', icon: '', text: 'Schneller tauchen.' },
+  { id: 'akku', name: 'Akku', icon: '', text: 'Länger unter Wasser bleiben.' },
+  { id: 'licht', name: 'Scheinwerfer', icon: '', text: 'Weiter sehen – vor allem im Dunkeln.' },
+  { id: 'magnet', name: 'Perlenmagnet', icon: '', text: 'Zieht Perlen von weiter weg an.' },
+  { id: 'panzer', name: 'Panzerung', icon: '', text: 'Pieksen kostet weniger Akku.' },
+  { id: 'turbo', name: 'Turbo', icon: '', text: 'Turbo lädt schneller und hält länger.' },
+  { id: 'sonar', name: 'Sonar', icon: '', text: 'Sonar lädt schneller und zeigt länger an.' }
 ];
 const UPG_COST = [30, 70, 130, 210, 320];
 const UPG_MAX = 5;
@@ -472,25 +473,25 @@ const SKINS = [
 ];
 
 const BADGES = [
-  { id: 'erste', icon: '🌊', name: 'Erster Tauchgang', text: 'Schaffe dein erstes Level.' },
-  { id: 'fisch10', icon: '🐟', name: 'Fischfreund', text: 'Rette 10 Babyfische.' },
-  { id: 'fisch50', icon: '🐠', name: 'Fischheld', text: 'Rette 50 Babyfische.' },
-  { id: 'muell30', icon: '🧹', name: 'Meeresputzer', text: 'Sammle 30 Müllteile.' },
-  { id: 'muell100', icon: '♻️', name: 'Müll-Meister', text: 'Sammle 100 Müllteile.' },
-  { id: 'stein20', icon: '💎', name: 'Schatzsucher', text: 'Finde 20 Riffsteine.' },
-  { id: 'ring50', icon: '⭕', name: 'Ringflieger', text: 'Schwimm durch 50 Ringe.' },
-  { id: 'perle500', icon: '🦪', name: 'Perlentaucher', text: 'Sammle insgesamt 500 Perlen.' },
-  { id: 'perle3000', icon: '👑', name: 'Perlenkönig', text: 'Sammle insgesamt 3000 Perlen.' },
-  { id: 'kratzer', icon: '✨', name: 'Ohne Kratzer', text: 'Schaffe ab Level 6 ein Level, ohne gepiekst zu werden.' },
-  { id: 'blitz', icon: '⏱️', name: 'Blitztaucher', text: 'Schaffe ein Level in höchstens 70 % der Zielzeit.' },
-  { id: 'zone', icon: '🏅', name: 'Zonen-Star', text: 'Hol alle 18 Sterne einer Zone.' },
-  { id: 'sterne45', icon: '⭐', name: 'Sternensammler', text: 'Sammle 45 Sterne.' },
-  { id: 'sterne90', icon: '🌟', name: 'Alle Sterne', text: 'Sammle alle 90 Sterne.' },
-  { id: 'tiefe', icon: '🌌', name: 'Tiefseeheld', text: 'Schaffe „Herz der Tiefe“.' },
-  { id: 'werft', icon: '🔧', name: 'Tüftler', text: 'Bring ein Upgrade auf die höchste Stufe.' },
-  { id: 'werftvoll', icon: '🚀', name: 'Super-U-Boot', text: 'Bring alle Upgrades auf die höchste Stufe.' },
-  { id: 'boote5', icon: '🎨', name: 'Bootsflotte', text: 'Besitze 5 U-Boote.' },
-  { id: 'turbo100', icon: '⚡', name: 'Turbo-Fan', text: 'Nutze 100-mal den Turbo.' }
+  { id: 'erste', icon: '', name: 'Erster Tauchgang', text: 'Schaffe dein erstes Level.' },
+  { id: 'fisch10', icon: '', name: 'Fischfreund', text: 'Rette 10 Babyfische.' },
+  { id: 'fisch50', icon: '', name: 'Fischheld', text: 'Rette 50 Babyfische.' },
+  { id: 'muell30', icon: '', name: 'Meeresputzer', text: 'Sammle 30 Müllteile.' },
+  { id: 'muell100', icon: '', name: 'Müll-Meister', text: 'Sammle 100 Müllteile.' },
+  { id: 'stein20', icon: '', name: 'Schatzsucher', text: 'Finde 20 Riffsteine.' },
+  { id: 'ring50', icon: '', name: 'Ringflieger', text: 'Schwimm durch 50 Ringe.' },
+  { id: 'perle500', icon: '', name: 'Perlentaucher', text: 'Sammle insgesamt 500 Perlen.' },
+  { id: 'perle3000', icon: '', name: 'Perlenkönig', text: 'Sammle insgesamt 3000 Perlen.' },
+  { id: 'kratzer', icon: '', name: 'Ohne Kratzer', text: 'Schaffe ab Level 6 ein Level, ohne gepiekst zu werden.' },
+  { id: 'blitz', icon: '', name: 'Blitztaucher', text: 'Schaffe ein Level in höchstens 70 % der Zielzeit.' },
+  { id: 'zone', icon: '', name: 'Zonen-Star', text: 'Hol alle 18 Sterne einer Zone.' },
+  { id: 'sterne45', icon: '', name: 'Sternensammler', text: 'Sammle 45 Sterne.' },
+  { id: 'sterne90', icon: '', name: 'Alle Sterne', text: 'Sammle alle 90 Sterne.' },
+  { id: 'tiefe', icon: '', name: 'Tiefseeheld', text: 'Schaffe „Herz der Tiefe“.' },
+  { id: 'werft', icon: '', name: 'Tüftler', text: 'Bring ein Upgrade auf die höchste Stufe.' },
+  { id: 'werftvoll', icon: '', name: 'Super-U-Boot', text: 'Bring alle Upgrades auf die höchste Stufe.' },
+  { id: 'boote5', icon: '', name: 'Bootsflotte', text: 'Besitze 5 U-Boote.' },
+  { id: 'turbo100', icon: '', name: 'Turbo-Fan', text: 'Nutze 100-mal den Turbo.' }
 ];
 
 // ---------------- Spielstand ----------------
@@ -1632,10 +1633,10 @@ function startLevel(idx) {
   W.fish.forEach(f => { f.state = 0; f.cx = f.x; f.cy = f.y; f.cz = f.z; f.px = f.x; f.py = f.y; f.pz = f.z; f.yaw = 0; });
   W.puffers.forEach(p => { p.puff = 0; });
   G.goals = [];
-  if (W.L.t) G.goals.push({ k: 'trash', icon: '🗑️', n: W.L.t, txt: 'Müll' });
-  if (W.L.f) G.goals.push({ k: 'saved', icon: '🐟', n: W.L.f, txt: 'Babyfische retten' });
-  if (W.L.g) G.goals.push({ k: 'gems', icon: '💎', n: W.L.g, txt: 'Riffsteine' });
-  if (W.L.r) G.goals.push({ k: 'rings', icon: '⭕', n: W.L.r, txt: 'Ringe' });
+  if (W.L.t) G.goals.push({ k: 'trash', icon: '', n: W.L.t, txt: 'Müll' });
+  if (W.L.f) G.goals.push({ k: 'saved', icon: '', n: W.L.f, txt: 'Babyfische retten' });
+  if (W.L.g) G.goals.push({ k: 'gems', icon: '', n: W.L.g, txt: 'Riffsteine' });
+  if (W.L.r) G.goals.push({ k: 'rings', icon: '', n: W.L.r, txt: 'Ringe' });
   buildHudGoals();
   updateCamera(0, true);
   G.mode = 'brief';
@@ -1747,11 +1748,11 @@ function update(dt) {
   });
   W.trash.forEach(t => { if (!t.got && near(t, 1.9)) { t.got = true; st.trash++; Snd.play('muell'); Gfx.burst(t.x, t.y, t.z, 0xffe9a0, 14, 4, 0.4, 0.7); toastGoal('trash'); } });
   W.gems.forEach(g => { if (!g.got && near(g, 1.9)) { g.got = true; st.gems++; Snd.play('stein'); Gfx.burst(g.x, g.y, g.z, 0x6ff6ff, 20, 5, 0.45, 0.9); toastGoal('gems'); } });
-  W.akkus.forEach(a => { if (!a.got && near(a, 1.9)) { a.got = true; st.akku = Math.min(S.cap + 40, st.akku + 35); Snd.play('akku'); Gfx.burst(a.x, a.y, a.z, 0x7dff9a, 18, 4, 0.4, 0.8); toast('🔋 +35 Sekunden Akku!'); } });
+  W.akkus.forEach(a => { if (!a.got && near(a, 1.9)) { a.got = true; st.akku = Math.min(S.cap + 40, st.akku + 35); Snd.play('akku'); Gfx.burst(a.x, a.y, a.z, 0x7dff9a, 18, 4, 0.4, 0.8); toast(' +35 Sekunden Akku!'); } });
   // Ringe
   if (W.rings.length && st.rings < W.rings.length) {
     const r = W.rings[st.rings];
-    if (near(r, 3.3)) { st.rings++; Snd.play('ring'); Gfx.burst(r.x, r.y, r.z, 0xffe27a, 24, 6, 0.4, 0.7); if (st.rings < W.rings.length) toast('⭕ ' + st.rings + ' / ' + W.rings.length); }
+    if (near(r, 3.3)) { st.rings++; Snd.play('ring'); Gfx.burst(r.x, r.y, r.z, 0xffe27a, 24, 6, 0.4, 0.7); if (st.rings < W.rings.length) toast(' ' + st.rings + ' / ' + W.rings.length); }
   }
   // Spur für folgende Fische
   const tr = st.trail;
@@ -1763,7 +1764,7 @@ function update(dt) {
       f.px = f.cx + Math.cos(a) * 1.2; f.py = f.cy + Math.sin(a * 1.7) * 0.4; f.pz = f.cz + Math.sin(a) * 1.2; f.yaw = a + Math.PI;
       if (near({ x: f.px, y: f.py, z: f.pz }, 2.6)) {
         f.state = 1; st.follow.push(f); Snd.play('fisch'); Gfx.burst(f.px, f.py, f.pz, 0xffcf3a, 12, 3, 0.35, 0.6);
-        toast(st.follow.length === 1 && !SAVE.gesehen.fisch ? '🐟 Der Babyfisch folgt dir! Bring ihn zur Kuppel 🏠' : '🐟 Babyfisch folgt dir! (' + st.follow.length + ')');
+        toast(st.follow.length === 1 && !SAVE.gesehen.fisch ? ' Der Babyfisch folgt dir! Bring ihn zur Kuppel ' : ' Babyfisch folgt dir! (' + st.follow.length + ')');
         SAVE.gesehen.fisch = 1;
       }
     } else if (f.state === 1) { // folgt in einer Kette
@@ -1781,7 +1782,7 @@ function update(dt) {
     const n = st.follow.length;
     st.follow.forEach(f => { f.state = 2; f.t2 = 0; });
     st.follow = []; st.saved += n; Snd.play('kuppel');
-    toast('🏠 ' + (n === 1 ? 'Ein Babyfisch ist' : n + ' Babyfische sind') + ' in Sicherheit!');
+    toast(' ' + (n === 1 ? 'Ein Babyfisch ist' : n + ' Babyfische sind') + ' in Sicherheit!');
     buildHudGoals();
   }
 
@@ -1826,10 +1827,10 @@ function update(dt) {
 
 function tutorialTick() {
   const st = G.st;
-  if (st.hintStep === 0 && st.time > 1) { toast(isTouch() ? '👈 Links ziehen zum Tauchen' : 'WASD zum Tauchen, Maus zum Umschauen', 3); st.hintStep = 1; }
-  else if (st.hintStep === 1 && st.time > 6) { toast(isTouch() ? '👉 Rechts wischen zum Umschauen' : 'Klick ins Bild für Maus-Steuerung', 3); st.hintStep = 2; }
-  else if (st.hintStep === 2 && st.time > 12 && st.trash < 2) { toast('📡 Tippe auf Sonar, dann siehst du, wo der Müll liegt!', 3.5); st.hintStep = 3; }
-  else if (st.hintStep === 3 && st.time > 22) { toast('⚡ Turbo macht dich kurz superschnell!', 3); st.hintStep = 4; }
+  if (st.hintStep === 0 && st.time > 1) { toast(isTouch() ? ' Links ziehen zum Tauchen' : 'WASD zum Tauchen, Maus zum Umschauen', 3); st.hintStep = 1; }
+  else if (st.hintStep === 1 && st.time > 6) { toast(isTouch() ? ' Rechts wischen zum Umschauen' : 'Klick ins Bild für Maus-Steuerung', 3); st.hintStep = 2; }
+  else if (st.hintStep === 2 && st.time > 12 && st.trash < 2) { toast(' Tippe auf Sonar, dann siehst du, wo der Müll liegt!', 3.5); st.hintStep = 3; }
+  else if (st.hintStep === 3 && st.time > 22) { toast(' Turbo macht dich kurz superschnell!', 3); st.hintStep = 4; }
 }
 
 // ---------------------------------------------- Kamera (weich, nicht durch Wände)
@@ -1978,7 +1979,7 @@ function toast(msg, sec) { const t = $('toast'); t.textContent = msg; t.classLis
 function toastGoal(k) { const g = G.goals.find(x => x.k === k); if (g) { const v = G.st[k]; toast(g.icon + ' ' + v + ' / ' + g.n + (v >= g.n ? ' ✓' : '')); } buildHudGoals(); }
 function flash() { const f = $('flash'); f.style.transition = 'none'; f.style.opacity = 1; requestAnimationFrame(() => { f.style.transition = 'opacity .5s'; f.style.opacity = 0; }); }
 function fmtT(s) { s = Math.max(0, Math.ceil(s)); return s >= 60 ? Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0') : s + ' s'; }
-function starTxt(id) { const r = SAVE.lv[id]; return [0, 1, 2].map(i => r && r.s[i] ? '⭐' : '☆').join(''); }
+function starTxt(id) { const r = SAVE.lv[id]; return [0, 1, 2].map(i => r && r.s[i] ? '' : '☆').join(''); }
 function confirmDlg(title, text, yes) {
   $('dTitle').textContent = title; $('dText').textContent = text;
   const back = curScreen; showScreen('dlg');
@@ -2017,8 +2018,8 @@ function checkBadges() {
 // ---------------------------------------------- Startbildschirm
 function refreshMenu() {
   $('mPearls').textContent = SAVE.perlen; $('mStars').textContent = totalStars();
-  $('mPlay').textContent = hasProgress() ? '▶ Weiterspielen' : '▶ Spielen';
-  const ic = SAVE.set.ton ? '🔊' : '🔇';
+  $('mPlay').textContent = hasProgress() ? ' Weiterspielen' : ' Spielen';
+  const ic = SAVE.set.ton ? '' : '';
   $('mSound').textContent = ic; $('hSound').textContent = ic; $('pSound').textContent = ic + ' Ton';
 }
 function goMenu() {
@@ -2039,19 +2040,19 @@ function renderMap() {
   ZONES.forEach((Z, i) => {
     const b = document.createElement('button'); const open = zoneOpen(i);
     b.className = 'ztab' + (i === mapZone ? ' on' : '') + (open ? '' : ' lock');
-    b.textContent = (open ? Z.icon : '🔒') + ' ' + Z.name;
+    b.textContent = (open ? Z.icon : '') + ' ' + Z.name;
     b.onclick = () => { Snd.play('klick'); mapZone = i; renderMap(); };
     zs.appendChild(b);
   });
   const Z = ZONES[mapZone], open = zoneOpen(mapZone);
-  $('zinfo').textContent = open ? Z.text + '  ·  ⭐ ' + zoneStars(mapZone) + '/18' : '🔒 Sammle ' + Z.need + ' Sterne, um diese Zone zu öffnen. Du hast ' + totalStars() + '.';
+  $('zinfo').textContent = open ? Z.text + '  ·   ' + zoneStars(mapZone) + '/18' : ' Sammle ' + Z.need + ' Sterne, um diese Zone zu öffnen. Du hast ' + totalStars() + '.';
   const g = $('lgrid'); g.innerHTML = '';
   const nx = nextOpenLevel();
   LEVELS.filter(l => l.z === mapZone).forEach(l => {
     const b = document.createElement('button'), op = levelOpen(l.i);
     b.className = 'lbtn' + (op ? '' : ' lock') + (l.i === nx && !SAVE.lv[l.id] && op ? ' next' : '');
     const r = SAVE.lv[l.id];
-    b.innerHTML = '<small>Level ' + (l.i + 1) + '</small><b>' + (op ? '' : '🔒 ') + l.name + '</b><span class="st">' + starTxt(l.id) + '</span>' + (r && r.t ? '<small>Bestzeit ' + fmtT(r.t) + '</small>' : '');
+    b.innerHTML = '<small>Level ' + (l.i + 1) + '</small><b>' + (op ? '' : ' ') + l.name + '</b><span class="st">' + starTxt(l.id) + '</span>' + (r && r.t ? '<small>Bestzeit ' + fmtT(r.t) + '</small>' : '');
     b.onclick = () => {
       if (!op) { Snd.play('nein'); return; }
       Snd.play('klick'); startLevel(l.i);
@@ -2068,10 +2069,10 @@ function showBrief() {
   const gs = $('bGoals'); gs.innerHTML = '';
   G.goals.forEach(g => { const d = document.createElement('div'); d.className = 'goal'; d.textContent = g.icon + ' ' + g.n + ' ' + g.txt; gs.appendChild(d); });
   const extra = [];
-  if (L.j) extra.push('🪼 Quallen'); if (L.p) extra.push('🐡 Kugelfische'); if (L.u) extra.push('🟣 Seeigel'); if (L.c) extra.push('🌀 Strömungen');
+  if (L.j) extra.push(' Quallen'); if (L.p) extra.push(' Kugelfische'); if (L.u) extra.push(' Seeigel'); if (L.c) extra.push(' Strömungen');
   $('bHint').innerHTML = (L.hint ? L.hint : 'Erfülle alle Ziele, bevor dein Akku leer ist!') + (extra.length ? '<br><small>Hier gibt es: ' + extra.join(', ') + '</small>' : '');
   const r = SAVE.lv[L.id];
-  $('bStars').innerHTML = 'Sterne: ⭐ Geschafft · ⭐ Alle ' + W.pearls.length + ' Perlen · ⭐ Unter ' + fmtT(W.par) + (r ? '<br>Deine Sterne: ' + starTxt(L.id) : '');
+  $('bStars').innerHTML = 'Sterne:  Geschafft ·  Alle ' + W.pearls.length + ' Perlen ·  Unter ' + fmtT(W.par) + (r ? '<br>Deine Sterne: ' + starTxt(L.id) : '');
   showScreen('brief');
 }
 function beginPlay() {
@@ -2079,7 +2080,7 @@ function beginPlay() {
   hideAllScreens();
   G.mode = 'play';
   G.lastT = performance.now();
-  if (G.idx === 0 && !SAVE.gesehen.l1) toast('Sammle 5 Müllteile 🗑️ – sie leuchten gelb!', 3);
+  if (G.idx === 0 && !SAVE.gesehen.l1) toast('Sammle 5 Müllteile  – sie leuchten gelb!', 3);
 }
 
 // ---------------------------------------------- HUD
@@ -2090,7 +2091,7 @@ function buildHudGoals() {
     const d = document.createElement('div'), v = Math.min(G.st[g.k], g.n);
     d.className = 'hg' + (v >= g.n ? ' done' : '');
     let txt = g.icon + ' ' + v + '/' + g.n;
-    if (g.k === 'saved' && G.st.follow.length) txt += ' (+' + G.st.follow.length + ' 🏠)';
+    if (g.k === 'saved' && G.st.follow.length) txt += ' (+' + G.st.follow.length + ' )';
     d.textContent = txt; h.appendChild(d);
   });
 }
@@ -2110,7 +2111,7 @@ function updateHud(dt) {
   $('hAkkuF').style.width = (f * 100) + '%';
   $('hAkkuT').textContent = fmtT(st.akku);
   $('hAkku').classList.toggle('low', st.akku < 25);
-  $('hPearl').textContent = '🦪 ' + st.pearls + '/' + G.W.pearls.length;
+  $('hPearl').textContent = ' ' + st.pearls + '/' + G.W.pearls.length;
 }
 
 // Marker: Sonar zeigt Ziele, Pfeil zur Kuppel, nächster Ring
@@ -2119,17 +2120,17 @@ const _v = new THREE.Vector3();
 function updateMarkers() {
   const W = G.W, st = G.st, list = [];
   if (st.sonarT > 0) {
-    W.trash.forEach(p => { if (!p.got) list.push([p, '🗑️']); });
-    W.gems.forEach(p => { if (!p.got) list.push([p, '💎']); });
-    W.fish.forEach(f => { if (f.state === 0) list.push([{ x: f.px, y: f.py, z: f.pz }, '🐟']); });
-    W.akkus.forEach(p => { if (!p.got) list.push([p, '🔋']); });
+    W.trash.forEach(p => { if (!p.got) list.push([p, '']); });
+    W.gems.forEach(p => { if (!p.got) list.push([p, '']); });
+    W.fish.forEach(f => { if (f.state === 0) list.push([{ x: f.px, y: f.py, z: f.pz }, '']); });
+    W.akkus.forEach(p => { if (!p.got) list.push([p, '']); });
     if (G.goals.every(g => g.k === 'rings') || W.L.n) {
       // Perlen nur, wenn wenige übrig sind (sonst zu viele Marker)
-      const left = W.pearls.filter(p => !p.got); if (left.length && left.length <= 6) left.forEach(p => list.push([p, '🦪']));
+      const left = W.pearls.filter(p => !p.got); if (left.length && left.length <= 6) left.forEach(p => list.push([p, '']));
     }
   }
-  if (st.follow.length) list.push([{ x: W.base.x, y: W.base.y + 3, z: W.base.z }, '🏠', true]);
-  if (W.rings.length && st.rings < W.rings.length) list.push([W.rings[st.rings], '⭕', true]);
+  if (st.follow.length) list.push([{ x: W.base.x, y: W.base.y + 3, z: W.base.z }, '', true]);
+  if (W.rings.length && st.rings < W.rings.length) list.push([W.rings[st.rings], '', true]);
   // Sortieren: nahe zuerst, höchstens 14
   const s = G.sub;
   list.forEach(e => e.d = Math.hypot(e[0].x - s.x, e[0].y - s.y, e[0].z - s.z));
@@ -2189,14 +2190,14 @@ function winLevel() {
   for (let i = 0; i < 3; i++) { spans[i].className = ''; }
   got.forEach((g, i) => setTimeout(() => { spans[i].className = g ? 'on' : 'off'; if (g) Snd.play('stern'); }, 350 + i * 380));
   $('rList').innerHTML =
-    '<div>' + (got[0] ? '⭐' : '☆') + ' Alle Ziele erfüllt</div>' +
-    '<div>' + (got[1] ? '⭐' : '☆') + ' Perlen: ' + st.pearls + ' / ' + W.pearls.length + '</div>' +
-    '<div>' + (got[2] ? '⭐' : '☆') + ' Zeit: ' + fmtT(st.time) + ' (Ziel: ' + fmtT(W.par) + ')</div>' +
+    '<div>' + (got[0] ? '' : '☆') + ' Alle Ziele erfüllt</div>' +
+    '<div>' + (got[1] ? '' : '☆') + ' Perlen: ' + st.pearls + ' / ' + W.pearls.length + '</div>' +
+    '<div>' + (got[2] ? '' : '☆') + ' Zeit: ' + fmtT(st.time) + ' (Ziel: ' + fmtT(W.par) + ')</div>' +
     (newStars ? '<div style="color:var(--gold)"><b>+' + newStars + ' neue' + (newStars > 1 ? '' : 'r') + ' Stern' + (newStars > 1 ? 'e' : '') + '!</b></div>' : '');
-  $('rPearls').textContent = '🦪 +' + earned + ' Perlen';
+  $('rPearls').textContent = ' +' + earned + ' Perlen';
   const next = L.i + 1;
   const nextOk = next < LEVELS.length && levelOpen(next);
-  $('rNext').textContent = next >= LEVELS.length ? '🎉 Alle Level geschafft!' : nextOk ? 'Nächstes Level ▶' : '🔒 Mehr Sterne nötig';
+  $('rNext').textContent = next >= LEVELS.length ? ' Alle Level geschafft!' : nextOk ? 'Nächstes Level ' : ' Mehr Sterne nötig';
   $('rNext').onclick = () => {
     Snd.play('klick');
     if (nextOk) startLevel(next); else openMap(nextOk ? null : L.z);
@@ -2204,7 +2205,7 @@ function winLevel() {
   // Neue Zone offen?
   if (firstWin || newStars) {
     const z = ZONES.findIndex((Z, i) => i > 0 && zoneOpen(i) && totalStars() - newStars < Z.need);
-    if (z > 0) setTimeout(() => toast('🎉 Neue Zone offen: ' + ZONES[z].icon + ' ' + ZONES[z].name + '!', 3.5), 1600);
+    if (z > 0) setTimeout(() => toast(' Neue Zone offen: ' + ZONES[z].icon + ' ' + ZONES[z].name + '!', 3.5), 1600);
   }
   showScreen('result');
 }
@@ -2218,12 +2219,12 @@ function failLevel() {
   const left = G.goals.map(g => { const r = g.n - Math.min(g.n, G.st[g.k]); return r > 0 ? r + ' ' + g.icon : ''; }).filter(Boolean).join(', ');
   $('fWhy').textContent = 'Dein Akku war leer, bevor du alles geschafft hast. Es fehlten noch: ' + (left || 'fast nichts') + '.';
   let tip;
-  if (st.stung >= 3) tip = 'Du wurdest ' + st.stung + '-mal gepiekst (' + st.lastHit + '). Jeder Piks kostet Akku – schwimm in einem Bogen um Gefahren. Die 🛡️ Panzerung in der Werft hilft auch!';
-  else if (st.follow.length) tip = 'Du hattest noch ' + st.follow.length + ' Babyfisch' + (st.follow.length > 1 ? 'e' : '') + ' dabei. Bring sie zur Kuppel 🏠 – der gelbe Pfeil zeigt den Weg.';
-  else if (W.L.g && st.gems < W.L.g) tip = 'Benutze oft das 📡 Sonar! Es zeigt dir, wo die Riffsteine liegen.';
-  else tip = 'Nutze den ⚡ Turbo und das 📡 Sonar, damit du schneller findest, was du suchst. In der Werft kannst du Akku und Motor verbessern.';
+  if (st.stung >= 3) tip = 'Du wurdest ' + st.stung + '-mal gepiekst (' + st.lastHit + '). Jeder Piks kostet Akku – schwimm in einem Bogen um Gefahren. Die  Panzerung in der Werft hilft auch!';
+  else if (st.follow.length) tip = 'Du hattest noch ' + st.follow.length + ' Babyfisch' + (st.follow.length > 1 ? 'e' : '') + ' dabei. Bring sie zur Kuppel  – der gelbe Pfeil zeigt den Weg.';
+  else if (W.L.g && st.gems < W.L.g) tip = 'Benutze oft das  Sonar! Es zeigt dir, wo die Riffsteine liegen.';
+  else tip = 'Nutze den  Turbo und das  Sonar, damit du schneller findest, was du suchst. In der Werft kannst du Akku und Motor verbessern.';
   $('fTip').textContent = tip;
-  $('fPearls').textContent = keep ? '🦪 +' + keep + ' Perlen darfst du behalten' : '🦪 Keine Perlen gesammelt';
+  $('fPearls').textContent = keep ? ' +' + keep + ' Perlen darfst du behalten' : ' Keine Perlen gesammelt';
   showScreen('fail');
 }
 
@@ -2251,7 +2252,7 @@ function renderShop() {
     d.innerHTML = '<div class="ic">' + u.icon + '</div><div class="tx"><b>' + u.name + '</b><div>' + u.text + '</div><div class="pips">' +
       Array.from({ length: UPG_MAX }, (_, i) => '<i class="' + (i < lv ? 'on' : '') + '"></i>').join('') + '</div></div>';
     const b = document.createElement('button'); b.className = 'buy';
-    b.textContent = max ? '✓ Max' : '🦪 ' + cost; b.disabled = max || SAVE.perlen < cost;
+    b.textContent = max ? '✓ Max' : ' ' + cost; b.disabled = max || SAVE.perlen < cost;
     b.onclick = () => {
       if (SAVE.perlen < cost || max) { Snd.play('nein'); return; }
       SAVE.perlen -= cost; SAVE.upg[u.id] = lv + 1; Snd.play('kauf'); checkBadges(); saveNow(); renderShop();
@@ -2265,7 +2266,7 @@ function renderShop() {
     const d = document.createElement('button'); d.className = 'scard' + (on ? ' on' : '');
     const hex = n => '#' + n.toString(16).padStart(6, '0');
     const bg = s.addon === 'rainbow' ? 'linear-gradient(90deg,#ff5f5f,#ffb347,#ffef5f,#6bff8a,#5fb4ff,#b57dff)' : 'linear-gradient(180deg,' + hex(s.body) + ' 60%,' + hex(s.accent) + ' 60%)';
-    let info = on ? '✓ Ausgewählt' : own ? 'Antippen zum Wählen' : s.stars ? '🔒 ' + s.stars + ' Sterne (' + ts + ')' : '🦪 ' + s.cost;
+    let info = on ? '✓ Ausgewählt' : own ? 'Antippen zum Wählen' : s.stars ? ' ' + s.stars + ' Sterne (' + ts + ')' : ' ' + s.cost;
     d.innerHTML = '<div class="swatch" style="background:' + bg + '"></div><b>' + s.name + '</b><small>' + info + '</small>';
     d.onclick = () => {
       if (own) { SAVE.skin = s.id; Snd.play('klick'); }
@@ -2276,7 +2277,7 @@ function renderShop() {
     sl.appendChild(d);
   });
 }
-function toastMenu(msg) { $('bbIc').textContent = 'ℹ️'; $('bbTx').textContent = msg; const b = $('bannerBadge'); b.classList.add('on'); clearTimeout(toastMenu.t); toastMenu.t = setTimeout(() => b.classList.remove('on'), 2000); }
+function toastMenu(msg) { $('bbIc').textContent = ''; $('bbTx').textContent = msg; const b = $('bannerBadge'); b.classList.add('on'); clearTimeout(toastMenu.t); toastMenu.t = setTimeout(() => b.classList.remove('on'), 2000); }
 
 // ---------------------------------------------- Abzeichen
 function openBadges() {
@@ -2285,22 +2286,22 @@ function openBadges() {
   const g = $('bgrid'); g.innerHTML = '';
   BADGES.forEach(b => { const d = document.createElement('div'); d.className = 'bcard' + (SAVE.badges.includes(b.id) ? '' : ' off'); d.innerHTML = '<div class="ic">' + b.icon + '</div><b>' + b.name + '</b><small>' + b.text + '</small>'; g.appendChild(d); });
   const s = SAVE.st;
-  $('stats').innerHTML = '🐟 Gerettete Babyfische: <b>' + s.fisch + '</b><br>🗑️ Eingesammelter Müll: <b>' + s.muell + '</b><br>💎 Riffsteine: <b>' + s.stein + '</b><br>⭕ Ringe: <b>' + s.ring + '</b><br>🦪 Perlen gesamt: <b>' + s.perlen + '</b><br>⏱️ Tauchzeit: <b>' + Math.round(s.zeit / 60) + ' min</b>';
+  $('stats').innerHTML = ' Gerettete Babyfische: <b>' + s.fisch + '</b><br> Eingesammelter Müll: <b>' + s.muell + '</b><br> Riffsteine: <b>' + s.stein + '</b><br> Ringe: <b>' + s.ring + '</b><br> Perlen gesamt: <b>' + s.perlen + '</b><br> Tauchzeit: <b>' + Math.round(s.zeit / 60) + ' min</b>';
   showScreen('badges');
 }
 
 // ---------------------------------------------- Anleitung (mit animierten Bildern)
 const HELP = [
   { h: 'Tauchen', p: 'Leg links einen Finger aufs Bild und zieh ihn in die Richtung, in die du tauchen willst. Am PC: W A S D.',
-    svg: '<svg viewBox="0 0 300 170"><rect x="0" y="0" width="300" height="170" rx="18" fill="#1b6f93"/><circle cx="90" cy="100" r="46" fill="rgba(255,255,255,.15)" stroke="rgba(255,255,255,.5)" stroke-width="3"/><g class="a-knob" style="transform-origin:90px 100px"><circle cx="90" cy="100" r="22" fill="rgba(255,255,255,.75)"/><text x="78" y="140" font-size="30">👆</text></g><g transform="translate(200,70)" class="a-bob"><ellipse cx="0" cy="0" rx="42" ry="22" fill="#ffc93c"/><circle cx="22" cy="-6" r="9" fill="#9be7ff"/><rect x="-8" y="-34" width="16" height="16" rx="4" fill="#ffc93c"/><rect x="-56" y="-3" width="14" height="6" fill="#ff6b35"/></g></svg>' },
+    svg: '<svg viewBox="0 0 300 170"><rect x="0" y="0" width="300" height="170" rx="18" fill="#1b6f93"/><circle cx="90" cy="100" r="46" fill="rgba(255,255,255,.15)" stroke="rgba(255,255,255,.5)" stroke-width="3"/><g class="a-knob" style="transform-origin:90px 100px"><circle cx="90" cy="100" r="22" fill="rgba(255,255,255,.75)"/><text x="78" y="140" font-size="30"></text></g><g transform="translate(200,70)" class="a-bob"><ellipse cx="0" cy="0" rx="42" ry="22" fill="#ffc93c"/><circle cx="22" cy="-6" r="9" fill="#9be7ff"/><rect x="-8" y="-34" width="16" height="16" rx="4" fill="#ffc93c"/><rect x="-56" y="-3" width="14" height="6" fill="#ff6b35"/></g></svg>' },
   { h: 'Umschauen', p: 'Wisch rechts über das Bild, um dich umzuschauen. Schaust du nach unten und tauchst vorwärts, geht es in die Tiefe. ▲ ▼ bringen dich hoch und runter.',
-    svg: '<svg viewBox="0 0 300 170"><rect width="300" height="170" rx="18" fill="#1b6f93"/><path d="M60 120 Q150 60 240 120" stroke="#ffd54a" stroke-width="4" fill="none" stroke-dasharray="8 8"/><g class="a-swipe"><text x="130" y="110" font-size="44">👉</text></g><circle cx="250" cy="40" r="22" fill="rgba(5,25,45,.6)" stroke="#fff" stroke-width="2"/><text x="240" y="49" font-size="22" fill="#fff">▲</text><circle cx="250" cy="100" r="22" fill="rgba(5,25,45,.6)" stroke="#fff" stroke-width="2"/><text x="240" y="109" font-size="22" fill="#fff">▼</text></svg>' },
-  { h: 'Deine Aufgaben', p: '🗑️ Müll einsammeln · 💎 Riffsteine finden · ⭕ durch Ringe schwimmen · 🐟 Babyfische zur Kuppel 🏠 bringen. Das 📡 Sonar zeigt dir, wo alles ist!',
-    svg: '<svg viewBox="0 0 300 170"><rect width="300" height="170" rx="18" fill="#1b6f93"/><g transform="translate(230,105)"><ellipse rx="44" ry="10" fill="#e9f1f5"/><path d="M-32 0 A32 32 0 0 1 32 0" fill="rgba(174,233,255,.5)" stroke="#fff"/><text x="-12" y="-6" font-size="22">🏠</text></g><g class="a-follow"><text x="10" y="90" font-size="30">🚤</text><text x="-28" y="96" font-size="22">🐟</text><text x="-56" y="100" font-size="22">🐟</text></g><text x="30" y="40" font-size="26" class="a-pulse">📡</text><text x="150" y="40" font-size="24" class="a-bob">💎</text></svg>' },
-  { h: 'Vorsicht!', p: '🪼 Quallen, 🐡 Kugelfische und 🟣 Seeigel pieksen. Das kostet Akku! Wenn der Akku leer ist, musst du neu anfangen. 🔋 Grüne Blasen laden ihn auf.',
-    svg: '<svg viewBox="0 0 300 170"><rect width="300" height="170" rx="18" fill="#1b6f93"/><g class="a-bob"><path d="M70 70 A30 26 0 0 1 130 70 Z" fill="#ff7ad9"/><path d="M78 72 q-4 30 4 50 M92 72 q4 30 -2 52 M108 72 q-4 30 4 50 M122 72 q4 26 -2 46" stroke="#ffb3ec" stroke-width="4" fill="none"/></g><text x="150" y="105" font-size="40">✖️</text><g transform="translate(230,90)"><circle r="26" fill="#7dff9a" opacity=".85"/><text x="-12" y="10" font-size="28">🔋</text></g></svg>' },
-  { h: 'Sterne & Werft', p: 'Für jedes Level gibt es 3 Sterne: geschafft, alle Perlen, unter der Zielzeit. Mit Perlen rüstest du in der Werft 🔧 dein U-Boot auf und kaufst neue Boote. Sterne öffnen neue Zonen!',
-    svg: '<svg viewBox="0 0 300 170"><rect width="300" height="170" rx="18" fill="#1b6f93"/><text x="40" y="80" font-size="46" class="a-pulse">⭐</text><text x="110" y="80" font-size="46">⭐</text><text x="180" y="80" font-size="46" class="a-pulse">⭐</text><text x="60" y="140" font-size="30">🦪 → 🔧 → 🚀</text></svg>' }
+    svg: '<svg viewBox="0 0 300 170"><rect width="300" height="170" rx="18" fill="#1b6f93"/><path d="M60 120 Q150 60 240 120" stroke="#ffd54a" stroke-width="4" fill="none" stroke-dasharray="8 8"/><g class="a-swipe"><text x="130" y="110" font-size="44"></text></g><circle cx="250" cy="40" r="22" fill="rgba(5,25,45,.6)" stroke="#fff" stroke-width="2"/><text x="240" y="49" font-size="22" fill="#fff">▲</text><circle cx="250" cy="100" r="22" fill="rgba(5,25,45,.6)" stroke="#fff" stroke-width="2"/><text x="240" y="109" font-size="22" fill="#fff">▼</text></svg>' },
+  { h: 'Deine Aufgaben', p: ' Müll einsammeln ·  Riffsteine finden ·  durch Ringe schwimmen ·  Babyfische zur Kuppel  bringen. Das  Sonar zeigt dir, wo alles ist!',
+    svg: '<svg viewBox="0 0 300 170"><rect width="300" height="170" rx="18" fill="#1b6f93"/><g transform="translate(230,105)"><ellipse rx="44" ry="10" fill="#e9f1f5"/><path d="M-32 0 A32 32 0 0 1 32 0" fill="rgba(174,233,255,.5)" stroke="#fff"/><text x="-12" y="-6" font-size="22"></text></g><g class="a-follow"><text x="10" y="90" font-size="30"></text><text x="-28" y="96" font-size="22"></text><text x="-56" y="100" font-size="22"></text></g><text x="30" y="40" font-size="26" class="a-pulse"></text><text x="150" y="40" font-size="24" class="a-bob"></text></svg>' },
+  { h: 'Vorsicht!', p: ' Quallen,  Kugelfische und  Seeigel pieksen. Das kostet Akku! Wenn der Akku leer ist, musst du neu anfangen.  Grüne Blasen laden ihn auf.',
+    svg: '<svg viewBox="0 0 300 170"><rect width="300" height="170" rx="18" fill="#1b6f93"/><g class="a-bob"><path d="M70 70 A30 26 0 0 1 130 70 Z" fill="#ff7ad9"/><path d="M78 72 q-4 30 4 50 M92 72 q4 30 -2 52 M108 72 q-4 30 4 50 M122 72 q4 26 -2 46" stroke="#ffb3ec" stroke-width="4" fill="none"/></g><text x="150" y="105" font-size="40"></text><g transform="translate(230,90)"><circle r="26" fill="#7dff9a" opacity=".85"/><text x="-12" y="10" font-size="28"></text></g></svg>' },
+  { h: 'Sterne & Werft', p: 'Für jedes Level gibt es 3 Sterne: geschafft, alle Perlen, unter der Zielzeit. Mit Perlen rüstest du in der Werft  dein U-Boot auf und kaufst neue Boote. Sterne öffnen neue Zonen!',
+    svg: '<svg viewBox="0 0 300 170"><rect width="300" height="170" rx="18" fill="#1b6f93"/><text x="40" y="80" font-size="46" class="a-pulse"></text><text x="110" y="80" font-size="46"></text><text x="180" y="80" font-size="46" class="a-pulse"></text><text x="60" y="140" font-size="30"> →  → </text></svg>' }
 ];
 let helpI = 0, helpBack = 'menu';
 function openHelp(back) {
@@ -2311,7 +2312,7 @@ function renderHelp() {
   $('helpPage').innerHTML = h.svg + '<h3>' + h.h + '</h3><p>' + h.p + '</p>';
   $('helpDots').innerHTML = HELP.map((_, i) => '<i class="' + (i === helpI ? 'on' : '') + '"></i>').join('');
   $('helpPrev').disabled = helpI === 0; $('helpPrev').style.opacity = helpI === 0 ? 0.4 : 1;
-  $('helpNext').textContent = helpI === HELP.length - 1 ? 'Fertig ✓' : 'Weiter ▶';
+  $('helpNext').textContent = helpI === HELP.length - 1 ? 'Fertig ✓' : 'Weiter ';
 }
 
 // ---------------------------------------------- Einstellungen

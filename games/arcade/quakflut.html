@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head>
+<script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Quakflut</title>
@@ -57,7 +58,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 <body>
 <div id="gl"></div>
 <div id="oben"><div id="info"></div>
-  <div id="rechts"><button class="knopf" id="tonBtn" title="Ton">🔊</button><button class="knopf" id="menuBtn" title="Pause">⏸</button></div></div>
+  <div id="rechts"><button class="knopf" id="tonBtn" title="Ton"></button><button class="knopf" id="menuBtn" title="Pause"></button></div></div>
 <div id="flut"><i id="flutI"></i></div><div id="fl2">Flut</div>
 <div id="steuer"><div id="stickBasis"><div id="stickKnopf"></div></div></div>
 <button class="akt" id="zungeBtn">ZUNGE</button><button class="akt" id="springBtn">SPRUNG</button>
@@ -77,19 +78,19 @@ button { font: inherit; color: inherit; cursor: pointer; }
 // ===== Quakflut – ein 3D-Action-Lauf für einen Spieler: Frosch Quak fängt Fliegen im Farnwald-Teich =====
 var NRAUM = 5, RADIUS = 12.5;
 var VERBESS = [
-  { id: 'herz', n: 'Extra-Herz', e: '❤️', t: 'Ein Herz mehr und volle Heilung.' },
-  { id: 'zunge', n: 'Lange Zunge', e: '👅', t: 'Die Zunge reicht weiter.' },
-  { id: 'tempo', n: 'Turbo-Beine', e: '💨', t: 'Du läufst und schwimmst schneller.' },
-  { id: 'sprung', n: 'Federbeine', e: '🦵', t: 'Du springst höher.' },
-  { id: 'schnell', n: 'Schnellzunge', e: '⚡', t: 'Die Zunge ist schneller wieder bereit.' },
-  { id: 'ebbe', n: 'Ruhiges Wasser', e: '🌊', t: 'Die Flut steigt nicht mehr so hoch.' },
-  { id: 'doppel', n: 'Fettes Futter', e: '🪰', t: 'Jede 3. Fliege zählt doppelt.' }
+  { id: 'herz', n: 'Extra-Herz', e: '', t: 'Ein Herz mehr und volle Heilung.' },
+  { id: 'zunge', n: 'Lange Zunge', e: '', t: 'Die Zunge reicht weiter.' },
+  { id: 'tempo', n: 'Turbo-Beine', e: '', t: 'Du läufst und schwimmst schneller.' },
+  { id: 'sprung', n: 'Federbeine', e: '', t: 'Du springst höher.' },
+  { id: 'schnell', n: 'Schnellzunge', e: '', t: 'Die Zunge ist schneller wieder bereit.' },
+  { id: 'ebbe', n: 'Ruhiges Wasser', e: '', t: 'Die Flut steigt nicht mehr so hoch.' },
+  { id: 'doppel', n: 'Fettes Futter', e: '', t: 'Jede 3. Fliege zählt doppelt.' }
 ];
 var WERK = [
-  { id: 'herz', n: 'Mehr Herzen', e: '❤️', t: 'Starte mit mehr Herzen.', preis: [12, 30, 60] },
-  { id: 'zunge', n: 'Zungenkraft', e: '👅', t: 'Zunge reicht von Anfang an weiter.', preis: [10, 25, 50] },
-  { id: 'sprung', n: 'Sprungkraft', e: '🦵', t: 'Du springst von Anfang an höher.', preis: [10, 25, 50] },
-  { id: 'tempo', n: 'Flinke Füße', e: '💨', t: 'Du startest schneller.', preis: [10, 25, 50] }
+  { id: 'herz', n: 'Mehr Herzen', e: '', t: 'Starte mit mehr Herzen.', preis: [12, 30, 60] },
+  { id: 'zunge', n: 'Zungenkraft', e: '', t: 'Zunge reicht von Anfang an weiter.', preis: [10, 25, 50] },
+  { id: 'sprung', n: 'Sprungkraft', e: '', t: 'Du springst von Anfang an höher.', preis: [10, 25, 50] },
+  { id: 'tempo', n: 'Flinke Füße', e: '', t: 'Du startest schneller.', preis: [10, 25, 50] }
 ];
 var SAVE = { ton: true, grafik: 2, lilien: 0, up: { herz: 0, zunge: 0, sprung: 0, tempo: 0 }, best: 0, run: null, intro: false };
 try { var sv = JSON.parse(localStorage.getItem('save') || 'null'); if (sv) { for (var k in SAVE) if (sv[k] !== undefined) SAVE[k] = sv[k]; } } catch (e) {}
@@ -118,7 +119,7 @@ var SND = {
   fertig: function () { [523, 659, 784, 1047].forEach(function (f, i) { piep(f, 0.35, 'triangle', 0.17, 0, i * 0.11); }); },
   weg: function () { piep(300, 0.6, 'sawtooth', 0.14, 70); }
 };
-function tonAnwenden() { if (master) master.gain.value = SAVE.ton ? 0.5 : 0; el('tonBtn').textContent = SAVE.ton ? '🔊' : '🔇'; }
+function tonAnwenden() { if (master) master.gain.value = SAVE.ton ? 0.5 : 0; el('tonBtn').textContent = SAVE.ton ? '' : ''; }
 
 // ---------- Spielzustand ----------
 var Run = null;       // laufender Lauf (zwischen Räumen gespeichert)
@@ -155,19 +156,19 @@ function toast(t) { var e = el('toast'); e.textContent = t; e.classList.add('zei
 function karte(h) { el('karte').innerHTML = h; el('ov').classList.remove('versteckt'); }
 function zu() { el('ov').classList.add('versteckt'); }
 function hilfeHtml() {
-  return '<div class="regel"><div class="bild">🐸</div><div>Du bist <b>Quak</b>. Fang im Farnwald-Teich genug <b>Fliegen</b>, bevor die Zeit abläuft!</div></div>' +
-    '<div class="regel"><div class="bild">🕹️</div><div><b>Joystick</b> links (Handy: irgendwo links wischen) oder <b>WASD</b> zum Laufen. <b>SPRUNG</b> (Leertaste) hüpft auf höhere Blätter.</div></div>' +
-    '<div class="regel"><div class="bild">👅</div><div><b>ZUNGE</b> (Taste E) schnappt die nächste Fliege in Reichweite. Fliegen flüchten, wenn du zu nah kommst!</div></div>' +
-    '<div class="regel"><div class="bild">🌊</div><div><b>Ebbe und Flut:</b> Steigt das Wasser, wirst du im Wasser langsam. Spring auf hohe Blätter!</div></div>' +
-    '<div class="regel"><div class="bild">🪰</div><div><b>Libellen</b> stürzen auf dich zu – spring oder lauf weg. Jeder Treffer kostet ein Herz.</div></div>' +
-    '<p>Nach jedem Teich wählst du eine Verbesserung. Mit den gesammelten 🪷 Seerosen kaufst du in der Werkstatt dauerhafte Kräfte. Ziehen rechts = Kamera drehen.</p>';
+  return '<div class="regel"><div class="bild"></div><div>Du bist <b>Quak</b>. Fang im Farnwald-Teich genug <b>Fliegen</b>, bevor die Zeit abläuft!</div></div>' +
+    '<div class="regel"><div class="bild"></div><div><b>Joystick</b> links (Handy: irgendwo links wischen) oder <b>WASD</b> zum Laufen. <b>SPRUNG</b> (Leertaste) hüpft auf höhere Blätter.</div></div>' +
+    '<div class="regel"><div class="bild"></div><div><b>ZUNGE</b> (Taste E) schnappt die nächste Fliege in Reichweite. Fliegen flüchten, wenn du zu nah kommst!</div></div>' +
+    '<div class="regel"><div class="bild"></div><div><b>Ebbe und Flut:</b> Steigt das Wasser, wirst du im Wasser langsam. Spring auf hohe Blätter!</div></div>' +
+    '<div class="regel"><div class="bild"></div><div><b>Libellen</b> stürzen auf dich zu – spring oder lauf weg. Jeder Treffer kostet ein Herz.</div></div>' +
+    '<p>Nach jedem Teich wählst du eine Verbesserung. Mit den gesammelten  Seerosen kaufst du in der Werkstatt dauerhafte Kräfte. Ziehen rechts = Kamera drehen.</p>';
 }
 function startKarte() {
   modus = 'menu'; pause = true;
-  var h = '<h1>Quakflut</h1><p>Hüpf, schnapp und schwimm – ein Frosch, ein Teich, die Flut kommt!</p><p>🪷 ' + SAVE.lilien + ' Seerosen · Bester Lauf: ' + SAVE.best + ' Fliegen</p><div class="knoepfe">';
+  var h = '<h1>Quakflut</h1><p>Hüpf, schnapp und schwimm – ein Frosch, ein Teich, die Flut kommt!</p><p> ' + SAVE.lilien + ' Seerosen · Bester Lauf: ' + SAVE.best + ' Fliegen</p><div class="knoepfe">';
   if (SAVE.run) h += '<button class="knopf haupt" id="weitBtn">Weiterspielen (Teich ' + SAVE.run.raum + ')</button><button class="knopf" id="neuBtn">Neuer Lauf</button>';
   else h += '<button class="knopf haupt" id="neuBtn">Neuer Lauf</button>';
-  h += '<button class="knopf" id="werkBtn">🛠 Werkstatt</button><button class="knopf" id="hilfeBtn">So geht’s</button></div>';
+  h += '<button class="knopf" id="werkBtn"> Werkstatt</button><button class="knopf" id="hilfeBtn">So geht’s</button></div>';
   karte(h);
   if (SAVE.run) el('weitBtn').onclick = function () { tonStart(); Run = SAVE.run; starteRaum(); };
   el('neuBtn').onclick = function () { tonStart(); Run = neuerLauf(); SAVE.run = null; starteRaum(); };
@@ -175,10 +176,10 @@ function startKarte() {
   el('hilfeBtn').onclick = function () { karte('<h2>So geht’s</h2>' + hilfeHtml() + '<div class="knoepfe"><button class="knopf haupt" id="zBtn">Zurück</button></div>'); el('zBtn').onclick = startKarte; };
 }
 function werkKarte() {
-  var h = '<h2>Werkstatt</h2><p>🪷 ' + SAVE.lilien + ' Seerosen</p>';
+  var h = '<h2>Werkstatt</h2><p> ' + SAVE.lilien + ' Seerosen</p>';
   WERK.forEach(function (w) {
     var lv = SAVE.up[w.id], voll = lv >= 3, preis = voll ? 0 : w.preis[lv];
-    h += '<div class="wahl"><div class="bild">' + w.e + '</div><div style="flex:1"><b>' + w.n + ' (Stufe ' + lv + '/3)</b><span>' + w.t + '</span></div><button class="knopf" data-w="' + w.id + '"' + (voll || SAVE.lilien < preis ? ' disabled' : '') + '>' + (voll ? 'Max' : '🪷 ' + preis) + '</button></div>';
+    h += '<div class="wahl"><div class="bild">' + w.e + '</div><div style="flex:1"><b>' + w.n + ' (Stufe ' + lv + '/3)</b><span>' + w.t + '</span></div><button class="knopf" data-w="' + w.id + '"' + (voll || SAVE.lilien < preis ? ' disabled' : '') + '>' + (voll ? 'Max' : ' ' + preis) + '</button></div>';
   });
   h += '<div class="knoepfe"><button class="knopf haupt" id="zBtn">Zurück</button></div>';
   karte(h);
@@ -192,7 +193,7 @@ function menuKarte() {
   pause = true;
   var gr = ['Niedrig', 'Mittel', 'Hoch'];
   var h = '<h2>Pause</h2><div class="zeile" style="margin-bottom:10px">' + gr.map(function (n, i) { return '<button class="knopf gr' + (SAVE.grafik === i ? ' an' : '') + '" data-g="' + i + '">' + n + '</button>'; }).join('') + '</div><p>Grafik</p>' +
-    '<div class="knoepfe"><button class="knopf haupt" id="weiterBtn">Weiter</button><button class="knopf" id="tonBtn2">' + (SAVE.ton ? '🔊 Ton an' : '🔇 Ton aus') + '</button><button class="knopf" id="hilfeBtn">So geht’s</button><button class="knopf rot" id="endeBtn">Lauf abbrechen</button></div>';
+    '<div class="knoepfe"><button class="knopf haupt" id="weiterBtn">Weiter</button><button class="knopf" id="tonBtn2">' + (SAVE.ton ? ' Ton an' : ' Ton aus') + '</button><button class="knopf" id="hilfeBtn">So geht’s</button><button class="knopf rot" id="endeBtn">Lauf abbrechen</button></div>';
   karte(h);
   el('weiterBtn').onclick = function () { zu(); pause = false; };
   el('tonBtn2').onclick = function () { SAVE.ton = !SAVE.ton; speichern(); tonAnwenden(); menuKarte(); };
@@ -227,7 +228,7 @@ function lauf_vorbei(sieg, text) {
   if (lil < 0) lil = 0;
   SAVE.lilien += lil; if (fl > SAVE.best) SAVE.best = fl; SAVE.run = null; speichern();
   if (!sieg) SND.weg();
-  karte('<h1>' + (sieg ? 'Froschkönig!' : 'Lauf vorbei') + '</h1><p>' + text + '</p><p>🪰 ' + fl + ' Fliegen gefangen<br>🪷 +' + lil + ' Seerosen verdient</p><div class="knoepfe"><button class="knopf haupt" id="neuBtn">Nochmal</button><button class="knopf" id="werkBtn">🛠 Werkstatt</button><button class="knopf" id="menBtn">Hauptmenü</button></div>');
+  karte('<h1>' + (sieg ? 'Froschkönig!' : 'Lauf vorbei') + '</h1><p>' + text + '</p><p> ' + fl + ' Fliegen gefangen<br> +' + lil + ' Seerosen verdient</p><div class="knoepfe"><button class="knopf haupt" id="neuBtn">Nochmal</button><button class="knopf" id="werkBtn"> Werkstatt</button><button class="knopf" id="menBtn">Hauptmenü</button></div>');
   el('neuBtn').onclick = function () { Run = neuerLauf(); starteRaum(); };
   el('werkBtn').onclick = function () { werkKarte(); };
   el('menBtn').onclick = startKarte;
@@ -235,9 +236,9 @@ function lauf_vorbei(sieg, text) {
 }
 function hud() {
   if (!Run || !Raum) return;
-  var herzen = ''; for (var i = 0; i < Run.max; i++) herzen += i < Run.herz ? '❤️' : '🖤';
+  var herzen = ''; for (var i = 0; i < Run.max; i++) herzen += i < Run.herz ? '' : '';
   var z = Math.max(0, Math.ceil(Raum.zeit - Raum.t));
-  el('info').innerHTML = '<div class="chip">' + herzen + '</div><div class="chip">Teich ' + Run.raum + '/' + NRAUM + '</div><div class="chip">🪰 ' + Raum.gefangen + '<small>/' + Raum.quota + '</small></div><div class="chip">⏱ ' + z + '</div>';
+  el('info').innerHTML = '<div class="chip">' + herzen + '</div><div class="chip">Teich ' + Run.raum + '/' + NRAUM + '</div><div class="chip"> ' + Raum.gefangen + '<small>/' + Raum.quota + '</small></div><div class="chip"> ' + z + '</div>';
 }
 
 // ======================= 3D =======================

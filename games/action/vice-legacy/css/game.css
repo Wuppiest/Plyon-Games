@@ -203,7 +203,7 @@ body:has(#menu:not(.hidden)) #touch{display:none}
 .mm-item.on{transform:translateX(10px)}.mm-item.on .mm-t{opacity:1;color:#ffd0a0}.mm-item.on::before{transform:scaleY(1)}
 .mm-item.mm-primary .mm-t{font-size:clamp(34px,4.2vw,50px);opacity:1;background:linear-gradient(90deg,#fff,#ffe3b0);-webkit-background-clip:text;background-clip:text;color:transparent}
 .mm-item.mm-primary{margin-bottom:10px}
-.mm-item.mm-primary::after{content:"▶";position:absolute;right:-26px;top:50%;transform:translateY(-62%);font-size:22px;color:#ff2d95;animation:mmPulse 1.6s ease-in-out infinite}
+.mm-item.mm-primary::after{content:"";position:absolute;right:-26px;top:50%;transform:translateY(-62%);font-size:22px;color:#ff2d95;animation:mmPulse 1.6s ease-in-out infinite}
 .mm-item.mm-small .mm-t{font-size:16px;letter-spacing:.14em;opacity:.6}
 .mm-nav .mm-item:nth-child(1){animation-delay:.15s}.mm-nav .mm-item:nth-child(2){animation-delay:.2s}.mm-nav .mm-item:nth-child(3){animation-delay:.25s}.mm-nav .mm-item:nth-child(4){animation-delay:.3s}.mm-nav .mm-item:nth-child(5){animation-delay:.35s}.mm-nav .mm-item:nth-child(6){animation-delay:.4s}
 .mm-panel{position:absolute;right:max(3vw,16px);top:50%;transform:translateY(-50%);width:min(560px,92vw);max-height:78vh;display:flex;flex-direction:column;background:rgba(14,8,32,.72);

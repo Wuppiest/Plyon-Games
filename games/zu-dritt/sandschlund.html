@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
+<script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Sandschlund</title>
@@ -57,7 +58,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#3a2414;font-family:
 <canvas id="cv"></canvas>
 <div id="top"><button class="btn sec" id="menuBtn" aria-label="Menü">☰</button><div class="pc" id="pc0"></div><div class="pc" id="pc1"></div><div class="pc" id="pc2"></div></div>
 <div id="round"></div>
-<div id="bot"><div id="status">…</div><button class="btn sec" id="undoBtn">↩</button><button class="btn" id="okBtn">Ziehen</button></div>
+<div id="bot"><div id="status">…</div><button class="btn sec" id="undoBtn"></button><button class="btn" id="okBtn">Ziehen</button></div>
 <div id="toast"></div>
 
 <div class="ov" id="ovStart"><div class="card">
@@ -73,7 +74,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#3a2414;font-family:
 <div class="ov hide" id="ovHelp"><div class="card">
   <h2 id="hT"></h2><canvas id="hC"></canvas><p id="hP"></p>
   <div class="dots" id="hD"></div>
-  <div class="hrow"><button class="btn sec" id="hPrev">◀</button><button class="btn" id="hNext">Weiter</button></div>
+  <div class="hrow"><button class="btn sec" id="hPrev"></button><button class="btn" id="hNext">Weiter</button></div>
 </div></div>
 
 <div class="ov hide" id="ovMenu"><div class="card">
@@ -667,7 +668,7 @@ function hud(){
     const el=$('pc'+p);el.style.setProperty('--c',COL[p]);
     el.className='pc'+(S.turn===p&&!S.done?' on':'')+(S.out[p]?' out':'');
     let carry=0;for(let i=0;i<3;i++)if(S.b[p*3+i][2])carry++;
-    const ck=clockLeft&&clockLeft[p]!=null?'⏱ '+fmt(clockLeft[p]):'';
+    const ck=clockLeft&&clockLeft[p]!=null?' '+fmt(clockLeft[p]):'';
     el.innerHTML='<div class="nm"><i class="dot"></i><span>'+esc(names[p]||CNAME[p])+(p===seat?' (du)':'')+'</span></div><div class="row"><span class="sc">'+S.sc[p]+'</span><span>'+(carry?'trägt '+carry:'')+'</span><span>'+ck+'</span></div>';
   }
   const left=S.n-S.step;
@@ -723,7 +724,7 @@ function showEnd(){
   const me=rk.indexOf(seat);
   $('eT').textContent=S.out[seat]?'Partie vorbei':me===0?'Du hast gewonnen!':'Der Sand legt sich';
   $('eP').textContent=me===0&&!S.out[seat]?'Deine Käfer haben die meisten Sonnensteine heimgebracht.':'Platz '+(me+1)+'. Nächstes Mal schnappst du dir die Glutsteine!';
-  $('eR').innerHTML=rk.map((p,i)=>'<div><span class="pl">'+['🥇','🥈','🥉'][i]+'</span><i class="dot" style="background:'+COL[p]+'"></i>'+esc(names[p])+(S.out[p]?' (aufgegeben)':'')+'<span class="pt">'+S.sc[p]+' Punkte</span></div>').join('');
+  $('eR').innerHTML=rk.map((p,i)=>'<div><span class="pl">'+['','',''][i]+'</span><i class="dot" style="background:'+COL[p]+'"></i>'+esc(names[p])+(S.out[p]?' (aufgegeben)':'')+'<span class="pt">'+S.sc[p]+' Punkte</span></div>').join('');
   $('eAgain').style.display=mode==='test'?'':'none';
   $('ovEnd').classList.remove('hide');
   if(me===0&&!S.out[seat])SFX.win();

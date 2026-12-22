@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head>
+<script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Plätzchenwirbel</title>
@@ -51,7 +52,7 @@ html, body { margin:0; width:100vw; height:100vh; overflow:hidden; background:#3
 .wk svg { width:42px; height:42px; }
 .wk:active, .wk.druck { transform:translateY(3px) scale(.96); box-shadow:0 1px 0 #0005; }
 .wk.zu { filter:grayscale(1) brightness(.6); }
-.wk.zu::after { content:"🔒"; position:absolute; font-size:18px; right:-4px; bottom:-6px; filter:none; }
+.wk.zu::after { content:""; position:absolute; font-size:18px; right:-4px; bottom:-6px; filter:none; }
 .wk .taste { position:absolute; left:3px; top:1px; font-size:10px; font-weight:900; color:var(--schoko2); opacity:.7; }
 .wk.neu { animation:neuKnopf .6s ease-out 3; }
 @keyframes neuKnopf { 50% { transform:scale(1.25); box-shadow:0 0 0 6px var(--gold); } }
@@ -671,9 +672,9 @@ function gastBauen(ti) {
   const PHASE_FORMEN = [2, 3, 4], PHASE_GUSS = [2, 3, 4];
   const STERNE = [1200, 2500, 4500];       // Punkte für 1, 2, 3 Sterne
   const DEKO = [
-    { name: 'Lichterkette', bild: '💡', ab: 20 }, { name: 'Lebkuchenhaus', bild: '🏠', ab: 60 },
-    { name: 'Weihnachtsstern', bild: '🌺', ab: 120 }, { name: 'Schneemann vorm Fenster', bild: '⛄', ab: 200 },
-    { name: 'Holz-Rentier', bild: '🦌', ab: 320 },
+    { name: 'Lichterkette', bild: '', ab: 20 }, { name: 'Lebkuchenhaus', bild: '', ab: 60 },
+    { name: 'Weihnachtsstern', bild: '', ab: 120 }, { name: 'Schneemann vorm Fenster', bild: '', ab: 200 },
+    { name: 'Holz-Rentier', bild: '', ab: 320 },
   ];
 
   // ---------- Speichern (ein Schlüssel) ----------
@@ -1279,7 +1280,7 @@ function gastBauen(ti) {
   function startSchirm() {
     state = 'menu'; $('hud').classList.remove('an'); Ton.musik(false);
     zeigen('<div class="logo">Plätzchen<b>wirbel</b></div><div class="unter">Die Weihnachtsbäckerei im Wirbelwind</div>' +
-      '<div class="info"><span class="chip">🏆 Rekord ' + S.rek.toLocaleString('de-DE') + '</span><span class="chip sterne">' + sterneHTML(S.sterne) + '</span><span class="chip">🍪 ' + S.kekse + ' verkauft</span></div>' +
+      '<div class="info"><span class="chip"> Rekord ' + S.rek.toLocaleString('de-DE') + '</span><span class="chip sterne">' + sterneHTML(S.sterne) + '</span><span class="chip"> ' + S.kekse + ' verkauft</span></div>' +
       '<button class="knopf haupt" data-a="los">Backen!</button>' +
       '<div class="reihe"><button class="knopf klein" data-a="hilfe">So geht\'s</button><button class="knopf klein" data-a="deko">Backstube</button></div>' +
       einstellungen() + '<div class="mini">Eine Schicht dauert 3 Minuten. Mach so viele Gäste glücklich wie möglich!</div>', 'start');
@@ -1303,7 +1304,7 @@ function gastBauen(ti) {
   function backstube() {
     const naechste = DEKO.find((d) => S.kekse < d.ab);
     zeigen('<h2>Deine Backstube</h2><div class="unter">Jedes verkaufte Plätzchen zählt. So wird deine Backstube immer gemütlicher.</div>' +
-      '<div class="raster">' + DEKO.map((d) => '<div class="karte ' + (S.kekse >= d.ab ? '' : 'zu') + '"><div class="bild">' + (S.kekse >= d.ab ? d.bild : '🔒') + '</div><b>' + d.name + '</b><small>' + (S.kekse >= d.ab ? 'steht schon da' : 'ab ' + d.ab + ' Plätzchen') + '</small></div>').join('') + '</div>' +
+      '<div class="raster">' + DEKO.map((d) => '<div class="karte ' + (S.kekse >= d.ab ? '' : 'zu') + '"><div class="bild">' + (S.kekse >= d.ab ? d.bild : '') + '</div><b>' + d.name + '</b><small>' + (S.kekse >= d.ab ? 'steht schon da' : 'ab ' + d.ab + ' Plätzchen') + '</small></div>').join('') + '</div>' +
       (naechste ? '<div class="label">Bis „' + naechste.name + '“: ' + S.kekse + ' / ' + naechste.ab + '</div><div class="balken"><div style="width:' + Math.min(100, S.kekse / naechste.ab * 100) + '%"></div></div>' : '<div class="neuBox">Alles freigeschaltet – wunderbar!</div>') +
       '<button class="knopf" data-a="menu">Zurück</button>', '', true);
   }

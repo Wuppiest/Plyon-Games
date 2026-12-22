@@ -1,4 +1,5 @@
-<!DOCTYPE html><html lang="de"><head><meta charset="utf-8">
+<!DOCTYPE html><html lang="de"><head>
+<script src="../../assets/icons.js"></script><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Heuhatz</title>
 <style>
@@ -31,7 +32,7 @@ p{font-size:16px;line-height:1.4}
 <div id="load"></div>
 <div id="stick" class="hide"><div id="knob"></div></div>
 <div id="msg"></div>
-<div class="ov" id="ovStart"><div class="box"><h1>🚜 Heuhatz</h1>
+<div class="ov" id="ovStart"><div class="box"><h1> Heuhatz</h1>
 <p>Drei Bauernhöfe, eine Wiese! Wer dran ist, fährt <b>40 Sekunden</b> Traktor.</p>
 <canvas id="demo" width="400" height="110"></canvas>
 <p>Fahr über Heuballen (dein Anhänger fasst 6). Bring sie zur <b>roten Scheune</b> – erst dann zählen sie! Goldballen = 3 Punkte. Weich den Hühnern aus, sonst flattern sie und du verlierst Zeit.</p>
@@ -94,7 +95,7 @@ function refresh(){if(!M.state)return;drawSb();var s=M.state;
 function esc(t){return String(t).replace(/[<>&"]/g,function(c){return {'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]})}
 function drawSb(){var s=M.state,h='';for(var i=0;i<3;i++)h+='<div class="sc'+(i===M.turn?' on':'')+'" style="color:'+COLORS[i]+'">'+esc(M.names[i])+(s.out[i]?' ✗':'')+': <span style="color:#fff">'+s.scores[i]+'</span></div>';$('sb').innerHTML=h}
 function showEnd(){var s=M.state,rk=ranking(s),h='';running=false;$('ovStart').classList.add('hide');
- var pl=['🥇','🥈','🥉'];rk.forEach(function(p,i){h+=pl[i]+' '+esc(M.names[p])+': '+s.scores[p]+' Punkte<br>'});
+ var pl=['','',''];rk.forEach(function(p,i){h+=pl[i]+' '+esc(M.names[p])+': '+s.scores[p]+' Punkte<br>'});
  $('eT').textContent=rk[0]===M.seat?'Du bist Erntekönig!':esc(M.names[rk[0]])+' gewinnt!';$('eP').innerHTML=h;$('ovEnd').classList.remove('hide');$('bAgain').classList.toggle('hide',!M.test);
  if(rk[0]===M.seat)confetti()}
 $('bAgain').onclick=function(){$('ovEnd').classList.add('hide');M.state=newState();M.turn=0;M.ver=0;M.status='play';refresh()};
@@ -188,7 +189,7 @@ function draw(dt,t){me.position.set(P.x,0,P.z);me.rotation.y=P.a;me.rotation.z=M
  parts=parts.filter(function(p){p.t-=dt*1.4;p.vy-=12*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;return p.t>0&&p.y>0});pIM.count=parts.length;parts.forEach(function(p,i){dm.position.set(p.x,p.y,p.z);dm.scale.setScalar(p.t);dm.updateMatrix();pIM.setMatrixAt(i,dm.matrix)});pIM.instanceMatrix.needsUpdate=true;dm.scale.setScalar(1);
  ring.material.opacity=P.load.length?.5+Math.sin(t*6)*.3:.25;
  sun.position.set(P.x+20,40,P.z+15);sun.target.position.set(P.x,0,P.z);sun.target.updateMatrixWorld();
- $('tm').textContent=running?'⏱ '+Math.ceil(T)+'  🌾 '+score:'Heuhatz'}
+ $('tm').textContent=running?' '+Math.ceil(T)+'   '+score:'Heuhatz'}
 // Schleife + automatische Grafikstufe
 var last=performance.now(),slow=0,tt=0;
 function loop(now){requestAnimationFrame(loop);var dt=Math.min(.05,(now-last)/1000);last=now;if(paused||panic||document.hidden)return;tt+=dt;

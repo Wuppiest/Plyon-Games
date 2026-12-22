@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8">
+<html lang="de"><head>
+<script src="../../assets/icons.js"></script><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Brandungsritt</title>
 <style>
@@ -30,13 +31,13 @@ button.s{background:rgba(255,255,255,.85);color:#063;box-shadow:0 4px 0 #8aa}
 <div class="hud" id="hud"></div>
 <div id="top"></div>
 <button id="jump">Sprung</button>
-<div id="btns"><button class="s" id="bSnd">🔊</button><button class="s" id="bPause">II</button></div>
+<div id="btns"><button class="s" id="bSnd"></button><button class="s" id="bPause">II</button></div>
 
 <div class="ov" id="ovStart"><div class="card">
 <h1>Brandungsritt</h1>
 <p>Vier Surfer, eine Bucht. Wer reitet die Wellen am schönsten?</p>
 <div id="how"><svg viewBox="0 0 300 120"><rect width="300" height="120" rx="14" fill="#2a9fc4"/><path d="M0 80 Q40 60 80 80 T160 80 T240 80 T320 80 V120 H0Z" fill="#7fd6ea"/><g id="hsurf"><rect x="120" y="68" width="60" height="9" rx="4" fill="#ff7a59"/><circle cx="150" cy="44" r="8" fill="#ffd2a1"/><rect x="144" y="52" width="12" height="16" rx="5" fill="#ffcf4a"/><animateTransform attributeName="transform" type="translate" values="-60 0;60 -6;-60 0" dur="3s" repeatCount="indefinite"/></g><circle cx="60" cy="72" r="6" fill="#fff4d6"/><circle cx="250" cy="70" r="12" fill="none" stroke="#ffe36b" stroke-width="4"/></svg></div>
-<p>👉 <b>Ziehen</b> oder <b>A/D</b>: lenken. <b>Sprung</b>-Knopf oder <b>Leertaste</b>: springen.<br>🐚 Muscheln sammeln, durch ⭕ Ringe springen.<br>In der Luft <b>Q/E</b> oder links/rechts tippen: drehen. Ganze Drehung = Bonus!<br>Bojen ausweichen. Nach deinem Ritt legst du <b>2 Bojen</b> für den Nächsten.</p>
+<p> <b>Ziehen</b> oder <b>A/D</b>: lenken. <b>Sprung</b>-Knopf oder <b>Leertaste</b>: springen.<br> Muscheln sammeln, durch  Ringe springen.<br>In der Luft <b>Q/E</b> oder links/rechts tippen: drehen. Ganze Drehung = Bonus!<br>Bojen ausweichen. Nach deinem Ritt legst du <b>2 Bojen</b> für den Nächsten.</p>
 <div class="row"><button id="bGo">Los geht's</button></div>
 <p id="gfxRow" style="font-size:14px">Grafik: <button class="s" data-g="0">Niedrig</button> <button class="s" data-g="1">Mittel</button> <button class="s" data-g="2">Hoch</button></p>
 </div></div>
@@ -84,7 +85,7 @@ function sfx(n){if(n==='shell'){tone(880,.12,'triangle',.2);setTimeout(function(
  else if(n==='ring'){tone(660,.3,'sine',.2,1320)}else if(n==='jump'){tone(300,.25,'sine',.15,600)}
  else if(n==='bonk'){tone(180,.3,'square',.12,80)}else if(n==='trick'){[523,659,784,1047].forEach(function(f,i){setTimeout(function(){tone(f,.18,'triangle',.18)},i*70)})}
  else if(n==='win'){[523,659,784,659,784,1047].forEach(function(f,i){setTimeout(function(){tone(f,.25,'triangle',.2)},i*140)})}}
-function sndBtn(){$('bSnd').textContent=save.snd?'🔊':'🔇';if(master)master.gain.value=save.snd?0.5:0}
+function sndBtn(){$('bSnd').textContent=save.snd?'':'';if(master)master.gain.value=save.snd?0.5:0}
 $('bSnd').onclick=function(){audio();save.snd=save.snd?0:1;store();sndBtn()};sndBtn();
 // rng
 function rng(seed){var s=seed>>>0||1;return function(){s^=s<<13;s>>>=0;s^=s>>>17;s^=s<<5;s>>>=0;return s/4294967296}}
@@ -130,7 +131,7 @@ var G={seat:0,names:['Du','Kai','Lina','Ole'],state:null,turn:0,ver:0,status:'pl
 var started=false,paused=false,panic=false,mode='idle';
 function newState(){var r=G.settings&&[3,5,7].indexOf(G.settings.runden)>=0?G.settings.runden:5;return{round:1,maxR:r,scores:[0,0,0,0],seed:(Math.random()*1e9)|0,buoys:[],out:[false,false,false,false],log:[]}}
 function valid(s){return s&&typeof s==='object'&&Array.isArray(s.scores)&&s.scores.length===4&&Array.isArray(s.buoys)&&s.buoys.length<=2&&typeof s.round==='number'}
-function hud(){var h='';for(var i=0;i<4;i++){h+='<div class="pl'+(G.turn===i&&G.status==='play'?' on':'')+'" style="color:'+CSS[i]+'">'+esc(G.names[i]||('Spieler '+(i+1)))+(G.state&&G.state.out[i]?' 🏳️':'')+': '+(G.state?G.state.scores[i]:0)+'</div>'}$('hud').innerHTML=h}
+function hud(){var h='';for(var i=0;i<4;i++){h+='<div class="pl'+(G.turn===i&&G.status==='play'?' on':'')+'" style="color:'+CSS[i]+'">'+esc(G.names[i]||('Spieler '+(i+1)))+(G.state&&G.state.out[i]?' ':'')+': '+(G.state?G.state.scores[i]:0)+'</div>'}$('hud').innerHTML=h}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function top(t){$('top').textContent=t}
 function msg(t,p,cb,btn){$('msgT').textContent=t;$('msgP').innerHTML=p;$('ovMsg').classList.remove('hide');$('msgB').textContent=btn||'OK';$('msgB').style.display=cb===null?'none':'';$('msgB').onclick=function(){$('ovMsg').classList.add('hide');if(cb)cb()}}
@@ -145,7 +146,7 @@ function finishTurn(pts,buoys){var s=JSON.parse(JSON.stringify(G.state)),me=G.tu
  if(s.round>s.maxR||s.out.filter(function(o){return!o}).length<2){G.status='done';var rk=ranking(s);if(!G.test)post({type:'plyon:mp:end',state:s,winner:rk[0],ranking:rk,reason:'Alle Runden gesurft'});showEnd();return}
  if(!G.test)post({type:'plyon:mp:move',state:s,turn:t,ver:v});refresh();if(G.test)botMaybe()}
 function ranking(s){return[0,1,2,3].sort(function(a,b){return(s.out[a]-s.out[b])||(s.scores[b]-s.scores[a])})}
-function showEnd(){mode='end';hud();top('');var rk=ranking(G.state),h='';rk.forEach(function(p,i){h+='<p style="font-size:'+(i?17:22)+'px;color:'+CSS[p]+';font-weight:800">'+(['🥇','🥈','🥉','4.'][i])+' '+esc(G.names[p])+' – '+G.state.scores[p]+' Punkte</p>'});$('endL').innerHTML=h;$('endT').textContent=rk[0]===G.seat?'Du bist Wellenkönig!':'Siegerehrung';$('ovEnd').classList.remove('hide');sfx('win')}
+function showEnd(){mode='end';hud();top('');var rk=ranking(G.state),h='';rk.forEach(function(p,i){h+='<p style="font-size:'+(i?17:22)+'px;color:'+CSS[p]+';font-weight:800">'+(['','','','4.'][i])+' '+esc(G.names[p])+' – '+G.state.scores[p]+' Punkte</p>'});$('endL').innerHTML=h;$('endT').textContent=rk[0]===G.seat?'Du bist Wellenkönig!':'Siegerehrung';$('ovEnd').classList.remove('hide');sfx('win')}
 // bots (test mode)
 function botMaybe(){if(!G.test||G.status!=='play'||G.turn===G.seat)return;var who=G.turn;setTimeout(function(){if(G.turn!==who||G.status!=='play')return;var pts=Math.round(90+Math.random()*140-G.state.buoys.length*15);var r=Math.random;var a=(r()*5)|0,b=(a+1+((r()*4)|0))%5;finishTurn(Math.max(10,pts),[a,b])},2200)}
 // ride
@@ -184,13 +185,13 @@ function step(dt){var t=P.time+=dt;
   else if((u.k==='buoy'||u.k==='rock')&&dx<1.2&&P.y<u.y+1.2&&P.stun<=0){u.hit=true;P.stun=1.2;P.pts=Math.max(0,P.pts-10);sfx('bonk');splash(P.x,.5,-P.z,20);pop('Platsch! -10','#ff5a5a')}});
  if(parts){var p=parts.pts.geometry.attributes.position;for(var i=0;i<parts.n;i++){var v=parts.v[i];if(v[3]<=0)continue;v[1]-=12*dt;v[3]-=dt;p.setXYZ(i,p.getX(i)+v[0]*dt,p.getY(i)+v[1]*dt,p.getZ(i)+v[2]*dt);if(v[3]<=0)p.setY(i,-50)}p.needsUpdate=true}
  if(!P.air&&P.stun<=0&&Math.random()<dt*20)splash(P.x+(Math.random()-.5),0,-P.z+1.2,1);
- top('⏱ '+Math.max(0,Math.ceil(RIDE-t))+'  ·  '+P.pts+' Punkte');
+ top(' '+Math.max(0,Math.ceil(RIDE-t))+'  ·  '+P.pts+' Punkte');
  if(t>=RIDE&&!P.air)endRide();}
 function land(){var turns=Math.abs(P.spin)/(Math.PI*2),rest=turns-Math.round(turns);splash(P.x,0,-P.z,14);
  if(Math.round(turns)>=1&&Math.abs(rest)<0.2){var b=Math.round(turns)*25;P.pts+=b;P.tricks++;sfx('trick');pop((Math.round(turns)>1?Math.round(turns)+'× ':'')+'Drehung! +'+b,'#7fffd4')}
  else if(turns>0.25){P.stun=1;P.pts=Math.max(0,P.pts-10);sfx('bonk');pop('Gekippt! -10','#ff5a5a')}P.spin=0}
 function endRide(){mode='after';$('jump').style.display='none';top('');var nx=G.turn,s=JSON.parse(JSON.stringify(G.state));var n2=nextTurn(s,G.turn);
- msg('Welle geschafft!','🐚 '+P.shells+' Muscheln · ⭕ '+P.rings+' Ringe · 🌀 '+P.tricks+' Drehungen<br><b>'+P.pts+' Punkte</b>',function(){if(s.round>s.maxR){finishTurn(P.pts,[]);mode='idle';return}buoyPick(n2)},'Weiter')}
+ msg('Welle geschafft!',' '+P.shells+' Muscheln ·  '+P.rings+' Ringe ·  '+P.tricks+' Drehungen<br><b>'+P.pts+' Punkte</b>',function(){if(s.round>s.maxR){finishTurn(P.pts,[]);mode='idle';return}buoyPick(n2)},'Weiter')}
 var sel=[];function buoyPick(next){sel=[];$('buoyP').textContent='Für '+(G.names[next]||'?')+' – mach es spannend!';var h='';for(var i=0;i<LANES;i++)h+='<button data-l="'+i+'">'+(i+1)+'</button>';$('lanes').innerHTML=h;$('bBuoy').disabled=true;$('ovBuoy').classList.remove('hide');
  Array.prototype.forEach.call($('lanes').children,function(b){b.onclick=function(){var l=+b.dataset.l,ix=sel.indexOf(l);if(ix>=0)sel.splice(ix,1);else if(sel.length<2)sel.push(l);Array.prototype.forEach.call($('lanes').children,function(c){c.classList.toggle('sel',sel.indexOf(+c.dataset.l)>=0)});$('bBuoy').disabled=sel.length!==2}})}
 $('bBuoy').onclick=function(){$('ovBuoy').classList.add('hide');clearObjs();mode='idle';finishTurn(P.pts,sel.slice())};

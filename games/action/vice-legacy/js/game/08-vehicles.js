@@ -384,7 +384,7 @@ class VehicleSystem {
   }
   // Polizeihubschrauber (kinematisch) ab 4 Sternen
   updatePoliceHeli(dt) {
-    if (Wanted.level >= 4 && GS.playing && !this.heli) { const f = Player.targetPos(); const h = this.spawn('polmav', f.x + 200, f.z + 200, 0, { color: '#1d2b4a' }); h.pos.y = f.y + 80; h.policeHeli = true; h.rotorSpin = 1; h.setOccupant(DriverPool.get({ skin: pick(SKINS), shirt: '#1d2b4a', pants: '#1a2238', hair: '#111', hairStyle: 'cap' })); h.occupant._pool = true; this.heli = h; UI.notify('🚁 Polizeihubschrauber im Anflug!'); }
+    if (Wanted.level >= 4 && GS.playing && !this.heli) { const f = Player.targetPos(); const h = this.spawn('polmav', f.x + 200, f.z + 200, 0, { color: '#1d2b4a' }); h.pos.y = f.y + 80; h.policeHeli = true; h.rotorSpin = 1; h.setOccupant(DriverPool.get({ skin: pick(SKINS), shirt: '#1d2b4a', pants: '#1a2238', hair: '#111', hairStyle: 'cap' })); h.occupant._pool = true; this.heli = h; UI.notify(' Polizeihubschrauber im Anflug!'); }
     const h = this.heli; if (!h) return; if (h.dead || h.removed) { if (h.dead && h.deadT > 10) { this.remove(h); } if (h.removed || h.deadT > 10) this.heli = null; return; }
     if (Wanted.level < 3) { h.vel.set(0, 8, 0); h.pos.addScaledVector(h.vel, dt); if (h.camDist() > 500) { this.remove(h); this.heli = null; } return; }
     const t = Player.targetPos(), want = tmpV2.set(t.x + Math.sin(GameTime * 0.3) * 35, Math.max(t.y, terrainHeight(t.x, t.z)) + 32, t.z + Math.cos(GameTime * 0.3) * 35);

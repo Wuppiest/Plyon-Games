@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
+<script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Wer bin ich?</title>
@@ -92,9 +93,9 @@ button{font:inherit;color:inherit;cursor:pointer;border:0}
   </div>
   <div id="bar">
     <div id="status">Lade …</div>
-    <button class="btn main" id="bAsk">❓ Frage stellen</button>
-    <button class="btn" id="bGuess">🎯 Raten</button>
-    <button class="btn" id="bAuto" title="Alle Figuren umklappen, die nicht mehr passen">🪄 Umklappen</button>
+    <button class="btn main" id="bAsk"> Frage stellen</button>
+    <button class="btn" id="bGuess"> Raten</button>
+    <button class="btn" id="bAuto" title="Alle Figuren umklappen, die nicht mehr passen"> Umklappen</button>
   </div>
 </div>
 
@@ -103,8 +104,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:0}
   <p>Jeder von euch bekommt eine <b>geheime Figur</b> aus der Monster-Bande. Wer zuerst die Figur des anderen errät, gewinnt!</p>
   <div class="how">
     <div><b>1</b><span>Stell eine Ja/Nein-Frage, z. B. „Trägt deine Figur einen Hut?“. Das Gerät deines Gegners antwortet automatisch und ehrlich.</span></div>
-    <div><b>2</b><span>Tippe Figuren an, die nicht mehr passen – sie klappen um. „🪄 Umklappen“ macht das für dich.</span></div>
-    <div><b>3</b><span>Bist du sicher? „🎯 Raten“, Figur antippen, bestätigen. Richtig = gewonnen. Falsch = verloren!</span></div>
+    <div><b>2</b><span>Tippe Figuren an, die nicht mehr passen – sie klappen um. „ Umklappen“ macht das für dich.</span></div>
+    <div><b>3</b><span>Bist du sicher? „ Raten“, Figur antippen, bestätigen. Richtig = gewonnen. Falsch = verloren!</span></div>
   </div>
   <p id="startInfo"></p>
   <div class="row"><button class="btn main" id="bStart">Los geht's</button></div>
@@ -123,9 +124,9 @@ button{font:inherit;color:inherit;cursor:pointer;border:0}
 
 <div id="scrMenu" class="scr"><div class="box">
   <h2>Menü</h2>
-  <div class="toggle"><button id="tSound">🔊 Ton an</button></div>
+  <div class="toggle"><button id="tSound"> Ton an</button></div>
   <div class="toggle" id="tGfx"><button data-g="niedrig">Niedrig</button><button data-g="mittel">Mittel</button><button data-g="hoch">Hoch</button></div>
-  <div class="row"><button class="btn" id="bHelp">So geht's</button><button class="btn" id="bResign">🏳️ Aufgeben</button></div>
+  <div class="row"><button class="btn" id="bHelp">So geht's</button><button class="btn" id="bResign"> Aufgeben</button></div>
   <div class="row"><button class="btn main" data-close>Weiter</button></div>
 </div></div>
 
@@ -316,13 +317,13 @@ function render() {
   const mt = myTurn();
   $('bAsk').disabled = !mt || G.pickGuess;
   $('bGuess').disabled = !mt;
-  $('bGuess').textContent = G.pickGuess ? '✖ Doch nicht raten' : '🎯 Raten';
+  $('bGuess').textContent = G.pickGuess ? ' Doch nicht raten' : ' Raten';
   $('bAuto').disabled = !s || !s.log.some(l => l.by === me);
   let st;
   if (!s) st = 'Warte auf den Start …';
-  else if (s.e) st = s.e.w === me ? '🏆 Du hast gewonnen!' : s.e.w == null ? 'Unentschieden' : '😵 Verloren';
+  else if (s.e) st = s.e.w === me ? ' Du hast gewonnen!' : s.e.w == null ? 'Unentschieden' : ' Verloren';
   else if (G.status !== 'play') st = 'Die Partie ist vorbei.';
-  else if (mt) st = G.pickGuess ? '🎯 Tippe die Figur an, die du raten willst' : 'Du bist dran: Frage stellen oder raten';
+  else if (mt) st = G.pickGuess ? ' Tippe die Figur an, die du raten willst' : 'Du bist dran: Frage stellen oder raten';
   else st = `${G.names[1 - me]} ist dran …`;
   $('status').textContent = st;
   renderClock();
@@ -420,7 +421,7 @@ function finish() {
     if (rv && rv.s !== me) {
       const okHash = commit(rv.id, rv.salt) === s.c[rv.s];
       const okAns = s.log.every(l => l.by === rv.s || (l.k != null ? ans(DECK[rv.id], l.k) === l.a : (l.guess === rv.id) === l.a));
-      check = okHash && okAns ? '✔ Alle Antworten waren ehrlich.' : '⚠️ Achtung: Die Antworten passen nicht zur aufgedeckten Figur!';
+      check = okHash && okAns ? ' Alle Antworten waren ehrlich.' : ' Achtung: Die Antworten passen nicht zur aufgedeckten Figur!';
     }
     $('endCheck').textContent = check;
     $('bAgain').style.display = G.test ? '' : 'none';
@@ -558,7 +559,7 @@ $('bResign').onclick = () => {
 };
 $('bAgain').onclick = () => { hide('scrEnd'); document.querySelectorAll('.cd.win').forEach(x => x.classList.remove('win')); if (G.test) Test.start(); };
 document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => { b.closest('.scr').classList.remove('show'); if (G.pickGuess && b.closest('#scrConfirm')) { G.sel = null; render(); } });
-function syncMenu() { $('tSound').textContent = soundOn ? '🔊 Ton an' : '🔇 Ton aus'; const gf = LS.get('gfx', 'hoch'); document.querySelectorAll('#tGfx button').forEach(b => b.classList.toggle('on', b.dataset.g === gf)); document.body.style.setProperty('--anim', gf === 'niedrig' ? '0s' : ''); }
+function syncMenu() { $('tSound').textContent = soundOn ? ' Ton an' : ' Ton aus'; const gf = LS.get('gfx', 'hoch'); document.querySelectorAll('#tGfx button').forEach(b => b.classList.toggle('on', b.dataset.g === gf)); document.body.style.setProperty('--anim', gf === 'niedrig' ? '0s' : ''); }
 $('tSound').onclick = () => { soundOn = !soundOn; LS.set('snd', soundOn); syncMenu(); };
 $('tGfx').onclick = e => { const b = e.target.closest('[data-g]'); if (b) { LS.set('gfx', b.dataset.g); syncMenu(); } };
 addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.scr.show').forEach(x => x.id !== 'scrStart' && x.classList.remove('show')); });

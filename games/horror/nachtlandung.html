@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
+<script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -228,7 +229,7 @@ input[type=range]{width:220px;accent-color:#c2362f}
 </div></div>
 <div id="catScreen" class="screen hide"><div class="panel">
   <h2 data-i="chooseCat"></h2><div style="font-size:22px;color:var(--dim)" data-i="catSub"></div>
-  <div class="row" style="justify-content:center"><button class="opt" data-c="0">◀</button><div id="catName" style="width:300px;font-size:28px"></div><button class="opt" data-c="1">▶</button></div>
+  <div class="row" style="justify-content:center"><button class="opt" data-c="0"></button><div id="catName" style="width:300px;font-size:28px"></div><button class="opt" data-c="1"></button></div>
   <button class="mbtn" id="bCatOk" data-i="thisOne"></button>
 </div></div>
 <div id="pauseMenu" class="screen hide" style="background:rgba(0,0,0,.7)">
@@ -1222,7 +1223,7 @@ function makeDoor({ x, z, axis, w = 0.95, swing = 1, name, ext = false, color = 
   const col = axis === 'z' ? addCol(x - w / 2, z - 0.06, x + w / 2, z + 0.06, 'door') : addCol(x - 0.06, z - w / 2, x + 0.06, z + w / 2, 'door');
   const d = { pivot, panel, open: false, ang: 0, target: 0, swing, col, name, pos: V3(x, 1, z), auto: 0, axis, room, locked: false };
   const hb = axis === 'z' ? hitBox(off[0], 1.05, 0, w, 2.1, 0.12, null, panel) : hitBox(0, 1.05, off[1], 0.12, 2.1, w, null, panel);
-  hb.userData.inter = I(() => d.locked ? '🔒' : (d.open ? t('pDoorC') : t('pDoorO')), () => toggleDoor(d));
+  hb.userData.inter = I(() => d.locked ? '' : (d.open ? t('pDoorC') : t('pDoorO')), () => toggleDoor(d));
   DOORS.push(d); return d;
 }
 function toggleDoor(d, force = null) {
@@ -1404,7 +1405,7 @@ function posterTex(kind) {
     if (kind === 'map') { g.fillStyle = '#d8d0b0'; g.fillRect(0, 0, w, h); g.strokeStyle = '#7a9a7a'; for (let i = 0; i < 12; i++) { g.beginPath(); g.ellipse(srand() * w, srand() * h, 10 + srand() * 25, 6 + srand() * 15, srand() * 3, 0, 7); g.stroke(); } g.strokeStyle = '#a03030'; g.lineWidth = 2; g.beginPath(); g.moveTo(10, 100); g.lineTo(60, 60); g.lineTo(115, 30); g.stroke(); g.fillStyle = '#203050'; g.font = '10px Arial'; g.fillText('ICAO VFR 1:500000', 8, 12); g.fillText('TANNENGRUND', 50, 70); }
     if (kind === 'cal') { g.fillStyle = '#eee'; g.fillRect(0, 0, w, h); g.fillStyle = '#3a6a8a'; g.fillRect(0, 0, w, 50); g.fillStyle = '#fff'; g.font = 'bold 16px Arial'; g.fillText('JUNI 1997', 20, 30); g.fillStyle = '#333'; for (let i = 0; i < 30; i++) g.fillText(String(i + 1), 6 + (i % 7) * 17, 64 + Math.floor(i / 7) * 14); }
     if (kind === 'rules') { g.fillStyle = '#e8e0c8'; g.fillRect(0, 0, w, h); g.fillStyle = '#802020'; g.font = 'bold 13px Arial'; g.fillText('HAUSORDNUNG', 18, 18); g.fillStyle = '#333'; g.font = '9px Arial'; ['Nachtruhe ab 22 Uhr', 'Kein Rauchen', 'Schlüssel abgeben', 'Nicht in den Wald', 'nach Einbruch der', 'Dunkelheit.'].forEach((l, i) => g.fillText(l, 10, 40 + i * 13)); }
-    if (kind === 'lori') { g.fillStyle = '#efe7d2'; g.fillRect(0, 0, w, h); g.fillStyle = '#c8762e'; g.beginPath(); g.ellipse(64, 74, 34, 26, 0, 0, 7); g.fill(); g.beginPath(); g.arc(64, 46, 20, 0, 7); g.fill(); g.fillStyle = '#fff'; g.fillRect(52, 40, 8, 8); g.fillRect(68, 42, 6, 6); g.fillStyle = '#000'; g.fillRect(56, 44, 3, 3); g.fillRect(68, 43, 3, 3); g.fillStyle = '#333'; g.font = 'bold 12px Arial'; g.fillText('LORI ♥', 44, 118); }
+    if (kind === 'lori') { g.fillStyle = '#efe7d2'; g.fillRect(0, 0, w, h); g.fillStyle = '#c8762e'; g.beginPath(); g.ellipse(64, 74, 34, 26, 0, 0, 7); g.fill(); g.beginPath(); g.arc(64, 46, 20, 0, 7); g.fill(); g.fillStyle = '#fff'; g.fillRect(52, 40, 8, 8); g.fillRect(68, 42, 6, 6); g.fillStyle = '#000'; g.fillRect(56, 44, 3, 3); g.fillRect(68, 43, 3, 3); g.fillStyle = '#333'; g.font = 'bold 12px Arial'; g.fillText('LORI ', 44, 118); }
     if (kind === 'plane') { g.fillStyle = '#20304a'; g.fillRect(0, 0, w, h); g.fillStyle = '#e8d8a0'; g.font = 'bold 12px Arial'; g.fillText('FLUGTAG 1989', 20, 20); g.fillStyle = '#ddd'; g.fillRect(30, 60, 70, 8); g.fillRect(55, 50, 10, 30); g.fillRect(20, 62, 20, 4); }
     grain(g, w, h, 18);
   });
@@ -1636,7 +1637,7 @@ function buildOutdoors() {
   M(cyl(0.3, 0.32, 0.5, 8), MAT.bark, -9.5, 0.25, -4.6, g); addCol(-10.2, -3.6, -8.4, -2.8);
   // mailbox & entrance sign
   M(box(0.08, 1.1, 0.08), MAT.wood, 4.2, 0.55, 15.5, g); M(rbox(0.3, 0.3, 0.5, 0.08), mat('#c8a030'), 4.2, 1.2, 15.5, g);
-  const es = textTex([t('fieldSign'), '✈  0,2 km'], { w: 512, h: 128, bg: '#203a28', fg: '#e8e0c0', font: 'bold 28px Georgia', border: '#c8b070' });
+  const es = textTex([t('fieldSign'), '  0,2 km'], { w: 512, h: 128, bg: '#203a28', fg: '#e8e0c0', font: 'bold 28px Georgia', border: '#c8b070' });
   for (const x of [-12.2, -9.0]) { M(box(0.12, 2.2, 0.12), MAT.wood, x, 1.1, 17, g); addCirc(x, 17, 0.1); }
   M(box(3.6, 1.0, 0.08), MAT.wood, -10.6, 1.8, 16.95, g); M(new THREE.PlaneGeometry(3.4, 0.85), mat(0xffffff, { map: es }), -10.6, 1.8, 17.07, g);
   // fuel station (inactive, for later)
@@ -2501,8 +2502,8 @@ let lastPrompt = '';
 function showPrompt(txt) {
   const el = $('#prompt'), cr = $('#cross');
   if (!txt) { if (lastPrompt) { el.classList.add('hide'); cr.classList.remove('on'); lastPrompt = ''; } return; }
-  const key = txt === '🔒' ? '🔒' : 'E';
-  if (key !== lastPrompt) { el.textContent = key; el.classList.toggle('lock', key === '🔒'); el.classList.remove('hide'); cr.classList.add('on'); lastPrompt = key; }
+  const key = txt === '' ? '' : 'E';
+  if (key !== lastPrompt) { el.textContent = key; el.classList.toggle('lock', key === ''); el.classList.remove('hide'); cr.classList.add('on'); lastPrompt = key; }
 }
 
 /* ---------------------------------------------------------------- tools & held items */
@@ -2515,7 +2516,7 @@ function selectTool(i) {
 function pickupTool(kind) {
   S.tools[kind] = true; AU.pickup();
   if (kind === 'bat') DYN.bat.visible = false; if (kind === 'broom') DYN.broom.visible = false; if (kind === 'bag') DYN.bagRoll.visible = false;
-  notify(t('it.' + (kind === 'bat' ? 'key' : kind)) && (kind === 'bat' ? '🏏 ' + t('tools.1') : kind === 'broom' ? '🧹 ' + t('tools.2') : '🗑 ' + t('tools.3')) + ' ✓');
+  notify(t('it.' + (kind === 'bat' ? 'key' : kind)) && (kind === 'bat' ? ' ' + t('tools.1') : kind === 'broom' ? ' ' + t('tools.2') : ' ' + t('tools.3')) + ' ✓');
   if (!HELD.kind) selectTool(kind === 'bat' ? 1 : kind === 'broom' ? 2 : 3);
   refreshHotbar(); tutorialCheck();
 }
@@ -3119,10 +3120,10 @@ function takeItem(k) { const n = Math.min(TAKE_MAX[k], S.stock[k]); if (n <= 0) 
 
 /* ---------------------------------------------------------------- shop & upgrades */
 const SHOP = [
-  { id: 'tp', e: '🧻', qty: 6, p: 5, name: () => t('it.tp') }, { id: 'drinks', e: '🥤', qty: 6, p: 7, name: () => t('it.drinks') }, { id: 'snacks', e: '🍫', qty: 6, p: 6, name: () => t('it.snacks') },
-  { id: 'sheets', e: '🛏', qty: 2, p: 18, name: () => t('it.sheets') }, { id: 'soap', e: '🧴', qty: 3, p: 5, name: () => t('it.soap') }, { id: 'bags', e: '🗑', qty: 10, p: 4, name: () => t('it.bags') },
-  { id: 'thermo', e: '🌡', qty: 1, p: 160, once: true, name: () => T2('IR-Thermometer', 'IR thermometer'), d: () => T2('Neue Option an der Theke: Temperatur messen.', 'New desk option: measure temperature.') },
-  { id: 'uv', e: '🔦', qty: 1, p: 240, once: true, name: () => T2('UV-Prüflampe', 'UV lamp'), d: () => T2('Echte Pässe zeigen unter UV ein Wasserzeichen.', 'Real passports show a watermark under UV.') },
+  { id: 'tp', e: '', qty: 6, p: 5, name: () => t('it.tp') }, { id: 'drinks', e: '', qty: 6, p: 7, name: () => t('it.drinks') }, { id: 'snacks', e: '', qty: 6, p: 6, name: () => t('it.snacks') },
+  { id: 'sheets', e: '', qty: 2, p: 18, name: () => t('it.sheets') }, { id: 'soap', e: '', qty: 3, p: 5, name: () => t('it.soap') }, { id: 'bags', e: '', qty: 10, p: 4, name: () => t('it.bags') },
+  { id: 'thermo', e: '', qty: 1, p: 160, once: true, name: () => T2('IR-Thermometer', 'IR thermometer'), d: () => T2('Neue Option an der Theke: Temperatur messen.', 'New desk option: measure temperature.') },
+  { id: 'uv', e: '', qty: 1, p: 240, once: true, name: () => T2('UV-Prüflampe', 'UV lamp'), d: () => T2('Echte Pässe zeigen unter UV ein Wasserzeichen.', 'Real passports show a watermark under UV.') },
 ];
 function orderItem(id) {
   const it = SHOP.find(s => s.id === id); if (!it) return false;
@@ -3377,7 +3378,7 @@ function showSubtitle(txt, sec = 3) { const s = $('#subtitle'); s.textContent = 
 let hudT = 0, objDirty = true;
 function setObjectiveDirty() { objDirty = true; }
 function refreshHotbar() {
-  const icons = ['🤚', '🏏', '🧹', '🗑'], have = [true, S.tools.bat, S.tools.broom, S.tools.bag];
+  const icons = ['', '', '', ''], have = [true, S.tools.bat, S.tools.broom, S.tools.bag];
   $('#hotbar').innerHTML = icons.map((ic, i) => `<div class="slot ${TOOL === i && !HELD.kind ? 'sel' : ''} ${have[i] ? '' : 'lock'}"><span class="k">${i + 1}</span><span class="ic">${ic}</span>${t('tools.' + i)}</div>`).join('');
   refreshVM();
 }
@@ -3412,7 +3413,7 @@ function updateWaypoint() {
   const off = behind || Math.abs(x) > 0.84 || Math.abs(y) > 0.75; if (behind && Math.abs(x) < 0.84) x = x < 0 ? -0.84 : 0.84;
   x = clamp(x, -0.84, 0.84); y = off ? clamp(y, -0.3, 0.6) : y;
   el.style.left = (x * 0.5 + 0.5) * 100 + '%'; el.style.top = (0.5 - y * 0.5) * 100 + '%';
-  const s = (off ? (x < 0 ? '◀' : '▶') : '▼') + '|' + lbl + ' · ' + Math.round(d) + ' m'; if (s !== wpTxt) { wpTxt = s; const q = s.split('|'); el.innerHTML = '<span>' + q[1] + '</span><b>' + q[0] + '</b>'; }
+  const s = (off ? (x < 0 ? '' : '') : '▼') + '|' + lbl + ' · ' + Math.round(d) + ' m'; if (s !== wpTxt) { wpTxt = s; const q = s.split('|'); el.innerHTML = '<span>' + q[1] + '</span><b>' + q[0] + '</b>'; }
 }
 function getObjective() {
   const n = G_.guestNPC;
@@ -3476,7 +3477,7 @@ function renderDesk(n) {
     <div class="bk"><b>${t('booking')}</b><br>${t('name')}: ${b.name}<br>${t('reg')}: ${b.reg} · ${g.plane.type}<br>${b.nights} ${b.nights > 1 ? t('nights') : t('night')} × ${fmtMoney(g.price)} = <b>${fmtMoney(g.total)}</b></div>
     <div class="log">${G_.deskLog.map(l => `<p class="${l[0]}">${l[0] === 'g' ? '» ' : ''}${l[1]}</p>`).join('')}</div>
     <div class="acts">${acts.map(a => `<button data-a="${a[0]}">${a[1]}</button>`).join('')}
-    <button class="acc" data-a="in">✔ ${t('checkin')}</button><button class="rej" data-a="out">✖ ${t('reject')}</button></div>
+    <button class="acc" data-a="in"> ${t('checkin')}</button><button class="rej" data-a="out"> ${t('reject')}</button></div>
     <div class="acts" id="qbox" style="display:none;grid-template-columns:1fr">${[1, 2, 3, 4].map(i => `<button data-q="${i}">${t('q' + i)}</button>`).join('')}</div>
     <div style="text-align:right;margin-top:6px"><button class="w95b" data-a="close" style="background:#333;color:#ddd;border-color:#555">${t('close')}</button></div></div>`;
   const log = d.querySelector('.log'); log.scrollTop = 1e5;
@@ -3503,7 +3504,7 @@ function showDocs(g) {
   const stamp = g.creature === true ? `<div class="stamp">${t('creature')} ✓</div>` : '';
   D.innerHTML = `<div class="doc pass"><div class="hd">${t('passport')}</div><div class="in"><canvas class="ph"></canvas>
     <div class="f"><b>${t('name')}</b>${g.name}</div><div class="f"><b>${t('dob')}</b>${g.dob}</div><div class="f"><b>${t('country')}</b>${g.country}</div><div class="f"><b>${t('no')}</b>${g.passNo}</div><div class="f"><b>${t('expiry')}</b>${exp}</div><div style="clear:both"></div></div>${stamp}${g.uv ? '<div class="uvmark">✦ TG ✦</div>' : ''}</div>
-    <div class="doc lic"><div class="hd">${t('license')}</div><div class="f"><b>${t('name')}</b>${g.lic.name}</div><div class="f"><b>${t('no')}</b>${g.lic.no}</div><div class="f"><b>${t('cls')}</b>${g.lic.cls}</div><div class="f"><b>${t('expiry')}</b>${lexp}</div><div class="f"><b>${t('aircraft')}</b>${g.plane.type}</div>${g.uv ? '<div class="uvmark">✈</div>' : ''}</div>`;
+    <div class="doc lic"><div class="hd">${t('license')}</div><div class="f"><b>${t('name')}</b>${g.lic.name}</div><div class="f"><b>${t('no')}</b>${g.lic.no}</div><div class="f"><b>${t('cls')}</b>${g.lic.cls}</div><div class="f"><b>${t('expiry')}</b>${lexp}</div><div class="f"><b>${t('aircraft')}</b>${g.plane.type}</div>${g.uv ? '<div class="uvmark"></div>' : ''}</div>`;
   drawPortrait(D.querySelector('canvas'), lookParams(g), g.tells.includes('photo') && chance(0.5) || (g.tells.includes('photo') && !g.monLook), g.tells.includes('photo') && g.monLook);
 }
 
@@ -3556,7 +3557,7 @@ function openTake(kind) {
   G_.ui = 'take'; releasePointer(); const T = $('#take'); T.classList.remove('hide');
   const keys = kind === 'shelf' ? ['tp', 'sheets', 'soap'] : ['drinks', 'snacks'];
   T.innerHTML = `<div class="panel"><h2>${kind === 'shelf' ? t('pShelf') : t('pMiniFridge')}</h2>${keys.map(k => `<button data-k="${k}" ${S.stock[k] ? '' : 'disabled'}><span>${t('it.' + k)}</span><span>${S.stock[k]}</span></button>`).join('')}
-    ${kind === 'shelf' ? `<div style="font-size:19px;color:var(--dim);margin-top:6px">${t('it.bags')}: ${S.stock.bags} · 🌡 ${S.owned.thermo ? '✓' : '–'} · UV ${S.owned.uv ? '✓' : '–'}</div>` : ''}
+    ${kind === 'shelf' ? `<div style="font-size:19px;color:var(--dim);margin-top:6px">${t('it.bags')}: ${S.stock.bags} ·  ${S.owned.thermo ? '✓' : '–'} · UV ${S.owned.uv ? '✓' : '–'}</div>` : ''}
     <button class="mbtn" style="width:100%;margin-top:10px;justify-content:center" id="takeX">${t('close')}</button></div>`;
   T.querySelectorAll('[data-k]').forEach(b => b.onclick = () => takeItem(b.dataset.k)); $('#takeX').onclick = closeUI;
 }
@@ -3580,7 +3581,7 @@ function openPC() {
 }
 function closePC() { $('#pc').classList.add('hide'); if (G_.ui === 'pc') G_.ui = null; AU.click(); }
 $('#pcOff').onclick = () => closePC();
-const APPS = [['skyrest', '🛬'], ['shop', '🛒'], ['build', '🏗'], ['bank', '💰'], ['notes', '📝']];
+const APPS = [['skyrest', ''], ['shop', ''], ['build', ''], ['bank', ''], ['notes', '']];
 function renderDesktop() {
   const dt = $('#desktop');
   dt.innerHTML = `<div class="icons">${APPS.map(a => `<div class="icon" data-app="${a[0]}"><div class="g">${a[1]}</div><span>${t('app.' + a[0])}</span></div>`).join('')}</div>
@@ -3621,7 +3622,7 @@ function renderApp(id) {
       else h += `<div class="card"><canvas data-por="cur"></canvas><div class="i"><b>${g.booking.name}</b><br>${t('reg')}: ${g.booking.reg} (${g.plane.type})<br>${g.nights} ${g.nights > 1 ? t('nights') : t('night')} · ${fmtMoney(g.total)}<br>${S.booking ? t('arrival') + ' ' + fmtTime(S.booking.arrival) : t('occupied') + (g.checkoutDay ? ' → ' + t('day') + ' ' + g.checkoutDay : '')}</div></div>`;
       if (S.guest && S.guest.service) h += `<div class="w95in bad">${t('serviceT', t('it.' + S.guest.service.item))} (${fmtTime(S.guest.service.due)})</div>`;
     } else if (w.tab === 2) {
-      const ok = roomReady(); h += `<div class="w95in"><b>${t('room')} 1</b> – <span class="${ok ? 'ok' : 'bad'}">${S.guest && S.guest.inRoom ? t('occupied') : ok ? t('ready') : t('notReady')}</span><br>${prepList().map(l => (l[1] ? '☑ ' : '☐ ') + l[0]).join('<br>')}</div>`;
+      const ok = roomReady(); h += `<div class="w95in"><b>${t('room')} 1</b> – <span class="${ok ? 'ok' : 'bad'}">${S.guest && S.guest.inRoom ? t('occupied') : ok ? t('ready') : t('notReady')}</span><br>${prepList().map(l => (l[1] ? ' ' : '☐ ') + l[0]).join('<br>')}</div>`;
       h += `<div class="w95in" style="margin-top:6px">${t('pShelf')}: ${t('it.tp')} ${S.stock.tp} · ${t('it.sheets')} ${S.stock.sheets} · ${t('it.soap')} ${S.stock.soap} · ${t('it.bags')} ${S.stock.bags}<br>${t('pMiniFridge')}: ${t('it.drinks')} ${S.stock.drinks} · ${t('it.snacks')} ${S.stock.snacks}</div>`;
     } else {
       const st = Math.round(S.rep / 20); h += `<div class="w95in"><b>${'★'.repeat(st)}${'☆'.repeat(5 - st)}</b> (${Math.round(S.rep)}/100) · ${fmtMoney(priceNight())} ${t('perNight')}</div>`;

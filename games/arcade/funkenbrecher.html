@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
+<script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#070b1e">
@@ -192,7 +193,7 @@ button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulat
     <div id="hpBox"></div>
     <div id="waveBox"><div id="waveTxt" class="hudtxt"></div>
       <div id="bossBar" class="hidden"><div id="bossName" class="hudtxt"></div><div class="bar"><i id="bossFill"></i></div></div></div>
-    <div id="hudR"><div id="funkTxt" class="hudtxt"></div><button id="btnPause" class="iconbtn" aria-label="Pause">⏸</button></div>
+    <div id="hudR"><div id="funkTxt" class="hudtxt"></div><button id="btnPause" class="iconbtn" aria-label="Pause"></button></div>
   </div>
   <div id="perkRow"></div>
   <div id="banner" class="hidden hudtxt"></div>
@@ -200,8 +201,8 @@ button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulat
   <div id="joy" class="hidden"><div id="knob"></div></div>
   <div id="joyHint" class="hidden">Hier ziehen zum Fliegen</div>
   <div id="act">
-    <button id="btnNova" class="abtn" aria-label="Nova"><div class="cd" id="novaCd"></div><span>✨</span><div class="k" id="kNova"></div></button>
-    <button id="btnDash" class="abtn" aria-label="Dash"><div class="cd" id="dashCd"></div><span>⚡</span><div class="k" id="kDash"></div></button>
+    <button id="btnNova" class="abtn" aria-label="Nova"><div class="cd" id="novaCd"></div><span></span><div class="k" id="kNova"></div></button>
+    <button id="btnDash" class="abtn" aria-label="Dash"><div class="cd" id="dashCd"></div><span></span><div class="k" id="kDash"></div></button>
   </div>
 </div>
 
@@ -222,19 +223,19 @@ button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulat
 // ===== Spieldaten: Arenen, Gegner, Bosse, Verstärkungen, Werkstatt, Drohnen, Farben, Abzeichen =====
 
 const ARENAS = [
-  { id: 'neon', name: 'Neonstadt', icon: '🌃', R: 16, txt: 'Leuchtende Dächer über einer Stadt bei Nacht.',
+  { id: 'neon', name: 'Neonstadt', icon: '', R: 16, txt: 'Leuchtende Dächer über einer Stadt bei Nacht.',
     floor: '#0d1838', line: '#1de9ff', pattern: 'grid', fog: '#070b1e', hemi: ['#9fb8ff', '#1a1030', 0.75], sun: ['#d6e4ff', 0.85],
     edge: '#1de9ff', pillar: '#26315e', decor: 'tuerme', pillars: [], music: { root: 45, scale: [0, 3, 7, 10, 12, 15], bpm: 112 } },
-  { id: 'vulkan', name: 'Glutkrater', icon: '🌋', R: 17, txt: 'Heißer Stein, glühende Risse, Lava ringsum.',
+  { id: 'vulkan', name: 'Glutkrater', icon: '', R: 17, txt: 'Heißer Stein, glühende Risse, Lava ringsum.',
     floor: '#2b1512', line: '#ff6a1a', pattern: 'risse', fog: '#1c0805', hemi: ['#ffb08a', '#2a0a04', 0.7], sun: ['#ffd2b0', 0.9],
     edge: '#ff7a1a', pillar: '#4a2a22', decor: 'felsen', pillars: [[7, 3.5], [-7, 3.5], [0, -8]], music: { root: 40, scale: [0, 1, 5, 7, 8, 12], bpm: 118 } },
-  { id: 'eis', name: 'Frostgipfel', icon: '🏔️', R: 17, txt: 'Eine helle Eisfläche hoch in den Bergen.',
+  { id: 'eis', name: 'Frostgipfel', icon: '', R: 17, txt: 'Eine helle Eisfläche hoch in den Bergen.',
     floor: '#d8ecff', line: '#4f9dff', pattern: 'hex', fog: '#b9d9ff', hemi: ['#ffffff', '#7ea6d6', 0.85], sun: ['#ffffff', 0.75],
     edge: '#2f7dff', pillar: '#9fd0ff', decor: 'kristalle', pillars: [[7.5, 0], [-7.5, 0], [0, 7.5], [0, -7.5]], music: { root: 50, scale: [0, 2, 4, 7, 9, 12], bpm: 122 } },
-  { id: 'wolken', name: 'Wolkenring', icon: '☁️', R: 18, txt: 'Eine Plattform hoch über rosa Wolken.',
+  { id: 'wolken', name: 'Wolkenring', icon: '', R: 18, txt: 'Eine Plattform hoch über rosa Wolken.',
     floor: '#fff2f9', line: '#ff6fc2', pattern: 'ringe', fog: '#ffd6ea', hemi: ['#ffffff', '#e8a6cc', 0.85], sun: ['#fff4fa', 0.75],
     edge: '#ff4fb0', pillar: '#ffc2e2', decor: 'wolken', pillars: [[6, 6], [-6, -6], [6, -6]], music: { root: 48, scale: [0, 4, 7, 11, 12, 14], bpm: 126 } },
-  { id: 'kern', name: 'Funkenkern', icon: '🔮', R: 18, txt: 'Das Herz aller Störroboter. Hier wird es ernst!',
+  { id: 'kern', name: 'Funkenkern', icon: '', R: 18, txt: 'Das Herz aller Störroboter. Hier wird es ernst!',
     floor: '#160b2a', line: '#c04dff', pattern: 'platine', fog: '#0b0418', hemi: ['#c9a6ff', '#1a0630', 0.75], sun: ['#e7d6ff', 0.85],
     edge: '#d26bff', pillar: '#3a1f5e', decor: 'ringe', pillars: [[8, 3], [-8, -3], [3, -8], [-3, 8]], music: { root: 43, scale: [0, 2, 3, 7, 8, 12], bpm: 132 } },
 ];
@@ -299,42 +300,42 @@ const TIPS = {
   splitter: 'Tipp: Splitter sind schnell, aber halten nur einen Treffer aus.',
   minenleger: 'Tipp: Schieß Minen ab, bevor du in ihre Nähe kommst.',
   mine: 'Tipp: Schieß Minen ab, bevor du in ihre Nähe kommst.',
-  boss: 'Tipp: Der Dash ⚡ macht dich kurz unverwundbar – damit kommst du durch Angriffe.',
+  boss: 'Tipp: Der Dash  macht dich kurz unverwundbar – damit kommst du durch Angriffe.',
 };
 
 // Verstärkungen für eine Runde (zwischen den Wellen)
 const PERKS = [
-  { id: 'multi',    name: 'Mehrfachschuss', icon: '🔱', max: 4, txt: '+1 Schuss pro Salve' },
-  { id: 'rate',     name: 'Schnellfeuer',   icon: '⏩', max: 5, txt: '+18 % Feuerrate' },
-  { id: 'dmg',      name: 'Wucht',          icon: '💥', max: 5, txt: '+22 % Schaden' },
-  { id: 'pierce',   name: 'Durchschlag',    icon: '🎯', max: 3, txt: 'Schüsse fliegen durch 1 Gegner mehr' },
-  { id: 'chain',    name: 'Kettenblitz',    icon: '⚡', max: 3, txt: 'Treffer springen auf einen Gegner in der Nähe über' },
-  { id: 'shield',   name: 'Panzerplatte',   icon: '🛡️', max: 3, txt: '+1 Leben, sofort aufgefüllt' },
-  { id: 'heal',     name: 'Reparatur',      icon: '🔧', max: 99, txt: 'Repariert 2 Leben' },
-  { id: 'magnet',   name: 'Funkenmagnet',   icon: '🧲', max: 3, txt: 'Funken fliegen von weiter weg zu dir' },
-  { id: 'speed',    name: 'Turbo',          icon: '💨', max: 3, txt: '+10 % Tempo' },
-  { id: 'dashwave', name: 'Dash-Welle',     icon: '🌊', max: 3, txt: 'Dein Dash schubst Gegner weg und trifft sie' },
-  { id: 'novaplus', name: 'Funkenregen',    icon: '✨', max: 3, txt: 'Die Nova lädt 30 % schneller' },
-  { id: 'bounce',   name: 'Abpraller',      icon: '↩️', max: 2, txt: 'Schüsse prallen vom Rand und von Säulen ab' },
-  { id: 'orbit',    name: 'Kreiselkugel',   icon: '🪐', max: 3, txt: 'Eine Kugel kreist um dich und trifft Gegner' },
-  { id: 'frost',    name: 'Frostschuss',    icon: '❄️', max: 2, txt: 'Treffer bremsen Gegner ab' },
-  { id: 'crit',     name: 'Glückstreffer',  icon: '🍀', max: 3, txt: '+15 % Chance auf doppelten Schaden' },
-  { id: 'rear',     name: 'Rückstrahl',     icon: '🔙', max: 2, txt: 'Schießt zusätzlich nach hinten' },
-  { id: 'range',    name: 'Weitblick',      icon: '🔭', max: 2, txt: '+20 % Reichweite' },
+  { id: 'multi',    name: 'Mehrfachschuss', icon: '', max: 4, txt: '+1 Schuss pro Salve' },
+  { id: 'rate',     name: 'Schnellfeuer',   icon: '', max: 5, txt: '+18 % Feuerrate' },
+  { id: 'dmg',      name: 'Wucht',          icon: '', max: 5, txt: '+22 % Schaden' },
+  { id: 'pierce',   name: 'Durchschlag',    icon: '', max: 3, txt: 'Schüsse fliegen durch 1 Gegner mehr' },
+  { id: 'chain',    name: 'Kettenblitz',    icon: '', max: 3, txt: 'Treffer springen auf einen Gegner in der Nähe über' },
+  { id: 'shield',   name: 'Panzerplatte',   icon: '', max: 3, txt: '+1 Leben, sofort aufgefüllt' },
+  { id: 'heal',     name: 'Reparatur',      icon: '', max: 99, txt: 'Repariert 2 Leben' },
+  { id: 'magnet',   name: 'Funkenmagnet',   icon: '', max: 3, txt: 'Funken fliegen von weiter weg zu dir' },
+  { id: 'speed',    name: 'Turbo',          icon: '', max: 3, txt: '+10 % Tempo' },
+  { id: 'dashwave', name: 'Dash-Welle',     icon: '', max: 3, txt: 'Dein Dash schubst Gegner weg und trifft sie' },
+  { id: 'novaplus', name: 'Funkenregen',    icon: '', max: 3, txt: 'Die Nova lädt 30 % schneller' },
+  { id: 'bounce',   name: 'Abpraller',      icon: '', max: 2, txt: 'Schüsse prallen vom Rand und von Säulen ab' },
+  { id: 'orbit',    name: 'Kreiselkugel',   icon: '', max: 3, txt: 'Eine Kugel kreist um dich und trifft Gegner' },
+  { id: 'frost',    name: 'Frostschuss',    icon: '', max: 2, txt: 'Treffer bremsen Gegner ab' },
+  { id: 'crit',     name: 'Glückstreffer',  icon: '', max: 3, txt: '+15 % Chance auf doppelten Schaden' },
+  { id: 'rear',     name: 'Rückstrahl',     icon: '', max: 2, txt: 'Schießt zusätzlich nach hinten' },
+  { id: 'range',    name: 'Weitblick',      icon: '', max: 2, txt: '+20 % Reichweite' },
 ];
 const PERK = {}; PERKS.forEach(p => PERK[p.id] = p);
 
 // Dauerhafte Verbesserungen in der Werkstatt (kosten Funken)
 const UPGRADES = [
-  { id: 'hp',     name: 'Panzerung',   icon: '❤️', txt: '+1 Leben',                            cost: [80, 220, 500] },
-  { id: 'dmg',    name: 'Funkenkraft', icon: '💥', txt: '+10 % Schaden',                       cost: [40, 100, 180, 300, 460] },
-  { id: 'rate',   name: 'Feuertakt',   icon: '⏩', txt: '+8 % Feuerrate',                      cost: [40, 100, 180, 300, 460] },
-  { id: 'speed',  name: 'Antrieb',     icon: '💨', txt: '+5 % Tempo',                          cost: [50, 130, 260] },
-  { id: 'magnet', name: 'Magnetspule', icon: '🧲', txt: '+25 % Sammelradius',                  cost: [30, 80, 160] },
-  { id: 'dash',   name: 'Dash-Akku',   icon: '⚡', txt: 'Dash lädt 12 % schneller',            cost: [60, 150, 300] },
-  { id: 'nova',   name: 'Nova-Kern',   icon: '✨', txt: 'Nova 20 % stärker',                   cost: [70, 170, 340] },
-  { id: 'reroll', name: 'Würfelchip',  icon: '🎲', txt: '1× mehr pro Runde neu würfeln',       cost: [120, 300, 600] },
-  { id: 'start',  name: 'Starthilfe',  icon: '🎁', txt: 'Starte mit 1 zufälligen Verstärkung', cost: [200, 500] },
+  { id: 'hp',     name: 'Panzerung',   icon: '', txt: '+1 Leben',                            cost: [80, 220, 500] },
+  { id: 'dmg',    name: 'Funkenkraft', icon: '', txt: '+10 % Schaden',                       cost: [40, 100, 180, 300, 460] },
+  { id: 'rate',   name: 'Feuertakt',   icon: '', txt: '+8 % Feuerrate',                      cost: [40, 100, 180, 300, 460] },
+  { id: 'speed',  name: 'Antrieb',     icon: '', txt: '+5 % Tempo',                          cost: [50, 130, 260] },
+  { id: 'magnet', name: 'Magnetspule', icon: '', txt: '+25 % Sammelradius',                  cost: [30, 80, 160] },
+  { id: 'dash',   name: 'Dash-Akku',   icon: '', txt: 'Dash lädt 12 % schneller',            cost: [60, 150, 300] },
+  { id: 'nova',   name: 'Nova-Kern',   icon: '', txt: 'Nova 20 % stärker',                   cost: [70, 170, 340] },
+  { id: 'reroll', name: 'Würfelchip',  icon: '', txt: '1× mehr pro Runde neu würfeln',       cost: [120, 300, 600] },
+  { id: 'start',  name: 'Starthilfe',  icon: '', txt: 'Starte mit 1 zufälligen Verstärkung', cost: [200, 500] },
 ];
 
 const DRONES = [
@@ -359,24 +360,24 @@ const SKINS = [
 const SKIN = {}; SKINS.forEach(s => SKIN[s.id] = s);
 
 const BADGES = [
-  { id: 'welle1',     icon: '🚀', name: 'Startklar',        txt: 'Schaffe deine erste Welle.' },
-  { id: 'boss1',      icon: '🌀', name: 'Kreisel gestoppt', txt: 'Besiege den Kreiselkönig.' },
-  { id: 'boss2',      icon: '🌋', name: 'Glut gelöscht',    txt: 'Besiege den Glutbrocken.' },
-  { id: 'boss3',      icon: '👁️', name: 'Frost geschmolzen', txt: 'Besiege das Frostauge.' },
-  { id: 'boss4',      icon: '🕸️', name: 'Sturm gestillt',   txt: 'Besiege die Sturmspinne.' },
-  { id: 'boss5',      icon: '👑', name: 'Funkenbrecher',    txt: 'Besiege den Kernwächter.' },
-  { id: 'k100',       icon: '🔩', name: 'Aufräumer',        txt: 'Zerlege 100 Störroboter.' },
-  { id: 'k1000',      icon: '⚙️', name: 'Schrottprofi',     txt: 'Zerlege 1000 Störroboter.' },
-  { id: 'k5000',      icon: '🏆', name: 'Legende',          txt: 'Zerlege 5000 Störroboter.' },
-  { id: 'unberuehrt', icon: '🫧', name: 'Unberührt',        txt: 'Schaffe ab Welle 5 eine Welle ohne Treffer.' },
-  { id: 'perfekt',    icon: '💎', name: 'Makellos',         txt: 'Hol 3 Sterne in einer Arena.' },
-  { id: 'sterne',     icon: '🌟', name: 'Glanzleistung',    txt: 'Sammle alle 15 Sterne.' },
-  { id: 'endlos20',   icon: '♾️', name: 'Dauerbrenner',     txt: 'Erreiche Welle 20 im Endlos-Modus.' },
-  { id: 'nova10',     icon: '✨', name: 'Novaknall',        txt: 'Triff 10 Gegner mit einer einzigen Nova.' },
-  { id: 'reich',      icon: '💰', name: 'Funkensammler',    txt: 'Sammle insgesamt 3000 Funken.' },
-  { id: 'tueftler',   icon: '🔧', name: 'Tüftler',          txt: 'Kaufe 15 Werkstatt-Stufen.' },
-  { id: 'flotte',     icon: '🛸', name: 'Flotte',           txt: 'Besitze alle 5 Drohnen.' },
-  { id: 'voll',       icon: '📈', name: 'Voll aufgedreht',  txt: 'Bring eine Verstärkung auf die höchste Stufe.' },
+  { id: 'welle1',     icon: '', name: 'Startklar',        txt: 'Schaffe deine erste Welle.' },
+  { id: 'boss1',      icon: '', name: 'Kreisel gestoppt', txt: 'Besiege den Kreiselkönig.' },
+  { id: 'boss2',      icon: '', name: 'Glut gelöscht',    txt: 'Besiege den Glutbrocken.' },
+  { id: 'boss3',      icon: '', name: 'Frost geschmolzen', txt: 'Besiege das Frostauge.' },
+  { id: 'boss4',      icon: '', name: 'Sturm gestillt',   txt: 'Besiege die Sturmspinne.' },
+  { id: 'boss5',      icon: '', name: 'Funkenbrecher',    txt: 'Besiege den Kernwächter.' },
+  { id: 'k100',       icon: '', name: 'Aufräumer',        txt: 'Zerlege 100 Störroboter.' },
+  { id: 'k1000',      icon: '', name: 'Schrottprofi',     txt: 'Zerlege 1000 Störroboter.' },
+  { id: 'k5000',      icon: '', name: 'Legende',          txt: 'Zerlege 5000 Störroboter.' },
+  { id: 'unberuehrt', icon: '', name: 'Unberührt',        txt: 'Schaffe ab Welle 5 eine Welle ohne Treffer.' },
+  { id: 'perfekt',    icon: '', name: 'Makellos',         txt: 'Hol 3 Sterne in einer Arena.' },
+  { id: 'sterne',     icon: '', name: 'Glanzleistung',    txt: 'Sammle alle 15 Sterne.' },
+  { id: 'endlos20',   icon: '', name: 'Dauerbrenner',     txt: 'Erreiche Welle 20 im Endlos-Modus.' },
+  { id: 'nova10',     icon: '', name: 'Novaknall',        txt: 'Triff 10 Gegner mit einer einzigen Nova.' },
+  { id: 'reich',      icon: '', name: 'Funkensammler',    txt: 'Sammle insgesamt 3000 Funken.' },
+  { id: 'tueftler',   icon: '', name: 'Tüftler',          txt: 'Kaufe 15 Werkstatt-Stufen.' },
+  { id: 'flotte',     icon: '', name: 'Flotte',           txt: 'Besitze alle 5 Drohnen.' },
+  { id: 'voll',       icon: '', name: 'Voll aufgedreht',  txt: 'Bring eine Verstärkung auf die höchste Stufe.' },
 ];
 const BADGE_REWARD = 50;
 const WAVES = 10;
@@ -1653,7 +1654,7 @@ const Game = (() => {
     run.nova = Math.min(100, run.nova + v * S.novaGain);
     if (run.nova >= 100 && !novaWasFull) {
       novaWasFull = true; Snd.novaReady();
-      if (!save.tut.nova) { save.tut.nova = 1; UI.hint('✨ Die Nova ist voll! ' + (UI.touch ? 'Tippe auf ✨' : 'Drück F oder Shift'), 4); }
+      if (!save.tut.nova) { save.tut.nova = 1; UI.hint(' Die Nova ist voll! ' + (UI.touch ? 'Tippe auf ' : 'Drück F oder Shift'), 4); }
     }
   }
 
@@ -1832,7 +1833,7 @@ const Game = (() => {
     for (let i = 0; i < S.orbit; i++) { const a = G.time * 3 + i * 6.283 / S.orbit; G.orbs.push({ x: p.x + Math.sin(a) * 2.3, z: p.z + Math.cos(a) * 2.3 }); }
     if (!hintDash && dashCd <= 0 && run.wave === 2 && !save.tut.dash) {
       hintDash = true; save.tut.dash = 1;
-      UI.hint('⚡ Dash: ' + (UI.touch ? 'Tippe auf ⚡' : 'Leertaste') + ' – kurz unverwundbar!', 4);
+      UI.hint(' Dash: ' + (UI.touch ? 'Tippe auf ' : 'Leertaste') + ' – kurz unverwundbar!', 4);
     }
   }
   function updPickups(dt) {
@@ -2115,13 +2116,13 @@ const UI = (() => {
     show('<div class="titleBox"><div class="logo"><span>FUNKEN</span><span>BRECHER</span></div>' +
       '<div class="sub">Arena-Action: Zerlege die Störroboter!</div>' +
       '<div class="col">' +
-      (r ? '<button class="btn primary big" data-act="continue">▶ Weiterspielen<span class="small" style="font-weight:600">· ' + esc(ARENAS[r.arena].name) + ', Welle ' + r.wave + '</span></button>' : '') +
-      '<button class="btn ' + (r ? '' : 'primary ') + 'big" data-act="arenas">' + (r ? '✚ Neue Runde' : '▶ Spielen') + '</button>' +
-      '<div class="row"><button class="btn" data-act="shop">🔧 Werkstatt</button><button class="btn" data-act="hangar">🛸 Hangar</button></div>' +
-      '<div class="row"><button class="btn" data-act="badges">🏅 Abzeichen</button><button class="btn" data-act="help">❓ So geht\'s</button></div>' +
+      (r ? '<button class="btn primary big" data-act="continue"> Weiterspielen<span class="small" style="font-weight:600">· ' + esc(ARENAS[r.arena].name) + ', Welle ' + r.wave + '</span></button>' : '') +
+      '<button class="btn ' + (r ? '' : 'primary ') + 'big" data-act="arenas">' + (r ? '✚ Neue Runde' : ' Spielen') + '</button>' +
+      '<div class="row"><button class="btn" data-act="shop"> Werkstatt</button><button class="btn" data-act="hangar"> Hangar</button></div>' +
+      '<div class="row"><button class="btn" data-act="badges"> Abzeichen</button><button class="btn" data-act="help"> So geht\'s</button></div>' +
       '</div><div class="titleFoot">' + funkPill() +
-      '<button class="iconbtn" data-act="sound" aria-label="Ton an oder aus">' + (save.settings.sound ? '🔊' : '🔇') + '</button>' +
-      '<button class="iconbtn" data-act="settings" aria-label="Einstellungen">⚙️</button></div></div>', 'title-scr');
+      '<button class="iconbtn" data-act="sound" aria-label="Ton an oder aus">' + (save.settings.sound ? '' : '') + '</button>' +
+      '<button class="iconbtn" data-act="settings" aria-label="Einstellungen"></button></div></div>', 'title-scr');
     scr.firstChild.id = 'scrTitle';
   }
   function lastArena() { let a = 0; save.arenas.forEach((r, i) => { if (unlocked(i)) a = i; }); return a; }
@@ -2132,15 +2133,15 @@ const UI = (() => {
     const endlessOk = save.arenas[0].cleared;
     if (!endlessOk) mode = 'normal';
     let h = head('Arena wählen', 'title');
-    h += '<div class="tabs"><button class="btn ' + (mode === 'normal' ? 'on' : '') + '" data-act="mode" data-v="normal">⚔️ Arenen</button>' +
-      '<button class="btn ' + (mode === 'endlos' ? 'on' : '') + '" data-act="mode" data-v="endlos" ' + (endlessOk ? '' : 'disabled') + '>♾️ Endlos' + (endlessOk ? '' : ' 🔒') + '</button></div>';
+    h += '<div class="tabs"><button class="btn ' + (mode === 'normal' ? 'on' : '') + '" data-act="mode" data-v="normal"> Arenen</button>' +
+      '<button class="btn ' + (mode === 'endlos' ? 'on' : '') + '" data-act="mode" data-v="endlos" ' + (endlessOk ? '' : 'disabled') + '> Endlos' + (endlessOk ? '' : ' ') + '</button></div>';
     if (mode === 'normal') h += '<p class="muted small" style="margin:0 0 10px">10 Wellen, am Ende ein Boss. Sterne: ★ geschafft · ★★ höchstens 5 Treffer · ★★★ höchstens 1 Treffer</p>';
     else h += '<p class="muted small" style="margin:0 0 10px">Wellen ohne Ende – alle 10 Wellen kommt ein Boss. Dein Rekord: <b>Welle ' + (save.endlessBest || 0) + '</b></p>';
     h += '<div class="cards">';
     ARENAS.forEach((A, i) => {
       const r = save.arenas[i], ok = mode === 'normal' ? unlocked(i) : r.cleared;
       h += '<button class="card ' + (ok ? '' : 'lock') + '" data-act="startArena" data-v="' + i + '">' +
-        '<div class="ttl"><span class="ico">' + A.icon + '</span>' + (i + 1) + '. ' + esc(A.name) + (ok ? '' : ' 🔒') + '</div>' +
+        '<div class="ttl"><span class="ico">' + A.icon + '</span>' + (i + 1) + '. ' + esc(A.name) + (ok ? '' : ' ') + '</div>' +
         '<div class="small muted">' + esc(A.txt) + '</div>' +
         (mode === 'normal' ? '<div class="stars">' + starStr(r.stars) + '</div>' +
           '<div class="small muted">' + (r.cleared ? 'Geschafft! Boss: ' + BOSSES[i].name : ok ? (r.bestWave ? 'Beste Welle: ' + r.bestWave : 'Noch nicht gespielt') : 'Besiege zuerst den Boss in ' + ARENAS[i - 1].name + '.') + '</div>'
@@ -2178,7 +2179,7 @@ const UI = (() => {
   // ---------- Werkstatt ----------
   function shop() {
     cur = 'shop';
-    let h = head('🔧 Werkstatt', 'title') + '<p class="muted small" style="margin:0 0 10px">Hier verbesserst du deine Drohne für immer. Funken bekommst du in jeder Runde.</p>';
+    let h = head(' Werkstatt', 'title') + '<p class="muted small" style="margin:0 0 10px">Hier verbesserst du deine Drohne für immer. Funken bekommst du in jeder Runde.</p>';
     UPGRADES.forEach(u => {
       const lv = save.upg[u.id] || 0, max = u.cost.length, cost = u.cost[lv];
       h += '<div class="urow"><div class="ico">' + u.icon + '</div><div class="mid"><div class="nm">' + esc(u.name) + '</div><div class="small muted">' + esc(u.txt) + '</div>' +
@@ -2200,7 +2201,7 @@ const UI = (() => {
   // ---------- Hangar ----------
   function hangar() {
     cur = 'hangar';
-    let h = head('🛸 Hangar', 'title');
+    let h = head(' Hangar', 'title');
     h += '<div class="tabs"><button class="btn ' + (hangTab === 'drohnen' ? 'on' : '') + '" data-act="htab" data-v="drohnen">Drohnen</button><button class="btn ' + (hangTab === 'farben' ? 'on' : '') + '" data-act="htab" data-v="farben">Farben</button></div>';
     if (hangTab === 'drohnen') {
       h += '<div class="cards">';
@@ -2208,9 +2209,9 @@ const UI = (() => {
         const own = save.drones.includes(d.id), sel = save.drone === d.id;
         const need = d.need && !save.badges.includes(d.need) ? BADGES.find(b => b.id === d.need) : null;
         let btn;
-        if (sel) btn = '<span class="btn" style="pointer-events:none">✔ Ausgewählt</span>';
+        if (sel) btn = '<span class="btn" style="pointer-events:none"> Ausgewählt</span>';
         else if (own) btn = '<span class="btn primary">Auswählen</span>';
-        else if (need) btn = '<span class="btn" style="pointer-events:none">🔒 ' + esc(need.txt) + '</span>';
+        else if (need) btn = '<span class="btn" style="pointer-events:none"> ' + esc(need.txt) + '</span>';
         else if (d.price) btn = '<span class="btn ' + (save.funken >= d.price ? 'gold' : '') + '">✦ ' + d.price + '</span>';
         else btn = '<span class="btn primary">Holen</span>';
         const bar = (lbl, v, m) => '<span>' + lbl + '</span><div class="bar"><i style="width:' + Math.round(Math.min(1, v / m) * 100) + '%"></i></div>';
@@ -2225,14 +2226,14 @@ const UI = (() => {
         const own = save.skins.includes(s.id), sel = save.skin === s.id;
         const need = s.need && !save.badges.includes(s.need) ? BADGES.find(b => b.id === s.need) : null;
         const col = s.col === 'regen' ? 'conic-gradient(red, orange, yellow, lime, cyan, blue, magenta, red)' : s.col;
-        const sub = sel ? '✔ Aktiv' : own ? 'Wählen' : need ? '🔒 ' + esc(need.name) : '✦ ' + s.price;
+        const sub = sel ? ' Aktiv' : own ? 'Wählen' : need ? ' ' + esc(need.name) : '✦ ' + s.price;
         h += '<button class="sw ' + (sel ? 'sel' : '') + '" data-act="skin" data-v="' + s.id + '"><span class="dot" style="background:' + col + ';color:' + (s.col === 'regen' ? '#fff' : s.col) + '"></span>' + esc(s.name) + '<span class="small muted">' + sub + '</span></button>';
       });
       h += '</div><p class="muted small">Gesperrte Farben bekommst du über Abzeichen.</p>';
     }
     show('<div class="panel wide">' + h + '</div>');
   }
-  function droneIcon(s) { return { rund: '🛸', spitz: '✈️', kasten: '🚜', prisma: '💠', komet: '☄️' }[s] || '🛸'; }
+  function droneIcon(s) { return { rund: '', spitz: '', kasten: '', prisma: '', komet: '' }[s] || ''; }
   function pickDrone(id) {
     const d = DRONE[id];
     if (save.drones.includes(id)) { save.drone = id; Snd.click(); }
@@ -2254,7 +2255,7 @@ const UI = (() => {
   function badges() {
     cur = 'badges';
     const n = save.badges.length;
-    let h = head('🏅 Abzeichen', 'title') + '<p class="muted small" style="margin:0 0 10px">' + n + ' von ' + BADGES.length + ' geschafft. Jedes Abzeichen bringt ✦ ' + BADGE_REWARD + ' Funken.</p><div class="badges">';
+    let h = head(' Abzeichen', 'title') + '<p class="muted small" style="margin:0 0 10px">' + n + ' von ' + BADGES.length + ' geschafft. Jedes Abzeichen bringt ✦ ' + BADGE_REWARD + ' Funken.</p><div class="badges">';
     BADGES.forEach(b => { const on = save.badges.includes(b.id); h += '<div class="badge ' + (on ? '' : 'off') + '"><div class="ico">' + b.icon + '</div><div class="nm">' + esc(b.name) + '</div><div class="tx">' + esc(b.txt) + '</div></div>'; });
     h += '</div><p class="muted small" style="margin-top:12px">Zerlegte Störroboter: <b>' + (save.stats.kills || 0) + '</b> · Gesammelte Funken: <b>' + (save.stats.total || 0) + '</b> · Runden: <b>' + (save.stats.runs || 0) + '</b> · Endlos-Rekord: <b>Welle ' + (save.endlessBest || 0) + '</b></p>';
     show('<div class="panel wide">' + h + '</div>');
@@ -2263,7 +2264,7 @@ const UI = (() => {
     if (save.badges.includes(id)) return;
     const b = BADGES.find(x => x.id === id); if (!b) return;
     save.badges.push(id); save.funken += BADGE_REWARD; newBadges.push(b);
-    Snd.badge(); toast('🏅 Abzeichen: ' + b.name + ' (+' + BADGE_REWARD + ' ✦)');
+    Snd.badge(); toast(' Abzeichen: ' + b.name + ' (+' + BADGE_REWARD + ' ✦)');
     persist();
   }
   function checkKills() { const k = save.stats.kills; if (k >= 100) award('k100'); if (k >= 1000) award('k1000'); if (k >= 5000) award('k5000'); }
@@ -2275,23 +2276,23 @@ const UI = (() => {
     const drone = (x, y, extra) => '<g transform="translate(' + x + ',' + y + ')"><g class="anim" style="' + (extra || '') + '"><ellipse cx="0" cy="0" rx="13" ry="9" fill="#2de2ff"/><rect x="-6" y="-2" width="12" height="3" fill="#fff"/><circle cx="-14" cy="-7" r="5" fill="none" stroke="#dfe8ff" stroke-width="2"/><circle cx="14" cy="-7" r="5" fill="none" stroke="#dfe8ff" stroke-width="2"/></g></g>';
     const enemy = (x, y, col, anim) => '<g transform="translate(' + x + ',' + y + ')"><g class="anim" style="' + (anim || '') + '"><polygon points="0,-12 11,-4 7,10 -7,10 -11,-4" fill="' + col + '"/><rect x="-6" y="-3" width="4" height="3" fill="#fff"/><rect x="2" y="-3" width="4" height="3" fill="#fff"/></g></g>';
     const cards = [
-      ['🕹️ Fliegen', svg('<circle cx="50" cy="62" r="30" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3"/><g transform="translate(50,62)"><circle class="anim" r="13" fill="#fff" style="animation:knob 3s infinite"/></g>' + drone(170, 62, 'animation:drone 3s infinite')),
+      [' Fliegen', svg('<circle cx="50" cy="62" r="30" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3"/><g transform="translate(50,62)"><circle class="anim" r="13" fill="#fff" style="animation:knob 3s infinite"/></g>' + drone(170, 62, 'animation:drone 3s infinite')),
         touch ? 'Leg den Finger links auf den Bildschirm und zieh. So fliegt deine Drohne.' : 'Mit WASD oder den Pfeiltasten fliegst du. Q und E (oder Maus ziehen) drehen die Kamera.'],
-      ['🎯 Schießen geht von allein', svg(drone(50, 55) + [0, 1, 2].map(i => '<g transform="translate(66,55)"><circle class="anim" r="4" fill="#9ff3ff" style="animation:shot .9s ' + (i * 0.3) + 's infinite linear"/></g>').join('') + enemy(180, 55, '#ff5a4f', 'animation:hitE .9s infinite')),
+      [' Schießen geht von allein', svg(drone(50, 55) + [0, 1, 2].map(i => '<g transform="translate(66,55)"><circle class="anim" r="4" fill="#9ff3ff" style="animation:shot .9s ' + (i * 0.3) + 's infinite linear"/></g>').join('') + enemy(180, 55, '#ff5a4f', 'animation:hitE .9s infinite')),
         'Deine Drohne zielt automatisch auf den nächsten Störroboter. Du musst nur gut ausweichen!'],
-      ['⚡ Dash = kurz unverwundbar', svg('<g transform="translate(230,40)"><circle class="anim" r="7" fill="#ff2e88" stroke="#fff" stroke-width="2" style="animation:bullet 2.4s infinite linear"/></g>' + drone(110, 70, 'animation:dashY 2.4s infinite') + '<g transform="translate(110,70)"><ellipse class="anim" rx="13" ry="9" fill="#2de2ff" style="animation:ghost 2.4s infinite"/></g>'),
-        touch ? 'Tippe auf ⚡. Deine Drohne saust ein Stück nach vorn und kann dabei nicht getroffen werden.' : 'Drück die Leertaste. Deine Drohne saust ein Stück und kann dabei nicht getroffen werden.'],
-      ['✨ Funkennova', svg('<g transform="translate(120,55)"><circle class="anim" r="48" fill="none" stroke="#2de2ff" stroke-width="5" style="animation:nova 1.8s infinite ease-out"/></g>' + drone(120, 55) +
+      [' Dash = kurz unverwundbar', svg('<g transform="translate(230,40)"><circle class="anim" r="7" fill="#ff2e88" stroke="#fff" stroke-width="2" style="animation:bullet 2.4s infinite linear"/></g>' + drone(110, 70, 'animation:dashY 2.4s infinite') + '<g transform="translate(110,70)"><ellipse class="anim" rx="13" ry="9" fill="#2de2ff" style="animation:ghost 2.4s infinite"/></g>'),
+        touch ? 'Tippe auf . Deine Drohne saust ein Stück nach vorn und kann dabei nicht getroffen werden.' : 'Drück die Leertaste. Deine Drohne saust ein Stück und kann dabei nicht getroffen werden.'],
+      [' Funkennova', svg('<g transform="translate(120,55)"><circle class="anim" r="48" fill="none" stroke="#2de2ff" stroke-width="5" style="animation:nova 1.8s infinite ease-out"/></g>' + drone(120, 55) +
         [[-70, -20], [70, -15], [-60, 30], [65, 30]].map(p => '<g transform="translate(' + (120 + p[0] * 0.6) + ',' + (55 + p[1] * 0.6) + ')"><g class="anim" style="--dx:' + p[0] * 0.5 + 'px;--dy:' + p[1] * 0.5 + 'px;animation:push 1.8s infinite ease-out">' + '<polygon points="0,-8 7,-2 5,7 -5,7 -7,-2" fill="#ffd23f"/></g></g>').join('')),
-        'Sammle Funken und zerlege Gegner, dann lädt sich die Nova auf. ' + (touch ? 'Tippe auf ✨' : 'Drück F oder Shift') + ': Eine Welle trifft alle Gegner in der Nähe und löscht Schüsse.'],
+        'Sammle Funken und zerlege Gegner, dann lädt sich die Nova auf. ' + (touch ? 'Tippe auf ' : 'Drück F oder Shift') + ': Eine Welle trifft alle Gegner in der Nähe und löscht Schüsse.'],
       ['✦ Funken & Verstärkungen', svg(drone(60, 55) + [[90, -25], [110, 10], [80, 35], [130, -5]].map((p, i) => '<g transform="translate(' + (60 + p[0]) + ',' + (55 + p[1]) + ')"><polygon class="anim" points="0,-7 5,0 0,7 -5,0" fill="#ffe14d" style="--dx:' + (-p[0]) + 'px;--dy:' + (-p[1]) + 'px;animation:spark 1.6s ' + (i * 0.25) + 's infinite ease-in"/></g>').join('')),
         'Nach jeder Welle wählst du eine von 3 Verstärkungen. Mit den Funken kaufst du in der Werkstatt dauerhafte Upgrades.'],
-      ['⚠️ Warnzeichen lesen', svg('<rect x="40" y="48" width="150" height="16" fill="#ff3355" opacity=".45" class="anim" style="animation:blink .5s infinite"/>' + enemy(36, 56, '#ff8c1a') + '<circle cx="200" cy="40" r="22" fill="#ff3355" opacity=".35" class="anim" style="animation:blink .5s infinite"/>'),
+      [' Warnzeichen lesen', svg('<rect x="40" y="48" width="150" height="16" fill="#ff3355" opacity=".45" class="anim" style="animation:blink .5s infinite"/>' + enemy(36, 56, '#ff8c1a') + '<circle cx="200" cy="40" r="22" fill="#ff3355" opacity=".35" class="anim" style="animation:blink .5s infinite"/>'),
         'Rote Linien und rote Kreise zeigen, wo gleich ein Angriff kommt. Geh da schnell raus!'],
     ];
-    let h = head('❓ So geht\'s', back || 'title') + '<div class="help">';
+    let h = head(' So geht\'s', back || 'title') + '<div class="help">';
     cards.forEach(c => h += '<div class="hcard">' + c[1] + '<b>' + c[0] + '</b><p>' + c[2] + '</p></div>');
-    h += '</div><p class="muted small" style="margin-top:12px">Pause: ⏸ oben rechts oder Esc. Am PC kannst du ins Bild klicken, dann steuert die Maus die Kamera (Esc löst sie wieder).</p>';
+    h += '</div><p class="muted small" style="margin-top:12px">Pause:  oben rechts oder Esc. Am PC kannst du ins Bild klicken, dann steuert die Maus die Kamera (Esc löst sie wieder).</p>';
     show('<div class="panel wide">' + h + '</div>');
   }
 
@@ -2300,13 +2301,13 @@ const UI = (() => {
     cur = 'settings';
     const st = save.settings, q = Gfx.quality;
     const seg = (act, opts, val) => '<div class="seg">' + opts.map(o => '<button class="btn ' + (o[0] === val ? 'on' : '') + '" data-act="' + act + '" data-v="' + o[0] + '">' + o[1] + '</button>').join('') + '</div>';
-    let h = head('⚙️ Einstellungen', back || 'title');
-    h += '<div class="setrow"><span class="lbl">🔊 Ton</span>' + seg('setSound', [['1', 'An'], ['0', 'Aus']], st.sound ? '1' : '0') + '</div>';
-    h += '<div class="setrow"><span class="lbl">🎵 Musik</span>' + seg('setMusic', [['1', 'An'], ['0', 'Aus']], st.music ? '1' : '0') + '</div>';
-    h += '<div class="setrow"><span class="lbl">🖼️ Grafik</span>' + seg('setGfx', [['niedrig', 'Niedrig'], ['mittel', 'Mittel'], ['hoch', 'Hoch']], q) + '</div>';
-    h += '<div class="setrow"><span class="lbl">📳 Bildschirm-Wackeln</span>' + seg('setShake', [['1', 'An'], ['0', 'Aus']], st.shake ? '1' : '0') + '</div>';
+    let h = head(' Einstellungen', back || 'title');
+    h += '<div class="setrow"><span class="lbl"> Ton</span>' + seg('setSound', [['1', 'An'], ['0', 'Aus']], st.sound ? '1' : '0') + '</div>';
+    h += '<div class="setrow"><span class="lbl"> Musik</span>' + seg('setMusic', [['1', 'An'], ['0', 'Aus']], st.music ? '1' : '0') + '</div>';
+    h += '<div class="setrow"><span class="lbl"> Grafik</span>' + seg('setGfx', [['niedrig', 'Niedrig'], ['mittel', 'Mittel'], ['hoch', 'Hoch']], q) + '</div>';
+    h += '<div class="setrow"><span class="lbl"> Bildschirm-Wackeln</span>' + seg('setShake', [['1', 'An'], ['0', 'Aus']], st.shake ? '1' : '0') + '</div>';
     h += '<p class="muted small">Wenn das Spiel ruckelt, wird die Grafik automatisch eine Stufe niedriger gestellt.</p>';
-    if (!back || back === 'title') h += '<div class="row" style="margin-top:14px"><button class="btn danger" data-act="wipe">🗑️ Spielstand löschen</button></div>';
+    if (!back || back === 'title') h += '<div class="row" style="margin-top:14px"><button class="btn danger" data-act="wipe"> Spielstand löschen</button></div>';
     show('<div class="panel">' + h + '</div>');
     settingsBack = back || 'title';
   }
@@ -2332,12 +2333,12 @@ const UI = (() => {
   function pauseMenu() {
     cur = 'pause';
     const r = Game.run;
-    show('<div class="panel" style="width:min(420px,100%)"><h2><span class="grow">⏸ Pause</span></h2>' +
+    show('<div class="panel" style="width:min(420px,100%)"><h2><span class="grow"> Pause</span></h2>' +
       '<p class="muted" style="margin:-6px 0 12px">' + esc(ARENAS[G.arena].name) + (r.endless ? ' · Endlos' : '') + ' · Welle ' + r.wave + ' · ✦ ' + r.funken + '</p>' +
-      '<div class="col"><button class="btn primary big" data-act="resume">▶ Weiter</button>' +
+      '<div class="col"><button class="btn primary big" data-act="resume"> Weiter</button>' +
       '<button class="btn" data-act="restart">↻ Neu starten</button>' +
-      '<div class="row"><button class="btn" data-act="phelp">❓ Anleitung</button><button class="btn" data-act="psettings">⚙️ Einstellungen</button></div>' +
-      '<div class="row"><button class="btn" data-act="sound">' + (save.settings.sound ? '🔊 Ton an' : '🔇 Ton aus') + '</button><button class="btn" data-act="toMenu">🏠 Menü</button></div></div>' +
+      '<div class="row"><button class="btn" data-act="phelp"> Anleitung</button><button class="btn" data-act="psettings"> Einstellungen</button></div>' +
+      '<div class="row"><button class="btn" data-act="sound">' + (save.settings.sound ? ' Ton an' : ' Ton aus') + '</button><button class="btn" data-act="toMenu"> Menü</button></div></div>' +
       '<p class="muted small" style="margin:12px 0 0">Im Menü bleibt deine Runde gespeichert. Mit „Weiterspielen“ geht es bei dieser Welle weiter.</p></div>');
   }
   function resume() {
@@ -2351,15 +2352,15 @@ const UI = (() => {
   function perkChoice(list, rr, noHit) {
     cur = 'perk'; pausedPerk = { list, rr, noHit }; perkOffer = list;
     Input.jx = Input.jy = 0; joyEnd();
-    let h = '<h2><span class="grow">Welle geschafft! ' + (noHit ? '<span style="color:var(--good)">Ohne Treffer ✨</span>' : '') + '</span></h2><p class="muted" style="margin:-6px 0 12px">Wähle eine Verstärkung für diese Runde:</p><div class="perks">';
+    let h = '<h2><span class="grow">Welle geschafft! ' + (noHit ? '<span style="color:var(--good)">Ohne Treffer </span>' : '') + '</span></h2><p class="muted" style="margin:-6px 0 12px">Wähle eine Verstärkung für diese Runde:</p><div class="perks">';
     list.forEach(p => {
       h += '<button class="perk" data-act="perk" data-v="' + p.id + '"><span class="ico">' + p.icon + '</span><div class="mid"><div class="nm">' + esc(p.name) +
         (p.id !== 'heal' ? ' <span class="small muted">' + (p.lvl ? 'Stufe ' + (p.lvl + 1) : 'Neu') + '</span>' : '') + '</div><div class="tx">' + esc(p.txt) + '</div></div></button>';
     });
     h += '</div><div class="row" style="margin-top:12px;align-items:center">' +
-      (rr > 0 ? '<button class="btn" data-act="reroll" style="flex:0 1 auto">🎲 Neu würfeln (' + rr + '×)</button>' : '') +
+      (rr > 0 ? '<button class="btn" data-act="reroll" style="flex:0 1 auto"> Neu würfeln (' + rr + '×)</button>' : '') +
       '<span class="muted small" style="flex:1">Leben: ' + G.p.hp + '/' + Game.stats.maxHp + ' · ✦ ' + Game.run.funken + '</span>' +
-      '<button class="iconbtn" data-act="pauseBtn" aria-label="Pause">⏸</button></div>';
+      '<button class="iconbtn" data-act="pauseBtn" aria-label="Pause"></button></div>';
     show('<div class="panel wide">' + h + '</div>', 'clear');
   }
 
@@ -2369,18 +2370,18 @@ const UI = (() => {
     let h;
     if (info.win) {
       const next = info.arena + 1 < ARENAS.length ? info.arena + 1 : -1;
-      h = '<h2><span class="grow">🏆 Arena geschafft!</span></h2>' +
+      h = '<h2><span class="grow"> Arena geschafft!</span></h2>' +
         '<div style="text-align:center"><div class="stars" style="font-size:44px">' + starStr(info.stars) + '</div>' +
         '<p style="font-size:18px;margin:6px 0">' + esc(BOSSES[info.arena].name) + ' ist besiegt!' + (info.newStars ? ' <b style="color:var(--accent2)">Neuer Sterne-Rekord!</b>' : '') + '</p>' +
         '<p class="muted">Treffer abbekommen: <b>' + info.hits + '</b> · Zerlegt: <b>' + info.kills + '</b></p>' +
         '<p style="font-size:22px;font-weight:800;margin:8px 0">+ ✦ ' + info.funken + ' Funken <span class="small muted">(inkl. ' + info.bonus + ' Bonus)</span></p>' +
         (next > 0 && info.arena === 0 ? '<p class="muted small">Neu freigeschaltet: Endlos-Modus!</p>' : '') +
-        (next > 0 ? '<p class="muted small">Neue Arena offen: <b>' + ARENAS[next].icon + ' ' + esc(ARENAS[next].name) + '</b></p>' : '<p><b>Du hast alle Arenen geschafft! Du bist ein echter Funkenbrecher! 👑</b></p>') + '</div>' +
+        (next > 0 ? '<p class="muted small">Neue Arena offen: <b>' + ARENAS[next].icon + ' ' + esc(ARENAS[next].name) + '</b></p>' : '<p><b>Du hast alle Arenen geschafft! Du bist ein echter Funkenbrecher! </b></p>') + '</div>' +
         badgeList() +
-        '<div class="col" style="margin-top:10px">' + (next > 0 ? '<button class="btn primary big" data-act="startArena" data-v="' + next + '">▶ Weiter: ' + esc(ARENAS[next].name) + '</button>' : '') +
-        '<div class="row"><button class="btn" data-act="again">↻ Nochmal</button><button class="btn" data-act="shop">🔧 Werkstatt</button><button class="btn" data-act="title">🏠 Menü</button></div></div>';
+        '<div class="col" style="margin-top:10px">' + (next > 0 ? '<button class="btn primary big" data-act="startArena" data-v="' + next + '"> Weiter: ' + esc(ARENAS[next].name) + '</button>' : '') +
+        '<div class="row"><button class="btn" data-act="again">↻ Nochmal</button><button class="btn" data-act="shop"> Werkstatt</button><button class="btn" data-act="title"> Menü</button></div></div>';
     } else {
-      h = '<h2><span class="grow">💥 Drohne überlastet!</span></h2>' +
+      h = '<h2><span class="grow"> Drohne überlastet!</span></h2>' +
         '<p style="font-size:18px;margin:0 0 6px"><b>Warum?</b> ' + esc(info.msg) + '</p>' +
         '<p class="muted" style="margin:0 0 12px">' + esc(info.tip) + '</p>' +
         '<div class="urow"><div class="ico">' + ARENAS[info.arena].icon + '</div><div class="mid"><div class="nm">' + esc(ARENAS[info.arena].name) + (info.endless ? ' · Endlos' : '') + '</div>' +
@@ -2389,7 +2390,7 @@ const UI = (() => {
         '<p class="muted small" style="text-align:center;margin-top:-4px">Tipp: Kauf in der Werkstatt Upgrades – dann kommst du weiter!</p>' +
         badgeList() +
         '<div class="col" style="margin-top:10px"><button class="btn primary big" data-act="again">↻ Nochmal versuchen</button>' +
-        '<div class="row"><button class="btn" data-act="shop">🔧 Werkstatt</button><button class="btn" data-act="title">🏠 Menü</button></div></div>';
+        '<div class="row"><button class="btn" data-act="shop"> Werkstatt</button><button class="btn" data-act="title"> Menü</button></div></div>';
     }
     lastRun = { arena: info.arena, endless: !!info.endless };
     show('<div class="panel">' + h + '</div>');
@@ -2465,7 +2466,7 @@ const UI = (() => {
     const r = Game.run, S = Game.stats;
     if (!r || !S) return;
     setH('hp', G.p.hp + '/' + S.maxHp, () => {
-      let s = ''; for (let i = 0; i < S.maxHp; i++) s += '<span class="' + (i < G.p.hp ? '' : 'e') + '">♥</span>';
+      let s = ''; for (let i = 0; i < S.maxHp; i++) s += '<span class="' + (i < G.p.hp ? '' : 'e') + '"></span>';
       $('#hpBox').innerHTML = s; $('#hpBox').classList.toggle('low', G.p.hp <= 1);
     });
     setH('wave', (r.endless ? 'Endlos · ' : '') + 'Welle ' + r.wave + (r.endless ? '' : ' / ' + WAVES), v => $('#waveTxt').textContent = v);
@@ -2576,9 +2577,9 @@ const UI = (() => {
     title, pause, resume, perkChoice, result, banner, bossBar, hint, toast, hurtFlash, award, checkKills, tick, hud, keyInput, hudPerks,
     get touch() { return touch; }, get cur() { return cur; },
     showLost(on) {
-      if (on) { if (G.state === 'play' || G.state === 'perk') pause(); show('<div class="panel err"><p>🛠️ Die Grafik wurde kurz unterbrochen.</p><p class="muted">Kein Problem – dein Spielstand ist sicher.</p><button class="btn primary big" data-act="rebuild">Weiter</button></div>'); cur = 'lost'; }
+      if (on) { if (G.state === 'play' || G.state === 'perk') pause(); show('<div class="panel err"><p> Die Grafik wurde kurz unterbrochen.</p><p class="muted">Kein Problem – dein Spielstand ist sicher.</p><button class="btn primary big" data-act="rebuild">Weiter</button></div>'); cur = 'lost'; }
     },
-    showError() { show('<div class="panel err"><p style="font-size:40px;margin:0">🛸</p><p><b>Funkenbrecher braucht 3D-Grafik (WebGL).</b></p><p class="muted">Dein Gerät oder Browser unterstützt das gerade leider nicht. Probier es mit einem aktuellen Browser oder auf einem anderen Gerät.</p></div>'); },
+    showError() { show('<div class="panel err"><p style="font-size:40px;margin:0"></p><p><b>Funkenbrecher braucht 3D-Grafik (WebGL).</b></p><p class="muted">Dein Gerät oder Browser unterstützt das gerade leider nicht. Probier es mit einem aktuellen Browser oder auf einem anderen Gerät.</p></div>'); },
   };
 })();
 

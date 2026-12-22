@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
+<script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Schienenbaron</title>
@@ -187,12 +188,12 @@ body.panel .camb { display: none; }
 <div id="hud" class="hidden">
   <div class="top">
     <button class="ib" id="bMenu" aria-label="Menü">☰</button>
-    <div class="money" id="moneyBox"><span>💰</span><span id="money">0</span></div>
+    <div class="money" id="moneyBox"><span></span><span id="money">0</span></div>
     <div class="grow"></div>
-    <button class="ib" id="bPlay" aria-label="Zeit anhalten">⏯️</button>
+    <button class="ib" id="bPlay" aria-label="Zeit anhalten"></button>
     <button class="ib" id="spd" aria-label="Tempo">1×</button>
-    <button class="ib" id="bGoals" aria-label="Ziele">🎯</button>
-    <button class="ib" id="bSnd" aria-label="Ton">🔊</button>
+    <button class="ib" id="bGoals" aria-label="Ziele"></button>
+    <button class="ib" id="bSnd" aria-label="Ton"></button>
   </div>
   <div id="goals" class="card"></div>
   <div id="hint" class="card hidden"></div>
@@ -204,10 +205,10 @@ body.panel .camb { display: none; }
     <button id="cRr" aria-label="Drehen rechts">⟳</button>
   </div>
   <div class="tools">
-    <button data-tool="look" class="on">👆<span>Ansehen</span></button>
-    <button data-tool="track">🛤️<span>Bauen</span></button>
-    <button data-tool="remove">🧽<span>Abreißen</span></button>
-    <button id="bTrains">🚂<span>Züge</span></button>
+    <button data-tool="look" class="on"><span>Ansehen</span></button>
+    <button data-tool="track"><span>Bauen</span></button>
+    <button data-tool="remove"><span>Abreißen</span></button>
+    <button id="bTrains"><span>Züge</span></button>
   </div>
   <div id="panel" class="card hidden"></div>
 </div>
@@ -232,36 +233,36 @@ body.panel .camb { display: none; }
 
 // Waren: n = Name, i = Bild (Emoji), p = Grundpreis pro Stück, c = Farbe der Ladung
 const GOODS = {
-  gast:  { n: 'Fahrgäste', i: '🧑', p: 8,  c: 0xffd34d },
-  holz:  { n: 'Holz',      i: '🪵', p: 6,  c: 0x9a6235 },
-  brett: { n: 'Bretter',   i: '🟫', p: 15, c: 0xe2b277 },
-  korn:  { n: 'Getreide',  i: '🌾', p: 5,  c: 0xf2d24b },
-  brot:  { n: 'Brot',      i: '🍞', p: 15, c: 0xd98b3a },
-  erz:   { n: 'Erz',       i: '🪨', p: 7,  c: 0x7f8794 },
-  werkz: { n: 'Werkzeug',  i: '🔧', p: 19, c: 0x4f7be0 },
-  fisch: { n: 'Fisch',     i: '🐟', p: 11, c: 0x5cc8ec },
-  milch: { n: 'Milch',     i: '🥛', p: 6,  c: 0xf6f6f6 },
-  kaese: { n: 'Käse',      i: '🧀', p: 17, c: 0xffc83a },
-  obst:  { n: 'Obst',      i: '🍎', p: 6,  c: 0xe8463a },
-  saft:  { n: 'Saft',      i: '🧃', p: 16, c: 0xff8a3d }
+  gast:  { n: 'Fahrgäste', i: '', p: 8,  c: 0xffd34d },
+  holz:  { n: 'Holz',      i: '', p: 6,  c: 0x9a6235 },
+  brett: { n: 'Bretter',   i: '', p: 15, c: 0xe2b277 },
+  korn:  { n: 'Getreide',  i: '', p: 5,  c: 0xf2d24b },
+  brot:  { n: 'Brot',      i: '', p: 15, c: 0xd98b3a },
+  erz:   { n: 'Erz',       i: '', p: 7,  c: 0x7f8794 },
+  werkz: { n: 'Werkzeug',  i: '', p: 19, c: 0x4f7be0 },
+  fisch: { n: 'Fisch',     i: '', p: 11, c: 0x5cc8ec },
+  milch: { n: 'Milch',     i: '', p: 6,  c: 0xf6f6f6 },
+  kaese: { n: 'Käse',      i: '', p: 17, c: 0xffc83a },
+  obst:  { n: 'Obst',      i: '', p: 6,  c: 0xe8463a },
+  saft:  { n: 'Saft',      i: '', p: 16, c: 0xff8a3d }
 };
 // Fertige Waren, die Städte haben wollen
 const FINAL = ['brett', 'brot', 'werkz', 'fisch', 'kaese', 'saft'];
 
 // Gebäude-Arten. make = stellt her, conv = [braucht, macht]
 const BTYPES = {
-  stadt:    { n: 'Stadt',        i: '🏘️', city: true, col: 0xe8584a },
-  forst:    { n: 'Försterei',    i: '🪓', make: 'holz',  col: 0x6b8f3a },
-  saege:    { n: 'Sägewerk',     i: '🪚', conv: ['holz', 'brett'], col: 0xc98a4b },
-  hof:      { n: 'Bauernhof',    i: '🚜', make: 'korn',  col: 0xd94a3a },
-  baecker:  { n: 'Bäckerei',     i: '🥨', conv: ['korn', 'brot'], col: 0xe8a04a },
-  mine:     { n: 'Erzmine',      i: '⛏️', make: 'erz',   col: 0x6d7480 },
-  schmiede: { n: 'Schmiede',     i: '⚒️', conv: ['erz', 'werkz'], col: 0x4a5a7a },
-  hafen:    { n: 'Fischerhafen', i: '⚓', make: 'fisch', col: 0x3f8fc8 },
-  weide:    { n: 'Kuhweide',     i: '🐄', make: 'milch', col: 0x8fc24a },
-  kaeserei: { n: 'Käserei',      i: '🧀', conv: ['milch', 'kaese'], col: 0xf0c040 },
-  garten:   { n: 'Obstgarten',   i: '🌳', make: 'obst',  col: 0x4fa04a },
-  presse:   { n: 'Saftpresse',   i: '🍹', conv: ['obst', 'saft'], col: 0xf07a3a }
+  stadt:    { n: 'Stadt',        i: '', city: true, col: 0xe8584a },
+  forst:    { n: 'Försterei',    i: '', make: 'holz',  col: 0x6b8f3a },
+  saege:    { n: 'Sägewerk',     i: '', conv: ['holz', 'brett'], col: 0xc98a4b },
+  hof:      { n: 'Bauernhof',    i: '', make: 'korn',  col: 0xd94a3a },
+  baecker:  { n: 'Bäckerei',     i: '', conv: ['korn', 'brot'], col: 0xe8a04a },
+  mine:     { n: 'Erzmine',      i: '', make: 'erz',   col: 0x6d7480 },
+  schmiede: { n: 'Schmiede',     i: '', conv: ['erz', 'werkz'], col: 0x4a5a7a },
+  hafen:    { n: 'Fischerhafen', i: '', make: 'fisch', col: 0x3f8fc8 },
+  weide:    { n: 'Kuhweide',     i: '', make: 'milch', col: 0x8fc24a },
+  kaeserei: { n: 'Käserei',      i: '', conv: ['milch', 'kaese'], col: 0xf0c040 },
+  garten:   { n: 'Obstgarten',   i: '', make: 'obst',  col: 0x4fa04a },
+  presse:   { n: 'Saftpresse',   i: '', conv: ['obst', 'saft'], col: 0xf07a3a }
 };
 
 // Wie schnell Dinge entstehen
@@ -298,13 +299,13 @@ const PAINTS = [
   { n: 'Gold', c: 0xffd75a, badges: 13 }
 ];
 
-// Werkstatt: dauerhafte Verbesserungen, gekauft mit Medaillen 🏅
+// Werkstatt: dauerhafte Verbesserungen, gekauft mit Medaillen 
 const UPGRADES = [
-  { id: 'start', n: 'Startkapital', i: '💰', d: '+300 Taler zum Start jeder Insel', cost: [2, 3, 4] },
-  { id: 'cap',   n: 'Große Wagen',  i: '📦', d: 'Jeder Wagen fasst 1 mehr', cost: [2, 3, 5] },
-  { id: 'load',  n: 'Flinke Helfer', i: '🧤', d: 'Laden und Abladen geht schneller', cost: [1, 2, 3] },
-  { id: 'bau',   n: 'Gleis-Rabatt', i: '🛤️', d: 'Gleise kosten 10 % weniger', cost: [2, 3, 4] },
-  { id: 'tempo', n: 'Turbo-Kohle',  i: '⚡', d: 'Alle Züge fahren 6 % schneller', cost: [3, 4, 5] }
+  { id: 'start', n: 'Startkapital', i: '', d: '+300 Taler zum Start jeder Insel', cost: [2, 3, 4] },
+  { id: 'cap',   n: 'Große Wagen',  i: '', d: 'Jeder Wagen fasst 1 mehr', cost: [2, 3, 5] },
+  { id: 'load',  n: 'Flinke Helfer', i: '', d: 'Laden und Abladen geht schneller', cost: [1, 2, 3] },
+  { id: 'bau',   n: 'Gleis-Rabatt', i: '', d: 'Gleise kosten 10 % weniger', cost: [2, 3, 4] },
+  { id: 'tempo', n: 'Turbo-Kohle',  i: '', d: 'Alle Züge fahren 6 % schneller', cost: [3, 4, 5] }
 ];
 
 // Ziele: deliver (Ware g bringen), any (fertige Waren in Städte), earn (verdienen),
@@ -312,7 +313,7 @@ const UPGRADES = [
 // b = Gebäude: [Art, Name, Bahnhof x, Bahnhof y, Seite des Gebäudes vom Bahnhof aus]
 const ISLANDS = [
   {
-    id: 'klee', n: 'Kleeinsel', i: '🍀', W: 22, H: 16, seed: 11, forest: 0.2, rock: 0, money: 1200,
+    id: 'klee', n: 'Kleeinsel', i: '', W: 22, H: 16, seed: 11, forest: 0.2, rock: 0, money: 1200,
     lakes: [{ x: 10, y: 11, r: 1.5 }],
     look: { sky: 0x9fdcff, grass: 0x7ccf5b, grass2: 0x6cc24f },
     b: [['stadt', 'Ahornhausen', 5, 6, 'n'], ['stadt', 'Birkendorf', 16, 10, 's'],
@@ -320,7 +321,7 @@ const ISLANDS = [
     goals: [{ t: 'deliver', g: 'gast', n: 60 }, { t: 'deliver', g: 'brett', n: 60 }, { t: 'earn', n: 8000 }]
   },
   {
-    id: 'korn', n: 'Kornhügel', i: '🌾', W: 26, H: 20, seed: 23, forest: 0.14, rock: 0.08, money: 1400,
+    id: 'korn', n: 'Kornhügel', i: '', W: 26, H: 20, seed: 23, forest: 0.14, rock: 0.08, money: 1400,
     lakes: [{ x: 10, y: 12, r: 1.4 }],
     look: { sky: 0xb4e2ff, grass: 0x95cf55, grass2: 0x86c24a },
     b: [['stadt', 'Lindenau', 6, 8, 'w'], ['stadt', 'Weizenfeld', 20, 12, 'e'],
@@ -329,7 +330,7 @@ const ISLANDS = [
     goals: [{ t: 'deliver', g: 'brot', n: 80 }, { t: 'level', n: 4 }, { t: 'earn', n: 25000 }]
   },
   {
-    id: 'see', n: 'Seeblick', i: '🌊', W: 28, H: 22, seed: 37, forest: 0.12, rock: 0.05, money: 1800,
+    id: 'see', n: 'Seeblick', i: '', W: 28, H: 22, seed: 37, forest: 0.12, rock: 0.05, money: 1800,
     lakes: [{ x: 14, y: 11, r: 4.2 }],
     look: { sky: 0x8fd4ff, grass: 0x6fcf6a, grass2: 0x5fc25c },
     b: [['stadt', 'Seehausen', 5, 6, 'n'], ['stadt', 'Mövenbach', 22, 6, 'n'], ['stadt', 'Uferstadt', 21, 17, 's'],
@@ -338,7 +339,7 @@ const ISLANDS = [
     goals: [{ t: 'deliver', g: 'werkz', n: 100 }, { t: 'deliver', g: 'fisch', n: 150 }, { t: 'level', n: 5 }]
   },
   {
-    id: 'fels', n: 'Felsental', i: '⛰️', W: 30, H: 24, seed: 41, forest: 0.1, rock: 0.22, money: 2200,
+    id: 'fels', n: 'Felsental', i: '', W: 30, H: 24, seed: 41, forest: 0.1, rock: 0.22, money: 2200,
     lakes: [{ x: 21, y: 9, r: 1.6 }],
     look: { sky: 0xc2dcf0, grass: 0x8cbf62, grass2: 0x7db357 },
     b: [['stadt', 'Bergheim', 6, 7, 'n'], ['stadt', 'Talstadt', 23, 18, 's'],
@@ -348,7 +349,7 @@ const ISLANDS = [
     goals: [{ t: 'deliver', g: 'kaese', n: 100 }, { t: 'earn', n: 50000 }, { t: 'trains', n: 10 }]
   },
   {
-    id: 'apfel', n: 'Apfelbucht', i: '🍎', W: 32, H: 26, seed: 53, forest: 0.15, rock: 0.08, money: 2600,
+    id: 'apfel', n: 'Apfelbucht', i: '', W: 32, H: 26, seed: 53, forest: 0.15, rock: 0.08, money: 2600,
     lakes: [], bay: { x: 16, y: 27, r: 6.5 },
     look: { sky: 0xffd9b0, grass: 0x9ccf58, grass2: 0x8dc24c },
     b: [['stadt', 'Apfelstadt', 7, 8, 'n'], ['stadt', 'Kirschhafen', 25, 7, 'n'], ['stadt', 'Birnweiler', 16, 15, 'n'],
@@ -358,7 +359,7 @@ const ISLANDS = [
     goals: [{ t: 'deliver', g: 'saft', n: 150 }, { t: 'level', n: 5 }, { t: 'earn', n: 90000 }]
   },
   {
-    id: 'stern', n: 'Sternenriff', i: '🌟', W: 34, H: 28, seed: 67, forest: 0.13, rock: 0.12, money: 3200,
+    id: 'stern', n: 'Sternenriff', i: '', W: 34, H: 28, seed: 67, forest: 0.13, rock: 0.12, money: 3200,
     lakes: [{ x: 9, y: 20, r: 1.8 }, { x: 27, y: 20, r: 1.8 }],
     look: { sky: 0xc9b8ff, grass: 0x6fc79a, grass2: 0x62b98c },
     b: [['stadt', 'Sternstadt', 17, 14, 'n'], ['stadt', 'Westwind', 6, 7, 'n'], ['stadt', 'Nordlicht', 27, 6, 'n'],
@@ -371,30 +372,30 @@ const ISLANDS = [
 ];
 
 // Freies Spiel: wird zufällig gebaut
-const FREE = { id: 'frei', n: 'Freies Spiel', i: '🎲', W: 30, H: 24, money: 3000, forest: 0.14, rock: 0.1,
+const FREE = { id: 'frei', n: 'Freies Spiel', i: '', W: 30, H: 24, money: 3000, forest: 0.14, rock: 0.1,
   look: { sky: 0xa8e0ff, grass: 0x84cc5c, grass2: 0x75bf50 }, goals: [] };
 
 const CITY_NAMES = ['Lerchenfeld', 'Mühlbach', 'Rosental', 'Sonnhof', 'Wiesberg', 'Tannau', 'Kieselstadt', 'Grünhain', 'Nebelried', 'Wolkenau', 'Quellbrunn', 'Fuchsdorf'];
 
-// Abzeichen. Jedes gibt 1 Medaille 🏅
+// Abzeichen. Jedes gibt 1 Medaille 
 const BADGES = [
-  { id: 'zug1',   i: '🚂', n: 'Abfahrt!',        d: 'Kauf deinen ersten Zug.' },
-  { id: 'gl100',  i: '🛤️', n: 'Gleisleger',      d: 'Bau 100 Gleisstücke.' },
-  { id: 'gl600',  i: '🏗️', n: 'Schienen-Profi',  d: 'Bau 600 Gleisstücke.' },
-  { id: 'br20',   i: '🌉', n: 'Brückenbauer',    d: 'Bau 20 Brückenteile.' },
-  { id: 'w500',   i: '📦', n: 'Fleißige Fracht', d: 'Liefere 500 Waren.' },
-  { id: 'w4000',  i: '🏆', n: 'Güter-Gigant',    d: 'Liefere 4000 Waren.' },
-  { id: 'g1000',  i: '🧑', n: 'Volle Wagen',     d: 'Bring 1000 Fahrgäste ans Ziel.' },
-  { id: 'kette',  i: '🔗', n: 'Kettenreaktion',  d: 'Bring eine fertige Ware in eine Stadt.' },
-  { id: 'weit',   i: '🧭', n: 'Weite Reise',     d: 'Liefere über mehr als 30 Felder.' },
-  { id: 'reich',  i: '💎', n: 'Talerberg',       d: 'Hab 10 000 Taler auf einmal.' },
-  { id: 'z10',    i: '🚉', n: 'Fuhrpark',        d: 'Hab 10 Züge auf einer Insel.' },
-  { id: 'st5',    i: '🏙️', n: 'Großstadt',       d: 'Lass eine Stadt bis Stufe 5 wachsen.' },
-  { id: 'ausbau', i: '🔨', n: 'Ausbauer',        d: 'Bau einen Betrieb auf Stufe 3 aus.' },
-  { id: 'loks',   i: '⚡', n: 'Lok-Sammler',     d: 'Schalte alle 4 Loks frei.' },
-  { id: 's9',     i: '⭐', n: 'Sternensammler',  d: 'Sammle 9 Sterne.' },
-  { id: 's18',    i: '👑', n: 'Schienenbaron',   d: 'Sammle alle 18 Sterne.' },
-  { id: 'frei',   i: '🎲', n: 'Freigeist',       d: 'Verdien 20 000 Taler im freien Spiel.' }
+  { id: 'zug1',   i: '', n: 'Abfahrt!',        d: 'Kauf deinen ersten Zug.' },
+  { id: 'gl100',  i: '', n: 'Gleisleger',      d: 'Bau 100 Gleisstücke.' },
+  { id: 'gl600',  i: '', n: 'Schienen-Profi',  d: 'Bau 600 Gleisstücke.' },
+  { id: 'br20',   i: '', n: 'Brückenbauer',    d: 'Bau 20 Brückenteile.' },
+  { id: 'w500',   i: '', n: 'Fleißige Fracht', d: 'Liefere 500 Waren.' },
+  { id: 'w4000',  i: '', n: 'Güter-Gigant',    d: 'Liefere 4000 Waren.' },
+  { id: 'g1000',  i: '', n: 'Volle Wagen',     d: 'Bring 1000 Fahrgäste ans Ziel.' },
+  { id: 'kette',  i: '', n: 'Kettenreaktion',  d: 'Bring eine fertige Ware in eine Stadt.' },
+  { id: 'weit',   i: '', n: 'Weite Reise',     d: 'Liefere über mehr als 30 Felder.' },
+  { id: 'reich',  i: '', n: 'Talerberg',       d: 'Hab 10 000 Taler auf einmal.' },
+  { id: 'z10',    i: '', n: 'Fuhrpark',        d: 'Hab 10 Züge auf einer Insel.' },
+  { id: 'st5',    i: '', n: 'Großstadt',       d: 'Lass eine Stadt bis Stufe 5 wachsen.' },
+  { id: 'ausbau', i: '', n: 'Ausbauer',        d: 'Bau einen Betrieb auf Stufe 3 aus.' },
+  { id: 'loks',   i: '', n: 'Lok-Sammler',     d: 'Schalte alle 4 Loks frei.' },
+  { id: 's9',     i: '', n: 'Sternensammler',  d: 'Sammle 9 Sterne.' },
+  { id: 's18',    i: '', n: 'Schienenbaron',   d: 'Sammle alle 18 Sterne.' },
+  { id: 'frei',   i: '', n: 'Freigeist',       d: 'Verdien 20 000 Taler im freien Spiel.' }
 ];
 // ============================================================
 //  3-sound.js – alle Töne werden mit Web Audio selbst erzeugt
@@ -2191,7 +2192,7 @@ const Game = (() => {
     screenH = handlers || {};
   }
   function hideScreen() { $('#screen').className = 'hidden'; $('#screen').innerHTML = ''; }
-  const sndIcon = () => Save.d.set.snd ? '🔊' : '🔇';
+  const sndIcon = () => Save.d.set.snd ? '' : '';
   function toggleSound() {
     Save.d.set.snd = Save.d.set.snd ? 0 : 1;
     Snd.setOn(!!Save.d.set.snd);
@@ -2223,12 +2224,12 @@ const Game = (() => {
     $('#labels').innerHTML = ''; labels = [];
     const last = Save.d.last && Save.d.isl[Save.d.last] ? defOf(Save.d.last) : null;
     screen('title', `
-      <div class="logo"><div class="train">🚂</div><h1>Schienenbaron</h1><p>Bau dein eigenes Bahn-Reich!</p></div>
+      <div class="logo"><div class="train"></div><h1>Schienenbaron</h1><p>Bau dein eigenes Bahn-Reich!</p></div>
       <div class="mbtns">
-        ${last ? `<button class="main" data-s="cont">▶️ Weiterspielen <small style="font-size:14px;opacity:.85">(${last.i} ${esc(last.n)})</small></button>` : ''}
-        <button class="${last ? 'blue' : 'main'}" data-s="play">🗺️ ${last ? 'Inseln' : 'Spielen'}</button>
-        <div class="mrow"><button data-s="shop">🔧 Werkstatt</button><button data-s="badges">🏅 Abzeichen</button></div>
-        <div class="mrow"><button data-s="help">❓ So geht's</button><button data-s="set">⚙️ Optionen</button></div>
+        ${last ? `<button class="main" data-s="cont"> Weiterspielen <small style="font-size:14px;opacity:.85">(${last.i} ${esc(last.n)})</small></button>` : ''}
+        <button class="${last ? 'blue' : 'main'}" data-s="play"> ${last ? 'Inseln' : 'Spielen'}</button>
+        <div class="mrow"><button data-s="shop"> Werkstatt</button><button data-s="badges"> Abzeichen</button></div>
+        <div class="mrow"><button data-s="help"> So geht's</button><button data-s="set"> Optionen</button></div>
       </div>
       <button class="corner ib" data-s="snd" aria-label="Ton">${sndIcon()}</button>`, {
       cont: () => startIsland(Save.d.last),
@@ -2242,19 +2243,19 @@ const Game = (() => {
   }
 
   function showIslands() {
-    let h = `<div class="mhead"><button data-s="back">⬅️</button><h2>🗺️ Inseln</h2><div class="medals">⭐ ${starsTotal()}/18</div></div><div class="grid">`;
+    let h = `<div class="mhead"><button data-s="back"></button><h2> Inseln</h2><div class="medals"> ${starsTotal()}/18</div></div><div class="grid">`;
     ISLANDS.forEach((I, k) => {
       const ok = unlocked(k), st = Save.d.stars[I.id] || 0, has = !!Save.d.isl[I.id];
-      h += `<div class="card isl ${ok ? '' : 'locked'}"><div class="big">${ok ? I.i : '🔒'}</div><h4>${k + 1}. ${esc(I.n)}</h4>
+      h += `<div class="card isl ${ok ? '' : 'locked'}"><div class="big">${ok ? I.i : ''}</div><h4>${k + 1}. ${esc(I.n)}</h4>
         <div class="stars">${[0, 1, 2].map(j => st & (1 << j) ? '★' : '☆').join('')}</div>
-        <div class="gl">${ok ? I.goals.map((g, j) => (st & (1 << j) ? '✅ ' : '⬜ ') + World.goalText(g)).join('<br>') : 'Schaff das Hauptziel auf ' + esc(ISLANDS[k - 1].n) + ', dann geht es hier weiter.'}</div>
-        ${ok ? `<div class="mrow"><button class="${has ? 'blue' : 'main'}" data-s="go" data-i="${I.id}">${has ? '▶️ Weiter' : '▶️ Los'}</button>${has ? `<button data-s="reset" data-i="${I.id}">🔄 Neu</button>` : ''}</div>` : ''}
+        <div class="gl">${ok ? I.goals.map((g, j) => (st & (1 << j) ? ' ' : ' ') + World.goalText(g)).join('<br>') : 'Schaff das Hauptziel auf ' + esc(ISLANDS[k - 1].n) + ', dann geht es hier weiter.'}</div>
+        ${ok ? `<div class="mrow"><button class="${has ? 'blue' : 'main'}" data-s="go" data-i="${I.id}">${has ? ' Weiter' : ' Los'}</button>${has ? `<button data-s="reset" data-i="${I.id}"> Neu</button>` : ''}</div>` : ''}
       </div>`;
     });
     const fo = freeUnlocked(), fh = !!Save.d.isl.frei;
-    h += `<div class="card isl ${fo ? '' : 'locked'}"><div class="big">${fo ? '🎲' : '🔒'}</div><h4>Freies Spiel</h4>
-      <div class="gl">${fo ? 'Eine zufällige Insel, ohne Ende. Alle 5000 verdienten Taler gibt es eine 🏅 Medaille (bis 20).' : 'Schaff das Hauptziel auf Kornhügel, dann wird das freie Spiel frei.'}</div>
-      ${fo ? `<div class="mrow"><button class="${fh ? 'blue' : 'main'}" data-s="go" data-i="frei">${fh ? '▶️ Weiter' : '▶️ Los'}</button>${fh ? `<button data-s="reset" data-i="frei">🎲 Neue Insel</button>` : ''}</div>` : ''}</div>`;
+    h += `<div class="card isl ${fo ? '' : 'locked'}"><div class="big">${fo ? '' : ''}</div><h4>Freies Spiel</h4>
+      <div class="gl">${fo ? 'Eine zufällige Insel, ohne Ende. Alle 5000 verdienten Taler gibt es eine  Medaille (bis 20).' : 'Schaff das Hauptziel auf Kornhügel, dann wird das freie Spiel frei.'}</div>
+      ${fo ? `<div class="mrow"><button class="${fh ? 'blue' : 'main'}" data-s="go" data-i="frei">${fh ? ' Weiter' : ' Los'}</button>${fh ? `<button data-s="reset" data-i="frei"> Neue Insel</button>` : ''}</div>` : ''}</div>`;
     h += '</div>';
     screen('menu', h, {
       back: showTitle,
@@ -2265,25 +2266,25 @@ const Game = (() => {
 
   function showWorkshop(back) {
     const m = medals(), st = starsTotal(), bc = badgeCount();
-    let h = `<div class="mhead"><button data-s="back">⬅️</button><h2>🔧 Werkstatt</h2><div class="medals">🏅 ${m}</div></div>
-      <div class="tip" style="width:min(900px,100%)">Medaillen 🏅 bekommst du für jeden Stern ⭐ und jedes Abzeichen. Hier machst du damit deine Bahn für immer besser.</div>
+    let h = `<div class="mhead"><button data-s="back"></button><h2> Werkstatt</h2><div class="medals"> ${m}</div></div>
+      <div class="tip" style="width:min(900px,100%)">Medaillen  bekommst du für jeden Stern  und jedes Abzeichen. Hier machst du damit deine Bahn für immer besser.</div>
       <div class="sect">Verbesserungen</div><div class="grid">`;
     UPGRADES.forEach(U => {
       const lv = Save.d.up[U.id] || 0, max = lv >= U.cost.length, c = max ? 0 : U.cost[lv];
       h += `<div class="card isl"><div class="big">${U.i}</div><h4>${U.n}</h4><div class="gl">${U.d}</div>
         <div class="stars">${'●'.repeat(lv)}${'○'.repeat(U.cost.length - lv)}</div>
-        ${max ? '<div class="gl">✅ Fertig ausgebaut</div>' : `<button class="${m >= c ? 'main' : ''}" data-s="buy" data-i="${U.id}" ${m >= c ? '' : 'disabled'}>Kaufen: ${c} 🏅</button>`}</div>`;
+        ${max ? '<div class="gl"> Fertig ausgebaut</div>' : `<button class="${m >= c ? 'main' : ''}" data-s="buy" data-i="${U.id}" ${m >= c ? '' : 'disabled'}>Kaufen: ${c} </button>`}</div>`;
     });
     h += `</div><div class="sect">Loks (werden mit Sternen frei)</div><div class="grid">`;
     LOCOS.forEach((L, k) => {
-      h += `<div class="card isl ${lokOk(k) ? '' : 'locked'}"><div class="big">${lokOk(k) ? ['🚂', '🚃', '🚄', '🚅'][k] : '🔒'}</div><h4>${L.n}</h4><div class="gl">${L.d}<br>Tempo ${'⚡'.repeat(k + 1)} · ${L.wag} Wagen · ${fmt(L.cost)} 💰</div>
-        <div class="gl">${lokOk(k) ? '✅ Frei' : '⭐ ' + st + '/' + L.stars + ' Sterne'}</div></div>`;
+      h += `<div class="card isl ${lokOk(k) ? '' : 'locked'}"><div class="big">${lokOk(k) ? ['', '', '', ''][k] : ''}</div><h4>${L.n}</h4><div class="gl">${L.d}<br>Tempo ${''.repeat(k + 1)} · ${L.wag} Wagen · ${fmt(L.cost)} </div>
+        <div class="gl">${lokOk(k) ? ' Frei' : ' ' + st + '/' + L.stars + ' Sterne'}</div></div>`;
     });
     h += `</div><div class="sect">Lackierung für neue Züge (wird mit Abzeichen frei)</div><div class="grid">`;
     PAINTS.forEach((P, k) => {
       const ok = paintOk(k);
       h += `<button class="card isl ${Save.d.paint === k ? 'item sel' : ''}" style="align-items:center" data-s="paint" data-i="${k}" ${ok ? '' : 'disabled'}>
-        <span class="sw" style="background:#${P.c.toString(16).padStart(6, '0')}"></span><b>${P.n}</b><span class="gl">${ok ? (Save.d.paint === k ? '✅ Gewählt' : 'Antippen zum Wählen') : '🔒 ' + bc + '/' + P.badges + ' Abzeichen'}</span></button>`;
+        <span class="sw" style="background:#${P.c.toString(16).padStart(6, '0')}"></span><b>${P.n}</b><span class="gl">${ok ? (Save.d.paint === k ? ' Gewählt' : 'Antippen zum Wählen') : ' ' + bc + '/' + P.badges + ' Abzeichen'}</span></button>`;
     });
     h += '</div>';
     screen('menu', h, {
@@ -2300,69 +2301,69 @@ const Game = (() => {
 
   function showBadges(back) {
     const t = Save.d.tot;
-    let h = `<div class="mhead"><button data-s="back">⬅️</button><h2>🏅 Abzeichen</h2><div class="medals">${badgeCount()}/${BADGES.length}</div></div><div class="grid">`;
+    let h = `<div class="mhead"><button data-s="back"></button><h2> Abzeichen</h2><div class="medals">${badgeCount()}/${BADGES.length}</div></div><div class="grid">`;
     BADGES.forEach(B => {
       const on = !!Save.d.badges[B.id];
       h += `<div class="card badge ${on ? '' : 'off'}"><span class="ic">${B.i}</span><div><b>${B.n}</b><small>${B.d}</small></div></div>`;
     });
     h += `</div><div class="sect">Deine Zahlen</div><div class="card set" style="width:min(900px,100%)">
-      <div>📦 Gelieferte Waren: <b>${fmt(t.goods)}</b></div><div>🧑 Fahrgäste: <b>${fmt(t.gast)}</b></div>
-      <div>🛤️ Gebaute Gleise: <b>${fmt(t.built)}</b> (davon 🌉 Brücken: <b>${fmt(t.bridge)}</b>)</div>
-      <div>⭐ Sterne: <b>${starsTotal()}/18</b></div><div>⏱️ Spielzeit: <b>${Math.floor(t.time / 3600)} h ${Math.floor(t.time / 60) % 60} min</b></div></div>`;
+      <div> Gelieferte Waren: <b>${fmt(t.goods)}</b></div><div> Fahrgäste: <b>${fmt(t.gast)}</b></div>
+      <div> Gebaute Gleise: <b>${fmt(t.built)}</b> (davon  Brücken: <b>${fmt(t.bridge)}</b>)</div>
+      <div> Sterne: <b>${starsTotal()}/18</b></div><div> Spielzeit: <b>${Math.floor(t.time / 3600)} h ${Math.floor(t.time / 60) % 60} min</b></div></div>`;
     screen('menu', h, { back });
   }
 
   const HELP = [
-    ['Gleise bauen', 'Tippe auf 🛤️ Bauen und zieh mit dem Finger eine Strecke von Bahnhof zu Bahnhof. Bäume und Felsen kosten etwas mehr, Brücken über Wasser auch.',
+    ['Gleise bauen', 'Tippe auf  Bauen und zieh mit dem Finger eine Strecke von Bahnhof zu Bahnhof. Bäume und Felsen kosten etwas mehr, Brücken über Wasser auch.',
       `<svg viewBox="0 0 400 220"><rect x="20" y="130" width="50" height="40" rx="6" fill="#e8584a"/><rect x="310" y="40" width="50" height="40" rx="6" fill="#6b8f3a"/>
       <text x="45" y="200" font-size="16" text-anchor="middle" font-weight="700" fill="#2b2a33">Start</text><text x="335" y="110" font-size="16" text-anchor="middle" font-weight="700" fill="#2b2a33">Ziel</text>
       <path class="anim-draw" d="M70,150 L200,150 L200,60 L310,60" fill="none" stroke="#7a5233" stroke-width="16" stroke-linejoin="round"/>
       <path class="anim-draw" d="M70,150 L200,150 L200,60 L310,60" fill="none" stroke="#d6dbe2" stroke-width="4" stroke-linejoin="round"/>
-      <text font-size="40">👆<animateMotion dur="3s" repeatCount="indefinite" path="M60,170 L190,170 L190,80 L300,80" keyPoints="0;1;1" keyTimes="0;0.6;1" calcMode="linear"/></text></svg>`],
-    ['Züge kaufen', 'Tippe auf 🚂 Züge, wähle eine Lok, dann Start und Ziel. Der Zug fährt allein hin und her und bringt Waren in beide Richtungen.',
+      <text font-size="40"><animateMotion dur="3s" repeatCount="indefinite" path="M60,170 L190,170 L190,80 L300,80" keyPoints="0;1;1" keyTimes="0;0.6;1" calcMode="linear"/></text></svg>`],
+    ['Züge kaufen', 'Tippe auf  Züge, wähle eine Lok, dann Start und Ziel. Der Zug fährt allein hin und her und bringt Waren in beide Richtungen.',
       `<svg viewBox="0 0 400 220"><path d="M60,110 L340,110" stroke="#7a5233" stroke-width="16"/><path d="M60,110 L340,110" stroke="#d6dbe2" stroke-width="4"/>
       <rect x="20" y="80" width="44" height="60" rx="6" fill="#e8584a"/><rect x="336" y="80" width="44" height="60" rx="6" fill="#e8584a"/>
       <g><rect x="-30" y="-14" width="60" height="28" rx="6" fill="#3f8ee8"/><rect x="-24" y="-8" width="14" height="10" fill="#22303e"/><circle cx="-16" cy="16" r="6" fill="#2a2e36"/><circle cx="16" cy="16" r="6" fill="#2a2e36"/>
       <animateMotion dur="5s" repeatCount="indefinite" path="M95,105 L305,105" keyPoints="0;1;1;0;0" keyTimes="0;0.4;0.5;0.9;1" calcMode="linear"/></g>
-      <text x="200" y="180" font-size="22" text-anchor="middle" font-weight="800" fill="#2b2a33">+ 💰 Taler bei jeder Lieferung</text></svg>`],
+      <text x="200" y="180" font-size="22" text-anchor="middle" font-weight="800" fill="#2b2a33">+  Taler bei jeder Lieferung</text></svg>`],
     ['Waren-Ketten', 'Rohstoffe wie Holz bringst du zuerst in eine Fabrik. Die macht daraus fertige Waren. Die bringst du in Städte – das bringt viel Geld!',
       `<svg viewBox="0 0 400 220"><g font-size="40" text-anchor="middle">
-      <text x="45" y="120" class="anim-pulse">🪓</text><text x="125" y="120" class="anim-pulse" style="animation-delay:.3s">🪵</text><text x="205" y="120" class="anim-pulse" style="animation-delay:.6s">🪚</text>
-      <text x="285" y="120" class="anim-pulse" style="animation-delay:.9s">🟫</text><text x="360" y="120" class="anim-pulse" style="animation-delay:1.2s">🏘️</text></g>
+      <text x="45" y="120" class="anim-pulse"></text><text x="125" y="120" class="anim-pulse" style="animation-delay:.3s"></text><text x="205" y="120" class="anim-pulse" style="animation-delay:.6s"></text>
+      <text x="285" y="120" class="anim-pulse" style="animation-delay:.9s"></text><text x="360" y="120" class="anim-pulse" style="animation-delay:1.2s"></text></g>
       <g font-size="26" fill="#2b2a33" text-anchor="middle" font-weight="900"><text x="85" y="112">›</text><text x="165" y="112">›</text><text x="245" y="112">›</text><text x="323" y="112">›</text></g>
       <text x="200" y="180" font-size="17" text-anchor="middle" font-weight="700" fill="#2b2a33">Holz → Sägewerk → Bretter → Stadt</text></svg>`],
     ['Städte wachsen', 'Jede Lieferung in eine Stadt lässt sie wachsen. Größere Städte haben mehr Fahrgäste. Fertige Waren zählen dreifach!',
       `<svg viewBox="0 0 400 220"><rect x="0" y="170" width="400" height="50" fill="#9fcf6a"/>
       ${[[60, 0], [120, 0.5], [180, 1], [240, 1.5], [300, 2]].map(([x, d], i) => `<g class="anim-grow" style="animation-delay:${d * 0.5}s"><rect x="${x}" y="${120 - i * 10}" width="44" height="${50 + i * 10}" fill="${['#fff1d6', '#dbe8f6', '#f6d6c8', '#f2e8a8', '#e0f0d8'][i]}"/><polygon points="${x - 4},${120 - i * 10} ${x + 22},${96 - i * 10} ${x + 48},${120 - i * 10}" fill="${['#c8483c', '#3f6fb8', '#8a4a2a', '#d07a2a', '#4a8a4a'][i]}"/></g>`).join('')}
       <text x="200" y="40" font-size="22" text-anchor="middle" font-weight="800" fill="#2b2a33">Stufe 1 → Stufe 5</text></svg>`],
-    ['Ziele und Sterne', 'Jede Insel hat 3 Ziele ⭐. Schaffst du das Hauptziel, wird die nächste Insel frei. Für Sterne gibt es Medaillen 🏅 und neue Loks.',
+    ['Ziele und Sterne', 'Jede Insel hat 3 Ziele . Schaffst du das Hauptziel, wird die nächste Insel frei. Für Sterne gibt es Medaillen  und neue Loks.',
       `<svg viewBox="0 0 400 220"><g font-size="70" text-anchor="middle"><text x="110" y="130" class="anim-pulse" fill="#f2b322">★</text><text x="200" y="130" class="anim-pulse" style="animation-delay:.4s" fill="#f2b322">★</text><text x="290" y="130" class="anim-pulse" style="animation-delay:.8s" fill="#f2b322">★</text></g>
-      <text x="200" y="190" font-size="20" text-anchor="middle" font-weight="800" fill="#2b2a33">🏅 → 🔧 Werkstatt → 🚄 neue Loks</text></svg>`],
-    ['Kamera und Tasten', 'Ein Finger schiebt die Karte (bei 👆 Ansehen). Zwei Finger zoomen und drehen. Am PC: WASD oder Pfeile, Q/E drehen, Mausrad zoomt, rechte Maustaste dreht. Esc = Pause.',
-      `<svg viewBox="0 0 400 220"><text x="100" y="120" font-size="60" text-anchor="middle">👆</text><text x="100" y="175" font-size="16" text-anchor="middle" font-weight="700" fill="#2b2a33">schieben</text>
-      <text x="290" y="120" font-size="60" text-anchor="middle" class="anim-pulse">🤏</text><text x="290" y="175" font-size="16" text-anchor="middle" font-weight="700" fill="#2b2a33">zoomen + drehen</text></svg>`]
+      <text x="200" y="190" font-size="20" text-anchor="middle" font-weight="800" fill="#2b2a33"> →  Werkstatt →  neue Loks</text></svg>`],
+    ['Kamera und Tasten', 'Ein Finger schiebt die Karte (bei  Ansehen). Zwei Finger zoomen und drehen. Am PC: WASD oder Pfeile, Q/E drehen, Mausrad zoomt, rechte Maustaste dreht. Esc = Pause.',
+      `<svg viewBox="0 0 400 220"><text x="100" y="120" font-size="60" text-anchor="middle"></text><text x="100" y="175" font-size="16" text-anchor="middle" font-weight="700" fill="#2b2a33">schieben</text>
+      <text x="290" y="120" font-size="60" text-anchor="middle" class="anim-pulse"></text><text x="290" y="175" font-size="16" text-anchor="middle" font-weight="700" fill="#2b2a33">zoomen + drehen</text></svg>`]
   ];
   function showHelp(back, page) {
     page = page || 0;
     const [t, p, svg] = HELP[page];
-    screen('menu', `<div class="mhead"><button data-s="back">⬅️</button><h2>❓ So geht's</h2></div>
+    screen('menu', `<div class="mhead"><button data-s="back"></button><h2> So geht's</h2></div>
       <div class="card help">${svg}<h3>${t}</h3><p>${p}</p>
       <div class="dots">${HELP.map((_, i) => `<i class="${i === page ? 'on' : ''}"></i>`).join('')}</div>
-      <div class="mrow" style="width:100%"><button data-s="prev" ${page ? '' : 'disabled'}>⬅️ Zurück</button>
-      ${page < HELP.length - 1 ? '<button class="main" data-s="next">Weiter ➡️</button>' : '<button class="green" data-s="back">✅ Verstanden</button>'}</div></div>`, {
+      <div class="mrow" style="width:100%"><button data-s="prev" ${page ? '' : 'disabled'}> Zurück</button>
+      ${page < HELP.length - 1 ? '<button class="main" data-s="next">Weiter </button>' : '<button class="green" data-s="back"> Verstanden</button>'}</div></div>`, {
       back, prev: () => showHelp(back, page - 1), next: () => showHelp(back, page + 1)
     });
   }
 
   function showSettings(back) {
     const s = Save.d.set;
-    screen('menu', `<div class="mhead"><button data-s="back">⬅️</button><h2>⚙️ Optionen</h2></div>
+    screen('menu', `<div class="mhead"><button data-s="back"></button><h2> Optionen</h2></div>
       <div class="card set">
-        <div><label>🔊 Ton</label><div class="seg"><button data-s="snd1" class="${s.snd ? 'on' : ''}">An</button><button data-s="snd0" class="${s.snd ? '' : 'on'}">Aus</button></div></div>
-        <div><label>🎵 Musik</label><div class="seg"><button data-s="mus1" class="${s.mus ? 'on' : ''}">An</button><button data-s="mus0" class="${s.mus ? '' : 'on'}">Aus</button></div></div>
-        <div><label>🖥️ Grafik</label><div class="seg">${GFX_NAMES.map((n, i) => `<button data-s="gfx" data-i="${i}" class="${s.gfx === i ? 'on' : ''}">${n}</button>`).join('')}</div>
+        <div><label> Ton</label><div class="seg"><button data-s="snd1" class="${s.snd ? 'on' : ''}">An</button><button data-s="snd0" class="${s.snd ? '' : 'on'}">Aus</button></div></div>
+        <div><label> Musik</label><div class="seg"><button data-s="mus1" class="${s.mus ? 'on' : ''}">An</button><button data-s="mus0" class="${s.mus ? '' : 'on'}">Aus</button></div></div>
+        <div><label> Grafik</label><div class="seg">${GFX_NAMES.map((n, i) => `<button data-s="gfx" data-i="${i}" class="${s.gfx === i ? 'on' : ''}">${n}</button>`).join('')}</div>
           <div class="tip">Wenn das Spiel ruckelt, stell „Niedrig“ ein. Das Spiel macht das auch selbst, wenn nötig.</div></div>
-        <div><label>🗑️ Spielstand</label><button data-s="wipe">Alles löschen und neu anfangen</button></div>
+        <div><label> Spielstand</label><button data-s="wipe">Alles löschen und neu anfangen</button></div>
       </div>`, {
       back,
       snd1: () => { s.snd = 1; Snd.setOn(true); Save.write(); showSettings(back); },
@@ -2445,7 +2446,7 @@ const Game = (() => {
       if (tr.st !== 'wait' && tr.st !== 'lost') continue;
       seen[tr.id] = 1;
       let el = trainLbl[tr.id];
-      if (!el) { el = trainLbl[tr.id] = document.createElement('div'); el.className = 'lbl trw'; el.textContent = '⚠️'; $('#labels').appendChild(el); }
+      if (!el) { el = trainLbl[tr.id] = document.createElement('div'); el.className = 'lbl trw'; el.textContent = ''; $('#labels').appendChild(el); }
       let x, z;
       if (tr.st === 'lost' && pos[tr.id]) { x = pos[tr.id].x; z = pos[tr.id].z; } else { const b = S.b[tr.at]; x = Gfx.wx(b.sx); z = Gfx.wz(b.sy); }
       const p = Gfx.project(x, 1.0, z);
@@ -2463,7 +2464,7 @@ const Game = (() => {
       shownMoney = m; $('#money').textContent = fmt(m);
     }
     $('#spd').textContent = (S.speed || 1) + '×';
-    $('#bPlay').textContent = S.speed === 0 ? '▶️' : '⏸️';
+    $('#bPlay').textContent = S.speed === 0 ? '' : '';
     $('#bPlay').style.background = S.speed === 0 ? '#ffe27a' : '';
     $('#bSnd').textContent = sndIcon();
     if (force) renderGoals();
@@ -2472,7 +2473,7 @@ const Game = (() => {
     if (!S) return;
     const box = $('#goals');
     if (!def.goals.length) {
-      box.innerHTML = `<div class="g"><span class="st">🎲</span><div class="tx">Freies Spiel · verdient: ${fmt(S.earned)} 💰<div class="bar"><i style="width:${(S.earned % 5000) / 50}%"></i></div></div><span>🏅</span></div>`;
+      box.innerHTML = `<div class="g"><span class="st"></span><div class="tx">Freies Spiel · verdient: ${fmt(S.earned)} <div class="bar"><i style="width:${(S.earned % 5000) / 50}%"></i></div></div><span></span></div>`;
       return;
     }
     let h = '', first = def.goals.findIndex((g, k) => !S.goals[k]);
@@ -2480,20 +2481,20 @@ const Game = (() => {
       if (!goalsOpen && k !== (first < 0 ? 0 : first)) return;
       const v = Math.min(World.goalVal(S, g), g.n), done = S.goals[k];
       h += `<div class="g ${done ? 'done' : ''}"><span class="st">${done ? '★' : '☆'}</span><div class="tx">${k === 0 ? '<b>Hauptziel:</b> ' : ''}${World.goalText(g)}
-        <div class="bar"><i style="width:${done ? 100 : v / g.n * 100}%"></i></div></div><span>${done ? '✅' : fmtS(v) + '/' + fmtS(g.n)}</span></div>`;
+        <div class="bar"><i style="width:${done ? 100 : v / g.n * 100}%"></i></div></div><span>${done ? '' : fmtS(v) + '/' + fmtS(g.n)}</span></div>`;
     });
-    if (!goalsOpen) h += `<div class="tip" style="margin:2px 0 0">Tippe 🎯 für alle Ziele</div>`;
+    if (!goalsOpen) h += `<div class="tip" style="margin:2px 0 0">Tippe  für alle Ziele</div>`;
     box.innerHTML = h;
   }
 
   // ---------- Tutorial auf der ersten Insel ----------
   const conn = (a, b) => !!World.findPath(S, S.b[a].si, S.b[b].si);
   const TUT = [
-    { em: '👋', t: 'Willkommen, Schienenbaron! Verbinde die zwei Städte mit Gleisen. Tippe unten auf 🛤️ <b>Bauen</b>.', done: () => tool === 'track' || conn(0, 1), rings: [0, 1] },
-    { em: '👉', t: 'Zieh mit dem Finger ein Gleis vom Bahnhof <b>Ahornhausen</b> bis zum Bahnhof <b>Birkendorf</b>. Die gelben Ringe zeigen dir, wo.', done: () => conn(0, 1), rings: [0, 1] },
-    { em: '🚂', t: 'Super Strecke! Tippe jetzt auf 🚂 <b>Züge</b> und kauf den <b>Pfeifer</b>.', done: () => S.trains.length > 0 },
-    { em: '💰', t: 'Dein Zug bringt Fahrgäste und verdient Taler. Mit <b>1×</b> oben schaltest du schneller. Bei 🎯 stehen deine Ziele.', btn: true },
-    { em: '🪵', t: 'Klasse! Jetzt Bretter: Verbinde die <b>Försterei</b> mit dem <b>Sägewerk</b> und das Sägewerk mit einer Stadt. Kauf für jede Strecke einen Zug.', btn: true, wait: () => S.goals[0], rings: [2, 3] }
+    { em: '', t: 'Willkommen, Schienenbaron! Verbinde die zwei Städte mit Gleisen. Tippe unten auf  <b>Bauen</b>.', done: () => tool === 'track' || conn(0, 1), rings: [0, 1] },
+    { em: '', t: 'Zieh mit dem Finger ein Gleis vom Bahnhof <b>Ahornhausen</b> bis zum Bahnhof <b>Birkendorf</b>. Die gelben Ringe zeigen dir, wo.', done: () => conn(0, 1), rings: [0, 1] },
+    { em: '', t: 'Super Strecke! Tippe jetzt auf  <b>Züge</b> und kauf den <b>Pfeifer</b>.', done: () => S.trains.length > 0 },
+    { em: '', t: 'Dein Zug bringt Fahrgäste und verdient Taler. Mit <b>1×</b> oben schaltest du schneller. Bei  stehen deine Ziele.', btn: true },
+    { em: '', t: 'Klasse! Jetzt Bretter: Verbinde die <b>Försterei</b> mit dem <b>Sägewerk</b> und das Sägewerk mit einer Stadt. Kauf für jede Strecke einen Zug.', btn: true, wait: () => S.goals[0], rings: [2, 3] }
   ];
   let tutShown = -1;
   function updateTutorial() {
@@ -2545,10 +2546,10 @@ const Game = (() => {
   }
   function statusText(tr) {
     const at = S.b[tr.at], dst = S.b[tr.dst];
-    if (tr.st === 'go') return '🟢 Fährt nach ' + esc(dst.n);
-    if (tr.st === 'stop') return tr.ph === 0 ? '📦 Lädt aus in ' + esc(at.n) : '📦 Lädt ein in ' + esc(at.n);
-    if (tr.st === 'wait') return `<span class="warn">⚠️ Kein Weg nach ${esc(dst.n)}! Bau das Gleis wieder hin.</span>`;
-    return '<span class="warn">⚠️ Strecke unterbrochen! Bau das Gleis wieder hin.</span>';
+    if (tr.st === 'go') return ' Fährt nach ' + esc(dst.n);
+    if (tr.st === 'stop') return tr.ph === 0 ? ' Lädt aus in ' + esc(at.n) : ' Lädt ein in ' + esc(at.n);
+    if (tr.st === 'wait') return `<span class="warn"> Kein Weg nach ${esc(dst.n)}! Bau das Gleis wieder hin.</span>`;
+    return '<span class="warn"> Strecke unterbrochen! Bau das Gleis wieder hin.</span>';
   }
   function flowText(a, b) {
     const f = World.flows(S, a, b);
@@ -2567,9 +2568,9 @@ const Game = (() => {
         const next = RULES.cityLvl[b.lvl];
         h += `<div class="sub">Stadt · Stufe ${b.lvl}${b.lvl >= 5 ? ' (größte Stufe!)' : ''}</div>`;
         h += stockRow('gast', b.st.gast || 0, World.stockCap(S, k, 'gast'), 'Fahrgäste warten');
-        if (b.lvl < 5) h += `<div class="stock"><span class="ic">🏗️</span><div style="flex:1"><small style="font-weight:700;color:var(--muted)">Wachstum bis Stufe ${b.lvl + 1}</small><div class="bar"><i style="width:${Math.min(100, b.pts / next * 100)}%;background:var(--gold)"></i></div></div><span class="n">${fmt(b.pts)}/${fmt(next)}</span></div>`;
+        if (b.lvl < 5) h += `<div class="stock"><span class="ic"></span><div style="flex:1"><small style="font-weight:700;color:var(--muted)">Wachstum bis Stufe ${b.lvl + 1}</small><div class="bar"><i style="width:${Math.min(100, b.pts / next * 100)}%;background:var(--gold)"></i></div></div><span class="n">${fmt(b.pts)}/${fmt(next)}</span></div>`;
         const g = goodsOnIsland(), want = FINAL.filter(x => g.has(x));
-        h += `<div class="tip">Will haben: 🧑 Fahrgäste aus anderen Städten${want.length ? ' und ' + want.map(x => GOODS[x].i + ' ' + GOODS[x].n).join(', ') : ''}. Fertige Waren lassen die Stadt dreimal so schnell wachsen!</div>`;
+        h += `<div class="tip">Will haben:  Fahrgäste aus anderen Städten${want.length ? ' und ' + want.map(x => GOODS[x].i + ' ' + GOODS[x].n).join(', ') : ''}. Fertige Waren lassen die Stadt dreimal so schnell wachsen!</div>`;
       } else {
         h += `<div class="sub">${T.n} · Stufe ${b.lvl}</div>`;
         const out = T.make || T.conv[1];
@@ -2582,52 +2583,52 @@ const Game = (() => {
         h += `<div class="tip">Bring ${GOODS[out].i} ${GOODS[out].n} nach: ${to.length ? to.join(', ') : '–'}</div>`;
         if (b.lvl < 3) {
           const c = RULES.upCost[b.lvl - 1];
-          h += `<div class="row"><button class="${S.money >= c ? 'blue' : ''}" data-a="up" ${S.money >= c ? '' : 'disabled'}>⬆️ Ausbauen auf Stufe ${b.lvl + 1} · ${fmt(c)} 💰</button></div><div class="tip">Ausbauen: arbeitet viel schneller.</div>`;
-        } else h += '<div class="tip">✅ Ganz ausgebaut.</div>';
+          h += `<div class="row"><button class="${S.money >= c ? 'blue' : ''}" data-a="up" ${S.money >= c ? '' : 'disabled'}> Ausbauen auf Stufe ${b.lvl + 1} · ${fmt(c)} </button></div><div class="tip">Ausbauen: arbeitet viel schneller.</div>`;
+        } else h += '<div class="tip"> Ganz ausgebaut.</div>';
       }
       const n = S.trains.filter(t => t.a === k || t.b === k).length;
-      h += `<div class="tip">🚂 Züge hier: ${n}</div><div class="row"><button class="main" data-a="trainfrom">🚂 Zug von hier</button></div>`;
+      h += `<div class="tip"> Züge hier: ${n}</div><div class="row"><button class="main" data-a="trainfrom"> Zug von hier</button></div>`;
     } else if (sel.k === 't') {
       const tr = S.trains.find(t => t.id === sel.id);
       if (!tr) { closePanel(); return; }
       const L = LOCOS[tr.lo], cap = World.capOf(S);
-      h += `<h3>${['🚂', '🚃', '🚄', '🚅'][tr.lo]} ${L.n} Nr. ${tr.id}</h3><div class="sub">${statusText(tr)}</div>`;
-      h += `<div class="tip" style="color:var(--ink)">🔁 ${esc(S.b[tr.a].n)} ⇄ ${esc(S.b[tr.b].n)}<br><span style="color:var(--muted)">Trägt: ${flowText(tr.a, tr.b)}</span></div>`;
-      h += '<div class="chips">' + tr.wag.map(w => `<span class="chip">${w.g ? GOODS[w.g].i + ' ' + w.n + '/' + cap : '▫️ leer'}</span>`).join('') + '</div>';
-      h += `<div class="row"><button class="blue" data-a="route">🔀 Route ändern</button><button data-a="paint"><span class="sw" style="background:#${PAINTS[tr.col].c.toString(16).padStart(6, '0')};width:20px;height:20px"></span> Farbe</button></div>
-        <div class="row"><button data-a="follow" class="${follow ? 'green' : ''}">📍 ${follow ? 'Folgt' : 'Folgen'}</button><button data-a="sell">💰 Verkaufen (+${fmt(L.cost * 0.6)})</button></div>`;
+      h += `<h3>${['', '', '', ''][tr.lo]} ${L.n} Nr. ${tr.id}</h3><div class="sub">${statusText(tr)}</div>`;
+      h += `<div class="tip" style="color:var(--ink)"> ${esc(S.b[tr.a].n)} ⇄ ${esc(S.b[tr.b].n)}<br><span style="color:var(--muted)">Trägt: ${flowText(tr.a, tr.b)}</span></div>`;
+      h += '<div class="chips">' + tr.wag.map(w => `<span class="chip">${w.g ? GOODS[w.g].i + ' ' + w.n + '/' + cap : ' leer'}</span>`).join('') + '</div>';
+      h += `<div class="row"><button class="blue" data-a="route"> Route ändern</button><button data-a="paint"><span class="sw" style="background:#${PAINTS[tr.col].c.toString(16).padStart(6, '0')};width:20px;height:20px"></span> Farbe</button></div>
+        <div class="row"><button data-a="follow" class="${follow ? 'green' : ''}"> ${follow ? 'Folgt' : 'Folgen'}</button><button data-a="sell"> Verkaufen (+${fmt(L.cost * 0.6)})</button></div>`;
     } else if (sel.k === 'shop') {
-      h += '<h3>🚂 Züge</h3>';
+      h += '<h3> Züge</h3>';
       if (sel.from != null) h += `<div class="sub">Start: ${esc(S.b[sel.from].n)}</div>`;
       h += '<div class="sub">Neuer Zug – welche Lok?</div><div class="list">';
       LOCOS.forEach((L, k) => {
         const ok = lokOk(k), money = S.money >= L.cost;
-        h += `<button class="item" data-a="lok" data-i="${k}" ${ok && money ? '' : 'disabled'}><span class="ic">${ok ? ['🚂', '🚃', '🚄', '🚅'][k] : '🔒'}</span><span class="t">${L.n} · ${fmt(L.cost)} 💰
-          <small>${ok ? `Tempo ${'⚡'.repeat(k + 1)} · ${L.wag} Wagen${money ? '' : ' · zu wenig Taler'}` : `Braucht ${L.stars} Sterne ⭐ (du hast ${starsTotal()})`}</small></span></button>`;
+        h += `<button class="item" data-a="lok" data-i="${k}" ${ok && money ? '' : 'disabled'}><span class="ic">${ok ? ['', '', '', ''][k] : ''}</span><span class="t">${L.n} · ${fmt(L.cost)} 
+          <small>${ok ? `Tempo ${''.repeat(k + 1)} · ${L.wag} Wagen${money ? '' : ' · zu wenig Taler'}` : `Braucht ${L.stars} Sterne  (du hast ${starsTotal()})`}</small></span></button>`;
       });
       h += '</div>';
       if (S.trains.length) {
         h += `<div class="sub" style="margin-top:12px">Deine Züge (${S.trains.length})</div><div class="list">`;
         S.trains.forEach(t => {
-          h += `<button class="item" data-a="seltr" data-i="${t.id}"><span class="ic">${['🚂', '🚃', '🚄', '🚅'][t.lo]}</span><span class="t">${LOCOS[t.lo].n} Nr. ${t.id}<small>${esc(S.b[t.a].n)} ⇄ ${esc(S.b[t.b].n)} · ${t.st === 'wait' || t.st === 'lost' ? '⚠️' : '🟢'}</small></span></button>`;
+          h += `<button class="item" data-a="seltr" data-i="${t.id}"><span class="ic">${['', '', '', ''][t.lo]}</span><span class="t">${LOCOS[t.lo].n} Nr. ${t.id}<small>${esc(S.b[t.a].n)} ⇄ ${esc(S.b[t.b].n)} · ${t.st === 'wait' || t.st === 'lost' ? '' : ''}</small></span></button>`;
         });
         h += '</div>';
       }
     } else if (sel.k === 'pick') {
       if (sel.from == null) {
-        h += `<h3>📍 Wo startet der Zug?</h3><div class="tip">Tippe auf einen Bahnhof – hier in der Liste oder auf der Karte.</div><div class="list">`;
+        h += `<h3> Wo startet der Zug?</h3><div class="tip">Tippe auf einen Bahnhof – hier in der Liste oder auf der Karte.</div><div class="list">`;
         S.b.forEach((b, k) => { h += `<button class="item" data-a="pf" data-i="${k}"><span class="ic">${BTYPES[b.t].i}</span><span class="t">${esc(b.n)}<small>${BTYPES[b.t].n}</small></span></button>`; });
       } else {
         const A = S.b[sel.from];
-        h += `<h3>🏁 Wohin fährt er?</h3><div class="sub">Start: ${BTYPES[A.t].i} ${esc(A.n)}</div><div class="list">`;
+        h += `<h3> Wohin fährt er?</h3><div class="sub">Start: ${BTYPES[A.t].i} ${esc(A.n)}</div><div class="list">`;
         const opts = S.b.map((b, k) => ({ b, k, c: k !== sel.from && conn(sel.from, k), f: World.flows(S, sel.from, k).length }))
           .filter(o => o.k !== sel.from).sort((x, y) => (y.c * 2 + (y.f ? 1 : 0)) - (x.c * 2 + (x.f ? 1 : 0)));
         for (const o of opts) {
           h += `<button class="item" data-a="pt" data-i="${o.k}" ${o.c ? '' : 'disabled'}><span class="ic">${BTYPES[o.b.t].i}</span><span class="t">${esc(o.b.n)}
-            <small>${o.c ? (o.f ? '✅ ' + flowText(sel.from, o.k) : '➖ nichts zu tragen') : '🚫 noch kein Gleis dorthin'}</small></span></button>`;
+            <small>${o.c ? (o.f ? ' ' + flowText(sel.from, o.k) : ' nichts zu tragen') : ' noch kein Gleis dorthin'}</small></span></button>`;
         }
       }
-      h += `</div><div class="row"><button data-a="${sel.from == null ? 'close' : 'pback'}">⬅️ Zurück</button></div>`;
+      h += `</div><div class="row"><button data-a="${sel.from == null ? 'close' : 'pback'}"> Zurück</button></div>`;
     }
     P.innerHTML = h;
     P.scrollTop = top;
@@ -2663,7 +2664,7 @@ const Game = (() => {
     if (a === 'follow') { follow = !follow; renderPanel(true); return; }
     if (a === 'sell') {
       confirmBox('Zug verkaufen?', `Du bekommst ${fmt(LOCOS[tr.lo].cost * 0.6)} Taler zurück. Die Ladung ist dann weg.`, 'Verkaufen', () => {
-        const v = World.sellTrain(S, tr); Snd.play('coin'); toast('+' + fmt(v) + ' 💰'); closePanel();
+        const v = World.sellTrain(S, tr); Snd.play('coin'); toast('+' + fmt(v) + ' '); closePanel();
       });
     }
   }
@@ -2796,7 +2797,7 @@ const Game = (() => {
       if (Math.abs(dx) >= Math.abs(dy)) next = gest.last + Math.sign(dx); else next = gest.last + Math.sign(dy) * W;
       const r = World.connect(S, gest.last, next);
       if (r.err) {
-        gest.dead = true; toast((r.money ? '💰 ' : '🚧 ') + r.err); Snd.play('error');
+        gest.dead = true; toast((r.money ? ' ' : ' ') + r.err); Snd.play('error');
         Gfx.setCursor(next, 'bad');
         break;
       }
@@ -2860,13 +2861,13 @@ const Game = (() => {
   function pauseMenu() {
     if (mode !== 'play') return;
     saveGame();
-    modal(`<h2>⏸️ Pause</h2><p>${def.i} ${esc(def.n)} · ${fmt(S.money)} 💰</p><div class="mbtns">
-      <button class="main" data-m="go">▶️ Weiter</button>
+    modal(`<h2> Pause</h2><p>${def.i} ${esc(def.n)} · ${fmt(S.money)} </p><div class="mbtns">
+      <button class="main" data-m="go"> Weiter</button>
       <button data-m="snd">${sndIcon()} Ton an/aus</button>
-      <button data-m="help">❓ So geht's</button>
-      <button data-m="set">⚙️ Optionen</button>
-      <button data-m="restart">🔄 Insel neu starten</button>
-      <button data-m="map">🗺️ Zur Inselkarte</button></div>`, {
+      <button data-m="help"> So geht's</button>
+      <button data-m="set"> Optionen</button>
+      <button data-m="restart"> Insel neu starten</button>
+      <button data-m="map"> Zur Inselkarte</button></div>`, {
       go: closeModal,
       snd: () => { toggleSound(); closeModal(); pauseMenu(); },
       help: () => { closeModal(); paused = true; showHelp(() => { hideScreen(); pauseMenu(); }); },
@@ -2887,7 +2888,7 @@ const Game = (() => {
       const b = e.b != null ? S.b[e.b] : null;
       switch (e.k) {
         case 'pay':
-          floatText(Gfx.wx(b.sx), Gfx.wz(b.sy), '+' + fmt(e.v) + ' 💰');
+          floatText(Gfx.wx(b.sx), Gfx.wz(b.sy), '+' + fmt(e.v) + ' ');
           Gfx.sparkle(Gfx.wx(b.sx), Gfx.wz(b.sy), 0xffd75a, 6);
           if (t - lastCoin > 160) { Snd.play('coin'); lastCoin = t; }
           if (S.id === 'frei') Save.d.tot.free += e.v;
@@ -2899,22 +2900,22 @@ const Game = (() => {
           if (e.dist > 30) Save.d.tot.far++;
           break;
         case 'lvl':
-          toast(`🎉 ${b.n} ist jetzt Stufe ${e.lvl}!`); Snd.play('level');
+          toast(` ${b.n} ist jetzt Stufe ${e.lvl}!`); Snd.play('level');
           Gfx.sparkle(Gfx.wx(b.cx), Gfx.wz(b.cy), 0xff8ad8, 20);
           break;
         case 'houses': Gfx.buildHouses(); break;
         case 'up':
           Gfx.refreshBuilding(e.b); Gfx.sparkle(Gfx.wx(b.cx), Gfx.wz(b.cy), 0x7fe8ff, 16);
-          toast(`⬆️ ${b.n} ist jetzt Stufe ${e.lvl}!`);
+          toast(` ${b.n} ist jetzt Stufe ${e.lvl}!`);
           if (e.lvl >= 3) Save.d.tot.up3++;
           break;
         case 'goal': goalDone(e.i); break;
-        case 'bank': toast(e.stuck ? `🏦 Die Bahn-Bank hilft mit ${fmt(e.v)} Taler. Tipp: Bring fertige Waren in eine Stadt!` : `🏦 Die Bahn-Bank schenkt dir ${fmt(e.v)} Taler für einen Zug!`); Snd.play('coin'); break;
+        case 'bank': toast(e.stuck ? ` Die Bahn-Bank hilft mit ${fmt(e.v)} Taler. Tipp: Bring fertige Waren in eine Stadt!` : ` Die Bahn-Bank schenkt dir ${fmt(e.v)} Taler für einen Zug!`); Snd.play('coin'); break;
         case 'dep':
           if (t - lastWhistle > 5000 && Math.random() < 0.3) { Snd.play('whistle'); lastWhistle = t; }
           break;
-        case 'lost': toast('⚠️ Ein Zug hat keinen Weg mehr. Bau das Gleis wieder hin!'); Snd.play('error'); break;
-        case 'rescue': toast('🚂 Ein Zug wurde zurück in den Bahnhof gebracht.'); break;
+        case 'lost': toast(' Ein Zug hat keinen Weg mehr. Bau das Gleis wieder hin!'); Snd.play('error'); break;
+        case 'rescue': toast(' Ein Zug wurde zurück in den Bahnhof gebracht.'); break;
       }
     }
     ev.length = 0;
@@ -2932,17 +2933,17 @@ const Game = (() => {
     const k = ISLANDS.findIndex(x => x.id === S.id), nxt = ISLANDS[k + 1];
     const stars = `<div class="bigstars">${[0, 1, 2].map(j => `<span class="${S.goals[j] ? 'on' : ''}" style="animation-delay:${j * 0.25}s">★</span>`).join('')}</div>`;
     if (all) {
-      modal(`<h2>🏆 Insel geschafft!</h2>${stars}<p>Du hast alle Ziele auf ${esc(def.n)} erreicht. Toll gemacht, Schienenbaron!</p><div class="mbtns">
-        ${nxt ? `<button class="main" data-m="next">➡️ Nächste Insel: ${nxt.i} ${esc(nxt.n)}</button>` : '<button class="main" data-m="map">🗺️ Zur Inselkarte</button>'}
-        <button data-m="stay">🛤️ Hier weiterbauen</button></div>`, {
+      modal(`<h2> Insel geschafft!</h2>${stars}<p>Du hast alle Ziele auf ${esc(def.n)} erreicht. Toll gemacht, Schienenbaron!</p><div class="mbtns">
+        ${nxt ? `<button class="main" data-m="next"> Nächste Insel: ${nxt.i} ${esc(nxt.n)}</button>` : '<button class="main" data-m="map"> Zur Inselkarte</button>'}
+        <button data-m="stay"> Hier weiterbauen</button></div>`, {
         next: () => { closeModal(); saveGame(); startIsland(nxt.id); }, map: () => { closeModal(); showTitle(); showIslands(); }, stay: closeModal
       });
     } else if (i === 0 && !(before & 1)) {
-      modal(`<h2>🎉 Hauptziel geschafft!</h2>${stars}<p>${nxt ? `Die nächste Insel ist jetzt frei: <b>${nxt.i} ${esc(nxt.n)}</b>.` : ''} Du kannst hier weiterbauen und die anderen Sterne holen.</p><div class="mbtns">
-        <button class="main" data-m="stay">🛤️ Weiterbauen</button>${nxt ? `<button data-m="next">➡️ Zur nächsten Insel</button>` : ''}</div>`, {
+      modal(`<h2> Hauptziel geschafft!</h2>${stars}<p>${nxt ? `Die nächste Insel ist jetzt frei: <b>${nxt.i} ${esc(nxt.n)}</b>.` : ''} Du kannst hier weiterbauen und die anderen Sterne holen.</p><div class="mbtns">
+        <button class="main" data-m="stay"> Weiterbauen</button>${nxt ? `<button data-m="next"> Zur nächsten Insel</button>` : ''}</div>`, {
         next: () => { closeModal(); saveGame(); startIsland(nxt.id); }, stay: closeModal
       });
-    } else toast('⭐ Ziel geschafft: ' + World.goalText(def.goals[i]));
+    } else toast(' Ziel geschafft: ' + World.goalText(def.goals[i]));
   }
   function checkBadges() {
     const d = Save.d, t = d.tot, st = starsTotal();
@@ -2952,7 +2953,7 @@ const Game = (() => {
       if (S.id === 'frei') {
         const want = Math.floor(S.earned / 5000);
         S.fm = S.fm || 0;
-        while (S.fm < want) { S.fm++; if (d.freeMed < 20) { d.freeMed++; toast('🏅 Medaille fürs freie Spiel!'); Snd.play('star'); } }
+        while (S.fm < want) { S.fm++; if (d.freeMed < 20) { d.freeMed++; toast(' Medaille fürs freie Spiel!'); Snd.play('star'); } }
       }
     }
     // Hinweis, wenn eine Fabrik voll ist und niemand abholt
@@ -2962,7 +2963,7 @@ const Game = (() => {
         if (!T.conv || (b.st[T.conv[1]] || 0) < World.stockCap(S, k, T.conv[1]) || S.time - (S._fullT || -999) <= 45) return;
         if (S.trains.some(tr => (tr.a === k || tr.b === k) && World.flows(S, tr.a, tr.b).some(f => f[0] === k))) return;
         S._fullT = S.time;
-        toast(`🏭 ${b.n} ist voll! Bring ${GOODS[T.conv[1]].i} ${GOODS[T.conv[1]].n} mit einem Zug in eine Stadt.`);
+        toast(` ${b.n} ist voll! Bring ${GOODS[T.conv[1]].i} ${GOODS[T.conv[1]].n} mit einem Zug in eine Stadt.`);
       });
     }
     const c = {
@@ -2972,7 +2973,7 @@ const Game = (() => {
     };
     for (const B of BADGES) if (!d.badges[B.id] && c[B.id]) {
       d.badges[B.id] = 1;
-      toast(`🏅 Neues Abzeichen: ${B.i} ${B.n}!`);
+      toast(` Neues Abzeichen: ${B.i} ${B.n}!`);
       Snd.play('star');
     }
   }
@@ -3013,7 +3014,7 @@ const Game = (() => {
       if (fps < 38 && Save.d.set.gfx > 0 && !QS.has('noauto')) {
         if (++pfLow >= 2) {
           pfLow = 0; Save.d.set.gfx--; Gfx.setQuality(Save.d.set.gfx); Save.write();
-          if (mode === 'play') toast('🖥️ Grafik auf „' + GFX_NAMES[Save.d.set.gfx] + '“ gestellt, damit es flüssig läuft.');
+          if (mode === 'play') toast(' Grafik auf „' + GFX_NAMES[Save.d.set.gfx] + '“ gestellt, damit es flüssig läuft.');
         }
       } else pfLow = 0;
     }
@@ -3025,12 +3026,12 @@ const Game = (() => {
     Snd.setOn(!!Save.d.set.snd); Snd.setMusic(!!Save.d.set.mus);
     const cv = $('#cv');
     if (!Gfx.init(cv)) {
-      $('#err').innerHTML = '<div class="card"><div class="em">🚂💤</div><p>Dein Gerät oder Browser kann leider keine 3D-Grafik (WebGL) anzeigen.</p><p>Probier es bitte mit einem aktuellen Browser oder auf einem anderen Gerät.</p></div>';
+      $('#err').innerHTML = '<div class="card"><div class="em"></div><p>Dein Gerät oder Browser kann leider keine 3D-Grafik (WebGL) anzeigen.</p><p>Probier es bitte mit einem aktuellen Browser oder auf einem anderen Gerät.</p></div>';
       $('#err').classList.remove('hidden');
       return;
     }
     Gfx.setQuality(Save.d.set.gfx);
-    Gfx.onLost = () => { $('#err').innerHTML = '<div class="card"><div class="em">🔧</div><p>Die Grafik wird gerade neu geladen. Gleich geht es weiter!</p></div>'; $('#err').classList.remove('hidden'); };
+    Gfx.onLost = () => { $('#err').innerHTML = '<div class="card"><div class="em"></div><p>Die Grafik wird gerade neu geladen. Gleich geht es weiter!</p></div>'; $('#err').classList.remove('hidden'); };
     Gfx.onRestored = () => { $('#err').classList.add('hidden'); if (S) buildLabels(); };
 
     cv.addEventListener('pointerdown', onDown);

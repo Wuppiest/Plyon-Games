@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de" style="--a:#ff9a3d">
 <head>
+<script src="../../assets/icons.js"></script>
 <script src="../../assets/retro.js" data-px="3"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="plyon:size" content="500x600">
@@ -251,7 +252,7 @@ html,body{
     <div class="hb"><div class="hl">Runde</div><div class="hv" id="hRound">1</div></div>
     <div class="hb"><div class="hl">Punkte</div><div class="hv" id="hScore">0</div></div>
     <div class="hb"><div class="hl">Richtig</div><div class="hv" id="hCorrect" style="color:var(--glow);">0</div></div>
-    <div class="hb"><div class="hl">Leben</div><div class="hv" id="hLives" style="color:var(--red);">♥♥♥</div></div>
+    <div class="hb"><div class="hl">Leben</div><div class="hv" id="hLives" style="color:var(--red);"></div></div>
   </div>
 
   <div id="wordArea">
@@ -395,7 +396,7 @@ function updateHUD(){
   hRound.textContent=round;
   hScore.textContent=score;
   hCorrect.textContent=correctCount;
-  var h="";for(var i=0;i<lives;i++)h+="♥";
+  var h="";for(var i=0;i<lives;i++)h+="";
   hLives.textContent=h||"—";
 }
 
@@ -493,7 +494,7 @@ function playMorse(fast){
     t+=PAUSE_LETTER*speed;
   });
   var endT=t;
-  var tid3=setTimeout(function(){playing=false;morseSymbols.textContent="▪ BEREIT ▪";lamp.className="";},endT);
+  var tid3=setTimeout(function(){playing=false;morseSymbols.textContent=" BEREIT ";lamp.className="";},endT);
   morseTimeouts.push(tid3);
 }
 
@@ -504,7 +505,7 @@ function clearAllMorseTimeouts(){
   morseTimeouts=[];
   playing=false;
   lamp.className="";
-  morseSymbols.textContent="▪ BEREIT ▪";
+  morseSymbols.textContent=" BEREIT ";
   // kill any ongoing beeps
   activeBeeps.forEach(function(g){try{g.gain.setValueAtTime(0,AC.currentTime);g.osc.stop();}catch(e){}});
   activeBeeps=[];

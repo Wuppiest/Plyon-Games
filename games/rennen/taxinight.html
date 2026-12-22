@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
+<script src="../../assets/icons.js"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <title>TaxiNight</title>
@@ -334,9 +335,9 @@ body.mob #behaviorNotif{bottom:calc(112px + env(safe-area-inset-bottom));max-wid
     <div id="mTitle">TAXI<span>NIGHT</span></div>
     <div id="mSub">Nachtschicht in Eichenau. Fahr deine Gäste sicher ans Ziel – und finde heraus, wer von ihnen kein Mensch ist.</div>
     <nav id="mNav">
-      <button class="mItem primary" id="startBtn"><i>▶</i>SCHICHT BEGINNEN<small>22:00 – 06:00 UHR</small></button>
+      <button class="mItem primary" id="startBtn"><i></i>SCHICHT BEGINNEN<small>22:00 – 06:00 UHR</small></button>
       <button class="mItem" id="tutBtn"><i>?</i>TUTORIAL<small>STEUERUNG LERNEN</small></button>
-      <button class="mItem" id="setBtn"><i>⚙</i>EINSTELLUNGEN<small>MAUS · GRAFIK · TON</small></button>
+      <button class="mItem" id="setBtn"><i></i>EINSTELLUNGEN<small>MAUS · GRAFIK · TON</small></button>
       <button class="mItem" id="howBtn"><i>☰</i>ANLEITUNG<small>REGELN &amp; TASTEN</small></button>
     </nav>
     <div id="mFoot"><span>BESTWERT <b id="mBestV">0</b></span><span>V1.0 · NOCTRA TAXI</span></div>
@@ -374,7 +375,7 @@ body.mob #behaviorNotif{bottom:calc(112px + env(safe-area-inset-bottom));max-wid
   </div>
   <div id="sensors"></div>
   <div id="clockHud">NACHT 1 · 22:00</div>
-  <button id="hudGear" title="Pause / Einstellungen">⚙</button>
+  <button id="hudGear" title="Pause / Einstellungen"></button>
   <div id="mny">0 T$</div>
   <div id="scoreHud">SCORE 0</div>
   <div id="spd">0 KM/H</div>
@@ -386,23 +387,23 @@ body.mob #behaviorNotif{bottom:calc(112px + env(safe-area-inset-bottom));max-wid
     <div id="navLabel">NAVIGATION</div>
   </div>
   <div id="carControls">
-    <div class="cc"><span class="ccL">🌡️</span><span class="ccV" id="climateVal">20°C</span>
+    <div class="cc"><span class="ccL"></span><span class="ccV" id="climateVal">20°C</span>
       <button class="ccB" onclick="adjustClimate(-1)">−</button><button class="ccB" onclick="adjustClimate(1)">+</button></div>
-    <div class="cc"><span class="ccL">💡</span><span class="ccV" id="lightsVal">AN</span>
+    <div class="cc"><span class="ccL"></span><span class="ccV" id="lightsVal">AN</span>
       <button class="ccB" onclick="toggleLights()">⇄</button></div>
-    <div class="cc"><span class="ccL">📻</span><span class="ccV" id="radioVal">AUS</span>
+    <div class="cc"><span class="ccL"></span><span class="ccV" id="radioVal">AUS</span>
       <button class="ccB" onclick="toggleRadio()">⇄</button></div>
   </div>
   <div id="passengerPanel">
-    <div id="lookLbl">👤 FAHRGAST</div>
-    <button class="pBtn red" onclick="shootPassenger()">🔫 ERSCHIESSEN [F]</button>
-    <button class="pBtn" id="bloodBtn" onclick="bloodTest()" style="display:none">🩸 BLUTTEST [B]</button>
-    <button class="pBtn" onclick="openDialog()">💬 ANSPRECHEN [T]</button>
+    <div id="lookLbl"> FAHRGAST</div>
+    <button class="pBtn red" onclick="shootPassenger()"> ERSCHIESSEN [F]</button>
+    <button class="pBtn" id="bloodBtn" onclick="bloodTest()" style="display:none"> BLUTTEST [B]</button>
+    <button class="pBtn" onclick="openDialog()"> ANSPRECHEN [T]</button>
     <button class="pBtn dimBtn" onclick="closePanels()">✕ SCHLIESSEN</button>
   </div>
-  <div id="greet"><div id="grHd"><span id="grWho">👤 FAHRGAST</span><button id="grX">✕</button></div><div id="grLog"></div><div id="grOpts"></div></div>
+  <div id="greet"><div id="grHd"><span id="grWho"> FAHRGAST</span><button id="grX">✕</button></div><div id="grLog"></div><div id="grOpts"></div></div>
   <div id="dlg">
-    <div id="dlgHd"><span>💬 FAHRGAST ANSPRECHEN</span><button id="dlgX" onclick="closePanels()">✕</button></div>
+    <div id="dlgHd"><span> FAHRGAST ANSPRECHEN</span><button id="dlgX" onclick="closePanels()">✕</button></div>
     <div id="dlgLog"></div>
     <div id="dlgQs"></div>
   </div>
@@ -416,33 +417,33 @@ body.mob #behaviorNotif{bottom:calc(112px + env(safe-area-inset-bottom));max-wid
 <!-- LAPTOP – TaxiOS 98 -->
 <div id="lapOS">
   <div id="lapScreen">
-    <div id="osBoot"><div class="bootLogo"><i>🚕</i> TaxiOS<sup>98</sup></div><div class="bootBar"><i id="bootFill"></i></div><div class="bootTxt" id="bootTxt">Starte TaxiOS…</div></div>
+    <div id="osBoot"><div class="bootLogo"><i></i> TaxiOS<sup>98</sup></div><div class="bootBar"><i id="bootFill"></i></div><div class="bootTxt" id="bootTxt">Starte TaxiOS…</div></div>
     <div id="desk">
       <div id="deskIcons">
-        <div class="dIco" data-app="taxireq"><div class="dI">🚕</div><span>Taxi-Req</span><b class="badge" id="reqBadge" style="display:none">0</b></div>
-        <div class="dIco" data-app="carsys"><div class="dI">🔧</div><span>CAR_SYS</span></div>
-        <div class="dIco" data-app="disclone"><div class="dI">📡</div><span>Disclone</span></div>
-        <div class="dIco" data-app="notes"><div class="dI">📝</div><span>Notizen</span></div>
-        <div class="dIco" data-app="mycomp"><div class="dI">🖥️</div><span>Arbeitsplatz</span></div>
-        <div class="dIco" data-app="trash"><div class="dI">🗑️</div><span>Papierkorb</span></div>
+        <div class="dIco" data-app="taxireq"><div class="dI"></div><span>Taxi-Req</span><b class="badge" id="reqBadge" style="display:none">0</b></div>
+        <div class="dIco" data-app="carsys"><div class="dI"></div><span>CAR_SYS</span></div>
+        <div class="dIco" data-app="disclone"><div class="dI"></div><span>Disclone</span></div>
+        <div class="dIco" data-app="notes"><div class="dI"></div><span>Notizen</span></div>
+        <div class="dIco" data-app="mycomp"><div class="dI"></div><span>Arbeitsplatz</span></div>
+        <div class="dIco" data-app="trash"><div class="dI"></div><span>Papierkorb</span></div>
       </div>
 
       <div class="win" id="app-taxireq" style="left:110px;top:24px;width:440px;height:390px">
-        <div class="wTitle"><span>🚕</span><span class="wT">Taxi-Req – Fahraufträge</span><button class="wB" data-act="min">_</button><button class="wB" data-act="max">□</button><button class="wB" data-act="close">×</button></div>
+        <div class="wTitle"><span></span><span class="wT">Taxi-Req – Fahraufträge</span><button class="wB" data-act="min">_</button><button class="wB" data-act="max">□</button><button class="wB" data-act="close">×</button></div>
         <div class="wMenu"><span>Datei</span><span>Ansicht</span><span>Aufträge</span><span>?</span></div>
         <div class="wBody" id="taxiReqContent"></div>
         <div class="wStatus"><span id="reqStatus">Bereit</span></div>
       </div>
 
       <div class="win" id="app-carsys" style="left:150px;top:50px;width:520px;height:380px">
-        <div class="wTitle"><span>🔧</span><span class="wT">CAR_SYS – Fahrzeug-Upgrades</span><button class="wB" data-act="min">_</button><button class="wB" data-act="max">□</button><button class="wB" data-act="close">×</button></div>
+        <div class="wTitle"><span></span><span class="wT">CAR_SYS – Fahrzeug-Upgrades</span><button class="wB" data-act="min">_</button><button class="wB" data-act="max">□</button><button class="wB" data-act="close">×</button></div>
         <div class="wMenu"><span>Datei</span><span>Shop</span><span>?</span></div>
         <div class="wBody" style="padding:0"><table class="upList"><thead><tr><th></th><th>Komponente</th><th>Preis</th><th></th></tr></thead><tbody id="upGrid"></tbody></table></div>
         <div class="wStatus"><span id="upStatus">Guthaben: 0 T$</span></div>
       </div>
 
       <div class="win" id="app-disclone" style="left:190px;top:76px;width:520px;height:360px">
-        <div class="wTitle"><span>📡</span><span class="wT">Disclone – #meldungen</span><button class="wB" data-act="min">_</button><button class="wB" data-act="max">□</button><button class="wB" data-act="close">×</button></div>
+        <div class="wTitle"><span></span><span class="wT">Disclone – #meldungen</span><button class="wB" data-act="min">_</button><button class="wB" data-act="max">□</button><button class="wB" data-act="close">×</button></div>
         <div class="wMenu"><span>Datei</span><span>Server</span><span>?</span></div>
         <div id="dcWrap">
           <div id="dcSidebar">
@@ -475,22 +476,22 @@ body.mob #behaviorNotif{bottom:calc(112px + env(safe-area-inset-bottom));max-wid
       </div>
 
       <div class="win" id="app-notes" style="left:230px;top:100px;width:380px;height:300px">
-        <div class="wTitle"><span>📝</span><span class="wT">notizen.txt – Editor</span><button class="wB" data-act="min">_</button><button class="wB" data-act="max">□</button><button class="wB" data-act="close">×</button></div>
+        <div class="wTitle"><span></span><span class="wT">notizen.txt – Editor</span><button class="wB" data-act="min">_</button><button class="wB" data-act="max">□</button><button class="wB" data-act="close">×</button></div>
         <div class="wMenu"><span>Datei</span><span>Bearbeiten</span><span>Suchen</span><span>?</span></div>
         <div class="wBody" style="padding:2px"><textarea id="notesTa" spellcheck="false"></textarea></div>
       </div>
 
       <div class="win" id="app-mycomp" style="left:260px;top:60px;width:360px;height:300px">
-        <div class="wTitle"><span>🖥️</span><span class="wT">Arbeitsplatz</span><button class="wB" data-act="min">_</button><button class="wB" data-act="max">□</button><button class="wB" data-act="close">×</button></div>
+        <div class="wTitle"><span></span><span class="wT">Arbeitsplatz</span><button class="wB" data-act="min">_</button><button class="wB" data-act="max">□</button><button class="wB" data-act="close">×</button></div>
         <div class="wMenu"><span>Datei</span><span>Ansicht</span><span>?</span></div>
         <div class="wBody" id="myCompBody"></div>
         <div class="wStatus"><span>3 Objekt(e)</span></div>
       </div>
 
       <div class="win" id="app-trash" style="left:300px;top:120px;width:340px;height:240px">
-        <div class="wTitle"><span>🗑️</span><span class="wT">Papierkorb</span><button class="wB" data-act="min">_</button><button class="wB" data-act="max">□</button><button class="wB" data-act="close">×</button></div>
+        <div class="wTitle"><span></span><span class="wT">Papierkorb</span><button class="wB" data-act="min">_</button><button class="wB" data-act="max">□</button><button class="wB" data-act="close">×</button></div>
         <div class="wMenu"><span>Datei</span><span>Ansicht</span><span>?</span></div>
-        <div class="wBody"><div class="drv" id="trashFile"><b>📄</b><span>NICHT_ANHALTEN.txt</span></div></div>
+        <div class="wBody"><div class="drv" id="trashFile"><b></b><span>NICHT_ANHALTEN.txt</span></div></div>
         <div class="wStatus"><span>1 Objekt(e) · 2 KB</span></div>
       </div>
 
@@ -499,20 +500,20 @@ body.mob #behaviorNotif{bottom:calc(112px + env(safe-area-inset-bottom));max-wid
     <div id="osStartMenu">
       <div class="smSide">Taxi<b>OS 98</b></div>
       <div class="smItems">
-        <div class="smItem" data-app="taxireq"><b>🚕</b>Taxi-Req</div>
-        <div class="smItem" data-app="carsys"><b>🔧</b>CAR_SYS</div>
-        <div class="smItem" data-app="disclone"><b>📡</b>Disclone</div>
-        <div class="smItem" data-app="notes"><b>📝</b>Notizen</div>
-        <div class="smItem" data-app="mycomp"><b>🖥️</b>Arbeitsplatz</div>
+        <div class="smItem" data-app="taxireq"><b></b>Taxi-Req</div>
+        <div class="smItem" data-app="carsys"><b></b>CAR_SYS</div>
+        <div class="smItem" data-app="disclone"><b></b>Disclone</div>
+        <div class="smItem" data-app="notes"><b></b>Notizen</div>
+        <div class="smItem" data-app="mycomp"><b></b>Arbeitsplatz</div>
         <div class="smSep"></div>
-        <div class="smItem" id="smSettings"><b>⚙️</b>Einstellungen</div>
+        <div class="smItem" id="smSettings"><b></b>Einstellungen</div>
         <div class="smItem" id="smShutdown"><b>⏻</b>Laptop zuklappen…</div>
       </div>
     </div>
     <div id="osTaskbar">
-      <button class="btn98" id="osStart"><span style="font-size:14px">🚕</span>Start</button>
+      <button class="btn98" id="osStart"><span style="font-size:14px"></span>Start</button>
       <div id="osTasks"></div>
-      <div id="osTray"><span id="trayReq" title="Aufträge">🔔</span><span id="traySnd" title="Lautstärke">🔊</span><span id="lapClock">00:00</span></div>
+      <div id="osTray"><span id="trayReq" title="Aufträge"></span><span id="traySnd" title="Lautstärke"></span><span id="lapClock">00:00</span></div>
     </div>
   </div>
   <div id="lapBrand"><b>TAXITRONIC</b> 486DX · ESC / L = ZUKLAPPEN</div>
@@ -521,10 +522,10 @@ body.mob #behaviorNotif{bottom:calc(112px + env(safe-area-inset-bottom));max-wid
 <!-- PAUSE -->
 <div id="pause"><div id="pBox">
   <div class="pHd">PAUSE</div>
-  <button class="mItem primary" id="pResume"><i>▶</i>WEITER<small>ODER ESC</small></button>
-  <button class="mItem" id="pSettings"><i>⚙</i>EINSTELLUNGEN<small>MAUS · SICHT · GRAFIK · TON</small></button>
+  <button class="mItem primary" id="pResume"><i></i>WEITER<small>ODER ESC</small></button>
+  <button class="mItem" id="pSettings"><i></i>EINSTELLUNGEN<small>MAUS · SICHT · GRAFIK · TON</small></button>
   <button class="mItem" id="pKeysBtn"><i>☰</i>STEUERUNG</button>
-  <button class="mItem" id="pMenu"><i>⏏</i>ZUM HAUPTMENÜ<small>DIE SCHICHT WIRD BEENDET</small></button>
+  <button class="mItem" id="pMenu"><i></i>ZUM HAUPTMENÜ<small>DIE SCHICHT WIRD BEENDET</small></button>
   <div id="pKeys"><b>W/S</b> Gas / Bremse · <b>A/D</b> Lenken · <b>H</b> Fernlicht · <b>Y/X</b> Blinker · <b>Leertaste</b> Hupe<br><b>F</b> Aussteigen · <b>E</b> halten = reparieren · <b>L</b> Laptop · <b>M</b> Karte · <b>C</b> Klemmbrett<br><b>E</b> Fahrgast-Menü · <b>T</b> Ansprechen · <b>K/I</b> Klima · <b>O</b> Innenlicht · <b>P</b> Radio · <b>N</b> Ton</div>
 </div></div>
 
@@ -534,12 +535,12 @@ body.mob #behaviorNotif{bottom:calc(112px + env(safe-area-inset-bottom));max-wid
   <div id="seSub">06:00 · DIE SONNE GEHT AUF · ABRECHNUNG</div>
   <div id="seRows"></div>
   <div id="seNext"></div>
-  <div><button class="goBtn" id="seNextBtn">▶ NÄCHSTE NACHT</button><button class="goBtn dim" id="seMenuBtn">MENÜ</button></div>
+  <div><button class="goBtn" id="seNextBtn"> NÄCHSTE NACHT</button><button class="goBtn dim" id="seMenuBtn">MENÜ</button></div>
 </div>
 
 <!-- EINSTELLUNGEN -->
 <div id="settings"><div id="setBox">
-  <div class="setHd">⚙ EINSTELLUNGEN</div>
+  <div class="setHd"> EINSTELLUNGEN</div>
   <div class="setSub">STEUERUNG</div>
   <div class="setRow"><span>STEUERUNG</span><div class="segs" id="sCtrl"><button data-c="auto">AUTO</button><button data-c="touch">TOUCH</button><button data-c="desk">MAUS</button></div></div>
   <div id="sCtrlHint" style="display:none;color:#ffc200;font-size:.58rem;letter-spacing:1px;margin:-2px 0 6px">↻ Wird nach dem Neuladen der Seite aktiv.</div>
@@ -578,7 +579,7 @@ body.mob #behaviorNotif{bottom:calc(112px + env(safe-area-inset-bottom));max-wid
 <!-- GROSSE KARTE -->
 <div id="bigMap">
   <div id="bmWin">
-    <div id="bmHead"><b>🗺️ KARTE</b><span>Mausrad / Pinch = Zoom · Ziehen = Verschieben</span><span class="sp"></span>
+    <div id="bmHead"><b> KARTE</b><span>Mausrad / Pinch = Zoom · Ziehen = Verschieben</span><span class="sp"></span>
       <button class="bmBtn" id="bmCenter">⌖ Zum Taxi</button><button class="bmBtn" id="bmRoute">⤢ Route</button><button class="bmBtn" id="bmClose">✕ [M]</button></div>
     <canvas id="bmCv"></canvas>
     <div id="bmInfo"></div>
@@ -589,26 +590,26 @@ body.mob #behaviorNotif{bottom:calc(112px + env(safe-area-inset-bottom));max-wid
 <div id="tui">
   <div id="lz"></div>
   <!-- Fahren: links lenken, rechts Pedale -->
-  <div id="tSteer"><button class="tArrow" id="tLeft">◀</button><button class="tArrow" id="tRight">▶</button></div>
+  <div id="tSteer"><button class="tArrow" id="tLeft"></button><button class="tArrow" id="tRight"></button></div>
   <div id="tPedals"><button class="tPedal brake" id="tBrake"><span>BREMSE</span></button><button class="tPedal gas" id="tGas"><span>GAS</span></button></div>
   <!-- Zu Fuß: Joystick -->
   <div id="tStick"><div id="tKnob"></div></div>
   <!-- Signale -->
-  <div id="tSig"><button class="tSm" id="sbL">⇦</button><button class="tSm" id="sbH">💡</button><button class="tSm" id="sbHorn">📯</button><button class="tSm" id="sbR">⇨</button></div>
+  <div id="tSig"><button class="tSm" id="sbL">⇦</button><button class="tSm" id="sbH"></button><button class="tSm" id="sbHorn"></button><button class="tSm" id="sbR">⇨</button></div>
   <!-- Extras -->
   <div id="tActs">
-    <button class="tAct" id="tLap" onclick="toggleLaptop()">💻<i>LAPTOP</i></button>
-    <button class="tAct" id="tMap" onclick="toggleMap()">🗺️<i>KARTE</i></button>
-    <button class="tAct" id="tClip" onclick="toggleClip()">📋<i>BRETT</i></button>
+    <button class="tAct" id="tLap" onclick="toggleLaptop()"><i>LAPTOP</i></button>
+    <button class="tAct" id="tMap" onclick="toggleMap()"><i>KARTE</i></button>
+    <button class="tAct" id="tClip" onclick="toggleClip()"><i>BRETT</i></button>
   </div>
   <!-- Nur wenn gerade passend -->
   <div id="tCtx">
-    <button class="tCtx" id="footBtn" onclick="toggleFoot()">🚪<i>AUSSTEIGEN</i></button>
-    <button class="tCtx" id="greetBtn" onclick="openGreet()">💬<i>ANSPRECHEN</i></button>
-    <button class="tCtx" id="passBtn" onclick="openPassPanel()">👤<i>FAHRGAST</i></button>
-    <button class="tCtx" id="repBtn">🔧<i>HALTEN</i></button>
+    <button class="tCtx" id="footBtn" onclick="toggleFoot()"><i>AUSSTEIGEN</i></button>
+    <button class="tCtx" id="greetBtn" onclick="openGreet()"><i>ANSPRECHEN</i></button>
+    <button class="tCtx" id="passBtn" onclick="openPassPanel()"><i>FAHRGAST</i></button>
+    <button class="tCtx" id="repBtn"><i>HALTEN</i></button>
   </div>
-  <div id="rotHint"><b>📱↻</b>BITTE DAS GERÄT<br>QUER HALTEN</div>
+  <div id="rotHint"><b>↻</b>BITTE DAS GERÄT<br>QUER HALTEN</div>
 </div>
 <script>/**
  * @license
@@ -710,7 +711,7 @@ function setVolume(v){
 function toggleMute(){
   AU.muted=!AU.muted;
   if(AU.master)AU.master.gain.setTargetAtTime(AU.muted?0:AU.vol,AU.ctx.currentTime,0.05);
-  if(G.running)showToast(AU.muted?'🔇 Stumm':'🔊 Ton an',1200);
+  if(G.running)showToast(AU.muted?' Stumm':' Ton an',1200);
 }
 function tone(f,dur,type='sine',vol=0.1,when=0,slideTo=null){
   const c=AU.ctx; if(!c)return;
@@ -790,16 +791,16 @@ function auUpdate(dt){
 
 /* ══ STATIC DATA ═════════════════════════════════════════════ */
 const UPGRADES_DATA = [
-  {id:'puls',   ico:'💓', name:'Puls-Monitor',      price:150, desc:'Zeigt live den Puls des Fahrgastes. Springt er unnatürlich = Verdacht.'},
-  {id:'thermo', ico:'🌡️', name:'Thermo-Scanner',    price:200, desc:'Zeigt live die Körperwärme. Manche Anomalien haben keine.'},
-  {id:'weight', ico:'⚖️', name:'Gewichts-Sensor',   price:120, desc:'Rücksitz-Druck live. Anomalien zu leicht oder zu schwer.'},
-  {id:'voice',  ico:'🎙️', name:'Stimmen-Analyse',   price:180, desc:'Misst die Stimmfrequenz. Erkennt Echo und Überfrequenzen.'},
-  {id:'radio',  ico:'📻', name:'Radio-Störmelder',  price:80,  desc:'Meldet Funkstörungen wenn eine Anomaly im Auto ist.'},
-  {id:'shadow', ico:'🌑', name:'Schatten-Check',    price:100, desc:'Prüft ob der Fahrgast einen Schatten wirft.'},
-  {id:'mirror', ico:'🪞', name:'Rückspiegel-Cam',   price:90,  desc:'HD-Kamera: Spiegelbild und Blinzeln werden geprüft.'},
-  {id:'blood',  ico:'🩸', name:'Bluttest-Kit',      price:60,  desc:'Einmalig pro Fahrt verwendbar. Sofortiges Ergebnis.', consumable:true},
-  {id:'react',  ico:'⏱️', name:'Reaktions-Tracker', price:150, desc:'Misst die Antwortzeit im Gespräch. Anomalien weichen ab.'},
-  {id:'medkit', ico:'💊', name:'Medizin-Kit',       price:50,  desc:'Stellt 20 Verstandspunkte wieder her.', consumable:true, hp:true},
+  {id:'puls',   ico:'', name:'Puls-Monitor',      price:150, desc:'Zeigt live den Puls des Fahrgastes. Springt er unnatürlich = Verdacht.'},
+  {id:'thermo', ico:'', name:'Thermo-Scanner',    price:200, desc:'Zeigt live die Körperwärme. Manche Anomalien haben keine.'},
+  {id:'weight', ico:'', name:'Gewichts-Sensor',   price:120, desc:'Rücksitz-Druck live. Anomalien zu leicht oder zu schwer.'},
+  {id:'voice',  ico:'', name:'Stimmen-Analyse',   price:180, desc:'Misst die Stimmfrequenz. Erkennt Echo und Überfrequenzen.'},
+  {id:'radio',  ico:'', name:'Radio-Störmelder',  price:80,  desc:'Meldet Funkstörungen wenn eine Anomaly im Auto ist.'},
+  {id:'shadow', ico:'', name:'Schatten-Check',    price:100, desc:'Prüft ob der Fahrgast einen Schatten wirft.'},
+  {id:'mirror', ico:'', name:'Rückspiegel-Cam',   price:90,  desc:'HD-Kamera: Spiegelbild und Blinzeln werden geprüft.'},
+  {id:'blood',  ico:'', name:'Bluttest-Kit',      price:60,  desc:'Einmalig pro Fahrt verwendbar. Sofortiges Ergebnis.', consumable:true},
+  {id:'react',  ico:'', name:'Reaktions-Tracker', price:150, desc:'Misst die Antwortzeit im Gespräch. Anomalien weichen ab.'},
+  {id:'medkit', ico:'', name:'Medizin-Kit',       price:50,  desc:'Stellt 20 Verstandspunkte wieder her.', consumable:true, hp:true},
 ];
 const ATYPES = [
   {name:'Mensch',        color:'#9ca3af'},
@@ -815,14 +816,14 @@ const ATYPES = [
 ];
 const BTYPE_EVENTS = {
   0:[{t:'Schaut aus dem Fenster.',upgrade:null},{t:'Tippt auf dem Handy.',upgrade:null},{t:'Summt leise vor sich hin.',upgrade:null},{t:'Räuspert sich kurz.',upgrade:null}],
-  1:[{t:'⚠️ Kein Spiegelbild im Rückspiegel.',upgrade:null},{t:'⚠️ Kein Schatten trotz Mondlicht.',upgrade:'shadow'},{t:'⚠️ Thermo: 0,0 °C – keine Körperwärme.',upgrade:'thermo'},{t:'Atmet nicht sichtbar.',upgrade:null}],
-  2:[{t:'⚠️ Die Scheibe neben ihm vereist.',upgrade:null},{t:'⚠️ Puls-Monitor: keine Messung möglich.',upgrade:'puls'},{t:'Murmelt: „Kalt … nicht wärmer.“',upgrade:null},{t:'⚠️ Thermo: 11 °C Körperwärme.',upgrade:'thermo'}],
-  3:[{t:'⚠️ Wiederholt leise deine Frage.',upgrade:null},{t:'⚠️ Dreht den Kopf genau wie du.',upgrade:null},{t:'⚠️ Stimme hat ein Echo.',upgrade:'voice'},{t:'Starrt dich im Rückspiegel an.',upgrade:null}],
-  4:[{t:'⚠️ Schreit plötzlich laut auf!',upgrade:null},{t:'⚠️ Zuckt unkontrolliert zusammen.',upgrade:null},{t:'⚠️ Puls: Sprung auf 190 BPM.',upgrade:'puls'},{t:'Atmet sehr hektisch.',upgrade:null}],
-  5:[{t:'⚠️ Kaut ununterbrochen.',upgrade:null},{t:'Murmelt: „Hunger … immer Hunger.“',upgrade:null},{t:'⚠️ Gewichtssensor: kritischer Ausschlag.',upgrade:'weight'},{t:'⚠️ Puls springt unregelmäßig.',upgrade:'puls'}],
-  6:[{t:'⚠️ Bewegt sich nur, wenn du wegschaust.',upgrade:null},{t:'Atmet nicht sichtbar.',upgrade:null},{t:'⚠️ Spiegel-Cam: erstarrt, sobald du hinsiehst.',upgrade:'mirror'},{t:'Reagiert kaum auf Ansprache.',upgrade:null}],
-  7:[{t:'⚠️ Das Heck sackt tief ein.',upgrade:null},{t:'⚠️ Gewichtssensor: 280 kg.',upgrade:'weight'},{t:'⚠️ Radio: starke Störung.',upgrade:'radio'},{t:'⚠️ Thermo: 72 °C gemessen.',upgrade:'thermo'}],
-  8:[{t:'⚠️ Flüstert ständig vor sich hin.',upgrade:null},{t:'⚠️ Beugt sich nah an dein Ohr.',upgrade:null},{t:'⚠️ Stimmen-Analyse: Überfrequenz.',upgrade:'voice'},{t:'⚠️ Puls: nicht messbar.',upgrade:'puls'}],
+  1:[{t:' Kein Spiegelbild im Rückspiegel.',upgrade:null},{t:' Kein Schatten trotz Mondlicht.',upgrade:'shadow'},{t:' Thermo: 0,0 °C – keine Körperwärme.',upgrade:'thermo'},{t:'Atmet nicht sichtbar.',upgrade:null}],
+  2:[{t:' Die Scheibe neben ihm vereist.',upgrade:null},{t:' Puls-Monitor: keine Messung möglich.',upgrade:'puls'},{t:'Murmelt: „Kalt … nicht wärmer.“',upgrade:null},{t:' Thermo: 11 °C Körperwärme.',upgrade:'thermo'}],
+  3:[{t:' Wiederholt leise deine Frage.',upgrade:null},{t:' Dreht den Kopf genau wie du.',upgrade:null},{t:' Stimme hat ein Echo.',upgrade:'voice'},{t:'Starrt dich im Rückspiegel an.',upgrade:null}],
+  4:[{t:' Schreit plötzlich laut auf!',upgrade:null},{t:' Zuckt unkontrolliert zusammen.',upgrade:null},{t:' Puls: Sprung auf 190 BPM.',upgrade:'puls'},{t:'Atmet sehr hektisch.',upgrade:null}],
+  5:[{t:' Kaut ununterbrochen.',upgrade:null},{t:'Murmelt: „Hunger … immer Hunger.“',upgrade:null},{t:' Gewichtssensor: kritischer Ausschlag.',upgrade:'weight'},{t:' Puls springt unregelmäßig.',upgrade:'puls'}],
+  6:[{t:' Bewegt sich nur, wenn du wegschaust.',upgrade:null},{t:'Atmet nicht sichtbar.',upgrade:null},{t:' Spiegel-Cam: erstarrt, sobald du hinsiehst.',upgrade:'mirror'},{t:'Reagiert kaum auf Ansprache.',upgrade:null}],
+  7:[{t:' Das Heck sackt tief ein.',upgrade:null},{t:' Gewichtssensor: 280 kg.',upgrade:'weight'},{t:' Radio: starke Störung.',upgrade:'radio'},{t:' Thermo: 72 °C gemessen.',upgrade:'thermo'}],
+  8:[{t:' Flüstert ständig vor sich hin.',upgrade:null},{t:' Beugt sich nah an dein Ohr.',upgrade:null},{t:' Stimmen-Analyse: Überfrequenz.',upgrade:'voice'},{t:' Puls: nicht messbar.',upgrade:'puls'}],
   9:[{t:'Starrt dich im Rückspiegel an … oder?',upgrade:null},{t:'Puls minimal erhöht.',upgrade:'puls'},{t:'Thermo: 37,6 °C – leicht erhöht.',upgrade:'thermo'},{t:'Alles wirkt … fast normal.',upgrade:null}],
 };
 const FEAR_TRIGGERS = [
@@ -1826,19 +1827,19 @@ lidG.add(at(bx(0.36,0.012,0.25,mLap),0,0.006,0.125));             // Deckel
 const lapScr=canvasTex(256,160,(x,w,h)=>{
   // TaxiOS 98 – Desktop wie auf dem echten Laptop-Bildschirm
   x.fillStyle='#007070';x.fillRect(0,0,w,h);
-  [['🚕','Taxi-Req'],['🔧','CAR_SYS'],['📡','Disclone'],['📝','Notizen']].forEach(([ic,l],i)=>{
+  [['','Taxi-Req'],['','CAR_SYS'],['','Disclone'],['','Notizen']].forEach(([ic,l],i)=>{
     const iy=8+i*30;x.font='15px sans-serif';x.textAlign='center';x.fillText(ic,22,iy+15);
     x.fillStyle='#fff';x.font='8px Tahoma,sans-serif';x.fillText(l,22,iy+26);
   });
   // kleines Fenster
   x.fillStyle='#c0c0c0';x.fillRect(58,14,180,98);x.fillStyle='#000080';x.fillRect(61,17,174,12);
-  x.fillStyle='#fff';x.font='bold 8px Tahoma,sans-serif';x.textAlign='left';x.fillText('🚕 Taxi-Req – Fahraufträge',64,26);
+  x.fillStyle='#fff';x.font='bold 8px Tahoma,sans-serif';x.textAlign='left';x.fillText(' Taxi-Req – Fahraufträge',64,26);
   x.fillStyle='#fff';x.fillRect(62,33,172,75);
   x.fillStyle='#000080';x.font='bold 8px Tahoma,sans-serif';x.fillText('Neue Aufträge abrufen…',68,46);
   x.fillStyle='#555';x.font='8px Tahoma,sans-serif';x.fillText('[L] oder klicken zum Öffnen',68,60);
   // Taskleiste
   x.fillStyle='#c0c0c0';x.fillRect(0,h-16,w,16);x.fillStyle='#fff';x.fillRect(0,h-16,w,1);
-  x.fillStyle='#000';x.font='bold 9px Tahoma,sans-serif';x.fillText('🚕 Start',5,h-5);
+  x.fillStyle='#000';x.font='bold 9px Tahoma,sans-serif';x.fillText(' Start',5,h-5);
   x.strokeStyle='#808080';x.strokeRect(w-40,h-13,36,10);x.font='8px Tahoma,sans-serif';x.fillText('23:47',w-36,h-5);
 });
 const scrM=new THREE.Mesh(new THREE.PlaneGeometry(0.33,0.21),new THREE.MeshBasicMaterial({map:lapScr.t}));
@@ -2340,12 +2341,12 @@ function crash(v){
   const k=Math.min(1,v/0.25);car.shake=Math.max(car.shake||0,0.012+0.05*k);
   const n=performance.now();if(n-(crash._t||0)<300)return;crash._t=n;
   if(AU.ctx){noiseBurst(0.25+0.35*k,450+900*k,'lowpass',0.2+0.6*k);tone(70,0.35,'sine',0.25+0.45*k,0,32);if(k>0.35)tone(820,0.18,'square',0.035*k,0.02,260);}
-  if(k>0.55)showToast('💥 Unfall!',1200);
+  if(k>0.55)showToast(' Unfall!',1200);
   if(v>0.09&&!FOOT.on)crashDamage(k);   // ab ca. 20 km/h kann etwas kaputtgehen
 }
 /* ══ LAPTOP – TaxiOS 98 ══════════════════════════════════════ */
 const byId=id=>document.getElementById(id);
-const APPS={taxireq:{t:'Taxi-Req',i:'🚕'},carsys:{t:'CAR_SYS',i:'🔧'},disclone:{t:'Disclone',i:'📡'},notes:{t:'Notizen',i:'📝'},mycomp:{t:'Arbeitsplatz',i:'🖥️'},trash:{t:'Papierkorb',i:'🗑️'}};
+const APPS={taxireq:{t:'Taxi-Req',i:''},carsys:{t:'CAR_SYS',i:''},disclone:{t:'Disclone',i:''},notes:{t:'Notizen',i:''},mycomp:{t:'Arbeitsplatz',i:''},trash:{t:'Papierkorb',i:''}};
 const OS={z:20,booted:false,open:[],min:new Set()};
 function toggleLaptop(){G.lapOpen?closeLaptop():openLaptop();}
 function openLaptop(){
@@ -2414,14 +2415,14 @@ function osReset(){
   renderTasks();byId('notesTa').value='';byId('osBalloon').style.display='none';closeStart();
 }
 function osBalloon(t,msg){const b=byId('osBalloon');b.innerHTML='<b>'+t+'</b>'+msg;b.style.display='block';clearTimeout(osBalloon._t);osBalloon._t=setTimeout(()=>b.style.display='none',5000);}
-function osMsg(title,text,ico='ℹ️'){
+function osMsg(title,text,ico=''){
   const d=document.createElement('div');d.className='win msgBox';d.style.display='flex';d.style.zIndex=++OS.z;
   d.innerHTML=`<div class="wTitle"><span class="wT">${title}</span><button class="wB" data-x>×</button></div><div class="wBody"><div class="mIco">${ico}</div><div style="white-space:pre-line">${text}</div></div><div class="mBtns"><button class="btn98" data-x>OK</button></div>`;
   d.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{sfx.click();d.remove();});
   byId('desk').appendChild(d);tone(440,0.16,'square',0.04);
 }
 function renderMyComp(){
-  byId('myCompBody').innerHTML=`<div class="drv"><b>💾</b><span>3½-Diskette (A:)</span></div><div class="drv"><b>🗄️</b><span>TAXIOS (C:) – 412 MB frei</span></div><div class="drv"><b>💿</b><span>CD-ROM (D:)</span></div>
+  byId('myCompBody').innerHTML=`<div class="drv"><b></b><span>3½-Diskette (A:)</span></div><div class="drv"><b></b><span>TAXIOS (C:) – 412 MB frei</span></div><div class="drv"><b></b><span>CD-ROM (D:)</span></div>
   <div class="sysInfo">System: TaxiOS 98 SE<br>Rechner: TAXITRONIC 486DX · 16 MB RAM<br>Konzession: NT-${1043+G.reports.length*7}<br>Schicht: ${G.reports.length} Fahrten · ${G.money} T$<br>Verstand des Fahrers: ${G.sanity} %</div>`;
 }
 (function(){
@@ -2453,8 +2454,8 @@ function renderMyComp(){
   document.querySelectorAll('.smItem[data-app]').forEach(it=>it.addEventListener('click',()=>openApp(it.dataset.app)));
   byId('smShutdown').addEventListener('click',()=>{closeStart();closeLaptop();});
   byId('trayReq').addEventListener('click',()=>openApp('taxireq'));
-  byId('traySnd').addEventListener('click',()=>{toggleMute();byId('traySnd').textContent=AU.muted?'🔇':'🔊';});
-  const tf=byId('trashFile'),openTrash=()=>osMsg('NICHT_ANHALTEN.txt','Wenn an der Seebrücke jemand winkt und keinen Schatten wirft:\nNICHT ANHALTEN.\n\nWenn er schon hinten sitzt: nicht zu lange in den Spiegel schauen.\n\n– M.','⚠️');
+  byId('traySnd').addEventListener('click',()=>{toggleMute();byId('traySnd').textContent=AU.muted?'':'';});
+  const tf=byId('trashFile'),openTrash=()=>osMsg('NICHT_ANHALTEN.txt','Wenn an der Seebrücke jemand winkt und keinen Schatten wirft:\nNICHT ANHALTEN.\n\nWenn er schon hinten sitzt: nicht zu lange in den Spiegel schauen.\n\n– M.','');
   tf.addEventListener('dblclick',openTrash);if(MOB)tf.addEventListener('click',openTrash);
 })();
 function updateClock(){byId('lapClock').textContent=fmtClock();}
@@ -2786,7 +2787,7 @@ function renderTut(){
   el.style.display='block';const i=G.tutorial.i;
   if(i>=TUT.length){byId('tutStep').textContent='TUTORIAL ABGESCHLOSSEN';
     byId('tutTxt').innerHTML='Geschafft! In echten Schichten können Fahrgäste <b>Anomalien</b> sein. Beobachte sie, nutze das Klemmbrett – und erschieße (<b>F</b>) nur, wenn du dir sicher bist.';
-    byId('tutSkip').textContent='▶ ZUM MENÜ';return;}
+    byId('tutSkip').textContent=' ZUM MENÜ';return;}
   byId('tutStep').textContent='TUTORIAL '+(i+1)+' / '+TUT.length;byId('tutTxt').innerHTML=TUT[i].t;byId('tutSkip').textContent='BEENDEN';
 }
 function updateTutorial(dt){
@@ -2906,7 +2907,7 @@ function updateFoot(dt){
     cam.quaternion.copy(FOOT.qFrom).slerp(FOOT.qTo,k);
     if(FOOT.t>=1){
       if(FOOT.phase==='exiting'){FOOT.phase='walk';FOOT.x=FOOT.to.x;FOOT.z=FOOT.to.z;FOOT.y=FOOT.to.y;   /* Kopfhöhe übernehmen – sonst sackt die Kamera kurz ab */setTimeout(()=>setDoor('FL',false),400);
-        showToast(MOB?'Zu Fuß: Joystick zum Gehen · 🚪 an der Fahrertür = einsteigen':'Zu Fuß: WASD gehen · Shift rennen · F an der Fahrertür = einsteigen',2600);}
+        showToast(MOB?'Zu Fuß: Joystick zum Gehen ·  an der Fahrertür = einsteigen':'Zu Fuß: WASD gehen · Shift rennen · F an der Fahrertür = einsteigen',2600);}
       else{FOOT.on=false;FOOT.phase=null;carRig.add(cam);cam.position.set(0,SET.eyeH,0);car.lookYaw=0;car.pitch=0;setDoor('FL',false);}
     }
     return;
@@ -2945,7 +2946,7 @@ function updateFoot(dt){
    engine = Motor raucht (wenig Leistung) · tire = platter Reifen (zieht zur Seite)
    light = Scheinwerfer kaputt · glass = Frontscheibe gesprungen · stall = Motor abgewürgt */
 const DMG={engine:false,tire:null,light:null,glass:false,stall:false};
-const DMG_TXT={engine:'💨 Motor raucht!',tire:'💥 Reifen geplatzt!',light:'💡 Scheinwerfer kaputt!',glass:'🪟 Frontscheibe gesprungen!',stall:'⚙️ Motor abgewürgt!'};
+const DMG_TXT={engine:' Motor raucht!',tire:' Reifen geplatzt!',light:' Scheinwerfer kaputt!',glass:' Frontscheibe gesprungen!',stall:' Motor abgewürgt!'};
 function crashDamage(k){
   if(G.tutorial)return;
   const o=[];
@@ -2958,7 +2959,7 @@ function crashDamage(k){
   if(d==='tire')DMG.tire=rand(['FL','FR','RL','RR']);else if(d==='light')DMG.light=rand(['L','R']);else DMG[d]=true;
   if(d==='engine')DMG.stall=Math.random()<0.5;
   applyDamageVisuals();
-  const hint=d==='stall'?(MOB?'\nGas halten = Motor neu starten.':'\nW drücken = Motor neu starten.'):(MOB?'\nSteig aus (🚪) und repariere es (🔧 halten).':'\nSteig aus (F) und repariere es (E halten).');
+  const hint=d==='stall'?(MOB?'\nGas halten = Motor neu starten.':'\nW drücken = Motor neu starten.'):(MOB?'\nSteig aus () und repariere es ( halten).':'\nSteig aus (F) und repariere es (E halten).');
   setTimeout(()=>showToast(DMG_TXT[d]+hint,3500),700);
 }
 function applyDamageVisuals(){
@@ -3071,8 +3072,8 @@ function fireShot(){
     SHOT.slump=0;const r=byId('redFx');r.style.display='block';r.style.opacity='0.85';
   }
   G.jobPhase='report';marker.visible=false;hidePassengerUI();
-  if(!j.isAnomaly){G.sanity=Math.max(0,G.sanity-20);updateHUD();setTimeout(()=>sfx.bad(),450);showToast('💀 MENSCH GETÖTET!\n−20 Verstand',3000);}
-  else showToast('💥 Anomaly eliminiert.',2000);
+  if(!j.isAnomaly){G.sanity=Math.max(0,G.sanity-20);updateHUD();setTimeout(()=>sfx.bad(),450);showToast(' MENSCH GETÖTET!\n−20 Verstand',3000);}
+  else showToast(' Anomaly eliminiert.',2000);
   updateDcBtn();checkGameOver();
 }
 function updateShot(dt){
@@ -3168,7 +3169,7 @@ function canGreet(){
 function openGreet(){
   if(!canGreet())return;
   GREET.open=true;GREET.asked={};GREET.log=[];endRepair();
-  byId('grWho').textContent='👤 '+G.currentJob.name.toUpperCase();byId('greet').style.display='flex';
+  byId('grWho').textContent=' '+G.currentJob.name.toUpperCase();byId('greet').style.display='flex';
   if(pLocked)document.exitPointerLock();
   passengerSays('hello');
 }
@@ -3201,7 +3202,7 @@ function closeGreet(){
 function startBoarding(){
   const cc=carToWorld(0,0);
   if(Math.hypot(walker.position.x-cc.x,walker.position.z-cc.z)>28){showToast('Fahrgast: „Wo steht denn Ihr Wagen?“\nFahr näher heran.',2600);return;}
-  BOARD.state='walkIn';BOARD.t=0;showToast(MOB?'Der Fahrgast geht zum Taxi.\nSteig wieder ein (🚪 an der Fahrertür).':'Der Fahrgast geht zum Taxi.\nSteig wieder ein (F an der Fahrertür).',2600);
+  BOARD.state='walkIn';BOARD.t=0;showToast(MOB?'Der Fahrgast geht zum Taxi.\nSteig wieder ein ( an der Fahrertür).':'Der Fahrgast geht zum Taxi.\nSteig wieder ein (F an der Fahrertür).',2600);
 }
 byId('grX').addEventListener('click',closeGreet);
 byId('footPrompt').addEventListener('click',()=>{if(canGreet())openGreet();});
@@ -3218,7 +3219,7 @@ function updateTouchUI(){
   const ft=foot?'EINSTEIGEN':'AUSSTEIGEN';if(_tuiTxt.f!==ft){_tuiTxt.f=ft;byId('footBtn').querySelector('i').textContent=ft;}
   tuiShow('greetBtn',canGreet());tuiShow('passBtn',!foot&&G.passengerActive);tuiShow('repBtn',walk&&!!nearSpot);
   byId('sbL').classList.toggle('on',SIG.blink===-1&&SIG.on);byId('sbR').classList.toggle('on',SIG.blink===1&&SIG.on);
-  const lt=SIG.light===2?'🔦':SIG.light===1?'💡':'⚫';if(_tuiTxt.l!==lt){_tuiTxt.l=lt;byId('sbH').textContent=lt;}
+  const lt=SIG.light===2?'':SIG.light===1?'':'';if(_tuiTxt.l!==lt){_tuiTxt.l=lt;byId('sbH').textContent=lt;}
 }/* ══ HINWEIS-ZEILE (F / E) ═══════════════════════════════════ */
 function updatePrompt(){
   let txt='';
@@ -3291,13 +3292,13 @@ function genRequests(){
 function renderTaxiReq(){
   const c=document.getElementById('taxiReqContent');
   byId('reqStatus').textContent=G.jobPhase!=='idle'?'Auftrag läuft – erst abschließen':G.requests.length?G.requests.length+' Auftrag/Aufträge verfügbar':'Warte auf Aufträge…';
-  if(G.jobPhase!=='idle'){c.innerHTML='<div class="emptyMsg">⚡ Aktiver Auftrag läuft.<span>Erst Auftrag abschließen.</span></div>';return;}
-  if(!G.requests.length){c.innerHTML='<div class="emptyMsg">⌛ Keine Anfragen gerade.<span>Neue kommen in Kürze…</span></div>';return;}
+  if(G.jobPhase!=='idle'){c.innerHTML='<div class="emptyMsg"> Aktiver Auftrag läuft.<span>Erst Auftrag abschließen.</span></div>';return;}
+  if(!G.requests.length){c.innerHTML='<div class="emptyMsg"> Keine Anfragen gerade.<span>Neue kommen in Kürze…</span></div>';return;}
   c.innerHTML=G.requests.map((r,i)=>`<div class="reqCard">
-    <div class="reqName">👤 ${r.name}</div>
-    <div class="reqLoc">📍 Abholen: <strong>${r.pickup.label}</strong></div>
-    <div class="reqLoc">🏁 Ziel: ${r.dest.label}</div>
-    <div class="reqFare">💰 ~${r.fare} T$ · 🛣️ ${fmtDist(r.km||0)}</div>
+    <div class="reqName"> ${r.name}</div>
+    <div class="reqLoc"> Abholen: <strong>${r.pickup.label}</strong></div>
+    <div class="reqLoc"> Ziel: ${r.dest.label}</div>
+    <div class="reqFare"> ~${r.fare} T$ ·  ${fmtDist(r.km||0)}</div>
     <div class="reqDesc">${r.desc}</div>
     <button class="btn98 reqBtn" onclick="acceptJob(${i})">Annehmen</button>
   </div>`).join('');
@@ -3369,7 +3370,7 @@ function dropOffPassenger(){
   if(G.currentJob.isAnomaly&&!G.currentJob.shot){
     G.sanity=Math.max(0,G.sanity-20);
     updateHUD();sfx.bad();
-    showToast('⚠️ Anomaly entkommen!\n−20 Verstand',3000);
+    showToast(' Anomaly entkommen!\n−20 Verstand',3000);
   } else {
     showToast('Fahrt abgeschlossen!\nMelde Fahrgast in Disclone.',3000);
   }
@@ -3473,10 +3474,10 @@ function checkFearEffect(){
   if(!trig)return;
   if(isFearTriggered(trig.bad)){
     G.currentJob.fear=Math.min(100,G.currentJob.fear+10);
-    showBhvNotif('😰 Unbehagen nimmt zu…');
+    showBhvNotif(' Unbehagen nimmt zu…');
   } else {
     G.currentJob.fear=Math.max(0,G.currentJob.fear-15);
-    showBhvNotif('😌 Ruhiger geworden.');
+    showBhvNotif(' Ruhiger geworden.');
   }
   updateFearBar();
 }
@@ -3499,7 +3500,7 @@ function updateFearBar(){
   // Zu unruhig → Angst wird in der Ano-Analysis sichtbar
   if(j.isAnomaly&&!j.fearSeen&&f>=60&&FEAR_TRIGGERS[j.anomalyType]){
     j.fearSeen=true;
-    showBhvNotif('📋 Klemmbrett: Angst erkannt! [C]');
+    showBhvNotif(' Klemmbrett: Angst erkannt! [C]');
     sfx.notif();
     if(UI.clipOpen)renderAnoAnalysis();
   }
@@ -3550,7 +3551,7 @@ function askQ(i){
     if(G.currentJob!==j||!G.passengerActive)return;
     j.dlgLog.pop();
     j.lastReact=a.delay;
-    const rt=G.upgrades.react?' <span style="color:#fbbf24">(⏱ '+a.delay.toFixed(1)+'s)</span>':'';
+    const rt=G.upgrades.react?' <span style="color:#fbbf24">( '+a.delay.toFixed(1)+'s)</span>':'';
     j.dlgLog.push({c:'dl-sie',t:'Fahrgast: '+a.text+rt});
     if(a.snd==='scream')sfx.scream(); else if(a.snd==='whisper')sfx.whisper(); else sfx.talk();
     if(j.anomalyType!==0){j.fear=Math.min(100,j.fear+2);updateFearBar();}
@@ -3564,7 +3565,7 @@ function bloodTest(){
   if(kits<=0){showToast('Kein Bluttest-Kit vorhanden!');return;}
   G.upgrades.blood--;
   sfx.blood();
-  showToast('🩸 Bluttest:\n'+BLOOD_RESULTS[G.currentJob.anomalyType],4000);
+  showToast(' Bluttest:\n'+BLOOD_RESULTS[G.currentJob.anomalyType],4000);
   if(G.upgrades.blood<=0)document.getElementById('bloodBtn').style.display='none';
   renderUpgrades();
 }
@@ -3656,7 +3657,7 @@ function updateTypeList(){
   const tl=byId('aaTypeList'),j=G.currentJob;
   if(!j){tl.innerHTML='<div class="aaNone">Kein aktiver Auftrag.</div>';return;}
   const cand=anoCandidates(),n=G.checkedBehaviors.size,trig=j.fearSeen?FEAR_TRIGGERS[j.anomalyType]:null;let h='';
-  if(trig)h+=`<div class="aaFear">⚠ ANGST ERKANNT:<b>${FEAR_INFO[trig.bad].txt}</b></div>`;
+  if(trig)h+=`<div class="aaFear"> ANGST ERKANNT:<b>${FEAR_INFO[trig.bad].txt}</b></div>`;
   if(!cand.length)h+='<div class="aaNone">Widerspruch – radieren und neu beobachten.</div>';
   else if(cand.length===1&&(n||trig))h+=`<div class="aaSure">${ATYPES[cand[0]].name}</div><div class="aaSub">eindeutig!</div>`;
   else h+=`<div class="aaSub">${n?'noch '+cand.length+' möglich':'nichts angekreuzt'}</div>`;
@@ -3817,7 +3818,7 @@ function drawPhone(){
   const near=dist<11,stopped=Math.abs(car.speed)<0.035,lbl=document.getElementById('navLabel');
   if(G.jobPhase==='toPickup'){
     lbl.textContent=near&&!stopped?'→ ANHALTEN':BOARD.state==='walkIn'?'FAHRGAST STEIGT EIN…':near&&BOARD.state==='wait'?'AUSSTEIGEN [F] · ANSPRECHEN [E]':'→ ABHOLEN';
-    if(near&&stopped&&!FOOT.on&&BOARD.state==='wait'&&!G.currentJob.greetHint){G.currentJob.greetHint=true;showToast(MOB?'Steig aus (🚪), geh zum Fahrgast\nund sprich ihn an (💬).':'Steig aus (F), geh zum Fahrgast\nund sprich ihn an (E).',3200);}
+    if(near&&stopped&&!FOOT.on&&BOARD.state==='wait'&&!G.currentJob.greetHint){G.currentJob.greetHint=true;showToast(MOB?'Steig aus (), geh zum Fahrgast\nund sprich ihn an ().':'Steig aus (F), geh zum Fahrgast\nund sprich ihn an (E).',3200);}
   } else if(G.jobPhase==='toDest'){
     const nearD=dist<16;   // am Ziel großzügiger (Parkplatz, Tankstellenhof …)
     lbl.textContent=nearD&&!stopped?'→ ANHALTEN':'→ ZIEL FAHREN';

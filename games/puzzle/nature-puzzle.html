@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de" style="--a:#a5ec6a">
 <head>
+<script src="../../assets/icons.js"></script>
 <script src="../../assets/retro.js" data-px="3"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -145,13 +146,13 @@ var IMG_RABE="data:image/png;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJ
    animalIdx = index into ANIMALS array (the DEFAULT animal for this level)
 */
 var ANIMALS=[
-  {key:"TIGER",       name:"Tiger",       emoji:"🐯", img:IMG_TIGER},
-  {key:"SCHILDKROETE",name:"Schildkröte", emoji:"🐢", img:IMG_SCHILDKROETE},
-  {key:"ADLER",       name:"Adler",       emoji:"🦅", img:IMG_ADLER},
-  {key:"FUCHS",       name:"Fuchs",       emoji:"🦊", img:IMG_FUCHS},
-  {key:"HAI",         name:"Hai",         emoji:"🦈", img:IMG_HAI},
-  {key:"PILZ",        name:"Pilz",        emoji:"🍄", img:IMG_PILZ},
-  {key:"RABE",        name:"Rabe",        emoji:"🐦‍⬛", img:IMG_RABE},
+  {key:"TIGER",       name:"Tiger",       emoji:"", img:IMG_TIGER},
+  {key:"SCHILDKROETE",name:"Schildkröte", emoji:"", img:IMG_SCHILDKROETE},
+  {key:"ADLER",       name:"Adler",       emoji:"", img:IMG_ADLER},
+  {key:"FUCHS",       name:"Fuchs",       emoji:"", img:IMG_FUCHS},
+  {key:"HAI",         name:"Hai",         emoji:"", img:IMG_HAI},
+  {key:"PILZ",        name:"Pilz",        emoji:"", img:IMG_PILZ},
+  {key:"RABE",        name:"Rabe",        emoji:"", img:IMG_RABE},
 ];
 
 var LEVELS=[
@@ -208,7 +209,7 @@ function buildAnimalList(){
     var unlocked=i<=unlockedUpTo;
     var isActive=i===curAnimalIdx;
     btn.className="aBtn"+(unlocked?" unlocked":"" )+(isActive?" active":"")+(unlocked?"":" locked-show");
-    btn.innerHTML=(unlocked?"":"<span class='lock-icon'>🔒</span>")+a.emoji+" "+a.name;
+    btn.innerHTML=(unlocked?"":"<span class='lock-icon'></span>")+a.emoji+" "+a.name;
     if(unlocked){
       btn.onclick=function(){
         curAnimalIdx=i;

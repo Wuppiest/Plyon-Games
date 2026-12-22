@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
+<script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Farbflut</title>
@@ -33,7 +34,7 @@ button:focus{outline:none} button:focus-visible{outline:3px solid var(--acc2);ou
 #bar{height:26px;border-radius:14px;background:rgba(40,30,70,.45);position:relative;border:3px solid #fff;box-shadow:0 4px 14px rgba(20,10,50,.25)}
 #fill{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:10px;background:var(--paint);transition:width .15s}
 #goal{position:absolute;top:-8px;bottom:-8px;width:5px;margin-left:-2px;background:#fff;border-radius:3px;box-shadow:0 0 0 2px #2b2340}
-#goal::after{content:"🏁";position:absolute;top:-2px;left:6px;font-size:13px}
+#goal::after{content:"";position:absolute;top:-2px;left:6px;font-size:13px}
 #pct{position:absolute;inset:0;text-align:center;font-weight:900;font-size:14px;line-height:20px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7)}
 #row{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap}
 .pill{background:rgba(255,255,255,.94);border-radius:12px;padding:4px 10px;color:#2b2340;font-weight:800;font-size:15px;
@@ -184,7 +185,7 @@ kbd{display:inline-block;min-width:34px;padding:4px 8px;border-radius:8px;backgr
     <button class="rb" id="bPause" aria-label="Pause"><svg width="22" height="22" viewBox="0 0 22 22"><rect x="4" y="3" width="5" height="16" rx="2" fill="#2b2340"/><rect x="13" y="3" width="5" height="16" rx="2" fill="#2b2340"/></svg></button>
     <div id="mid">
       <div id="bar"><div id="fill"></div><div id="goal"></div><div id="pct">0 %</div></div>
-      <div id="row"><span class="pill" id="hearts">❤️❤️❤️</span><span class="pill" id="timer">1:00</span><span class="pill" id="drops">💧 0</span></div>
+      <div id="row"><span class="pill" id="hearts"></span><span class="pill" id="timer">1:00</span><span class="pill" id="drops"> 0</span></div>
     </div>
     <canvas id="mini" width="184" height="184"></canvas>
   </div>
@@ -193,8 +194,8 @@ kbd{display:inline-block;min-width:34px;padding:4px 8px;border-radius:8px;backgr
   <div id="joyHint">Hier<br>laufen</div>
   <div id="pcHint">WASD laufen · Maus ziehen = umschauen · Leertaste = Klecks · Shift = Sprint · Esc = Pause</div>
   <div id="acts">
-    <button class="ab" id="bS" aria-label="Sprint"><i class="cd"></i><span>💨</span><small>Sprint</small></button>
-    <button class="ab" id="bK" aria-label="Klecks"><i class="cd"></i><span>💥</span><small>Klecks</small></button>
+    <button class="ab" id="bS" aria-label="Sprint"><i class="cd"></i><span></span><small>Sprint</small></button>
+    <button class="ab" id="bK" aria-label="Klecks"><i class="cd"></i><span></span><small>Klecks</small></button>
   </div>
   <div id="flash"></div>
   <div id="banner"></div>
@@ -202,37 +203,37 @@ kbd{display:inline-block;min-width:34px;padding:4px 8px;border-radius:8px;backgr
 <div id="toast"></div>
 
 <div class="screen" id="sStart">
-  <div class="corner"><button class="rb" id="bSnd1" aria-label="Ton an oder aus">🔊</button></div>
+  <div class="corner"><button class="rb" id="bSnd1" aria-label="Ton an oder aus"></button></div>
   <div class="startwrap">
     <div class="logo">
       <h1 class="title" id="logo">Farbflut</h1>
       <p class="sub">Mal die Welt bunt – bevor die Grummel alles wegwischen!</p>
     </div>
     <div class="menu">
-      <button class="btn big" id="bPlay">▶ Spielen</button>
+      <button class="btn big" id="bPlay"> Spielen</button>
       <div class="grid2">
-        <button class="btn alt" id="bWorlds">🗺️ Welten</button>
-        <button class="btn alt" id="bShop">🛠️ Werkstatt</button>
-        <button class="btn alt" id="bBadges">🏅 Abzeichen</button>
-        <button class="btn alt" id="bHelp">❓ So geht's</button>
+        <button class="btn alt" id="bWorlds"> Welten</button>
+        <button class="btn alt" id="bShop"> Werkstatt</button>
+        <button class="btn alt" id="bBadges"> Abzeichen</button>
+        <button class="btn alt" id="bHelp"> So geht's</button>
       </div>
       <div class="grid2">
-        <div class="stats" id="startStats">⭐ 0 · 💧 0</div>
-        <button class="btn alt sm" id="bSet" style="width:100%">⚙️ Einstellungen</button>
+        <div class="stats" id="startStats"> 0 ·  0</div>
+        <button class="btn alt sm" id="bSet" style="width:100%"> Einstellungen</button>
       </div>
     </div>
   </div>
 </div>
 
 <div class="screen" id="sWorlds"><div class="card">
-  <div class="head"><button class="rb" data-back aria-label="Zurück">←</button><h2>Welten</h2><span class="dropsTop" id="wStars">⭐ 0</span></div>
+  <div class="head"><button class="rb" data-back aria-label="Zurück">←</button><h2>Welten</h2><span class="dropsTop" id="wStars"> 0</span></div>
   <div class="tabs" id="wTabs"></div>
   <div class="lvls" id="wLvls"></div>
   <div class="wdesc" id="wDesc"></div>
 </div></div>
 
 <div class="screen" id="sShop"><div class="card" id="shopCard">
-  <div class="head"><button class="rb" data-back aria-label="Zurück">←</button><h2>Werkstatt</h2><span class="dropsTop" id="shopDrops">💧 0</span></div>
+  <div class="head"><button class="rb" data-back aria-label="Zurück">←</button><h2>Werkstatt</h2><span class="dropsTop" id="shopDrops"> 0</span></div>
   <div class="tabs" id="shopTabs"></div>
   <div id="shopList"></div>
 </div></div>
@@ -251,43 +252,43 @@ kbd{display:inline-block;min-width:34px;padding:4px 8px;border-radius:8px;backgr
 
 <div class="screen" id="sSet"><div class="card">
   <div class="head"><button class="rb" data-back aria-label="Zurück">←</button><h2>Einstellungen</h2></div>
-  <div class="set"><span>🖼️ Grafik</span><div class="seg" id="segGfx"><button data-g="niedrig">Niedrig</button><button data-g="mittel">Mittel</button><button data-g="hoch">Hoch</button></div></div>
-  <div class="set"><span>🔊 Ton</span><div class="seg" id="segSnd"><button data-v="1">An</button><button data-v="0">Aus</button></div></div>
-  <div class="set"><span>🎵 Musik</span><div class="seg" id="segMus"><button data-v="1">An</button><button data-v="0">Aus</button></div></div>
-  <div class="set"><span>🔄 Kamera-Wischen umdrehen</span><div class="seg" id="segInv"><button data-v="0">Nein</button><button data-v="1">Ja</button></div></div>
+  <div class="set"><span> Grafik</span><div class="seg" id="segGfx"><button data-g="niedrig">Niedrig</button><button data-g="mittel">Mittel</button><button data-g="hoch">Hoch</button></div></div>
+  <div class="set"><span> Ton</span><div class="seg" id="segSnd"><button data-v="1">An</button><button data-v="0">Aus</button></div></div>
+  <div class="set"><span> Musik</span><div class="seg" id="segMus"><button data-v="1">An</button><button data-v="0">Aus</button></div></div>
+  <div class="set"><span> Kamera-Wischen umdrehen</span><div class="seg" id="segInv"><button data-v="0">Nein</button><button data-v="1">Ja</button></div></div>
   <p id="gfxNote" style="font-size:14px"></p>
-  <button class="btn alt sm" id="bReset" style="width:100%;margin-top:10px">🗑️ Spielstand löschen</button>
+  <button class="btn alt sm" id="bReset" style="width:100%;margin-top:10px"> Spielstand löschen</button>
 </div></div>
 
 <div class="screen" id="sPause"><div class="card" style="width:min(400px,100%)">
   <h2 style="text-align:center">Pause</h2>
   <p style="text-align:center" id="pauseInfo"></p>
   <div class="col" style="margin-top:12px">
-    <button class="btn" id="pResume">▶ Weiter</button>
-    <button class="btn alt" id="pRestart">🔁 Neu starten</button>
-    <button class="btn alt" id="pHelp">❓ Anleitung</button>
-    <div class="grid2"><button class="btn alt" id="pSnd">🔊 Ton</button><button class="btn alt" id="pMap">🗺️ Karte</button></div>
+    <button class="btn" id="pResume"> Weiter</button>
+    <button class="btn alt" id="pRestart"> Neu starten</button>
+    <button class="btn alt" id="pHelp"> Anleitung</button>
+    <div class="grid2"><button class="btn alt" id="pSnd"> Ton</button><button class="btn alt" id="pMap"> Karte</button></div>
   </div>
 </div></div>
 
 <div class="screen" id="sEnd"><div class="card" style="width:min(440px,100%)" id="endCard"></div></div>
 
 <div class="screen" id="sTip"><div class="card" style="width:min(420px,100%);text-align:center">
-  <div class="tipbig" id="tipIcon">🖌️</div>
+  <div class="tipbig" id="tipIcon"></div>
   <h2 id="tipTitle"></h2>
   <p id="tipText"></p>
   <button class="btn" id="tipOk" style="margin-top:12px">Alles klar!</button>
 </div></div>
 
 <div class="screen" id="sLost"><div class="card" style="width:min(420px,100%);text-align:center">
-  <div class="tipbig">🎨</div>
+  <div class="tipbig"></div>
   <h2>Kurze Grafik-Pause</h2>
   <p>Das Gerät hat die 3D-Grafik kurz angehalten. Das Bild wird gleich neu aufgebaut – dein Spielstand ist sicher.</p>
-  <button class="btn alt" id="bReload" style="margin-top:12px">🔁 Neu laden</button>
+  <button class="btn alt" id="bReload" style="margin-top:12px"> Neu laden</button>
 </div></div>
 
 <div class="screen" id="noGL"><div class="card" style="width:min(440px,100%);text-align:center">
-  <div class="tipbig">🖌️</div>
+  <div class="tipbig"></div>
   <h2>Farbflut braucht 3D-Grafik</h2>
   <p>Dein Browser kann leider gerade keine 3D-Grafik (WebGL) anzeigen. Probier es in einem aktuellen Safari, Chrome oder Firefox – oder starte das Gerät neu.</p>
 </div></div>
@@ -321,23 +322,23 @@ function rng(seed) {
 
 // Die 5 Welten. tile = [Fliese hell, Fliese dunkel, Fuge], blk = Mauer-Farben.
 const WORLDS = [
-  { name: 'Blumenwiese', icon: '🌼', sky: '#9fdcff', fog: '#c8ecff', fogNear: 26, fogFar: 62, ground: '#7fcc5c',
+  { name: 'Blumenwiese', icon: '', sky: '#9fdcff', fog: '#c8ecff', fogNear: 26, fogFar: 62, ground: '#7fcc5c',
     blk: ['#58a852', '#6fc164'], tile: ['#ece6d8', '#e0d9c8', '#c9c0aa'], deco: 'baum', crown: '#3f9a45', stem: '#8a5a35',
     hemi: 1.7, sun: 2.3, dark: false, minor: false, root: 60, tempo: 100,
     text: 'Eine sonnige Wiese. Hier lernst du die Grummel kennen – sie wischen deine Farbe weg.' },
-  { name: 'Sandbucht', icon: '🏝️', sky: '#ffd9a8', fog: '#ffe7c9', fogNear: 26, fogFar: 62, ground: '#efd18e',
+  { name: 'Sandbucht', icon: '', sky: '#ffd9a8', fog: '#ffe7c9', fogNear: 26, fogFar: 62, ground: '#efd18e',
     blk: ['#d49a5e', '#e8b47a'], tile: ['#f5eddb', '#ece1c8', '#d6c6a2'], deco: 'palme', crown: '#3dae6a', stem: '#a8743f',
     hemi: 1.7, sun: 2.4, dark: false, minor: false, root: 62, tempo: 108,
     text: 'Warmer Sand und Pendel-Grummel, die stur hin und her laufen. Merk dir ihren Weg!' },
-  { name: 'Frostgipfel', icon: '❄️', sky: '#cfe6ff', fog: '#e4f1ff', fogNear: 24, fogFar: 58, ground: '#eef5ff',
+  { name: 'Frostgipfel', icon: '', sky: '#cfe6ff', fog: '#e4f1ff', fogNear: 24, fogFar: 58, ground: '#eef5ff',
     blk: ['#86c2ee', '#aad6f6'], tile: ['#eaeff5', '#dfe6ee', '#c3cfdc'], deco: 'tanne', crown: '#2f7d5a', stem: '#6b4a32',
     hemi: 1.6, sun: 2.2, dark: false, minor: true, root: 57, tempo: 96,
     text: 'Rutschiges Eis! Und der Jäger-Grummel läuft dir hinterher. Nach einer Weile braucht er eine Pause.' },
-  { name: 'Pilzwald', icon: '🍄', sky: '#3a2d5c', fog: '#3a2d5c', fogNear: 20, fogFar: 46, ground: '#4a6a3e',
+  { name: 'Pilzwald', icon: '', sky: '#3a2d5c', fog: '#3a2d5c', fogNear: 20, fogFar: 46, ground: '#4a6a3e',
     blk: ['#7a5c8e', '#9476aa'], tile: ['#d9d3e1', '#cdc6d9', '#aaa0bc'], deco: 'pilz', crown: '#e0457b', stem: '#f1e6d0',
     hemi: 1.1, sun: 1.2, dark: true, minor: true, root: 55, tempo: 92,
     text: 'Ein dunkler Zauberwald – deine Farbe leuchtet hier! Vorsicht vor dem Riesen-Grummel mit seiner breiten Spur.' },
-  { name: 'Wolkenschloss', icon: '🏰', sky: '#ffcfe9', fog: '#ffe4f3', fogNear: 26, fogFar: 64, ground: '#ffffff',
+  { name: 'Wolkenschloss', icon: '', sky: '#ffcfe9', fog: '#ffe4f3', fogNear: 26, fogFar: 64, ground: '#ffffff',
     blk: ['#bba6ff', '#d3c6ff'], tile: ['#f7f3ff', '#ede7fb', '#d5cbee'], deco: 'wolke', crown: '#ffffff', stem: '#e9e3ff',
     hemi: 1.7, sun: 2.3, dark: false, minor: false, root: 64, tempo: 112,
     text: 'Hoch über den Wolken treffen sich alle Grummel. Das große Finale!' },
@@ -457,12 +458,12 @@ function genLevel(i) {
 
 // ---------- Werkstatt ----------
 const UPG = [
-  { id: 'pinsel', name: 'Breiter Pinsel', icon: '🖌️', text: 'Du malst eine breitere Spur.', cost: [40, 90, 160, 260] },
-  { id: 'tempo', name: 'Flinke Füße', icon: '👟', text: 'Du läufst schneller.', cost: [40, 90, 160, 260] },
-  { id: 'klecks', name: 'Klecks-Ladung', icon: '💥', text: 'Der Klecks lädt schneller und wird größer.', cost: [50, 110, 190, 300] },
-  { id: 'sprint', name: 'Sprint-Feder', icon: '💨', text: 'Sprint lädt schneller und geht weiter.', cost: [40, 100, 200] },
-  { id: 'herz', name: 'Extra-Herz', icon: '❤️', text: 'Ein Herz mehr in jedem Level.', cost: [150, 350] },
-  { id: 'magnet', name: 'Tropfen-Magnet', icon: '🧲', text: 'Tropfen fliegen von weiter weg zu dir.', cost: [60, 140] },
+  { id: 'pinsel', name: 'Breiter Pinsel', icon: '', text: 'Du malst eine breitere Spur.', cost: [40, 90, 160, 260] },
+  { id: 'tempo', name: 'Flinke Füße', icon: '', text: 'Du läufst schneller.', cost: [40, 90, 160, 260] },
+  { id: 'klecks', name: 'Klecks-Ladung', icon: '', text: 'Der Klecks lädt schneller und wird größer.', cost: [50, 110, 190, 300] },
+  { id: 'sprint', name: 'Sprint-Feder', icon: '', text: 'Sprint lädt schneller und geht weiter.', cost: [40, 100, 200] },
+  { id: 'herz', name: 'Extra-Herz', icon: '', text: 'Ein Herz mehr in jedem Level.', cost: [150, 350] },
+  { id: 'magnet', name: 'Tropfen-Magnet', icon: '', text: 'Tropfen fliegen von weiter weg zu dir.', cost: [60, 140] },
 ];
 const BODIES = [
   { id: 'weiss', name: 'Wolkenweiß', c: '#f4f1ea', cost: 0 }, { id: 'sonne', name: 'Sonnengelb', c: '#ffd84d', cost: 60 },
@@ -471,10 +472,10 @@ const BODIES = [
   { id: 'nacht', name: 'Nachtblau', c: '#4a5aa8', cost: 150 },
 ];
 const HATS = [
-  { id: 'keine', name: 'Ohne Hut', icon: '🙂', cost: 0 }, { id: 'muetze', name: 'Bommelmütze', icon: '🧶', cost: 70 },
-  { id: 'blume', name: 'Blume', icon: '🌸', cost: 90 }, { id: 'ohren', name: 'Hasenohren', icon: '🐰', cost: 110 },
-  { id: 'zylinder', name: 'Zylinder', icon: '🎩', cost: 120 }, { id: 'krone', name: 'Krone', icon: '👑', cost: 160 },
-  { id: 'propeller', name: 'Propellermütze', icon: '🚁', cost: 200 },
+  { id: 'keine', name: 'Ohne Hut', icon: '', cost: 0 }, { id: 'muetze', name: 'Bommelmütze', icon: '', cost: 70 },
+  { id: 'blume', name: 'Blume', icon: '', cost: 90 }, { id: 'ohren', name: 'Hasenohren', icon: '', cost: 110 },
+  { id: 'zylinder', name: 'Zylinder', icon: '', cost: 120 }, { id: 'krone', name: 'Krone', icon: '', cost: 160 },
+  { id: 'propeller', name: 'Propellermütze', icon: '', cost: 200 },
 ];
 const PAINTS = [
   { id: 'himbeere', name: 'Himbeere', c: '#ff3d7f', cost: 0 }, { id: 'limette', name: 'Limette', c: '#5ccf36', cost: 50 },
@@ -485,23 +486,23 @@ const PAINTS = [
 
 // ---------- Abzeichen ----------
 const BADGES = [
-  { id: 'start', icon: '🖌️', name: 'Erster Pinselstrich', text: 'Schaffe das erste Level.' },
-  { id: 'w1', icon: '🌼', name: 'Wiesenkünstler', text: 'Schaffe alle Level der Blumenwiese.' },
-  { id: 'w2', icon: '🏝️', name: 'Strandmaler', text: 'Schaffe alle Level der Sandbucht.' },
-  { id: 'w3', icon: '❄️', name: 'Eiskünstler', text: 'Schaffe alle Level am Frostgipfel.' },
-  { id: 'w4', icon: '🍄', name: 'Leuchtpinsel', text: 'Schaffe alle Level im Pilzwald.' },
-  { id: 'w5', icon: '🏰', name: 'Wolkenmeister', text: 'Schaffe alle Level im Wolkenschloss.' },
-  { id: 's30', icon: '⭐', name: 'Sternensammler', text: 'Sammle 30 Sterne.' },
-  { id: 's80', icon: '✨', name: 'Sternenregen', text: 'Sammle 80 Sterne.' },
-  { id: 's120', icon: '🌟', name: 'Sternenmeister', text: 'Sammle alle 120 Sterne.' },
-  { id: 'perfekt', icon: '💎', name: 'Unberührt', text: 'Schaffe ein Level mit 3 Sternen, ohne getroffen zu werden.' },
-  { id: 'stun50', icon: '🌀', name: 'Grummel-Bändiger', text: 'Färbe 50 Grummel mit Klecks oder Schild ein.' },
-  { id: 'drop500', icon: '💧', name: 'Tropfenjäger', text: 'Sammle insgesamt 500 Tropfen.' },
-  { id: 'blitz', icon: '⚡', name: 'Blitzmaler', text: 'Schaffe ein Level in weniger als 30 Sekunden.' },
-  { id: 'knapp', icon: '😅', name: 'Auf den letzten Drücker', text: 'Schaffe ein Level mit weniger als 3 Sekunden Restzeit.' },
-  { id: 'voll', icon: '🔧', name: 'Tüftler', text: 'Bau ein Upgrade ganz aus.' },
-  { id: 'mode', icon: '🎩', name: 'Modeprofi', text: 'Besitze 6 Sachen aus Figur, Hut und Farbe (ohne die ersten).' },
-  { id: 'regen', icon: '🌈', name: 'Regenbogen', text: 'Kaufe die Regenbogen-Farbe.' },
+  { id: 'start', icon: '', name: 'Erster Pinselstrich', text: 'Schaffe das erste Level.' },
+  { id: 'w1', icon: '', name: 'Wiesenkünstler', text: 'Schaffe alle Level der Blumenwiese.' },
+  { id: 'w2', icon: '', name: 'Strandmaler', text: 'Schaffe alle Level der Sandbucht.' },
+  { id: 'w3', icon: '', name: 'Eiskünstler', text: 'Schaffe alle Level am Frostgipfel.' },
+  { id: 'w4', icon: '', name: 'Leuchtpinsel', text: 'Schaffe alle Level im Pilzwald.' },
+  { id: 'w5', icon: '', name: 'Wolkenmeister', text: 'Schaffe alle Level im Wolkenschloss.' },
+  { id: 's30', icon: '', name: 'Sternensammler', text: 'Sammle 30 Sterne.' },
+  { id: 's80', icon: '', name: 'Sternenregen', text: 'Sammle 80 Sterne.' },
+  { id: 's120', icon: '', name: 'Sternenmeister', text: 'Sammle alle 120 Sterne.' },
+  { id: 'perfekt', icon: '', name: 'Unberührt', text: 'Schaffe ein Level mit 3 Sternen, ohne getroffen zu werden.' },
+  { id: 'stun50', icon: '', name: 'Grummel-Bändiger', text: 'Färbe 50 Grummel mit Klecks oder Schild ein.' },
+  { id: 'drop500', icon: '', name: 'Tropfenjäger', text: 'Sammle insgesamt 500 Tropfen.' },
+  { id: 'blitz', icon: '', name: 'Blitzmaler', text: 'Schaffe ein Level in weniger als 30 Sekunden.' },
+  { id: 'knapp', icon: '', name: 'Auf den letzten Drücker', text: 'Schaffe ein Level mit weniger als 3 Sekunden Restzeit.' },
+  { id: 'voll', icon: '', name: 'Tüftler', text: 'Bau ein Upgrade ganz aus.' },
+  { id: 'mode', icon: '', name: 'Modeprofi', text: 'Besitze 6 Sachen aus Figur, Hut und Farbe (ohne die ersten).' },
+  { id: 'regen', icon: '', name: 'Regenbogen', text: 'Kaufe die Regenbogen-Farbe.' },
 ];
 
 // ---------- Spielstand (ein Schlüssel "save" im localStorage) ----------
@@ -1098,7 +1099,7 @@ function makeGrummel(type) {
   for (let k = 0; k < 3; k++) { const s = new THREE.Mesh(stG, stM); const a = k / 3 * 6.28; s.position.set(Math.sin(a) * 0.3, 0, Math.cos(a) * 0.3); stars.add(s); }
   stars.position.y = 0.95 * sz; stars.visible = false;
   g.add(stars);
-  const zz = new THREE.Sprite(new THREE.SpriteMaterial({ map: emojiTex('💤'), transparent: true, depthWrite: false }));
+  const zz = new THREE.Sprite(new THREE.SpriteMaterial({ map: emojiTex(''), transparent: true, depthWrite: false }));
   zz.scale.set(0.55, 0.55, 1); zz.position.set(0.3 * sz, 1.0 * sz, 0); zz.visible = false;
   g.add(zz);
   g.userData = { inner, m, base: new THREE.Color(T.col), ring, stars, zz, sz };
@@ -1107,9 +1108,9 @@ function makeGrummel(type) {
 
 // ---------- Power-up (Farbeimer mit Bild darüber und Lichtsäule) ----------
 const PUP = {
-  bombe: { icon: '🎨', name: 'Farbbombe', col: '#ff3d7f' },
-  turbo: { icon: '⚡', name: 'Turbo', col: '#ffc400' },
-  schild: { icon: '🛡️', name: 'Schild', col: '#38d6ff' },
+  bombe: { icon: '', name: 'Farbbombe', col: '#ff3d7f' },
+  turbo: { icon: '', name: 'Turbo', col: '#ffc400' },
+  schild: { icon: '', name: 'Schild', col: '#38d6ff' },
 };
 function makePup(type) {
   const P = PUP[type], g = new THREE.Group();
@@ -1568,20 +1569,20 @@ function startLevel(i, opt) {
 }
 function levelTips(L) {
   const q = [];
-  if (!S.seen.start) { S.seen.start = 1; q.push(['🖌️', 'Mal die Welt bunt!', (G.touch ? 'Zieh links auf dem Bildschirm, um zu laufen. ' : 'Lauf mit WASD oder den Pfeiltasten. ') +
-    'Dein Pinsel malt den Boden an. Male so viel an, bis die Leiste die 🏁-Fahne erreicht – bevor die Zeit um ist!']); }
+  if (!S.seen.start) { S.seen.start = 1; q.push(['', 'Mal die Welt bunt!', (G.touch ? 'Zieh links auf dem Bildschirm, um zu laufen. ' : 'Lauf mit WASD oder den Pfeiltasten. ') +
+    'Dein Pinsel malt den Boden an. Male so viel an, bis die Leiste die -Fahne erreicht – bevor die Zeit um ist!']); }
   const nt = EN_NEW[L.w];
   if (L.d.k === 0 && nt && !S.seen['en_' + nt]) {
     S.seen['en_' + nt] = 1;
     const txt = {
-      wander: 'Das ist ein Grummel. Er wischt deine Farbe weg – erst wird sie blass, dann ist sie ganz weg. Übermal blasse Stellen einfach wieder! Berührst du ihn, verlierst du ein Herz. Tipp: 💥 Klecks färbt ihn ein – dann ist er kurz harmlos.',
+      wander: 'Das ist ein Grummel. Er wischt deine Farbe weg – erst wird sie blass, dann ist sie ganz weg. Übermal blasse Stellen einfach wieder! Berührst du ihn, verlierst du ein Herz. Tipp:  Klecks färbt ihn ein – dann ist er kurz harmlos.',
       pendel: 'Neu: der Pendel-Grummel. Er läuft immer geradeaus hin und her. Merk dir seinen Weg und lauf hinter ihm vorbei!',
       jaeger: 'Neu: Eis und der Jäger-Grummel! Auf Eis rutschst du. Der Jäger läuft dir hinterher, wischt aber keine Farbe weg. Nach ein paar Sekunden ist er außer Puste.',
       riese: 'Neu: der Riesen-Grummel. Er ist langsam, wischt aber eine breite Spur weg. Ein Klecks macht ihn kurz harmlos.',
     }[nt];
-    q.push([L.w === 2 ? '❄️' : '☁️', EN[nt].name, txt]);
+    q.push([L.w === 2 ? '' : '', EN[nt].name, txt]);
   }
-  if (L.i === 1 && !S.seen.pup) { S.seen.pup = 1; q.push(['🎨', 'Farbeimer', 'Ab und zu taucht ein Farbeimer mit Lichtsäule auf: 🎨 Farbbombe, ⚡ Turbo oder 🛡️ Schild. Lauf hin und schnapp ihn dir!']); }
+  if (L.i === 1 && !S.seen.pup) { S.seen.pup = 1; q.push(['', 'Farbeimer', 'Ab und zu taucht ein Farbeimer mit Lichtsäule auf:  Farbbombe,  Turbo oder  Schild. Lauf hin und schnapp ihn dir!']); }
   G.tips = q;
   if (q.length) showTip(...q.shift());
 }
@@ -1596,10 +1597,10 @@ function endLevel(win, why) {
   if (win) {
     sfx('win');
     for (let k = 0; k < 4; k++) burst(L.px + (Math.random() - 0.5) * 3, L.pz + (Math.random() - 0.5) * 3, 'rainbow', 30, 5, 6);
-    banner('Geschafft! 🎉', 1400);
+    banner('Geschafft! ', 1400);
   } else {
     sfx('lose');
-    banner(why === 'zeit' ? 'Zeit um! ⏰' : 'Keine Herzen mehr!', 1400);
+    banner(why === 'zeit' ? 'Zeit um! ' : 'Keine Herzen mehr!', 1400);
   }
 }
 // Ergebnis berechnen und speichern
@@ -1627,7 +1628,7 @@ function finishResult() {
   saveGame();
   return r;
 }
-function award(id, r) { if (!S.badges[id]) { S.badges[id] = Date.now(); if (r) r.badges.push(id); else toast('🏅 Neues Abzeichen: ' + BADGES.find(b => b.id === id).name, 2600); } }
+function award(id, r) { if (!S.badges[id]) { S.badges[id] = Date.now(); if (r) r.badges.push(id); else toast(' Neues Abzeichen: ' + BADGES.find(b => b.id === id).name, 2600); } }
 function checkBadges(r) {
   if (S.lv[0]) award('start', r);
   for (let w = 0; w < 5; w++) { let all = true; for (let k = 0; k < 8; k++) if (!S.lv[w * 8 + k]) all = false; if (all) award('w' + (w + 1), r); }
@@ -1913,14 +1914,14 @@ function showTip(icon, title, text) {
 function updateStart() {
   const n = nextLevel(), any = S.lv.some(x => x);
   const allDone = S.lv.filter(x => x).length >= LEVELS;
-  $('bPlay').innerHTML = allDone ? '▶ Spielen<small>Alle Level geschafft – hol dir alle Sterne!</small>'
-    : any ? '▶ Weiterspielen<small>Welt ' + ((n / 8 | 0) + 1) + ' · Level ' + (n % 8 + 1) + '</small>' : '▶ Spielen';
-  $('startStats').textContent = '⭐ ' + totalStars() + '/120 · 💧 ' + S.drops;
+  $('bPlay').innerHTML = allDone ? ' Spielen<small>Alle Level geschafft – hol dir alle Sterne!</small>'
+    : any ? ' Weiterspielen<small>Welt ' + ((n / 8 | 0) + 1) + ' · Level ' + (n % 8 + 1) + '</small>' : ' Spielen';
+  $('startStats').textContent = ' ' + totalStars() + '/120 ·  ' + S.drops;
   sndIcons();
 }
 function sndIcons() {
-  $('bSnd1').textContent = S.set.sound ? '🔊' : '🔇';
-  $('pSnd').textContent = S.set.sound ? '🔊 Ton an' : '🔇 Ton aus';
+  $('bSnd1').textContent = S.set.sound ? '' : '';
+  $('pSnd').textContent = S.set.sound ? ' Ton an' : ' Ton aus';
 }
 function toggleSound() { S.set.sound = S.set.sound ? 0 : 1; audioInit(); applyVolume(); sndIcons(); saveGame(); sfx('click'); }
 
@@ -1928,31 +1929,31 @@ function toggleSound() { S.set.sound = S.set.sound ? 0 : 1; audioInit(); applyVo
 function renderWorlds() {
   if (G.selWorld === undefined) G.selWorld = Math.min(4, (nextLevel() / 8) | 0);
   const w = G.selWorld;
-  $('wStars').textContent = '⭐ ' + totalStars() + '/120';
+  $('wStars').textContent = ' ' + totalStars() + '/120';
   $('wTabs').innerHTML = WORLDS.map((W, k) => {
     const open = unlocked(k * 8);
-    return '<button class="wtab' + (k === w ? ' on' : '') + (open ? '' : ' locked') + '" data-w="' + k + '"><span class="wi">' + (open ? W.icon : '🔒') +
-      '</span><span>' + W.name + '</span><small>⭐ ' + worldStars(k) + '/24</small></button>';
+    return '<button class="wtab' + (k === w ? ' on' : '') + (open ? '' : ' locked') + '" data-w="' + k + '"><span class="wi">' + (open ? W.icon : '') +
+      '</span><span>' + W.name + '</span><small> ' + worldStars(k) + '/24</small></button>';
   }).join('');
   const nx = nextLevel();
   let h = '';
   for (let k = 0; k < 8; k++) {
     const i = w * 8 + k, o = S.lv[i], open = unlocked(i), s = starsOf(i);
     const cls = !open ? 'locked' : (!o && i === nx ? 'next' : '');
-    h += '<button class="lvl ' + cls + '" data-l="' + i + '"><b>' + (open ? k + 1 : '🔒') + '</b><span class="st">' +
-      [0, 1, 2].map(j => j < s ? '<i>★</i>' : '★').join('') + '</span><small>' + (o ? '⏱ ' + fmtTime(o.t) : (open ? 'neu' : '')) + '</small></button>';
+    h += '<button class="lvl ' + cls + '" data-l="' + i + '"><b>' + (open ? k + 1 : '') + '</b><span class="st">' +
+      [0, 1, 2].map(j => j < s ? '<i>★</i>' : '★').join('') + '</span><small>' + (o ? ' ' + fmtTime(o.t) : (open ? 'neu' : '')) + '</small></button>';
   }
   $('wLvls').innerHTML = h;
   const W = WORLDS[w];
   $('wDesc').innerHTML = unlocked(w * 8) ? '<b>' + W.icon + ' ' + W.name + '</b><br>' + W.text
-    : '🔒 Schaffe zuerst alle Level von <b>' + WORLDS[w - 1].name + '</b>, dann öffnet sich diese Welt.';
+    : ' Schaffe zuerst alle Level von <b>' + WORLDS[w - 1].name + '</b>, dann öffnet sich diese Welt.';
 }
 
 // ---------- Werkstatt ----------
 function renderShop() {
   const tab = G.shopTab || 'up';
-  $('shopDrops').textContent = '💧 ' + S.drops;
-  $('shopTabs').innerHTML = [['up', '⬆️ Upgrades'], ['body', '🎨 Figur'], ['hat', '🎩 Hüte'], ['paint', '🖌️ Farbe']]
+  $('shopDrops').textContent = ' ' + S.drops;
+  $('shopTabs').innerHTML = [['up', ' Upgrades'], ['body', ' Figur'], ['hat', ' Hüte'], ['paint', ' Farbe']]
     .map(([k, n]) => '<button class="tab' + (k === tab ? ' on' : '') + '" data-t="' + k + '">' + n + '</button>').join('');
   let h = '';
   if (tab === 'up') {
@@ -1960,7 +1961,7 @@ function renderShop() {
       const lv = S.up[u.id], max = u.cost.length, c = u.cost[lv];
       h += '<div class="item"><div class="ic">' + u.icon + '</div><div class="it"><b>' + u.name + '</b><small>' + u.text + '</small><div class="pips">' +
         '●'.repeat(lv) + '○'.repeat(max - lv) + '</div></div>' +
-        (lv >= max ? '<button class="btn sm alt" disabled>Voll ✓</button>' : '<button class="btn sm' + (S.drops < c ? ' alt' : '') + '" data-buy="up:' + u.id + '"' + (S.drops < c ? ' disabled' : '') + '>💧 ' + c + '</button>') + '</div>';
+        (lv >= max ? '<button class="btn sm alt" disabled>Voll ✓</button>' : '<button class="btn sm' + (S.drops < c ? ' alt' : '') + '" data-buy="up:' + u.id + '"' + (S.drops < c ? ' disabled' : '') + '> ' + c + '</button>') + '</div>';
     }
   } else {
     const list = tab === 'body' ? BODIES : tab === 'hat' ? HATS : PAINTS;
@@ -1970,11 +1971,11 @@ function renderShop() {
       let b;
       if (sel) b = '<button class="btn sm vio" disabled style="opacity:1;filter:none">Gewählt ✓</button>';
       else if (own) b = '<button class="btn sm alt" data-sel="' + tab + ':' + it.id + '">Wählen</button>';
-      else b = '<button class="btn sm' + (S.drops < it.cost ? ' alt' : '') + '" data-buy="' + tab + ':' + it.id + '"' + (S.drops < it.cost ? ' disabled' : '') + '>💧 ' + it.cost + '</button>';
+      else b = '<button class="btn sm' + (S.drops < it.cost ? ' alt' : '') + '" data-buy="' + tab + ':' + it.id + '"' + (S.drops < it.cost ? ' disabled' : '') + '> ' + it.cost + '</button>';
       h += '<div class="item"><div class="ic">' + ic + '</div><div class="it"><b>' + it.name + '</b></div>' + b + '</div>';
     }
   }
-  if (S.drops < 40 && totalStars() === 0) h += '<p style="font-size:14px">💧 Tropfen bekommst du in den Leveln: einsammeln, Level schaffen und neue Sterne holen.</p>';
+  if (S.drops < 40 && totalStars() === 0) h += '<p style="font-size:14px"> Tropfen bekommst du in den Leveln: einsammeln, Level schaffen und neue Sterne holen.</p>';
   $('shopList').innerHTML = h;
 }
 function buy(kind, id) {
@@ -2022,17 +2023,17 @@ const FIG = '<circle r="12" fill="#f4f1ea" stroke="#2b2340" stroke-width="2"/><c
 const GRU = '<circle cx="0" cy="0" r="13" fill="#6f7393"/><circle cx="-11" cy="4" r="9" fill="#6f7393"/><circle cx="11" cy="4" r="9" fill="#6f7393"/><circle cx="-4" cy="-2" r="3" fill="#fff"/><circle cx="4" cy="-2" r="3" fill="#fff"/><rect x="-8" y="-8" width="6" height="2" fill="#2b2340" transform="rotate(20 -5 -7)"/><rect x="2" y="-8" width="6" height="2" fill="#2b2340" transform="rotate(-20 5 -7)"/>';
 const HELP = [
   { t: 'Mal die Welt bunt!', svg: TILES + '<path d="M20 110 L80 110 L80 40 L160 40 L160 100 L220 100" fill="none" stroke="#ff3d7f" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="330" stroke-dashoffset="330"><animate attributeName="stroke-dashoffset" values="330;0;0" keyTimes="0;.8;1" dur="4s" repeatCount="indefinite"/></path><g>' + FIG + '<animateMotion dur="4s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.8;1" calcMode="linear" path="M20 110 L80 110 L80 40 L160 40 L160 100 L220 100"/></g>',
-    p: 'Du bist ein kleiner Farbgeist mit Pinsel. Überall, wo du hinläufst, malst du den Boden an. Male so viel an, bis die Leiste oben die 🏁-Fahne erreicht.' },
+    p: 'Du bist ein kleiner Farbgeist mit Pinsel. Überall, wo du hinläufst, malst du den Boden an. Male so viel an, bis die Leiste oben die -Fahne erreicht.' },
   { t: 'Steuerung', svg: '<rect width="240" height="140" fill="#bfe6ff"/><circle cx="62" cy="80" r="38" fill="rgba(255,255,255,.4)" stroke="#fff" stroke-width="3"/><circle cx="62" cy="80" r="16" fill="#fff"><animateMotion dur="3s" repeatCount="indefinite" path="M0 0 L0 -20 L20 0 L0 20 L-20 0 Z"/></circle><text x="62" y="134" text-anchor="middle" font-size="12" font-weight="800" fill="#2b2340">links: laufen</text><path d="M150 70 L210 70" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="6 8"/><circle cx="150" cy="70" r="10" fill="#ff3d7f"><animate attributeName="cx" values="150;210;150" dur="2.4s" repeatCount="indefinite"/></circle><text x="180" y="134" text-anchor="middle" font-size="12" font-weight="800" fill="#2b2340">rechts wischen: umschauen</text>',
-    p: '<b>Touch:</b> Links ziehen = laufen, rechts wischen = umschauen. Die runden Knöpfe: 💥 Klecks und 💨 Sprint.<div class="keys"><kbd>W A S D</kbd><kbd>Pfeile</kbd> laufen · <kbd>Maus</kbd> ziehen oder klicken = umschauen · <kbd>Q</kbd><kbd>E</kbd> drehen · <kbd>Leertaste</kbd> Klecks · <kbd>Shift</kbd> Sprint · <kbd>Esc</kbd> Pause</div>' },
+    p: '<b>Touch:</b> Links ziehen = laufen, rechts wischen = umschauen. Die runden Knöpfe:  Klecks und  Sprint.<div class="keys"><kbd>W A S D</kbd><kbd>Pfeile</kbd> laufen · <kbd>Maus</kbd> ziehen oder klicken = umschauen · <kbd>Q</kbd><kbd>E</kbd> drehen · <kbd>Leertaste</kbd> Klecks · <kbd>Shift</kbd> Sprint · <kbd>Esc</kbd> Pause</div>' },
   { t: 'Die Grummel', svg: TILES + '<rect x="0" y="50" width="240" height="40" fill="#ff3d7f"/><rect x="0" y="50" width="0" height="40" fill="url(#tl)"><animate attributeName="width" values="0;240;240" keyTimes="0;.85;1" dur="4s" repeatCount="indefinite"/></rect><g>' + GRU + '<animateMotion dur="4s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.85;1" calcMode="linear" path="M0 70 L240 70"/></g>',
-    p: 'Grummel sind graue Wolken-Wesen. Sie wischen deine Farbe weg: Erst wird sie blass, beim zweiten Mal ist sie ganz weg. Übermal blasse Stellen einfach wieder! Berührst du einen, verlierst du ein ❤️. Hast du keine Herzen mehr, musst du das Level neu versuchen.' },
-  { t: 'Klecks & Sprint', svg: TILES + '<circle cx="120" cy="70" r="5" fill="#ff3d7f" opacity=".9"><animate attributeName="r" values="5;58;58" keyTimes="0;.3;1" dur="2.5s" repeatCount="indefinite"/></circle><g transform="translate(120 70)">' + FIG + '</g><g transform="translate(185 40)"><g>' + GRU.replace(/#6f7393/g, '#6f7393') + '</g><text x="0" y="-20" text-anchor="middle" font-size="16">💫</text></g>',
-    p: '💥 <b>Klecks</b> malt einen großen Fleck auf einmal und färbt Grummel in der Nähe ein – dann sind sie ein paar Sekunden harmlos. 💨 <b>Sprint</b> macht dich kurz superschnell, damit kannst du sogar durch Grummel flitzen.' },
-  { t: 'Ziel & Sterne', svg: '<rect width="240" height="140" fill="#bfe6ff"/><rect x="20" y="40" width="200" height="26" rx="13" fill="#4a3d6e"/><rect x="20" y="40" width="0" height="26" rx="13" fill="#ff3d7f"><animate attributeName="width" values="0;160;160" keyTimes="0;.6;1" dur="3.5s" repeatCount="indefinite"/></rect><rect x="148" y="32" width="5" height="42" rx="2" fill="#fff"/><text x="160" y="30" font-size="14">🏁</text><text x="120" y="112" text-anchor="middle" font-size="34" fill="#ffb400">★★★</text>',
-    p: 'Erreichst du die 🏁-Fahne, ist das Level geschafft. Je mehr Zeit noch übrig ist, desto mehr Sterne bekommst du (bis zu ★★★). Auch Farbeimer helfen dir: 🎨 Farbbombe, ⚡ Turbo und 🛡️ Schild.' },
-  { t: 'Werkstatt', svg: '<rect width="240" height="140" fill="#ffe3f4"/><text x="120" y="66" text-anchor="middle" font-size="40">💧 → 🖌️👟🎩</text><text x="120" y="112" text-anchor="middle" font-size="15" font-weight="800" fill="#2b2340">Tropfen sammeln, Sachen kaufen</text>',
-    p: 'Sammle 💧 Tropfen in den Leveln. In der Werkstatt kaufst du damit Upgrades (breiterer Pinsel, flinkere Füße …), neue Farben, Hüte und Figuren. Es gibt 5 Welten mit je 8 Leveln und viele Abzeichen!' },
+    p: 'Grummel sind graue Wolken-Wesen. Sie wischen deine Farbe weg: Erst wird sie blass, beim zweiten Mal ist sie ganz weg. Übermal blasse Stellen einfach wieder! Berührst du einen, verlierst du ein . Hast du keine Herzen mehr, musst du das Level neu versuchen.' },
+  { t: 'Klecks & Sprint', svg: TILES + '<circle cx="120" cy="70" r="5" fill="#ff3d7f" opacity=".9"><animate attributeName="r" values="5;58;58" keyTimes="0;.3;1" dur="2.5s" repeatCount="indefinite"/></circle><g transform="translate(120 70)">' + FIG + '</g><g transform="translate(185 40)"><g>' + GRU.replace(/#6f7393/g, '#6f7393') + '</g><text x="0" y="-20" text-anchor="middle" font-size="16"></text></g>',
+    p: ' <b>Klecks</b> malt einen großen Fleck auf einmal und färbt Grummel in der Nähe ein – dann sind sie ein paar Sekunden harmlos.  <b>Sprint</b> macht dich kurz superschnell, damit kannst du sogar durch Grummel flitzen.' },
+  { t: 'Ziel & Sterne', svg: '<rect width="240" height="140" fill="#bfe6ff"/><rect x="20" y="40" width="200" height="26" rx="13" fill="#4a3d6e"/><rect x="20" y="40" width="0" height="26" rx="13" fill="#ff3d7f"><animate attributeName="width" values="0;160;160" keyTimes="0;.6;1" dur="3.5s" repeatCount="indefinite"/></rect><rect x="148" y="32" width="5" height="42" rx="2" fill="#fff"/><text x="160" y="30" font-size="14"></text><text x="120" y="112" text-anchor="middle" font-size="34" fill="#ffb400">★★★</text>',
+    p: 'Erreichst du die -Fahne, ist das Level geschafft. Je mehr Zeit noch übrig ist, desto mehr Sterne bekommst du (bis zu ★★★). Auch Farbeimer helfen dir:  Farbbombe,  Turbo und  Schild.' },
+  { t: 'Werkstatt', svg: '<rect width="240" height="140" fill="#ffe3f4"/><text x="120" y="66" text-anchor="middle" font-size="40"> → </text><text x="120" y="112" text-anchor="middle" font-size="15" font-weight="800" fill="#2b2340">Tropfen sammeln, Sachen kaufen</text>',
+    p: 'Sammle  Tropfen in den Leveln. In der Werkstatt kaufst du damit Upgrades (breiterer Pinsel, flinkere Füße …), neue Farben, Hüte und Figuren. Es gibt 5 Welten mit je 8 Leveln und viele Abzeichen!' },
 ];
 function renderHelp() {
   const k = G.helpPage || 0, P = HELP[k];
@@ -2063,30 +2064,30 @@ function showEnd() {
   let h;
   if (r.win) {
     const best = S.lv[L.i].t;
-    h = '<h2 style="text-align:center">Geschafft! 🎉</h2><div class="stars" id="eStars"><span>★</span><span>★</span><span>★</span></div>' +
+    h = '<h2 style="text-align:center">Geschafft! </h2><div class="stars" id="eStars"><span>★</span><span>★</span><span>★</span></div>' +
       '<div class="res"><div>' + pct + ' %<small>angemalt</small></div><div>' + fmtTime(r.rem) + '<small>Restzeit</small></div>' +
-      '<div>💧 +' + r.drops + '<small>Tropfen</small></div><div>' + fmtTime(best) + (r.rec && !r.first ? ' 🆕' : '') + '<small>Bestzeit</small></div></div>';
+      '<div> +' + r.drops + '<small>Tropfen</small></div><div>' + fmtTime(best) + (r.rec && !r.first ? ' ' : '') + '<small>Bestzeit</small></div></div>';
     if (r.stars < 3) {
       const need = Math.ceil(L.limit * (r.stars === 1 ? 0.15 : 0.35) - r.rem);
       h += '<p style="text-align:center">Für ' + '★'.repeat(r.stars + 1) + ' brauchst du ' + need + ' Sekunden mehr Restzeit.</p>';
     }
-    if (r.first && L.d.k === 7 && L.w < 4) h += '<div class="newb">🔓 Neue Welt offen: ' + WORLDS[L.w + 1].icon + ' ' + WORLDS[L.w + 1].name + '!</div>';
-    if (r.first && L.i === LEVELS - 1) h += '<div class="newb">🏆 Du hast alle 40 Level geschafft! Wahnsinn!</div>';
+    if (r.first && L.d.k === 7 && L.w < 4) h += '<div class="newb"> Neue Welt offen: ' + WORLDS[L.w + 1].icon + ' ' + WORLDS[L.w + 1].name + '!</div>';
+    if (r.first && L.i === LEVELS - 1) h += '<div class="newb"> Du hast alle 40 Level geschafft! Wahnsinn!</div>';
   } else {
-    const why = r.why === 'zeit' ? ['⏰', 'Die Zeit ist um!', 'Dir haben noch ' + (Math.round(L.d.target * 100) - pct) + ' % bis zur 🏁-Fahne gefehlt.']
-      : ['💔', 'Keine Herzen mehr!', 'Der ' + (L.lastHit || 'Grummel') + ' hat dich zu oft erwischt.'];
-    const tips = ['Tipp: Ein 💥 Klecks färbt Grummel ein – dann sind sie kurz harmlos.', 'Tipp: Mit 💨 Sprint flitzt du sogar durch Grummel hindurch.',
+    const why = r.why === 'zeit' ? ['', 'Die Zeit ist um!', 'Dir haben noch ' + (Math.round(L.d.target * 100) - pct) + ' % bis zur -Fahne gefehlt.']
+      : ['', 'Keine Herzen mehr!', 'Der ' + (L.lastHit || 'Grummel') + ' hat dich zu oft erwischt.'];
+    const tips = ['Tipp: Ein  Klecks färbt Grummel ein – dann sind sie kurz harmlos.', 'Tipp: Mit  Sprint flitzt du sogar durch Grummel hindurch.',
       'Tipp: Upgrades in der Werkstatt machen dich stärker.', 'Tipp: Die Mini-Karte oben rechts zeigt dir, wo noch graue Stellen sind.',
       'Tipp: Male zuerst große freie Flächen an, die Ecken zum Schluss.'];
     h = '<div class="why">' + why[0] + '</div><h2 style="text-align:center">' + why[1] + '</h2><p style="text-align:center">' + why[2] + '</p>' +
       '<p style="text-align:center"><b>' + tips[(Math.random() * tips.length) | 0] + '</b></p>' +
-      (r.drops ? '<p style="text-align:center">💧 +' + r.drops + ' Tropfen behältst du.</p>' : '');
+      (r.drops ? '<p style="text-align:center"> +' + r.drops + ' Tropfen behältst du.</p>' : '');
   }
-  for (const id of r.badges) { const b = BADGES.find(x => x.id === id); h += '<div class="newb">🏅 Neues Abzeichen: ' + b.icon + ' ' + b.name + '</div>'; }
+  for (const id of r.badges) { const b = BADGES.find(x => x.id === id); h += '<div class="newb"> Neues Abzeichen: ' + b.icon + ' ' + b.name + '</div>'; }
   const hasNext = r.win && L.i < LEVELS - 1;
-  h += '<div class="col" style="margin-top:12px">' + (hasNext ? '<button class="btn" id="eNext">Weiter ▶</button>' : (r.win ? '' : '<button class="btn" id="eRetry2">🔁 Nochmal versuchen</button>')) +
-    '<div class="grid2">' + (r.win ? '<button class="btn alt" id="eRetry">🔁 Nochmal</button>' : '<button class="btn alt" id="eShop">🛠️ Werkstatt</button>') +
-    '<button class="btn alt" id="eMap">🗺️ Karte</button></div></div>';
+  h += '<div class="col" style="margin-top:12px">' + (hasNext ? '<button class="btn" id="eNext">Weiter </button>' : (r.win ? '' : '<button class="btn" id="eRetry2"> Nochmal versuchen</button>')) +
+    '<div class="grid2">' + (r.win ? '<button class="btn alt" id="eRetry"> Nochmal</button>' : '<button class="btn alt" id="eShop"> Werkstatt</button>') +
+    '<button class="btn alt" id="eMap"> Karte</button></div></div>';
   card.innerHTML = h;
   document.getElementById('hud').classList.remove('on');
   show('sEnd');
@@ -2118,16 +2119,16 @@ function hudUpdate(dt) {
   const fw = Math.round(pct * 1000) / 10 + '%';
   if (HUDC.fill !== fw) { HUDC.fill = fw; $('fill').style.width = fw; }
   setText('pct', Math.floor(pct * 100) + ' % / ' + Math.round(L.d.target * 100) + ' %');
-  setText('hearts', '❤️'.repeat(Math.max(0, L.hearts)) + '🤍'.repeat(Math.max(0, L.st.hearts - L.hearts)));
-  setText('timer', '⏱ ' + fmtTime(L.left));
+  setText('hearts', ''.repeat(Math.max(0, L.hearts)) + ''.repeat(Math.max(0, L.st.hearts - L.hearts)));
+  setText('timer', ' ' + fmtTime(L.left));
   const warn = L.left <= 10;
   if (HUDC.warn !== warn) { HUDC.warn = warn; $('timer').classList.toggle('warn', warn); }
-  setText('drops', '💧 ' + L.got);
+  setText('drops', ' ' + L.got);
   const kp = L.klecksCd > 0 ? Math.round(L.klecksCd / L.st.kCd * 100) + '%' : '0%';
   if (HUDC.kp !== kp) { HUDC.kp = kp; $('bK').style.setProperty('--p', kp); $('bK').classList.toggle('ready', kp === '0%'); }
   const spp = L.sprintCd > 0 ? Math.round(L.sprintCd / L.st.sCd * 100) + '%' : '0%';
   if (HUDC.sp !== spp) { HUDC.sp = spp; $('bS').style.setProperty('--p', spp); }
-  const fx = (L.turbo > 0 ? '<span class="pill">⚡ ' + Math.ceil(L.turbo) + '</span>' : '') + (L.shield > 0 ? '<span class="pill">🛡️ ' + Math.ceil(L.shield) + '</span>' : '');
+  const fx = (L.turbo > 0 ? '<span class="pill"> ' + Math.ceil(L.turbo) + '</span>' : '') + (L.shield > 0 ? '<span class="pill"> ' + Math.ceil(L.shield) + '</span>' : '');
   if (HUDC.fx !== fx) { HUDC.fx = fx; $('fx').innerHTML = fx; }
   const hint = G.touch && L.t < 6 && G.joy.id === null && !L.movedOnce;
   if (G.joy.id !== null) L.movedOnce = true;
@@ -2224,7 +2225,7 @@ function bindUI() {
     const b = e.target.closest('[data-l]');
     if (!b) return;
     const i = +b.dataset.l;
-    if (!unlocked(i)) { toast('🔒 Schaffe zuerst das Level davor.'); return; }
+    if (!unlocked(i)) { toast(' Schaffe zuerst das Level davor.'); return; }
     sfx('click'); startLevel(i);
   });
   $('shopTabs').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (b) { sfx('click'); G.shopTab = b.dataset.t; renderShop(); } });
@@ -2243,10 +2244,10 @@ function bindUI() {
   seg('segInv', v => { S.set.invert = +v; });
   let resetArm = 0;
   $('bReset').addEventListener('click', () => {
-    if (Date.now() - resetArm > 3000) { resetArm = Date.now(); $('bReset').textContent = '⚠️ Wirklich alles löschen? Nochmal tippen!'; setTimeout(() => $('bReset').textContent = '🗑️ Spielstand löschen', 3000); return; }
+    if (Date.now() - resetArm > 3000) { resetArm = Date.now(); $('bReset').textContent = ' Wirklich alles löschen? Nochmal tippen!'; setTimeout(() => $('bReset').textContent = ' Spielstand löschen', 3000); return; }
     const keep = S.set;
     S = defSave(); S.set = keep; saveGame();
-    $('bReset').textContent = '🗑️ Spielstand löschen';
+    $('bReset').textContent = ' Spielstand löschen';
     document.documentElement.style.setProperty('--paint', paintHex(S.sel.paint));
     toast('Spielstand gelöscht. Alles beginnt von vorn!');
     startDemo(); updateStart(); show('sStart');

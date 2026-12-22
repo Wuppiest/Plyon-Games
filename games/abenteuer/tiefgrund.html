@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head>
+<script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Tiefgrund</title>
@@ -142,31 +143,31 @@ body.kbd #dpad{opacity:.22}
 <div id="hud" class="hidden">
   <button id="btnPause" class="hbtn" aria-label="Pause">❚❚</button>
   <div class="bars">
-    <div class="bar fuel" id="barFuel"><div class="fill" id="fuelFill"></div><div class="lbl"><span>⛽ Tank</span><span id="fuelVal"></span></div></div>
-    <div class="bar hull" id="barHull"><div class="fill" id="hullFill"></div><div class="lbl"><span>🛡️ Panzer</span><span id="hullVal"></span></div></div>
+    <div class="bar fuel" id="barFuel"><div class="fill" id="fuelFill"></div><div class="lbl"><span> Tank</span><span id="fuelVal"></span></div></div>
+    <div class="bar hull" id="barHull"><div class="fill" id="hullFill"></div><div class="lbl"><span> Panzer</span><span id="hullVal"></span></div></div>
   </div>
-  <div class="stats"><div id="hMoney">0 🪙</div><div id="hDepth">0 m</div><div id="hCargo">📦 0/8</div></div>
-  <button id="btnSound" class="hbtn" aria-label="Ton an/aus">🔊</button>
+  <div class="stats"><div id="hMoney">0 </div><div id="hDepth">0 m</div><div id="hCargo"> 0/8</div></div>
+  <button id="btnSound" class="hbtn" aria-label="Ton an/aus"></button>
 </div>
 
 <div id="controls" class="hidden">
-  <div id="dpad"><div class="arr u">▲</div><div class="arr l">◀</div><div class="arr r">▶</div><div class="arr d">▼</div></div>
+  <div id="dpad"><div class="arr u">▲</div><div class="arr l"></div><div class="arr r"></div><div class="arr d">▼</div></div>
   <div id="actions">
-    <button id="btnBase" class="hidden">🏠 Basis</button>
+    <button id="btnBase" class="hidden"> Basis</button>
     <div class="items" id="itemBar"></div>
   </div>
 </div>
 <div id="stick" class="hidden"><i></i></div>
 <div id="msg"></div>
-<div id="toast"><b id="toastIc">🏅</b><div><span id="toastT"></span><small id="toastS"></small></div></div>
+<div id="toast"><b id="toastIc"></b><div><span id="toastT"></span><small id="toastS"></small></div></div>
 
 <div id="screenStart" class="screen">
   <h1 class="title">TIEFGRUND</h1>
   <p class="sub">Grab dich bis zum Herz der Tiefe!</p>
   <div class="menu">
-    <button class="btn primary" id="bContinue">▶ Weiterspielen</button>
-    <button class="btn" id="bNew">✨ Neues Spiel</button>
-    <button class="btn" id="bHowStart">❓ So geht's</button>
+    <button class="btn primary" id="bContinue"> Weiterspielen</button>
+    <button class="btn" id="bNew"> Neues Spiel</button>
+    <button class="btn" id="bHowStart"> So geht's</button>
     <div class="toggles"><button class="btn" id="bSnd1"></button><button class="btn" id="bMus1"></button></div>
   </div>
   <div class="record" id="recordLine"></div>
@@ -175,10 +176,10 @@ body.kbd #dpad{opacity:.22}
 <div id="screenPause" class="screen hidden">
   <div class="panel">
     <h2>Pause</h2>
-    <button class="btn primary" id="bResume">▶ Weiter</button>
-    <button class="btn" id="bHowPause">❓ Anleitung</button>
+    <button class="btn primary" id="bResume"> Weiter</button>
+    <button class="btn" id="bHowPause"> Anleitung</button>
     <div class="toggles"><button class="btn" id="bSnd2"></button><button class="btn" id="bMus2"></button></div>
-    <button class="btn" id="bMenu">🏠 Hauptmenü</button>
+    <button class="btn" id="bMenu"> Hauptmenü</button>
     <button class="btn danger" id="bRestart">↺ Neu starten</button>
   </div>
 </div>
@@ -189,13 +190,13 @@ body.kbd #dpad{opacity:.22}
     <div class="howart" id="howArt"></div>
     <p id="howText"></p>
     <div class="dots" id="howDots"></div>
-    <div class="btnrow"><button class="btn" id="howBack">◀ Zurück</button><button class="btn primary" id="howNext">Weiter ▶</button></div>
+    <div class="btnrow"><button class="btn" id="howBack"> Zurück</button><button class="btn primary" id="howNext">Weiter </button></div>
   </div>
 </div>
 
 <div id="screenBase" class="screen hidden">
   <div class="panel">
-    <div class="bhead"><h2>🏠 Basis</h2><div class="coins" id="baseMoney"></div><button class="btn small" id="bBaseClose">Los! ⛏️</button></div>
+    <div class="bhead"><h2> Basis</h2><div class="coins" id="baseMoney"></div><button class="btn small" id="bBaseClose">Los! </button></div>
     <div class="tabs" id="baseTabs"></div>
     <div class="scroll" id="baseBody"></div>
   </div>
@@ -258,32 +259,32 @@ const ORES = [
 ];
 // Upgrades: Stufe 0 = Start, höchstens Stufe 5
 const UPG = {
-  drill:  { name: 'Bohrer',   ic: '⛏️', desc: 'Bohrt schneller und schafft härteres Gestein.', costs: [150, 500, 1500, 4500, 12000], vals: [1, 2, 3, 4, 5, 6], show: v => 'Stärke ' + v },
-  tank:   { name: 'Tank',     ic: '⛽', desc: 'Mehr Treibstoff für längere Ausflüge.',          costs: [100, 350, 1100, 3200, 9000],  vals: [60, 90, 130, 180, 240, 320], show: v => v + ' Liter' },
-  hull:   { name: 'Panzer',   ic: '🛡️', desc: 'Hält mehr Stöße, Gas und Hitze aus.',            costs: [120, 400, 1300, 3800, 10000], vals: [50, 80, 120, 170, 230, 300], show: v => v + ' Punkte' },
-  cargo:  { name: 'Laderaum', ic: '📦', desc: 'Mehr Platz für Erze und Edelsteine.',            costs: [100, 350, 1000, 3000, 8500],  vals: [8, 12, 17, 23, 30, 40], show: v => v + ' Plätze' },
-  light:  { name: 'Lampe',    ic: '💡', desc: 'Leuchtet weiter in die Dunkelheit.',             costs: [80, 250, 800, 2400, 6500],    vals: [2.6, 3.4, 4.3, 5.3, 6.4, 7.6], show: v => Math.round(v * 2) + ' m Licht' },
-  engine: { name: 'Motor',    ic: '⚙️', desc: 'Fährt, fliegt und gräbt flotter.',               costs: [120, 400, 1200, 3600, 9500],  vals: [1, 1.15, 1.3, 1.47, 1.65, 1.85], show: v => Math.round(v * 100) + ' % Tempo' },
-  cool:   { name: 'Kühler',   ic: '❄️', desc: 'Weniger Spritverbrauch in heißen Tiefen.',        costs: [300, 900, 2700, 7000, 15000], vals: [0, .2, .4, .6, .8, 1], show: v => '−' + Math.round(v * 100) + ' % Hitze' },
+  drill:  { name: 'Bohrer',   ic: '', desc: 'Bohrt schneller und schafft härteres Gestein.', costs: [150, 500, 1500, 4500, 12000], vals: [1, 2, 3, 4, 5, 6], show: v => 'Stärke ' + v },
+  tank:   { name: 'Tank',     ic: '', desc: 'Mehr Treibstoff für längere Ausflüge.',          costs: [100, 350, 1100, 3200, 9000],  vals: [60, 90, 130, 180, 240, 320], show: v => v + ' Liter' },
+  hull:   { name: 'Panzer',   ic: '', desc: 'Hält mehr Stöße, Gas und Hitze aus.',            costs: [120, 400, 1300, 3800, 10000], vals: [50, 80, 120, 170, 230, 300], show: v => v + ' Punkte' },
+  cargo:  { name: 'Laderaum', ic: '', desc: 'Mehr Platz für Erze und Edelsteine.',            costs: [100, 350, 1000, 3000, 8500],  vals: [8, 12, 17, 23, 30, 40], show: v => v + ' Plätze' },
+  light:  { name: 'Lampe',    ic: '', desc: 'Leuchtet weiter in die Dunkelheit.',             costs: [80, 250, 800, 2400, 6500],    vals: [2.6, 3.4, 4.3, 5.3, 6.4, 7.6], show: v => Math.round(v * 2) + ' m Licht' },
+  engine: { name: 'Motor',    ic: '', desc: 'Fährt, fliegt und gräbt flotter.',               costs: [120, 400, 1200, 3600, 9500],  vals: [1, 1.15, 1.3, 1.47, 1.65, 1.85], show: v => Math.round(v * 100) + ' % Tempo' },
+  cool:   { name: 'Kühler',   ic: '', desc: 'Weniger Spritverbrauch in heißen Tiefen.',        costs: [300, 900, 2700, 7000, 15000], vals: [0, .2, .4, .6, .8, 1], show: v => '−' + Math.round(v * 100) + ' % Hitze' },
 };
 const UPG_KEYS = Object.keys(UPG);
 const ITEMS = [
-  { id: 'tp',   ic: '🌀', name: 'Heimkapsel',  desc: 'Bringt dich sofort zur Basis – mit Ladung!', cost: 120, key: '1' },
-  { id: 'rep',  ic: '🔧', name: 'Reparaturset', desc: 'Repariert 40 % deines Panzers.',             cost: 90,  key: '2' },
-  { id: 'fuel', ic: '🛢️', name: 'Ersatzkanister', desc: 'Füllt 50 % deines Tanks auf.',            cost: 70,  key: '3' },
-  { id: 'boom', ic: '💥', name: 'Bohrladung',  desc: 'Räumt alle Felder um dich herum frei.',      cost: 150, key: '4' },
+  { id: 'tp',   ic: '', name: 'Heimkapsel',  desc: 'Bringt dich sofort zur Basis – mit Ladung!', cost: 120, key: '1' },
+  { id: 'rep',  ic: '', name: 'Reparaturset', desc: 'Repariert 40 % deines Panzers.',             cost: 90,  key: '2' },
+  { id: 'fuel', ic: '', name: 'Ersatzkanister', desc: 'Füllt 50 % deines Tanks auf.',            cost: 70,  key: '3' },
+  { id: 'boom', ic: '', name: 'Bohrladung',  desc: 'Räumt alle Felder um dich herum frei.',      cost: 150, key: '4' },
 ];
 const ITEM_MAX = 5;
 const RELICS = [
-  { name: 'Zahnrad der Erbauer', ic: '⚙️', row: 44,  bonus: 250,
+  { name: 'Zahnrad der Erbauer', ic: '', row: 44,  bonus: 250,
     text: 'Ein uraltes Zahnrad aus glänzendem Metall! Hier unten hat vor langer Zeit jemand gebaut …' },
-  { name: 'Tonkarte',            ic: '🗺️', row: 94,  bonus: 700,
+  { name: 'Tonkarte',            ic: '', row: 94,  bonus: 700,
     text: 'Eine Tafel aus Ton mit einer Karte. Sie zeigt fünf Zeichen – und ganz unten ein leuchtendes Herz.' },
-  { name: 'Steinlaterne',        ic: '🏮', row: 144, bonus: 1600,
+  { name: 'Steinlaterne',        ic: '', row: 144, bonus: 1600,
     text: 'Eine Laterne aus Stein, die noch immer schwach leuchtet. Die Erbauer haben den Weg nach unten markiert.' },
-  { name: 'Singender Kristall',  ic: '🔮', row: 194, bonus: 3500,
+  { name: 'Singender Kristall',  ic: '', row: 194, bonus: 3500,
     text: 'Der Kristall summt eine Melodie. Ganz tief unten antwortet etwas …' },
-  { name: 'Glutschlüssel',       ic: '🗝️', row: 236, bonus: 7000,
+  { name: 'Glutschlüssel',       ic: '', row: 236, bonus: 7000,
     text: 'Ein warmer Schlüssel. Mit allen fünf Relikten öffnet sich das Tor am Grund der Welt!' },
 ];
 const HEART_X = 12, HEART_Y = H - 9;   // Herz der Tiefe
@@ -297,24 +298,24 @@ const SKINS = [
   { name: 'Sternenstaub',body: '#3fe0c8', dark: '#1d8f8a', trim: '#fff7b0', need: 'Erreiche das Herz der Tiefe' },
 ];
 const BADGES = [
-  { id: 'dig1',   ic: '⛏️', name: 'Erster Spatenstich', desc: 'Grabe dein erstes Feld.' },
-  { id: 'sell1',  ic: '🪙', name: 'Erster Handel',      desc: 'Verkaufe deine erste Ladung.' },
-  { id: 'd50',    ic: '🥉', name: '50 Meter tief',      desc: 'Erreiche 50 m Tiefe.' },
-  { id: 'd100',   ic: '🥈', name: '100 Meter tief',     desc: 'Erreiche 100 m Tiefe.' },
-  { id: 'd200',   ic: '🥇', name: '200 Meter tief',     desc: 'Erreiche 200 m Tiefe.' },
-  { id: 'd300',   ic: '🏆', name: '300 Meter tief',     desc: 'Erreiche 300 m Tiefe.' },
-  { id: 'd400',   ic: '👑', name: '400 Meter tief',     desc: 'Erreiche 400 m Tiefe.' },
-  { id: 'm1k',    ic: '🐷', name: 'Sparschwein',        desc: 'Verdiene insgesamt 1.000 Taler.' },
-  { id: 'm10k',   ic: '💰', name: 'Schatzmeister',      desc: 'Verdiene insgesamt 10.000 Taler.' },
-  { id: 'm100k',  ic: '💎', name: 'Kristallkönig',      desc: 'Verdiene insgesamt 100.000 Taler.' },
-  { id: 'allore', ic: '🧺', name: 'Sammler',            desc: 'Finde alle 9 Erzsorten.' },
-  { id: 'fullc',  ic: '📦', name: 'Volle Ladung',       desc: 'Komm mit vollem Laderaum zur Basis.' },
-  { id: 'close',  ic: '😅', name: 'Letzter Tropfen',    desc: 'Erreiche die Basis mit weniger als 5 % Tank.' },
-  { id: 'tiles',  ic: '🐹', name: 'Maulwurf',           desc: 'Grabe 1.000 Felder.' },
-  { id: 'up1',    ic: '🔩', name: 'Tüftler',            desc: 'Bringe ein Upgrade auf die höchste Stufe.' },
-  { id: 'upall',  ic: '🤖', name: 'Profi-Ausrüstung',   desc: 'Alle Upgrades auf höchster Stufe.' },
-  { id: 'relics', ic: '🏺', name: 'Relikt-Jäger',       desc: 'Finde alle 5 Relikte.' },
-  { id: 'heart',  ic: '💖', name: 'Herz der Tiefe',     desc: 'Öffne das Tor am Grund der Welt.' },
+  { id: 'dig1',   ic: '', name: 'Erster Spatenstich', desc: 'Grabe dein erstes Feld.' },
+  { id: 'sell1',  ic: '', name: 'Erster Handel',      desc: 'Verkaufe deine erste Ladung.' },
+  { id: 'd50',    ic: '', name: '50 Meter tief',      desc: 'Erreiche 50 m Tiefe.' },
+  { id: 'd100',   ic: '', name: '100 Meter tief',     desc: 'Erreiche 100 m Tiefe.' },
+  { id: 'd200',   ic: '', name: '200 Meter tief',     desc: 'Erreiche 200 m Tiefe.' },
+  { id: 'd300',   ic: '', name: '300 Meter tief',     desc: 'Erreiche 300 m Tiefe.' },
+  { id: 'd400',   ic: '', name: '400 Meter tief',     desc: 'Erreiche 400 m Tiefe.' },
+  { id: 'm1k',    ic: '', name: 'Sparschwein',        desc: 'Verdiene insgesamt 1.000 Taler.' },
+  { id: 'm10k',   ic: '', name: 'Schatzmeister',      desc: 'Verdiene insgesamt 10.000 Taler.' },
+  { id: 'm100k',  ic: '', name: 'Kristallkönig',      desc: 'Verdiene insgesamt 100.000 Taler.' },
+  { id: 'allore', ic: '', name: 'Sammler',            desc: 'Finde alle 9 Erzsorten.' },
+  { id: 'fullc',  ic: '', name: 'Volle Ladung',       desc: 'Komm mit vollem Laderaum zur Basis.' },
+  { id: 'close',  ic: '', name: 'Letzter Tropfen',    desc: 'Erreiche die Basis mit weniger als 5 % Tank.' },
+  { id: 'tiles',  ic: '', name: 'Maulwurf',           desc: 'Grabe 1.000 Felder.' },
+  { id: 'up1',    ic: '', name: 'Tüftler',            desc: 'Bringe ein Upgrade auf die höchste Stufe.' },
+  { id: 'upall',  ic: '', name: 'Profi-Ausrüstung',   desc: 'Alle Upgrades auf höchster Stufe.' },
+  { id: 'relics', ic: '', name: 'Relikt-Jäger',       desc: 'Finde alle 5 Relikte.' },
+  { id: 'heart',  ic: '', name: 'Herz der Tiefe',     desc: 'Öffne das Tor am Grund der Welt.' },
 ];
 
 // ---------- Feld-Typen (ein Buchstabe pro Feld) ----------
@@ -596,7 +597,7 @@ function damage(n, cause) {
   if (G.busy) return;
   S.hull = Math.max(0, S.hull - n);
   addShake(.5); G.flash = .35; Snd.hurt();
-  floatText('−' + Math.round(n) + ' 🛡️', '#ff7d93');
+  floatText('−' + Math.round(n) + ' ', '#ff7d93');
   if (S.hull <= 0) rescue(cause);
 }
 function rescue(cause) {
@@ -611,7 +612,7 @@ function rescue(cause) {
     fall: 'Tipp: Halte beim Fallen ▲ gedrückt, dann bremst deine Düse den Sturz.',
   };
   setTimeout(() => {
-    showDialog('🚁', titles[cause] || 'Hoppla!',
+    showDialog('', titles[cause] || 'Hoppla!',
       'Eine Rettungsdrohne bringt dich zurück zur Basis.' + (lost ? ' Deine Ladung (' + lost + ' Stück) ist leider verloren gegangen.' : '') + '\n\n' + (tips[cause] || ''),
       [{ t: 'Okay', primary: true, fn: () => {
         S.cargo = ORES.map(() => 0); S.x = SPAWN_X; S.y = SPAWN_Y; G.px = S.x; G.py = S.y; G.fallN = 0;
@@ -645,7 +646,7 @@ function arrive(m) {
   // neue Schicht betreten?
   if (S.y >= SURF) {
     const L = layerOf(S.x, S.y);
-    if (L > 0 && !S.hints['layer' + L]) { hint('layer' + L, '✨ Neue Schicht: ' + LAYERS[L].name + '!' +
+    if (L > 0 && !S.hints['layer' + L]) { hint('layer' + L, ' Neue Schicht: ' + LAYERS[L].name + '!' +
       (LAYERS[L].heat ? ' Hier ist es heiß – du brauchst mehr Sprit.' : ''), 3.5); }
   }
   checkBase();
@@ -784,9 +785,9 @@ function foundHeart() {
   burst(G.px + .5, G.py + .5, 80, ['#ff9fd0', '#fff1a0', '#9cf7df', '#ffffff'], { speed: 5, glow: true, grav: 0, life: 1.6 });
   const st = S.stats, min = Math.round(st.time / 60);
   saveGame();
-  showDialog('💖', 'Das Herz der Tiefe!',
+  showDialog('', 'Das Herz der Tiefe!',
     'Du hast es geschafft! Das Herz der Erbauer leuchtet wieder – und mit ihm die ganze Unterwelt.\n\n' +
-    '⏱️ Spielzeit: ' + min + ' Min.\n⛏️ Gegrabene Felder: ' + fmt(st.dug) + '\n🪙 Verdient: ' + fmt(st.earned) + ' Taler\n🚁 Rettungen: ' + st.rescues +
+    ' Spielzeit: ' + min + ' Min.\n Gegrabene Felder: ' + fmt(st.dug) + '\n Verdient: ' + fmt(st.earned) + ' Taler\n Rettungen: ' + st.rescues +
     '\n\nDer Look „Sternenstaub“ ist jetzt in der Garage. Du kannst weiter Schätze sammeln!',
     [{ t: 'Weiter erkunden', primary: true, fn: () => setState('play') }]);
 }
@@ -808,10 +809,10 @@ function useItem(id) {
     }, 650);
   } else if (id === 'rep') {
     if (S.hull >= cap('hull')) { msg('Dein Panzer ist schon heil.'); return; }
-    S.items.rep--; S.hull = Math.min(cap('hull'), S.hull + cap('hull') * .4); Snd.buy(); floatText('+🛡️', '#9cf7df');
+    S.items.rep--; S.hull = Math.min(cap('hull'), S.hull + cap('hull') * .4); Snd.buy(); floatText('+', '#9cf7df');
   } else if (id === 'fuel') {
     if (S.fuel >= cap('tank')) { msg('Dein Tank ist schon voll.'); return; }
-    S.items.fuel--; S.fuel = Math.min(cap('tank'), S.fuel + cap('tank') * .5); Snd.buy(); floatText('+⛽', '#ffd76a');
+    S.items.fuel--; S.fuel = Math.min(cap('tank'), S.fuel + cap('tank') * .5); Snd.buy(); floatText('+', '#ffd76a');
   } else if (id === 'boom') {
     if (S.y < SURF) { msg('Die Bohrladung funktioniert nur unter der Erde.'); return; }
     S.items.boom--; Snd.boom(); addShake(1); G.flash = .2;
@@ -1178,11 +1179,11 @@ function updateHud(force) {
   hset('hullFill', 'width', (h * 100).toFixed(1) + '%'); hset('hullVal', 'text', Math.ceil(S.hull) + '/' + ht);
   hset('barFuel', 'cls', 'bar fuel' + (f < .2 && S.y >= SURF ? ' low' : ''));
   hset('barHull', 'cls', 'bar hull' + (h < .25 ? ' low' : ''));
-  hset('hMoney', 'text', fmt(S.money) + ' 🪙');
-  hset('hDepth', 'text', '⬇ ' + depthM(S.y) + ' m');
-  const cc = cargoCount(); hset('hCargo', 'text', '📦 ' + cc + '/' + cargoCap()); hset('hCargo', 'cls', cc >= cargoCap() ? 'full' : '');
+  hset('hMoney', 'text', fmt(S.money) + ' ');
+  hset('hDepth', 'text', ' ' + depthM(S.y) + ' m');
+  const cc = cargoCount(); hset('hCargo', 'text', ' ' + cc + '/' + cargoCap()); hset('hCargo', 'cls', cc >= cargoCap() ? 'full' : '');
   ITEMS.forEach(it => { const n = S.items[it.id] || 0; hset('it_' + it.id + '_n', 'text', String(n)); hset('it_' + it.id, 'cls', 'ibtn' + (n ? '' : ' empty')); });
-  hset('btnSound', 'text', settings.sound ? '🔊' : '🔇');
+  hset('btnSound', 'text', settings.sound ? '' : '');
 }
 
 // =========================================================
@@ -1204,8 +1205,8 @@ function refreshMenu() {
   $('recordLine').textContent = hasSave ? 'Rekord: ' + S.stats.maxDepth + ' m · Relikte ' + S.relics.filter(Boolean).length + '/5 · Abzeichen ' + Object.keys(S.badges).length + '/' + BADGES.length : '';
 }
 function refreshToggles() {
-  ['bSnd1', 'bSnd2'].forEach(id => $(id).textContent = settings.sound ? '🔊 Ton an' : '🔇 Ton aus');
-  ['bMus1', 'bMus2'].forEach(id => $(id).textContent = settings.music ? '🎵 Musik an' : '🎵 Musik aus');
+  ['bSnd1', 'bSnd2'].forEach(id => $(id).textContent = settings.sound ? ' Ton an' : ' Ton aus');
+  ['bMus1', 'bMus2'].forEach(id => $(id).textContent = settings.music ? ' Musik an' : ' Musik aus');
   if (S) updateHud();
 }
 function toggleSound() { settings.sound = !settings.sound; Snd.apply(); refreshToggles(); saveGame(); Snd.click(); }
@@ -1219,7 +1220,7 @@ function showDialog(art, title, text, btns) {
   setState('dialog');
 }
 function confirmNew(back) {
-  showDialog('⚠️', 'Ganz von vorn?', 'Dein ganzer Fortschritt (Geld, Upgrades, Relikte) geht verloren. Die Abzeichen auch.',
+  showDialog('', 'Ganz von vorn?', 'Dein ganzer Fortschritt (Geld, Upgrades, Relikte) geht verloren. Die Abzeichen auch.',
     [{ t: 'Abbrechen', fn: () => setState(back) }, { t: 'Neu starten', danger: true, fn: () => { S = newState(); tiles = S.tiles.split(''); startPlay(); } }]);
 }
 function startPlay() {
@@ -1236,7 +1237,7 @@ function startPlay() {
 
 // ---------- Basis ----------
 let baseTab = 'station';
-const TABS = [['station', '🪙', 'Station'], ['shop', '🔧', 'Werkstatt'], ['items', '🎒', 'Laden'], ['garage', '🤖', 'Garage'], ['badges', '🏅', 'Erfolge']];
+const TABS = [['station', '', 'Station'], ['shop', '', 'Werkstatt'], ['items', '', 'Laden'], ['garage', '', 'Garage'], ['badges', '', 'Erfolge']];
 function openBase() { baseTab = 'station'; setState('base'); renderBase(); saveGame(); }
 function closeBase() { setState('play'); saveGame(); if (!S.stats.dug) hint('start2', 'Los geht\'s! Halte ▼ zum Graben.', 3); }
 const FUEL_PRICE = .4, REPAIR_PRICE = 1;
@@ -1288,7 +1289,7 @@ function row(icon, title, sub, right, extraCls) {
 }
 function renderBase() {
   if (G.state !== 'base') return;
-  $('baseMoney').textContent = fmt(S.money) + ' 🪙';
+  $('baseMoney').textContent = fmt(S.money) + ' ';
   const tabs = $('baseTabs'); tabs.innerHTML = '';
   TABS.forEach(([id, ic, name]) => { const t = el('button', 'tab' + (id === baseTab ? ' on' : ''), '<b>' + ic + '</b>' + name); t.onclick = () => { baseTab = id; Snd.click(); renderBase(); }; tabs.appendChild(t); });
   const body = $('baseBody'); body.innerHTML = '';
@@ -1296,18 +1297,18 @@ function renderBase() {
   if (baseTab === 'station') {
     const v = cargoValue(), fuelCost = Math.ceil((tk - S.fuel) * FUEL_PRICE), repCost = Math.ceil((hl - S.hull) * REPAIR_PRICE);
     const total = v - fuelCost - repCost;
-    const all = btn('✅ Alles erledigen' + (v ? ' (+' + fmt(v) + ' 🪙 Verkauf)' : ''), 'primary', () => { sellAll(); refuel(); repair(); }, !v && fuelCost <= 0 && repCost <= 0);
+    const all = btn(' Alles erledigen' + (v ? ' (+' + fmt(v) + '  Verkauf)' : ''), 'primary', () => { sellAll(); refuel(); repair(); }, !v && fuelCost <= 0 && repCost <= 0);
     body.appendChild(all);
-    body.appendChild(el('div', 'sect', '📦 Ladung (' + cargoCount() + '/' + cargoCap() + ')'));
+    body.appendChild(el('div', 'sect', ' Ladung (' + cargoCount() + '/' + cargoCap() + ')'));
     let any = false;
-    S.cargo.forEach((n, i) => { if (!n) return; any = true; body.appendChild(row(oreIcon(i), n + '× ' + ORES[i].name, ORES[i].val + ' Taler pro Stück', el('b', '', fmt(n * ORES[i].val) + ' 🪙'))); });
+    S.cargo.forEach((n, i) => { if (!n) return; any = true; body.appendChild(row(oreIcon(i), n + '× ' + ORES[i].name, ORES[i].val + ' Taler pro Stück', el('b', '', fmt(n * ORES[i].val) + ' '))); });
     if (!any) body.appendChild(el('p', 'muted', 'Dein Laderaum ist leer. Grab nach Erzen und bring sie hierher!'));
-    else body.appendChild(btn('🪙 Alles verkaufen (+' + fmt(v) + ')', '', () => sellAll()));
-    body.appendChild(el('div', 'sect', '🛠️ Service'));
-    body.appendChild(row('⛽', 'Tanken', Math.ceil(S.fuel) + ' / ' + tk + ' Liter' + (S.money < fuelCost && S.fuel < tk * .5 ? ' · Gratis-Hilfe bis 50 %' : ''),
-      btn(fuelCost > 0 ? fuelCost + ' 🪙' : 'Voll', 'small', refuel, fuelCost <= 0)));
-    body.appendChild(row('🛡️', 'Reparieren', Math.ceil(S.hull) + ' / ' + hl + ' Punkte' + (S.money < repCost && S.hull < hl * .5 ? ' · Gratis-Hilfe bis 50 %' : ''),
-      btn(repCost > 0 ? repCost + ' 🪙' : 'Heil', 'small', repair, repCost <= 0)));
+    else body.appendChild(btn(' Alles verkaufen (+' + fmt(v) + ')', '', () => sellAll()));
+    body.appendChild(el('div', 'sect', ' Service'));
+    body.appendChild(row('', 'Tanken', Math.ceil(S.fuel) + ' / ' + tk + ' Liter' + (S.money < fuelCost && S.fuel < tk * .5 ? ' · Gratis-Hilfe bis 50 %' : ''),
+      btn(fuelCost > 0 ? fuelCost + ' ' : 'Voll', 'small', refuel, fuelCost <= 0)));
+    body.appendChild(row('', 'Reparieren', Math.ceil(S.hull) + ' / ' + hl + ' Punkte' + (S.money < repCost && S.hull < hl * .5 ? ' · Gratis-Hilfe bis 50 %' : ''),
+      btn(repCost > 0 ? repCost + ' ' : 'Heil', 'small', repair, repCost <= 0)));
     if (total < 0 && S.money + v < fuelCost + repCost) body.appendChild(el('p', 'muted', 'Knapp bei Kasse? Kein Problem – Tank und Panzer werden immer gratis auf mindestens 50 % gebracht.'));
   } else if (baseTab === 'shop') {
     UPG_KEYS.forEach(k => {
@@ -1316,7 +1317,7 @@ function renderBase() {
       sub.appendChild(el('small', '', u.desc + '<br>Jetzt: ' + u.show(u.vals[lv]) + (max ? '' : ' → ' + u.show(u.vals[lv + 1]))));
       const p = el('div', 'pips'); for (let i = 0; i < 6; i++) p.appendChild(el('span', i <= lv ? 'on' : '')); sub.appendChild(p);
       body.appendChild(row(u.ic, u.name + ' · Stufe ' + (lv + 1), sub,
-        btn(max ? 'Max ⭐' : fmt(cost) + ' 🪙', max ? 'small' : 'small primary', () => {
+        btn(max ? 'Max ' : fmt(cost) + ' ', max ? 'small' : 'small primary', () => {
           S.money -= cost; S.up[k]++;
           if (k === 'tank') S.fuel += u.vals[S.up[k]] - u.vals[S.up[k] - 1];
           if (k === 'hull') S.hull += u.vals[S.up[k]] - u.vals[S.up[k] - 1];
@@ -1328,7 +1329,7 @@ function renderBase() {
     ITEMS.forEach(it => {
       const n = S.items[it.id] || 0;
       body.appendChild(row(it.ic, it.name + ' (' + n + '/' + ITEM_MAX + ')', it.desc,
-        btn(n >= ITEM_MAX ? 'Voll' : it.cost + ' 🪙', 'small primary', () => { S.money -= it.cost; S.items[it.id] = n + 1; Snd.buy(); }, n >= ITEM_MAX || S.money < it.cost)));
+        btn(n >= ITEM_MAX ? 'Voll' : it.cost + ' ', 'small primary', () => { S.money -= it.cost; S.items[it.id] = n + 1; Snd.buy(); }, n >= ITEM_MAX || S.money < it.cost)));
     });
   } else if (baseTab === 'garage') {
     body.appendChild(el('p', 'muted', 'Wähle deinen Look! Neue Looks bekommst du für Relikte.'));
@@ -1337,28 +1338,28 @@ function renderBase() {
       const ok = skinUnlocked(i), b = el('button', 'badge' + (ok ? '' : ' off'));
       if (i === S.skin) b.style.outline = '3px solid var(--accent)';
       const ic = robotIcon(sk); ic.style.width = ic.style.height = '64px'; if (!ok) ic.style.filter = 'grayscale(1) brightness(.6)';
-      b.appendChild(ic); b.appendChild(el('span', '', sk.name)); b.appendChild(el('small', '', ok ? (i === S.skin ? 'Ausgewählt ✓' : 'Antippen zum Wählen') : '🔒 ' + sk.need));
+      b.appendChild(ic); b.appendChild(el('span', '', sk.name)); b.appendChild(el('small', '', ok ? (i === S.skin ? 'Ausgewählt ✓' : 'Antippen zum Wählen') : ' ' + sk.need));
       b.onclick = () => { if (!ok) { Snd.error(); return; } S.skin = i; Snd.click(); renderBase(); saveGame(); };
       grid.appendChild(b);
     });
     body.appendChild(grid);
   } else if (baseTab === 'badges') {
     const st = S.stats;
-    body.appendChild(el('div', 'sect', '📊 Rekorde'));
+    body.appendChild(el('div', 'sect', ' Rekorde'));
     const g1 = el('div', 'grid2');
-    [['⬇', st.maxDepth + ' m', 'Tiefster Punkt'], ['🪙', fmt(st.earned), 'Taler verdient'], ['⛏️', fmt(st.dug), 'Felder gegraben'], ['🚀', st.trips, 'Ausflüge'], ['⏱️', Math.round(st.time / 60) + ' Min.', 'Spielzeit']]
+    [['', st.maxDepth + ' m', 'Tiefster Punkt'], ['', fmt(st.earned), 'Taler verdient'], ['', fmt(st.dug), 'Felder gegraben'], ['', st.trips, 'Ausflüge'], ['', Math.round(st.time / 60) + ' Min.', 'Spielzeit']]
       .forEach(([ic, v, n]) => g1.appendChild(el('div', 'badge', '<b>' + ic + '</b><span>' + v + '</span><small>' + n + '</small>')));
     body.appendChild(g1);
-    body.appendChild(el('div', 'sect', '🏺 Relikte der Erbauer'));
+    body.appendChild(el('div', 'sect', ' Relikte der Erbauer'));
     const g2 = el('div', 'grid2'); let nextShown = false;
     RELICS.forEach((r, i) => {
       const has = S.relics[i]; let note = has ? 'Gefunden!' : '???';
       if (!has && !nextShown) { note = 'Irgendwo bei ca. ' + depthM(r.row) + ' m'; nextShown = true; }
-      g2.appendChild(el('div', 'badge' + (has ? '' : ' off'), '<b>' + (has ? r.ic : '❔') + '</b><span>' + (has ? r.name : 'Relikt ' + (i + 1)) + '</span><small>' + note + '</small>'));
+      g2.appendChild(el('div', 'badge' + (has ? '' : ' off'), '<b>' + (has ? r.ic : '') + '</b><span>' + (has ? r.name : 'Relikt ' + (i + 1)) + '</span><small>' + note + '</small>'));
     });
-    g2.appendChild(el('div', 'badge' + (S.heart ? '' : ' off'), '<b>💖</b><span>Herz der Tiefe</span><small>' + (S.heart ? 'Geschafft!' : 'Ganz unten, hinter dem Tor') + '</small>'));
+    g2.appendChild(el('div', 'badge' + (S.heart ? '' : ' off'), '<b></b><span>Herz der Tiefe</span><small>' + (S.heart ? 'Geschafft!' : 'Ganz unten, hinter dem Tor') + '</small>'));
     body.appendChild(g2);
-    body.appendChild(el('div', 'sect', '🏅 Abzeichen (' + Object.keys(S.badges).length + '/' + BADGES.length + ')'));
+    body.appendChild(el('div', 'sect', ' Abzeichen (' + Object.keys(S.badges).length + '/' + BADGES.length + ')'));
     const g3 = el('div', 'grid2');
     BADGES.forEach(b => g3.appendChild(el('div', 'badge' + (S.badges[b.id] ? '' : ' off'), '<b>' + b.ic + '</b><span>' + b.name + '</span><small>' + b.desc + '</small>')));
     body.appendChild(g3);
@@ -1369,17 +1370,17 @@ function renderBase() {
 const svgRobot = (x, y, extra = '') => `<g transform="translate(${x},${y})" ${extra}><rect x="-16" y="-14" width="32" height="22" rx="7" fill="#ff9f3f"/><rect x="-2" y="-10" width="15" height="9" rx="4" fill="#1b2b44"/><circle cx="3" cy="-5.5" r="1.8" fill="#7ff0ff"/><circle cx="9" cy="-5.5" r="1.8" fill="#7ff0ff"/><rect x="-17" y="6" width="34" height="8" rx="4" fill="#2b2733"/><path d="M-7 14 L7 14 L0 24 Z" fill="#c9ccd6"/><ellipse cx="0" cy="-19" rx="13" ry="2.5" fill="#ffe08a"/></g>`;
 const tileSvg = (x, y, c, extra = '') => `<rect x="${x}" y="${y}" width="40" height="40" rx="5" fill="${c}" stroke="rgba(0,0,0,.25)" stroke-width="2" ${extra}/>`;
 const HOW = [
-  { t: 'Graben', txt: 'Halte ▼ gedrückt, um nach unten zu graben. Mit ◀ und ▶ gräbst du zur Seite. Nach oben kannst du nicht bohren – halte ▲, dann fliegt dein Roboter. Du kannst auch auf dem Spielfeld ziehen.',
+  { t: 'Graben', txt: 'Halte ▼ gedrückt, um nach unten zu graben. Mit  und  gräbst du zur Seite. Nach oben kannst du nicht bohren – halte ▲, dann fliegt dein Roboter. Du kannst auch auf dem Spielfeld ziehen.',
     svg: () => { let s = '<style>.a{animation:fa 3s infinite}.b{animation:fb 3s infinite}@keyframes fa{0%,22%{opacity:1}30%,100%{opacity:0}}@keyframes fb{0%,67%{opacity:1}75%,100%{opacity:0}}</style>';
       for (let r = 0; r < 4; r++) for (let c = 0; c < 5; c++) { const cls = c === 2 ? (r === 1 ? 'class="a"' : r === 2 ? 'class="b"' : '') : ''; if (c === 2 && r === 0) continue; s += tileSvg(50 + c * 40, 30 + r * 40, r < 1 ? '#9a6a43' : '#9a6a43', cls); }
       return s + `<g style="animation:hDig 3s infinite">${svgRobot(150, 52)}</g>`; } },
   { t: 'Schätze sammeln', txt: 'Grab Erze und Edelsteine aus. Je tiefer, desto wertvoller! Bring sie zur Basis oben links, verkaufe sie und kaufe Upgrades für deinen Roboter.',
     svg: () => `${tileSvg(40, 70, '#9a6a43')}<path d="M60 78 L72 88 L66 102 L54 102 L48 88 Z" fill="#ffcd3c" stroke="#000" stroke-opacity=".4" stroke-width="2"/>
-      <text x="110" y="100" font-size="30" fill="#fff">→</text><text x="140" y="104" font-size="38">📦</text><text x="190" y="100" font-size="30" fill="#fff">→</text>
-      <g style="animation:hBob 1.2s infinite"><text x="222" y="106" font-size="40">🪙</text></g>
-      <g style="animation:hCoin 1.6s infinite"><text x="150" y="70" font-size="20">✨</text></g>` },
+      <text x="110" y="100" font-size="30" fill="#fff">→</text><text x="140" y="104" font-size="38"></text><text x="190" y="100" font-size="30" fill="#fff">→</text>
+      <g style="animation:hBob 1.2s infinite"><text x="222" y="106" font-size="40"></text></g>
+      <g style="animation:hCoin 1.6s infinite"><text x="150" y="70" font-size="20"></text></g>` },
   { t: 'Tank & Panzer', txt: 'Jede Bewegung kostet Sprit. Behalte den Tank im Blick und kehr rechtzeitig um! Ist er leer, holt dich eine Rettungsdrohne – aber deine Ladung ist dann weg.',
-    svg: () => `<text x="40" y="74" font-size="20" fill="#fff" font-weight="800">⛽ Tank</text><rect x="40" y="84" width="220" height="24" rx="12" fill="#2d2743"/>
+    svg: () => `<text x="40" y="74" font-size="20" fill="#fff" font-weight="800"> Tank</text><rect x="40" y="84" width="220" height="24" rx="12" fill="#2d2743"/>
       <rect x="42" y="86" height="20" rx="10" fill="#ffb347" style="animation:hFuel 3s infinite alternate"><animate attributeName="width" values="216;18;216" dur="6s" repeatCount="indefinite"/></rect>
       <text x="40" y="146" font-size="16" fill="#ffd76a" font-weight="800">Unter 20 %: Es piept – flieg nach oben!</text>` },
   { t: 'Gefahren', txt: 'Grüne Bläschen = Gasblase, die schadet. Leuchtende Glut nicht anbohren! Graue Felsbrocken brauchen einen stärkeren Bohrer. Und: Tiefe Stürze tun weh – halte ▲ zum Bremsen.',
@@ -1388,7 +1389,7 @@ const HOW = [
       ${tileSvg(220, 60, '#9a6a43')}<rect x="223" y="64" width="34" height="32" rx="12" fill="#8a8785"/>
       <text x="60" y="130" font-size="14" fill="#fff" text-anchor="middle" font-weight="800">Gas</text><text x="150" y="130" font-size="14" fill="#fff" text-anchor="middle" font-weight="800">Glut</text><text x="240" y="130" font-size="14" fill="#fff" text-anchor="middle" font-weight="800">Fels</text>` },
   { t: 'Dein Ziel', txt: 'Finde die 5 Relikte der Erbauer – sie leuchten im Dunkeln. Mit allen fünf öffnest du das Tor zum Herz der Tiefe! Tasten: Pfeile/WASD, Leertaste = Basis, 1–4 = Gegenstände, Esc = Pause.',
-    svg: () => `<text x="150" y="80" font-size="34" text-anchor="middle" letter-spacing="6">⚙️🗺️🏮🔮🗝️</text><g style="animation:hBob 1.5s infinite"><text x="150" y="150" font-size="52" text-anchor="middle">💖</text></g>` },
+    svg: () => `<text x="150" y="80" font-size="34" text-anchor="middle" letter-spacing="6"></text><g style="animation:hBob 1.5s infinite"><text x="150" y="150" font-size="52" text-anchor="middle"></text></g>` },
 ];
 let howPage = 0;
 function openHow(from) { G.howReturn = from; howPage = 0; setState('how'); renderHow(); }
@@ -1398,7 +1399,7 @@ function renderHow() {
   $('howArt').innerHTML = '<svg viewBox="0 0 300 190">' + p.svg() + '</svg>';
   $('howDots').innerHTML = HOW.map((_, i) => '<i class="' + (i === howPage ? 'on' : '') + '"></i>').join('');
   $('howBack').disabled = howPage === 0;
-  $('howNext').textContent = howPage === HOW.length - 1 ? 'Fertig ✓' : 'Weiter ▶';
+  $('howNext').textContent = howPage === HOW.length - 1 ? 'Fertig ✓' : 'Weiter ';
 }
 
 // =========================================================

@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head>
+<script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Gezeitenblatt Solo</title>
@@ -82,7 +83,7 @@ table.sc td.r{text-align:right;font-weight:800}
 <body>
 <canvas id="gl"></canvas>
 <button id="menuBtn" aria-label="Menü">☰</button>
-<div id="test" class="hud">🤖 gegen den Bot</div>
+<div id="test" class="hud"> gegen den Bot</div>
 <div id="status" class="hud"></div>
 <div id="acts" class="hud">
  <button id="bPlay" class="btn on">Ausspielen</button>
@@ -1204,7 +1205,7 @@ function readCfg(s) {
   const st = s.stapeln === undefined ? 1 : (s.stapeln === true || s.stapeln === 1 || s.stapeln === 'true') ? 1 : 0;
   return { ziel: z, st };
 }
-function setLvlText() { $('#test').style.display = 'block'; $('#test').textContent = '🤖 gegen den Bot · ' + botLvl; }
+function setLvlText() { $('#test').style.display = 'block'; $('#test').textContent = ' gegen den Bot · ' + botLvl; }
 function titleUi() {
   $('#tCont').style.display = resumed ? '' : 'none';
   $('#tPlay').textContent = resumed ? 'Neue Partie' : 'Spielen';
@@ -1212,7 +1213,7 @@ function titleUi() {
   $('#tstat').textContent = 'Bot ' + botLvl + ': ' + st.s + ' Siege · ' + st.n + ' Niederlagen · ' + st.u + ' unentschieden · Serie ' + (save.serie | 0) + ' (Rekord ' + (save.best | 0) + ')';
 }
 function newGame() {
-  mode = 'solo'; seat = 0; N = 2; names = ['Du', 'Bot 🤖']; cfg = readCfg(plySet);
+  mode = 'solo'; seat = 0; N = 2; names = ['Du', 'Bot ']; cfg = readCfg(plySet);
   save.partien = (save.partien | 0) + 1;
   botTok++; botThink = false; botRes = null; resumed = false;
   G = newMatch(N, cfg, randSeed(), save.partien % 2 === 1 ? 0 : 1); lastGood = G; ver = 0; dealtOnce = false; endSent = false; sel = []; pend = null;
@@ -1221,7 +1222,7 @@ function newGame() {
   if (started) { dealtOnce = true; G3.deal(G, afterTurnChange); }
 }
 function initGame() {
-  mode = 'solo'; seat = 0; N = 2; names = ['Du', 'Bot 🤖'];
+  mode = 'solo'; seat = 0; N = 2; names = ['Du', 'Bot '];
   if (save.partie) {
     try {
       const g = unpack(save.partie);
@@ -1352,7 +1353,7 @@ function bots(dt) {
 
 // ---------- Runden- und Endbildschirm ----------
 function scoreTable(GG, hi) {
-  const r = ranking(GG), medal = ['🥇', '🥈', '🥉', '4.'];
+  const r = ranking(GG), medal = ['', '', '', '4.'];
   return r.map((s, i) => '<tr><td>' + (GG.done ? medal[i] + ' ' : '') + esc(nm(s)) + (GG.out[s] ? ' <small>(aufgegeben)</small>' : '') + (hi === s ? ' <b style="color:#ffc83a">+' + GG.lr.pts + '</b>' : '') +
     '<div class="bar"><i style="width:' + Math.min(100, GG.sc[s] / GG.cfg.ziel * 100) + '%"></i></div></td><td class="r">' + GG.sc[s] + '</td></tr>').join('');
 }
@@ -1567,7 +1568,7 @@ function hud() {
     if (pend) st = pend.fit ? 'Ausspielen oder behalten?' : 'Passt nicht …';
     else if (G.pen > 0) { st = 'Du musst ' + G.pen + ' Karten ziehen!'; sm = G.cfg.st ? 'Oder mit +2 / Wirbel weitergeben' : 'Tippe auf den Stapel'; }
     else { st = 'Du bist dran!'; sm = G.H[seat].some(id => fits(G, id)) ? (sel.length ? 'Ausspielen oder auf den Ablagestapel tippen' : 'Tippe eine passende Karte an') : 'Nichts passt – tippe auf den Stapel'; }
-  } else st = '🤖 überlegt …';
+  } else st = ' überlegt …';
   const txt = st + '|' + sm;
   if (txt !== lastTxt) { lastTxt = txt; $('#status').innerHTML = esc(st) + (sm ? '<small>' + esc(sm) + '</small>' : ''); }
   // Knöpfe

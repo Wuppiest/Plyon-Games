@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head>
+<script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Kadaverkante</title>
@@ -86,7 +87,7 @@ button:disabled{opacity:.4;filter:grayscale(.6)}
   <div id="ctl">
     <div id="status">Lädt …</div>
     <div id="cards"></div>
-    <div id="btns"><button id="btnReset">Zurücksetzen</button><button id="btnNone">Kein Angriff</button><button id="btnGo" class="main">Befehle abschicken</button><button id="btnSkip">Schneller ⏩</button></div>
+    <div id="btns"><button id="btnReset">Zurücksetzen</button><button id="btnNone">Kein Angriff</button><button id="btnGo" class="main">Befehle abschicken</button><button id="btnSkip">Schneller </button></div>
   </div>
 </div>
 
@@ -784,7 +785,7 @@ function renderChips(scOverride){
     h+='<div class="chip'+(G.turn===s&&!S.fin?' turn':'')+(S.out[s]?' out':'')+'" style="border-left:5px solid '+COLS[s]+'">'+
       (ini>=0&&!S.fin?'<span class="ini" style="background:'+COLS[s]+'">#'+(ini+1)+'</span>':'')+
       '<div class="nm"><span class="dot" style="background:'+COLS[s]+'"></span>'+esc(nameOf(s))+(s===G.seat&&!G.test?' (du)':'')+'</div>'+
-      '<div class="sc">'+sc[s]+(sc[s]===best&&best>0?' <span style="font-size:13px">💀</span>':'')+'</div><div class="st">'+st+'</div></div>';
+      '<div class="sc">'+sc[s]+(sc[s]===best&&best>0?' <span style="font-size:13px"></span>':'')+'</div><div class="st">'+st+'</div></div>';
   }
   el.innerHTML=h;
   $('rnd').innerHTML=S.rd===0?'Aufstellung':S.fin?'Ende':'Runde '+S.rd+'/'+S.R+(isNight(S.rd)?' <span class="moon">● Blutmond</span>':(isNight(S.rd+1)&&S.rd<S.R?' <span style="color:#a77">· Blutmond naht</span>':''));
@@ -805,7 +806,7 @@ function renderCards(){
     else{const dr=draft[u.i];const att=['Axt: 2 Schaden','Haken: 2 weit schieben','Flinte: 4 weit, 2 Schaden'][u.t];
       if(u.t===2&&u.c>0)o='lädt nach (nächste Runde)';else o=att;
       if(myTurn())o=dr?((dr.path.length?'➜ '+dr.path.length+' Schritt'+(dr.path.length>1?'e':''):'bleibt')+(dr.d>=0?' + '+['Hieb','Stoß','Schuss'][u.t]+' '+'↑→↓←'[(dr.d+vk)%4]:'')):'bleibt stehen'}
-    ci.innerHTML='<div class="cn">'+UNAME[u.t]+'</div><div class="ch">'+'♥'.repeat(Math.max(0,u.h))+'<span style="color:#444">'+'♥'.repeat(Math.max(0,3-u.h))+'</span></div><div class="co">'+o+'</div>';
+    ci.innerHTML='<div class="cn">'+UNAME[u.t]+'</div><div class="ch">'+''.repeat(Math.max(0,u.h))+'<span style="color:#444">'+''.repeat(Math.max(0,3-u.h))+'</span></div><div class="co">'+o+'</div>';
     d.classList.toggle('sel',sel===u.i);d.classList.toggle('down',u.x<0);
   }
 }
@@ -839,7 +840,7 @@ function showEnd(){
   const place=rk.ranking.indexOf(G.seat)+1;
   $('endT').textContent=rk.winner===G.seat?'Sieg! Das Dach gehört dir.':(rk.winner===null&&place===1?'Gleichstand an der Spitze!':'Platz '+place+' von '+S.n);
   $('endP').textContent=S.fin?'Alle '+S.R+' Runden überstanden. Unten auf der Straße stapeln sich die Reste.':'Die Partie ist vorbei.';
-  $('rank').innerHTML=rk.ranking.map((s,i)=>'<div style="border-left:6px solid '+COLS[s]+'"><span>'+(i+1)+'. '+esc(nameOf(s))+(S.out[s]?' (aufgegeben)':'')+'</span><span>'+S.sc[s]+' P · '+S.ki[s]+' 💀</span></div>').join('');
+  $('rank').innerHTML=rk.ranking.map((s,i)=>'<div style="border-left:6px solid '+COLS[s]+'"><span>'+(i+1)+'. '+esc(nameOf(s))+(S.out[s]?' (aufgegeben)':'')+'</span><span>'+S.sc[s]+' P · '+S.ki[s]+' </span></div>').join('');
   ov('end',true);if(rk.winner===G.seat)sfx('chime');
 }
 

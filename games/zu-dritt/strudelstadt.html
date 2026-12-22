@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head>
+<script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Strudelstadt</title>
@@ -61,9 +62,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 <body>
 <div id="gl"></div>
 <div id="oben"><div id="spieler"></div>
-  <div id="rechts"><button class="knopf" id="blickBtn" title="Blick zurücksetzen">🧭</button><button class="knopf" id="tonBtn" title="Ton">🔊</button><button class="knopf" id="menuBtn" title="Menü">⏸</button></div></div>
+  <div id="rechts"><button class="knopf" id="blickBtn" title="Blick zurücksetzen"></button><button class="knopf" id="tonBtn" title="Ton"></button><button class="knopf" id="menuBtn" title="Menü"></button></div></div>
 <div id="unten"><div id="status"></div>
-  <div id="aktionen"><button class="knopf" id="zurueckBtn">↩ Zurück</button><button class="knopf" id="ohneBtn">Ohne Bauen</button><button class="knopf haupt" id="sendBtn">✓ Zug abschicken</button></div></div>
+  <div id="aktionen"><button class="knopf" id="zurueckBtn"> Zurück</button><button class="knopf" id="ohneBtn">Ohne Bauen</button><button class="knopf haupt" id="sendBtn">✓ Zug abschicken</button></div></div>
 <div id="toast"></div>
 <div id="ov"><div id="karte"></div></div>
 <script>
@@ -353,7 +354,7 @@ function menuKarte() {
   var gr = ['Niedrig', 'Mittel', 'Hoch'];
   var h = '<h2>Pause</h2><div class="zeile" style="margin-bottom:10px">' +
     gr.map(function (n, i) { return '<button class="knopf gr' + (SAVE.grafik === i ? ' an' : '') + '" data-g="' + i + '">' + n + '</button>'; }).join('') + '</div><p>Grafik</p>' +
-    '<div class="knoepfe"><button class="knopf haupt" id="weiterBtn">Weiter</button><button class="knopf" id="tonBtn2">' + (SAVE.ton ? '🔊 Ton an' : '🔇 Ton aus') + '</button>' +
+    '<div class="knoepfe"><button class="knopf haupt" id="weiterBtn">Weiter</button><button class="knopf" id="tonBtn2">' + (SAVE.ton ? ' Ton an' : ' Ton aus') + '</button>' +
     '<button class="knopf" id="hilfeBtn">So geht’s</button>' + (G.test || G.status === 'done' || G.aufgegeben ? '' : '<button class="knopf rot" id="aufBtn">Aufgeben</button>') + '</div>';
   karte(h);
   el('weiterBtn').onclick = function () { zu(); G.pause = false; };
@@ -783,7 +784,7 @@ function grafikAnwenden() {
   if (wasser.bubbles) wasser.bubbles.visible = g > 0;
   groesse();
 }
-function tonAnwenden() { if (master) master.gain.value = SAVE.ton ? 0.5 : 0; el('tonBtn').textContent = SAVE.ton ? '🔊' : '🔇'; }
+function tonAnwenden() { if (master) master.gain.value = SAVE.ton ? 0.5 : 0; el('tonBtn').textContent = SAVE.ton ? '' : ''; }
 var ptr = {}, tapInfo = null, pinch0 = 0;
 function eingabe() {
   var c = R.domElement;

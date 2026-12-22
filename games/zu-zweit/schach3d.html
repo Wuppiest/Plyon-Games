@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head>
+<script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Schach 3D</title>
@@ -145,17 +146,17 @@ button { font: inherit; color: inherit; cursor: pointer; border: none; }
 
 <div class="schicht" id="menue"><div class="fenster">
   <h2 style="text-align:center">Menü</h2>
-  <button class="eintrag" data-m="hilfe"><span class="ico">📖</span>So geht's</button>
-  <button class="eintrag" data-m="ueben"><span class="ico">🎯</span><span id="uebenText">Übungsbrett gegen den Computer</span></button>
-  <button class="eintrag" data-m="stufe"><span class="ico">🤖</span>Computer-Stärke<span class="wert" id="wStufe"></span></button>
-  <button class="eintrag" data-m="liste"><span class="ico">📜</span>Zugliste</button>
-  <button class="eintrag" data-m="bestaetigen"><span class="ico">✅</span>Züge bestätigen<span class="wert" id="wBest"></span></button>
-  <button class="eintrag" data-m="ansicht"><span class="ico">👁️</span>Ansicht<span class="wert" id="wAnsicht"></span></button>
-  <button class="eintrag" data-m="grafik"><span class="ico">✨</span>Grafik<span class="wert" id="wGrafik"></span></button>
-  <button class="eintrag" data-m="ton"><span class="ico">🔊</span>Ton<span class="wert" id="wTon"></span></button>
-  <button class="eintrag" data-m="remis"><span class="ico">🤝</span>Remis anbieten</button>
-  <button class="eintrag" data-m="neu"><span class="ico">🔄</span>Neue Partie</button>
-  <button class="eintrag" data-m="aufgeben"><span class="ico">🏳️</span>Aufgeben</button>
+  <button class="eintrag" data-m="hilfe"><span class="ico"></span>So geht's</button>
+  <button class="eintrag" data-m="ueben"><span class="ico"></span><span id="uebenText">Übungsbrett gegen den Computer</span></button>
+  <button class="eintrag" data-m="stufe"><span class="ico"></span>Computer-Stärke<span class="wert" id="wStufe"></span></button>
+  <button class="eintrag" data-m="liste"><span class="ico"></span>Zugliste</button>
+  <button class="eintrag" data-m="bestaetigen"><span class="ico"></span>Züge bestätigen<span class="wert" id="wBest"></span></button>
+  <button class="eintrag" data-m="ansicht"><span class="ico"></span>Ansicht<span class="wert" id="wAnsicht"></span></button>
+  <button class="eintrag" data-m="grafik"><span class="ico"></span>Grafik<span class="wert" id="wGrafik"></span></button>
+  <button class="eintrag" data-m="ton"><span class="ico"></span>Ton<span class="wert" id="wTon"></span></button>
+  <button class="eintrag" data-m="remis"><span class="ico"></span>Remis anbieten</button>
+  <button class="eintrag" data-m="neu"><span class="ico"></span>Neue Partie</button>
+  <button class="eintrag" data-m="aufgeben"><span class="ico"></span>Aufgeben</button>
   <div class="reihe" style="margin-top:8px"><button class="knopf" data-m="zu">Schließen</button></div>
 </div></div>
 
@@ -1490,8 +1491,8 @@ var Grafik = (function () {
     if (endeGezeigt === schluessel) return;
     endeGezeigt = schluessel;
     var meine = farbe(G, G.sitz), titel, text, gewonnen = false;
-    if (e.sieger === meine) { titel = 'Du hast gewonnen! 🎉'; text = e.grund + '. Stark gespielt!'; gewonnen = true; }
-    else if (e.sieger === null) { titel = 'Unentschieden 🤝'; text = e.grund + '. Ihr wart gleich stark!'; }
+    if (e.sieger === meine) { titel = 'Du hast gewonnen! '; text = e.grund + '. Stark gespielt!'; gewonnen = true; }
+    else if (e.sieger === null) { titel = 'Unentschieden '; text = e.grund + '. Ihr wart gleich stark!'; }
     else if (e.sieger) { titel = (G.modus === 'uebung' ? 'Der Computer' : gegnerName(G)) + ' hat gewonnen'; text = e.grund + '. Gut gekämpft – beim nächsten Mal klappt es!'; }
     else { titel = 'Partie vorbei'; text = e.grund; }
     $('sTitel').textContent = titel; $('sText').textContent = text;

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
+<script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Garbenturm</title>
@@ -80,7 +81,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#2a1f33;color:#fff3d
  <canvas id="hcv" width="480" height="280"></canvas>
  <p id="htext"></p>
  <div id="hdots"></div>
- <div class="row"><button class="btn dk" id="hPrev">◀</button><button class="btn" id="hNext">Weiter ▶</button></div>
+ <div class="row"><button class="btn dk" id="hPrev"></button><button class="btn" id="hNext">Weiter </button></div>
 </div></div>
 
 <div class="ov" id="pause"><div class="card">
@@ -625,7 +626,7 @@ let hIdx=0;
 function showHelp(){hIdx=0;$('help').classList.add('show');renderHelp();}
 function renderHelp(){const sc=SCENES[hIdx];$('hhead').textContent=sc.h;$('htext').innerHTML=sc.x;
  $('hdots').innerHTML=SCENES.map((_,i)=>'<i class="'+(i===hIdx?'on':'')+'"></i>').join('');
- $('hPrev').disabled=hIdx===0;$('hNext').textContent=hIdx===SCENES.length-1?'Fertig ✓':'Weiter ▶';}
+ $('hPrev').disabled=hIdx===0;$('hNext').textContent=hIdx===SCENES.length-1?'Fertig ✓':'Weiter ';}
 function sizeMini(c){const w=c.clientWidth||300,h=Math.round(w*c.height/c.width);const d=Math.min(window.devicePixelRatio||1,2);if(c._w!==w){c._w=w;c.width=Math.round(w*d);c.height=Math.round(h*d);c._d=d;c._h=h;}return [c.getContext('2d'),w,c._h,c._d];}
 const TITLE_SC={cells:R2,head:2.4};
 function titleScene(t){const p=t%6;const st={'-1,0':[0,0,1,0],'1,-1':[1,1,1],'0,1':[2,2],'1,1':[2]};
@@ -641,8 +642,8 @@ function hud(){
   el.querySelector('.nm').textContent=(p===me()&&net.mode==='plyon'?net.names[p]+' (du)':nm(p));
   let pts=V?V.pts[p]:0;if(festT>1.1&&festPts)pts-=festPts.add[p];el.querySelector('.pt').textContent=pts;
   const aus=V&&V.aus[p]||(p===me()&&net.resigned);
-  el.querySelector('.sub').textContent=!V?'':aus?'hat aufgegeben':V.phase==='setup'?'baut auf …':'🧺'+(V.k-V.placed[p])+' · Fest +'+pr[p];
-  let ck='';if(net.clock&&net.clock[p]!=null){let ms=net.clock[p];if(p===ct&&net.status==='play')ms-=performance.now()-net.clockAt;ck='⏱ '+fmtClock(ms);}
+  el.querySelector('.sub').textContent=!V?'':aus?'hat aufgegeben':V.phase==='setup'?'baut auf …':''+(V.k-V.placed[p])+' · Fest +'+pr[p];
+  let ck='';if(net.clock&&net.clock[p]!=null){let ms=net.clock[p];if(p===ct&&net.status==='play')ms-=performance.now()-net.clockAt;ck=' '+fmtClock(ms);}
   el.querySelector('.clk').textContent=ck;
   el.classList.toggle('on',p===ct&&!!V&&!V.done);el.classList.toggle('out',!!aus);}
  let m='',m2='';

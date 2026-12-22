@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
+<script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Dachgebot</title>
@@ -51,7 +52,7 @@ html,body{width:100vw;height:100vh;overflow:hidden;position:fixed;inset:0;backgr
 <div id="hud">
   <button class="btn sec" id="bMenu" aria-label="Pause">❚❚</button>
   <div id="status">Dachgebot<br><span id="lotc"></span></div>
-  <button class="btn sec" id="bSnd" aria-label="Ton">🔊</button>
+  <button class="btn sec" id="bSnd" aria-label="Ton"></button>
 </div>
 <div id="ctrl">
   <div id="bidBox" style="display:flex;gap:6px;align-items:center">
@@ -255,7 +256,7 @@ function initAudio(){
     startMusic()}
   if(AC.state==='suspended'&&!panic)AC.resume()}
 function setSound(on){soundOn=on;if(master)master.gain.setTargetAtTime(on?.7:0,AC.currentTime,.05);
-  document.getElementById('bSnd').textContent=on?'🔊':'🔈';document.getElementById('bSnd2').textContent='Ton: '+(on?'an':'aus');writeSave()}
+  document.getElementById('bSnd').textContent=on?'':'';document.getElementById('bSnd2').textContent='Ton: '+(on?'an':'aus');writeSave()}
 function tone(f,d,type,v,when,to,bus){if(!AC||!soundOn)return;const t=AC.currentTime+(when||0);const o=AC.createOscillator(),g=AC.createGain();
   o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v||.2,t+.01);g.gain.exponentialRampToValueAtTime(.0008,t+d);
@@ -575,7 +576,7 @@ function scheduleAI(){clearTimeout(aiTimer);if(mode!=='test'||!G||G.phase==='don
 function toast(t){const e=document.getElementById('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2600)}
 function showEnd(){if(!G||G.phase!=='done'||endShown)return;endShown=true;const rk=ranking(G),ul=document.getElementById('rank');ul.innerHTML='';
   rk.forEach((s,i)=>{const sc=score(G.roofs[s],G.coins[s]);const li=document.createElement('li');
-    li.innerHTML=`<b>${G.res[s]?'–':['🏆','2','3','4'][i]}</b><span class="n" style="color:${PCOL[s]}">${s===mySeat&&mode!=='plyon'?'Du':nm(s)}<small>Module ${sc.mod} · Magnete ${sc.mag} · Sorten ${sc.set} · Taler ${sc.coin}</small></span><span class="pt">${G.res[s]?'raus':sc.total}</span>`;ul.appendChild(li)});
+    li.innerHTML=`<b>${G.res[s]?'–':['','2','3','4'][i]}</b><span class="n" style="color:${PCOL[s]}">${s===mySeat&&mode!=='plyon'?'Du':nm(s)}<small>Module ${sc.mod} · Magnete ${sc.mag} · Sorten ${sc.set} · Taler ${sc.coin}</small></span><span class="pt">${G.res[s]?'raus':sc.total}</span>`;ul.appendChild(li)});
   const iWon=rk[0]===mySeat;document.getElementById('endT').textContent=iWon?'Du hast das schönste Dach!':'Feierabend!';
   document.getElementById('endP').textContent=iWon?'Die ganze Stadt schaut zu deinem Dach hinauf.':(nm(rk[0])+' hat das schönste Dach gebaut.');
   document.getElementById('bAgain').style.display=mode==='test'?'':'none';

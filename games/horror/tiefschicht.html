@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
+<script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0b0d0c">
@@ -155,10 +156,10 @@ button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulat
   <div id="fadenkreuz"></div>
   <div class="oben">
     <div class="anz"><div id="uhr">00:00</div><div class="klein muted" id="ort">Tunnel</div></div>
-    <div class="anz">❤️ <span id="hpT">100</span><div class="mini"><i id="hpB" style="background:#e5534b;width:100%"></i></div></div>
-    <div class="anz">🔦 <span id="lampT">100%</span><div class="mini"><i id="lampB" style="background:var(--gelb);width:100%"></i></div></div>
-    <div class="anz">📼 <span id="filmT">1:30</span><div class="mini"><i id="filmB" style="background:var(--rot);width:100%"></i></div></div>
-    <button id="pauseBtn" aria-label="Pause">⏸</button>
+    <div class="anz"> <span id="hpT">100</span><div class="mini"><i id="hpB" style="background:#e5534b;width:100%"></i></div></div>
+    <div class="anz"> <span id="lampT">100%</span><div class="mini"><i id="lampB" style="background:var(--gelb);width:100%"></i></div></div>
+    <div class="anz"> <span id="filmT">1:30</span><div class="mini"><i id="filmB" style="background:var(--rot);width:100%"></i></div></div>
+    <button id="pauseBtn" aria-label="Pause"></button>
   </div>
   <div id="tipp" style="opacity:0"></div>
   <button id="aktion" class="hidden"></button>
@@ -166,13 +167,13 @@ button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulat
 </div>
 <div id="touch" class="hidden">
   <div id="stick"><i></i></div>
-  <button class="knopf rec" id="tRec">⏺<small>Kamera</small></button>
-  <button class="knopf" id="tLampe">🔦<small>Lampe</small></button>
-  <button class="knopf" id="tRenn">🏃<small>Rennen</small></button>
-  <button class="knopf" id="tDuck">🧎<small>Ducken</small></button>
+  <button class="knopf rec" id="tRec"><small>Kamera</small></button>
+  <button class="knopf" id="tLampe"><small>Lampe</small></button>
+  <button class="knopf" id="tRenn"><small>Rennen</small></button>
+  <button class="knopf" id="tDuck"><small>Ducken</small></button>
 </div>
 <div id="gslotsWrap" class="hidden" style="position:fixed;inset:0;z-index:12;pointer-events:none"><div id="gslots"></div></div>
-<div id="player" class="hidden"><div class="unten"><button class="btn klein" id="pPlay">⏸</button><div class="balken" id="pBar"><i style="width:0%"></i></div><button class="btn klein" id="pZu">✕ Schließen</button></div></div>
+<div id="player" class="hidden"><div class="unten"><button class="btn klein" id="pPlay"></button><div class="balken" id="pBar"><i style="width:0%"></i></div><button class="btn klein" id="pZu">✕ Schließen</button></div></div>
 <div id="scr"></div>
 <div id="modal" class="hidden"><div class="box"></div></div>
 <div id="toast" style="opacity:0"></div>
@@ -203,31 +204,31 @@ const CFG = { frist: 3, schwierigkeit: 'normal', tagesausflug: true, startgeld: 
 // ---------- Wesen ----------
 // base = Punkte pro Sekunde bei perfekter Aufnahme, rar = Seltenheits-Faktor
 const WESEN = {
-  taubenmann: { name: 'Taubenmann', ic: '🕺', base: 9, rar: 1.0, gefahr: 0,
+  taubenmann: { name: 'Taubenmann', ic: '', base: 9, rar: 1.0, gefahr: 0,
     text: 'Ein Mann im Federmantel. Er tanzt unter brummenden Neonröhren. Leuchtest du ihn zu lange an, wird er schüchtern und flattert weg.',
     tipp: 'Harmlos. Filme ihn beim Tanzen und halte Abstand, sonst wird er scheu.' },
-  durchsage: { name: 'Die Durchsage', ic: '📢', base: 7, rar: 1.0, gefahr: 1,
+  durchsage: { name: 'Die Durchsage', ic: '', base: 7, rar: 1.0, gefahr: 1,
     text: 'Ein Kopf aus alten Lautsprechern an der Decke einer Station. Bist du laut, ruft er dich aus, und dann kommen andere Wesen nachsehen.',
     tipp: 'Selbst harmlos. In Stationen leise gehen, sonst ruft sie dich aus.' },
-  schaffner: { name: 'Der Schaffner', ic: '🎫', base: 14, rar: 1.4, gefahr: 3,
+  schaffner: { name: 'Der Schaffner', ic: '', base: 14, rar: 1.4, gefahr: 3,
     text: 'Er trägt eine Mütze, hat kein Gesicht, und seine Zange klackt. Er bewegt sich nur, wenn du ihn nicht ansiehst.',
     tipp: 'Schau ihn an und geh rückwärts weg. Mit dem Stativ kannst du ihn filmen, wenn er sich bewegt.' },
-  lauscher: { name: 'Der Lauscher', ic: '👂', base: 12, rar: 1.3, gefahr: 3,
+  lauscher: { name: 'Der Lauscher', ic: '', base: 12, rar: 1.3, gefahr: 3,
     text: 'Er ist blind, hat riesige Ohren und schläft in Sackgassen. Jedes laute Geräusch weckt ihn, und dann jagt er dem Geräusch nach.',
     tipp: 'Duck dich oder bleib stehen. Mit einer Knallerbse lockst du ihn weg.' },
-  schleppe: { name: 'Schattenschleppe', ic: '🌑', base: 13, rar: 1.6, gefahr: 2,
+  schleppe: { name: 'Schattenschleppe', ic: '', base: 13, rar: 1.6, gefahr: 2,
     text: 'Ein langer Schatten mit Augen, der im Dunkeln kriecht. Licht hasst sie, und im Lampenschein kreischt sie und flieht.',
     tipp: 'Lass die Lampe an und bleib nahe bei Neonlicht. Ist der Akku leer, wird es gefährlich.' },
-  pendler: { name: 'Der Pendler', ic: '📰', base: 11, rar: 1.2, gefahr: 2,
+  pendler: { name: 'Der Pendler', ic: '', base: 11, rar: 1.2, gefahr: 2,
     text: 'Ein sehr großer Mann mit Zeitung, der immer im Kreis durch die Station läuft. Filmst du ihn zu lange aus der Nähe, wird er wütend.',
     tipp: 'Halte Abstand. Wird er wütend, renn weg. Nach ein paar Sekunden ist er müde.' },
-  kabelsalat: { name: 'Kabelsalat', ic: '🐙', base: 8, rar: 1.1, gefahr: 1,
+  kabelsalat: { name: 'Kabelsalat', ic: '', base: 8, rar: 1.1, gefahr: 1,
     text: 'Ein Knäuel aus Kabeln an der Tunneldecke, das funkt und zuckt. Wer aufrecht darunter durchläuft, wird gepackt.',
     tipp: 'Leuchte an die Decke. Unter ihm durch nur geduckt.' },
-  automatenoma: { name: 'Automaten-Oma', ic: '🥤', base: 10, rar: 2.0, gefahr: 0,
+  automatenoma: { name: 'Automaten-Oma', ic: '', base: 10, rar: 2.0, gefahr: 0,
     text: 'Ein alter Getränkeautomat mit Beinen und Kopftuch. Sie watschelt durch die Tunnel und verschenkt manchmal eine Dose.',
     tipp: 'Harmlos und selten. Folge ihr, vielleicht verschenkt sie etwas.' },
-  geisterzug: { name: 'Geisterzug', ic: '🚇', base: 30, rar: 2.5, gefahr: 3,
+  geisterzug: { name: 'Geisterzug', ic: '', base: 30, rar: 2.5, gefahr: 3,
     text: 'Ein Zug ohne Fahrer, mit leuchtenden, leeren Fenstern. Vorher hört man das Horn. Um 04:00 Uhr kommt der letzte Zug.',
     tipp: 'Wenn du das Horn hörst: runter von den Gleisen, in eine Nische oder auf den Bahnsteig.' }
 };
@@ -236,22 +237,22 @@ const WESEN_IDS = Object.keys(WESEN);
 // ---------- Ausrüstung ----------
 // typ 'teil' = kommt in einen Rucksack-Platz. typ 'upg' = dauerhafte Verbesserung.
 const WAREN = {
-  akku:      { typ: 'teil', ic: '🔋', name: 'Ersatz-Akku', preis: 35, text: 'Lädt die Taschenlampe wieder voll.' },
-  blitz:     { typ: 'teil', ic: '⚡', name: 'Blitzlicht', preis: 55, ladung: 3, text: '3 Blitze. Blendet Wesen kurz und gibt viele Aufrufe, wenn du es filmst.' },
-  erbse:     { typ: 'teil', ic: '💥', name: 'Knallerbsen', preis: 30, ladung: 3, text: '3 Würfe. Macht weit weg einen Knall und lockt Wesen dorthin.' },
-  hilfe:     { typ: 'teil', ic: '🩹', name: 'Erste Hilfe', preis: 45, text: 'Heilt 50 Lebenspunkte.' },
-  stab:      { typ: 'teil', ic: '🧪', name: 'Leuchtstäbe', preis: 20, ladung: 3, text: '3 Stäbe. Leg Licht auf den Boden, dann hält die Schattenschleppe Abstand.' },
-  stativ:    { typ: 'teil', ic: '📐', name: 'Stativ', preis: 90, dauer: true, text: 'Stell die Kamera ab und filme dich selbst mit Wesen. Selfies geben viele Aufrufe!' },
-  drohne:    { typ: 'teil', ic: '🛸', name: 'Kamera-Drohne „Summer“', preis: 260, dauer: true, text: 'Fliegt hinter dir her und filmt dich, 75 Sekunden Flugzeit. Summt leise.' },
-  lampe2:    { typ: 'upg', ic: '🔦', name: 'Starke Taschenlampe', preis: 120, text: 'Leuchtet weiter, und der Akku hält länger.' },
-  lampe3:    { typ: 'upg', ic: '🌟', name: 'Profi-Strahler', preis: 300, braucht: 'lampe2', text: 'Sehr weit, sehr hell, sehr langer Akku.' },
-  film2:     { typ: 'upg', ic: '📼', name: 'Großer Kamera-Akku', preis: 150, text: 'Filmzeit 90 → 120 Sekunden.' },
-  film3:     { typ: 'upg', ic: '🎞️', name: 'Riesen-Kamera-Akku', preis: 340, braucht: 'film2', text: 'Filmzeit 120 → 150 Sekunden.' },
-  mikro:     { typ: 'upg', ic: '🎙️', name: 'Mikrofon', preis: 180, text: '+25 % Aufrufe. Geräusche wie Durchsagen und Schreie zählen mit.' },
-  weit:      { typ: 'upg', ic: '🔭', name: 'Weitwinkel-Linse', preis: 160, text: 'Größerer Bildausschnitt, mehr Wesen passen ins Bild.' },
-  schuhe:    { typ: 'upg', ic: '👟', name: 'Leise Laufschuhe', preis: 140, text: 'Rennen ist 15 % schneller und leiser.' },
-  tasche:    { typ: 'upg', ic: '🎒', name: 'Umhängetasche', preis: 200, text: 'Ein 4. Platz im Rucksack.' },
-  kamera:    { typ: 'neu', ic: '📹', name: 'Neue Kamera', preis: 120, text: 'Ersatz, falls deine Kamera unten liegt. Ohne Kamera filmst du nur mit dem Handy (schlechter).' }
+  akku:      { typ: 'teil', ic: '', name: 'Ersatz-Akku', preis: 35, text: 'Lädt die Taschenlampe wieder voll.' },
+  blitz:     { typ: 'teil', ic: '', name: 'Blitzlicht', preis: 55, ladung: 3, text: '3 Blitze. Blendet Wesen kurz und gibt viele Aufrufe, wenn du es filmst.' },
+  erbse:     { typ: 'teil', ic: '', name: 'Knallerbsen', preis: 30, ladung: 3, text: '3 Würfe. Macht weit weg einen Knall und lockt Wesen dorthin.' },
+  hilfe:     { typ: 'teil', ic: '', name: 'Erste Hilfe', preis: 45, text: 'Heilt 50 Lebenspunkte.' },
+  stab:      { typ: 'teil', ic: '', name: 'Leuchtstäbe', preis: 20, ladung: 3, text: '3 Stäbe. Leg Licht auf den Boden, dann hält die Schattenschleppe Abstand.' },
+  stativ:    { typ: 'teil', ic: '', name: 'Stativ', preis: 90, dauer: true, text: 'Stell die Kamera ab und filme dich selbst mit Wesen. Selfies geben viele Aufrufe!' },
+  drohne:    { typ: 'teil', ic: '', name: 'Kamera-Drohne „Summer“', preis: 260, dauer: true, text: 'Fliegt hinter dir her und filmt dich, 75 Sekunden Flugzeit. Summt leise.' },
+  lampe2:    { typ: 'upg', ic: '', name: 'Starke Taschenlampe', preis: 120, text: 'Leuchtet weiter, und der Akku hält länger.' },
+  lampe3:    { typ: 'upg', ic: '', name: 'Profi-Strahler', preis: 300, braucht: 'lampe2', text: 'Sehr weit, sehr hell, sehr langer Akku.' },
+  film2:     { typ: 'upg', ic: '', name: 'Großer Kamera-Akku', preis: 150, text: 'Filmzeit 90 → 120 Sekunden.' },
+  film3:     { typ: 'upg', ic: '', name: 'Riesen-Kamera-Akku', preis: 340, braucht: 'film2', text: 'Filmzeit 120 → 150 Sekunden.' },
+  mikro:     { typ: 'upg', ic: '', name: 'Mikrofon', preis: 180, text: '+25 % Aufrufe. Geräusche wie Durchsagen und Schreie zählen mit.' },
+  weit:      { typ: 'upg', ic: '', name: 'Weitwinkel-Linse', preis: 160, text: 'Größerer Bildausschnitt, mehr Wesen passen ins Bild.' },
+  schuhe:    { typ: 'upg', ic: '', name: 'Leise Laufschuhe', preis: 140, text: 'Rennen ist 15 % schneller und leiser.' },
+  tasche:    { typ: 'upg', ic: '', name: 'Umhängetasche', preis: 200, text: 'Ein 4. Platz im Rucksack.' },
+  kamera:    { typ: 'neu', ic: '', name: 'Neue Kamera', preis: 120, text: 'Ersatz, falls deine Kamera unten liegt. Ohne Kamera filmst du nur mit dem Handy (schlechter).' }
 };
 
 // ---------- Kanal-Stufen ----------
@@ -267,24 +268,24 @@ function zielFuer(stufe) {
 
 // ---------- Abzeichen ----------
 const ABZEICHEN = {
-  zurueck:   ['🚪', 'Wieder oben', 'Komm das erste Mal lebend zurück.'],
-  uebung:    ['🎓', 'Probefahrt', 'Schaffe den Übungs-Ausflug.'],
-  alle:      ['📖', 'Alle Wesen gefilmt', 'Filme jedes Wesen im Sammelbuch.'],
-  million:   ['💎', 'Eine Million', 'Ein Video mit 1.000.000 Aufrufen.'],
-  zehntausend: ['🔥', 'Durchgestartet', 'Ein Video mit 10.000 Aufrufen.'],
-  dunkel:    ['🕶️', 'Ohne Licht zurück', 'Komm zurück, ohne die Lampe einzuschalten, und filme dabei ein Wesen.'],
-  selfie:    ['🤳', 'Monster-Selfie', 'Filme dich selbst mit einem Wesen (Stativ oder Drohne).'],
-  zug:       ['🚇', 'Gleis-Reporter', 'Filme den Geisterzug aus weniger als 6 Metern.'],
-  gerettet:  ['🛟', 'Kamera gerettet', 'Hol deine verlorene Kamera zurück.'],
-  bewegt:    ['🎫', 'Er hat sich bewegt!', 'Filme den Schaffner, während er sich bewegt.'],
-  taenzer:   ['🕺', 'Tanzfläche', 'Filme den Taubenmann 8 Sekunden lang beim Tanzen.'],
-  blitze:    ['⚡', 'Blitzgewitter', 'Blende 3 verschiedene Wesen mit dem Blitzlicht.'],
-  leise:     ['🤫', 'Auf Zehenspitzen', 'Filme den schlafenden Lauscher, ohne ihn zu wecken.'],
-  stufe3:    ['🥉', 'Dranbleiben', 'Schaffe Frist-Stufe 3.'],
-  stufe5:    ['🏆', 'Tiefschicht-Profi', 'Schaffe Frist-Stufe 5.'],
-  abos:      ['👥', 'Fangemeinde', 'Erreiche 10.000 Fahrgäste (Abonnenten).'],
-  dose:      ['🥤', 'Spendierlaune', 'Bekomme eine Dose von der Automaten-Oma.'],
-  tag:       ['📅', 'Tagesausflügler', 'Schaffe einen Tagesausflug.']
+  zurueck:   ['', 'Wieder oben', 'Komm das erste Mal lebend zurück.'],
+  uebung:    ['', 'Probefahrt', 'Schaffe den Übungs-Ausflug.'],
+  alle:      ['', 'Alle Wesen gefilmt', 'Filme jedes Wesen im Sammelbuch.'],
+  million:   ['', 'Eine Million', 'Ein Video mit 1.000.000 Aufrufen.'],
+  zehntausend: ['', 'Durchgestartet', 'Ein Video mit 10.000 Aufrufen.'],
+  dunkel:    ['', 'Ohne Licht zurück', 'Komm zurück, ohne die Lampe einzuschalten, und filme dabei ein Wesen.'],
+  selfie:    ['', 'Monster-Selfie', 'Filme dich selbst mit einem Wesen (Stativ oder Drohne).'],
+  zug:       ['', 'Gleis-Reporter', 'Filme den Geisterzug aus weniger als 6 Metern.'],
+  gerettet:  ['', 'Kamera gerettet', 'Hol deine verlorene Kamera zurück.'],
+  bewegt:    ['', 'Er hat sich bewegt!', 'Filme den Schaffner, während er sich bewegt.'],
+  taenzer:   ['', 'Tanzfläche', 'Filme den Taubenmann 8 Sekunden lang beim Tanzen.'],
+  blitze:    ['', 'Blitzgewitter', 'Blende 3 verschiedene Wesen mit dem Blitzlicht.'],
+  leise:     ['', 'Auf Zehenspitzen', 'Filme den schlafenden Lauscher, ohne ihn zu wecken.'],
+  stufe3:    ['', 'Dranbleiben', 'Schaffe Frist-Stufe 3.'],
+  stufe5:    ['', 'Tiefschicht-Profi', 'Schaffe Frist-Stufe 5.'],
+  abos:      ['', 'Fangemeinde', 'Erreiche 10.000 Fahrgäste (Abonnenten).'],
+  dose:      ['', 'Spendierlaune', 'Bekomme eine Dose von der Automaten-Oma.'],
+  tag:       ['', 'Tagesausflügler', 'Schaffe einen Tagesausflug.']
 };
 
 // ---------- Erfundene Stationsnamen ----------
@@ -295,23 +296,23 @@ const STATIONEN = ['Gesternplatz', 'Nirgendwostraße', 'Alte Weiche', 'Mitternac
 const NAMEN = ['Gleisgurke', 'NachtEule07', 'TunnelTimo', 'Mira_mag_Mäuse', 'Kaffeebohne', 'U-Bahn-Ulla', 'Schienenschnecke', 'BahnsteigBen',
   'Lampenfieber', 'Zwiebelkuchen', 'Kekskrümel', 'Fahrkartenfee', 'Echolot', 'Neonlicht99', 'Pfannkuchen3000', 'Lisa_liest', 'Hamsterhaus',
   'Gruselgans', 'PixelPaul', 'Rolltreppenrudi', 'SockenSammlerin', 'Brezelbaron', 'Funkloch', 'Schnarchnase'];
-const AVATARE = ['🐸', '🦉', '🐹', '🐙', '🦊', '🐢', '🐧', '🦔', '🐻', '🐰', '🦄', '🐝', '🐌', '🦖'];
+const AVATARE = ['', '', '', '', '', '', '', '', '', '', '', '', '', ''];
 const KOMMENTARE = {
-  taubenmann: ['Der Taubenmann hat mehr Rhythmus als ich 😭', 'Ich hab das 14 Mal geguckt. Nur wegen dem Tanz.', 'Gurr gurr 🕺', 'Wann kommt sein Album raus?', 'Er tanzt besser als mein Onkel auf Hochzeiten'],
-  durchsage: ['„Fahrgast in Abschnitt 3“ … NEIN DANKE', 'Die Durchsage klingt wie mein Wecker morgens', 'Ding-Dong und ich bin weg 😅', 'Ich hab beim Ding-Dong mein Handy fallen lassen'],
-  schaffner: ['ER HAT SICH BEWEGT. ICH SCHWÖR.', 'Ich hab meine Fahrkarte schon rausgeholt, nur zur Sicherheit 🎫', 'Nicht blinzeln!!!', 'Das Klacken bleibt für immer in meinem Kopf'],
-  lauscher: ['Psssst … ich flüstere sogar beim Kommentieren', 'Diese Ohren 😳', 'Ich hab beim Gucken die Luft angehalten', 'Er hat bestimmt meinen Chip-Biss gehört'],
-  schleppe: ['Ich lass ab heute nachts immer Licht an', 'Das Kreischen 😱😱😱', 'Wer bezahlt mir ein neues Nachtlicht?', 'Die Augen … warum die Augen'],
-  pendler: ['Der Pendler hat einfach keine Lust auf Montag', 'Ich verstehe ihn, ich will beim Lesen auch nicht gestört werden', 'Wie groß ist der bitte?!', 'Der Sprint am Ende 💀'],
-  kabelsalat: ['So sieht es hinter meinem Fernseher aus', 'Kabelsalat mit extra Funken ⚡', 'Ich hab sofort den Kopf eingezogen', 'Welcher Stecker gehört wohin??'],
-  automatenoma: ['OMA!!! 🥤', 'Ich will auch eine Dose von ihr', 'Die süßeste Automatin der Welt', 'Sie watschelt so gemütlich 😂', 'Hat sie Zitronenlimo?'],
+  taubenmann: ['Der Taubenmann hat mehr Rhythmus als ich ', 'Ich hab das 14 Mal geguckt. Nur wegen dem Tanz.', 'Gurr gurr ', 'Wann kommt sein Album raus?', 'Er tanzt besser als mein Onkel auf Hochzeiten'],
+  durchsage: ['„Fahrgast in Abschnitt 3“ … NEIN DANKE', 'Die Durchsage klingt wie mein Wecker morgens', 'Ding-Dong und ich bin weg ', 'Ich hab beim Ding-Dong mein Handy fallen lassen'],
+  schaffner: ['ER HAT SICH BEWEGT. ICH SCHWÖR.', 'Ich hab meine Fahrkarte schon rausgeholt, nur zur Sicherheit ', 'Nicht blinzeln!!!', 'Das Klacken bleibt für immer in meinem Kopf'],
+  lauscher: ['Psssst … ich flüstere sogar beim Kommentieren', 'Diese Ohren ', 'Ich hab beim Gucken die Luft angehalten', 'Er hat bestimmt meinen Chip-Biss gehört'],
+  schleppe: ['Ich lass ab heute nachts immer Licht an', 'Das Kreischen ', 'Wer bezahlt mir ein neues Nachtlicht?', 'Die Augen … warum die Augen'],
+  pendler: ['Der Pendler hat einfach keine Lust auf Montag', 'Ich verstehe ihn, ich will beim Lesen auch nicht gestört werden', 'Wie groß ist der bitte?!', 'Der Sprint am Ende '],
+  kabelsalat: ['So sieht es hinter meinem Fernseher aus', 'Kabelsalat mit extra Funken ', 'Ich hab sofort den Kopf eingezogen', 'Welcher Stecker gehört wohin??'],
+  automatenoma: ['OMA!!! ', 'Ich will auch eine Dose von ihr', 'Die süßeste Automatin der Welt', 'Sie watschelt so gemütlich ', 'Hat sie Zitronenlimo?'],
   geisterzug: ['DIESER ZUG WAR SO NAH', 'Mein Herz ist eben ausgestiegen', 'Bitte zurücktreten!!!', 'Der Zug hat Verspätung, aber leider nicht genug'],
-  sturz: ['Der Sturz 😂 hoffentlich alles okay', 'Ausrutscher des Jahres', 'Physik: 1, du: 0'],
-  angriff: ['Ich hab geschrien. Laut.', 'Gute Besserung!! 🩹', 'Wieso gehst du da überhaupt runter 😭'],
-  selfie: ['Das Selfie ist legendär', 'Bestes Gruppenfoto 2026', 'Ihr seht euch ähnlich 😅'],
+  sturz: ['Der Sturz  hoffentlich alles okay', 'Ausrutscher des Jahres', 'Physik: 1, du: 0'],
+  angriff: ['Ich hab geschrien. Laut.', 'Gute Besserung!! ', 'Wieso gehst du da überhaupt runter '],
+  selfie: ['Das Selfie ist legendär', 'Bestes Gruppenfoto 2026', 'Ihr seht euch ähnlich '],
   gang: ['Die Wand war gerade noch nicht da?!', 'Der Tunnel lebt, oder was?', 'Okay, das ist gruselig'],
-  langweilig: ['Man sieht nicht so viel, aber die Stimmung ist gut', 'Mehr Licht bitte 🔦', 'Ich hab nur Fliesen gesehen 😅', 'Schöne Fliesen tho'],
-  allgemein: ['Abonniert! 🔔', 'Wer guckt das auch nachts?', 'Mein Lieblingskanal ✨', 'Teil 2 bitte!!', 'Erster! … oder zweiter', 'Die Stimmung ist unglaublich', 'Ich trau mich das nie']
+  langweilig: ['Man sieht nicht so viel, aber die Stimmung ist gut', 'Mehr Licht bitte ', 'Ich hab nur Fliesen gesehen ', 'Schöne Fliesen tho'],
+  allgemein: ['Abonniert! ', 'Wer guckt das auch nachts?', 'Mein Lieblingskanal ', 'Teil 2 bitte!!', 'Erster! … oder zweiter', 'Die Stimmung ist unglaublich', 'Ich trau mich das nie']
 };
 // ================= Ton (alles mit Web Audio aus Code) =================
 const S = (() => {
@@ -1537,9 +1538,9 @@ const Spiel = (() => {
   function aktionJetzt() {
     const P = G.P; if (!P || G.ende) return null;
     const dD = Math.hypot(W.draisine.position.x - P.x, W.draisine.position.z - P.z);
-    if (G.verlorene && Math.hypot(G.verlorene.x - P.x, G.verlorene.z - P.z) < 2) return { t: '📹 Kamera aufheben', f: kameraAufheben };
-    if (G.stativ && Math.hypot(G.stativ.x - P.x, G.stativ.z - P.z) < 2.2) return { t: '📐 Stativ abbauen', f: () => stativ(false) };
-    if (dD < 2.6) return { t: '⬆ Hochfahren', f: () => UI.frage('Hochfahren?', G.opt.uebung ? 'Übung beenden und zurück nach Hause?' : 'Der Ausflug endet. Dein Video wird gespeichert.', 'Hochfahren', () => beenden('zurueck')) };
+    if (G.verlorene && Math.hypot(G.verlorene.x - P.x, G.verlorene.z - P.z) < 2) return { t: ' Kamera aufheben', f: kameraAufheben };
+    if (G.stativ && Math.hypot(G.stativ.x - P.x, G.stativ.z - P.z) < 2.2) return { t: ' Stativ abbauen', f: () => stativ(false) };
+    if (dD < 2.6) return { t: ' Hochfahren', f: () => UI.frage('Hochfahren?', G.opt.uebung ? 'Übung beenden und zurück nach Hause?' : 'Der Ausflug endet. Dein Video wird gespeichert.', 'Hochfahren', () => beenden('zurueck')) };
     return null;
   }
   function kameraAufheben() {
@@ -1697,7 +1698,7 @@ const Spiel = (() => {
           const mitte = z.run ? z.run.cells[z.run.cells.length >> 1] : null;
           const d = mitte ? Math.hypot(W.mitte(mitte[0]) - P.x, W.mitte(mitte[1]) - P.z) : 0;
           S.horn(letzter ? 0.8 : Math.max(0.25, 0.75 - d / 60)); S.stich();
-          tipp(letzter ? 'DER LETZTE ZUG KOMMT!' : '🚇 Ein Horn! Runter von den Gleisen!', 3);
+          tipp(letzter ? 'DER LETZTE ZUG KOMMT!' : ' Ein Horn! Runter von den Gleisen!', 3);
         }
       } else if (z.phase === 'horn') {
         z.t -= dt;
@@ -1931,12 +1932,12 @@ const Spiel = (() => {
   function ausrufen(x, z) { // Durchsage: alle Jäger kommen nachsehen
     G.laerm.push({ x, z, r: 70, staerke: 0 });
     for (const cr of G.wesen) if (cr.typ === 'pendler' && cr.st === 'rundgang') { cr.st = 'nachsehen'; cr.ziel = [x, z]; cr.t = 14; }
-    tipp('📢 Die Durchsage hat dich ausgerufen! Versteck dich!', 3.5);
+    tipp(' Die Durchsage hat dich ausgerufen! Versteck dich!', 3.5);
   }
   function geschenk(cr) {
     const frei = SP.run.slots.findIndex(s => !s), arten = ['erbse', 'akku', 'hilfe', 'stab'], id = arten[Math.floor(Math.random() * arten.length)];
-    if (frei >= 0 && frei < slotZahl()) { SP.run.slots[frei] = { id, ladung: WAREN[id].ladung || 1 }; tipp(`🥤 Die Automaten-Oma schenkt dir: ${WAREN[id].name}!`, 3.5); }
-    else { SP.run.geld += 25; tipp('🥤 Die Automaten-Oma schenkt dir 25 Münzen!', 3.5); }
+    if (frei >= 0 && frei < slotZahl()) { SP.run.slots[frei] = { id, ladung: WAREN[id].ladung || 1 }; tipp(` Die Automaten-Oma schenkt dir: ${WAREN[id].name}!`, 3.5); }
+    else { SP.run.geld += 25; tipp(' Die Automaten-Oma schenkt dir 25 Münzen!', 3.5); }
     G.dose = true; ereignis('geschenk', cr); slotsMalen();
   }
   const slotZahl = () => SP.run.upg.tasche ? 4 : 3;
@@ -1944,9 +1945,9 @@ const Spiel = (() => {
   // ---------- Übungs-Anleitung ----------
   const TUTOR = [
     [() => touchAn ? 'Schieb links den Stick zum Laufen. Wisch rechts, um dich umzusehen.' : 'Lauf mit W A S D. Klick ins Bild, dann schaust du mit der Maus.', () => Math.hypot(G.P.x - G.P.sicher[0], 0) >= 0 && G.zeit > 6],
-    [() => touchAn ? 'Tipp auf 🔦, um die Taschenlampe einzuschalten.' : 'Drück F (oder die rechte Maustaste) für die Taschenlampe.', () => G.P.lampe],
+    [() => touchAn ? 'Tipp auf , um die Taschenlampe einzuschalten.' : 'Drück F (oder die rechte Maustaste) für die Taschenlampe.', () => G.P.lampe],
     [() => 'Geh in die Station. Dort tanzt der Taubenmann unter den Lampen.', () => G.wesen.some(cr => cr.typ === 'taubenmann' && Math.hypot(cr.x - G.P.x, cr.z - G.P.z) < 12)],
-    [() => touchAn ? 'Tipp auf ⏺, um zu filmen. Halte das Wesen in der Mitte und geh nah ran.' : 'Klick mit der linken Maustaste (oder R), um zu filmen. Halte das Wesen mittig und nah.', () => G.rec && G.rec.score > 25],
+    [() => touchAn ? 'Tipp auf , um zu filmen. Halte das Wesen in der Mitte und geh nah ran.' : 'Klick mit der linken Maustaste (oder R), um zu filmen. Halte das Wesen mittig und nah.', () => G.rec && G.rec.score > 25],
     [() => 'Super! In der Station ist auch eine Durchsage an der Decke. Sei leise (ducken), sonst ruft sie dich aus.', () => G.zeit > G.tutorT + 7],
     [() => 'Löcher im Boden kletterst du nur geduckt hinüber. Stell die Kamera aus, wenn nichts los ist, um Filmzeit zu sparen.', () => G.zeit > G.tutorT + 8],
     [() => 'Jetzt zurück zur Draisine (sie leuchtet orange) und hochfahren. Dann lädst du dein Video hoch!', () => false]
@@ -2136,7 +2137,7 @@ const Abspielen = (() => {
     R.setScissor((sw - w) / 2, (sh - h) / 2, w, h); R.setViewport((sw - w) / 2, (sh - h) / 2, w, h); R.render(Spiel.scene, Spiel.cam); R.setScissorTest(false);
     const uhr = Math.floor((v.t0 || 0) + t), zeit = '00:' + String(Math.floor(uhr / 60) % 60).padStart(2, '0') + ':' + String(uhr % 60).padStart(2, '0');
     Spiel.FX.malen({ rausch: 0.1, streifen: true, vign: true, rec: true, zeit: Spiel.zeitTxt(t) + ' / ' + Spiel.zeitTxt(dauer), text: a.q === 1 ? 'STATIV' : a.q === 2 ? 'DROHNE' : 'HAND', stempel: 'TIEFSCHICHT · ' + (v.datum || '') + ' ' + zeit });
-    $('#pBar i').style.width = (t / dauer * 100) + '%'; $('#pPlay').textContent = spielt ? '⏸' : '▶';
+    $('#pBar i').style.width = (t / dauer * 100) + '%'; $('#pPlay').textContent = spielt ? '' : '';
   }
   function schliessen() {
     if (!V) return; V = null; Spiel.G.modus = 'aus'; Spiel.FX.leer(); S.setAmb(0, 0.5); Spiel.G.M = null;
@@ -2183,13 +2184,13 @@ const UI = (() => {
     zeige(`
       <div class="logo"><div class="schild">LINIE U0 · NICHT EINSTEIGEN</div><h1>TIEFSCHICHT</h1><p>Filme das Unheimliche. Komm lebend wieder hoch.</p></div>
       <div class="menue">
-        <button class="btn gelb" data-a="weiter">${weiter ? `▶ Weiterspielen <span class="klein">(Stufe ${r.stufe}, Tag ${r.tag})</span>` : '▶ Spielen'}</button>
-        ${weiter ? '<button class="btn" data-a="neu">🔄 Neuer Lauf</button>' : ''}
-        <button class="btn" data-a="uebung">🎓 Übungs-Ausflug ${SP.uebung ? '✓' : '<span class="klein muted">(zuerst empfohlen)</span>'}</button>
-        ${CFG.tagesausflug ? `<button class="btn" data-a="tages">📅 Tagesausflug ${SP.tages[heute()] ? '✓' : ''}</button>` : ''}
-        <div class="reihe"><button class="btn" data-a="buch">📖 Sammelbuch</button><button class="btn" data-a="mediathek">🎞️ Mediathek</button></div>
-        <div class="reihe"><button class="btn" data-a="abz">🏅 Abzeichen</button><button class="btn" data-a="anleitung">❓ So geht's</button></div>
-        <div class="reihe"><button class="btn klein" data-a="ton">${SP.einst.ton ? '🔊 Ton an' : '🔇 Ton aus'}</button><button class="btn klein" data-a="grafik">🖥️ Grafik: ${['niedrig', 'mittel', 'hoch'][SP.einst.grafik]}</button></div>
+        <button class="btn gelb" data-a="weiter">${weiter ? ` Weiterspielen <span class="klein">(Stufe ${r.stufe}, Tag ${r.tag})</span>` : ' Spielen'}</button>
+        ${weiter ? '<button class="btn" data-a="neu"> Neuer Lauf</button>' : ''}
+        <button class="btn" data-a="uebung"> Übungs-Ausflug ${SP.uebung ? '✓' : '<span class="klein muted">(zuerst empfohlen)</span>'}</button>
+        ${CFG.tagesausflug ? `<button class="btn" data-a="tages"> Tagesausflug ${SP.tages[heute()] ? '✓' : ''}</button>` : ''}
+        <div class="reihe"><button class="btn" data-a="buch"> Sammelbuch</button><button class="btn" data-a="mediathek"> Mediathek</button></div>
+        <div class="reihe"><button class="btn" data-a="abz"> Abzeichen</button><button class="btn" data-a="anleitung"> So geht's</button></div>
+        <div class="reihe"><button class="btn klein" data-a="ton">${SP.einst.ton ? ' Ton an' : ' Ton aus'}</button><button class="btn klein" data-a="grafik"> Grafik: ${['niedrig', 'mittel', 'hoch'][SP.einst.grafik]}</button></div>
         <p class="muted klein" style="text-align:center">Kanal: ${kanalStufe(SP.kanal.abos)} · ${zahl(SP.kanal.abos)} Fahrgäste (Abos)</p>
       </div>`, true);
   }
@@ -2198,7 +2199,7 @@ const UI = (() => {
   AKT.uebung = () => { S.init(); weg(); Spiel.starte({ uebung: true, seed: 1234, stufe: 1, tag: 1 }); };
   AKT.tages = () => {
     const h = heute();
-    dialog(`<h2>📅 Tagesausflug</h2><p>Heute ist für alle derselbe Tunnel gebaut. Du bekommst feste Ausrüstung: ⚡ Blitzlicht, 📐 Stativ, 🔋 Ersatz-Akku. Die Aufrufe zählen für deinen Kanal, aber nicht für die Frist.</p>${SP.tages[h] ? `<p>Dein Bestes heute: <b>${zahl(SP.tages[h].aufrufe)} Aufrufe</b></p>` : ''}`,
+    dialog(`<h2> Tagesausflug</h2><p>Heute ist für alle derselbe Tunnel gebaut. Du bekommst feste Ausrüstung:  Blitzlicht,  Stativ,  Ersatz-Akku. Die Aufrufe zählen für deinen Kanal, aber nicht für die Frist.</p>${SP.tages[h] ? `<p>Dein Bestes heute: <b>${zahl(SP.tages[h].aufrufe)} Aufrufe</b></p>` : ''}`,
       [['Zurück'], ['Los!', () => {
         SP.runBackup = SP.run; SP.run = Object.assign(neuerLauf(), { slots: [{ id: 'blitz', ladung: 3 }, { id: 'stativ', ladung: 1 }, { id: 'akku', ladung: 1 }, null], stufe: 2, tag: 2 });
         weg(); Spiel.starte({ tagesausflug: true, seed: h * 31 + 7, stufe: 2, tag: 2 });
@@ -2211,17 +2212,17 @@ const UI = (() => {
   // ---------- So geht's ----------
   AKT.anleitung = () => {
     const t = Spiel.touch;
-    zeige(`<div class="kopf"><h1>❓ So geht's</h1><button class="btn klein" data-a="titel">✕</button></div>
+    zeige(`<div class="kopf"><h1> So geht's</h1><button class="btn klein" data-a="titel">✕</button></div>
       <div class="karte"><h2>Worum geht es?</h2><p>Unter der Stadt gibt es die Linie U0, die auf keinem Plan steht. Du fährst mit der Draisine hinein, filmst unheimliche Wesen und kommst lebend wieder hoch. Dann lädst du dein Video auf <b>Röhre</b> hoch und sammelst Aufrufe.</p>
       <p>Du hast <b>${CFG.frist} Tage</b> Zeit, um das <b>Aufrufe-Ziel</b> zu schaffen. Schaffst du es, kommt die nächste, schwerere Stufe. Sonst ist der Lauf vorbei.</p></div>
-      <div class="karte"><h2>Steuerung</h2>${t ? '<p>🕹️ Links: Stick zum Laufen · Rechts wischen: umsehen<br>⏺ Kamera · 🔦 Lampe · 🏃 Rennen · 🧎 Ducken · unten: Rucksack (1–4)</p>' : ''}
-      <p>💻 W A S D laufen · Maus umsehen (erst ins Bild klicken) · <b>Linke Maustaste</b> oder R: Kamera · <b>Rechte Maustaste</b> oder F: Lampe · Shift: rennen · Strg oder C: ducken · 1–4: Rucksack · E: Aktion · Esc: Pause</p>
-      <p>🎮 Gamepad: Sticks, RT Kamera, LT rennen, B ducken, Y Lampe, A Aktion, Steuerkreuz: Rucksack</p></div>
+      <div class="karte"><h2>Steuerung</h2>${t ? '<p> Links: Stick zum Laufen · Rechts wischen: umsehen<br> Kamera ·  Lampe ·  Rennen ·  Ducken · unten: Rucksack (1–4)</p>' : ''}
+      <p> W A S D laufen · Maus umsehen (erst ins Bild klicken) · <b>Linke Maustaste</b> oder R: Kamera · <b>Rechte Maustaste</b> oder F: Lampe · Shift: rennen · Strg oder C: ducken · 1–4: Rucksack · E: Aktion · Esc: Pause</p>
+      <p> Gamepad: Sticks, RT Kamera, LT rennen, B ducken, Y Lampe, A Aktion, Steuerkreuz: Rucksack</p></div>
       <div class="karte"><h2>Gute Videos</h2><p>Das Spiel bewertet, was wirklich im Bild war:</p>
       <ul><li><b>Nähe</b>: je näher, desto besser (aber Vorsicht!)</li><li><b>Licht und Mitte</b>: leuchte das Wesen an und halte es mittig</li><li><b>Besonderes</b>: Tanz, Angriff, Flucht, Sturz, Durchsage, bewegte Wände, Geisterzug …</li><li><b>Seltene Wesen</b> geben mehr</li></ul>
       <p>Dasselbe Wesen sehr lange zu filmen bringt immer weniger. Abwechslung lohnt sich!</p></div>
       <div class="karte"><h2>Überleben</h2><p>Wesen kann man nicht besiegen: <b>ausweichen, verstecken, ablenken, weglaufen</b>. Hörst du ein Horn, runter von den Gleisen (Nische oder Station)! Um <b>04:00</b> kommt der letzte Zug, dann musst du an der Draisine sein. Stirbst du, bleibt die Kamera unten. Vielleicht findest du sie am nächsten Tag (sie piept).</p></div>
-      <div class="karte"><h2>Allein filmen</h2><p>📐 <b>Stativ</b>: aufstellen, Kamera an, dann ins Bild laufen. 🛸 <b>Drohne</b>: fliegt hinter dir und filmt dich. Selfies mit Wesen geben extra Aufrufe!</p></div>
+      <div class="karte"><h2>Allein filmen</h2><p> <b>Stativ</b>: aufstellen, Kamera an, dann ins Bild laufen.  <b>Drohne</b>: fliegt hinter dir und filmt dich. Selfies mit Wesen geben extra Aufrufe!</p></div>
       <button class="btn gelb" data-a="titel" style="width:100%">Alles klar</button>`);
     SP.anleitung = true; speichern();
   };
@@ -2230,7 +2231,7 @@ const UI = (() => {
   function geruechte() { // Was ist heute unten? (aus dem Seed vorhergesagt)
     const r = SP.run, M = W.plan(tagesSeed(), { stufe: r.stufe }), L = Wesen.verteilen(M, rng(tagesSeed() + 7), { stufe: r.stufe, tag: r.tag });
     const typen = [...new Set(L.map(c => c.typ))], R = rng(tagesSeed() + 3), satz = [];
-    const TXT = { schaffner: 'Jemand hat ein Klacken gehört, wie von einer Fahrkartenzange …', schleppe: 'Ein Schatten soll heute besonders lange sein.', automatenoma: 'Angeblich wandert ein Getränkeautomat durch die Tunnel!', lauscher: 'In den Dienstgängen schnarcht etwas. Leise sein!', pendler: `Station ${M.stations[M.stations.length - 1].name}: Ein riesiger Mann liest Zeitung.`, taubenmann: 'Unter den Neonröhren soll jemand tanzen. 🕺', kabelsalat: 'Es funkt an den Tunneldecken.' };
+    const TXT = { schaffner: 'Jemand hat ein Klacken gehört, wie von einer Fahrkartenzange …', schleppe: 'Ein Schatten soll heute besonders lange sein.', automatenoma: 'Angeblich wandert ein Getränkeautomat durch die Tunnel!', lauscher: 'In den Dienstgängen schnarcht etwas. Leise sein!', pendler: `Station ${M.stations[M.stations.length - 1].name}: Ein riesiger Mann liest Zeitung.`, taubenmann: 'Unter den Neonröhren soll jemand tanzen. ', kabelsalat: 'Es funkt an den Tunneldecken.' };
     for (const t of typen) if (TXT[t] && R() < 0.75) satz.push(TXT[t]);
     if (M.gates.length) satz.push('Manche Gänge sollen sich von selbst verschieben.');
     return satz.slice(0, 4);
@@ -2243,23 +2244,23 @@ const UI = (() => {
     let slots = ''; for (let k = 0; k < n; k++) { const s = r.slots[k], w = s && WAREN[s.id]; slots += `<button class="slot ${s ? 'voll' : ''}" data-a="slot" data-x="${k}" title="${w ? esc(w.name) : 'leer'}">${w ? w.ic : ''}${s && w.ladung ? `<small>${s.ladung}</small>` : ''}</button>`; }
     const lager = Object.entries(r.lager).filter(([, v]) => v > 0);
     zeige(`
-      <div class="kopf"><h1>🏠 Zuhause · Tag ${r.tag}/${CFG.frist}</h1><button class="btn klein" data-a="titel">☰ Menü</button></div>
-      <div class="reihe" style="margin-top:8px"><span class="pill">🪙 ${zahl(r.geld)}</span><span class="pill">👥 ${zahl(SP.kanal.abos)} Abos</span><span class="pill">📺 ${kanalStufe(SP.kanal.abos)}</span></div>
-      <div class="karte"><h2>🎯 Frist-Stufe ${r.stufe}: ${zahl(ziel)} Aufrufe</h2>
+      <div class="kopf"><h1> Zuhause · Tag ${r.tag}/${CFG.frist}</h1><button class="btn klein" data-a="titel">☰ Menü</button></div>
+      <div class="reihe" style="margin-top:8px"><span class="pill"> ${zahl(r.geld)}</span><span class="pill"> ${zahl(SP.kanal.abos)} Abos</span><span class="pill"> ${kanalStufe(SP.kanal.abos)}</span></div>
+      <div class="karte"><h2> Frist-Stufe ${r.stufe}: ${zahl(ziel)} Aufrufe</h2>
         <div class="balken"><i style="width:${pr * 100}%"></i></div>
         <p class="klein muted">${zahl(r.aufrufe)} von ${zahl(ziel)} · noch ${CFG.frist - r.tag + 1} ${CFG.frist - r.tag + 1 === 1 ? 'Tag' : 'Tage'}${nk ? ` · Nächste Kanal-Stufe „${nk[1]}“ ab ${zahl(nk[0])} Abos` : ''}</p></div>
-      <div class="karte"><h2>📹 Kamera</h2>
-        ${r.kamera === 'gut' ? '<p>Deine Kamera ist bereit.</p>' : '<p>⚠️ Deine Kamera liegt noch unten! Heute filmst du mit dem Handy: nur 45 Sekunden und schlechteres Bild. Vielleicht findest du sie wieder (sie piept). Oder kauf eine neue im Laden.</p>'}
-        ${r.akkuGeladen ? `<p>🔋 Akku voll: <b>${Spiel.zeitTxt(r.kamera === 'gut' ? (r.upg.film3 ? 150 : r.upg.film2 ? 120 : 90) : 45)}</b> Filmzeit</p>` : `<p>🔋 Akku: noch ${Spiel.zeitTxt(r.filmRest || 0)}. <b>Lade ihn auf!</b></p><button class="btn gelb" data-a="akku" id="akkuBtn">⚡ Kamera-Akku laden</button>`}
+      <div class="karte"><h2> Kamera</h2>
+        ${r.kamera === 'gut' ? '<p>Deine Kamera ist bereit.</p>' : '<p> Deine Kamera liegt noch unten! Heute filmst du mit dem Handy: nur 45 Sekunden und schlechteres Bild. Vielleicht findest du sie wieder (sie piept). Oder kauf eine neue im Laden.</p>'}
+        ${r.akkuGeladen ? `<p> Akku voll: <b>${Spiel.zeitTxt(r.kamera === 'gut' ? (r.upg.film3 ? 150 : r.upg.film2 ? 120 : 90) : 45)}</b> Filmzeit</p>` : `<p> Akku: noch ${Spiel.zeitTxt(r.filmRest || 0)}. <b>Lade ihn auf!</b></p><button class="btn gelb" data-a="akku" id="akkuBtn"> Kamera-Akku laden</button>`}
       </div>
-      <div class="karte"><h2>🎒 Rucksack</h2><p class="klein muted">Tippe auf einen Platz, um ihn auszuräumen. Tippe unten auf etwas, um es einzupacken.</p>
+      <div class="karte"><h2> Rucksack</h2><p class="klein muted">Tippe auf einen Platz, um ihn auszuräumen. Tippe unten auf etwas, um es einzupacken.</p>
         <div class="slots">${slots}</div>
         ${lager.length ? `<p class="klein muted" style="margin:10px 0 4px">Im Schrank:</p><div class="reihe">${lager.map(([id, v]) => `<button class="btn klein" data-a="einpacken" data-x="${id}">${WAREN[id].ic} ${esc(WAREN[id].name)}${v > 1 ? ' ×' + v : ''}</button>`).join('')}</div>` : ''}
-        <div class="reihe" style="margin-top:10px"><button class="btn" data-a="laden">🛒 Zum Laden</button></div></div>
-      <div class="karte"><h2>🗞️ Gerüchte für heute</h2>${geruechte().map(g => `<p>• ${esc(g)}</p>`).join('')}</div>
-      <button class="btn gelb" data-a="los" style="width:100%;min-height:60px;font-size:19px">🚇 Hinabsteigen</button>`);
+        <div class="reihe" style="margin-top:10px"><button class="btn" data-a="laden"> Zum Laden</button></div></div>
+      <div class="karte"><h2> Gerüchte für heute</h2>${geruechte().map(g => `<p>• ${esc(g)}</p>`).join('')}</div>
+      <button class="btn gelb" data-a="los" style="width:100%;min-height:60px;font-size:19px"> Hinabsteigen</button>`);
   }
-  AKT.akku = (x, b) => { b.disabled = true; let k = 0; const iv = setInterval(() => { k++; b.textContent = '⚡ Lädt … ' + Math.min(100, k * 10) + '%'; S.blip(400 + k * 60, 0.05, 0.06); if (k >= 10) { clearInterval(iv); SP.run.akkuGeladen = true; SP.run.filmRest = null; speichern(); S.pling(); zuhause(); } }, 120); };
+  AKT.akku = (x, b) => { b.disabled = true; let k = 0; const iv = setInterval(() => { k++; b.textContent = ' Lädt … ' + Math.min(100, k * 10) + '%'; S.blip(400 + k * 60, 0.05, 0.06); if (k >= 10) { clearInterval(iv); SP.run.akkuGeladen = true; SP.run.filmRest = null; speichern(); S.pling(); zuhause(); } }, 120); };
   AKT.slot = x => { const r = SP.run, s = r.slots[+x]; if (!s) return; r.lager[s.id] = (r.lager[s.id] || 0) + (WAREN[s.id].ladung ? s.ladung : 1); r.slots[+x] = null; speichern(); zuhause(); };
   AKT.einpacken = id => {
     const r = SP.run, k = r.slots.findIndex((s, i) => !s && i < Spiel.slotZahl()); if (k < 0) { toast('Der Rucksack ist voll!'); S.fehler(); return; }
@@ -2282,10 +2283,10 @@ const UI = (() => {
       const hat = w.typ === 'upg' ? r.upg[id] : w.dauer ? (r.lager[id] > 0 || r.slots.some(s => s && s.id === id)) : false;
       const gesperrt = w.braucht && !r.upg[w.braucht];
       return `<div class="ware"><div class="ic">${w.ic}</div><b>${esc(w.name)}</b><span class="klein muted">${esc(w.text)}</span>
-        <div class="p">${hat ? '<span class="pill">✓ gekauft</span>' : gesperrt ? `<span class="klein muted">Erst: ${esc(WAREN[w.braucht].name)}</span>` : `<button class="btn klein ${r.geld >= w.preis ? 'gelb' : ''}" data-a="kaufen" data-x="${id}" ${r.geld < w.preis ? 'disabled' : ''}>🪙 ${w.preis}</button>`}</div></div>`;
+        <div class="p">${hat ? '<span class="pill">✓ gekauft</span>' : gesperrt ? `<span class="klein muted">Erst: ${esc(WAREN[w.braucht].name)}</span>` : `<button class="btn klein ${r.geld >= w.preis ? 'gelb' : ''}" data-a="kaufen" data-x="${id}" ${r.geld < w.preis ? 'disabled' : ''}> ${w.preis}</button>`}</div></div>`;
     }).join('');
-    zeige(`<div class="kopf"><h1>🛒 Laden „Untergrund-Bedarf“</h1><span class="pill">🪙 ${zahl(r.geld)}</span><button class="btn klein" data-a="zuhause">✕</button></div>
-      <p class="muted klein">Teile mit 🎒 brauchen einen Rucksack-Platz. Verbesserungen wirken immer.</p><div class="gitter">${karten}</div>`);
+    zeige(`<div class="kopf"><h1> Laden „Untergrund-Bedarf“</h1><span class="pill"> ${zahl(r.geld)}</span><button class="btn klein" data-a="zuhause">✕</button></div>
+      <p class="muted klein">Teile mit  brauchen einen Rucksack-Platz. Verbesserungen wirken immer.</p><div class="gitter">${karten}</div>`);
   };
   AKT.zuhause = () => zuhause();
   AKT.kaufen = id => {
@@ -2303,21 +2304,21 @@ const UI = (() => {
   // ---------- Sammelbuch, Abzeichen, Mediathek ----------
   AKT.buch = () => {
     const n = WESEN_IDS.filter(id => SP.buch[id]).length;
-    zeige(`<div class="kopf"><h1>📖 Sammelbuch ${n}/${WESEN_IDS.length}</h1><button class="btn klein" data-a="titel">✕</button></div>` + WESEN_IDS.map(id => {
+    zeige(`<div class="kopf"><h1> Sammelbuch ${n}/${WESEN_IDS.length}</h1><button class="btn klein" data-a="titel">✕</button></div>` + WESEN_IDS.map(id => {
       const w = WESEN[id], b = SP.buch[id];
-      return `<div class="karte" style="${b ? '' : 'opacity:.6'}"><h2>${b ? w.ic : '❔'} ${b ? esc(w.name) : '???'}</h2>${b ? `<p>${esc(w.text)}</p><p class="klein">💡 ${esc(w.tipp)}</p><p class="klein muted">${b.n}× gefilmt · beste Aufnahme ${Math.round(b.best * 100)} % · Seltenheit ×${w.rar}</p>` : '<p class="muted">Noch nicht gefilmt.</p>'}</div>`;
+      return `<div class="karte" style="${b ? '' : 'opacity:.6'}"><h2>${b ? w.ic : ''} ${b ? esc(w.name) : '???'}</h2>${b ? `<p>${esc(w.text)}</p><p class="klein"> ${esc(w.tipp)}</p><p class="klein muted">${b.n}× gefilmt · beste Aufnahme ${Math.round(b.best * 100)} % · Seltenheit ×${w.rar}</p>` : '<p class="muted">Noch nicht gefilmt.</p>'}</div>`;
     }).join(''));
   };
   AKT.abz = () => {
     const n = Object.keys(ABZEICHEN).filter(k => SP.abz[k]).length;
-    zeige(`<div class="kopf"><h1>🏅 Abzeichen ${n}/${Object.keys(ABZEICHEN).length}</h1><button class="btn klein" data-a="titel">✕</button></div><div class="gitter">` +
-      Object.entries(ABZEICHEN).map(([k, a]) => `<div class="ware" style="${SP.abz[k] ? '' : 'opacity:.45'}"><div class="ic">${SP.abz[k] ? a[0] : '🔒'}</div><b>${esc(a[1])}</b><span class="klein muted">${esc(a[2])}</span></div>`).join('') + '</div>');
+    zeige(`<div class="kopf"><h1> Abzeichen ${n}/${Object.keys(ABZEICHEN).length}</h1><button class="btn klein" data-a="titel">✕</button></div><div class="gitter">` +
+      Object.entries(ABZEICHEN).map(([k, a]) => `<div class="ware" style="${SP.abz[k] ? '' : 'opacity:.45'}"><div class="ic">${SP.abz[k] ? a[0] : ''}</div><b>${esc(a[1])}</b><span class="klein muted">${esc(a[2])}</span></div>`).join('') + '</div>');
   };
   AKT.mediathek = () => {
     const l = videosLaden();
-    zeige(`<div class="kopf"><h1>🎞️ Mediathek</h1><button class="btn klein" data-a="titel">✕</button></div><p class="muted klein">Deine ${l.length ? 'besten' : ''} Videos (höchstens 4).</p>` +
+    zeige(`<div class="kopf"><h1> Mediathek</h1><button class="btn klein" data-a="titel">✕</button></div><p class="muted klein">Deine ${l.length ? 'besten' : ''} Videos (höchstens 4).</p>` +
       (l.length ? l.map((v, i) => `<div class="karte"><div class="reihe" style="align-items:center"><img src="${v.thumb}" style="flex:0 0 140px;width:140px;border-radius:8px" alt=""><div style="flex:1 1 160px"><b>${esc(v.titel)}</b><p class="klein muted">${zahl(v.aufrufe)} Aufrufe · ${esc(v.datum)}</p>
-        <div class="reihe"><button class="btn klein gelb" data-a="ansehen" data-x="${i}">▶ Ansehen</button><button class="btn klein" data-a="loeschen" data-x="${i}">🗑</button></div></div></div></div>`).join('') : '<div class="karte"><p>Noch keine Videos. Geh filmen!</p></div>'));
+        <div class="reihe"><button class="btn klein gelb" data-a="ansehen" data-x="${i}"> Ansehen</button><button class="btn klein" data-a="loeschen" data-x="${i}"></button></div></div></div></div>`).join('') : '<div class="karte"><p>Noch keine Videos. Geh filmen!</p></div>'));
   };
   AKT.ansehen = i => { const v = videosLaden()[+i]; if (v) Abspielen.oeffnen(v, () => AKT.mediathek()); };
   AKT.loeschen = i => dialog('<h2>Video löschen?</h2><p>Es ist dann für immer weg.</p>', [['Nein'], ['Löschen', () => { const l = videosLaden(); l.splice(+i, 1); videosSpeichern(l); AKT.mediathek(); }, 'rot']]);
@@ -2326,15 +2327,15 @@ const UI = (() => {
   function pauseMenue() {
     if (Spiel.G.modus !== 'tauchen' || Spiel.G.ende || offenDialog()) return;
     Spiel.anhalten(true, 'menue'); if (document.pointerLockElement) document.exitPointerLock();
-    const zeig = () => dialog(`<h2>⏸ Pause</h2><p class="muted">${Spiel.G.opt.uebung ? 'Übungs-Ausflug' : 'Tag ' + SP.run.tag}</p>
-      <div class="reihe"><button class="btn klein" id="pTon">${SP.einst.ton ? '🔊 Ton an' : '🔇 Ton aus'}</button><button class="btn klein" id="pGr">🖥️ Grafik: ${['niedrig', 'mittel', 'hoch'][SP.einst.grafik]}</button></div>`,
-      [['🏳️ Aufgeben', () => dialog('<h2>Wirklich aufgeben?</h2><p>' + (Spiel.G.opt.uebung ? 'Die Übung wird beendet.' : 'Du verlierst die Kamera und das Video, wie bei einem Unfall.') + '</p>', [['Nein', zeig], ['Aufgeben', () => { Spiel.anhalten(false, 'menue'); Spiel.beenden(Spiel.G.opt.uebung ? 'zurueck' : 'aufgegeben'); }, 'rot']])],
-       ['▶ Weiter', () => Spiel.anhalten(false, 'menue'), 'gelb']]);
+    const zeig = () => dialog(`<h2> Pause</h2><p class="muted">${Spiel.G.opt.uebung ? 'Übungs-Ausflug' : 'Tag ' + SP.run.tag}</p>
+      <div class="reihe"><button class="btn klein" id="pTon">${SP.einst.ton ? ' Ton an' : ' Ton aus'}</button><button class="btn klein" id="pGr"> Grafik: ${['niedrig', 'mittel', 'hoch'][SP.einst.grafik]}</button></div>`,
+      [[' Aufgeben', () => dialog('<h2>Wirklich aufgeben?</h2><p>' + (Spiel.G.opt.uebung ? 'Die Übung wird beendet.' : 'Du verlierst die Kamera und das Video, wie bei einem Unfall.') + '</p>', [['Nein', zeig], ['Aufgeben', () => { Spiel.anhalten(false, 'menue'); Spiel.beenden(Spiel.G.opt.uebung ? 'zurueck' : 'aufgegeben'); }, 'rot']])],
+       [' Weiter', () => Spiel.anhalten(false, 'menue'), 'gelb']]);
     zeig();
     const box = $('#modal .box');
     box.addEventListener('click', e => {
-      if (e.target.id === 'pTon') { SP.einst.ton = !SP.einst.ton; S.on = SP.einst.ton; speichern(); e.target.textContent = SP.einst.ton ? '🔊 Ton an' : '🔇 Ton aus'; }
-      if (e.target.id === 'pGr') { SP.einst.grafik = (SP.einst.grafik + 1) % 3; Spiel.qualSetzen(SP.einst.grafik); speichern(); e.target.textContent = '🖥️ Grafik: ' + ['niedrig', 'mittel', 'hoch'][SP.einst.grafik]; }
+      if (e.target.id === 'pTon') { SP.einst.ton = !SP.einst.ton; S.on = SP.einst.ton; speichern(); e.target.textContent = SP.einst.ton ? ' Ton an' : ' Ton aus'; }
+      if (e.target.id === 'pGr') { SP.einst.grafik = (SP.einst.grafik + 1) % 3; Spiel.qualSetzen(SP.einst.grafik); speichern(); e.target.textContent = ' Grafik: ' + ['niedrig', 'mittel', 'hoch'][SP.einst.grafik]; }
     });
   }
   $('#pauseBtn').addEventListener('click', () => { S.init(); pauseMenue(); });
@@ -2351,11 +2352,11 @@ const UI = (() => {
       r.akkuGeladen = false; r.filmRest = lebt ? e.filmRest : 0;
       if (e.kameraGerettet && r.verloren) {
         if (r.verloren.video) videos.push(Object.assign(r.verloren.video, { gerettet: true }));
-        r.verloren = null; r.kamera = 'gut'; abzeichen('gerettet'); kameraTxt = '<p>🛟 Du hast deine verlorene Kamera zurück!</p>';
+        r.verloren = null; r.kamera = 'gut'; abzeichen('gerettet'); kameraTxt = '<p> Du hast deine verlorene Kamera zurück!</p>';
       }
       if (!lebt) {
-        if (r.kamera === 'gut') { r.verloren = { video: e.rec ? packen(e.rec) : null, tagGesucht: null }; r.kamera = 'handy'; kameraTxt += '<p>📹 Deine Kamera liegt jetzt unten. Morgen findest du sie vielleicht wieder (sie piept).</p>'; }
-        else kameraTxt += '<p>📱 Das Handy-Video ist leider verloren.</p>';
+        if (r.kamera === 'gut') { r.verloren = { video: e.rec ? packen(e.rec) : null, tagGesucht: null }; r.kamera = 'handy'; kameraTxt += '<p> Deine Kamera liegt jetzt unten. Morgen findest du sie vielleicht wieder (sie piept).</p>'; }
+        else kameraTxt += '<p> Das Handy-Video ist leider verloren.</p>';
       }
       // nicht verbrauchte Drohnen-Akkus laden
       for (const s of r.slots) if (s && s.id === 'drohne') s.akku = 75;
@@ -2366,11 +2367,11 @@ const UI = (() => {
     if (e.blitzTypen.length) { SP.blitzTypen = [...new Set((SP.blitzTypen || []).concat(e.blitzTypen))]; if (SP.blitzTypen.length >= 3) abzeichen('blitze'); }
     speichern();
     const WER = { schaffner: 'Der Schaffner hat deine Fahrkarte kontrolliert.', lauscher: 'Der Lauscher hat dich gehört.', schleppe: 'Die Schattenschleppe hat dich im Dunkeln erwischt.', pendler: 'Der Pendler war schneller.', kabelsalat: 'Der Kabelsalat hat dich festgehalten.', geisterzug: 'Der Geisterzug hat dich erwischt.' };
-    const titelTxt = lebt ? '⬆ Geschafft, du bist oben!' : e.grund === 'zug' ? '🚇 Der letzte Zug ist durch …' : e.grund === 'aufgegeben' ? '🏳️ Aufgegeben' : '💀 Erwischt!';
+    const titelTxt = lebt ? ' Geschafft, du bist oben!' : e.grund === 'zug' ? ' Der letzte Zug ist durch …' : e.grund === 'aufgegeben' ? ' Aufgegeben' : ' Erwischt!';
     const unterTxt = lebt ? (e.rec ? 'Die Draisine rattert nach oben. Dein Video ist sicher.' : 'Du hast leider nichts gefilmt.') : e.grund === 'zug' ? 'Um 04:00 warst du nicht an der Draisine. Der Zug hat dich mitgenommen und irgendwo am Eingang wieder ausgespuckt. Dir geht es gut, aber die Kamera ist weg.' : (WER[e.wer] || 'Es wurde dunkel.') + ' Du wachst am Eingang auf, ziemlich durcheinander.';
     zeige(`<div class="logo"><h1 style="font-size:clamp(30px,8vw,52px)">${titelTxt}</h1><p>${esc(unterTxt)}</p></div>
-      <div class="karte">${kameraTxt || ''}${videos.length ? `<p>📼 ${videos.length === 1 ? 'Ein Video' : videos.length + ' Videos'} zum Hochladen.</p>` : '<p>Kein Video zum Hochladen.</p>'}</div>
-      <button class="btn gelb" data-a="hochladen" style="width:100%;min-height:58px">${videos.length ? '📤 Auf Röhre hochladen' : 'Weiter'}</button>`);
+      <div class="karte">${kameraTxt || ''}${videos.length ? `<p> ${videos.length === 1 ? 'Ein Video' : videos.length + ' Videos'} zum Hochladen.</p>` : '<p>Kein Video zum Hochladen.</p>'}</div>
+      <button class="btn gelb" data-a="hochladen" style="width:100%;min-height:58px">${videos.length ? ' Auf Röhre hochladen' : 'Weiter'}</button>`);
     AKT.hochladen = () => hochladenReihe(videos, o, () => tagEnde(o));
   }
   function hochladenReihe(liste, o, fertig) { if (!liste.length) return fertig(); const v = liste.shift(); hochladen(v, o, () => hochladenReihe(liste, o, fertig)); }
@@ -2381,12 +2382,12 @@ const UI = (() => {
     const w = top[0] ? WESEN[top[0][0]] : null, st = top[0] ? Object.keys(top[0][1].st)[0] : null;
     const R = rng(v.seed + v.score), L = [];
     if (w) {
-      L.push(`${w.name.toUpperCase()} ${st === 'tanz' ? 'TANZT!!' : st === 'wut' ? 'RASTET AUS 😱' : st === 'bewegt' ? 'HAT SICH BEWEGT' : st === 'flucht' ? 'flieht vor meiner Lampe' : 'gefilmt (echt!)'}`);
+      L.push(`${w.name.toUpperCase()} ${st === 'tanz' ? 'TANZT!!' : st === 'wut' ? 'RASTET AUS ' : st === 'bewegt' ? 'HAT SICH BEWEGT' : st === 'flucht' ? 'flieht vor meiner Lampe' : 'gefilmt (echt!)'}`);
       L.push(`Ich habe ${w.name} gefilmt … ${R() < 0.5 ? 'nie wieder' : 'Teil ' + (2 + Math.floor(R() * 4))}`);
     } else L.push('Nur Fliesen und Dunkelheit (ehrlich)');
-    if (v.ev.zug) L.push('DER GEISTERZUG WAR SO NAH 🚇'); if (v.selfie) L.push('Selfie mit einem Monster?! 🤳');
+    if (v.ev.zug) L.push('DER GEISTERZUG WAR SO NAH '); if (v.selfie) L.push('Selfie mit einem Monster?! ');
     if (v.ev.sturz) L.push('Mein peinlichster Sturz in der Tiefschicht');
-    L.push(`Linie U0 um ${1 + Math.floor(R() * 3)} Uhr nachts 😱`);
+    L.push(`Linie U0 um ${1 + Math.floor(R() * 3)} Uhr nachts `);
     return [...new Set(L)].slice(0, 3);
   }
   function aufrufeBerechnen(v, o) {
@@ -2412,9 +2413,9 @@ const UI = (() => {
     for (const [k, t] of Object.entries(v.teile)) {
       if (WESEN[k]) { const st = Object.entries(t.st).sort((a, b) => b[1] - a[1])[0]; h += `<tr><td>${WESEN[k].ic} ${esc(WESEN[k].name)}<br><span class="klein muted">${t.sek.toFixed(1)} s im Bild · beste Sicht ${Math.round(t.maxQ * 100)} %${st ? ' · ' + ({ tanz: 'tanzt', scheu: 'flattert', ansage: 'Durchsage', jagd: 'jagt', suchen: 'schnüffelt', schlaf: 'schläft', flucht: 'flieht', kriechen: 'kriecht', wut: 'wütend', greift: 'greift zu', stopp: 'hält an', bewegt: 'bewegt sich!', fahrt: 'rast vorbei' }[st[0]] || '') : ''} · ×${WESEN[k].rar} selten</span></td><td>${Math.round(t.pts)}</td></tr>`; }
     }
-    const EVN = { ev_sturz: '🤕 Sturz', ev_angriff: '💥 Angriff', ev_gepackt: '🐙 Gepackt', ev_blitz: '⚡ Geblendet', ev_gang: '🧱 Wand bewegt sich', ev_flackern: '💡 Licht flackert', ev_zug: '🚇 Geisterzug', ev_ansage: '📢 Durchsage (Ton)', ev_kreisch: '😱 Schrei', ev_wut: '😡 Wutanfall', ev_geweckt: '👂 Aufgewacht', ev_selfie: '🤳 Selfie', ev_geschenk: '🥤 Geschenk', ev_panik: '🏃 Verfolgung' };
+    const EVN = { ev_sturz: ' Sturz', ev_angriff: ' Angriff', ev_gepackt: ' Gepackt', ev_blitz: ' Geblendet', ev_gang: ' Wand bewegt sich', ev_flackern: ' Licht flackert', ev_zug: ' Geisterzug', ev_ansage: ' Durchsage (Ton)', ev_kreisch: ' Schrei', ev_wut: ' Wutanfall', ev_geweckt: ' Aufgewacht', ev_selfie: ' Selfie', ev_geschenk: ' Geschenk', ev_panik: ' Verfolgung' };
     for (const [k, p] of Object.entries(v.teile)) if (EVN[k]) h += `<tr><td>${EVN[k]}</td><td>+${Math.round(p)}</td></tr>`;
-    return `<table class="tabelle">${h || '<tr><td>Nichts Besonderes im Bild</td><td>0</td></tr>'}<tr><td><b>Punkte gesamt</b>${v.mikro ? ' <span class="klein">(🎙️ +25 % Aufrufe)</span>' : ''}</td><td>${Math.round(v.score)}</td></tr></table>`;
+    return `<table class="tabelle">${h || '<tr><td>Nichts Besonderes im Bild</td><td>0</td></tr>'}<tr><td><b>Punkte gesamt</b>${v.mikro ? ' <span class="klein">( +25 % Aufrufe)</span>' : ''}</td><td>${Math.round(v.score)}</td></tr></table>`;
   }
   function hochladen(v, o, weiter) {
     aktuell = 'roehre';
@@ -2422,11 +2423,11 @@ const UI = (() => {
     const thumb = Abspielen.bild(v, v.bestI); v.thumb = thumb; v.datum = datumTxt(); v.t0 = Math.floor(Math.random() * 3000);
     Spiel.G.M = null;
     const schritt1 = () => {
-      zeige(`<div class="roehre"><div class="leiste"><span class="rl">▶</span><b>Röhre</b><span class="klein" style="margin-left:auto;color:#777">Hochladen</span></div>
+      zeige(`<div class="roehre"><div class="leiste"><span class="rl"></span><b>Röhre</b><span class="klein" style="margin-left:auto;color:#777">Hochladen</span></div>
         <div class="bild"><img src="${thumb}" alt=""></div>
         <div class="inhalt"><h2>Wähle einen Titel</h2><div class="titelwahl">${vor.map((t, i) => `<button data-a="tw" data-x="${i}" class="${i === wahl ? 'an' : ''}">${esc(t)}</button>`).join('')}</div>
-        ${v.gerettet ? '<p class="klein">🛟 Gerettetes Video von deiner verlorenen Kamera</p>' : ''}
-        <button class="btn rot" data-a="hoch" style="width:100%;margin-top:8px">📤 Hochladen</button></div></div>`);
+        ${v.gerettet ? '<p class="klein"> Gerettetes Video von deiner verlorenen Kamera</p>' : ''}
+        <button class="btn rot" data-a="hoch" style="width:100%;margin-top:8px"> Hochladen</button></div></div>`);
     };
     AKT.tw = i => { wahl = +i; scr.querySelectorAll('.titelwahl button').forEach((b, k) => b.classList.toggle('an', k === wahl)); };
     AKT.hoch = () => {
@@ -2451,16 +2452,16 @@ const UI = (() => {
       while (!videosSpeichern(l) && l.length > 1) l.pop();
       const inMediathek = l.includes(v);
       speichern();
-      zeige(`<div class="roehre"><div class="leiste"><span class="rl">▶</span><b>Röhre</b><span class="klein" style="margin-left:auto;color:#777">${kanalStufe(SP.kanal.abos)}</span></div>
-        <div class="bild" data-a="abspielen"><img src="${thumb}" alt=""><div class="play">▶</div></div>
+      zeige(`<div class="roehre"><div class="leiste"><span class="rl"></span><b>Röhre</b><span class="klein" style="margin-left:auto;color:#777">${kanalStufe(SP.kanal.abos)}</span></div>
+        <div class="bild" data-a="abspielen"><img src="${thumb}" alt=""><div class="play"></div></div>
         <div class="inhalt"><h2>${esc(v.titel)}</h2>
           <div class="zahl"><span id="zAuf">0</span> <span style="font-size:15px;font-weight:600">Aufrufe</span></div>
-          <p style="margin:4px 0;color:#555">👍 <span id="zLike">0</span> · 👥 +${zahl(abos)} Abos ${geld ? '· 🪙 +' + zahl(geld) : ''} ${o.uebung ? '· (Übung, zählt nicht)' : o.tagesausflug ? '· (Tagesausflug)' : ''}</p>
+          <p style="margin:4px 0;color:#555"> <span id="zLike">0</span> ·  +${zahl(abos)} Abos ${geld ? '·  +' + zahl(geld) : ''} ${o.uebung ? '· (Übung, zählt nicht)' : o.tagesausflug ? '· (Tagesausflug)' : ''}</p>
           ${inMediathek ? '<p class="klein" style="color:#2a7a3a">✓ In deiner Mediathek gespeichert</p>' : ''}
-          <details style="margin:8px 0"><summary style="cursor:pointer;font-weight:700">📊 So wurde dein Video bewertet</summary>${bewertungTabelle(v)}</details>
+          <details style="margin:8px 0"><summary style="cursor:pointer;font-weight:700"> So wurde dein Video bewertet</summary>${bewertungTabelle(v)}</details>
           <div id="kom"><b>Kommentare</b></div>
         </div></div>
-        <div class="reihe" style="margin-top:12px"><button class="btn" data-a="abspielen">▶ Video ansehen</button><button class="btn gelb" data-a="fertig">Weiter</button></div>`);
+        <div class="reihe" style="margin-top:12px"><button class="btn" data-a="abspielen"> Video ansehen</button><button class="btn gelb" data-a="fertig">Weiter</button></div>`);
       // Zahlen steigen nach und nach
       const t0 = performance.now(), dauer = 6000; let ki = 0;
       const lauf = () => {
@@ -2468,7 +2469,7 @@ const UI = (() => {
         const k = Math.min(1, (performance.now() - t0) / dauer), e = 1 - Math.pow(1 - k, 3);
         $('#zAuf').textContent = zahl(aufrufe * e); $('#zLike').textContent = zahl(aufrufe * e * 0.07);
         const soll = Math.floor(k * kom.length * 1.2);
-        while (ki < Math.min(soll, kom.length)) { const c = kom[ki++]; $('#kom').insertAdjacentHTML('beforeend', `<div class="kommentar"><div class="av" style="background:${c.f}">${c.a}</div><div><b>@${esc(c.n)}</b><p>${esc(c.t)}</p><span class="klein" style="color:#888">👍 ${c.likes}</span></div></div>`); S.blip(1200 + ki * 80, 0.05, 0.05, 'triangle'); }
+        while (ki < Math.min(soll, kom.length)) { const c = kom[ki++]; $('#kom').insertAdjacentHTML('beforeend', `<div class="kommentar"><div class="av" style="background:${c.f}">${c.a}</div><div><b>@${esc(c.n)}</b><p>${esc(c.t)}</p><span class="klein" style="color:#888"> ${c.likes}</span></div></div>`); S.blip(1200 + ki * 80, 0.05, 0.05, 'triangle'); }
         if (k < 1) requestAnimationFrame(lauf); else S.kasse();
       };
       requestAnimationFrame(lauf);
@@ -2488,17 +2489,17 @@ const UI = (() => {
       const ziel = zielFuer(r.stufe);
       if (r.aufrufe >= ziel) {
         const bonus = Math.round(60 + (r.aufrufe - ziel) / 40);
-        zeige(`<div class="logo"><h1 style="font-size:clamp(30px,8vw,52px)">🎉 Frist geschafft!</h1><p>Stufe ${r.stufe}: ${zahl(r.aufrufe)} von ${zahl(ziel)} Aufrufen.</p></div>
-          <div class="karte"><p>🪙 Bonus: <b>${zahl(bonus)}</b> Münzen</p><p>Nächste Stufe ${r.stufe + 1}: <b>${zahl(zielFuer(r.stufe + 1))} Aufrufe</b> in ${CFG.frist} Tagen. Unten wird es gefährlicher …</p></div>
+        zeige(`<div class="logo"><h1 style="font-size:clamp(30px,8vw,52px)"> Frist geschafft!</h1><p>Stufe ${r.stufe}: ${zahl(r.aufrufe)} von ${zahl(ziel)} Aufrufen.</p></div>
+          <div class="karte"><p> Bonus: <b>${zahl(bonus)}</b> Münzen</p><p>Nächste Stufe ${r.stufe + 1}: <b>${zahl(zielFuer(r.stufe + 1))} Aufrufe</b> in ${CFG.frist} Tagen. Unten wird es gefährlicher …</p></div>
           <button class="btn gelb" data-a="zuhause" style="width:100%">Weiter</button>`);
         if (r.stufe >= 3) abzeichen('stufe3'); if (r.stufe >= 5) abzeichen('stufe5');
         r.geld += bonus; r.stufe++; r.tag = 1; r.aufrufe = 0;
         S.pling();
       } else {
         SP.laeufe++;
-        zeige(`<div class="logo"><h1 style="font-size:clamp(30px,8vw,52px)">📉 Frist verpasst</h1><p>${zahl(r.aufrufe)} von ${zahl(ziel)} Aufrufen. Der Lauf ist vorbei.</p></div>
+        zeige(`<div class="logo"><h1 style="font-size:clamp(30px,8vw,52px)"> Frist verpasst</h1><p>${zahl(r.aufrufe)} von ${zahl(ziel)} Aufrufen. Der Lauf ist vorbei.</p></div>
           <div class="karte"><p>Du hast Frist-Stufe <b>${r.stufe}</b> erreicht.</p><p>Dein Kanal (${zahl(SP.kanal.abos)} Abos), das Sammelbuch und die Abzeichen bleiben. Mit mehr Abos bekommst du mehr Aufrufe!</p></div>
-          <button class="btn gelb" data-a="neuLauf" style="width:100%">🔄 Neuer Lauf</button>`);
+          <button class="btn gelb" data-a="neuLauf" style="width:100%"> Neuer Lauf</button>`);
         AKT.neuLauf = () => { SP.run = neuerLauf(); speichern(); zuhause(); };
       }
       speichern(); return;

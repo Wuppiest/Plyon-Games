@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de" style="--a:#a5ec6a">
 <head>
+<script src="../../assets/icons.js"></script>
 <script src="../../assets/retro.js" data-px="3" data-scene="grid"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="plyon:size" content="400x560">
@@ -230,7 +231,7 @@
 <div id="hud">
   <div class="hud-cell"><div class="hud-lbl">Punkte</div><div class="hud-val" id="scoreVal">0</div></div>
   <div class="hud-cell"><div class="hud-lbl">Level</div><div class="hud-val" id="levelVal">1</div></div>
-  <div class="hud-cell"><div class="hud-lbl">Leben</div><div class="hud-val" id="livesVal">♥</div></div>
+  <div class="hud-cell"><div class="hud-lbl">Leben</div><div class="hud-val" id="livesVal"></div></div>
   <div class="hud-cell"><div class="hud-lbl">Best</div><div class="hud-val" id="hsVal">0</div></div>
 </div>
 
@@ -261,7 +262,7 @@
     <div class="overlay" id="startScreen">
       <h1>Apple<br>Worm</h1>
       <p class="sub">Steuere den Wurm mit den Pfeiltasten.<br>Fresse Äpfel – meide Wände und dich selbst!</p>
-      <button class="btn" id="startBtn">Spielen ▶</button>
+      <button class="btn" id="startBtn">Spielen </button>
     </div>
 
     <div class="overlay hidden" id="gameOverScreen">
@@ -544,7 +545,7 @@
     document.getElementById('hsOver').textContent   = hs;
     document.getElementById('finalScore').textContent = score;
     document.getElementById('finalLevel').textContent = 'Level ' + level;
-    const hearts = lives > 0 ? '♥' : '♡';
+    const hearts = lives > 0 ? '' : '♡';
     document.getElementById('livesVal').textContent = hearts;
   }
 

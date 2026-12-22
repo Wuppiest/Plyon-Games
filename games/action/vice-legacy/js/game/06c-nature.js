@@ -91,7 +91,7 @@ function buildAirfield() {
   const P = (t, lx, lz, yaw, col) => { const q = LP(F, lx, 0, lz); PARKED.push([t, q.x, q.z, yaw, col]); };
   P('plane', 16, -70, -Math.PI / 2, '#f2f2f2'); P('biplane', 16, -45, -Math.PI / 2, '#c1121f'); P('seaplane', 16, -22, -Math.PI / 2); P('bizjet', 24, 5, -Math.PI / 2, '#f4f4f4'); P('plane', 16, 35, -Math.PI / 2, '#ffcc00'); P('newsheli', 22, 120, -Math.PI / 2, '#1e6fd0'); P('blimp', 40, 182, Math.PI, '#e8eaee');
   ringTrees(p.x - 12, p.z, 300, 330, 120); ringTrees(p.x + 60, p.z, 20, 90, 60, ['tree', 'tree', 'palm', 'bush']);
-  toRoad(p, F, 0); LOC.airfield = LP(F, -12, 0, -200); LOC.airfield.yaw = 0; LOC.airfieldPad = LP(F, 22, 0, 120); blip('✈', '#2a6f97', p.x, p.z, 'Flugplatz');
+  toRoad(p, F, 0); LOC.airfield = LP(F, -12, 0, -200); LOC.airfield.yaw = 0; LOC.airfieldPad = LP(F, 22, 0, 120); blip('', '#2a6f97', p.x, p.z, 'Flugplatz');
   MAP_PAINT.push((g, T, s) => { g.fillStyle = '#5e6064'; g.fillRect(T(p.x + 2), T(p.z - 85), 40 * s, 150 * s); g.fillStyle = '#3a3c40'; g.fillRect(T(p.x - 26), T(p.z - 260), 28 * s, 520 * s); });
 }
 
@@ -110,7 +110,7 @@ function buildCampground() {
   for (let i = 0; i < 8; i++) { const a = i / 8 * 2.4 - 1.2, lx = -7 + Math.cos(a) * 7, lz = -2 + Math.sin(a) * 7; PC(F, lx, -0.3, lz, 0.06, 2.9, '#5a4030'); PG(F, lx, 2.55, lz, 0.18, 0.18, 0.18, ['#ffcf6a', '#ff7a6a', '#7ad0ff'][i % 3]); }
   // Wohnmobile & Autos auf ausgefahrenem Stellplatz am Rand
   const pk = L(-4, 22); patch(pk.x, pk.z, 9, 'dirt', { amt: 0.8 }); for (const [lx, t, c] of [[-10, 'van', '#f2efe6'], [-3, 'pickup', '#7a2a2a'], [4, 'suv', '#3a4a5a']]) { const q = L(lx, 21); PARKED.push([t, q.x, q.z, p.yaw + Math.PI, c]); }
-  ringTrees(p.x, p.z, 30, 62, 150); toRoad(p, F, 24); LOC.camp = V3(p.x, p.y, p.z); blip('⛺', '#3aa04a', p.x, p.z, 'Campingplatz');
+  ringTrees(p.x, p.z, 30, 62, 150); toRoad(p, F, 24); LOC.camp = V3(p.x, p.y, p.z); blip('', '#3aa04a', p.x, p.z, 'Campingplatz');
 }
 
 // ---------- STEINBRUCH (runde, unregelmäßige Terrassen im Fels) ----------
@@ -133,7 +133,7 @@ function buildQuarry() {
   { const B = FRL(F, -12, 0, 62, 0.2); PB(B, 0, -1, 0, 7, 7, 7, '#c8a018'); part(B, G.frus(0.4, 0.4), 0, 6, 0, 6, 3, 6, '#9a8a6a'); const q = LP(B, 0, 0, 0); World.addOBB(q.x, q.z, 3.5, 3.5, p.yaw, top + 9); BLD.push({ x: q.x, z: q.z, w: 7, d: 7, yaw: p.yaw, h: 9 }); }
   { const C = FRL(F, 12, 0, 66, -0.25); container(C, 0, -0.4, 0, Math.PI / 2, '#f2efe6'); Signs.quad(C, 0, 2.5, 1.3, 6, 1, 0, Signs.cell('SOLARA STONE CO.', '#5a5048', '#ffd23a')); }
   { const q = LP(F, 2, 0, 70), q2 = LP(F, 7, 0, 71); PARKED.push(['flatbed', q.x, q.z, p.yaw + 0.3, '#f0b020'], ['pickup', q2.x, q2.z, p.yaw + 0.2, '#e8e8e8']); }
-  ringTrees(p.x, p.z, 66, 96, 90); toRoad(p, F, 70); blip('⛏', '#a8822a', p.x, p.z, 'Steinbruch');
+  ringTrees(p.x, p.z, 66, 96, 90); toRoad(p, F, 70); blip('', '#a8822a', p.x, p.z, 'Steinbruch');
 }
 
 // ---------- SÄGEWERK: Holzplatz am Waldrand ----------
@@ -148,7 +148,7 @@ function buildLumber() {
   for (let k = 0; k < 10; k++) { const a = sr(0, TAU), d = sr(26, 36), q = LP(F, Math.cos(a) * d, 0, Math.sin(a) * d); if (groundBlock(q.x, q.z) || Roads.nearest(q.x, q.z, 4)) continue; part(FR(q.x, terrainHeight(q.x, q.z), q.z, sr(0, 6)), G.cyl(7), 0, 0, 0, 0.9, 0.5, 0.9, '#7a5230'); }
   { const q = LP(F, 14, 0, 12); PARKED.push(['flatbed', q.x, q.z, p.yaw + Math.PI / 2, '#2a5a3a']); }
   { const S = FRL(F, 1, 0, 19, -0.1); PB(S, -3, -0.5, 0, 0.3, 3.5, 0.3, '#6a4a2a'); PB(S, 3, -0.5, 0, 0.3, 3.5, 0.3, '#6a4a2a'); Signs.quad(S, 0, 2.2, 0.2, 6, 1, 0, Signs.cell('PINE RIDGE LUMBER', '#6a3a1a', '#ffe0a0')); }
-  ringTrees(p.x, p.z, 30, 70, 160, ['pine', 'pine', 'pine', 'birch', 'tree']); toRoad(p, F, 20); blip('🪵', '#8a5a2a', p.x, p.z, 'Sägewerk');
+  ringTrees(p.x, p.z, 30, 70, 160, ['pine', 'pine', 'pine', 'birch', 'tree']); toRoad(p, F, 20); blip('', '#8a5a2a', p.x, p.z, 'Sägewerk');
 }
 
 // ---------- ALTE MINE ----------
@@ -162,7 +162,7 @@ function buildMine() {
   for (const z of [-4, -10]) { const M = FRL(F, 0, 0.2, z, 0); PB(M, 0, 0.3, 0, 1.4, 0.9, 1.9, '#6a4a30'); PB(M, 0, 1.2, 0, 1.3, 0.3, 1.8, '#4a4a48'); const q = LP(M, 0, 0, 0); World.addOBB(q.x, q.z, 0.75, 1, best, p.y + 1.6); }
   { const S = FRL(F, 5, 0, -6, 0.3); PB(S, 0, 0, 0, 4, 3, 3.4, '#6a5a44'); part(S, G.gable(), 0, 3, 0, 4.4, 1.2, 3.8, '#4a3a2a'); const q = LP(S, 0, 0, 0); World.addOBB(q.x, q.z, 2, 1.7, best + 0.3, p.y + 4.2); BLD.push({ x: q.x, z: q.z, w: 4, d: 3.4, yaw: best, h: 4 }); }
   PB(F, -4, 0, -2, 0.12, 1.6, 0.12, '#5a4030'); Signs.quad(F, -4, 1.4, -1.9, 1.6, 0.6, 0, Signs.cell('DANGER', '#c0392b', '#fff')); PICKUP_SPOTS.push(['cash', LP(F, 0, 0, 3).x, LP(F, 0, 0, 3).z]);
-  ringTrees(p.x, p.z, 16, 40, 40); toRoad(p, F, -20); blip('⛏', '#6a4a30', p.x, p.z, 'Alte Mine');
+  ringTrees(p.x, p.z, 16, 40, 40); toRoad(p, F, -20); blip('', '#6a4a30', p.x, p.z, 'Alte Mine');
 }
 
 // ---------- FEUERWACHTURM + RANGERSTATION ----------
@@ -175,7 +175,7 @@ function buildLookout() {
   part(F, G.pyr(), 0, H + 2.7, 0, 5, 1.6, 5, '#4a3a2a'); railing(F, -2.3, 2.3, 2.3, 2.3, H + 0.3, 1, '#6a4a2a'); World.addOBB(p.x, p.z, 3.2, 3.2, p.yaw, p.y + H + 4);
   { const B = FRL(F, 0, 0, 7, 0); PB(B, 0, 0, 0, 7, 3.2, 5, '#7a6248'); part(B, G.gable(), 0, 3.2, 0, 7.6, 1.6, 5.6, '#3a4a2a'); Signs.quad(B, 0, 2.6, 2.55, 4, 0.7, 0, Signs.cell('RANGER STATION', '#3a4a2a', '#ffe0a0')); const q = LP(B, 0, 0, 0); World.addOBB(q.x, q.z, 3.5, 2.5, p.yaw, p.y + 4.8); BLD.push({ x: q.x, z: q.z, w: 7, d: 5, yaw: p.yaw, h: 4.8 }); }
   { const q = LP(F, 7, 0, 8); PARKED.push(['pickup', q.x, q.z, p.yaw, '#3a5a2a']); }
-  ringTrees(p.x, p.z, 14, 44, 60); toRoad(p, F, 10); blip('🌲', '#3a6a2a', p.x, p.z, 'Feuerwachturm'); LOC.lookout = V3(p.x, p.y, p.z);
+  ringTrees(p.x, p.z, 14, 44, 60); toRoad(p, F, 10); blip('', '#3a6a2a', p.x, p.z, 'Feuerwachturm'); LOC.lookout = V3(p.x, p.y, p.z);
 }
 
 // ---------- MOTOCROSS: Erdpiste als Schleife durchs Gras ----------
@@ -191,7 +191,7 @@ function buildMotocross() {
   const pit = LP(F, 0, 0, 34); patch(pit.x, pit.z, 10, 'dirt', { amt: 0.85 });
   { const S = FRL(F, 0, 0, 30, 0); PB(S, 0, -0.5, 0, 10, 2.7, 3, '#c8ccd0', { mat: 'metal' }); for (let r = 0; r < 3; r++) PB(S, 0, 0.5 + r * 0.6, -0.6 + r * 0.6, 10, 0.12, 0.5, '#5a5e64'); Signs.quad(S, 0, 3.2, 1.6, 8, 1.1, 0, Signs.cell('DIRT DEVILS MX', '#1d1e22', '#ff7a1a')); const q = LP(S, 0, 0, 0); World.addOBB(q.x, q.z, 5, 1.5, p.yaw, p.y + 2.4); }
   for (const [lx, c] of [[-6, '#ff7a1a'], [-3, '#2a8ad8'], [0, '#3aa04a']]) { const q = LP(F, lx, 0, 36); PARKED.push(['bike', q.x, q.z, p.yaw + Math.PI, c]); }
-  ringTrees(p.x, p.z, 48, 80, 90, ['tree', 'pine', 'bush', 'birch']); toRoad(p, F, 36); blip('🏍', '#ff7a1a', p.x, p.z, 'Motocross');
+  ringTrees(p.x, p.z, 48, 80, 90, ['tree', 'pine', 'bush', 'birch']); toRoad(p, F, 36); blip('', '#ff7a1a', p.x, p.z, 'Motocross');
 }
 
 // ---------- SEILBAHN ZUM GIPFEL ----------
@@ -214,7 +214,7 @@ function buildCableCar() {
   const cabG = new THREE.Group(); { const m = new THREE.Mesh(new THREE.BoxGeometry(2.6, 2.4, 3.2), lam({ color: 0xc0392b, flatShading: true })); m.position.y = -3.4; cabG.add(m); const w = new THREE.Mesh(new THREE.BoxGeometry(2.66, 0.9, 3.26), MAT.glassDark); w.position.y = -3.0; cabG.add(w);
     const h = new THREE.Mesh(new THREE.BoxGeometry(0.15, 2.2, 0.15), MAT.trim); h.position.y = -1.1; cabG.add(h); const r = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.3, 1.4), MAT.trim); cabG.add(r); }
   for (const off of [-2.2, 2.2]) { const c = cabG.clone(); scene.add(c); Cable.cabins.push({ g: c, off }); }
-  blip('🚡', '#c0392b', p.x, p.z, 'Seilbahn'); LOC.cableBase = Cable.base; LOC.cableTop = Cable.top;
+  blip('', '#c0392b', p.x, p.z, 'Seilbahn'); LOC.cableBase = Cable.base; LOC.cableTop = Cable.top;
   MAP_PAINT.push((g, T, s) => { g.strokeStyle = '#c0392b'; g.lineWidth = 2; g.setLineDash([6, 4]); g.beginPath(); g.moveTo(T(A.x), T(A.z)); g.lineTo(T(B.x), T(B.z)); g.stroke(); g.setLineDash([]); });
   World.anim.push((dt) => Cable.update(dt));
 }
@@ -224,12 +224,12 @@ Cable.at = function (u, off, out) { let d = clamp(u, 0, 1) * this.len; const P =
 Cable.update = function (dt) { if (!this.line) return; this.t += dt / 45; const ph = (this.t % 2), u = ph < 1 ? smooth(ph) : smooth(2 - ph);
   this.cabins.forEach((c, i) => { const uu = i ? 1 - u : u; this.at(uu, c.off, c.g.position); c.g.rotation.y = this.yaw; c.g.rotation.z = Math.sin(GameTime * 0.8 + i) * 0.03; c.u = uu; });
   const R = this.ride; if (R) { const c = this.cabins[R.cab], ch = Player.active; ch.pos.set(c.g.position.x, c.g.position.y - 4.6, c.g.position.z); ch.vel.set(0, 0, 0); ch.onGround = true;
-    if (Math.abs(c.u - R.to) < 0.002) { this.ride = null; const e = R.to > 0.5 ? this.top : this.base; ch.pos.set(e.x, terrainHeight(e.x, e.z) + 0.1, e.z); UI.notify(R.to > 0.5 ? '🏔 Gipfelstation Mt. Leona' : '🚡 Talstation'); } } };
+    if (Math.abs(c.u - R.to) < 0.002) { this.ride = null; const e = R.to > 0.5 ? this.top : this.base; ch.pos.set(e.x, terrainHeight(e.x, e.z) + 0.1, e.z); UI.notify(R.to > 0.5 ? ' Gipfelstation Mt. Leona' : ' Talstation'); } } };
 // Einsteigen: an einer Station mit E – fährt mit der Kabine, die gerade dort steht (oder als Nächstes kommt)
 Cable.interact = function () { if (!this.line || this.ride || Player.vehicle) return false; const p = Player.active.pos;
   for (const [st, u0] of [[this.base, 0], [this.top, 1]]) { if (Math.hypot(p.x - st.x, p.z - st.z) > 9) continue;
-    let cab = this.cabins.findIndex(c => Math.abs(c.u - u0) < 0.03); if (cab < 0) { UI.notify('🚡 Die Kabine kommt gleich – bitte warten'); return true; }
-    if (GS.money < 20) { UI.notify('Fahrt kostet $20'); return true; } GS.addMoney(-20); this.ride = { cab, to: 1 - u0 }; UI.notify('🚡 Gute Fahrt! ($20)'); return true; }
+    let cab = this.cabins.findIndex(c => Math.abs(c.u - u0) < 0.03); if (cab < 0) { UI.notify(' Die Kabine kommt gleich – bitte warten'); return true; }
+    if (GS.money < 20) { UI.notify('Fahrt kostet $20'); return true; } GS.addMoney(-20); this.ride = { cab, to: 1 - u0 }; UI.notify(' Gute Fahrt! ($20)'); return true; }
   return false; };
 Cable.near = function () { if (!this.line || this.ride || Player.vehicle) return false; const p = Player.active.pos; return [this.base, this.top].some(st => Math.hypot(p.x - st.x, p.z - st.z) < 9); };
 
@@ -255,7 +255,7 @@ function buildHeliport() {
   const m = LOC.marina; const L = specialLot(m.x - 90, m.z + 160, 30, 30); if (!L) return; reserve(L); const F = FR(L.x, L.y, L.z, L.yaw);
   paved(F, L.w, L.d, '#5a5e64'); PC(F, 0, 0.08, -2, 9, 0.06, '#ffd23a', { seg: 20 }); PC(F, 0, 0.1, -2, 8.3, 0.06, '#5a5e64', { seg: 20 }); PB(F, -2, 0.15, -2, 1, 0.02, 6, '#fff'); PB(F, 2, 0.15, -2, 1, 0.02, 6, '#fff'); PB(F, 0, 0.15, -2, 3, 0.02, 1, '#fff');
   PB(F, 10, 0, 11, 6, 3, 4, '#f2efe6'); PW(F, 10, 1.5, 13.03, 4, 1.4, 0, 0xfff0c8); Signs.quad(F, 10, 3.3, 13.1, 6, 0.9, 0, Signs.cell('HELI TOURS', '#1e6fd0', '#fff')); { const q = LP(F, 10, 0, 11); World.addOBB(q.x, q.z, 3, 2, L.yaw, L.y + 3.2); }
-  const q = LP(F, 0, 0, -2); PARKED.push(['newsheli', q.x, q.z, L.yaw, '#1e6fd0']); LOC.heliport = q; blip('🚁', '#1e6fd0', q.x, q.z, 'Heliport');
+  const q = LP(F, 0, 0, -2); PARKED.push(['newsheli', q.x, q.z, L.yaw, '#1e6fd0']); LOC.heliport = q; blip('', '#1e6fd0', q.x, q.z, 'Heliport');
 }
 
 function buildNature() {

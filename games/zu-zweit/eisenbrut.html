@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
+<script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="plyon:size" content="360x540">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -743,7 +744,7 @@ function fire(f0,f1){
  const hasMaw=f1.fx.some(f=>f.k==='maw');at(hasMaw?.72:.5,()=>{const pm=anim.shownM.slice();anim.shownM=f1.m.slice();for(const o of [0,1])if(f1.m[o]<pm[o]){if(f1.m[o]<=MOTHER/2&&!shockFlag[o]){shockFlag[o]=true;shockT={o,t:0};}if(!hasMaw)motherHit[o]=Math.max(motherHit[o],.35);}});
  // Schadenszahlen aus Lebensdifferenz
  for(const u of f1.u){const a=m0.get(u.id);if(a&&a.hp>u.hp){const [x,y]=P(u.r,u.c);at(.45,()=>floatTxt(x,y-L.cs*.3,'-'+(a.hp-u.hp)));}}
- for(const a of f0.u){if(!m1.has(a.id)&&!f1.fx.some(f=>f.k==='maw'&&f.id===a.id)){const [x,y]=P(a.r,a.c);at(.45,()=>floatTxt(x,y-L.cs*.3,'✖','#ff2a2a'));}}
+ for(const a of f0.u){if(!m1.has(a.id)&&!f1.fx.some(f=>f.k==='maw'&&f.id===a.id)){const [x,y]=P(a.r,a.c);at(.45,()=>floatTxt(x,y-L.cs*.3,'','#ff2a2a'));}}
  if(f1.n==='march'&&f1.u.length)sfx('thump');
  if(f1.n==='wind')sfx('sand');
 }

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
+<script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#2b4f86">
@@ -218,7 +219,7 @@ kbd { display: inline-block; background: var(--panel2); border: 1px solid var(--
   <div class="hudOben">
     <div class="hudLinks">
       <div class="pille"><span>Hülle</span><div class="huelle" id="hHuelle"></div></div>
-      <div class="pille" id="hKrist">💎 0</div>
+      <div class="pille" id="hKrist"> 0</div>
     </div>
     <div class="hudMitte">
       <div class="pille auftragText" id="hText"></div>
@@ -228,7 +229,7 @@ kbd { display: inline-block; background: var(--panel2); border: 1px solid var(--
     </div>
     <div class="hudRechts">
       <div class="pille zeit" id="hZeit">0:00</div>
-      <button class="rund" id="bPause" aria-label="Pause">⏸</button>
+      <button class="rund" id="bPause" aria-label="Pause"></button>
     </div>
   </div>
   <div id="hinweis" class="hidden"></div>
@@ -239,7 +240,7 @@ kbd { display: inline-block; background: var(--panel2); border: 1px solid var(--
   <div id="stick"><div id="knauf"></div></div>
   <div class="tk" id="tHoch">▲</div>
   <div class="tk" id="tRunter">▼</div>
-  <div class="tk" id="tTurbo"><div class="lade" id="tLade"></div><span>💨</span></div>
+  <div class="tk" id="tTurbo"><div class="lade" id="tLade"></div><span></span></div>
 </div>
 
 <div id="vignette"></div>
@@ -268,27 +269,27 @@ const IST_TOUCH = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
 
 // Die fünf Himmelsregionen. need = so viele Sterne braucht man insgesamt zum Freischalten.
 const REG = [
-  { name: 'Morgenröte', icon: '🌅', need: 0, text: 'Sanfte Winde über dem Wolkenmeer. Perfekt für deine ersten Flüge!',
+  { name: 'Morgenröte', icon: '', need: 0, text: 'Sanfte Winde über dem Wolkenmeer. Perfekt für deine ersten Flüge!',
     sky: [0x5b9be6, 0xffd9b0], fog: 0xf3dcc6, fogFar: 430, sea: 0xfff6ee, light: 0xfff0d6, lightI: 0.95, hemi: [0xe2f0ff, 0x9c8c7c], hemiI: 0.75, sun: [0.5, 0.75, 0.35],
     grass: [0x7cc864, 0x8fd16a, 0x6db85a], dirt: 0x8d6440, rock: [0xb48a6a, 0x9f7859], roof: [0xe2574c, 0xf2a541, 0x4f8fd8, 0x8a5cc8], leaf: [0x4f9f4a, 0x63b356, 0x3f8f45], baum: 'rund',
     haz: {}, ware: ['frisches Brot', 'Honiggläser', 'Wollknäuel', 'Briefe', 'Apfelkuchen', 'Blumensamen'],
     inseln: ['Werft', 'Krümelfels', 'Hohenmoos', 'Kleeblatt', 'Sonnenkuppe', 'Mühlenhang', 'Butterberg', 'Tauwiese', 'Pfeifenwald', 'Zwitscherhorn', 'Apfelkamm'] },
-  { name: 'Blütenwind', icon: '🌸', need: 8, text: 'Kirschblüten-Inseln! Windböen schubsen dich zur Seite, grüne Aufwinde heben dich hoch.',
+  { name: 'Blütenwind', icon: '', need: 8, text: 'Kirschblüten-Inseln! Windböen schubsen dich zur Seite, grüne Aufwinde heben dich hoch.',
     sky: [0x7eb0f0, 0xffd3e6], fog: 0xf6dbe8, fogFar: 420, sea: 0xfff0f6, light: 0xfff2f4, lightI: 0.95, hemi: [0xf4e8ff, 0xa08a98], hemiI: 0.78, sun: [-0.4, 0.8, 0.4],
     grass: [0x8fd07a, 0xa3d982, 0x7cc46e], dirt: 0x8a5e4a, rock: [0xb89584, 0xa07e70], roof: [0x6f7fd8, 0xf06a8a, 0xffffff, 0x58b8a8], leaf: [0xf5a3c7, 0xf7c0d8, 0xee8ab5], baum: 'rund',
     haz: { wind: 5, auf: 4 }, ware: ['Blütentee', 'Laternen', 'Seidenbänder', 'Duftkissen', 'Notenblätter', 'Teetassen'],
     inseln: ['Werft', 'Rosenbucht', 'Kirschhain', 'Fliederhöh', 'Pusteblume', 'Seidenhof', 'Lampionfels', 'Blütenbrück', 'Teetassen', 'Glockenrain', 'Wispernest'] },
-  { name: 'Nebelriff', icon: '🌫️', need: 20, text: 'Dichter Nebel, spitze Felsnadeln und Treibfelsen. Flieg mit Gefühl!',
+  { name: 'Nebelriff', icon: '', need: 20, text: 'Dichter Nebel, spitze Felsnadeln und Treibfelsen. Flieg mit Gefühl!',
     sky: [0x7d9bb0, 0xd2dddd], fog: 0xc6d3d4, fogFar: 320, sea: 0xe9f0f0, light: 0xf2f6ff, lightI: 0.85, hemi: [0xdfe9f0, 0x707a80], hemiI: 0.85, sun: [0.3, 0.9, -0.3],
     grass: [0x6f9e7a, 0x7fae86, 0x5f8f6e], dirt: 0x6a5a4c, rock: [0x80838c, 0x6e7079], roof: [0x3f6e8c, 0xc96b3a, 0x58606a], leaf: [0x3f7a5a, 0x4d8a66, 0x2f6a4e], baum: 'spitz',
     haz: { nadel: 9, drift: 6, wind: 2 }, ware: ['Leuchtöl', 'Seile', 'Kartenrollen', 'Pilzkörbe', 'Werkzeug', 'Muscheln'],
     inseln: ['Werft', 'Moosriff', 'Grauzahn', 'Nebelhafen', 'Leuchtklippe', 'Schimmerkap', 'Dunstdorf', 'Pilzgrund', 'Flüsterstein', 'Kreidenadel', 'Tropfhöhle'] },
-  { name: 'Donnerkamm', icon: '⛈️', need: 34, text: 'Gewitterwolken laden sich auf. Wenn sie gelb leuchten: schnell weg da!',
+  { name: 'Donnerkamm', icon: '', need: 34, text: 'Gewitterwolken laden sich auf. Wenn sie gelb leuchten: schnell weg da!',
     sky: [0x505a7c, 0xc2aec8], fog: 0xa69cb6, fogFar: 380, sea: 0xd8d4e4, light: 0xfff0e0, lightI: 0.9, hemi: [0xcfd0f0, 0x6a6070], hemiI: 0.8, sun: [-0.6, 0.6, -0.3],
     grass: [0x6a9a5a, 0x7aa868, 0x5a8a4e], dirt: 0x5e4a40, rock: [0x6e6474, 0x5c5462], roof: [0xd8b03a, 0x4a5a9a, 0xc04a4a], leaf: [0x3f7a48, 0x4c8a52, 0x356a3e], baum: 'spitz',
     haz: { donner: 7, wind: 3, drift: 3 }, ware: ['Wetterfahnen', 'Regenschirme', 'Sturmlaternen', 'Gummistiefel', 'Wolldecken', 'Kakao'],
     inseln: ['Werft', 'Grollberg', 'Wolkenbruch', 'Funkenfeld', 'Hagelhorn', 'Donnerdorf', 'Regenrinne', 'Blitzwacht', 'Schauerheim', 'Sturmtor', 'Echoklippe'] },
-  { name: 'Polarlicht', icon: '🌌', need: 50, text: 'Nacht im hohen Norden. Hier wartet alles zusammen – die letzte Prüfung!',
+  { name: 'Polarlicht', icon: '', need: 50, text: 'Nacht im hohen Norden. Hier wartet alles zusammen – die letzte Prüfung!',
     sky: [0x0b1840, 0x2c6182], fog: 0x1f4260, fogFar: 380, sea: 0x9fb8d8, light: 0xc4d6ff, lightI: 0.85, hemi: [0x9ab8ff, 0x2a3c5c], hemiI: 0.95, sun: [0.4, 0.7, 0.5],
     grass: [0xeaf3ff, 0xdbe8fb, 0xf4f8ff], dirt: 0x8a9ab8, rock: [0x6a7a96, 0x5a6a86], roof: [0xd84a4a, 0x3a8a7a, 0xe8b040], leaf: [0x2f6e62, 0x3e7d6e, 0x285e56], baum: 'schnee', nacht: true,
     haz: { donner: 4, nadel: 6, drift: 5, wind: 4, auf: 3 }, ware: ['Sternkarten', 'Fellmützen', 'Wärmesteine', 'Fernrohre', 'Zimtschnecken', 'Glöckchen'],
@@ -297,16 +298,16 @@ const REG = [
 
 // Art der Aufträge in jeder Region (8 pro Region = 40 Aufträge)
 const TPL = ['liefer', 'ringe', 'kristall', 'liefer', 'schafe', 'ringe', 'liefer', 'rennen'];
-const TYP_ICON = { liefer: '📦', ringe: '⭕', kristall: '✨', schafe: '🐑', rennen: '🏁', frei: '🕊️' };
+const TYP_ICON = { liefer: '', ringe: '', kristall: '', schafe: '', rennen: '', frei: '' };
 
 // ---------- Werft ----------
 const UPG = [
-  { id: 'motor', name: 'Motor', icon: '⚙️', text: 'Fliegt schneller' },
-  { id: 'segel', name: 'Segel', icon: '⛵', text: 'Engere Kurven, schnelleres Anfahren' },
-  { id: 'rumpf', name: 'Rumpf', icon: '🛡️', text: 'Mehr Hülle – hält mehr Treffer aus' },
-  { id: 'ballon', name: 'Ballon', icon: '🎈', text: 'Schneller steigen und sinken' },
-  { id: 'turbo', name: 'Windstoß', icon: '💨', text: 'Längerer Turbo, lädt schneller auf' },
-  { id: 'magnet', name: 'Kristall-Magnet', icon: '🧲', text: 'Zieht Kristalle von weiter weg an' },
+  { id: 'motor', name: 'Motor', icon: '', text: 'Fliegt schneller' },
+  { id: 'segel', name: 'Segel', icon: '', text: 'Engere Kurven, schnelleres Anfahren' },
+  { id: 'rumpf', name: 'Rumpf', icon: '', text: 'Mehr Hülle – hält mehr Treffer aus' },
+  { id: 'ballon', name: 'Ballon', icon: '', text: 'Schneller steigen und sinken' },
+  { id: 'turbo', name: 'Windstoß', icon: '', text: 'Längerer Turbo, lädt schneller auf' },
+  { id: 'magnet', name: 'Kristall-Magnet', icon: '', text: 'Zieht Kristalle von weiter weg an' },
 ];
 const UPG_MAX = 5;
 const UPG_PREIS = [40, 90, 160, 260, 400];
@@ -349,24 +350,24 @@ const RUMPFE = [
 
 // ---------- Abzeichen ----------
 const ABZ = [
-  { id: 'erst', icon: '🎈', name: 'Erster Auftrag', text: 'Schaffe deinen ersten Auftrag.', ok: s => s.stat.auftraege >= 1 },
-  { id: 'lief10', icon: '📦', name: 'Paketprofi', text: 'Liefere 10 Pakete aus.', ok: s => s.stat.lief >= 10 },
-  { id: 'lief50', icon: '📮', name: 'Postkapitän', text: 'Liefere 50 Pakete aus.', ok: s => s.stat.lief >= 50 },
-  { id: 'ring50', icon: '⭕', name: 'Ringkünstler', text: 'Flieg durch 50 Ringe.', ok: s => s.stat.ringe >= 50 },
-  { id: 'ring250', icon: '🎯', name: 'Ringmeister', text: 'Flieg durch 250 Ringe.', ok: s => s.stat.ringe >= 250 },
-  { id: 'schaf10', icon: '🐑', name: 'Schäfchenhirte', text: 'Bring 10 Wolkenschäfchen heim.', ok: s => s.stat.schafe >= 10 },
-  { id: 'krist500', icon: '💎', name: 'Kristallsammler', text: 'Sammle insgesamt 500 Kristalle.', ok: s => s.stat.krist >= 500 },
-  { id: 'st30', icon: '⭐', name: 'Sternenfänger', text: 'Sammle 30 Sterne.', ok: s => sterneGesamt(s) >= 30 },
-  { id: 'st75', icon: '🌟', name: 'Sternenregen', text: 'Sammle 75 Sterne.', ok: s => sterneGesamt(s) >= 75 },
-  { id: 'st120', icon: '👑', name: 'Himmelslegende', text: 'Sammle alle 120 Sterne.', ok: s => sterneGesamt(s) >= 120 },
-  { id: 'ohne10', icon: '✨', name: 'Kein Kratzer', text: 'Schaffe 10 Aufträge ohne Treffer.', ok: s => s.stat.ohne >= 10 },
-  { id: 'rennen', icon: '🏁', name: 'Schneller als der Wind', text: 'Gewinne alle 5 Rennen gegen die Sturmmöwe.', ok: s => [0, 1, 2, 3, 4].every(r => s.sterne[r + '-7']) },
-  { id: 'polar', icon: '🌌', name: 'Polarflieger', text: 'Erreiche das Polarlicht.', ok: s => sterneGesamt(s) >= REG[4].need },
-  { id: 'turbo', icon: '💨', name: 'Windstoß-Fan', text: 'Nutze 100-mal den Windstoß.', ok: s => s.stat.turbo >= 100 },
-  { id: 'upmax', icon: '🔧', name: 'Meistertechnik', text: 'Bau ein Teil bis zur höchsten Stufe aus.', ok: s => UPG.some(u => s.up[u.id] >= UPG_MAX) },
-  { id: 'allmax', icon: '🚀', name: 'Traumschiff', text: 'Bau alle Teile bis zur höchsten Stufe aus.', ok: s => UPG.every(u => s.up[u.id] >= UPG_MAX) },
-  { id: 'stil', icon: '🎨', name: 'Stilikone', text: 'Besitze 6 Ballon-Designs.', ok: s => s.ballons.length >= 6 },
-  { id: 'frei', icon: '🕊️', name: 'Wolkenwanderer', text: 'Flieg 15 Minuten im Freiflug.', ok: s => s.stat.frei >= 900 },
+  { id: 'erst', icon: '', name: 'Erster Auftrag', text: 'Schaffe deinen ersten Auftrag.', ok: s => s.stat.auftraege >= 1 },
+  { id: 'lief10', icon: '', name: 'Paketprofi', text: 'Liefere 10 Pakete aus.', ok: s => s.stat.lief >= 10 },
+  { id: 'lief50', icon: '', name: 'Postkapitän', text: 'Liefere 50 Pakete aus.', ok: s => s.stat.lief >= 50 },
+  { id: 'ring50', icon: '', name: 'Ringkünstler', text: 'Flieg durch 50 Ringe.', ok: s => s.stat.ringe >= 50 },
+  { id: 'ring250', icon: '', name: 'Ringmeister', text: 'Flieg durch 250 Ringe.', ok: s => s.stat.ringe >= 250 },
+  { id: 'schaf10', icon: '', name: 'Schäfchenhirte', text: 'Bring 10 Wolkenschäfchen heim.', ok: s => s.stat.schafe >= 10 },
+  { id: 'krist500', icon: '', name: 'Kristallsammler', text: 'Sammle insgesamt 500 Kristalle.', ok: s => s.stat.krist >= 500 },
+  { id: 'st30', icon: '', name: 'Sternenfänger', text: 'Sammle 30 Sterne.', ok: s => sterneGesamt(s) >= 30 },
+  { id: 'st75', icon: '', name: 'Sternenregen', text: 'Sammle 75 Sterne.', ok: s => sterneGesamt(s) >= 75 },
+  { id: 'st120', icon: '', name: 'Himmelslegende', text: 'Sammle alle 120 Sterne.', ok: s => sterneGesamt(s) >= 120 },
+  { id: 'ohne10', icon: '', name: 'Kein Kratzer', text: 'Schaffe 10 Aufträge ohne Treffer.', ok: s => s.stat.ohne >= 10 },
+  { id: 'rennen', icon: '', name: 'Schneller als der Wind', text: 'Gewinne alle 5 Rennen gegen die Sturmmöwe.', ok: s => [0, 1, 2, 3, 4].every(r => s.sterne[r + '-7']) },
+  { id: 'polar', icon: '', name: 'Polarflieger', text: 'Erreiche das Polarlicht.', ok: s => sterneGesamt(s) >= REG[4].need },
+  { id: 'turbo', icon: '', name: 'Windstoß-Fan', text: 'Nutze 100-mal den Windstoß.', ok: s => s.stat.turbo >= 100 },
+  { id: 'upmax', icon: '', name: 'Meistertechnik', text: 'Bau ein Teil bis zur höchsten Stufe aus.', ok: s => UPG.some(u => s.up[u.id] >= UPG_MAX) },
+  { id: 'allmax', icon: '', name: 'Traumschiff', text: 'Bau alle Teile bis zur höchsten Stufe aus.', ok: s => UPG.every(u => s.up[u.id] >= UPG_MAX) },
+  { id: 'stil', icon: '', name: 'Stilikone', text: 'Besitze 6 Ballon-Designs.', ok: s => s.ballons.length >= 6 },
+  { id: 'frei', icon: '', name: 'Wolkenwanderer', text: 'Flieg 15 Minuten im Freiflug.', ok: s => s.stat.frei >= 900 },
 ];
 const ABZ_LOHN = 40;
 
@@ -1579,7 +1580,7 @@ const Game = (() => {
       const dx = p.x - z.x, dz = p.z - z.z;
       if (dx * dx + dz * dz < z.r * z.r && Math.abs(p.y - z.y) < z.h) { s.ext.x += Math.sin(z.ang) * z.f * dt * 2.2; s.ext.z += Math.cos(z.ang) * z.f * dt * 2.2; imWind = z; }
     }
-    if (imWind && !G.windTipp) { G.windTipp = 1; UI.toast('Windböe! 🌬️'); }
+    if (imWind && !G.windTipp) { G.windTipp = 1; UI.toast('Windböe! '); }
     const el = s.ext.length(); if (el > 18) s.ext.multiplyScalar(18 / el);
     s.ext.multiplyScalar(Math.exp(-dt * 1.3));
     s.alt.copy(p);
@@ -1662,18 +1663,18 @@ const Game = (() => {
     if (A.typ === 'frei') {
       if (G.krist.every(x => x)) {
         G.respawn += dt;
-        if (G.respawn > 3) { const N = Welt.freiflug(G.ri); A.krist = N.krist; G.krist = A.krist.map(() => false); G.kp = A.krist.map(k => new V3(k.x, k.y, k.z)); G.respawn = 0; Gfx.mission(G); UI.toast('Neue Kristalle sind aufgetaucht! 💎'); }
+        if (G.respawn > 3) { const N = Welt.freiflug(G.ri); A.krist = N.krist; G.krist = A.krist.map(() => false); G.kp = A.krist.map(k => new V3(k.x, k.y, k.z)); G.respawn = 0; Gfx.mission(G); UI.toast('Neue Kristalle sind aufgetaucht! '); }
       }
       return;
     }
     if (A.typ === 'liefer') {
       const L = A.legs[G.leg], z = G.geladen ? L.to.dock : L.from.dock;
       if (tmp.set(z.x, z.y, z.z).distanceTo(p) < 9) {
-        if (!G.geladen) { G.geladen = true; Snd.sfx('laden'); Gfx.funken(tmp, 0xffb060, 20, 8); UI.toast(gross(L.ware) + ' geladen! 📦'); }
+        if (!G.geladen) { G.geladen = true; Snd.sfx('laden'); Gfx.funken(tmp, 0xffb060, 20, 8); UI.toast(gross(L.ware) + ' geladen! '); }
         else {
           G.geladen = false; G.leg++; save.stat.lief++; Snd.sfx('abliefern'); Gfx.funken(tmp, 0x6aff9a, 30, 10);
           if (G.leg >= A.legs.length) return gewonnen();
-          UI.toast('Geliefert! Noch ' + (A.legs.length - G.leg) + ' ✅');
+          UI.toast('Geliefert! Noch ' + (A.legs.length - G.leg) + ' ');
         }
       }
     } else if (A.typ === 'ringe' || A.typ === 'rennen') {
@@ -1689,14 +1690,14 @@ const Game = (() => {
           G.gold[i] = true; Snd.sfx('gold'); Gfx.funken(tmp, 0xffd24a, 30, 10);
           const rest = G.gold.filter(x => !x).length;
           if (!rest) return gewonnen();
-          UI.toast('Sonnenkristall! Noch ' + rest + ' ✨');
+          UI.toast('Sonnenkristall! Noch ' + rest + ' ');
         }
       });
     } else if (A.typ === 'schafe') {
       if (!G.spur.length || G.spur[G.spur.length - 1].distanceTo(p) > 1.2) { G.spur.push(p.clone()); if (G.spur.length > 90) G.spur.shift(); }
       let nr = 0;
       G.schafe.forEach(sh => {
-        if (sh.st === 'frei' && sh.p.distanceTo(p) < 10) { sh.st = 'folgt'; Snd.sfx('schaf'); UI.toast('Määäh! Ein Schäfchen folgt dir 🐑'); }
+        if (sh.st === 'frei' && sh.p.distanceTo(p) < 10) { sh.st = 'folgt'; Snd.sfx('schaf'); UI.toast('Määäh! Ein Schäfchen folgt dir '); }
         if (sh.st === 'folgt') {
           nr++;
           const z = G.spur[Math.max(0, G.spur.length - 1 - nr * 5)] || p;
@@ -1710,7 +1711,7 @@ const Game = (() => {
         G.schafe.forEach(sh => { if (sh.st === 'folgt') { sh.st = 'heim'; G.heim++; save.stat.schafe++; } });
         Snd.sfx('abliefern'); Gfx.funken(tmp, 0xa8ff6a, 30, 10);
         if (G.heim >= G.schafe.length) return gewonnen();
-        UI.toast('Auf der Weide! Noch ' + (G.schafe.length - G.heim) + ' 🐑');
+        UI.toast('Auf der Weide! Noch ' + (G.schafe.length - G.heim) + ' ');
       }
     }
   }
@@ -1754,7 +1755,7 @@ const Game = (() => {
       else if (st === 2) { UI.hinweis(IST_TOUCH ? 'Mit ▲ und ▼ rechts steigst und sinkst du.' : 'Mit Leertaste steigst du, mit Shift sinkst du.'); if (G.t - G.tippT.s > 6) G.tippStufe = 3; }
       else if (st === 3) { UI.hinweis(G.geladen ? 'Super! Jetzt zum grünen Lichtstrahl – dort lieferst du ab.' : 'Flieg in den orangen Lichtstrahl, um das Paket zu laden.'); }
     } else if (A.ri === 0 && A.mi === 1 && !save.tipps.ring) { UI.hinweis('Flieg durch den goldenen Ring. Danach leuchtet der nächste.'); if (G.ring > 1) { save.tipps.ring = 1; UI.hinweis(''); } }
-    else if (A.ri === 0 && A.mi === 2 && !save.tipps.turbo) { UI.hinweis(IST_TOUCH ? 'Tipp: 💨 gibt dir einen Windstoß. Danach muss er neu laden.' : 'Tipp: E gibt dir einen Windstoß. Danach muss er neu laden.'); if (G.s.turbo > 0) { save.tipps.turbo = 1; UI.hinweis(''); } }
+    else if (A.ri === 0 && A.mi === 2 && !save.tipps.turbo) { UI.hinweis(IST_TOUCH ? 'Tipp:  gibt dir einen Windstoß. Danach muss er neu laden.' : 'Tipp: E gibt dir einen Windstoß. Danach muss er neu laden.'); if (G.s.turbo > 0) { save.tipps.turbo = 1; UI.hinweis(''); } }
     else if (A.mi === 0 && A.ri > 0 && !save.tipps['w' + A.ri]) {
       UI.hinweis(['', 'Windböen schubsen dich zur Seite. Grüne Aufwinde heben dich nach oben!', 'Weich den Felsnadeln und den rötlichen Treibfelsen aus.', 'Gewitterwolken leuchten gelb, bevor es blitzt. Dann schnell weg!', 'Hier oben gibt es alles zusammen. Viel Glück, Kapitän!'][A.ri]);
       G.tippT.w = (G.tippT.w || 0) + dt; if (G.tippT.w > 8) { save.tipps['w' + A.ri] = 1; UI.hinweis(''); }
@@ -1823,7 +1824,7 @@ const UI = (() => {
     $('hTasten').classList.toggle('hidden', !an || touchModus || save.stat.auftraege > 2);
     if (!an) { $('hinweis').classList.add('hidden'); hinweisText = ''; }
   }
-  const tonKnopf = () => '<button class="rund" data-a="ton" aria-label="Ton">' + (save.set.ton ? '🔊' : '🔇') + '</button>';
+  const tonKnopf = () => '<button class="rund" data-a="ton" aria-label="Ton">' + (save.set.ton ? '' : '') + '</button>';
   const sterneHtml = n => '★'.repeat(n) + '<i>' + '★'.repeat(3 - n) + '</i>';
 
   function titel() {
@@ -1833,10 +1834,10 @@ const UI = (() => {
     zeige('titel', `
       <div><div class="logo">Wolken<span>werft</span></div><div class="unterzeile">Bau dein Luftschiff und erobere den Himmel!</div></div>
       <div class="titelKnoepfe">
-        <div class="titelInfo">⭐ ${sterneGesamt()} / 120 &nbsp; 💎 ${save.krist}</div>
-        <button class="btn haupt gross" data-a="spielen">▶ ${neu ? 'Spielen' : 'Weiterspielen'}</button>
-        <div class="zeile2"><button class="btn" data-a="werft">🔧 Werft</button><button class="btn" data-a="anleitung">❓ So geht's</button></div>
-        <div class="zeile2"><button class="btn" data-a="abzeichen">🏅 Abzeichen</button><button class="btn" data-a="einst">⚙️ Optionen</button></div>
+        <div class="titelInfo"> ${sterneGesamt()} / 120 &nbsp;  ${save.krist}</div>
+        <button class="btn haupt gross" data-a="spielen"> ${neu ? 'Spielen' : 'Weiterspielen'}</button>
+        <div class="zeile2"><button class="btn" data-a="werft"> Werft</button><button class="btn" data-a="anleitung"> So geht's</button></div>
+        <div class="zeile2"><button class="btn" data-a="abzeichen"> Abzeichen</button><button class="btn" data-a="einst"> Optionen</button></div>
       </div>
       <div class="ecke">${tonKnopf()}</div>`, '');
   }
@@ -1849,25 +1850,25 @@ const UI = (() => {
     let welten = '';
     REG.forEach((r, i) => {
       const f = weltFrei(i);
-      welten += `<button class="welt ${i === ri ? 'an' : ''} ${f ? '' : 'zu'}" data-a="welt" data-ri="${i}"><span class="wi">${f ? r.icon : '🔒'}</span>${r.name}</button>`;
+      welten += `<button class="welt ${i === ri ? 'an' : ''} ${f ? '' : 'zu'}" data-a="welt" data-ri="${i}"><span class="wi">${f ? r.icon : ''}</span>${r.name}</button>`;
     });
     let karten = '';
     if (frei) {
       list.forEach((A, mi) => {
         const ok = auftragFrei(ri, mi), s = save.sterne[ri + '-' + mi] || 0;
         karten += `<button class="karte ${ok ? '' : 'zu'} ${ok && !s ? 'neu' : ''}" data-a="auftrag" data-mi="${mi}">
-          <span class="kt">${ok ? TYP_ICON[A.typ] : '🔒'}</span><span class="kn">${mi + 1}. ${A.name}</span><span class="ks">${sterneHtml(s)}</span></button>`;
+          <span class="kt">${ok ? TYP_ICON[A.typ] : ''}</span><span class="kn">${mi + 1}. ${A.name}</span><span class="ks">${sterneHtml(s)}</span></button>`;
       });
-      karten += `<button class="karte frei" data-a="freiflug"><span class="kt">🕊️</span><span class="kn">Freiflug</span><span class="muted" style="font-size:13px">Ohne Zeitdruck Kristalle sammeln</span></button>`;
+      karten += `<button class="karte frei" data-a="freiflug"><span class="kt"></span><span class="kn">Freiflug</span><span class="muted" style="font-size:13px">Ohne Zeitdruck Kristalle sammeln</span></button>`;
     }
     const regSterne = list.reduce((n, A, mi) => n + (save.sterne[ri + '-' + mi] || 0), 0);
     zeige('karte', `<div class="tafel breit">
-      <div class="kopf"><button class="rund" data-a="titel" aria-label="Zurück">←</button><h2>Himmelskarte</h2><span class="chip">⭐ ${st}</span><span class="chip">💎 ${save.krist}</span></div>
+      <div class="kopf"><button class="rund" data-a="titel" aria-label="Zurück">←</button><h2>Himmelskarte</h2><span class="chip"> ${st}</span><span class="chip"> ${save.krist}</span></div>
       <div class="welten">${welten}</div>
-      <p class="weltText">${frei ? '<b>' + RG.icon + ' ' + RG.name + '</b> · ' + regSterne + '/24 ⭐ – ' + RG.text
-        : '🔒 <b>' + RG.name + '</b> wird mit <b>' + RG.need + ' ⭐</b> frei. Du hast ' + st + ' ⭐. Hol dir mehr Sterne in den Regionen davor!'}</p>
+      <p class="weltText">${frei ? '<b>' + RG.icon + ' ' + RG.name + '</b> · ' + regSterne + '/24  – ' + RG.text
+        : ' <b>' + RG.name + '</b> wird mit <b>' + RG.need + ' </b> frei. Du hast ' + st + ' . Hol dir mehr Sterne in den Regionen davor!'}</p>
       <div class="scroll"><div class="auftraege">${karten}</div></div>
-      <div class="zeile"><button class="btn" data-a="werft">🔧 Werft</button></div>
+      <div class="zeile"><button class="btn" data-a="werft"> Werft</button></div>
     </div>`);
   }
 
@@ -1875,9 +1876,9 @@ const UI = (() => {
     const A = mi < 0 ? null : Welt.auftraege(ri)[mi];
     letzter = { ri, mi };
     if (!A) {
-      zeige('brief', `<div class="tafel"><div class="kopf"><h2>🕊️ Freiflug · ${REG[ri].name}</h2></div>
-        <p>Flieg ganz in Ruhe durch ${REG[ri].name} und sammle blaue Kristalle 💎. Es gibt keinen Zeitdruck. Wenn alle eingesammelt sind, tauchen neue auf.</p>
-        <p class="muted">Beenden kannst du jederzeit über die Pause ⏸.</p>
+      zeige('brief', `<div class="tafel"><div class="kopf"><h2> Freiflug · ${REG[ri].name}</h2></div>
+        <p>Flieg ganz in Ruhe durch ${REG[ri].name} und sammle blaue Kristalle . Es gibt keinen Zeitdruck. Wenn alle eingesammelt sind, tauchen neue auf.</p>
+        <p class="muted">Beenden kannst du jederzeit über die Pause .</p>
         <div class="zeile"><button class="btn" data-a="karte">Zurück</button><button class="btn haupt gross" data-a="los">Abheben!</button></div></div>`);
       return;
     }
@@ -1893,7 +1894,7 @@ const UI = (() => {
         <div class="ziel ${s >= 2 ? '' : 'nein'}"><span class="st">★</span>Ohne einen einzigen Treffer</div>
         <div class="ziel ${s >= 3 ? '' : 'nein'}"><span class="st">★</span>${z3}</div>
       </div>
-      <p class="muted">Belohnung: 💎 ${lohn}${s < 3 ? ' + Bonus für neue Sterne' : ''}${best ? ' · Bestzeit ' + zeitText(best) : ''}</p>
+      <p class="muted">Belohnung:  ${lohn}${s < 3 ? ' + Bonus für neue Sterne' : ''}${best ? ' · Bestzeit ' + zeitText(best) : ''}</p>
       <div class="zeile"><button class="btn" data-a="karte">Zurück</button><button class="btn haupt gross" data-a="los">Los geht's!</button></div>
     </div>`);
   }
@@ -1918,11 +1919,11 @@ const UI = (() => {
     if (document.pointerLockElement) try { document.exitPointerLock(); } catch (e) { /* egal */ }
     $('touch').classList.add('hidden');
     zeige('pause', `<div class="tafel" style="width:min(380px,100%)">
-      <div class="kopf"><h2>⏸ Pause</h2>${tonKnopf()}</div>
-      <button class="btn haupt gross" data-a="weiter">▶ Weiter</button>
+      <div class="kopf"><h2> Pause</h2>${tonKnopf()}</div>
+      <button class="btn haupt gross" data-a="weiter"> Weiter</button>
       <button class="btn" data-a="neustart">↻ Neu starten</button>
-      <button class="btn" data-a="anleitung">❓ So geht's</button>
-      <button class="btn" data-a="abbruch">🗺️ Zur Karte</button>
+      <button class="btn" data-a="anleitung"> So geht's</button>
+      <button class="btn" data-a="abbruch"> Zur Karte</button>
     </div>`);
   }
   function weiter() {
@@ -1933,10 +1934,10 @@ const UI = (() => {
     last = performance.now();
   }
 
-  const GRUND = { zeit: 'Die Zeit ist abgelaufen! ⏱', huelle: 'Dein Schiff hat zu viele Kratzer abbekommen.', rennen: 'Die Sturmmöwe war schneller! 🏁' };
+  const GRUND = { zeit: 'Die Zeit ist abgelaufen! ', huelle: 'Dein Schiff hat zu viele Kratzer abbekommen.', rennen: 'Die Sturmmöwe war schneller! ' };
   const ART = { fels: 'Du bist zu oft gegen Inseln geprallt.', nadel: 'Die Felsnadeln haben dich erwischt.', drift: 'Ein Treibfelsen hat dich gerammt.', wolke: 'Du bist in eine Gewitterwolke geflogen.', blitz: 'Ein Blitz hat dich erwischt.' };
   const TIPP = {
-    zeit: 'Tipp: Nutze den Windstoß 💨 auf langen, geraden Strecken. Ein stärkerer Motor aus der Werft hilft auch.',
+    zeit: 'Tipp: Nutze den Windstoß  auf langen, geraden Strecken. Ein stärkerer Motor aus der Werft hilft auch.',
     huelle: 'Tipp: Flieg an Hindernissen mit etwas Abstand vorbei. Ein besserer Rumpf in der Werft hält mehr Treffer aus.',
     rennen: 'Tipp: Flieg enge Kurven und heb dir den Windstoß für gerade Strecken auf. Motor und Segel aus der Werft machen dich schneller.',
     wetter: 'Tipp: Gewitterwolken leuchten gelb, kurz bevor es blitzt. Halte dann Abstand!',
@@ -1951,21 +1952,21 @@ const UI = (() => {
       const naechster = mi < 7 && auftragFrei(ri, mi + 1);
       const naechsteWelt = mi === 7 && ri < 4 && weltFrei(ri + 1);
       html = `<div class="tafel" style="text-align:center">
-        <h2>🎉 Geschafft!</h2>
+        <h2> Geschafft!</h2>
         <div class="grossSterne"><span class="ja">★</span><span class="${e.ohne ? 'ja' : ''}">★</span><span class="${e.schnell ? 'ja' : ''}">★</span></div>
         <div class="ziele" style="text-align:left">
           <div class="ziel"><span class="st">★</span>Auftrag geschafft · ${zeitText(e.zeit)}${e.rekord ? ' · <b>Neuer Rekord!</b>' : ''}</div>
           <div class="ziel ${e.ohne ? '' : 'nein'}"><span class="st">★</span>${e.ohne ? 'Ohne Treffer – super!' : 'Ohne Treffer (' + G.treffer + '× angestoßen)'}</div>
           <div class="ziel ${e.schnell ? '' : 'nein'}"><span class="st">★</span>${A.typ === 'rennen' ? 'Mit 5 Sekunden Vorsprung' : 'Schneller als ' + zeitText(A.ziel)}</div>
         </div>
-        <p>💎 +${e.lohn} Belohnung${e.kristNeu ? ' · 💎 +' + e.kristNeu + ' gesammelt' : ''}</p>
+        <p> +${e.lohn} Belohnung${e.kristNeu ? ' ·  +' + e.kristNeu + ' gesammelt' : ''}</p>
         ${e.neueWelt > 0 ? '<div class="neuDing">' + REG[e.neueWelt].icon + ' Neue Region frei: ' + REG[e.neueWelt].name + '!</div>' : ''}
         ${abzHtml(e.abz)}
         <div class="zeile">
           <button class="btn" data-a="nochmal">↻ Nochmal</button>
-          <button class="btn" data-a="karte">🗺️ Karte</button>
-          ${naechster ? '<button class="btn haupt" data-a="naechster">Weiter ▶</button>' : ''}
-          ${naechsteWelt ? '<button class="btn haupt" data-a="naechsteWelt">Nächste Region ▶</button>' : ''}
+          <button class="btn" data-a="karte"> Karte</button>
+          ${naechster ? '<button class="btn haupt" data-a="naechster">Weiter </button>' : ''}
+          ${naechsteWelt ? '<button class="btn haupt" data-a="naechsteWelt">Nächste Region </button>' : ''}
         </div></div>`;
     } else {
       const art = e.grund === 'huelle' ? ART[e.art] || '' : '';
@@ -1975,9 +1976,9 @@ const UI = (() => {
         <p class="grund">${GRUND[e.grund]}</p>
         ${art ? '<p>' + art + '</p>' : ''}
         <p class="tipp">${tipp}</p>
-        ${e.kristNeu ? '<p>💎 Deine ' + e.kristNeu + ' gesammelten Kristalle darfst du behalten.</p>' : ''}
+        ${e.kristNeu ? '<p> Deine ' + e.kristNeu + ' gesammelten Kristalle darfst du behalten.</p>' : ''}
         ${abzHtml(e.abz)}
-        <div class="zeile"><button class="btn" data-a="karte">🗺️ Karte</button><button class="btn" data-a="werft">🔧 Werft</button><button class="btn haupt" data-a="nochmal">↻ Nochmal</button></div>
+        <div class="zeile"><button class="btn" data-a="karte"> Karte</button><button class="btn" data-a="werft"> Werft</button><button class="btn haupt" data-a="nochmal">↻ Nochmal</button></div>
       </div>`;
     }
     setTimeout(() => {
@@ -1990,7 +1991,7 @@ const UI = (() => {
       if (e.abz && e.abz.length) setTimeout(() => Snd.sfx('abzeichen'), 1300);
     }, e.ok ? 700 : 900);
   }
-  const abzHtml = l => (l || []).map(a => '<div class="neuDing">' + a.icon + ' Abzeichen: ' + a.name + ' (💎 +' + ABZ_LOHN + ')</div>').join('');
+  const abzHtml = l => (l || []).map(a => '<div class="neuDing">' + a.icon + ' Abzeichen: ' + a.name + ' ( +' + ABZ_LOHN + ')</div>').join('');
 
   function werft(von) {
     if (von) zurueck = von;
@@ -2005,23 +2006,23 @@ const UI = (() => {
         let pips = ''; for (let i = 0; i < UPG_MAX; i++) pips += '<i class="' + (i < lv ? 'an' : '') + '"></i>';
         inhalt += `<div class="upg"><span class="ui">${u.icon}</span><div class="um"><div class="un">${u.name}</div><div class="ut">${u.text}</div>
           <div class="ut"><b>${upgWert(u.id, save.up)}${naechst}</b></div><div class="pips">${pips}</div></div>
-          ${max ? '<span class="chip">Max ✓</span>' : `<button class="btn klein ${save.krist >= preis ? 'haupt' : ''}" data-a="upg" data-id="${u.id}" ${save.krist >= preis ? '' : 'disabled'}>💎 ${preis}</button>`}</div>`;
+          ${max ? '<span class="chip">Max ✓</span>' : `<button class="btn klein ${save.krist >= preis ? 'haupt' : ''}" data-a="upg" data-id="${u.id}" ${save.krist >= preis ? '' : 'disabled'}> ${preis}</button>`}</div>`;
       });
     } else if (werftTab === 'ballon') {
       inhalt = '<div class="designs">' + BALLONS.map(b => {
         const hat = ballonFrei(b), kann = ballonKaufbar(b);
-        const info = hat ? (save.ballon === b.id ? 'Ausgewählt' : 'Wählen') : !kann ? (b.welt !== undefined ? '🔒 Region ' + REG[b.welt].name : '🔒 ' + b.sterne + ' ⭐') : b.welt !== undefined || b.sterne !== undefined ? 'Gratis!' : '💎 ' + b.preis;
+        const info = hat ? (save.ballon === b.id ? 'Ausgewählt' : 'Wählen') : !kann ? (b.welt !== undefined ? ' Region ' + REG[b.welt].name : ' ' + b.sterne + ' ') : b.welt !== undefined || b.sterne !== undefined ? 'Gratis!' : ' ' + b.preis;
         return `<button class="design ${save.ballon === b.id ? 'an' : ''} ${hat || kann ? '' : 'zu'}" data-a="ballon" data-id="${b.id}"><img src="${Gfx.ballonBild(b.id)}" alt="">${b.name}<span class="preis">${info}</span></button>`;
       }).join('') + '</div>';
     } else {
       inhalt = '<div class="designs">' + RUMPFE.map(r => {
         const hat = save.rumpfe.includes(r.id);
-        return `<button class="design ${save.rumpf === r.id ? 'an' : ''}" data-a="rumpf" data-id="${r.id}"><span class="farbe" style="background:#${r.col.toString(16).padStart(6, '0')}"></span>${r.name}<span class="preis">${hat ? (save.rumpf === r.id ? 'Ausgewählt' : 'Wählen') : '💎 ' + r.preis}</span></button>`;
+        return `<button class="design ${save.rumpf === r.id ? 'an' : ''}" data-a="rumpf" data-id="${r.id}"><span class="farbe" style="background:#${r.col.toString(16).padStart(6, '0')}"></span>${r.name}<span class="preis">${hat ? (save.rumpf === r.id ? 'Ausgewählt' : 'Wählen') : ' ' + r.preis}</span></button>`;
       }).join('') + '</div>';
     }
     const alt = scr.querySelector('.scroll'), pos = alt && aktuell === 'werft' ? alt.scrollTop : 0;
     zeige('werft', `<div class="tafel">
-      <div class="kopf"><button class="rund" data-a="zurueck" aria-label="Zurück">←</button><h2>🔧 Werft</h2><span class="chip">💎 ${save.krist}</span></div>
+      <div class="kopf"><button class="rund" data-a="zurueck" aria-label="Zurück">←</button><h2> Werft</h2><span class="chip"> ${save.krist}</span></div>
       <div class="tabs"><button class="${werftTab === 'technik' ? 'an' : ''}" data-a="tab" data-id="technik">Technik</button><button class="${werftTab === 'ballon' ? 'an' : ''}" data-a="tab" data-id="ballon">Ballon</button><button class="${werftTab === 'rumpf' ? 'an' : ''}" data-a="tab" data-id="rumpf">Rumpf</button></div>
       <div class="scroll">${inhalt}</div>
     </div>`, '');
@@ -2037,8 +2038,8 @@ const UI = (() => {
     { t: 'Höhe und Windstoß', svg: `<svg viewBox="0 0 300 170"><g ${svgStil}animation:hochRunter 2s ease-in-out infinite"><ellipse cx="150" cy="70" rx="40" ry="30" fill="#3d8be0"/><rect x="134" y="100" width="32" height="18" rx="5" fill="#9a6a3f"/></g>
         <g style="animation:blink1 2s infinite"><circle cx="255" cy="55" r="26" fill="#fff" stroke="#2f7de1" stroke-width="4"/><text x="255" y="65" font-size="28" text-anchor="middle" fill="#2f7de1">▲</text></g>
         <g style="animation:blink2 2s infinite"><circle cx="255" cy="120" r="26" fill="#fff" stroke="#2f7de1" stroke-width="4"/><text x="255" y="130" font-size="28" text-anchor="middle" fill="#2f7de1">▼</text></g>
-        <text x="45" y="100" font-size="44" text-anchor="middle">💨</text></svg>`,
-      p: () => touchModus ? '<b>▲</b> = steigen, <b>▼</b> = sinken. <b>💨</b> gibt dir einen kurzen Windstoß – danach lädt er neu.' : '<kbd>Leertaste</kbd> = steigen, <kbd>Shift</kbd> = sinken, <kbd>E</kbd> = Windstoß. Danach lädt er kurz neu.' },
+        <text x="45" y="100" font-size="44" text-anchor="middle"></text></svg>`,
+      p: () => touchModus ? '<b>▲</b> = steigen, <b>▼</b> = sinken. <b></b> gibt dir einen kurzen Windstoß – danach lädt er neu.' : '<kbd>Leertaste</kbd> = steigen, <kbd>Shift</kbd> = sinken, <kbd>E</kbd> = Windstoß. Danach lädt er kurz neu.' },
     { t: 'Aufträge', svg: `<svg viewBox="0 0 300 170"><rect x="40" y="10" width="34" height="150" rx="8" fill="#ffa040" style="animation:strahl 1.4s infinite"/><rect x="226" y="10" width="34" height="150" rx="8" fill="#4cdf7a" style="animation:strahl 1.4s infinite .7s"/>
         <g style="animation:paketFlug 4s ease-in-out infinite"><rect x="60" y="80" width="52" height="40" rx="6" fill="#c08a4a" stroke="#7a4a20" stroke-width="4"/></g><path d="M150 10 L168 50 L150 42 L132 50 Z" fill="#ffd166" stroke="#7a4a00" stroke-width="3"/></svg>`,
       p: () => 'Der <b>gelbe Pfeil</b> oben zeigt dir immer das Ziel. <b>Oranges</b> Licht: Paket laden. <b>Grünes</b> Licht: abliefern. Durch <b>goldene Ringe</b> fliegst du hindurch.' },
@@ -2046,26 +2047,26 @@ const UI = (() => {
         <text x="215" y="80" font-size="40" fill="#f5b82e" text-anchor="middle">★★★</text><text x="215" y="120" font-size="16" fill="#56688a" text-anchor="middle">geschafft · ohne Treffer · schnell</text></svg>`,
       p: () => 'Stößt du irgendwo an, verliert dein Schiff <b>Hülle</b>. Gewitterwolken <b>leuchten gelb</b>, kurz bevor es blitzt. Für jeden Auftrag gibt es bis zu <b>3 Sterne</b>.' },
     { t: 'Die Werft', svg: `<svg viewBox="0 0 300 170"><g ${svgStil}animation:hochRunter 3s ease-in-out infinite"><ellipse cx="110" cy="70" rx="56" ry="38" fill="#ffc23d"/><path d="M60 60 q50 -20 100 0" stroke="#ff7a2f" stroke-width="8" fill="none"/><rect x="88" y="112" width="44" height="22" rx="6" fill="#4fae94"/></g>
-        <text x="235" y="70" font-size="44" text-anchor="middle">💎</text><text x="235" y="128" font-size="40" text-anchor="middle">🔧</text></svg>`,
-      p: () => 'Mit <b>Kristallen 💎</b> baust du in der Werft dein Schiff aus: schneller, wendiger, stabiler. Neue Ballons und Farben gibt es auch!' },
+        <text x="235" y="70" font-size="44" text-anchor="middle"></text><text x="235" y="128" font-size="40" text-anchor="middle"></text></svg>`,
+      p: () => 'Mit <b>Kristallen </b> baust du in der Werft dein Schiff aus: schneller, wendiger, stabiler. Neue Ballons und Farben gibt es auch!' },
   ];
   function anleitung(von) {
     if (von) zurueck = von;
     const F = FOLIEN[folie];
     let punkte = ''; FOLIEN.forEach((f, i) => punkte += '<i class="' + (i === folie ? 'an' : '') + '"></i>');
     zeige('anleitung', `<div class="tafel">
-      <div class="kopf"><h2>❓ So geht's</h2><button class="rund" data-a="zurueck" aria-label="Schließen">✕</button></div>
+      <div class="kopf"><h2> So geht's</h2><button class="rund" data-a="zurueck" aria-label="Schließen">✕</button></div>
       <div class="folie">${F.svg}<h3>${F.t}</h3><p>${F.p()}</p></div>
       <div class="punkte">${punkte}</div>
-      <div class="zeile"><button class="btn" data-a="folie" data-d="-1" ${folie ? '' : 'disabled'}>◀</button>
-        ${folie < FOLIEN.length - 1 ? '<button class="btn haupt" data-a="folie" data-d="1">Weiter ▶</button>' : '<button class="btn haupt" data-a="zurueck">Alles klar!</button>'}</div>
+      <div class="zeile"><button class="btn" data-a="folie" data-d="-1" ${folie ? '' : 'disabled'}></button>
+        ${folie < FOLIEN.length - 1 ? '<button class="btn haupt" data-a="folie" data-d="1">Weiter </button>' : '<button class="btn haupt" data-a="zurueck">Alles klar!</button>'}</div>
     </div>`);
   }
 
   function abzeichen() {
     const n = ABZ.filter(a => save.abz[a.id]).length;
     zeige('abz', `<div class="tafel breit">
-      <div class="kopf"><button class="rund" data-a="titel" aria-label="Zurück">←</button><h2>🏅 Abzeichen</h2><span class="chip">${n} / ${ABZ.length}</span></div>
+      <div class="kopf"><button class="rund" data-a="titel" aria-label="Zurück">←</button><h2> Abzeichen</h2><span class="chip">${n} / ${ABZ.length}</span></div>
       <div class="scroll"><div class="abz">${ABZ.map(a => `<div class="ab ${save.abz[a.id] ? '' : 'zu'}"><div class="ai">${a.icon}</div><div class="an2">${a.name}</div><div class="at">${a.text}</div></div>`).join('')}</div></div>
     </div>`);
   }
@@ -2073,13 +2074,13 @@ const UI = (() => {
   function einst() {
     const g = save.set.grafik;
     zeige('einst', `<div class="tafel" style="width:min(440px,100%)">
-      <div class="kopf"><button class="rund" data-a="titel" aria-label="Zurück">←</button><h2>⚙️ Optionen</h2></div>
+      <div class="kopf"><button class="rund" data-a="titel" aria-label="Zurück">←</button><h2> Optionen</h2></div>
       <div class="einst">
-        <div><label>Ton</label><div class="seg"><button class="${save.set.ton ? 'an' : ''}" data-a="setTon" data-v="1">🔊 An</button><button class="${save.set.ton ? '' : 'an'}" data-a="setTon" data-v="0">🔇 Aus</button></div></div>
-        <div><label>Musik</label><div class="seg"><button class="${save.set.musik ? 'an' : ''}" data-a="setMusik" data-v="1">🎵 An</button><button class="${save.set.musik ? '' : 'an'}" data-a="setMusik" data-v="0">Aus</button></div></div>
+        <div><label>Ton</label><div class="seg"><button class="${save.set.ton ? 'an' : ''}" data-a="setTon" data-v="1"> An</button><button class="${save.set.ton ? '' : 'an'}" data-a="setTon" data-v="0"> Aus</button></div></div>
+        <div><label>Musik</label><div class="seg"><button class="${save.set.musik ? 'an' : ''}" data-a="setMusik" data-v="1"> An</button><button class="${save.set.musik ? '' : 'an'}" data-a="setMusik" data-v="0">Aus</button></div></div>
         <div><label>Grafik</label><div class="seg">${['niedrig', 'mittel', 'hoch'].map(s => `<button class="${g === s ? 'an' : ''}" data-a="grafik" data-v="${s}">${s[0].toUpperCase() + s.slice(1)}</button>`).join('')}</div>
           <p class="muted" style="font-size:14px;margin-top:6px">Ruckelt es? Dann stell „Niedrig“ ein. Das Spiel senkt die Grafik auch selbst, wenn es zu langsam wird.</p></div>
-        <button class="btn" data-a="loeschen" style="color:var(--bad)">🗑️ Spielstand löschen</button>
+        <button class="btn" data-a="loeschen" style="color:var(--bad)"> Spielstand löschen</button>
       </div></div>`);
   }
 
@@ -2099,8 +2100,8 @@ const UI = (() => {
       case 'spielen': karte(weltFrei(save.welt) ? save.welt : 0); break;
       case 'titel': titel(); break;
       case 'karte': if (G.modus !== 'menu') Game.menu(letzter.ri); karte(G.modus === 'menu' ? Game.G.ri : kartenRi); break;
-      case 'welt': { const ri = +ds.ri; karte(ri); if (!weltFrei(ri)) toast('🔒 Dafür brauchst du ' + REG[ri].need + ' ⭐'); break; }
-      case 'auftrag': { const mi = +ds.mi; if (!auftragFrei(kartenRi, mi)) { toast('🔒 Schaff zuerst den Auftrag davor!'); break; } brief(kartenRi, mi); break; }
+      case 'welt': { const ri = +ds.ri; karte(ri); if (!weltFrei(ri)) toast(' Dafür brauchst du ' + REG[ri].need + ' '); break; }
+      case 'auftrag': { const mi = +ds.mi; if (!auftragFrei(kartenRi, mi)) { toast(' Schaff zuerst den Auftrag davor!'); break; } brief(kartenRi, mi); break; }
       case 'freiflug': brief(kartenRi, -1); break;
       case 'los': losFliegen(letzter.ri, letzter.mi); break;
       case 'weiter': weiter(); break;
@@ -2122,17 +2123,17 @@ const UI = (() => {
       case 'ballon': {
         const b = BALLONS.find(x => x.id === ds.id);
         if (ballonFrei(b)) { save.ballon = b.id; }
-        else if (!ballonKaufbar(b)) { toast(b.welt !== undefined ? '🔒 Wird in der Region ' + REG[b.welt].name + ' frei' : '🔒 Ab ' + b.sterne + ' ⭐'); break; }
+        else if (!ballonKaufbar(b)) { toast(b.welt !== undefined ? ' Wird in der Region ' + REG[b.welt].name + ' frei' : ' Ab ' + b.sterne + ' '); break; }
         else if (b.welt !== undefined || b.sterne !== undefined) { save.ballons.push(b.id); save.ballon = b.id; Snd.sfx('kauf'); }
         else if (save.krist >= b.preis) { save.krist -= b.preis; save.ballons.push(b.id); save.ballon = b.id; Snd.sfx('kauf'); }
-        else { toast('Dafür fehlen dir noch ' + (b.preis - save.krist) + ' 💎'); break; }
+        else { toast('Dafür fehlen dir noch ' + (b.preis - save.krist) + ' '); break; }
         Gfx.baueSchiff(); nachKauf(); werft(); break;
       }
       case 'rumpf': {
         const r = RUMPFE.find(x => x.id === ds.id);
         if (save.rumpfe.includes(r.id)) save.rumpf = r.id;
         else if (save.krist >= r.preis) { save.krist -= r.preis; save.rumpfe.push(r.id); save.rumpf = r.id; Snd.sfx('kauf'); }
-        else { toast('Dafür fehlen dir noch ' + (r.preis - save.krist) + ' 💎'); break; }
+        else { toast('Dafür fehlen dir noch ' + (r.preis - save.krist) + ' '); break; }
         Gfx.baueSchiff(); nachKauf(); werft(); break;
       }
       case 'zurueck':
@@ -2144,7 +2145,7 @@ const UI = (() => {
       case 'folie': folie = clamp(folie + +ds.d, 0, FOLIEN.length - 1); anleitung(); break;
       case 'abzeichen': abzeichen(); break;
       case 'einst': einst(); break;
-      case 'ton': { setTon(!save.set.ton); const k = scr.querySelector('[data-a=ton]'); if (k) k.textContent = save.set.ton ? '🔊' : '🔇'; break; }
+      case 'ton': { setTon(!save.set.ton); const k = scr.querySelector('[data-a=ton]'); if (k) k.textContent = save.set.ton ? '' : ''; break; }
       case 'setTon': setTon(ds.v === '1'); einst(); break;
       case 'setMusik': save.set.musik = ds.v === '1'; Snd.setMusik(save.set.musik); speichern(); einst(); break;
       case 'grafik': save.set.grafik = ds.v; Gfx.setStufe(ds.v); speichern(); einst(); break;
@@ -2209,26 +2210,26 @@ const UI = (() => {
     let h = ''; for (let i = 0; i < G.ws.huelle; i++) h += '<i class="' + (i < s.huelle ? '' : 'weg') + '"></i>';
     setz('hHuelle', h, true);
     $('hHuelle').classList.toggle('knapp', s.huelle === 1 && G.ws.huelle > 1);
-    setz('hKrist', '💎 ' + save.krist);
+    setz('hKrist', ' ' + save.krist);
     let txt = '';
-    if (A.typ === 'liefer') { const L = A.legs[Math.min(G.leg, A.legs.length - 1)]; txt = (G.geladen ? '📦 Bring ' + L.ware + ' nach ' + L.to.name : '📦 Hol ' + L.ware + ' in ' + L.from.name) + (A.legs.length > 1 ? ' (' + (Math.min(G.leg, A.legs.length - 1) + 1) + '/' + A.legs.length + ')' : ''); }
-    else if (A.typ === 'ringe' || A.typ === 'rennen') txt = '⭕ Ring ' + Math.min(G.ring + 1, A.ringe.length) + ' / ' + A.ringe.length;
-    else if (A.typ === 'kristall') txt = '✨ ' + G.gold.filter(x => x).length + ' / ' + G.gold.length + ' Sonnenkristalle';
-    else if (A.typ === 'schafe') { const f = G.schafe.filter(x => x.st === 'folgt').length; txt = '🐑 ' + G.heim + ' / ' + G.schafe.length + ' auf der Weide' + (f ? ' · ' + f + ' folgen dir' : ''); }
-    else txt = '🕊️ Freiflug · 💎 ' + G.kristNeu + ' gesammelt';
+    if (A.typ === 'liefer') { const L = A.legs[Math.min(G.leg, A.legs.length - 1)]; txt = (G.geladen ? ' Bring ' + L.ware + ' nach ' + L.to.name : ' Hol ' + L.ware + ' in ' + L.from.name) + (A.legs.length > 1 ? ' (' + (Math.min(G.leg, A.legs.length - 1) + 1) + '/' + A.legs.length + ')' : ''); }
+    else if (A.typ === 'ringe' || A.typ === 'rennen') txt = ' Ring ' + Math.min(G.ring + 1, A.ringe.length) + ' / ' + A.ringe.length;
+    else if (A.typ === 'kristall') txt = ' ' + G.gold.filter(x => x).length + ' / ' + G.gold.length + ' Sonnenkristalle';
+    else if (A.typ === 'schafe') { const f = G.schafe.filter(x => x.st === 'folgt').length; txt = ' ' + G.heim + ' / ' + G.schafe.length + ' auf der Weide' + (f ? ' · ' + f + ' folgen dir' : ''); }
+    else txt = ' Freiflug ·  ' + G.kristNeu + ' gesammelt';
     setz('hText', txt);
     const rest = A.limit - G.t;
-    if (A.typ === 'frei' || A.typ === 'rennen') { setz('hZeit', '⏱ ' + zeitText(G.t)); $('hZeit').classList.remove('knapp'); }
-    else { setz('hZeit', '⏱ ' + zeitText(rest)); $('hZeit').classList.toggle('knapp', rest < 10); }
+    if (A.typ === 'frei' || A.typ === 'rennen') { setz('hZeit', ' ' + zeitText(G.t)); $('hZeit').classList.remove('knapp'); }
+    else { setz('hZeit', ' ' + zeitText(rest)); $('hZeit').classList.toggle('knapp', rest < 10); }
     const z = Game.ziel();
     if (z) {
       const b = Math.atan2(z.p.x - s.p.x, z.p.z - s.p.z);
       let rel = Gfx.camYaw() - b; while (rel > Math.PI) rel -= Math.PI * 2; while (rel < -Math.PI) rel += Math.PI * 2;
       $('hPfeil').style.transform = 'rotate(' + rel.toFixed(3) + 'rad)';
       const d = Math.hypot(z.p.x - s.p.x, z.p.y - s.p.y, z.p.z - s.p.z), dy = z.p.y - s.p.y;
-      setz('hZiel', Math.round(d) + ' m' + (dy > 6 ? ' ⬆ höher' : dy < -6 ? ' ⬇ tiefer' : ''));
+      setz('hZiel', Math.round(d) + ' m' + (dy > 6 ? '  höher' : dy < -6 ? '  tiefer' : ''));
     } else setz('hZiel', '');
-    if (G.rival) { const v = Game.rennStand(); setz('hRivale', v >= 0 ? '🏁 Du führst! +' + Math.round(v) + ' m' : '🏁 Sturmmöwe vorne: ' + Math.round(-v) + ' m'); }
+    if (G.rival) { const v = Game.rennStand(); setz('hRivale', v >= 0 ? ' Du führst! +' + Math.round(v) + ' m' : ' Sturmmöwe vorne: ' + Math.round(-v) + ' m'); }
     const tl = $('tLade'); tl.style.height = (s.turbo > 0 ? 100 * s.turbo / G.ws.turboZeit : s.turboLade * 100).toFixed(0) + '%';
     $('tTurbo').classList.toggle('bereit', s.turboLade >= 1 && s.turbo <= 0);
   }
@@ -2379,7 +2380,7 @@ const UI = (() => {
   function boot() {
     if (!Gfx.init(cv)) {
       const m = $('meldung');
-      m.innerHTML = '<div style="font-size:56px">🎈</div><h2 style="margin:0">Hoppla!</h2><p style="max-width:420px">Dein Gerät oder Browser kann leider kein 3D anzeigen. Probier es mit einem aktuellen Safari, Chrome oder Firefox – oder schalte die Hardware-Beschleunigung ein.</p>';
+      m.innerHTML = '<div style="font-size:56px"></div><h2 style="margin:0">Hoppla!</h2><p style="max-width:420px">Dein Gerät oder Browser kann leider kein 3D anzeigen. Probier es mit einem aktuellen Safari, Chrome oder Firefox – oder schalte die Hardware-Beschleunigung ein.</p>';
       m.classList.remove('hidden');
       return;
     }

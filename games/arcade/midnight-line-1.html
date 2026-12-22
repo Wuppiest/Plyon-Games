@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de" style="--a:#b48cff">
 <head>
+<script src="../../assets/icons.js"></script>
 <script src="../../assets/retro.js" data-px="2" data-light="0.45"></script>
 <meta charset="UTF-8">
 <title>Midnight Line – Intro</title>
@@ -715,7 +716,7 @@ function drawConfirm(){
   ctx.fillStyle='#0a0a14';ctx.fillRect(CFX,CFY,CFW,CFH);
   ctx.strokeStyle='#cc3300';ctx.lineWidth=2;ctx.strokeRect(CFX+1,CFY+1,CFW-2,CFH-2);
   ctx.fillStyle='#1a0600';ctx.fillRect(CFX+4,CFY+4,CFW-8,24);
-  ctx.fillStyle='#ff4422';ctx.font='bold 11px monospace';ctx.textAlign='center';ctx.fillText('⚠  JETZT LOSFAHREN?',CFX+CFW/2,CFY+20);
+  ctx.fillStyle='#ff4422';ctx.font='bold 11px monospace';ctx.textAlign='center';ctx.fillText('  JETZT LOSFAHREN?',CFX+CFW/2,CFY+20);
   ctx.fillStyle='#cccccc';ctx.font='11px monospace';ctx.fillText('Türen schließen und abfahren?',CFX+CFW/2,CFY+55);ctx.textAlign='left';
   const yH=mouse.x>=CFYES.x&&mouse.x<CFYES.x+CFYES.w&&mouse.y>=CFYES.y&&mouse.y<CFYES.y+CFYES.h;
   const nH=mouse.x>=CFNO.x&&mouse.x<CFNO.x+CFNO.w&&mouse.y>=CFNO.y&&mouse.y<CFNO.y+CFNO.h;

@@ -64,7 +64,7 @@
   const P = HTMLCanvasElement.prototype, C = CanvasRenderingContext2D.prototype;
   const getContext = P.getContext, W = Object.getOwnPropertyDescriptor(P, 'width'), H = Object.getOwnPropertyDescriptor(P, 'height');
   const FONT = Object.getOwnPropertyDescriptor(C, 'font');
-  const EMOJI = /\p{Extended_Pictographic}/u, PLAIN = /^[♥♡♦♠♣★☆✦]+$/;
+  const EMOJI = /[\uE100-\uE3FF]/; // farbige Icons aus icons.js
   const all = [];
 
   // Schrift der Seite, nie kleiner als lesbar
@@ -118,9 +118,9 @@
     for (const k of ['fillText', 'strokeText']) x[k] = (str, a, b, max) => {
       it.dirty = true; str = String(str);
       if (me.dataset.text === 'pixel') return C[k].call(x, str, a, b);
-      if (EMOJI.test(str) && !PLAIN.test(str)) {
-        // Emoji werden verpixelt, der Text daneben bleibt lesbar
-        const parts = str.split(/((?:\p{Extended_Pictographic}[\uFE0F\u200D]*)+)/u).filter(Boolean);
+      if (EMOJI.test(str)) {
+        // Icons werden verpixelt, der Text daneben bleibt lesbar
+        const parts = str.split(/([\uE100-\uE3FF]+)/).filter(Boolean);
         if (parts.length === 1) return C[k].call(x, str, a, b);
         const al = x.textAlign, full = C.measureText.call(x, str).width;
         let q = a - (al === 'center' ? full / 2 : al === 'right' || al === 'end' ? full : 0);

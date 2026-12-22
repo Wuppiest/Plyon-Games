@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head>
+<script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Rodelstern</title>
@@ -1305,11 +1306,11 @@ class Pool {
     const zeitTxt = S.zeit[S.strecke] ? ' · Bestzeit ' + fmtZeit(S.zeit[S.strecke]) : '';
     zeig(`<div class="logo">Rodel<b>stern</b></div><div class="unter">Schlittenfahrt durch den Winterwald</div>
       <span class="sack">${SVG_STERN} Sternsack: ${S.sack}</span>
-      <div class="strecke"><button class="pfeil" data-a="sl" ${S.strecke === 0 ? 'disabled' : ''} aria-label="Strecke zurück">◀</button>
+      <div class="strecke"><button class="pfeil" data-a="sl" ${S.strecke === 0 ? 'disabled' : ''} aria-label="Strecke zurück"></button>
         <div class="sInfo"><div class="sName">${c.name}</div>
         ${offen ? `<div class="sterne">${sterneHtml(S.best[S.strecke])}</div><div class="sMeta">Rekord ${S.rek[S.strecke].toLocaleString('de-DE')}${zeitTxt}</div>`
     : `<div class="zu">Gesperrt: ${c.need} Sterne im Sternsack nötig</div>`}</div>
-        <button class="pfeil" data-a="sr" ${S.strecke === COURSES.length - 1 ? 'disabled' : ''} aria-label="Strecke weiter">▶</button></div>
+        <button class="pfeil" data-a="sr" ${S.strecke === COURSES.length - 1 ? 'disabled' : ''} aria-label="Strecke weiter"></button></div>
       <button class="knopf haupt" data-a="los" ${offen ? '' : 'disabled style="opacity:.5"'}>${S.laeufe > 0 ? 'Weiterspielen' : 'Losrodeln'}</button>
       <div class="reihe"><button class="knopf klein" data-a="garage">Fahrer &amp; Schlitten</button><button class="knopf klein" data-a="hilfe">So geht’s</button></div>
       ${schalter()}

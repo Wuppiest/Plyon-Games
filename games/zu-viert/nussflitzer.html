@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8">
+<html lang="de"><head>
+<script src="../../assets/icons.js"></script><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Nussflitzer</title>
 <style>
@@ -29,13 +30,13 @@ button.s{background:rgba(255,255,255,.88);color:#5a2d00;box-shadow:0 4px 0 #a98}
 <div class="hud" id="hud"></div>
 <div id="top"></div>
 <button id="jump">Sprung</button>
-<div id="btns"><button class="s" id="bSnd">🔊</button><button class="s" id="bPause">II</button></div>
+<div id="btns"><button class="s" id="bSnd"></button><button class="s" id="bPause">II</button></div>
 
 <div class="ov" id="ovStart"><div class="card">
 <h1>Nussflitzer</h1>
 <p>Der Winter kommt! Vier Eichhörnchen flitzen nacheinander durch den Herbstwald. Wer sammelt den größten Vorrat?</p>
 <div id="how"><svg viewBox="0 0 300 120"><rect width="300" height="120" rx="14" fill="#f3a64a"/><rect y="90" width="300" height="30" fill="#8a5a2b"/><rect x="200" y="78" width="60" height="14" rx="7" fill="#6b3d1a"/><g id="hsq"><ellipse cx="90" cy="78" rx="16" ry="12" fill="#c4581e"/><circle cx="104" cy="66" r="9" fill="#c4581e"/><path d="M76 80 Q50 60 70 40 Q82 58 80 76Z" fill="#e07a30"/></g><circle cx="160" cy="50" r="7" fill="#9b5b22"/><circle cx="160" cy="44" r="6" fill="#5b3412"/></svg></div>
-<p>👉 <b>Wischen</b> oder <b>←/→ (A/D)</b>: Bahn wechseln.<br><b>Sprung</b>-Knopf, nach oben wischen oder <b>Leertaste</b>: springen.<br>🌰 Nüsse = 1 Punkt, goldene Eichel = 5 Punkte.<br>Über Baumstämme springen! Laubhaufen bremsen dich. Jeder flitzt <b>30 Sekunden</b> pro Runde.</p>
+<p> <b>Wischen</b> oder <b>←/→ (A/D)</b>: Bahn wechseln.<br><b>Sprung</b>-Knopf, nach oben wischen oder <b>Leertaste</b>: springen.<br> Nüsse = 1 Punkt, goldene Eichel = 5 Punkte.<br>Über Baumstämme springen! Laubhaufen bremsen dich. Jeder flitzt <b>30 Sekunden</b> pro Runde.</p>
 <div class="row"><button id="bGo">Los geht's</button></div>
 <p style="font-size:14px">Grafik: <button class="s" data-g="0">Niedrig</button> <button class="s" data-g="1">Mittel</button> <button class="s" data-g="2">Hoch</button></p>
 </div></div>
@@ -152,11 +153,11 @@ function stepRun(dt){var r=run;r.t-=dt;var sp=r.spd+(RUN-r.t)*.18;if(r.slow>0){r
  var ch=false;
  course.nut.forEach(function(n){if(!n.got&&Math.abs(n.z-r.z)<.8&&Math.abs(n.x-r.x)<.8&&Math.abs(n.y-(r.y+.6))<1.1){n.got=1;r.pts+=1;ch=true;beep(880,.08,'sine',.08)}});
  course.gold.forEach(function(n){if(!n.got&&Math.abs(n.z-r.z)<.9&&Math.abs(n.x-r.x)<.9&&Math.abs(n.y-(r.y+.6))<1.3){n.got=1;r.pts+=5;ch=true;burst(n.x,n.y,n.z);beep(1200,.3,'triangle',.12)}});
- course.log.forEach(function(n){if(!n.hit&&n.z<oz&&n.z>=r.z-.3&&Math.abs(n.x-r.x)<1.3&&r.y<.75){n.hit=1;r.stum=.6;r.pts=Math.max(0,r.pts-2);beep(140,.3,'sawtooth',.1);flash('Stolper! −2 🌰')}});
+ course.log.forEach(function(n){if(!n.hit&&n.z<oz&&n.z>=r.z-.3&&Math.abs(n.x-r.x)<1.3&&r.y<.75){n.hit=1;r.stum=.6;r.pts=Math.max(0,r.pts-2);beep(140,.3,'sawtooth',.1);flash('Stolper! −2 ')}});
  course.pile.forEach(function(n){if(!n.hit&&Math.abs(n.z-r.z)<1&&Math.abs(n.x-r.x)<1.2&&r.y<.6){n.hit=1;r.slow=1.2;burst(n.x,.5,n.z);beep(200,.25,'sine',.08);flash('Raschel… langsamer!')}});
  if(ch)place();
  sq.position.set(r.x,r.y,r.z);var b=Math.abs(Math.sin(r.t*14))*(r.y>0?0:.15);body.position.y=.55+b;tail.rotation.x=-.4+Math.sin(r.t*10)*.2;sq.rotation.z=(r.lane*2-r.x)*.15;
- $('top').textContent='⏱ '+Math.ceil(r.t)+' s   🌰 '+r.pts;
+ $('top').textContent=' '+Math.ceil(r.t)+' s    '+r.pts;
  if(r.t<=0||r.z<-LEN+15){mode='done';$('jump').style.display='none';beep(660,.4,'triangle');var p=r.pts;setTimeout(function(){r.cb(p)},600)}}
 var flT=0;function flash(t){$('top').textContent=t;flT=.5}
 // ---------- Eingabe ----------
@@ -179,16 +180,16 @@ function finishTurn(who,pts){var s=JSON.parse(JSON.stringify(G.state));pts=Math.
  var alive=s.out.filter(function(o){return!o}).length;
  if(s.round>s.maxR||alive<2){G.status='done';var rk=ranking(s);if(!G.test)post({type:'plyon:mp:end',state:s,winner:rk[0],ranking:rk,reason:'Der Wintervorrat ist voll'});showEnd();return}
  if(!G.test)post({type:'plyon:mp:move',state:s,turn:nx.c,ver:v});refresh();if(G.test)botMaybe()}
-function hud(){var s=G.state;if(!s)return;$('hud').innerHTML=s.scores.map(function(x,i){return'<div class="pl'+(i===G.turn&&G.status==='play'?' on':'')+(s.out[i]?' out':'')+'" style="color:'+COLORS[i]+';background:rgba(255,248,230,.85)">'+esc(G.names[i]||('Spieler '+(i+1)))+': '+x+' 🌰</div>'}).join('')}
+function hud(){var s=G.state;if(!s)return;$('hud').innerHTML=s.scores.map(function(x,i){return'<div class="pl'+(i===G.turn&&G.status==='play'?' on':'')+(s.out[i]?' out':'')+'" style="color:'+COLORS[i]+';background:rgba(255,248,230,.85)">'+esc(G.names[i]||('Spieler '+(i+1)))+': '+x+' </div>'}).join('')}
 var demoZ=0;
 function refresh(){hud();var s=G.state;if(!s||mode==='run')return;
  if(G.status==='done'){showEnd();return}
  if(G.turn===G.seat&&!s.out[G.seat]){mode='ready';$('top').textContent='';
-  msg('Runde '+s.round+' von '+s.maxR,'Du bist dran! Flitze 30 Sekunden und sammle Nüsse.'+(s.log.length?'<br>Zuletzt: '+esc(G.names[s.log[s.log.length-1].p])+' mit '+s.log[s.log.length-1].pts+' 🌰':''),function(){startRun(s.seed,function(p){finishTurn(G.seat,p)})},'Los!')}
+  msg('Runde '+s.round+' von '+s.maxR,'Du bist dran! Flitze 30 Sekunden und sammle Nüsse.'+(s.log.length?'<br>Zuletzt: '+esc(G.names[s.log[s.log.length-1].p])+' mit '+s.log[s.log.length-1].pts+' ':''),function(){startRun(s.seed,function(p){finishTurn(G.seat,p)})},'Los!')}
  else{mode='idle';$('top').textContent=esc(G.names[G.turn]||'?')+' flitzt gerade … (Runde '+s.round+'/'+s.maxR+')'}}
 function botMaybe(){if(!G.test||G.status!=='play'||G.turn===G.seat)return;var b=G.turn;setTimeout(function(){if(G.status==='play'&&G.turn===b){var r=Math.random;finishTurn(b,18+(r()*28|0))}},1800)}
-function showEnd(){mode='end';hud();var s=G.state,rk=ranking(s),md=['🥇','🥈','🥉','4.'];
- $('endL').innerHTML=rk.map(function(i,k){return'<p style="font-size:'+(k?17:22)+'px"><b>'+md[k]+' '+esc(G.names[i])+'</b>: '+s.scores[i]+' 🌰'+(s.out[i]?' (aufgegeben)':'')+'</p>'}).join('')+'<p>'+(rk[0]===G.seat?'Dein Kobel ist am vollsten – super!':'Gut geflitzt! Nächstes Mal klappt es.')+'</p>';
+function showEnd(){mode='end';hud();var s=G.state,rk=ranking(s),md=['','','','4.'];
+ $('endL').innerHTML=rk.map(function(i,k){return'<p style="font-size:'+(k?17:22)+'px"><b>'+md[k]+' '+esc(G.names[i])+'</b>: '+s.scores[i]+' '+(s.out[i]?' (aufgegeben)':'')+'</p>'}).join('')+'<p>'+(rk[0]===G.seat?'Dein Kobel ist am vollsten – super!':'Gut geflitzt! Nächstes Mal klappt es.')+'</p>';
  $('ovEnd').classList.remove('hide');for(var k=0;k<6;k++)setTimeout(function(){burst(sq.position.x+(Math.random()-.5)*4,2,sq.position.z-3);beep(600+Math.random()*600,.2,'triangle',.08)},k*300)}
 var msgCb=null;function msg(t,p,cb,btn){$('msgT').textContent=t;$('msgP').innerHTML=p;$('msgB').textContent=btn||'OK';msgCb=cb;$('ovMsg').classList.remove('hide')}
 $('msgB').onclick=function(){audio();$('ovMsg').classList.add('hide');var c=msgCb;msgCb=null;c&&c()};
@@ -200,7 +201,7 @@ $('bResign').onclick=function(){$('resignAsk').classList.remove('hide')};$('bRes
 $('bResYes').onclick=function(){togglePause(false);if(G.status!=='play'||!G.state)return;if(!G.test)post({type:'plyon:mp:resign'});
  G.state.out[G.seat]=true;mode='idle';$('jump').style.display='none';
  if(G.test){var al=G.state.out.filter(function(o){return!o}).length;if(G.turn===G.seat)finishTurn(G.seat,0);else hud()}else{G.status='done';showEnd()}};
-$('bSnd').onclick=function(){save.snd=save.snd?0:1;store();$('bSnd').textContent=save.snd?'🔊':'🔇';audio()};$('bSnd').textContent=save.snd?'🔊':'🔇';
+$('bSnd').onclick=function(){save.snd=save.snd?0:1;store();$('bSnd').textContent=save.snd?'':'';audio()};$('bSnd').textContent=save.snd?'':'';
 $('bGo').onclick=function(){audio();$('ovStart').classList.add('hide');go=true;if(G.state)refresh()};var go=false;
 document.addEventListener('visibilitychange',function(){if(document.hidden&&mode==='run')togglePause(true)});
 addEventListener('message',function(e){var d=e.data;if(!d||typeof d.type!=='string')return;
@@ -209,7 +210,7 @@ addEventListener('message',function(e){var d=e.data;if(!d||typeof d.type!=='stri
  if(d.type==='plyon:mp:start'){started=true;G.test=false;G.seat=d.seat|0;if(Array.isArray(d.names))G.names=d.names.slice(0,4);G.settings=d.settings||{};G.turn=d.turn|0;G.ver=d.ver|0;G.status=d.status||'play';
   if(d.state&&valid(d.state))G.state=d.state;else{G.state=newState();G.state.scores=G.state.scores.slice(0,G.names.length);G.state.best=G.state.best.slice(0,G.names.length);G.state.out=G.state.out.slice(0,G.names.length)}
   if(go)refresh();else hud()}
- else if(d.type==='plyon:mp:update'){if(d.state&&valid(d.state)){G.state=d.state;G.turn=d.turn|0;G.ver=d.ver|0;G.status=d.status||'play';if(mode!=='run'){var l=d.state.log[d.state.log.length-1];if(l&&l.p!==G.seat)flash(esc(G.names[l.p])+' sammelte '+l.pts+' 🌰!');setTimeout(refresh,900)}}}
+ else if(d.type==='plyon:mp:update'){if(d.state&&valid(d.state)){G.state=d.state;G.turn=d.turn|0;G.ver=d.ver|0;G.status=d.status||'play';if(mode!=='run'){var l=d.state.log[d.state.log.length-1];if(l&&l.p!==G.seat)flash(esc(G.names[l.p])+' sammelte '+l.pts+' !');setTimeout(refresh,900)}}}
  else if(d.type==='plyon:mp:error'){msg('Hoppla',esc(d.text||'Zug abgelehnt'),function(){mode='idle';refresh()})}});
 setTimeout(function(){if(!started){G.test=true;G.state=newState();G.turn=0;if(go)refresh();else hud()}},1000);
 post({type:'plyon:mp:ready'});

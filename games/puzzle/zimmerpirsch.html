@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8">
+<html lang="de"><head>
+<script src="../../assets/icons.js"></script><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Zimmerpirsch</title>
 <style>
@@ -42,7 +43,7 @@ p{margin:0;max-width:520px;line-height:1.35;font-size:clamp(14px,3.6vw,18px)}
 </style></head><body>
 <canvas id="c"></canvas>
 <div id="hud"><div id="top">
- <button class="btn sm" id="bpause">⏸</button>
+ <button class="btn sm" id="bpause"></button>
  <div style="display:flex;flex-direction:column;gap:6px;align-items:center"><div id="alert"><div id="alertf"></div></div><div id="col"><span id="colsw"></span><span id="colname">Keine Farbe</span></div><div id="hidtag"></div></div>
  <div id="stars" class="btn sm" style="pointer-events:none;box-shadow:none;background:#0007;color:#ffd86b">★ 0/3</div>
 </div><div id="msg"></div>
@@ -57,7 +58,7 @@ p{margin:0;max-width:520px;line-height:1.35;font-size:clamp(14px,3.6vw,18px)}
 </div>
 <div class="ov" id="ovHow">
  <h2>So geht's</h2>
- <p>🎮 Bewegen: Joystick links (Touch) oder WASD / Pfeiltasten. Esc = Pause.</p>
+ <p> Bewegen: Joystick links (Touch) oder WASD / Pfeiltasten. Esc = Pause.</p>
  <div class="demo"><span class="sw mix"></span> Tupf steht auf einem Teppich in <b>derselben Farbe</b> → unsichtbar!</div>
  <div class="demo"><span class="sw" style="background:#e23b3b"></span>+<span class="sw" style="background:#3b6fe2"></span>=<span class="sw" style="background:#8a4fd0"></span> Farbtöpfe mischen: Rot+Blau=Violett, Rot+Gelb=Orange, Blau+Gelb=Grün</div>
  <p>Auf dem Holzboden bist du immer zu sehen. Wächter-Kegel auf dich → die Warnleiste füllt sich. Ist sie voll, bist du erwischt! Das Wasserglas wäscht die Farbe ab.</p>
@@ -185,7 +186,7 @@ function buildLevelGrid() {
     const open = i === 0 || save.best[i - 1] > 0, b = document.createElement('button');
     b.className = 'lv' + (open ? '' : ' lock');
     const st = save.best[i] || 0;
-    b.innerHTML = (i + 1) + '<small>' + (open ? '★'.repeat(st) + '☆'.repeat(3 - st) : '🔒') + '</small>';
+    b.innerHTML = (i + 1) + '<small>' + (open ? '★'.repeat(st) + '☆'.repeat(3 - st) : '') + '</small>';
     b.onclick = () => { if (open) startLevel(i); };
     g.appendChild(b);
   });
@@ -494,7 +495,7 @@ function update(dt) {
   const c = tileAt(P.x, P.z);
   const safe = c === 'P' || c === 'E', carpet = !!COLS[c];
   hidden = safe || (carpet && c === pcol);
-  $('hidtag').textContent = hidden ? '👁 unsichtbar' : '';
+  $('hidtag').textContent = hidden ? ' unsichtbar' : '';
   mats.body.opacity = hidden ? .45 : 1;
   // Wächter
   let seen = null;

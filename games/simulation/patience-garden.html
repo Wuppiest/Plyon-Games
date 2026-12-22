@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de" style="--a:#a5ec6a">
 <head>
+<script src="../../assets/icons.js"></script>
 <script src="../../assets/retro.js" data-px="3"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="plyon:size" content="400x560">
@@ -116,14 +117,14 @@
 
   <div id="levelup">
     <div class="lu-title">Neuer Baum!</div>
-    <div class="lu-icon" id="lu-icon">🍐</div>
+    <div class="lu-icon" id="lu-icon"></div>
     <div class="lu-tree-name" id="lu-name">Birnbaum</div>
     <div class="lu-desc" id="lu-desc">Wächst in 22 Minuten</div>
     <button class="lu-btn" onclick="closeLevelUp()">Weiter pflanzen →</button>
   </div>
 
   <div id="endscreen">
-    <div class="end-badge">🏅</div>
+    <div class="end-badge"></div>
     <div class="end-title">Meister-Gärtner</div>
     <div class="end-sub">Alle 20 Bäume gepflanzt &amp; geerntet</div>
     <div class="end-trees" id="end-trees"></div>
@@ -145,26 +146,26 @@ const SPEED = 1;
 
 // ── 20 BAUMTYPEN ─────────────────────────────────────────────────────────
 const TREES = [
-  { name:'Apfelbaum',    icon:'🍎', leaves:'#2d9c2d', dark:'#1a6a1a', fruit:'#e03030', trunk:'#7a4a28', growMins:20 },
-  { name:'Birnbaum',     icon:'🍐', leaves:'#4aac20', dark:'#2a7a10', fruit:'#d8d030', trunk:'#8a5a28', growMins:22 },
-  { name:'Kirschbaum',   icon:'🍒', leaves:'#1a8c3a', dark:'#0a5a20', fruit:'#c02030', trunk:'#5a3020', growMins:24 },
-  { name:'Pflaumenbaum', icon:'🫐', leaves:'#2a8c2a', dark:'#1a5a1a', fruit:'#8030b0', trunk:'#604030', growMins:26 },
-  { name:'Pfirsichbaum', icon:'🍑', leaves:'#3a9c2a', dark:'#1a6a1a', fruit:'#e87838', trunk:'#7a4a30', growMins:28 },
-  { name:'Mangobaum',    icon:'🥭', leaves:'#1a7020', dark:'#0a4a10', fruit:'#f09820', trunk:'#6a3820', growMins:30 },
-  { name:'Zitronenbaum', icon:'🍋', leaves:'#4aac20', dark:'#2a7a10', fruit:'#f0e020', trunk:'#7a5020', growMins:32 },
-  { name:'Orangenbaum',  icon:'🍊', leaves:'#2a8430', dark:'#1a5420', fruit:'#e86010', trunk:'#6a4020', growMins:34 },
-  { name:'Olivenbaum',   icon:'🫒', leaves:'#8aaa4a', dark:'#5a7a28', fruit:'#507030', trunk:'#7a7060', growMins:36 },
-  { name:'Feigenbaum',   icon:'💜', leaves:'#3a8c2a', dark:'#1a5a1a', fruit:'#8a3070', trunk:'#6a4a30', growMins:38 },
-  { name:'Walnussbaum',  icon:'🌰', leaves:'#4a7c2a', dark:'#2a5010', fruit:'#8a5a30', trunk:'#5a3820', growMins:40 },
-  { name:'Kastanie',     icon:'🌰', leaves:'#3a6c2a', dark:'#1a4410', fruit:'#7a4020', trunk:'#5a3020', growMins:42 },
-  { name:'Eiche',        icon:'🌳', leaves:'#2a7030', dark:'#1a4c1a', fruit:'#7a5a30', trunk:'#4a2a18', growMins:44 },
-  { name:'Buche',        icon:'🌲', leaves:'#3a9040', dark:'#1a5c20', fruit:'#8a6040', trunk:'#4a3020', growMins:46 },
-  { name:'Birke',        icon:'🌿', leaves:'#60b040', dark:'#3a7820', fruit:'#d0d0c0', trunk:'#d8d8c8', growMins:48 },
-  { name:'Ahorn',        icon:'🍁', leaves:'#d04030', dark:'#902010', fruit:'#c83020', trunk:'#6a4030', growMins:50 },
-  { name:'Kiefer',       icon:'🌲', leaves:'#1a6030', dark:'#0a3a18', fruit:'#6a4a20', trunk:'#5a3a20', growMins:52 },
-  { name:'Tanne',        icon:'🎄', leaves:'#0c4c1c', dark:'#062c10', fruit:'#4a3820', trunk:'#4a2a18', growMins:54 },
-  { name:'Zeder',        icon:'🌲', leaves:'#1a4c2a', dark:'#0a2c18', fruit:'#5a4a30', trunk:'#5a3a20', growMins:56 },
-  { name:'Mammutbaum',   icon:'🌳', leaves:'#2a5c30', dark:'#1a3820', fruit:'#6a5040', trunk:'#4a2a18', growMins:60 },
+  { name:'Apfelbaum',    icon:'', leaves:'#2d9c2d', dark:'#1a6a1a', fruit:'#e03030', trunk:'#7a4a28', growMins:20 },
+  { name:'Birnbaum',     icon:'', leaves:'#4aac20', dark:'#2a7a10', fruit:'#d8d030', trunk:'#8a5a28', growMins:22 },
+  { name:'Kirschbaum',   icon:'', leaves:'#1a8c3a', dark:'#0a5a20', fruit:'#c02030', trunk:'#5a3020', growMins:24 },
+  { name:'Pflaumenbaum', icon:'', leaves:'#2a8c2a', dark:'#1a5a1a', fruit:'#8030b0', trunk:'#604030', growMins:26 },
+  { name:'Pfirsichbaum', icon:'', leaves:'#3a9c2a', dark:'#1a6a1a', fruit:'#e87838', trunk:'#7a4a30', growMins:28 },
+  { name:'Mangobaum',    icon:'', leaves:'#1a7020', dark:'#0a4a10', fruit:'#f09820', trunk:'#6a3820', growMins:30 },
+  { name:'Zitronenbaum', icon:'', leaves:'#4aac20', dark:'#2a7a10', fruit:'#f0e020', trunk:'#7a5020', growMins:32 },
+  { name:'Orangenbaum',  icon:'', leaves:'#2a8430', dark:'#1a5420', fruit:'#e86010', trunk:'#6a4020', growMins:34 },
+  { name:'Olivenbaum',   icon:'', leaves:'#8aaa4a', dark:'#5a7a28', fruit:'#507030', trunk:'#7a7060', growMins:36 },
+  { name:'Feigenbaum',   icon:'', leaves:'#3a8c2a', dark:'#1a5a1a', fruit:'#8a3070', trunk:'#6a4a30', growMins:38 },
+  { name:'Walnussbaum',  icon:'', leaves:'#4a7c2a', dark:'#2a5010', fruit:'#8a5a30', trunk:'#5a3820', growMins:40 },
+  { name:'Kastanie',     icon:'', leaves:'#3a6c2a', dark:'#1a4410', fruit:'#7a4020', trunk:'#5a3020', growMins:42 },
+  { name:'Eiche',        icon:'', leaves:'#2a7030', dark:'#1a4c1a', fruit:'#7a5a30', trunk:'#4a2a18', growMins:44 },
+  { name:'Buche',        icon:'', leaves:'#3a9040', dark:'#1a5c20', fruit:'#8a6040', trunk:'#4a3020', growMins:46 },
+  { name:'Birke',        icon:'', leaves:'#60b040', dark:'#3a7820', fruit:'#d0d0c0', trunk:'#d8d8c8', growMins:48 },
+  { name:'Ahorn',        icon:'', leaves:'#d04030', dark:'#902010', fruit:'#c83020', trunk:'#6a4030', growMins:50 },
+  { name:'Kiefer',       icon:'', leaves:'#1a6030', dark:'#0a3a18', fruit:'#6a4a20', trunk:'#5a3a20', growMins:52 },
+  { name:'Tanne',        icon:'', leaves:'#0c4c1c', dark:'#062c10', fruit:'#4a3820', trunk:'#4a2a18', growMins:54 },
+  { name:'Zeder',        icon:'', leaves:'#1a4c2a', dark:'#0a2c18', fruit:'#5a4a30', trunk:'#5a3a20', growMins:56 },
+  { name:'Mammutbaum',   icon:'', leaves:'#2a5c30', dark:'#1a3820', fruit:'#6a5040', trunk:'#4a2a18', growMins:60 },
 ];
 
 // ── CANVAS SETUP ─────────────────────────────────────────────────────────

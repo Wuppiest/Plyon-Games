@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
+<script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -44,7 +45,7 @@
   #items li { font-size: 17px; line-height: 26px; height: 26px; display: flex; align-items: center; gap: 7px; white-space: nowrap; transition: color .3s; }
   #items li .bx { width: 15px; height: 15px; border: 2px solid #2a2a35; border-radius: 3px; flex: none; position: relative; }
   #items li.got { color: #8b8b95; text-decoration: line-through; text-decoration-color: #e8322b; text-decoration-thickness: 2px; }
-  #items li.got .bx::after { content: '✔'; position: absolute; left: -1px; top: -9px; color: #2bb24a; font-size: 20px; font-weight: 900; }
+  #items li.got .bx::after { content: ''; position: absolute; left: -1px; top: -9px; color: #2bb24a; font-size: 20px; font-weight: 900; }
   #items li.near { color: #e8322b; font-weight: 900; }
   #items li.pop { animation: pop .5s; }
   @keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.18); } 100% { transform: scale(1); } }
@@ -85,7 +86,7 @@
   #announce { position: absolute; top: calc(max(14px, env(safe-area-inset-top)) + 150px); left: 50%; transform: translate(-50%, -20px); max-width: min(620px, 70vw); padding: 10px 18px; background: rgba(255,250,225,.95); color: #2b2210; border: 3px solid #f2c200; border-radius: 14px; font-size: 16px; font-weight: 700; text-align: center; opacity: 0; transition: opacity .4s, transform .4s; }
   #announce.show { opacity: 1; transform: translate(-50%, 0); }
   #items li.moved { color: #e0408a; font-weight: 900; }
-  #items li.moved::after { content: '📢'; margin-left: 2px; }
+  #items li.moved::after { content: ''; margin-left: 2px; }
   #vignette { position: absolute; inset: 0; box-shadow: inset 0 0 160px rgba(255,0,0,.0); transition: box-shadow .2s; }
 
   #count { position: fixed; top: 50%; left: 50%; transform: translate(-50%,-50%); z-index: 8; font-size: 160px; font-weight: 900; pointer-events: none; color: #ffe066; text-shadow: 0 6px 0 #a5560f, 0 0 40px rgba(0,0,0,.5); }
@@ -197,22 +198,22 @@
   <div id="slow" class="hidden shadow"><div class="t">ZU LANGSAM!</div><div class="n" id="slowN">5</div><div class="s" id="slowS">Gib Gas!</div></div>
   <div id="toast" class="shadow"></div>
   <div id="turbo">TURBO!</div>
-  <div id="style"><div class="row"><span class="star">⭐</span><span id="styleNum">0</span><span id="styleMult" class="hidden">x2</span></div><div id="styleLive"></div><div id="stylePops"></div></div>
+  <div id="style"><div class="row"><span class="star"></span><span id="styleNum">0</span><span id="styleMult" class="hidden">x2</span></div><div id="styleLive"></div><div id="stylePops"></div></div>
   <div id="announce"></div>
   <div id="nitro" class="hidden"><div class="t"><kbd>Shift</kbd> NITRO ZÜNDEN!</div><div class="bar"><div id="nitroBar"></div></div></div>
 </div>
 <div id="touch">
-  <div id="tSteer"><div id="stickHint">◀ LENKEN ▶<small>Daumen hier hinlegen</small></div></div>
-  <div id="stickBase"><div class="ar l">◀</div><div class="ar r">▶</div><div id="stickKnob"></div></div>
+  <div id="tSteer"><div id="stickHint"> LENKEN <small>Daumen hier hinlegen</small></div></div>
+  <div id="stickBase"><div class="ar l"></div><div class="ar r"></div><div id="stickKnob"></div></div>
   <button class="tbtn" id="tGas"><span class="ic">▲</span>GAS</button>
   <button class="tbtn" id="tBrake"><span class="ic">▼</span>BREMSE</button>
-  <button class="tbtn" id="tStop"><span class="ic">⛸</span>STOPP</button>
-  <button class="tbtn" id="tGrab"><span class="ic">✋</span>GREIFEN</button>
-  <button class="tbtn hidden" id="tNitro"><span class="ic">🔥</span>NITRO</button>
+  <button class="tbtn" id="tStop"><span class="ic"></span>STOPP</button>
+  <button class="tbtn" id="tGrab"><span class="ic"></span>GREIFEN</button>
+  <button class="tbtn hidden" id="tNitro"><span class="ic"></span>NITRO</button>
 </div>
-<div id="rotate">📱↻<br>Bitte das Gerät quer halten</div>
+<div id="rotate">↻<br>Bitte das Gerät quer halten</div>
 <div id="count" class="hidden"></div>
-<div id="loading" class="overlay panelWrap hidden"><div class="panel"><h2>🛒 Lade Welt…</h2><div class="sub">Regale werden eingeräumt</div></div></div>
+<div id="loading" class="overlay panelWrap hidden"><div class="panel"><h2> Lade Welt…</h2><div class="sub">Regale werden eingeräumt</div></div></div>
 <div id="barT" class="bar"></div><div id="barB" class="bar"></div>
 <div id="fade"></div>
 
@@ -220,14 +221,14 @@
 <div id="menu" class="overlay">
   <div class="mcol" id="mMain">
     <h1 class="logo">SHOPPING<span>DRIFTERS</span></h1>
-    <div class="tag">🛒 Einkaufswagen. Motor. Keine Regeln.</div>
-    <button class="btn" data-act="play"><span class="ic">▶</span>Spielen</button>
-    <button class="btn grey" data-act="settings"><span class="ic">⚙</span>Einstellungen</button>
+    <div class="tag"> Einkaufswagen. Motor. Keine Regeln.</div>
+    <button class="btn" data-act="play"><span class="ic"></span>Spielen</button>
+    <button class="btn grey" data-act="settings"><span class="ic"></span>Einstellungen</button>
     <button class="btn grey" data-act="credits"><span class="ic">★</span>Credits</button>
     <div class="keys touchOnly">
-      👈 <b>Links:</b> Daumen hinlegen &amp; zur Seite ziehen = Lenken<br>
-      👉 <b>Rechts:</b> GAS · BREMSE · STOPP (Hockey-Stopp) · GREIFEN (halten) · NITRO<br>
-      👆 Freie Fläche rechts wischen = Umschauen
+       <b>Links:</b> Daumen hinlegen &amp; zur Seite ziehen = Lenken<br>
+       <b>Rechts:</b> GAS · BREMSE · STOPP (Hockey-Stopp) · GREIFEN (halten) · NITRO<br>
+       Freie Fläche rechts wischen = Umschauen
     </div>
     <div class="keys kbOnly">
       <kbd>W</kbd> Gas &nbsp; <kbd>S</kbd> Bremsen / Rückwärts &nbsp; <kbd>A</kbd><kbd>D</kbd> Lenken<br>
@@ -293,7 +294,7 @@
 
 <div id="result" class="hidden">
   <div class="info"><div class="t" id="resT">Einkauf erledigt!</div><div class="s" id="resS"></div></div>
-  <div class="btns"><button class="btn green" data-act="next">Nächstes Level ▶</button><button class="btn grey" data-act="menu">Hauptmenü</button></div>
+  <div class="btns"><button class="btn green" data-act="next">Nächstes Level </button><button class="btn grey" data-act="menu">Hauptmenü</button></div>
 </div>
 
 <script>
@@ -998,95 +999,95 @@ const SHAPES = {
 const P = (id, n, e, price, shape, c, lab, ...a) => ({ id, n, e, price, shape, c, lab, a });
 const PRODUCTS = [
   // Getränke
-  P('cola', 'Cola', '🥤', 1.29, 'bottle', ['#3a1206', '#d0161b'], ['DRIFT COLA', '#d0161b', '#ffffff', 'Original'], 1.15),
-  P('wasser', 'Wasser', '💧', 0.49, 'bottle', ['#a9dcf2', '#2a62c9'], ['Quellblau', '#2a62c9', '#ffffff', 'still'], 1.15),
-  P('limo', 'Zitronenlimo', '🍋', 1.19, 'bottle', ['#e9e46a', '#2e8b3a'], ['ZITRO', '#f7e65a', '#2e8b3a', 'Limonade'], 1.1),
-  P('energy', 'Energy Drink', '⚡', 1.49, 'can', [], ['VOLT!', '#1d2a5c', '#8de03a', 'ENERGY'], 1.2),
-  P('osaft', 'Orangensaft', '🍊', 1.79, 'carton', ['#ffa21f', '#ff6a00'], ['Sonnen-Saft', '#ff9a1f', '#ffffff', '100% Orange'], 1.25),
-  P('asaft', 'Apfelsaft', '🍏', 1.59, 'carton', ['#7cc444', '#2e8b3a'], ['Apfelgold', '#7cc444', '#ffffff', 'naturtrüb'], 1.25),
-  P('eistee', 'Eistee', '🧋', 0.99, 'carton', ['#e68b2a', '#4d7d2b'], ['Eistee', '#e68b2a', '#ffffff', 'Pfirsich'], 1.0),
-  P('kiste', 'Wasserkiste', '📦', 5.99, 'crate', ['#2a62c9', '#2a62c9', '#a9dcf2'], ['Quellblau', '#2a62c9', '#ffffff', '12 x 1 L']),
+  P('cola', 'Cola', '', 1.29, 'bottle', ['#3a1206', '#d0161b'], ['DRIFT COLA', '#d0161b', '#ffffff', 'Original'], 1.15),
+  P('wasser', 'Wasser', '', 0.49, 'bottle', ['#a9dcf2', '#2a62c9'], ['Quellblau', '#2a62c9', '#ffffff', 'still'], 1.15),
+  P('limo', 'Zitronenlimo', '', 1.19, 'bottle', ['#e9e46a', '#2e8b3a'], ['ZITRO', '#f7e65a', '#2e8b3a', 'Limonade'], 1.1),
+  P('energy', 'Energy Drink', '', 1.49, 'can', [], ['VOLT!', '#1d2a5c', '#8de03a', 'ENERGY'], 1.2),
+  P('osaft', 'Orangensaft', '', 1.79, 'carton', ['#ffa21f', '#ff6a00'], ['Sonnen-Saft', '#ff9a1f', '#ffffff', '100% Orange'], 1.25),
+  P('asaft', 'Apfelsaft', '', 1.59, 'carton', ['#7cc444', '#2e8b3a'], ['Apfelgold', '#7cc444', '#ffffff', 'naturtrüb'], 1.25),
+  P('eistee', 'Eistee', '', 0.99, 'carton', ['#e68b2a', '#4d7d2b'], ['Eistee', '#e68b2a', '#ffffff', 'Pfirsich'], 1.0),
+  P('kiste', 'Wasserkiste', '', 5.99, 'crate', ['#2a62c9', '#2a62c9', '#a9dcf2'], ['Quellblau', '#2a62c9', '#ffffff', '12 x 1 L']),
   // Süßes
-  P('schoko', 'Schokolade', '🍫', 1.19, 'bar', [], ['Kakaolino', '#6a2fa0', '#ffffff', 'Vollmilch']),
-  P('gummi', 'Gummibärchen', '🐻', 1.09, 'bag', [], ['Gummi-Bande', '#f2c200', '#d6262b', 'Fruchtig!'], 0.15, 0.2),
-  P('kekse', 'Kekse', '🍪', 1.49, 'box', [], ['Knusper', '#2a4fa8', '#ffd84a', 'Butterkekse'], 0.2, 0.08, 0.12),
-  P('lolli', 'Lollis', '🍭', 0.89, 'jar', ['#ff7eb6', '#ffffff'], ['LOLLO', '#ff7eb6', '#ffffff', 'bunt'], 1.3),
+  P('schoko', 'Schokolade', '', 1.19, 'bar', [], ['Kakaolino', '#6a2fa0', '#ffffff', 'Vollmilch']),
+  P('gummi', 'Gummibärchen', '', 1.09, 'bag', [], ['Gummi-Bande', '#f2c200', '#d6262b', 'Fruchtig!'], 0.15, 0.2),
+  P('kekse', 'Kekse', '', 1.49, 'box', [], ['Knusper', '#2a4fa8', '#ffd84a', 'Butterkekse'], 0.2, 0.08, 0.12),
+  P('lolli', 'Lollis', '', 0.89, 'jar', ['#ff7eb6', '#ffffff'], ['LOLLO', '#ff7eb6', '#ffffff', 'bunt'], 1.3),
   // Snacks
-  P('chips', 'Chips', '🥔', 1.69, 'bag', [], ['CRUNCH', '#e8322b', '#ffd84a', 'Paprika'], 0.17, 0.24),
-  P('popcorn', 'Popcorn', '🍿', 1.39, 'bag', [], ['POP!', '#2453c9', '#ffe066', 'süß'], 0.15, 0.22),
-  P('nuesse', 'Erdnüsse', '🥜', 2.29, 'jar', ['#b8792d', '#c0161b'], ['Nussig', '#fbe6b8', '#b8792d', 'geröstet'], 1.15),
-  P('salzst', 'Salzstangen', '🥨', 0.79, 'box', [], ['Salzis', '#1d7a3a', '#ffffff', 'knackig'], 0.08, 0.28, 0.06),
+  P('chips', 'Chips', '', 1.69, 'bag', [], ['CRUNCH', '#e8322b', '#ffd84a', 'Paprika'], 0.17, 0.24),
+  P('popcorn', 'Popcorn', '', 1.39, 'bag', [], ['POP!', '#2453c9', '#ffe066', 'süß'], 0.15, 0.22),
+  P('nuesse', 'Erdnüsse', '', 2.29, 'jar', ['#b8792d', '#c0161b'], ['Nussig', '#fbe6b8', '#b8792d', 'geröstet'], 1.15),
+  P('salzst', 'Salzstangen', '', 0.79, 'box', [], ['Salzis', '#1d7a3a', '#ffffff', 'knackig'], 0.08, 0.28, 0.06),
   // Frühstück
-  P('muesli', 'Müsli', '🥣', 2.49, 'box', [], ['Morgen-Müsli', '#f6d36b', '#6b4226', 'Schoko'], 0.19, 0.27, 0.07),
-  P('honig', 'Honig', '🍯', 3.49, 'jar', ['#e9a419', '#2a2a2a'], ['Bienchen', '#fff3c4', '#b07a00', 'Blütenhonig']),
-  P('marmelade', 'Marmelade', '🍓', 1.99, 'jar', ['#b8142a', '#f4f4f4'], ['Erdbeer', '#ffffff', '#b8142a', 'Konfitüre']),
-  P('creme', 'Schokocreme', '🌰', 2.79, 'jar', ['#5a3418', '#ffffff'], ['Nussli', '#ffffff', '#5a3418', 'Nuss-Nougat'], 1.15),
+  P('muesli', 'Müsli', '', 2.49, 'box', [], ['Morgen-Müsli', '#f6d36b', '#6b4226', 'Schoko'], 0.19, 0.27, 0.07),
+  P('honig', 'Honig', '', 3.49, 'jar', ['#e9a419', '#2a2a2a'], ['Bienchen', '#fff3c4', '#b07a00', 'Blütenhonig']),
+  P('marmelade', 'Marmelade', '', 1.99, 'jar', ['#b8142a', '#f4f4f4'], ['Erdbeer', '#ffffff', '#b8142a', 'Konfitüre']),
+  P('creme', 'Schokocreme', '', 2.79, 'jar', ['#5a3418', '#ffffff'], ['Nussli', '#ffffff', '#5a3418', 'Nuss-Nougat'], 1.15),
   // Backwaren
-  P('brot', 'Brot', '🍞', 2.29, 'loaf', ['#b97b3a', '#8a5523'], ['Brot', '#f4efe2', '#b07a45', '']),
-  P('toast', 'Toastbrot', '🥪', 1.29, 'toast', ['#e8c48a'], ['Toasty', '#2a7de1', '#ffd84a', 'Weizen']),
-  P('croissant', 'Croissants', '🥐', 1.99, 'croissant', ['#d99a3e'], ['Croissant', '#f4efe2', '#b07a45', '']),
-  P('baguette', 'Baguette', '🥖', 0.99, 'baguette', ['#d9a253'], ['Bäckerei', '#f4efe2', '#b07a45', 'ofenfrisch']),
+  P('brot', 'Brot', '', 2.29, 'loaf', ['#b97b3a', '#8a5523'], ['Brot', '#f4efe2', '#b07a45', '']),
+  P('toast', 'Toastbrot', '', 1.29, 'toast', ['#e8c48a'], ['Toasty', '#2a7de1', '#ffd84a', 'Weizen']),
+  P('croissant', 'Croissants', '', 1.99, 'croissant', ['#d99a3e'], ['Croissant', '#f4efe2', '#b07a45', '']),
+  P('baguette', 'Baguette', '', 0.99, 'baguette', ['#d9a253'], ['Bäckerei', '#f4efe2', '#b07a45', 'ofenfrisch']),
   // Nudeln & Reis
-  P('spaghetti', 'Spaghetti', '🍝', 0.99, 'box', [], ['Pasta Nonna', '#1f4fb8', '#ffffff', 'Spaghetti'], 0.08, 0.27, 0.04),
-  P('fusilli', 'Fusilli', '🌀', 0.99, 'bag', [], ['Pasta Nonna', '#1f4fb8', '#ffd84a', 'Fusilli'], 0.12, 0.2),
-  P('reis', 'Reis', '🍚', 1.89, 'sack', [], ['Reiskorn', '#ffffff', '#d6262b', 'Langkorn'], 0.12, 0.18),
-  P('tomsauce', 'Tomatensoße', '🍅', 1.49, 'jar', ['#c8261b', '#2e8b3a'], ['Pomodoro', '#ffffff', '#c8261b', 'Basilikum'], 1.1),
+  P('spaghetti', 'Spaghetti', '', 0.99, 'box', [], ['Pasta Nonna', '#1f4fb8', '#ffffff', 'Spaghetti'], 0.08, 0.27, 0.04),
+  P('fusilli', 'Fusilli', '', 0.99, 'bag', [], ['Pasta Nonna', '#1f4fb8', '#ffd84a', 'Fusilli'], 0.12, 0.2),
+  P('reis', 'Reis', '', 1.89, 'sack', [], ['Reiskorn', '#ffffff', '#d6262b', 'Langkorn'], 0.12, 0.18),
+  P('tomsauce', 'Tomatensoße', '', 1.49, 'jar', ['#c8261b', '#2e8b3a'], ['Pomodoro', '#ffffff', '#c8261b', 'Basilikum'], 1.1),
   // Konserven
-  P('mais', 'Mais', '🌽', 0.89, 'can', [], ['Goldkorn', '#2e8b3a', '#f2c200', 'Mais'], 1.1),
-  P('bohnen', 'Bohnen', '🫘', 0.79, 'can', [], ['Böhnchen', '#ff8a3d', '#ffffff', 'in Soße'], 1.1),
-  P('thunfisch', 'Thunfisch', '🐟', 1.99, 'flatcan', [], ['Meer', '#2a62c9', '#ffffff', 'Thunfisch']),
-  P('ravioli', 'Ravioli', '🥫', 1.79, 'can', [], ['Ravioli', '#ffd84a', '#d6262b', 'Tomate'], 1.35),
+  P('mais', 'Mais', '', 0.89, 'can', [], ['Goldkorn', '#2e8b3a', '#f2c200', 'Mais'], 1.1),
+  P('bohnen', 'Bohnen', '', 0.79, 'can', [], ['Böhnchen', '#ff8a3d', '#ffffff', 'in Soße'], 1.1),
+  P('thunfisch', 'Thunfisch', '', 1.99, 'flatcan', [], ['Meer', '#2a62c9', '#ffffff', 'Thunfisch']),
+  P('ravioli', 'Ravioli', '', 1.79, 'can', [], ['Ravioli', '#ffd84a', '#d6262b', 'Tomate'], 1.35),
   // Backen & Würzen
-  P('mehl', 'Mehl', '🌾', 0.69, 'sack', [], ['Mühle', '#f4efe2', '#2a62c9', 'Weizenmehl'], 0.12, 0.19),
-  P('zucker', 'Zucker', '🍬', 0.99, 'sack', [], ['Süß', '#ffffff', '#e8322b', 'Zucker'], 0.12, 0.16),
-  P('salz', 'Salz', '🧂', 0.49, 'spray', ['#2a7de1', '#ffffff'], ['Meersalz', '#2a7de1', '#ffffff', 'jodiert']),
-  P('ketchup', 'Ketchup', '🍅', 1.89, 'squeeze', ['#d6262b', '#ffffff'], ['KETCH', '#ffffff', '#d6262b', 'Tomate']),
+  P('mehl', 'Mehl', '', 0.69, 'sack', [], ['Mühle', '#f4efe2', '#2a62c9', 'Weizenmehl'], 0.12, 0.19),
+  P('zucker', 'Zucker', '', 0.99, 'sack', [], ['Süß', '#ffffff', '#e8322b', 'Zucker'], 0.12, 0.16),
+  P('salz', 'Salz', '', 0.49, 'spray', ['#2a7de1', '#ffffff'], ['Meersalz', '#2a7de1', '#ffffff', 'jodiert']),
+  P('ketchup', 'Ketchup', '', 1.89, 'squeeze', ['#d6262b', '#ffffff'], ['KETCH', '#ffffff', '#d6262b', 'Tomate']),
   // Spielzeug
-  P('ente', 'Gummiente', '🦆', 2.99, 'duck', ['#ffd21f', '#ff8a1f'], ['Ente', '#ffd21f', '#ff8a1f', '']),
-  P('fussball', 'Fußball', '⚽', 9.99, 'ball', ['#f4f4f4', '#222222'], ['Ball', '#ffffff', '#222222', '']),
-  P('teddy', 'Teddybär', '🧸', 12.99, 'teddy', ['#a8693a', '#3a2412', '#d6262b'], ['Teddy', '#a8693a', '#ffffff', '']),
-  P('auto', 'Spielzeugauto', '🏎️', 7.99, 'toycar', ['#e8322b'], ['Turbo Flitzer', '#f2c200', '#e8322b', 'ab 3 Jahren']),
+  P('ente', 'Gummiente', '', 2.99, 'duck', ['#ffd21f', '#ff8a1f'], ['Ente', '#ffd21f', '#ff8a1f', '']),
+  P('fussball', 'Fußball', '', 9.99, 'ball', ['#f4f4f4', '#222222'], ['Ball', '#ffffff', '#222222', '']),
+  P('teddy', 'Teddybär', '', 12.99, 'teddy', ['#a8693a', '#3a2412', '#d6262b'], ['Teddy', '#a8693a', '#ffffff', '']),
+  P('auto', 'Spielzeugauto', '', 7.99, 'toycar', ['#e8322b'], ['Turbo Flitzer', '#f2c200', '#e8322b', 'ab 3 Jahren']),
   // Haushalt
-  P('klopapier', 'Klopapier', '🧻', 3.49, 'tp', [], ['Wolke 7', '#5aa9e6', '#ffffff', '3-lagig']),
-  P('kuechenrolle', 'Küchenrolle', '🧽', 2.29, 'tp', [], ['Saugstark', '#2e8b3a', '#ffffff', 'Küchenrolle'], 1),
-  P('spueli', 'Spülmittel', '🫧', 1.19, 'flask', ['#4ccf5a', '#ffffff'], ['Blitzblank', '#ffe066', '#2e8b3a', 'Zitrone'], 1.1),
-  P('schwamm', 'Schwämme', '🧽', 1.49, 'sponge', ['#ffd21f', '#2e8b3a'], ['Schrubbi', '#2e8b3a', '#ffd21f', '']),
+  P('klopapier', 'Klopapier', '', 3.49, 'tp', [], ['Wolke 7', '#5aa9e6', '#ffffff', '3-lagig']),
+  P('kuechenrolle', 'Küchenrolle', '', 2.29, 'tp', [], ['Saugstark', '#2e8b3a', '#ffffff', 'Küchenrolle'], 1),
+  P('spueli', 'Spülmittel', '', 1.19, 'flask', ['#4ccf5a', '#ffffff'], ['Blitzblank', '#ffe066', '#2e8b3a', 'Zitrone'], 1.1),
+  P('schwamm', 'Schwämme', '', 1.49, 'sponge', ['#ffd21f', '#2e8b3a'], ['Schrubbi', '#2e8b3a', '#ffd21f', '']),
   // Drogerie
-  P('zahnpasta', 'Zahnpasta', '🪥', 1.29, 'tube', [], ['Strahle', '#ffffff', '#2a7de1', 'Zahncreme']),
-  P('shampoo', 'Shampoo', '🧴', 2.49, 'flask', ['#b34fe0', '#ffffff'], ['Glanz', '#ffffff', '#b34fe0', 'Shampoo'], 1.2),
-  P('seife', 'Seife', '🧼', 0.99, 'soap', [], ['Rosig', '#ff9ec7', '#ffffff', 'Seife']),
-  P('deo', 'Deo', '💨', 1.99, 'spray', ['#1d2a5c', '#c8ccd0'], ['FRISCH', '#1d2a5c', '#5aa9e6', '48h']),
+  P('zahnpasta', 'Zahnpasta', '', 1.29, 'tube', [], ['Strahle', '#ffffff', '#2a7de1', 'Zahncreme']),
+  P('shampoo', 'Shampoo', '', 2.49, 'flask', ['#b34fe0', '#ffffff'], ['Glanz', '#ffffff', '#b34fe0', 'Shampoo'], 1.2),
+  P('seife', 'Seife', '', 0.99, 'soap', [], ['Rosig', '#ff9ec7', '#ffffff', 'Seife']),
+  P('deo', 'Deo', '', 1.99, 'spray', ['#1d2a5c', '#c8ccd0'], ['FRISCH', '#1d2a5c', '#5aa9e6', '48h']),
   // Tierbedarf
-  P('katzenfutter', 'Katzenfutter', '🐱', 0.69, 'flatcan', [], ['Miau', '#e8322b', '#f2c200', 'Huhn']),
-  P('hundefutter', 'Hundefutter', '🐶', 8.99, 'sack', [], ['Wuff!', '#c8261b', '#f2c200', 'Rind'], 0.22, 0.32),
-  P('knochen', 'Kauknochen', '🦴', 1.99, 'bone', ['#f4efe2'], ['Kau-Spaß', '#2a7de1', '#ffffff', '2 Stück']),
-  P('vogelfutter', 'Vogelfutter', '🐦', 2.49, 'box', [], ['Piep', '#7fd3ff', '#2e8b3a', 'Körnermix'], 0.14, 0.2, 0.07),
+  P('katzenfutter', 'Katzenfutter', '', 0.69, 'flatcan', [], ['Miau', '#e8322b', '#f2c200', 'Huhn']),
+  P('hundefutter', 'Hundefutter', '', 8.99, 'sack', [], ['Wuff!', '#c8261b', '#f2c200', 'Rind'], 0.22, 0.32),
+  P('knochen', 'Kauknochen', '', 1.99, 'bone', ['#f4efe2'], ['Kau-Spaß', '#2a7de1', '#ffffff', '2 Stück']),
+  P('vogelfutter', 'Vogelfutter', '', 2.49, 'box', [], ['Piep', '#7fd3ff', '#2e8b3a', 'Körnermix'], 0.14, 0.2, 0.07),
   // Kaffee & Tee
-  P('kaffee', 'Kaffee', '☕', 5.99, 'box', [], ['Bohne', '#3a2412', '#e0b04a', 'gemahlen'], 0.09, 0.17, 0.06),
-  P('tee', 'Tee', '🍵', 1.79, 'box', [], ['Teezeit', '#2e8b3a', '#ffffff', 'Kräuter'], 0.13, 0.07, 0.07),
-  P('kakao', 'Kakao', '🥛', 2.99, 'jar', ['#7a4a22', '#f2c200'], ['Kakao', '#f2c200', '#7a4a22', 'Trink-Schoko'], 1.3),
-  P('espresso', 'Espresso', '🫘', 4.49, 'can', [], ['ESPRESSO', '#222222', '#e0b04a', 'Bohnen'], 1.3),
+  P('kaffee', 'Kaffee', '', 5.99, 'box', [], ['Bohne', '#3a2412', '#e0b04a', 'gemahlen'], 0.09, 0.17, 0.06),
+  P('tee', 'Tee', '', 1.79, 'box', [], ['Teezeit', '#2e8b3a', '#ffffff', 'Kräuter'], 0.13, 0.07, 0.07),
+  P('kakao', 'Kakao', '', 2.99, 'jar', ['#7a4a22', '#f2c200'], ['Kakao', '#f2c200', '#7a4a22', 'Trink-Schoko'], 1.3),
+  P('espresso', 'Espresso', '', 4.49, 'can', [], ['ESPRESSO', '#222222', '#e0b04a', 'Bohnen'], 1.3),
   // Kühlregal
-  P('milch', 'Milch', '🥛', 1.09, 'carton', ['#ffffff', '#2a62c9'], ['Muh', '#ffffff', '#2a62c9', 'Frische Milch'], 1.3),
-  P('kaese', 'Käse', '🧀', 3.29, 'wheel', ['#ffd84a', '#e0a81a'], ['Gouda', '#ffd84a', '#d6262b', 'jung']),
-  P('joghurt', 'Joghurt', '🍓', 0.59, 'cups', [], ['Joghurt', '#ffffff', '#ff4f8a', 'Erdbeere']),
-  P('butter', 'Butter', '🧈', 1.99, 'butter', [], ['Butter', '#f2c200', '#2a62c9', 'mild gesäuert']),
-  P('eier', 'Eier', '🥚', 2.49, 'eggs', ['#bdb6a6', '#f3e3c3'], ['Hof-Eier', '#f3e3c3', '#6b4226', 'Freiland']),
-  P('salami', 'Salami', '🍖', 2.99, 'salami', ['#7a2a1b', '#c8504a'], ['Salami', '#f2c200', '#7a2a1b', '']),
-  P('wuerstchen', 'Würstchen', '🌭', 2.49, 'tray', ['#e8a07a'], ['Würstchen', '#d6262b', '#ffffff', ''], 'saus'),
-  P('haehnchen', 'Hähnchen', '🍗', 4.99, 'tray', ['#f0d2a8'], ['Hähnchen', '#f2c200', '#6b4226', ''], 'chick'),
-  P('schinken', 'Schinken', '🥓', 2.79, 'tray', ['#f28c8c'], ['Schinken', '#2e8b3a', '#ffffff', '']),
-  P('pizza', 'TK-Pizza', '🍕', 2.99, 'pizza', [], ['Pizzeria', '#2a62c9', '#ffffff', 'Salami']),
-  P('eis', 'Eiscreme', '🍦', 3.49, 'tub', [], ['Eiskalt', '#ffe6f0', '#ff4fa8', 'Erdbeer']),
-  P('pommes', 'Pommes', '🍟', 2.19, 'bag', [], ['Pommes', '#e8322b', '#ffd84a', 'extra knusprig'], 0.2, 0.26),
-  P('fischst', 'Fischstäbchen', '🐠', 2.69, 'box', [], ["Käpt'n", '#1d6fd8', '#ffffff', 'Fischstäbchen'], 0.22, 0.05, 0.14),
+  P('milch', 'Milch', '', 1.09, 'carton', ['#ffffff', '#2a62c9'], ['Muh', '#ffffff', '#2a62c9', 'Frische Milch'], 1.3),
+  P('kaese', 'Käse', '', 3.29, 'wheel', ['#ffd84a', '#e0a81a'], ['Gouda', '#ffd84a', '#d6262b', 'jung']),
+  P('joghurt', 'Joghurt', '', 0.59, 'cups', [], ['Joghurt', '#ffffff', '#ff4f8a', 'Erdbeere']),
+  P('butter', 'Butter', '', 1.99, 'butter', [], ['Butter', '#f2c200', '#2a62c9', 'mild gesäuert']),
+  P('eier', 'Eier', '', 2.49, 'eggs', ['#bdb6a6', '#f3e3c3'], ['Hof-Eier', '#f3e3c3', '#6b4226', 'Freiland']),
+  P('salami', 'Salami', '', 2.99, 'salami', ['#7a2a1b', '#c8504a'], ['Salami', '#f2c200', '#7a2a1b', '']),
+  P('wuerstchen', 'Würstchen', '', 2.49, 'tray', ['#e8a07a'], ['Würstchen', '#d6262b', '#ffffff', ''], 'saus'),
+  P('haehnchen', 'Hähnchen', '', 4.99, 'tray', ['#f0d2a8'], ['Hähnchen', '#f2c200', '#6b4226', ''], 'chick'),
+  P('schinken', 'Schinken', '', 2.79, 'tray', ['#f28c8c'], ['Schinken', '#2e8b3a', '#ffffff', '']),
+  P('pizza', 'TK-Pizza', '', 2.99, 'pizza', [], ['Pizzeria', '#2a62c9', '#ffffff', 'Salami']),
+  P('eis', 'Eiscreme', '', 3.49, 'tub', [], ['Eiskalt', '#ffe6f0', '#ff4fa8', 'Erdbeer']),
+  P('pommes', 'Pommes', '', 2.19, 'bag', [], ['Pommes', '#e8322b', '#ffd84a', 'extra knusprig'], 0.2, 0.26),
+  P('fischst', 'Fischstäbchen', '', 2.69, 'box', [], ["Käpt'n", '#1d6fd8', '#ffffff', 'Fischstäbchen'], 0.22, 0.05, 0.14),
   // Obst & Gemüse
-  P('aepfel', 'Äpfel', '🍎', 2.49, 'crateOf', ['#d6262b', '#7cc444'], ['Äpfel', '#2b2b2b', '#ffffff', ''], 'ball', 0.04),
-  P('bananen', 'Bananen', '🍌', 1.69, 'crateOf', ['#ffd21f', '#c9b51a'], ['Bananen', '#2b2b2b', '#ffffff', ''], 'banana'),
-  P('karotten', 'Karotten', '🥕', 0.99, 'crateOf', ['#ff8a1f', '#3f9b3a'], ['Karotten', '#2b2b2b', '#ffffff', ''], 'carrot'),
-  P('tomaten', 'Tomaten', '🍅', 1.99, 'crateOf', ['#e8261b', '#d01b10'], ['Tomaten', '#2b2b2b', '#ffffff', ''], 'ball', 0.035),
-  P('melone', 'Wassermelone', '🍉', 3.99, 'crateOf', ['#2f8a2f', '#1d5e1d'], ['Melone', '#2b2b2b', '#ffffff', ''], 'melon'),
-  P('brokkoli', 'Brokkoli', '🥦', 1.49, 'crateOf', ['#2f9a3a', '#7cc444'], ['Brokkoli', '#2b2b2b', '#ffffff', ''], 'broc'),
+  P('aepfel', 'Äpfel', '', 2.49, 'crateOf', ['#d6262b', '#7cc444'], ['Äpfel', '#2b2b2b', '#ffffff', ''], 'ball', 0.04),
+  P('bananen', 'Bananen', '', 1.69, 'crateOf', ['#ffd21f', '#c9b51a'], ['Bananen', '#2b2b2b', '#ffffff', ''], 'banana'),
+  P('karotten', 'Karotten', '', 0.99, 'crateOf', ['#ff8a1f', '#3f9b3a'], ['Karotten', '#2b2b2b', '#ffffff', ''], 'carrot'),
+  P('tomaten', 'Tomaten', '', 1.99, 'crateOf', ['#e8261b', '#d01b10'], ['Tomaten', '#2b2b2b', '#ffffff', ''], 'ball', 0.035),
+  P('melone', 'Wassermelone', '', 3.99, 'crateOf', ['#2f8a2f', '#1d5e1d'], ['Melone', '#2b2b2b', '#ffffff', ''], 'melon'),
+  P('brokkoli', 'Brokkoli', '', 1.49, 'crateOf', ['#2f9a3a', '#7cc444'], ['Brokkoli', '#2b2b2b', '#ffffff', ''], 'broc'),
 ];
 const PROD = {}; PRODUCTS.forEach((p, i) => { p.idx = i; PROD[p.id] = p; });
 
@@ -1310,119 +1311,119 @@ const VAR = (prefix, name, shape, base, lab0, variants, ...a) => variants.map(([
 
 PRODUCTS.push(
   // ======== BAUMARKT ========
-  ...VAR('farbe_', 'Farbe', 'bucket', ['#ffffff'], ['Wandfarbe'], [['w', 'Weiß', '🪣', '#f4f4f4', 19.99], ['r', 'Rot', '🟥', '#d6262b', 24.99], ['b', 'Blau', '🟦', '#2a62c9', 24.99], ['g', 'Gelb', '🟨', '#f2c200', 24.99]]),
-  P('pinsel', 'Pinsel', '🖌️', 3.99, 'toolcard', ['#c8914a', '#b07a45'], ['Malprofi', '#2e8b3a', '#ffffff', 'Pinsel-Set'], 'brush'),
-  P('roller', 'Farbroller', '🧻', 6.99, 'toolcard', ['#f4f4f4', '#e8322b'], ['Malprofi', '#2e8b3a', '#ffffff', 'Farbroller'], 'roller'),
-  P('lackspray', 'Sprühlack', '🎨', 7.49, 'spray', ['#111111', '#e8322b'], ['SPRAY', '#111111', '#ff4fa8', 'schwarz matt']),
-  P('klebeband', 'Klebeband', '🩹', 2.49, 'tape', ['#e8c48a'], ['Abdeckband', '#f2c200', '#1d2230', '50 m']),
-  P('schrauben', 'Schrauben', '🔩', 4.99, 'box', [], ['Fix-Fest', '#2a62c9', '#ffffff', '200 Stück'], 0.12, 0.1, 0.08),
-  P('duebel', 'Dübel', '🔘', 3.99, 'box', [], ['Fix-Fest', '#e8322b', '#ffffff', 'Dübel 6 mm'], 0.12, 0.1, 0.08),
-  P('naegel', 'Nägel', '📌', 2.99, 'box', [], ['Fix-Fest', '#555b66', '#ffd21f', 'Nägel 40 mm'], 0.12, 0.1, 0.08),
-  P('muttern', 'Muttern', '⚙️', 3.49, 'jar', ['#9aa0a6', '#e8322b'], ['Fix-Fest', '#ffffff', '#555b66', 'Muttern M8'], 1.1),
-  P('hammer', 'Hammer', '🔨', 12.99, 'toolcard', ['#555b66', '#c8914a'], ['Werkbank', '#ffd21f', '#1d2230', 'Hammer 500 g'], 'hammer'),
-  P('schraubendreher', 'Schraubenzieher', '🪛', 6.99, 'toolcard', ['#c8ccd0', '#e8322b'], ['Werkbank', '#ffd21f', '#1d2230', 'Schlitz'], 'driver'),
-  P('zange', 'Zange', '🔧', 9.99, 'toolcard', ['#555b66', '#e8322b'], ['Werkbank', '#ffd21f', '#1d2230', 'Kombizange'], 'pliers'),
-  P('saege', 'Säge', '🪚', 14.99, 'toolcard', ['#c8ccd0', '#2e8b3a'], ['Werkbank', '#ffd21f', '#1d2230', 'Fuchsschwanz'], 'saw'),
-  P('gluehbirne', 'Glühbirne', '💡', 3.99, 'box', [], ['Hell!', '#ffd21f', '#1d2230', 'LED 9 W'], 0.08, 0.13, 0.08),
-  P('kabeltrommel', 'Kabeltrommel', '🔌', 29.99, 'coil', ['#ff8a1f', '#1d2230'], ['Volt', '#1d2230', '#ff8a1f', '25 m']),
-  P('verlaengerung', 'Verlängerungskabel', '➰', 9.99, 'coil', ['#f4f4f4', '#555b66'], ['Volt', '#f4f4f4', '#1d2230', '5 m']),
-  P('batterien', 'Batterien', '🔋', 5.99, 'gadget', [], ['Power+', '#1d2230', '#ffd21f', 'AA x8'], 0.1, 0.14),
-  P('akkuschrauber', 'Akkuschrauber', '🪛', 79.99, 'box', [], ['BRUMM', '#2e8b3a', '#ffffff', 'Akkuschrauber'], 0.26, 0.2, 0.1),
-  P('bohrmaschine', 'Bohrmaschine', '🛠️', 89.99, 'box', [], ['BRUMM', '#1f4fb8', '#ffffff', 'Schlagbohrer'], 0.26, 0.2, 0.1),
-  P('schleifer', 'Schleifer', '🌀', 59.99, 'box', [], ['BRUMM', '#e8322b', '#ffffff', 'Schleifer'], 0.26, 0.2, 0.1),
-  P('stichsaege', 'Stichsäge', '⚡', 69.99, 'box', [], ['BRUMM', '#ff8a1f', '#1d2230', 'Stichsäge'], 0.26, 0.2, 0.1),
-  P('wasserhahn', 'Wasserhahn', '🚰', 39.99, 'box', [], ['Aqua', '#5aa9e6', '#ffffff', 'Armatur'], 0.18, 0.18, 0.1),
-  P('duschkopf', 'Duschkopf', '🚿', 19.99, 'box', [], ['Aqua', '#ffffff', '#2a62c9', 'Duschkopf'], 0.14, 0.24, 0.07),
-  P('silikon', 'Silikon', '🧪', 6.49, 'spray', ['#ffffff', '#2a62c9'], ['Dicht!', '#ffffff', '#2a62c9', 'Silikon']),
-  P('rohr', 'Rohre', '🧯', 4.99, 'pipes', ['#9aa0a6'], ['Aqua', '#5aa9e6', '#ffffff', 'Rohr 1 m']),
-  P('blumenerde', 'Blumenerde', '🪴', 4.99, 'sack', [], ['Grün', '#3a2412', '#4fb348', 'Blumenerde 20 L'], 0.22, 0.32),
-  P('rasensamen', 'Rasensamen', '🌱', 9.99, 'box', [], ['Grün', '#4fb348', '#ffffff', 'Rasensamen'], 0.15, 0.22, 0.08),
-  P('duenger', 'Dünger', '🧂', 7.99, 'sack', [], ['Grün', '#2e8b3a', '#ffd21f', 'Dünger'], 0.16, 0.24),
-  P('giesskanne', 'Gießkanne', '🚿', 8.99, 'wcan', ['#2e8b3a'], ['Grün', '#ffffff', '#2e8b3a', '10 L']),
-  P('bretter', 'Bretter', '🪵', 12.99, 'planks', ['#d9a253'], ['Holz', '#e8322b', '#ffffff', 'Fichte']),
-  P('leisten', 'Leisten', '📏', 5.99, 'planks', ['#e8c48a'], ['Holz', '#2a62c9', '#ffffff', 'Leisten']),
-  P('holzleim', 'Holzleim', '🧴', 4.99, 'flask', ['#ffffff', '#ff8a1f'], ['Leim', '#ff8a1f', '#ffffff', 'Holzleim']),
-  P('spanplatte', 'Spanplatte', '🟫', 14.99, 'planks', ['#c8a070'], ['Holz', '#555b66', '#ffffff', 'Spanplatte']),
-  ...VAR('fliese_', 'Fliesen', 'tiles', ['#ffffff'], ['Fliesen'], [['w', 'Weiß', '⬜', '#f4f4f4', 19.99], ['b', 'Blau', '🟦', '#5aa9e6', 22.99], ['t', 'Terracotta', '🟫', '#c8693a', 24.99]]),
-  P('fliesenkleber', 'Fliesenkleber', '🧱', 12.99, 'sack', [], ['Fix-Fest', '#9aa0a6', '#1d2230', 'Kleber 25 kg'], 0.22, 0.32),
-  P('helm', 'Schutzhelm', '⛑️', 14.99, 'helmet', ['#ffd21f'], ['Safe', '#1d2230', '#ffd21f', '']),
-  P('handschuhe', 'Arbeitshandschuhe', '🧤', 4.99, 'bag', [], ['Safe', '#ff8a1f', '#1d2230', 'Größe 10'], 0.13, 0.2),
-  P('schutzbrille', 'Schutzbrille', '🥽', 6.99, 'gadget', [], ['Safe', '#1d2230', '#4ff2ff', 'Schutzbrille'], 0.14, 0.12),
-  P('warnweste', 'Warnweste', '🦺', 3.99, 'bag', [], ['Safe', '#f2ff3a', '#ff8a1f', 'Warnweste'], 0.16, 0.22),
-  P('tischlampe', 'Tischlampe', '🛋️', 24.99, 'lamp', ['#ffd21f'], ['Lumen', '#1d2230', '#ffd21f', 'Tischlampe']),
-  P('lichterkette', 'Lichterkette', '✨', 9.99, 'box', [], ['Lumen', '#1d2230', '#ffd21f', 'Lichterkette'], 0.16, 0.12, 0.08),
-  P('taschenlampe', 'Taschenlampe', '🔦', 12.99, 'gadget', [], ['Lumen', '#ffd21f', '#1d2230', 'Taschenlampe'], 0.09, 0.18),
-  P('solarlampe', 'Solarleuchte', '☀️', 7.99, 'gadget', [], ['Lumen', '#2a62c9', '#ffd21f', 'Solar'], 0.09, 0.2),
-  P('eimer', 'Eimer', '🪣', 3.49, 'bin', ['#2a62c9'], ['Eimer', '#ffffff', '#2a62c9', '10 L']),
-  P('muelleimer', 'Mülleimer', '🗑️', 14.99, 'bin', ['#555b66'], ['Clean', '#ffffff', '#555b66', '30 L']),
-  P('kleister', 'Tapetenkleister', '📜', 5.99, 'box', [], ['Fix-Fest', '#ffffff', '#2a62c9', 'Kleister'], 0.12, 0.18, 0.06),
-  P('tapete', 'Tapete', '🎞️', 11.99, 'matroll', ['#f4efe2'], ['Deko', '#b34fe0', '#ffffff', 'Tapete']),
-  P('kaktus', 'Kaktus', '🌵', 4.99, 'pot', ['#3f9b3a', '#c8693a'], ['Grün', '#ffffff', '#3f9b3a', ''], 'cactus'),
-  P('blume', 'Blumentopf', '🌷', 3.99, 'pot', ['#ff4fa8', '#c8693a'], ['Grün', '#ffffff', '#ff4fa8', ''], 'flower'),
-  P('tomatenpflanze', 'Tomatenpflanze', '🍅', 2.99, 'pot', ['#3f9b3a', '#2e2e2e', '#e8322b'], ['Grün', '#ffffff', '#e8322b', ''], 'bush'),
-  P('bonsai', 'Bonsai', '🌳', 19.99, 'pot', ['#2f8a2f', '#3a6a8a'], ['Grün', '#ffffff', '#2f8a2f', ''], 'tree'),
-  P('kraeuter', 'Kräuter', '🌿', 1.99, 'pot', ['#4fb348', '#c8693a'], ['Grün', '#ffffff', '#4fb348', ''], 'bush'),
-  P('lavendel', 'Lavendel', '💜', 3.49, 'pot', ['#4fb348', '#f4efe2', '#8a6bd6'], ['Grün', '#ffffff', '#8a6bd6', ''], 'bush'),
-  P('zement', 'Zement', '🏗️', 6.99, 'sack', [], ['BAU', '#9aa0a6', '#e8322b', 'Zement 25 kg'], 0.26, 0.34),
-  P('kies', 'Kies', '🪨', 4.99, 'sack', [], ['BAU', '#c8b89a', '#1d2230', 'Kies 25 kg'], 0.26, 0.34),
-  P('rigips', 'Gipsplatte', '⬜', 9.99, 'planks', ['#f4f4f4'], ['BAU', '#2a62c9', '#ffffff', 'Gips']),
-  P('kantholz', 'Kantholz', '🪵', 8.99, 'planks', ['#b97b3a'], ['Holz', '#2e8b3a', '#ffffff', 'Kantholz']),
+  ...VAR('farbe_', 'Farbe', 'bucket', ['#ffffff'], ['Wandfarbe'], [['w', 'Weiß', '', '#f4f4f4', 19.99], ['r', 'Rot', '', '#d6262b', 24.99], ['b', 'Blau', '', '#2a62c9', 24.99], ['g', 'Gelb', '', '#f2c200', 24.99]]),
+  P('pinsel', 'Pinsel', '', 3.99, 'toolcard', ['#c8914a', '#b07a45'], ['Malprofi', '#2e8b3a', '#ffffff', 'Pinsel-Set'], 'brush'),
+  P('roller', 'Farbroller', '', 6.99, 'toolcard', ['#f4f4f4', '#e8322b'], ['Malprofi', '#2e8b3a', '#ffffff', 'Farbroller'], 'roller'),
+  P('lackspray', 'Sprühlack', '', 7.49, 'spray', ['#111111', '#e8322b'], ['SPRAY', '#111111', '#ff4fa8', 'schwarz matt']),
+  P('klebeband', 'Klebeband', '', 2.49, 'tape', ['#e8c48a'], ['Abdeckband', '#f2c200', '#1d2230', '50 m']),
+  P('schrauben', 'Schrauben', '', 4.99, 'box', [], ['Fix-Fest', '#2a62c9', '#ffffff', '200 Stück'], 0.12, 0.1, 0.08),
+  P('duebel', 'Dübel', '', 3.99, 'box', [], ['Fix-Fest', '#e8322b', '#ffffff', 'Dübel 6 mm'], 0.12, 0.1, 0.08),
+  P('naegel', 'Nägel', '', 2.99, 'box', [], ['Fix-Fest', '#555b66', '#ffd21f', 'Nägel 40 mm'], 0.12, 0.1, 0.08),
+  P('muttern', 'Muttern', '', 3.49, 'jar', ['#9aa0a6', '#e8322b'], ['Fix-Fest', '#ffffff', '#555b66', 'Muttern M8'], 1.1),
+  P('hammer', 'Hammer', '', 12.99, 'toolcard', ['#555b66', '#c8914a'], ['Werkbank', '#ffd21f', '#1d2230', 'Hammer 500 g'], 'hammer'),
+  P('schraubendreher', 'Schraubenzieher', '', 6.99, 'toolcard', ['#c8ccd0', '#e8322b'], ['Werkbank', '#ffd21f', '#1d2230', 'Schlitz'], 'driver'),
+  P('zange', 'Zange', '', 9.99, 'toolcard', ['#555b66', '#e8322b'], ['Werkbank', '#ffd21f', '#1d2230', 'Kombizange'], 'pliers'),
+  P('saege', 'Säge', '', 14.99, 'toolcard', ['#c8ccd0', '#2e8b3a'], ['Werkbank', '#ffd21f', '#1d2230', 'Fuchsschwanz'], 'saw'),
+  P('gluehbirne', 'Glühbirne', '', 3.99, 'box', [], ['Hell!', '#ffd21f', '#1d2230', 'LED 9 W'], 0.08, 0.13, 0.08),
+  P('kabeltrommel', 'Kabeltrommel', '', 29.99, 'coil', ['#ff8a1f', '#1d2230'], ['Volt', '#1d2230', '#ff8a1f', '25 m']),
+  P('verlaengerung', 'Verlängerungskabel', '', 9.99, 'coil', ['#f4f4f4', '#555b66'], ['Volt', '#f4f4f4', '#1d2230', '5 m']),
+  P('batterien', 'Batterien', '', 5.99, 'gadget', [], ['Power+', '#1d2230', '#ffd21f', 'AA x8'], 0.1, 0.14),
+  P('akkuschrauber', 'Akkuschrauber', '', 79.99, 'box', [], ['BRUMM', '#2e8b3a', '#ffffff', 'Akkuschrauber'], 0.26, 0.2, 0.1),
+  P('bohrmaschine', 'Bohrmaschine', '', 89.99, 'box', [], ['BRUMM', '#1f4fb8', '#ffffff', 'Schlagbohrer'], 0.26, 0.2, 0.1),
+  P('schleifer', 'Schleifer', '', 59.99, 'box', [], ['BRUMM', '#e8322b', '#ffffff', 'Schleifer'], 0.26, 0.2, 0.1),
+  P('stichsaege', 'Stichsäge', '', 69.99, 'box', [], ['BRUMM', '#ff8a1f', '#1d2230', 'Stichsäge'], 0.26, 0.2, 0.1),
+  P('wasserhahn', 'Wasserhahn', '', 39.99, 'box', [], ['Aqua', '#5aa9e6', '#ffffff', 'Armatur'], 0.18, 0.18, 0.1),
+  P('duschkopf', 'Duschkopf', '', 19.99, 'box', [], ['Aqua', '#ffffff', '#2a62c9', 'Duschkopf'], 0.14, 0.24, 0.07),
+  P('silikon', 'Silikon', '', 6.49, 'spray', ['#ffffff', '#2a62c9'], ['Dicht!', '#ffffff', '#2a62c9', 'Silikon']),
+  P('rohr', 'Rohre', '', 4.99, 'pipes', ['#9aa0a6'], ['Aqua', '#5aa9e6', '#ffffff', 'Rohr 1 m']),
+  P('blumenerde', 'Blumenerde', '', 4.99, 'sack', [], ['Grün', '#3a2412', '#4fb348', 'Blumenerde 20 L'], 0.22, 0.32),
+  P('rasensamen', 'Rasensamen', '', 9.99, 'box', [], ['Grün', '#4fb348', '#ffffff', 'Rasensamen'], 0.15, 0.22, 0.08),
+  P('duenger', 'Dünger', '', 7.99, 'sack', [], ['Grün', '#2e8b3a', '#ffd21f', 'Dünger'], 0.16, 0.24),
+  P('giesskanne', 'Gießkanne', '', 8.99, 'wcan', ['#2e8b3a'], ['Grün', '#ffffff', '#2e8b3a', '10 L']),
+  P('bretter', 'Bretter', '', 12.99, 'planks', ['#d9a253'], ['Holz', '#e8322b', '#ffffff', 'Fichte']),
+  P('leisten', 'Leisten', '', 5.99, 'planks', ['#e8c48a'], ['Holz', '#2a62c9', '#ffffff', 'Leisten']),
+  P('holzleim', 'Holzleim', '', 4.99, 'flask', ['#ffffff', '#ff8a1f'], ['Leim', '#ff8a1f', '#ffffff', 'Holzleim']),
+  P('spanplatte', 'Spanplatte', '', 14.99, 'planks', ['#c8a070'], ['Holz', '#555b66', '#ffffff', 'Spanplatte']),
+  ...VAR('fliese_', 'Fliesen', 'tiles', ['#ffffff'], ['Fliesen'], [['w', 'Weiß', '', '#f4f4f4', 19.99], ['b', 'Blau', '', '#5aa9e6', 22.99], ['t', 'Terracotta', '', '#c8693a', 24.99]]),
+  P('fliesenkleber', 'Fliesenkleber', '', 12.99, 'sack', [], ['Fix-Fest', '#9aa0a6', '#1d2230', 'Kleber 25 kg'], 0.22, 0.32),
+  P('helm', 'Schutzhelm', '', 14.99, 'helmet', ['#ffd21f'], ['Safe', '#1d2230', '#ffd21f', '']),
+  P('handschuhe', 'Arbeitshandschuhe', '', 4.99, 'bag', [], ['Safe', '#ff8a1f', '#1d2230', 'Größe 10'], 0.13, 0.2),
+  P('schutzbrille', 'Schutzbrille', '', 6.99, 'gadget', [], ['Safe', '#1d2230', '#4ff2ff', 'Schutzbrille'], 0.14, 0.12),
+  P('warnweste', 'Warnweste', '', 3.99, 'bag', [], ['Safe', '#f2ff3a', '#ff8a1f', 'Warnweste'], 0.16, 0.22),
+  P('tischlampe', 'Tischlampe', '', 24.99, 'lamp', ['#ffd21f'], ['Lumen', '#1d2230', '#ffd21f', 'Tischlampe']),
+  P('lichterkette', 'Lichterkette', '', 9.99, 'box', [], ['Lumen', '#1d2230', '#ffd21f', 'Lichterkette'], 0.16, 0.12, 0.08),
+  P('taschenlampe', 'Taschenlampe', '', 12.99, 'gadget', [], ['Lumen', '#ffd21f', '#1d2230', 'Taschenlampe'], 0.09, 0.18),
+  P('solarlampe', 'Solarleuchte', '', 7.99, 'gadget', [], ['Lumen', '#2a62c9', '#ffd21f', 'Solar'], 0.09, 0.2),
+  P('eimer', 'Eimer', '', 3.49, 'bin', ['#2a62c9'], ['Eimer', '#ffffff', '#2a62c9', '10 L']),
+  P('muelleimer', 'Mülleimer', '', 14.99, 'bin', ['#555b66'], ['Clean', '#ffffff', '#555b66', '30 L']),
+  P('kleister', 'Tapetenkleister', '', 5.99, 'box', [], ['Fix-Fest', '#ffffff', '#2a62c9', 'Kleister'], 0.12, 0.18, 0.06),
+  P('tapete', 'Tapete', '', 11.99, 'matroll', ['#f4efe2'], ['Deko', '#b34fe0', '#ffffff', 'Tapete']),
+  P('kaktus', 'Kaktus', '', 4.99, 'pot', ['#3f9b3a', '#c8693a'], ['Grün', '#ffffff', '#3f9b3a', ''], 'cactus'),
+  P('blume', 'Blumentopf', '', 3.99, 'pot', ['#ff4fa8', '#c8693a'], ['Grün', '#ffffff', '#ff4fa8', ''], 'flower'),
+  P('tomatenpflanze', 'Tomatenpflanze', '', 2.99, 'pot', ['#3f9b3a', '#2e2e2e', '#e8322b'], ['Grün', '#ffffff', '#e8322b', ''], 'bush'),
+  P('bonsai', 'Bonsai', '', 19.99, 'pot', ['#2f8a2f', '#3a6a8a'], ['Grün', '#ffffff', '#2f8a2f', ''], 'tree'),
+  P('kraeuter', 'Kräuter', '', 1.99, 'pot', ['#4fb348', '#c8693a'], ['Grün', '#ffffff', '#4fb348', ''], 'bush'),
+  P('lavendel', 'Lavendel', '', 3.49, 'pot', ['#4fb348', '#f4efe2', '#8a6bd6'], ['Grün', '#ffffff', '#8a6bd6', ''], 'bush'),
+  P('zement', 'Zement', '', 6.99, 'sack', [], ['BAU', '#9aa0a6', '#e8322b', 'Zement 25 kg'], 0.26, 0.34),
+  P('kies', 'Kies', '', 4.99, 'sack', [], ['BAU', '#c8b89a', '#1d2230', 'Kies 25 kg'], 0.26, 0.34),
+  P('rigips', 'Gipsplatte', '', 9.99, 'planks', ['#f4f4f4'], ['BAU', '#2a62c9', '#ffffff', 'Gips']),
+  P('kantholz', 'Kantholz', '', 8.99, 'planks', ['#b97b3a'], ['Holz', '#2e8b3a', '#ffffff', 'Kantholz']),
   // ======== MEGA-MALL ========
-  P('kopfhoerer', 'Kopfhörer', '🎧', 49.99, 'headphones', ['#1d2230', '#e8322b'], ['BASS', '#1d2230', '#e8322b', 'Wireless']),
-  P('handy', 'Handy', '📱', 299, 'gadget', [], ['Pling', '#1d2230', '#4ff2ff', 'Phone 9'], 0.09, 0.16),
-  P('konsole', 'Spielkonsole', '🎮', 399, 'gadget', [], ['ZOCK', '#ffffff', '#e8322b', 'Konsole'], 0.24, 0.18),
-  P('ladekabel', 'Ladekabel', '🔌', 9.99, 'gadget', [], ['Pling', '#ffffff', '#1d2230', 'USB-C'], 0.09, 0.16),
-  ...VAR('tshirt_', 'T-Shirt', 'shirt', ['#ffffff'], ['FASHION'], [['r', 'Rot', '👕', '#d6262b', 14.99], ['b', 'Blau', '👕', '#2a62c9', 14.99], ['s', 'Schwarz', '👕', '#1d2230', 14.99]]),
-  P('jeans', 'Jeans', '👖', 39.99, 'shirt', ['#3a5a9a'], ['DENIM', '#3a5a9a', '#ffffff', 'Slim Fit']),
-  P('sneaker_w', 'Sneaker Weiß', '👟', 79.99, 'shoe', ['#f4f4f4', '#e8322b'], ['ZOOM', '#1d2230', '#ffffff', 'Weiß']),
-  P('sneaker_r', 'Sneaker Rot', '👟', 79.99, 'shoe', ['#d6262b', '#ffffff'], ['ZOOM', '#1d2230', '#ff6a6a', 'Rot']),
-  P('stiefel', 'Stiefel', '🥾', 99.99, 'shoe', ['#6b4226', '#2a2a2a'], ['Trail', '#c8914a', '#1d2230', 'Stiefel']),
-  P('flipflops', 'Flip-Flops', '🩴', 9.99, 'shoe', ['#4ff2ff', '#ff8a1f'], ['Beach', '#ffd21f', '#2a62c9', 'Flip-Flops']),
-  P('basketball', 'Basketball', '🏀', 24.99, 'ball', ['#e87a1f', '#2a2a2a'], ['Ball', '#e87a1f', '#2a2a2a', '']),
-  P('hanteln', 'Hanteln', '🏋️', 29.99, 'dumbbell', ['#e8322b'], ['FIT', '#1d2230', '#e8322b', '2 x 2 kg']),
-  P('yogamatte', 'Yogamatte', '🧘', 19.99, 'matroll', ['#8a6bd6'], ['FIT', '#1d2230', '#8a6bd6', 'Yogamatte']),
-  P('trinkflasche', 'Trinkflasche', '🍶', 12.99, 'bottle', ['#4ff2ff', '#1d2230'], ['FIT', '#1d2230', '#4ff2ff', '1 L'], 1.2),
-  ...VAR('buch_', 'Buch', 'book', ['#ffffff'], ['Verlag'], [['k', '„Kochen“', '📕', '#d6262b', 19.99], ['c', '„Comic“', '📗', '#2bd45a', 9.99], ['r', '„Krimi“', '📘', '#1d2230', 12.99], ['a', '„Atlas“', '📙', '#ff8a1f', 24.99]]),
-  P('parfuem', 'Parfüm', '🌸', 59.99, 'flask', ['#ffb3d9', '#c8a050'], ['Rosé', '#ffb3d9', '#8a3a5a', 'Eau de Parfum'], 0.9),
-  P('lippenstift', 'Lippenstift', '💄', 14.99, 'gadget', [], ['Glam', '#1d2230', '#ff4f8a', 'Rouge'], 0.07, 0.12),
-  P('nagellack', 'Nagellack', '💅', 7.99, 'jar', ['#ff4f8a', '#1d2230'], ['Glam', '#ffffff', '#ff4f8a', 'Pink'], 0.7),
-  P('creme_m', 'Gesichtscreme', '🧴', 19.99, 'jar', ['#f4f4f4', '#c8a050'], ['Glow', '#f4f4f4', '#c8a050', 'Tagescreme'], 1.0),
-  P('tasse', 'Tassen', '☕', 9.99, 'mug', ['#ffffff'], ['Home', '#ffffff', '#e8322b', 'I ♥ Drift']),
-  P('pfanne', 'Pfanne', '🍳', 29.99, 'pan', ['#1d2230'], ['Koch', '#e8322b', '#ffffff', '28 cm']),
-  P('kerzen', 'Kerzen', '🕯️', 6.99, 'candle', ['#f4efe2'], ['Home', '#f4efe2', '#b07a45', 'Vanille']),
-  P('bilderrahmen', 'Bilderrahmen', '🖼️', 12.99, 'gadget', [], ['Home', '#c8a070', '#1d2230', '13 x 18'], 0.16, 0.2),
-  P('vinyl', 'Schallplatte', '💿', 24.99, 'book', ['#ffffff'], ['Beats', '#1d2230', '#ff4fa8', 'Drift Hits'], 0.008),
-  P('gitarre', 'Ukulele', '🎸', 39.99, 'gadget', [], ['Musik', '#c8914a', '#1d2230', 'Ukulele'], 0.14, 0.3),
-  P('sonnenbrille', 'Sonnenbrille', '🕶️', 29.99, 'gadget', [], ['Cool', '#1d2230', '#ffd21f', 'UV 400'], 0.14, 0.1),
-  P('uhr', 'Armbanduhr', '⌚', 89.99, 'gadget', [], ['Tick', '#1d2230', '#c8ccd0', 'Sport'], 0.1, 0.1),
-  P('rucksack', 'Rucksack', '🎒', 34.99, 'bag', [], ['Trail', '#e8322b', '#1d2230', 'Rucksack'], 0.2, 0.28),
-  P('muetze', 'Mütze', '🧢', 14.99, 'helmet', ['#2a62c9'], ['FASHION', '#ffffff', '#2a62c9', '']),
-  P('burger', 'Burger', '🍔', 6.99, 'burger', [], ['Burger', '#e8322b', '#ffd21f', '']),
-  P('pizzastueck', 'Pizzastück', '🍕', 3.49, 'slice', [], ['Pizza', '#2e8b3a', '#ffffff', '']),
-  P('donut', 'Donuts', '🍩', 2.49, 'donut', ['#ff7eb6'], ['Donut', '#ff7eb6', '#ffffff', '']),
-  P('smoothie', 'Smoothie', '🥤', 4.99, 'cup', ['#ff6a8a', '#4fb348'], ['Fresh', '#ffffff', '#ff6a8a', 'Beere']),
-  P('slush', 'Slush-Eis', '🧊', 2.99, 'cup', ['#4fb0ff', '#ff4fa8'], ['BRRR', '#ffffff', '#2a62c9', 'Blau']),
-  P('popcorn_m', 'Kino-Popcorn', '🍿', 4.99, 'cup', ['#ffd21f', '#e8322b'], ['KINO', '#e8322b', '#ffffff', 'XXL'], 1),
+  P('kopfhoerer', 'Kopfhörer', '', 49.99, 'headphones', ['#1d2230', '#e8322b'], ['BASS', '#1d2230', '#e8322b', 'Wireless']),
+  P('handy', 'Handy', '', 299, 'gadget', [], ['Pling', '#1d2230', '#4ff2ff', 'Phone 9'], 0.09, 0.16),
+  P('konsole', 'Spielkonsole', '', 399, 'gadget', [], ['ZOCK', '#ffffff', '#e8322b', 'Konsole'], 0.24, 0.18),
+  P('ladekabel', 'Ladekabel', '', 9.99, 'gadget', [], ['Pling', '#ffffff', '#1d2230', 'USB-C'], 0.09, 0.16),
+  ...VAR('tshirt_', 'T-Shirt', 'shirt', ['#ffffff'], ['FASHION'], [['r', 'Rot', '', '#d6262b', 14.99], ['b', 'Blau', '', '#2a62c9', 14.99], ['s', 'Schwarz', '', '#1d2230', 14.99]]),
+  P('jeans', 'Jeans', '', 39.99, 'shirt', ['#3a5a9a'], ['DENIM', '#3a5a9a', '#ffffff', 'Slim Fit']),
+  P('sneaker_w', 'Sneaker Weiß', '', 79.99, 'shoe', ['#f4f4f4', '#e8322b'], ['ZOOM', '#1d2230', '#ffffff', 'Weiß']),
+  P('sneaker_r', 'Sneaker Rot', '', 79.99, 'shoe', ['#d6262b', '#ffffff'], ['ZOOM', '#1d2230', '#ff6a6a', 'Rot']),
+  P('stiefel', 'Stiefel', '', 99.99, 'shoe', ['#6b4226', '#2a2a2a'], ['Trail', '#c8914a', '#1d2230', 'Stiefel']),
+  P('flipflops', 'Flip-Flops', '', 9.99, 'shoe', ['#4ff2ff', '#ff8a1f'], ['Beach', '#ffd21f', '#2a62c9', 'Flip-Flops']),
+  P('basketball', 'Basketball', '', 24.99, 'ball', ['#e87a1f', '#2a2a2a'], ['Ball', '#e87a1f', '#2a2a2a', '']),
+  P('hanteln', 'Hanteln', '', 29.99, 'dumbbell', ['#e8322b'], ['FIT', '#1d2230', '#e8322b', '2 x 2 kg']),
+  P('yogamatte', 'Yogamatte', '', 19.99, 'matroll', ['#8a6bd6'], ['FIT', '#1d2230', '#8a6bd6', 'Yogamatte']),
+  P('trinkflasche', 'Trinkflasche', '', 12.99, 'bottle', ['#4ff2ff', '#1d2230'], ['FIT', '#1d2230', '#4ff2ff', '1 L'], 1.2),
+  ...VAR('buch_', 'Buch', 'book', ['#ffffff'], ['Verlag'], [['k', '„Kochen“', '', '#d6262b', 19.99], ['c', '„Comic“', '', '#2bd45a', 9.99], ['r', '„Krimi“', '', '#1d2230', 12.99], ['a', '„Atlas“', '', '#ff8a1f', 24.99]]),
+  P('parfuem', 'Parfüm', '', 59.99, 'flask', ['#ffb3d9', '#c8a050'], ['Rosé', '#ffb3d9', '#8a3a5a', 'Eau de Parfum'], 0.9),
+  P('lippenstift', 'Lippenstift', '', 14.99, 'gadget', [], ['Glam', '#1d2230', '#ff4f8a', 'Rouge'], 0.07, 0.12),
+  P('nagellack', 'Nagellack', '', 7.99, 'jar', ['#ff4f8a', '#1d2230'], ['Glam', '#ffffff', '#ff4f8a', 'Pink'], 0.7),
+  P('creme_m', 'Gesichtscreme', '', 19.99, 'jar', ['#f4f4f4', '#c8a050'], ['Glow', '#f4f4f4', '#c8a050', 'Tagescreme'], 1.0),
+  P('tasse', 'Tassen', '', 9.99, 'mug', ['#ffffff'], ['Home', '#ffffff', '#e8322b', 'I  Drift']),
+  P('pfanne', 'Pfanne', '', 29.99, 'pan', ['#1d2230'], ['Koch', '#e8322b', '#ffffff', '28 cm']),
+  P('kerzen', 'Kerzen', '', 6.99, 'candle', ['#f4efe2'], ['Home', '#f4efe2', '#b07a45', 'Vanille']),
+  P('bilderrahmen', 'Bilderrahmen', '', 12.99, 'gadget', [], ['Home', '#c8a070', '#1d2230', '13 x 18'], 0.16, 0.2),
+  P('vinyl', 'Schallplatte', '', 24.99, 'book', ['#ffffff'], ['Beats', '#1d2230', '#ff4fa8', 'Drift Hits'], 0.008),
+  P('gitarre', 'Ukulele', '', 39.99, 'gadget', [], ['Musik', '#c8914a', '#1d2230', 'Ukulele'], 0.14, 0.3),
+  P('sonnenbrille', 'Sonnenbrille', '', 29.99, 'gadget', [], ['Cool', '#1d2230', '#ffd21f', 'UV 400'], 0.14, 0.1),
+  P('uhr', 'Armbanduhr', '', 89.99, 'gadget', [], ['Tick', '#1d2230', '#c8ccd0', 'Sport'], 0.1, 0.1),
+  P('rucksack', 'Rucksack', '', 34.99, 'bag', [], ['Trail', '#e8322b', '#1d2230', 'Rucksack'], 0.2, 0.28),
+  P('muetze', 'Mütze', '', 14.99, 'helmet', ['#2a62c9'], ['FASHION', '#ffffff', '#2a62c9', '']),
+  P('burger', 'Burger', '', 6.99, 'burger', [], ['Burger', '#e8322b', '#ffd21f', '']),
+  P('pizzastueck', 'Pizzastück', '', 3.49, 'slice', [], ['Pizza', '#2e8b3a', '#ffffff', '']),
+  P('donut', 'Donuts', '', 2.49, 'donut', ['#ff7eb6'], ['Donut', '#ff7eb6', '#ffffff', '']),
+  P('smoothie', 'Smoothie', '', 4.99, 'cup', ['#ff6a8a', '#4fb348'], ['Fresh', '#ffffff', '#ff6a8a', 'Beere']),
+  P('slush', 'Slush-Eis', '', 2.99, 'cup', ['#4fb0ff', '#ff4fa8'], ['BRRR', '#ffffff', '#2a62c9', 'Blau']),
+  P('popcorn_m', 'Kino-Popcorn', '', 4.99, 'cup', ['#ffd21f', '#e8322b'], ['KINO', '#e8322b', '#ffffff', 'XXL'], 1),
   // ======== TIEFKÜHL-LAGER ========
-  ...VAR('eis_', 'Eis', 'tub', [], ['Eiskalt'], [['v', 'Vanille', '🍨', '#fff3c4', 3.49], ['s', 'Schoko', '🍫', '#7a4a22', 3.49], ['m', 'Minze', '🌿', '#9ff2c8', 3.49]]),
-  P('eisstiel', 'Eis am Stiel', '🍡', 2.99, 'popsicle', ['#ff4f8a'], ['Frosty', '#4fb0ff', '#ffffff', '6 Stück']),
-  ...VAR('tkpizza_', 'TK-Pizza', 'pizza', [], ['Pizzeria'], [['m', 'Margherita', '🍕', '#e8322b', 2.49], ['t', 'Thunfisch', '🐟', '#2a62c9', 2.99], ['s', 'Spinat', '🥬', '#2e8b3a', 2.99]]),
-  ...VAR('tkgemuese_', 'TK-', 'bag', [], ['Frost'], [['e', 'Erbsen', '🫛', '#4fb348', 1.49], ['s', 'Spinat', '🥬', '#1d6f3a', 1.69], ['m', 'Mischgemüse', '🥕', '#ff8a1f', 1.99]], 0.16, 0.22),
-  P('lachs', 'Lachsfilet', '🍣', 6.99, 'box', [], ["Käpt'n", '#ff8a6a', '#ffffff', 'Lachs'], 0.2, 0.05, 0.14),
-  P('garnelen', 'Garnelen', '🦐', 7.99, 'bag', [], ["Käpt'n", '#2a62c9', '#ff8a6a', 'Garnelen'], 0.16, 0.2),
-  P('hack', 'Hackfleisch', '🥩', 4.49, 'tray', ['#c8504a'], ['Metzger', '#c8261b', '#ffffff', '']),
-  P('patties', 'Burger-Patties', '🍔', 5.49, 'box', [], ['Grill', '#3a2412', '#ffd21f', '4 Patties'], 0.2, 0.06, 0.14),
-  P('nuggets', 'Chicken Nuggets', '🍗', 3.99, 'box', [], ['Crispy', '#ffd21f', '#e8322b', 'Nuggets'], 0.2, 0.06, 0.14),
-  P('fruehlingsrollen', 'Frühlingsrollen', '🥟', 3.49, 'box', [], ['Asia', '#e8322b', '#ffd21f', '8 Stück'], 0.2, 0.06, 0.14),
-  P('tkbroetchen', 'TK-Brötchen', '🥯', 2.29, 'bag', [], ['Back', '#c8914a', '#ffffff', '10 Stück'], 0.18, 0.22),
-  P('kroketten', 'Kroketten', '🥔', 2.49, 'bag', [], ['Frost', '#ffd21f', '#6b4226', 'Kroketten'], 0.18, 0.24),
-  P('roesti', 'Rösti', '🥔', 2.29, 'box', [], ['Frost', '#e8c48a', '#6b4226', 'Rösti'], 0.2, 0.06, 0.14),
-  P('lasagne', 'Lasagne', '🍝', 3.99, 'box', [], ['Nonna', '#c8261b', '#ffffff', 'Lasagne'], 0.2, 0.07, 0.14),
-  P('asiapfanne', 'Asia-Pfanne', '🍜', 3.49, 'bag', [], ['Asia', '#1d2230', '#ff8a1f', 'Wok'], 0.18, 0.24),
-  P('eiswuerfel', 'Eiswürfel', '🧊', 1.29, 'icebag', [], ['BRRR', '#2a62c9', '#ffffff', '2 kg']),
-  P('torte', 'Torte', '🎂', 8.99, 'cake', ['#fff3c4', '#ff7eb6'], ['Konditor', '#ff7eb6', '#ffffff', 'Erdbeer']),
-  P('tiramisu', 'Tiramisu', '🍰', 4.49, 'cake', ['#7a4a22', '#e8c48a'], ['Dolce', '#7a4a22', '#ffffff', 'Tiramisu']),
-  ...VAR('beeren_', 'TK-', 'bag', [], ['Frost'], [['b', 'Beeren', '🫐', '#3a3aa0', 2.99], ['e', 'Erdbeeren', '🍓', '#e8322b', 2.79], ['m', 'Mango', '🥭', '#ffb400', 3.29]], 0.16, 0.22),
+  ...VAR('eis_', 'Eis', 'tub', [], ['Eiskalt'], [['v', 'Vanille', '', '#fff3c4', 3.49], ['s', 'Schoko', '', '#7a4a22', 3.49], ['m', 'Minze', '', '#9ff2c8', 3.49]]),
+  P('eisstiel', 'Eis am Stiel', '', 2.99, 'popsicle', ['#ff4f8a'], ['Frosty', '#4fb0ff', '#ffffff', '6 Stück']),
+  ...VAR('tkpizza_', 'TK-Pizza', 'pizza', [], ['Pizzeria'], [['m', 'Margherita', '', '#e8322b', 2.49], ['t', 'Thunfisch', '', '#2a62c9', 2.99], ['s', 'Spinat', '', '#2e8b3a', 2.99]]),
+  ...VAR('tkgemuese_', 'TK-', 'bag', [], ['Frost'], [['e', 'Erbsen', '', '#4fb348', 1.49], ['s', 'Spinat', '', '#1d6f3a', 1.69], ['m', 'Mischgemüse', '', '#ff8a1f', 1.99]], 0.16, 0.22),
+  P('lachs', 'Lachsfilet', '', 6.99, 'box', [], ["Käpt'n", '#ff8a6a', '#ffffff', 'Lachs'], 0.2, 0.05, 0.14),
+  P('garnelen', 'Garnelen', '', 7.99, 'bag', [], ["Käpt'n", '#2a62c9', '#ff8a6a', 'Garnelen'], 0.16, 0.2),
+  P('hack', 'Hackfleisch', '', 4.49, 'tray', ['#c8504a'], ['Metzger', '#c8261b', '#ffffff', '']),
+  P('patties', 'Burger-Patties', '', 5.49, 'box', [], ['Grill', '#3a2412', '#ffd21f', '4 Patties'], 0.2, 0.06, 0.14),
+  P('nuggets', 'Chicken Nuggets', '', 3.99, 'box', [], ['Crispy', '#ffd21f', '#e8322b', 'Nuggets'], 0.2, 0.06, 0.14),
+  P('fruehlingsrollen', 'Frühlingsrollen', '', 3.49, 'box', [], ['Asia', '#e8322b', '#ffd21f', '8 Stück'], 0.2, 0.06, 0.14),
+  P('tkbroetchen', 'TK-Brötchen', '', 2.29, 'bag', [], ['Back', '#c8914a', '#ffffff', '10 Stück'], 0.18, 0.22),
+  P('kroketten', 'Kroketten', '', 2.49, 'bag', [], ['Frost', '#ffd21f', '#6b4226', 'Kroketten'], 0.18, 0.24),
+  P('roesti', 'Rösti', '', 2.29, 'box', [], ['Frost', '#e8c48a', '#6b4226', 'Rösti'], 0.2, 0.06, 0.14),
+  P('lasagne', 'Lasagne', '', 3.99, 'box', [], ['Nonna', '#c8261b', '#ffffff', 'Lasagne'], 0.2, 0.07, 0.14),
+  P('asiapfanne', 'Asia-Pfanne', '', 3.49, 'bag', [], ['Asia', '#1d2230', '#ff8a1f', 'Wok'], 0.18, 0.24),
+  P('eiswuerfel', 'Eiswürfel', '', 1.29, 'icebag', [], ['BRRR', '#2a62c9', '#ffffff', '2 kg']),
+  P('torte', 'Torte', '', 8.99, 'cake', ['#fff3c4', '#ff7eb6'], ['Konditor', '#ff7eb6', '#ffffff', 'Erdbeer']),
+  P('tiramisu', 'Tiramisu', '', 4.49, 'cake', ['#7a4a22', '#e8c48a'], ['Dolce', '#7a4a22', '#ffffff', 'Tiramisu']),
+  ...VAR('beeren_', 'TK-', 'bag', [], ['Frost'], [['b', 'Beeren', '', '#3a3aa0', 2.99], ['e', 'Erdbeeren', '', '#e8322b', 2.79], ['m', 'Mango', '', '#ffb400', 3.29]], 0.16, 0.22),
 );
 PRODUCTS.forEach((p, i) => { p.idx = i; PROD[p.id] = p; });
 
@@ -1491,23 +1492,23 @@ const WORLDS = {
     fog: ['#e9e4d8', 28, 75], light: { hemi: ['#ffffff', '#b3a58e', 1.55], sun: ['#fff4e2', 1.5], bg: '#a9d8ff' },
     shelf: 'gondola', grip: 1,
     sections: [
-      [S('Getränke', '🥤', '#2a62c9', ['cola', 'wasser', 'limo', 'energy']), S('Säfte & Kisten', '🧃', '#ff8a1f', ['osaft', 'asaft', 'eistee', 'kiste'])],
-      [S('Süßes', '🍬', '#e0408a', ['schoko', 'gummi', 'kekse', 'lolli']), S('Snacks', '🍿', '#e8322b', ['chips', 'popcorn', 'nuesse', 'salzst'])],
-      [S('Frühstück', '🥣', '#e0a019', ['muesli', 'honig', 'marmelade', 'creme']), S('Backwaren', '🥖', '#b07a45', ['brot', 'toast', 'croissant', 'baguette'])],
-      [S('Nudeln & Reis', '🍝', '#1f4fb8', ['spaghetti', 'fusilli', 'reis', 'tomsauce']), S('Konserven', '🥫', '#c8261b', ['mais', 'bohnen', 'thunfisch', 'ravioli'])],
-      [S('Backen & Würzen', '🧂', '#8a6bd6', ['mehl', 'zucker', 'salz', 'ketchup']), S('Spielzeug', '🧸', '#ffb400', ['ente', 'fussball', 'teddy', 'auto'])],
-      [S('Haushalt', '🧻', '#2e9b8a', ['klopapier', 'kuechenrolle', 'spueli', 'schwamm']), S('Drogerie', '🧴', '#b34fe0', ['zahnpasta', 'shampoo', 'seife', 'deo'])],
-      [S('Tierbedarf', '🐾', '#5a9e2e', ['katzenfutter', 'hundefutter', 'knochen', 'vogelfutter']), S('Kaffee & Tee', '☕', '#6b4226', ['kaffee', 'tee', 'kakao', 'espresso'])],
+      [S('Getränke', '', '#2a62c9', ['cola', 'wasser', 'limo', 'energy']), S('Säfte & Kisten', '', '#ff8a1f', ['osaft', 'asaft', 'eistee', 'kiste'])],
+      [S('Süßes', '', '#e0408a', ['schoko', 'gummi', 'kekse', 'lolli']), S('Snacks', '', '#e8322b', ['chips', 'popcorn', 'nuesse', 'salzst'])],
+      [S('Frühstück', '', '#e0a019', ['muesli', 'honig', 'marmelade', 'creme']), S('Backwaren', '', '#b07a45', ['brot', 'toast', 'croissant', 'baguette'])],
+      [S('Nudeln & Reis', '', '#1f4fb8', ['spaghetti', 'fusilli', 'reis', 'tomsauce']), S('Konserven', '', '#c8261b', ['mais', 'bohnen', 'thunfisch', 'ravioli'])],
+      [S('Backen & Würzen', '', '#8a6bd6', ['mehl', 'zucker', 'salz', 'ketchup']), S('Spielzeug', '', '#ffb400', ['ente', 'fussball', 'teddy', 'auto'])],
+      [S('Haushalt', '', '#2e9b8a', ['klopapier', 'kuechenrolle', 'spueli', 'schwamm']), S('Drogerie', '', '#b34fe0', ['zahnpasta', 'shampoo', 'seife', 'deo'])],
+      [S('Tierbedarf', '', '#5a9e2e', ['katzenfutter', 'hundefutter', 'knochen', 'vogelfutter']), S('Kaffee & Tee', '', '#6b4226', ['kaffee', 'tee', 'kakao', 'espresso'])],
     ],
     back: { style: 'cooler', tag: 'KÜHLREGAL', units: [
-      { x0: -28.5, x1: -10, n: 'Milch & Käse', e: '🥛', col: '#2a7de1', t: ['milch', 'kaese', 'joghurt', 'butter', 'eier'] },
-      { x0: -9, x1: 9, n: 'Wurst & Fleisch', e: '🥩', col: '#c8261b', t: ['salami', 'wuerstchen', 'haehnchen', 'schinken'] },
-      { x0: 10, x1: 28.5, n: 'Tiefkühl', e: '❄️', col: '#5ac8f0', t: ['pizza', 'eis', 'pommes', 'fischst'] },
+      { x0: -28.5, x1: -10, n: 'Milch & Käse', e: '', col: '#2a7de1', t: ['milch', 'kaese', 'joghurt', 'butter', 'eier'] },
+      { x0: -9, x1: 9, n: 'Wurst & Fleisch', e: '', col: '#c8261b', t: ['salami', 'wuerstchen', 'haehnchen', 'schinken'] },
+      { x0: 10, x1: 28.5, n: 'Tiefkühl', e: '', col: '#5ac8f0', t: ['pizza', 'eis', 'pommes', 'fischst'] },
     ] },
-    front: { style: 'produce', n: 'Obst & Gemüse', e: '🍎', sub: 'FRISCH', col: '#3f9b3a', items: [[10, 'aepfel', 'tomaten'], [17, 'bananen', 'karotten'], [24, 'melone', 'brokkoli']] },
+    front: { style: 'produce', n: 'Obst & Gemüse', e: '', sub: 'FRISCH', col: '#3f9b3a', items: [[10, 'aepfel', 'tomaten'], [17, 'bananen', 'karotten'], [24, 'melone', 'brokkoli']] },
     candy: ['schoko', 'gummi', 'lolli', 'kekse', 'salzst'],
     posters: [['ANGEBOT', '-50%', '#e8322b'], ['NEU', 'Drift-Cola', '#2a62c9'], ['BITTE', 'Nicht driften!', '#f2a20c'], ['SUPER', 'Frisch!', '#3f9b3a']],
-    desc: 'Der ganz normale Supermarkt um die Ecke.', icon: '🛒', grad: ['#1aa39a', '#2a62c9'],
+    desc: 'Der ganz normale Supermarkt um die Ecke.', icon: '', grad: ['#1aa39a', '#2a62c9'],
   },
   // ---------------------------------------------------------------- Baumarkt
   bau: {
@@ -1519,22 +1520,22 @@ const WORLDS = {
     fog: ['#d8d4c8', 30, 80], light: { hemi: ['#ffffff', '#9a9488', 1.5], sun: ['#ffffff', 1.4], bg: '#a9d8ff' },
     shelf: 'rack', grip: 1,
     sections: [
-      [S('Farben', '🪣', '#d6262b', ['farbe_w', 'farbe_r', 'farbe_b', 'farbe_g']), S('Malerbedarf', '🖌️', '#e0408a', ['pinsel', 'roller', 'lackspray', 'klebeband'])],
-      [S('Schrauben', '🔩', '#555b66', ['schrauben', 'duebel', 'naegel', 'muttern']), S('Werkzeug', '🔨', '#ffb400', ['hammer', 'schraubendreher', 'zange', 'saege'])],
-      [S('Elektro', '🔌', '#1d2230', ['gluehbirne', 'kabeltrommel', 'verlaengerung', 'batterien']), S('Maschinen', '🛠️', '#2e8b3a', ['akkuschrauber', 'bohrmaschine', 'schleifer', 'stichsaege'])],
-      [S('Sanitär', '🚿', '#2a7de1', ['wasserhahn', 'duschkopf', 'silikon', 'rohr']), S('Garten', '🌱', '#3f9b3a', ['blumenerde', 'rasensamen', 'duenger', 'giesskanne'])],
-      [S('Holz', '🪵', '#b07a45', ['bretter', 'leisten', 'holzleim', 'spanplatte']), S('Fliesen', '🧱', '#c8693a', ['fliese_w', 'fliese_b', 'fliese_t', 'fliesenkleber'])],
-      [S('Arbeitsschutz', '⛑️', '#f2c200', ['helm', 'handschuhe', 'schutzbrille', 'warnweste']), S('Licht', '💡', '#8a6bd6', ['tischlampe', 'lichterkette', 'taschenlampe', 'solarlampe'])],
-      [S('Tapezieren', '🎞️', '#2e9b8a', ['eimer', 'muelleimer', 'kleister', 'tapete']), S('Putzen', '🧽', '#1aa39a', ['klopapier', 'kuechenrolle', 'spueli', 'schwamm'])],
+      [S('Farben', '', '#d6262b', ['farbe_w', 'farbe_r', 'farbe_b', 'farbe_g']), S('Malerbedarf', '', '#e0408a', ['pinsel', 'roller', 'lackspray', 'klebeband'])],
+      [S('Schrauben', '', '#555b66', ['schrauben', 'duebel', 'naegel', 'muttern']), S('Werkzeug', '', '#ffb400', ['hammer', 'schraubendreher', 'zange', 'saege'])],
+      [S('Elektro', '', '#1d2230', ['gluehbirne', 'kabeltrommel', 'verlaengerung', 'batterien']), S('Maschinen', '', '#2e8b3a', ['akkuschrauber', 'bohrmaschine', 'schleifer', 'stichsaege'])],
+      [S('Sanitär', '', '#2a7de1', ['wasserhahn', 'duschkopf', 'silikon', 'rohr']), S('Garten', '', '#3f9b3a', ['blumenerde', 'rasensamen', 'duenger', 'giesskanne'])],
+      [S('Holz', '', '#b07a45', ['bretter', 'leisten', 'holzleim', 'spanplatte']), S('Fliesen', '', '#c8693a', ['fliese_w', 'fliese_b', 'fliese_t', 'fliesenkleber'])],
+      [S('Arbeitsschutz', '', '#f2c200', ['helm', 'handschuhe', 'schutzbrille', 'warnweste']), S('Licht', '', '#8a6bd6', ['tischlampe', 'lichterkette', 'taschenlampe', 'solarlampe'])],
+      [S('Tapezieren', '', '#2e9b8a', ['eimer', 'muelleimer', 'kleister', 'tapete']), S('Putzen', '', '#1aa39a', ['klopapier', 'kuechenrolle', 'spueli', 'schwamm'])],
     ],
     back: { style: 'open', tag: 'BAUSTOFFE', frame: '#ff7a00', units: [
-      { x0: -28.5, x1: -1, n: 'Baustoffe', e: '🏗️', col: '#555b66', t: ['zement', 'kies'] },
-      { x0: 1, x1: 28.5, n: 'Holzzuschnitt', e: '🪵', col: '#b07a45', t: ['kantholz', 'rigips'] },
+      { x0: -28.5, x1: -1, n: 'Baustoffe', e: '', col: '#555b66', t: ['zement', 'kies'] },
+      { x0: 1, x1: 28.5, n: 'Holzzuschnitt', e: '', col: '#b07a45', t: ['kantholz', 'rigips'] },
     ] },
-    front: { style: 'produce', n: 'Gartencenter', e: '🪴', sub: 'PFLANZEN', col: '#3f9b3a', items: [[10, 'kaktus', 'blume'], [17, 'tomatenpflanze', 'bonsai'], [24, 'kraeuter', 'lavendel']] },
+    front: { style: 'produce', n: 'Gartencenter', e: '', sub: 'PFLANZEN', col: '#3f9b3a', items: [[10, 'kaktus', 'blume'], [17, 'tomatenpflanze', 'bonsai'], [24, 'kraeuter', 'lavendel']] },
     candy: ['batterien', 'klebeband', 'handschuhe', 'gluehbirne', 'schrauben'],
     posters: [['PROFI', 'Werkzeug', '#ff7a00'], ['NEU', 'Akku-Power', '#2e8b3a'], ['ACHTUNG', 'Stapler!', '#f2c200'], ['DIY', 'Selbst bauen!', '#2a62c9']],
-    desc: 'Hohe Regale, Paletten, Gabelstapler-Feeling.', icon: '🔨', grad: ['#ff7a00', '#555b66'],
+    desc: 'Hohe Regale, Paletten, Gabelstapler-Feeling.', icon: '', grad: ['#ff7a00', '#555b66'],
   },
   // ---------------------------------------------------------------- Mega-Mall
   mall: {
@@ -1546,23 +1547,23 @@ const WORLDS = {
     fog: ['#f1ece4', 35, 90], light: { hemi: ['#fffaf0', '#c8b8a0', 1.7], sun: ['#fff8ec', 1.6], bg: '#9fd4ff' },
     shelf: 'shop', grip: 1,
     sections: [
-      [S('Elektronik', '🎧', '#1d2230', ['kopfhoerer', 'handy', 'konsole', 'ladekabel']), S('Mode', '👕', '#e0408a', ['tshirt_r', 'tshirt_b', 'tshirt_s', 'jeans'])],
-      [S('Schuhe', '👟', '#e8322b', ['sneaker_w', 'sneaker_r', 'stiefel', 'flipflops']), S('Sport', '🏀', '#ff8a1f', ['basketball', 'hanteln', 'yogamatte', 'trinkflasche'])],
-      [S('Bücher', '📚', '#2a62c9', ['buch_k', 'buch_c', 'buch_r', 'buch_a']), S('Parfümerie', '🌸', '#ff7eb6', ['parfuem', 'lippenstift', 'nagellack', 'creme_m'])],
-      [S('Wohnen', '🕯️', '#b07a45', ['tasse', 'pfanne', 'kerzen', 'bilderrahmen']), S('Musik & Style', '🎸', '#8a6bd6', ['vinyl', 'gitarre', 'sonnenbrille', 'uhr'])],
-      [S('Spielwaren', '🧸', '#ffb400', ['ente', 'teddy', 'auto', 'fussball']), S('Süßwaren', '🍭', '#e0408a', ['schoko', 'gummi', 'lolli', 'popcorn'])],
-      [S('Kiosk', '🗞️', '#2e9b8a', ['cola', 'energy', 'chips', 'salzst']), S('Reise', '🎒', '#1aa39a', ['rucksack', 'muetze', 'wasser', 'nuesse'])],
-      [S('Zoohandlung', '🐾', '#5a9e2e', ['katzenfutter', 'hundefutter', 'knochen', 'vogelfutter']), S('Café', '☕', '#6b4226', ['kaffee', 'tee', 'kakao', 'croissant'])],
+      [S('Elektronik', '', '#1d2230', ['kopfhoerer', 'handy', 'konsole', 'ladekabel']), S('Mode', '', '#e0408a', ['tshirt_r', 'tshirt_b', 'tshirt_s', 'jeans'])],
+      [S('Schuhe', '', '#e8322b', ['sneaker_w', 'sneaker_r', 'stiefel', 'flipflops']), S('Sport', '', '#ff8a1f', ['basketball', 'hanteln', 'yogamatte', 'trinkflasche'])],
+      [S('Bücher', '', '#2a62c9', ['buch_k', 'buch_c', 'buch_r', 'buch_a']), S('Parfümerie', '', '#ff7eb6', ['parfuem', 'lippenstift', 'nagellack', 'creme_m'])],
+      [S('Wohnen', '', '#b07a45', ['tasse', 'pfanne', 'kerzen', 'bilderrahmen']), S('Musik & Style', '', '#8a6bd6', ['vinyl', 'gitarre', 'sonnenbrille', 'uhr'])],
+      [S('Spielwaren', '', '#ffb400', ['ente', 'teddy', 'auto', 'fussball']), S('Süßwaren', '', '#e0408a', ['schoko', 'gummi', 'lolli', 'popcorn'])],
+      [S('Kiosk', '', '#2e9b8a', ['cola', 'energy', 'chips', 'salzst']), S('Reise', '', '#1aa39a', ['rucksack', 'muetze', 'wasser', 'nuesse'])],
+      [S('Zoohandlung', '', '#5a9e2e', ['katzenfutter', 'hundefutter', 'knochen', 'vogelfutter']), S('Café', '', '#6b4226', ['kaffee', 'tee', 'kakao', 'croissant'])],
     ],
     back: { style: 'cooler', tag: 'FEINKOST', frame: '#c9a96a', units: [
-      { x0: -28.5, x1: -10, n: 'Feinkost', e: '🧀', col: '#c9a96a', t: ['kaese', 'salami', 'creme', 'espresso'] },
-      { x0: -9, x1: 9, n: 'Kühl-Bar', e: '🥛', col: '#2a7de1', t: ['milch', 'joghurt', 'osaft', 'asaft'] },
-      { x0: 10, x1: 28.5, n: 'Eis-Café', e: '🍨', col: '#ff7eb6', t: ['eis', 'torte', 'tiramisu', 'eistee'] },
+      { x0: -28.5, x1: -10, n: 'Feinkost', e: '', col: '#c9a96a', t: ['kaese', 'salami', 'creme', 'espresso'] },
+      { x0: -9, x1: 9, n: 'Kühl-Bar', e: '', col: '#2a7de1', t: ['milch', 'joghurt', 'osaft', 'asaft'] },
+      { x0: 10, x1: 28.5, n: 'Eis-Café', e: '', col: '#ff7eb6', t: ['eis', 'torte', 'tiramisu', 'eistee'] },
     ] },
-    front: { style: 'food', n: 'Food-Court', e: '🍔', sub: 'SNACKS', col: '#e8322b', items: [[10, 'burger', 'pizzastueck'], [17, 'donut', 'smoothie'], [24, 'slush', 'popcorn_m']] },
+    front: { style: 'food', n: 'Food-Court', e: '', sub: 'SNACKS', col: '#e8322b', items: [[10, 'burger', 'pizzastueck'], [17, 'donut', 'smoothie'], [24, 'slush', 'popcorn_m']] },
     candy: ['schoko', 'gummi', 'lolli', 'kopfhoerer', 'ladekabel'],
     posters: [['SALE', '-70%', '#e8322b'], ['NEU', 'Phone 9', '#1d2230'], ['KINO', 'Drift Movie', '#8a6bd6'], ['FOOD', 'Burger!', '#ff8a1f']],
-    desc: 'Riesig, glänzend, mit Brunnen und Food-Court.', icon: '🛍️', grad: ['#b34fe0', '#ff7eb6'],
+    desc: 'Riesig, glänzend, mit Brunnen und Food-Court.', icon: '', grad: ['#b34fe0', '#ff7eb6'],
   },
   // ---------------------------------------------------------------- Tiefkühl-Lager
   frost: {
@@ -1574,22 +1575,22 @@ const WORLDS = {
     fog: ['#d6ebf7', 18, 60], light: { hemi: ['#eaf6ff', '#8fb0c8', 1.6], sun: ['#e6f4ff', 1.3], bg: '#cfe8ff' },
     shelf: 'freezer', grip: 0.55, ice: true,
     sections: [
-      [S('Eiscreme', '🍨', '#ff7eb6', ['eis_v', 'eis_s', 'eis_m', 'eisstiel']), S('Pizza', '🍕', '#e8322b', ['tkpizza_m', 'tkpizza_t', 'tkpizza_s', 'pizza'])],
-      [S('TK-Gemüse', '🥦', '#3f9b3a', ['tkgemuese_e', 'tkgemuese_s', 'tkgemuese_m']), S('Fisch', '🐟', '#2a62c9', ['fischst', 'lachs', 'garnelen', 'thunfisch'])],
-      [S('Fleisch', '🥩', '#c8261b', ['hack', 'patties', 'nuggets', 'haehnchen']), S('Kartoffel', '🍟', '#ffb400', ['pommes', 'kroketten', 'roesti'])],
-      [S('Backwaren', '🥐', '#b07a45', ['tkbroetchen', 'croissant', 'brot', 'baguette']), S('Fertiggerichte', '🍝', '#8a6bd6', ['lasagne', 'asiapfanne', 'fruehlingsrollen', 'ravioli'])],
-      [S('Desserts', '🎂', '#ff7eb6', ['torte', 'tiramisu', 'eis', 'donut']), S('TK-Obst', '🫐', '#3a3aa0', ['beeren_b', 'beeren_e', 'beeren_m', 'smoothie'])],
-      [S('Eis & Drinks', '🧊', '#4fb0ff', ['eiswuerfel', 'slush', 'wasser', 'energy']), S('Molkerei', '🥛', '#2a7de1', ['milch', 'butter', 'joghurt', 'kaese'])],
-      [S('Wurst & Eier', '🥓', '#c8504a', ['salami', 'wuerstchen', 'schinken', 'eier']), S('Snacks', '🍿', '#e8322b', ['chips', 'popcorn', 'nuesse', 'salzst'])],
+      [S('Eiscreme', '', '#ff7eb6', ['eis_v', 'eis_s', 'eis_m', 'eisstiel']), S('Pizza', '', '#e8322b', ['tkpizza_m', 'tkpizza_t', 'tkpizza_s', 'pizza'])],
+      [S('TK-Gemüse', '', '#3f9b3a', ['tkgemuese_e', 'tkgemuese_s', 'tkgemuese_m']), S('Fisch', '', '#2a62c9', ['fischst', 'lachs', 'garnelen', 'thunfisch'])],
+      [S('Fleisch', '', '#c8261b', ['hack', 'patties', 'nuggets', 'haehnchen']), S('Kartoffel', '', '#ffb400', ['pommes', 'kroketten', 'roesti'])],
+      [S('Backwaren', '', '#b07a45', ['tkbroetchen', 'croissant', 'brot', 'baguette']), S('Fertiggerichte', '', '#8a6bd6', ['lasagne', 'asiapfanne', 'fruehlingsrollen', 'ravioli'])],
+      [S('Desserts', '', '#ff7eb6', ['torte', 'tiramisu', 'eis', 'donut']), S('TK-Obst', '', '#3a3aa0', ['beeren_b', 'beeren_e', 'beeren_m', 'smoothie'])],
+      [S('Eis & Drinks', '', '#4fb0ff', ['eiswuerfel', 'slush', 'wasser', 'energy']), S('Molkerei', '', '#2a7de1', ['milch', 'butter', 'joghurt', 'kaese'])],
+      [S('Wurst & Eier', '', '#c8504a', ['salami', 'wuerstchen', 'schinken', 'eier']), S('Snacks', '', '#e8322b', ['chips', 'popcorn', 'nuesse', 'salzst'])],
     ],
     back: { style: 'cooler', tag: 'KÜHLHAUS', frame: '#7a9ab0', units: [
-      { x0: -28.5, x1: -1, n: 'Kühlhaus A', e: '❄️', col: '#2a7de1', t: ['kiste', 'eistee', 'kekse', 'creme'] },
-      { x0: 1, x1: 28.5, n: 'Kühlhaus B', e: '🧊', col: '#4fb0ff', t: ['muesli', 'honig', 'marmelade', 'toast'] },
+      { x0: -28.5, x1: -1, n: 'Kühlhaus A', e: '', col: '#2a7de1', t: ['kiste', 'eistee', 'kekse', 'creme'] },
+      { x0: 1, x1: 28.5, n: 'Kühlhaus B', e: '', col: '#4fb0ff', t: ['muesli', 'honig', 'marmelade', 'toast'] },
     ] },
-    front: { style: 'chest', n: 'Aktions-Truhen', e: '🧊', sub: 'ANGEBOTE', col: '#4fb0ff', items: [[10, 'cola', 'limo'], [17, 'schoko', 'gummi'], [24, 'asaft', 'osaft']] },
+    front: { style: 'chest', n: 'Aktions-Truhen', e: '', sub: 'ANGEBOTE', col: '#4fb0ff', items: [[10, 'cola', 'limo'], [17, 'schoko', 'gummi'], [24, 'asaft', 'osaft']] },
     candy: ['schoko', 'gummi', 'lolli', 'eisstiel', 'kekse'],
     posters: [['KALT!', '-25 °C', '#4fb0ff'], ['ACHTUNG', 'Glatteis!', '#e8322b'], ['NEU', 'Frost-Eis', '#ff7eb6'], ['TIPP', 'Jacke an!', '#2a62c9']],
-    desc: 'Eiskalt und spiegelglatt – überall rutschig!', icon: '🧊', grad: ['#4fb0ff', '#bfe6ff'],
+    desc: 'Eiskalt und spiegelglatt – überall rutschig!', icon: '', grad: ['#4fb0ff', '#bfe6ff'],
   },
 };
 const WORLD_ORDER = ['std', 'bau', 'mall', 'frost'];
@@ -1651,7 +1652,7 @@ function buildStore(scene, W) {
   flatSec.forEach((sc) => delete sc.hdr);
   const fillPool = WORLD_IDS.map((id) => PROD[id]).filter((p) => p.shape !== 'crateOf');
   SECTIONS = []; let k = 0;
-  for (let a = 0; a < nA; a++) { SECTIONS[a] = []; for (let h = 0; h < nH; h++) SECTIONS[a][h] = k < flatSec.length ? flatSec[k++] : (k++, { n: 'Aktionsware', e: '🏷️', col: '#e8322b', t: [pick(fillPool).id, pick(fillPool).id, pick(fillPool).id, pick(fillPool).id], filler: true }); }
+  for (let a = 0; a < nA; a++) { SECTIONS[a] = []; for (let h = 0; h < nH; h++) SECTIONS[a][h] = k < flatSec.length ? flatSec[k++] : (k++, { n: 'Aktionsware', e: '', col: '#e8322b', t: [pick(fillPool).id, pick(fillPool).id, pick(fillPool).id, pick(fillPool).id], filler: true }); }
   const unknown = WORLD_IDS.filter((id) => !PROD[id]); if (unknown.length) console.warn('unknown products', unknown);
   const acc = new MeshAcc();      // shelves, counters … (cast shadows)
   const flat = new MeshAcc();     // walls, deco without shadow casting
@@ -2200,9 +2201,9 @@ function buildSigns(scene, coolers, W) {
     const m = new T.Mesh(new T.PlaneGeometry(3.6, 3.6 * 200 / 512), new T.MeshBasicMaterial({ map: signTex(c.n, c.e, W.back.tag, c.col) }));
     m.position.set((c.x0 + c.x1) / 2, 3.3, STORE.D1 - 0.1); m.rotation.y = PI; scene.add(m);
   }
-  hangSign(scene, signTex('Kasse', '🛒', 'BEZAHLEN', '#e8322b'), LANES[1].x, 3.4, 11.2, 0, 3.4);
+  hangSign(scene, signTex('Kasse', '', 'BEZAHLEN', '#e8322b'), LANES[1].x, 3.4, 11.2, 0, 3.4);
   hangSign(scene, signTex(W.front.n, W.front.e, W.front.sub, W.front.col), FRONT_X, 3.4, 11.2, 0, 3.4);
-  hangSign(scene, signTex('Willkommen!', '👋', W.logo, W.band), 0, 3.6, 0.6, 0, 3.2, false);
+  hangSign(scene, signTex('Willkommen!', '', W.logo, W.band), 0, 3.6, 0.6, 0, 3.2, false);
   // wall posters
   const posters = W.posters;
   posters.forEach(([a, b, c], i) => {
@@ -3431,7 +3432,7 @@ function bumpShopper(c) {
     sh.bump = sh.kind === 'oma' ? 2.5 : 1.2;
     if (sh.kind === 'oma') {
       G.time += 5; SFX.nope(); SFX.hey(); C.shake = Math.min(1, C.shake + 0.5); breakCombo();
-      toast('👵 Oma angefahren! +5 Sek. Strafe', 2200);
+      toast(' Oma angefahren! +5 Sek. Strafe', 2200);
     } else {
       SFX.hey();
       toast(pick({ kid: ['Mamaaa!', 'Hihi, nochmal!', 'Aua!'], jack: ['Vorsicht, Palette!', 'Hey, ich arbeite hier!'], cleaner: ['Ich hab hier grad gewischt!', 'Pass auf, nass!'] }[sh.kind] || ['Hey! Pass doch auf!', 'Rowdy!', 'Unverschämtheit!', 'Mein Joghurt!!']));
@@ -3580,7 +3581,7 @@ function renderList() {
     ul.appendChild(li);
   }
   $('listCount').textContent = G.got.size + '/' + G.list.length;
-  $('listFoot').textContent = G.got.size === G.list.length ? '➜ Ab zur Kasse! 🛒' : '';
+  $('listFoot').textContent = G.got.size === G.list.length ? '➜ Ab zur Kasse! ' : '';
 }
 function setCine(on) { document.body.classList.toggle('cine', on); }
 function setPrompt(html, warn = false) {
@@ -3705,9 +3706,9 @@ function pickup(id, rolling = false) {
   renderList();
   const li = $('li_' + id); if (li) li.classList.add('pop');
   if (G.got.size === G.list.length) {
-    toast('Alles da! Ab zur Kasse! 🛒', 2500); SFX.ding();
+    toast('Alles da! Ab zur Kasse! ', 2500); SFX.ding();
     for (const l of LANES) l.lamp.color.set('#5dff7a');
-  } else toast(p.e + ' ' + p.n + (rolling ? ' im Vorbeifahren geschnappt! 😎' : ' eingeladen!'), 1200);
+  } else toast(p.e + ' ' + p.n + (rolling ? ' im Vorbeifahren geschnappt! ' : ' eingeladen!'), 1200);
   if (rolling) STY.add('IM VORBEIFAHREN', 150 + Math.round(Math.hypot(C.vx, C.vz) * 3.6 * 8));
 }
 function updateItems(dt) {
@@ -3774,11 +3775,11 @@ function updateCheckout(dt) {
   if (co.t > 1.3 && !co.shown) {
     co.shown = true;
     show('result');
-    $('resT').textContent = G.isRecord ? 'Einkauf erledigt! 🏆' : 'Einkauf erledigt!';
+    $('resT').textContent = G.isRecord ? 'Einkauf erledigt! ' : 'Einkauf erledigt!';
   }
   if (co.shown) {
     const best = bests[bestKey()];
-    $('resS').innerHTML = `Level ${G.level} · Zeit <b>${fmt(G.time)}</b>${G.isRecord ? ' <span class="rec">NEUER REKORD!</span>' : ' · Bestzeit ' + fmt(best)}<br>⭐ Stil-Punkte <b>${G.style.toLocaleString('de-DE')}</b>${G.styleRecord && G.style > 0 ? ' <span class="rec">STIL-REKORD!</span>' : ''}<br>${G.list.length} Produkte · Summe <b>${G.total.toFixed(2)} €</b>`;
+    $('resS').innerHTML = `Level ${G.level} · Zeit <b>${fmt(G.time)}</b>${G.isRecord ? ' <span class="rec">NEUER REKORD!</span>' : ' · Bestzeit ' + fmt(best)}<br> Stil-Punkte <b>${G.style.toLocaleString('de-DE')}</b>${G.styleRecord && G.style > 0 ? ' <span class="rec">STIL-REKORD!</span>' : ''}<br>${G.list.length} Produkte · Summe <b>${G.total.toFixed(2)} €</b>`;
   }
 }
 function nextLevel() {
@@ -3932,13 +3933,13 @@ function updatePlay(dt) {
   if (near) {
     const p = PROD[near], kmh = Math.hypot(C.vx, C.vz) * 3.6;
     if (kmh > GRAB_KMH) setPrompt(`Zu schnell für ${p.e} ${p.n}! (max. ${GRAB_KMH} km/h)`, true);
-    else setPrompt(`${K('E', '✋ GREIFEN')} ${p.e} ${p.n} ${kmh > 4 ? 'schnappen' : 'einladen'}`);
+    else setPrompt(`${K('E', ' GREIFEN')} ${p.e} ${p.n} ${kmh > 4 ? 'schnappen' : 'einladen'}`);
     if (input.grab) tryGrab(near);
   } else setPrompt(null);
   // nitro hint
   const nh = $('nitro');
   if (C.nitro > 0) {
-    if (nh.dataset.mode !== String(TOUCH.active())) { nh.dataset.mode = String(TOUCH.active()); nh.querySelector('.t').innerHTML = K('Shift', '🔥 NITRO') + ' NITRO ZÜNDEN!'; }
+    if (nh.dataset.mode !== String(TOUCH.active())) { nh.dataset.mode = String(TOUCH.active()); nh.querySelector('.t').innerHTML = K('Shift', ' NITRO') + ' NITRO ZÜNDEN!'; }
     nh.classList.remove('hidden'); nh.classList.toggle('late', C.nitroT < 1);
     $('nitroBar').style.width = (clamp(C.nitroT / PHY.NITRO_TIME, 0, 1) * 100).toFixed(1) + '%';
   } else nh.classList.add('hidden');
@@ -4088,7 +4089,7 @@ function renderWorlds() {
     const W = WORLDS[id], d = document.createElement('div');
     d.className = 'world' + (id === selWorld ? ' on' : ''); d.dataset.world = id;
     let lv = 0; while (bests[(id === 'std' ? '' : id + '_') + 'L' + (lv + 1)] != null) lv++;
-    d.innerHTML = `<div class="pic" style="background:linear-gradient(135deg,${W.grad[0]},${W.grad[1]})">${W.icon}</div><b>${W.name}</b><small>${W.desc}</small><div class="best">${lv ? '🏆 ' + lv + ' Level geschafft' : '&nbsp;'}</div>`;
+    d.innerHTML = `<div class="pic" style="background:linear-gradient(135deg,${W.grad[0]},${W.grad[1]})">${W.icon}</div><b>${W.name}</b><small>${W.desc}</small><div class="best">${lv ? ' ' + lv + ' Level geschafft' : '&nbsp;'}</div>`;
     d.addEventListener('click', () => { selWorld = id; SFX.click(); renderWorlds(); });
     el.appendChild(d);
   }
@@ -4203,7 +4204,7 @@ const breakCombo = () => STY.breakCombo();
 // ---------------------------------------------------------------- announcements
 let annT = 0;
 function announce(txt, ms = 4200) {
-  const a = $('announce'); a.innerHTML = '📢 ' + txt; a.classList.add('show');
+  const a = $('announce'); a.innerHTML = ' ' + txt; a.classList.add('show');
   SFX.gong(); clearTimeout(annT); annT = setTimeout(() => a.classList.remove('show'), ms);
 }
 const FUN_ANN = [

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
+<script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Gipfelruf</title>
@@ -86,7 +87,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
   <div id="kreuz" class="hide"></div>
   <div id="ausdauer"><div id="bar"><div id="barK"></div><div id="barS"></div></div><div id="zust"></div></div>
   <div id="info"></div>
-  <button id="pauseBtn">⏸</button>
+  <button id="pauseBtn"></button>
   <div id="toast"></div>
   <div id="tut" class="hide"></div>
   <div id="hinweis"></div>
@@ -94,21 +95,21 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 </div>
 <div id="touch" class="hide">
   <div id="stick"><div></div></div>
-  <button class="tbtn" id="tGreif"><span>✋</span>Greifen</button>
+  <button class="tbtn" id="tGreif"><span></span>Greifen</button>
   <button class="tbtn" id="tSprung"><span>⤒</span>Springen</button>
-  <button class="tbtn" id="tSack"><span>🎒</span></button>
-  <button class="tbtn hide" id="tNutz"><span>👆</span>Nutzen</button>
+  <button class="tbtn" id="tSack"><span></span></button>
+  <button class="tbtn hide" id="tNutz"><span></span>Nutzen</button>
 </div>
 
 <div id="menu" class="screen">
   <h1 class="titel">GIPFELRUF</h1>
   <div class="unter">Kletter mit Kiri vom Strand bis zum Gipfel.</div>
-  <button class="mbtn haupt hide" id="bWeiter">▶ Weiterklettern</button>
-  <button class="mbtn haupt" id="bTag">🗓️ Tagesberg</button>
-  <button class="mbtn" id="bFrei">🎲 Freier Berg</button>
-  <div class="reihe"><button class="mbtn klein" id="bAnl">❓ So geht's</button><button class="mbtn klein" id="bBuch">📖 Sammelbuch</button></div>
-  <div class="reihe"><button class="mbtn klein" id="bAbz">🏅 Abzeichen</button><button class="mbtn klein" id="bBest">🏆 Bestenliste</button></div>
-  <div class="reihe"><button class="mbtn klein" id="bKleid">🧢 Kleidung</button><button class="mbtn klein" id="bOpt">⚙️ Ton & Grafik</button></div>
+  <button class="mbtn haupt hide" id="bWeiter"> Weiterklettern</button>
+  <button class="mbtn haupt" id="bTag"> Tagesberg</button>
+  <button class="mbtn" id="bFrei"> Freier Berg</button>
+  <div class="reihe"><button class="mbtn klein" id="bAnl"> So geht's</button><button class="mbtn klein" id="bBuch"> Sammelbuch</button></div>
+  <div class="reihe"><button class="mbtn klein" id="bAbz"> Abzeichen</button><button class="mbtn klein" id="bBest"> Bestenliste</button></div>
+  <div class="reihe"><button class="mbtn klein" id="bKleid"> Kleidung</button><button class="mbtn klein" id="bOpt"> Ton & Grafik</button></div>
 </div>
 <div id="schwer" class="screen dim hide"><div class="panel">
   <h2 id="schwerTitel">Wie schwer?</h2>
@@ -118,22 +119,22 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
 <div id="pause" class="screen dim hide"><div class="panel" style="text-align:center">
   <h2>Pause</h2>
   <div id="pauseInfo" class="klein-text" style="margin-bottom:10px"></div>
-  <button class="mbtn haupt" id="pWeiter">▶ Weiter</button>
-  <button class="mbtn" id="pFoto">📷 Fotomodus</button>
-  <button class="mbtn" id="pBuch">📖 Sammelbuch</button>
-  <button class="mbtn" id="pAnl">❓ So geht's</button>
-  <button class="mbtn" id="pOpt">⚙️ Ton & Grafik</button>
-  <button class="mbtn" id="pMenu">🏠 Zum Hauptmenü</button>
+  <button class="mbtn haupt" id="pWeiter"> Weiter</button>
+  <button class="mbtn" id="pFoto"> Fotomodus</button>
+  <button class="mbtn" id="pBuch"> Sammelbuch</button>
+  <button class="mbtn" id="pAnl"> So geht's</button>
+  <button class="mbtn" id="pOpt"> Ton & Grafik</button>
+  <button class="mbtn" id="pMenu"> Zum Hauptmenü</button>
 </div></div>
 <div id="sack" class="screen dim hide"><div class="panel">
-  <h2>🎒 Rucksack <span id="sackPl" class="klein-text"></span></h2>
+  <h2> Rucksack <span id="sackPl" class="klein-text"></span></h2>
   <div class="sackgrid" id="sackGrid"></div>
   <div id="sackInfo" class="klein-text" style="margin:12px 0;min-height:40px"></div>
   <div class="reihe" style="width:100%"><button class="mbtn klein" id="sNutz">Benutzen</button><button class="mbtn klein" id="sWeg">Wegwerfen</button></div>
   <button class="mbtn klein" data-zu>Schließen</button>
 </div></div>
 <div id="lager" class="screen dim hide"><div class="panel">
-  <h2>🔥 <span id="lagerName">Lager</span></h2>
+  <h2> <span id="lagerName">Lager</span></h2>
   <div class="klein-text">Am Feuer wird gespeichert. Hier kannst du dich aufwärmen, kochen und ausruhen.</div>
   <ul class="liste" id="lagerListe" style="margin-top:10px"></ul>
   <button class="mbtn klein" data-zu>Weiterklettern</button>
@@ -147,12 +148,12 @@ button{font:inherit;color:inherit;border:0;cursor:pointer}
   <button class="mbtn klein" data-zu style="margin-top:12px">Schließen</button>
 </div></div>
 <div id="ende" class="screen hide" style="justify-content:flex-end;padding-bottom:30px"><div class="panel" style="text-align:center">
-  <h2 style="font-size:30px">🏔️ Gipfel erreicht!</h2>
+  <h2 style="font-size:30px"> Gipfel erreicht!</h2>
   <div id="endeText"></div>
   <button class="mbtn haupt" id="eMenu">Zum Hauptmenü</button>
 </div></div>
 <div id="foto" class="hide" style="position:fixed;left:0;right:0;bottom:20px;display:flex;justify-content:center;gap:8px;z-index:25">
-  <button class="mbtn klein" style="width:auto" id="fZu">✖ Fotomodus beenden</button>
+  <button class="mbtn klein" style="width:auto" id="fZu"> Fotomodus beenden</button>
 </div>
 <script>
 /**
@@ -226,52 +227,52 @@ const OBER = {
 // ---------- Gegenstände ----------
 // essen: food = Hunger weg, gift = Gift, eff = Sondereffekt, koch = wird beim Kochen zu …
 const ITEMS = {
-  sonnenbeere: { n: 'Sonnenbeeren', ic: '🟠', art: 'essen', food: 12, txt: 'Süß und sicher. Etwas gegen den Hunger.' },
-  glanzbeere: { n: 'Glanzbeeren', ic: '🔴', art: 'essen', food: 4, gift: 28, txt: 'Giftig! Sehen den Sonnenbeeren ähnlich, glänzen aber rot.' },
-  kokosnuss: { n: 'Kokosnuss', ic: '🥥', art: 'essen', food: 22, txt: 'Viel Essen, aber schwer.' },
-  kugelpilz: { n: 'Kugelpilz', ic: '🍄', art: 'essen', food: 8, koch: 'roestpilz', txt: 'Roh okay. Am Feuer gebraten viel besser.' },
-  taumelpilz: { n: 'Taumelpilz', ic: '🔵', art: 'essen', food: 8, eff: 'taumel', koch: 'roestpilz', txt: 'Roh: Alles dreht sich und die Steuerung spinnt! Gekocht harmlos.' },
-  leuchtpilz: { n: 'Leuchtpilz', ic: '💠', art: 'essen', food: 5, eff: 'leucht', txt: 'Du leuchtest eine Weile im Dunkeln.' },
-  springpilz: { n: 'Federpilz', ic: '🟣', art: 'essen', food: 5, eff: 'feder', txt: 'Du fühlst dich leicht: höhere Sprünge, weniger Sturzschaden.' },
-  bergapfel: { n: 'Bergapfel', ic: '🍎', art: 'essen', food: 16, koch: 'bratapfel', txt: 'Saftig. Am Feuer wird ein warmer Bratapfel daraus.' },
-  frostbeere: { n: 'Frostbeeren', ic: '⚪', art: 'essen', food: 6, eff: 'warm', txt: 'Seltsam: Danach frierst du eine Weile viel weniger.' },
-  bergminze: { n: 'Bergminze', ic: '🌿', art: 'essen', food: 3, heilGift: 45, txt: 'Heilkraut. Nimmt Gift aus dem Körper.' },
-  nussriegel: { n: 'Nussriegel', ic: '🍫', art: 'essen', food: 26, txt: 'Aus einer Vorratskiste. Macht richtig satt.' },
-  bergbrot: { n: 'Bergbrot', ic: '🍞', art: 'essen', food: 34, txt: 'Hartes Brot für lange Touren.' },
-  roestpilz: { n: 'Röstpilz', ic: '🍢', art: 'essen', food: 22, gekocht: true, txt: 'Gebratener Pilz. Lecker und sicher.' },
-  bratapfel: { n: 'Bratapfel', ic: '🥮', art: 'essen', food: 28, eff: 'warm', gekocht: true, txt: 'Warm von innen. Satt und gegen Kälte.' },
-  verband: { n: 'Verband', ic: '🩹', art: 'heil', txt: 'Heilt Verletzungen zum großen Teil.' },
-  seil: { n: 'Sicherungsseil', ic: '🪢', art: 'werkzeug', txt: 'Benutzen = Seil festmachen. Fällst du danach, fängt es dich auf (einmal).' },
-  haken: { n: 'Kletterhaken', ic: '📌', art: 'werkzeug', stack: 3, txt: 'An der Wand benutzen: Am Haken erholst du dich, statt Kraft zu verlieren.' },
-  anker: { n: 'Wurfanker', ic: '⚓', art: 'werkzeug', stack: 3, txt: 'Zielen (Mitte des Bildschirms) und benutzen: zieht dich bis zu 24 m weit hin.' },
-  stock: { n: 'Wanderstock', ic: '🦯', art: 'passiv', txt: 'Im Rucksack: Kein Rutschen an steilen Hängen, Eis kostet weniger Kraft.' },
-  laterne: { n: 'Laterne', ic: '🏮', art: 'passiv', txt: 'Im Rucksack: Leuchtet nachts automatisch.' },
-  glutstein: { n: 'Glutstein', ic: '🪨', art: 'werkzeug', txt: 'Ein heißer Stein vom Feuer. Benutzen: wärmt dich 3 Minuten lang.' },
-  decke: { n: 'Wolldecke', ic: '🧣', art: 'passiv', txt: 'Im Rucksack: Du frierst langsamer.' }
+  sonnenbeere: { n: 'Sonnenbeeren', ic: '', art: 'essen', food: 12, txt: 'Süß und sicher. Etwas gegen den Hunger.' },
+  glanzbeere: { n: 'Glanzbeeren', ic: '', art: 'essen', food: 4, gift: 28, txt: 'Giftig! Sehen den Sonnenbeeren ähnlich, glänzen aber rot.' },
+  kokosnuss: { n: 'Kokosnuss', ic: '', art: 'essen', food: 22, txt: 'Viel Essen, aber schwer.' },
+  kugelpilz: { n: 'Kugelpilz', ic: '', art: 'essen', food: 8, koch: 'roestpilz', txt: 'Roh okay. Am Feuer gebraten viel besser.' },
+  taumelpilz: { n: 'Taumelpilz', ic: '', art: 'essen', food: 8, eff: 'taumel', koch: 'roestpilz', txt: 'Roh: Alles dreht sich und die Steuerung spinnt! Gekocht harmlos.' },
+  leuchtpilz: { n: 'Leuchtpilz', ic: '', art: 'essen', food: 5, eff: 'leucht', txt: 'Du leuchtest eine Weile im Dunkeln.' },
+  springpilz: { n: 'Federpilz', ic: '', art: 'essen', food: 5, eff: 'feder', txt: 'Du fühlst dich leicht: höhere Sprünge, weniger Sturzschaden.' },
+  bergapfel: { n: 'Bergapfel', ic: '', art: 'essen', food: 16, koch: 'bratapfel', txt: 'Saftig. Am Feuer wird ein warmer Bratapfel daraus.' },
+  frostbeere: { n: 'Frostbeeren', ic: '', art: 'essen', food: 6, eff: 'warm', txt: 'Seltsam: Danach frierst du eine Weile viel weniger.' },
+  bergminze: { n: 'Bergminze', ic: '', art: 'essen', food: 3, heilGift: 45, txt: 'Heilkraut. Nimmt Gift aus dem Körper.' },
+  nussriegel: { n: 'Nussriegel', ic: '', art: 'essen', food: 26, txt: 'Aus einer Vorratskiste. Macht richtig satt.' },
+  bergbrot: { n: 'Bergbrot', ic: '', art: 'essen', food: 34, txt: 'Hartes Brot für lange Touren.' },
+  roestpilz: { n: 'Röstpilz', ic: '', art: 'essen', food: 22, gekocht: true, txt: 'Gebratener Pilz. Lecker und sicher.' },
+  bratapfel: { n: 'Bratapfel', ic: '', art: 'essen', food: 28, eff: 'warm', gekocht: true, txt: 'Warm von innen. Satt und gegen Kälte.' },
+  verband: { n: 'Verband', ic: '', art: 'heil', txt: 'Heilt Verletzungen zum großen Teil.' },
+  seil: { n: 'Sicherungsseil', ic: '', art: 'werkzeug', txt: 'Benutzen = Seil festmachen. Fällst du danach, fängt es dich auf (einmal).' },
+  haken: { n: 'Kletterhaken', ic: '', art: 'werkzeug', stack: 3, txt: 'An der Wand benutzen: Am Haken erholst du dich, statt Kraft zu verlieren.' },
+  anker: { n: 'Wurfanker', ic: '', art: 'werkzeug', stack: 3, txt: 'Zielen (Mitte des Bildschirms) und benutzen: zieht dich bis zu 24 m weit hin.' },
+  stock: { n: 'Wanderstock', ic: '', art: 'passiv', txt: 'Im Rucksack: Kein Rutschen an steilen Hängen, Eis kostet weniger Kraft.' },
+  laterne: { n: 'Laterne', ic: '', art: 'passiv', txt: 'Im Rucksack: Leuchtet nachts automatisch.' },
+  glutstein: { n: 'Glutstein', ic: '', art: 'werkzeug', txt: 'Ein heißer Stein vom Feuer. Benutzen: wärmt dich 3 Minuten lang.' },
+  decke: { n: 'Wolldecke', ic: '', art: 'passiv', txt: 'Im Rucksack: Du frierst langsamer.' }
 };
 const ESSBAR = Object.keys(ITEMS).filter(k => ITEMS[k].art === 'essen');
 
 // ---------- Schwierigkeit (nur im Spiel) ----------
 const STUFEN = {
-  wanderer: { n: 'Wanderer', ic: '🥾', txt: 'Mehr Kraft, sanftere Stürze, 6 Rucksack-Plätze.', kraft: 0.78, hunger: 0.75, sturz: 0.7, plaetze: 6, tod: 28, start: [['verband', 1], ['haken', 2], ['seil', 1]] },
-  bergsteiger: { n: 'Bergsteiger', ic: '🧗', txt: 'So ist der Berg gedacht. 5 Plätze.', kraft: 1, hunger: 1, sturz: 1, plaetze: 5, tod: 24, start: [['haken', 2], ['seil', 1]] },
-  bergprofi: { n: 'Bergprofi', ic: '⛰️', txt: 'Wenig Kraft, harte Stürze, mehr Steinschlag. 4 Plätze.', kraft: 1.22, hunger: 1.3, sturz: 1.35, plaetze: 4, tod: 20, start: [['haken', 1]] }
+  wanderer: { n: 'Wanderer', ic: '', txt: 'Mehr Kraft, sanftere Stürze, 6 Rucksack-Plätze.', kraft: 0.78, hunger: 0.75, sturz: 0.7, plaetze: 6, tod: 28, start: [['verband', 1], ['haken', 2], ['seil', 1]] },
+  bergsteiger: { n: 'Bergsteiger', ic: '', txt: 'So ist der Berg gedacht. 5 Plätze.', kraft: 1, hunger: 1, sturz: 1, plaetze: 5, tod: 24, start: [['haken', 2], ['seil', 1]] },
+  bergprofi: { n: 'Bergprofi', ic: '', txt: 'Wenig Kraft, harte Stürze, mehr Steinschlag. 4 Plätze.', kraft: 1.22, hunger: 1.3, sturz: 1.35, plaetze: 4, tod: 20, start: [['haken', 1]] }
 };
 
 // ---------- Abzeichen ----------
 const ABZ = [
-  { id: 'erster', n: 'Erster Gipfel', ic: '🏔️', txt: 'Erreiche zum ersten Mal den Gipfel.' },
-  { id: 'ohneseil', n: 'Gipfel ohne Seil', ic: '🪢', txt: 'Gipfel, ohne ein Seil zu benutzen.' },
-  { id: 'nieverletzt', n: 'Nie verletzt', ic: '💚', txt: 'Gipfel ohne eine einzige Verletzung.' },
-  { id: 'allesgegessen', n: 'Alles gegessen', ic: '🍽️', txt: 'Iss in einem Lauf 8 verschiedene Sorten Essen.' },
-  { id: 'unter30', n: 'Unter 30 Minuten', ic: '⏱️', txt: 'Gipfel in weniger als 30 Minuten.' },
-  { id: 'keinsturz', n: 'Ohne Absturz', ic: '🦅', txt: 'Gipfel, ohne einmal abzustürzen.' },
-  { id: 'profi', n: 'Bergprofi', ic: '⛰️', txt: 'Gipfel auf der Stufe Bergprofi.' },
-  { id: 'koch', n: 'Bergkoch', ic: '🍳', txt: 'Koche in einem Lauf 4 Gerichte.' },
-  { id: 'buch', n: 'Pilzkenner', ic: '📖', txt: 'Fülle das ganze Sammelbuch.' },
-  { id: 'nacht', n: 'Nachtgipfel', ic: '🌙', txt: 'Erreiche den Gipfel in der Nacht.' },
-  { id: 'hakenlos', n: 'Freikletterer', ic: '✋', txt: 'Gipfel, ohne einen Kletterhaken zu setzen.' },
-  { id: 'serie3', n: 'Tagesberg-Serie', ic: '🗓️', txt: 'Schaffe den Tagesberg an 3 Tagen hintereinander.' }
+  { id: 'erster', n: 'Erster Gipfel', ic: '', txt: 'Erreiche zum ersten Mal den Gipfel.' },
+  { id: 'ohneseil', n: 'Gipfel ohne Seil', ic: '', txt: 'Gipfel, ohne ein Seil zu benutzen.' },
+  { id: 'nieverletzt', n: 'Nie verletzt', ic: '', txt: 'Gipfel ohne eine einzige Verletzung.' },
+  { id: 'allesgegessen', n: 'Alles gegessen', ic: '', txt: 'Iss in einem Lauf 8 verschiedene Sorten Essen.' },
+  { id: 'unter30', n: 'Unter 30 Minuten', ic: '', txt: 'Gipfel in weniger als 30 Minuten.' },
+  { id: 'keinsturz', n: 'Ohne Absturz', ic: '', txt: 'Gipfel, ohne einmal abzustürzen.' },
+  { id: 'profi', n: 'Bergprofi', ic: '', txt: 'Gipfel auf der Stufe Bergprofi.' },
+  { id: 'koch', n: 'Bergkoch', ic: '', txt: 'Koche in einem Lauf 4 Gerichte.' },
+  { id: 'buch', n: 'Pilzkenner', ic: '', txt: 'Fülle das ganze Sammelbuch.' },
+  { id: 'nacht', n: 'Nachtgipfel', ic: '', txt: 'Erreiche den Gipfel in der Nacht.' },
+  { id: 'hakenlos', n: 'Freikletterer', ic: '', txt: 'Gipfel, ohne einen Kletterhaken zu setzen.' },
+  { id: 'serie3', n: 'Tagesberg-Serie', ic: '', txt: 'Schaffe den Tagesberg an 3 Tagen hintereinander.' }
 ];
 
 // ---------- Kleidung ----------
@@ -1102,24 +1103,24 @@ function benutze(i) {
     SP.stats.gegessen[t] = 1;
     const neu = !META.buch[t]; META.buch[t] = 1; speichereMeta();
     Ton.essen();
-    toast((neu ? '📖 Neu im Sammelbuch: ' : '') + it.n + (it.gift ? ' – igitt, giftig!' : it.eff === 'taumel' ? ' – huch, alles dreht sich!' : it.eff === 'feder' ? ' – du fühlst dich federleicht!' : it.eff === 'leucht' ? ' – du leuchtest!' : it.eff === 'warm' ? ' – schön warm!' : ' – lecker!'));
+    toast((neu ? ' Neu im Sammelbuch: ' : '') + it.n + (it.gift ? ' – igitt, giftig!' : it.eff === 'taumel' ? ' – huch, alles dreht sich!' : it.eff === 'feder' ? ' – du fühlst dich federleicht!' : it.eff === 'leucht' ? ' – du leuchtest!' : it.eff === 'warm' ? ' – schön warm!' : ' – lecker!'));
     invWeg(i);
   } else if (t === 'verband') {
     if (p.inj <= 0) return toast('Du bist nicht verletzt.');
     p.inj = Math.max(0, p.inj - 35); Ton.plopp(); toast('Verband angelegt.'); invWeg(i);
   } else if (t === 'seil') {
     if (p.modus === 'luft') return toast('Erst festhalten!');
-    SP.seil = { x: p.x, y: p.y, z: p.z }; SP.stats.seil++; Ton.seil(); toast('🪢 Seil festgemacht. Es fängt dich einmal auf.'); invWeg(i);
+    SP.seil = { x: p.x, y: p.y, z: p.z }; SP.stats.seil++; Ton.seil(); toast(' Seil festgemacht. Es fängt dich einmal auf.'); invWeg(i);
   } else if (t === 'haken') {
     if (p.modus !== 'klettern') return toast('Kletterhaken gehen nur an der Wand.');
-    SP.haken.push({ x: p.x, y: p.y, z: p.z }); SP.stats.haken++; zeigeHaken(); Ton.anker(); toast('📌 Haken gesetzt – hier kannst du dich ausruhen.'); invWeg(i);
+    SP.haken.push({ x: p.x, y: p.y, z: p.z }); SP.stats.haken++; zeigeHaken(); Ton.anker(); toast(' Haken gesetzt – hier kannst du dich ausruhen.'); invWeg(i);
   } else if (t === 'anker') {
     const z = ankerZiel();
     if (!z) return toast('Zu weit weg – ziel auf eine Wand in der Nähe.');
     if (p.kraft < 8) return toast('Zu wenig Kraft.');
     p.kraft -= 8; p.modus = 'zug'; p.zug = z; p.fallTop = p.y; Ton.anker(); invWeg(i);
   } else if (t === 'glutstein') {
-    SP.eff.glut = 180; Ton.plopp(); toast('🪨 Der Glutstein wärmt dich.'); invWeg(i);
+    SP.eff.glut = 180; Ton.plopp(); toast(' Der Glutstein wärmt dich.'); invWeg(i);
   } else toast(it.n + ' wirkt von allein, solange es im Rucksack ist.');
   zeigeLeiste();
 }
@@ -1206,7 +1207,7 @@ function updateSpieler(dt) {
       // Sicherungsseil fängt dich auf
       if (SP.seil && p.vy < -5 && p.y < SP.seil.y - 3 && p.halt) {
         Object.assign(p, { x: p.halt.x, y: p.halt.y, z: p.halt.z, vy: 0, vx: 0, vz: 0 });
-        SP.seil = null; G.seil.visible = false; p.fallTop = p.y; Ton.seil(); toast('🪢 Das Seil hat dich aufgefangen!');
+        SP.seil = null; G.seil.visible = false; p.fallTop = p.y; Ton.seil(); toast(' Das Seil hat dich aufgefangen!');
         if (W.grad(p.x, p.z, _g2).ny < LAUF_GRENZE) { p.modus = 'klettern'; p.autoHalt = 2.5; } else p.modus = 'boden';
         return;
       }
@@ -1240,7 +1241,7 @@ function updateSpieler(dt) {
     case 'klettern': {
       if (p.autoHalt > 0) p.autoHalt -= dt;
       if (!IN.greif && !(p.autoHalt > 0)) { loslassen(); break; }
-      if (p.kraft <= 0) { loslassen(); toast('💨 Keine Kraft mehr!'); break; }
+      if (p.kraft <= 0) { loslassen(); toast(' Keine Kraft mehr!'); break; }
       if (g.l < 0.001 || g.ny >= LAUF_GRENZE) { p.modus = 'boden'; p.fallTop = p.y; break; }
       const ober = W.ober(p.x, p.z, p.y, g.ny), O = OBER[ober];
       const nass = (wetter.typ === 'regen' || wetter.typ === 'sturm') && (ober === 'fels' || ober === 'bruch') && p.y < 300;
@@ -1276,12 +1277,12 @@ function updateSpieler(dt) {
       if (ober === 'ranke' && !amHaken) {
         p.rankeT += dt;
         if (p.rankeT > 3.8 && !p.knarz) { p.knarz = true; Ton.knarz(); hinweis('Die Ranke knarzt …', 1.5); }
-        if (p.rankeT > 6) { Ton.reiss(); toast('🌿 Die Ranke ist gerissen!'); p.rankeT = 0; p.knarz = false; loslassen(); break; }
+        if (p.rankeT > 6) { Ton.reiss(); toast(' Die Ranke ist gerissen!'); p.rankeT = 0; p.knarz = false; loslassen(); break; }
       } else { p.rankeT = Math.max(0, p.rankeT - dt * 3); if (p.rankeT < 2) p.knarz = false; }
       // Brüchiger Fels bröckelt
       if (ober === 'bruch' && !amHaken) {
         p.bruchT += dt;
-        if (p.bruchT > 2.4) { p.bruchT = 0; Ton.steinschlag(); toast('🪨 Der Fels bricht weg!'); loslassen(); break; }
+        if (p.bruchT > 2.4) { p.bruchT = 0; Ton.steinschlag(); toast(' Der Fels bricht weg!'); loslassen(); break; }
         if (Math.random() < dt * 3) Ton.knall(0.05, 3000, 0.1, 'bandpass', 3);
       } else p.bruchT = Math.max(0, p.bruchT - dt * 2);
       p.kletterBew = bew;
@@ -1324,7 +1325,7 @@ function lande(fall) {
     const s = (fall - 5) * 2.1 * st.sturz;
     p.inj = Math.min(90, p.inj + s); SP.stats.verletzt = true; SP.stats.stuerze++;
     Ton.aufprall(Math.min(1, fall / st.tod)); Ton.aua(); roterBlitz();
-    toast(s > 18 ? '🤕 Schwer verletzt!' : '🤕 Autsch! Verletzt.');
+    toast(s > 18 ? ' Schwer verletzt!' : ' Autsch! Verletzt.');
     if (p.inj >= 85) { sterbe('Zu schwer verletzt.'); return true; }
   } else if (fall > 1.6) Ton.aufprall(0.1);
   return false;
@@ -1335,7 +1336,7 @@ function sterbe(grund) {
   Ton.aufprall(1);
   if (PLYON.leben > 0 && SP.stats.tode >= PLYON.leben) { setTimeout(() => spielVorbei(grund), 900); return; }
   setTimeout(() => {
-    dialog('😵 ' + grund, 'Kiri wacht am letzten Lager wieder auf.' + (PLYON.leben > 0 ? '<br>Noch ' + (PLYON.leben - SP.stats.tode) + ' Leben.' : ''), [['Weiter', () => neustartAmLager()]]);
+    dialog(' ' + grund, 'Kiri wacht am letzten Lager wieder auf.' + (PLYON.leben > 0 ? '<br>Noch ' + (PLYON.leben - SP.stats.tode) + ' Leben.' : ''), [['Weiter', () => neustartAmLager()]]);
   }, 700);
 }
 function neustartAmLager() {
@@ -1366,13 +1367,13 @@ function updateUeberleben(dt) {
   else if (e.glut > 0) rate = -1;
   if (rate > 0) p.kaelte = Math.min(40, p.kaelte + rate * 0.07 * dt);
   else p.kaelte = Math.max(0, p.kaelte + (rate < 0 ? rate : -0.3) * dt);
-  if (p.kaelte >= 40) { p.inj = Math.min(90, p.inj + 0.5 * dt); SP.stats.verletzt = true; if (Math.random() < dt * 0.2) toast('🥶 Du erfrierst! Schnell zu einem Feuer!'); }
+  if (p.kaelte >= 40) { p.inj = Math.min(90, p.inj + 0.5 * dt); SP.stats.verletzt = true; if (Math.random() < dt * 0.2) toast(' Du erfrierst! Schnell zu einem Feuer!'); }
   if (p.inj >= 85 && p.modus !== 'tot') sterbe('Zu schwer verletzt.');
   // Dornen
   SP.dornT -= dt;
   if (zo === 1 && p.modus === 'boden' && SP.dornT <= 0) {
     for (const d of W.deko.dorn) if ((d.x - p.x) ** 2 + (d.z - p.z) ** 2 < 1.3) {
-      p.inj = Math.min(90, p.inj + 3); SP.stats.verletzt = true; SP.dornT = 1.5; Ton.aua(); roterBlitz(); toast('🌵 Autsch, Dornen!'); break;
+      p.inj = Math.min(90, p.inj + 3); SP.stats.verletzt = true; SP.dornT = 1.5; Ton.aua(); roterBlitz(); toast(' Autsch, Dornen!'); break;
     }
   }
   // Ziel erreicht?
@@ -1395,7 +1396,7 @@ function updateGefahren(dt) {
       SP.steinT = 18 + Math.random() * 18;
       const ox = (Math.random() - 0.5) * 1.6, oz = (Math.random() - 0.5) * 1.6;
       SP.stein = { x: p.x + ox, z: p.z + oz, y: p.y + 30, vy: 0, warn: 1.1, m: G.brocken[0] };
-      Ton.steinschlag(); hinweis('⚠ Steinschlag! Weich zur Seite aus!', 2);
+      Ton.steinschlag(); hinweis(' Steinschlag! Weich zur Seite aus!', 2);
     }
   }
   if (SP.stein) {
@@ -1406,7 +1407,7 @@ function updateGefahren(dt) {
       const hy = W.h(s.x, s.z);
       if (Math.abs(s.y - (p.y + 0.9)) < 1.2 && (s.x - p.x) ** 2 + (s.z - p.z) ** 2 < 1.7 * 1.7 && p.modus !== 'tot') {
         p.inj = Math.min(90, p.inj + 14 * st.sturz); SP.stats.verletzt = true; p.kraft -= 30;
-        Ton.aufprall(0.6); Ton.aua(); roterBlitz(); toast('💥 Vom Stein getroffen!');
+        Ton.aufprall(0.6); Ton.aua(); roterBlitz(); toast(' Vom Stein getroffen!');
         if (p.modus === 'klettern' && Math.random() < 0.35) loslassen();
         SP.stein = null;
       } else if (s.y < hy) { SP.stein = null; Ton.knall(0.4, 500, 0.3); }
@@ -1424,7 +1425,7 @@ function updateGefahren(dt) {
       if (W.grad(t.x, t.z, _g2).ny < 0.8) { t.x = t.hx; t.z = t.hz; }
       t.y = W.h(t.x, t.z) + Math.max(0, Math.sin((t.sprung || 0) / 0.4 * Math.PI)) * 0.6;
       t.rot = Math.atan2(t.zx - t.x || 0, t.zz - t.z || 1);
-      if (d < 1.2 && Math.abs(p.y - t.y) < 1.5 && SP.tierCool <= 0) { p.gift = Math.min(50, p.gift + 18); SP.tierCool = 4; Ton.aua(); roterBlitz(); toast('🐸 Eine Dornkröte hat dich gestochen – Gift!'); }
+      if (d < 1.2 && Math.abs(p.y - t.y) < 1.5 && SP.tierCool <= 0) { p.gift = Math.min(50, p.gift + 18); SP.tierCool = 4; Ton.aua(); roterBlitz(); toast(' Eine Dornkröte hat dich gestochen – Gift!'); }
     } else if (t.typ === 'wiesel') {
       const essen = SP.inv.findIndex(s => ITEMS[s.t].art === 'essen');
       t.flucht = (t.flucht || 0) - dt;
@@ -1435,7 +1436,7 @@ function updateGefahren(dt) {
       const nx = t.x + vx / vl * sp, nz = t.z + vz / vl * sp;
       if (W.grad(nx, nz, _g2).ny > 0.75 && Math.hypot(nx - t.hx, nz - t.hz) < 25) { t.x = nx; t.z = nz; }
       t.y = W.h(t.x, t.z); t.rot = Math.atan2(vx, vz);
-      if (d < 1.1 && essen >= 0 && t.flucht <= 0) { const n = ITEMS[SP.inv[essen].t].n; invWeg(essen); zeigeLeiste(); t.flucht = 20; Ton.krah(); toast('🦡 Ein Firnwiesel hat dir ' + n + ' geklaut!'); }
+      if (d < 1.1 && essen >= 0 && t.flucht <= 0) { const n = ITEMS[SP.inv[essen].t].n; invWeg(essen); zeigeLeiste(); t.flucht = 20; Ton.krah(); toast(' Ein Firnwiesel hat dir ' + n + ' geklaut!'); }
     } else if (t.typ === 'kraehe') {
       t.a = (t.a || 0) + dt * 0.5;
       t.cool = (t.cool || 8) - dt;
@@ -1443,12 +1444,12 @@ function updateGefahren(dt) {
         const tx = p.x - t.x, ty = p.y + 1.2 - t.y, tz = p.z - t.z, tl = Math.hypot(tx, ty, tz);
         t.x += tx / tl * 13 * dt; t.y += ty / tl * 13 * dt; t.z += tz / tl * 13 * dt; t.rot = Math.atan2(tx, tz);
         t.angriff -= dt;
-        if (tl < 1.1) { p.kraft -= 18; Ton.krah(); toast('🐦 Eine Klippenkrähe hackt nach dir! −Kraft'); t.angriff = 0; t.cool = 25 + Math.random() * 15; if (p.kraft <= 0 && p.modus === 'klettern') loslassen(); }
+        if (tl < 1.1) { p.kraft -= 18; Ton.krah(); toast(' Eine Klippenkrähe hackt nach dir! −Kraft'); t.angriff = 0; t.cool = 25 + Math.random() * 15; if (p.kraft <= 0 && p.modus === 'klettern') loslassen(); }
         if (t.angriff <= 0) { t.angriff = 0; t.cool = 20 + Math.random() * 15; }
       } else {
         const zx = t.hx + Math.cos(t.a) * 14, zz = t.hz + Math.sin(t.a) * 14, zy = W.h(t.hx, t.hz) + 12;
         t.x = lerp(t.x, zx, dt); t.z = lerp(t.z, zz, dt); t.y = lerp(t.y || zy, zy, dt); t.rot = t.a + Math.PI;
-        if (t.cool <= 0 && SP.kraehenPause <= 0 && d < 40 && p.modus === 'klettern') { t.angriff = 4; SP.kraehenPause = 30; Ton.krah(); hinweis('🐦 Eine Krähe greift an – klettere weiter!', 2); }
+        if (t.cool <= 0 && SP.kraehenPause <= 0 && d < 40 && p.modus === 'klettern') { t.angriff = 4; SP.kraehenPause = 30; Ton.krah(); hinweis(' Eine Krähe greift an – klettere weiter!', 2); }
       }
     }
   }
@@ -1478,9 +1479,9 @@ function interagiere() {
     SP.kisten[d.id] = rest;
     if (!rest.length) { SP.genommen[d.id] = 1; G.dingStreu.kiste.dirty = true; d.weg = true; }
     Ton.plopp();
-    toast(bekommen.length ? '📦 Gefunden: ' + bekommen.join(', ') + (rest.length ? ' (Rucksack voll!)' : '') : '🎒 Rucksack voll!');
+    toast(bekommen.length ? ' Gefunden: ' + bekommen.join(', ') + (rest.length ? ' (Rucksack voll!)' : '') : ' Rucksack voll!');
   } else {
-    if (!invAdd(d.typ)) return toast('🎒 Rucksack voll! Iss etwas oder wirf etwas weg.');
+    if (!invAdd(d.typ)) return toast(' Rucksack voll! Iss etwas oder wirf etwas weg.');
     SP.genommen[d.id] = 1; d.weg = true; G.dingStreu[d.typ].dirty = true; Ton.plopp();
     toast('+ ' + ITEMS[d.typ].n + (META.buch[d.typ] ? '' : ' (unbekannt)'));
   }
@@ -1495,13 +1496,13 @@ function feuerMachen(k) {
 function koche(i) {
   const s = SP.inv[i], it = ITEMS[s.t];
   const neu = it.koch; s.t = neu; SP.stats.gekocht++;
-  Ton.essen(); toast('🍳 ' + it.n + ' → ' + ITEMS[neu].n);
+  Ton.essen(); toast(' ' + it.n + ' → ' + ITEMS[neu].n);
 }
 function raste(k) {
   const p = SP.p;
   SP.rast[k] = true; SP.uhr += 3;
   p.inj *= 0.5; p.kaelte = 0; p.gift *= 0.5; p.hunger = Math.min(45, p.hunger + 6); p.kraft = maxKraft();
-  toast('😴 Du hast 3 Stunden am Feuer geschlafen.'); speichereLauf(k);
+  toast(' Du hast 3 Stunden am Feuer geschlafen.'); speichereLauf(k);
 }
 
 // ---------- Speichern ----------
@@ -1769,8 +1770,8 @@ function kleideFigur() {
 
 // ---------- Himmel, Licht, Wetter ----------
 const cA = new THREE.Color(), cB = new THREE.Color(), cT = new THREE.Color();
-const WETTER_TXT = { klar: '☀️', wind: '💨', regen: '🌧️', nebel: '🌫️', sturm: '🌨️' };
-const WETTER_MELD = { klar: '☀️ Der Himmel klart auf.', wind: '💨 Der Wind frischt auf – Klettern kostet mehr Kraft.', regen: '🌧️ Regen! Nasser Fels ist rutschig.', nebel: '🌫️ Dichter Nebel zieht auf.', sturm: '🌨️ Ein Sturm kommt! Such Schutz am Feuer.' };
+const WETTER_TXT = { klar: '', wind: '', regen: '', nebel: '', sturm: '' };
+const WETTER_MELD = { klar: ' Der Himmel klart auf.', wind: ' Der Wind frischt auf – Klettern kostet mehr Kraft.', regen: ' Regen! Nasser Fels ist rutschig.', nebel: ' Dichter Nebel zieht auf.', sturm: ' Ein Sturm kommt! Such Schutz am Feuer.' };
 let altWetter = null;
 function updateUmgebung(dt) {
   const p = SP.laeuft ? SP.p : { x: 0, y: 150, z: 0 };
@@ -1845,10 +1846,10 @@ function updateHUD() {
     s.style.left = max + '%'; s.style.width = weg + '%'; s.style.background = `repeating-linear-gradient(45deg,rgba(0,0,0,.25) 0 4px,transparent 4px 8px),linear-gradient(to right,${gr.join(',')})`;
   } else s.style.width = '0';
   const z = [];
-  if (p.inj > 0.5) z.push('🩹 ' + Math.round(p.inj)); if (p.hunger > 3) z.push('🍖 ' + Math.round(p.hunger));
-  if (p.kaelte > 0.5) z.push('❄️ ' + Math.round(p.kaelte)); if (p.gift > 0.5) z.push('☠️ ' + Math.round(p.gift));
+  if (p.inj > 0.5) z.push(' ' + Math.round(p.inj)); if (p.hunger > 3) z.push(' ' + Math.round(p.hunger));
+  if (p.kaelte > 0.5) z.push(' ' + Math.round(p.kaelte)); if (p.gift > 0.5) z.push(' ' + Math.round(p.gift));
   const e = SP.eff;
-  if (e.taumel) z.push('🌀'); if (e.feder) z.push('🪶'); if (e.leucht) z.push('✨'); if (e.warm || e.glut) z.push('🔥'); if (p.amHaken) z.push('📌 Rast');
+  if (e.taumel) z.push(''); if (e.feder) z.push(''); if (e.leucht) z.push(''); if (e.warm || e.glut) z.push(''); if (p.amHaken) z.push(' Rast');
   $('zust').innerHTML = z.map(x => '<span>' + x + '</span>').join('');
   // Nächstes Lager ohne Feuer
   const naechstes = W.camps.find((c, i) => !SP.feuerAn[i] && c.y > p.y - 5);
@@ -1856,17 +1857,17 @@ function updateHUD() {
   const ang = Math.atan2(ziel.x - p.x, ziel.z - p.z), rel = ang - Math.atan2(-Math.sin(SP.cam.yaw), -Math.cos(SP.cam.yaw));
   const hm = Math.round((ziel.y - p.y) * 5);
   const uhr = SP.uhr % 24, hh = Math.floor(uhr), mm = Math.floor((uhr - hh) * 60);
-  $('info').innerHTML = `<div class="zone">${ZONEN[zoneAt(p.y)].name}</div>${Math.round(Math.max(0, p.y) * 5)} m · ${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')} ${istNacht() ? '🌙' : ''}${WETTER_TXT[SP.wetterJetzt.typ]}<br>` +
-    `<span style="display:inline-block;transform:rotate(${-rel}rad)">⬆</span> ${naechstes ? '⛺ ' + ziel.name : '🏔️ Gipfel'} ${hm > 0 ? '+' + hm + ' m' : ''}<br>⏱ ${zeitTxt(SP.zeit)}`;
+  $('info').innerHTML = `<div class="zone">${ZONEN[zoneAt(p.y)].name}</div>${Math.round(Math.max(0, p.y) * 5)} m · ${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')} ${istNacht() ? '' : ''}${WETTER_TXT[SP.wetterJetzt.typ]}<br>` +
+    `<span style="display:inline-block;transform:rotate(${-rel}rad)"></span> ${naechstes ? ' ' + ziel.name : ' Gipfel'} ${hm > 0 ? '+' + hm + ' m' : ''}<br> ${zeitTxt(SP.zeit)}`;
   $('frost').style.opacity = clamp(p.kaelte / 40, 0, 1) * 0.9;
   $('kreuz').classList.toggle('hide', !invHat('anker'));
   // Hinweise
   const n = naechstesDing();
   $('tNutz').classList.toggle('hide', !n || !IST_TOUCH);
   if (hinweisT <= 0) {
-    const taste = IST_TOUCH ? '👆' : 'E';
+    const taste = IST_TOUCH ? '' : 'E';
     if (n) hinweis(n.art === 'lager' ? `${taste}: ${n.c.name} – Feuer & Speichern` : `${taste}: ${n.d.typ === 'kiste' ? 'Kiste öffnen' : (META.buch[n.d.typ] ? ITEMS[n.d.typ].n : 'Unbekanntes ' + (n.d.typ.includes('pilz') ? 'Pilz' : 'Essen')) + ' aufheben'}`);
-    else if (p.vorWand && p.modus === 'boden') hinweis(IST_TOUCH ? '✋ Greifen antippen zum Klettern' : 'Maustaste halten zum Klettern');
+    else if (p.vorWand && p.modus === 'boden') hinweis(IST_TOUCH ? ' Greifen antippen zum Klettern' : 'Maustaste halten zum Klettern');
     else if (p.modus === 'klettern' && p.kraft < 30) hinweis(IST_TOUCH ? 'Wenig Kraft! Such eine Kante oder setz einen Haken.' : 'Wenig Kraft! Kante suchen oder Haken setzen (Rucksack).');
     else $('hinweis').style.opacity = 0;
   }
@@ -1911,7 +1912,7 @@ function oeffneLager(k) {
   entsperreMaus();
   feuerMachen(k);
   if (!SP.lagerGesehen) SP.lagerGesehen = {};
-  if (!SP.lagerGesehen[k]) { SP.lagerGesehen[k] = 1; toast('🔥 Feuer an – Spiel gespeichert!'); }
+  if (!SP.lagerGesehen[k]) { SP.lagerGesehen[k] = 1; toast(' Feuer an – Spiel gespeichert!'); }
   $('lagerName').textContent = SP.W.camps[k].name;
   zeichneLager(k);
   $('lager').classList.remove('hide'); SP.pause = true;
@@ -1923,19 +1924,19 @@ function zeichneLager(k) {
     if (f) { const b = document.createElement('button'); b.className = 'mbtn klein'; b.style.width = 'auto'; b.style.margin = '0'; b.textContent = aus || 'Los'; b.onclick = () => { f(); zeichneLager(k); zeigeLeiste(); }; li.appendChild(b); }
     l.appendChild(li);
   };
-  add('💾', 'Gespeichert', 'Stirbst du, geht es hier weiter.');
-  add('🔥', 'Aufwärmen', SP.p.kaelte > 0.5 ? 'Bleib in der Nähe des Feuers, dann vergeht die Kälte.' : 'Dir ist warm.');
-  SP.inv.forEach((s, i) => { if (ITEMS[s.t].koch) add('🍳', ITEMS[s.t].n + ' kochen', 'wird zu ' + ITEMS[ITEMS[s.t].koch].n, () => koche(i), 'Kochen'); });
-  if (!SP.glut[k]) add('🪨', 'Glutstein mitnehmen', 'Wärmt dich später 3 Minuten lang.', () => { if (invAdd('glutstein')) { SP.glut[k] = true; Ton.plopp(); } else toast('🎒 Rucksack voll!'); }, 'Nehmen');
-  if (!SP.rast[k]) add('😴', 'Ausruhen (3 Std.)', 'Heilt die Hälfte der Verletzungen, Kälte weg. Man wird etwas hungriger.', () => raste(k), 'Schlafen');
-  else add('😴', 'Ausgeruht', 'Hier hast du schon geschlafen.');
+  add('', 'Gespeichert', 'Stirbst du, geht es hier weiter.');
+  add('', 'Aufwärmen', SP.p.kaelte > 0.5 ? 'Bleib in der Nähe des Feuers, dann vergeht die Kälte.' : 'Dir ist warm.');
+  SP.inv.forEach((s, i) => { if (ITEMS[s.t].koch) add('', ITEMS[s.t].n + ' kochen', 'wird zu ' + ITEMS[ITEMS[s.t].koch].n, () => koche(i), 'Kochen'); });
+  if (!SP.glut[k]) add('', 'Glutstein mitnehmen', 'Wärmt dich später 3 Minuten lang.', () => { if (invAdd('glutstein')) { SP.glut[k] = true; Ton.plopp(); } else toast(' Rucksack voll!'); }, 'Nehmen');
+  if (!SP.rast[k]) add('', 'Ausruhen (3 Std.)', 'Heilt die Hälfte der Verletzungen, Kälte weg. Man wird etwas hungriger.', () => raste(k), 'Schlafen');
+  else add('', 'Ausgeruht', 'Hier hast du schon geschlafen.');
 }
 
 // ---------- Pause / Fotomodus ----------
 function oeffnePause() {
   if (!SP.laeuft || SP.ende) return;
   entsperreMaus();
-  $('pauseInfo').innerHTML = `${SP.modus === 'tag' ? '🗓️ Tagesberg ' + SP.datum : '🎲 Freier Berg'} · Seed ${SP.seed} · ${STUFEN[SP.stufe].n}<br>Zeit ${zeitTxt(SP.zeit)} · Stürze ${SP.stats.stuerze}`;
+  $('pauseInfo').innerHTML = `${SP.modus === 'tag' ? ' Tagesberg ' + SP.datum : ' Freier Berg'} · Seed ${SP.seed} · ${STUFEN[SP.stufe].n}<br>Zeit ${zeitTxt(SP.zeit)} · Stürze ${SP.stats.stuerze}`;
   $('pFoto').classList.toggle('hide', META.gipfel < 1);
   $('pause').classList.remove('hide'); SP.pause = true;
 }
@@ -1953,7 +1954,7 @@ function zeigeMenu() {
   $('menu').classList.remove('hide'); $('hud').classList.add('hide'); $('touch').classList.add('hide');
   const s = ladeSpeicher();
   $('bWeiter').classList.toggle('hide', !s);
-  if (s) $('bWeiter').textContent = '▶ Weiterklettern (' + (s.modus === 'tag' ? 'Tagesberg ' + s.datum : 'Seed ' + s.seed) + ')';
+  if (s) $('bWeiter').textContent = ' Weiterklettern (' + (s.modus === 'tag' ? 'Tagesberg ' + s.datum : 'Seed ' + s.seed) + ')';
   $('bTag').classList.toggle('hide', !PLYON.tagesberg);
 }
 function zumMenu() {
@@ -1962,7 +1963,7 @@ function zumMenu() {
   entsperreMaus(); zeigeMenu();
 }
 function waehleStufe(seed, modus) {
-  $('schwerTitel').textContent = modus === 'tag' ? '🗓️ Tagesberg ' + heuteStr() : '🎲 Freier Berg (Seed ' + seed + ')';
+  $('schwerTitel').textContent = modus === 'tag' ? ' Tagesberg ' + heuteStr() : ' Freier Berg (Seed ' + seed + ')';
   const l = $('schwerListe'); l.innerHTML = '';
   for (const k in STUFEN) {
     const s = STUFEN[k], li = document.createElement('li');
@@ -2000,54 +2001,54 @@ function starteSpiel(seed, modus, stufe, save) {
     touchGreif = false; SP.laeuft = true; SP.ende = false; SP.pause = false; SP.lagerGesehen = {};
     if (!save) speichereLauf(-1);
     if (save) toast('Weiter geht\'s am ' + (save.lager >= 0 ? SP.W.camps[save.lager].name : 'Strand') + '!');
-    else toast(modus === 'tag' ? '🗓️ Der Tagesberg von heute!' : '🎲 Ein neuer Berg!');
+    else toast(modus === 'tag' ? ' Der Tagesberg von heute!' : ' Ein neuer Berg!');
   }, 40);
 }
 
 // ---------- Tafeln ----------
 function zeigeAnleitung() {
   zeigeTafel('So geht\'s', `<div class="anl">
-  <p>🏔️ <b>Ziel:</b> Bring Kiri vom Strand bis ganz oben auf den Gipfel.</p>
-  <p>🎮 <b>Steuerung:</b> ${IST_TOUCH ? 'Linker Daumen = laufen, rechts wischen = umschauen. <b>✋ Greifen</b> antippen (an/aus), <b>⤒</b> springen, <b>🎒</b> Rucksack, <b>👆</b> aufheben.' : '<b>WASD</b> laufen, <b>Maus</b> umschauen, <b>linke oder rechte Maustaste halten</b> = greifen (auch Q), <b>Leertaste</b> springen, <b>Shift</b> rennen, <b>E</b> aufheben/Lager, <b>Tab</b> Rucksack, <b>1–6</b> Gegenstand benutzen, <b>Esc</b> Pause. Gamepad geht auch.'}</p>
-  <p>💪 <b>Kraft-Leiste:</b> Klettern kostet Kraft. Ist sie leer, lässt Kiri los! Auf festen Kanten erholt sie sich. An der Wand gibt <b>Springen</b> einen schnellen Kraftzug nach oben.</p>
-  <p>🩹🍖❄️☠️ <b>Verletzung, Hunger, Kälte und Gift</b> machen die Leiste kürzer (der gestreifte Teil). Verband, Essen, Feuer und Bergminze helfen.</p>
-  <p>🧱 <b>Oberflächen:</b> Ranken halten gut, reißen aber nach ein paar Sekunden. Eis kostet viel Kraft. Nasser Fels bei Regen ist glatt. Brüchiger Fels (rötlich) bricht weg.</p>
-  <p>⛺ <b>Lager:</b> Am Zelt Feuer machen = speichern. Dort kochen, aufwärmen und schlafen. Stürzt du ab, geht es am letzten Lager weiter.</p>
-  <p>🍄 <b>Essen:</b> Nicht alles ist gesund! Was du gegessen hast, steht danach im Sammelbuch.</p>
-  <p>⚠️ <b>Gefahren:</b> Große Stürze, Steinschlag, Dornen, Dornkröten, Klippenkrähen, diebische Firnwiesel, Kälte in der Nacht und im Sturm.</p>
-  <p>🪨 Am Strand steht ein kleiner <b>Übungsfelsen</b> – probier dort das Klettern aus.</p></div>`);
+  <p> <b>Ziel:</b> Bring Kiri vom Strand bis ganz oben auf den Gipfel.</p>
+  <p> <b>Steuerung:</b> ${IST_TOUCH ? 'Linker Daumen = laufen, rechts wischen = umschauen. <b> Greifen</b> antippen (an/aus), <b>⤒</b> springen, <b></b> Rucksack, <b></b> aufheben.' : '<b>WASD</b> laufen, <b>Maus</b> umschauen, <b>linke oder rechte Maustaste halten</b> = greifen (auch Q), <b>Leertaste</b> springen, <b>Shift</b> rennen, <b>E</b> aufheben/Lager, <b>Tab</b> Rucksack, <b>1–6</b> Gegenstand benutzen, <b>Esc</b> Pause. Gamepad geht auch.'}</p>
+  <p> <b>Kraft-Leiste:</b> Klettern kostet Kraft. Ist sie leer, lässt Kiri los! Auf festen Kanten erholt sie sich. An der Wand gibt <b>Springen</b> einen schnellen Kraftzug nach oben.</p>
+  <p> <b>Verletzung, Hunger, Kälte und Gift</b> machen die Leiste kürzer (der gestreifte Teil). Verband, Essen, Feuer und Bergminze helfen.</p>
+  <p> <b>Oberflächen:</b> Ranken halten gut, reißen aber nach ein paar Sekunden. Eis kostet viel Kraft. Nasser Fels bei Regen ist glatt. Brüchiger Fels (rötlich) bricht weg.</p>
+  <p> <b>Lager:</b> Am Zelt Feuer machen = speichern. Dort kochen, aufwärmen und schlafen. Stürzt du ab, geht es am letzten Lager weiter.</p>
+  <p> <b>Essen:</b> Nicht alles ist gesund! Was du gegessen hast, steht danach im Sammelbuch.</p>
+  <p> <b>Gefahren:</b> Große Stürze, Steinschlag, Dornen, Dornkröten, Klippenkrähen, diebische Firnwiesel, Kälte in der Nacht und im Sturm.</p>
+  <p> Am Strand steht ein kleiner <b>Übungsfelsen</b> – probier dort das Klettern aus.</p></div>`);
 }
 function zeigeBuch() {
   const n = ESSBAR.filter(k => META.buch[k]).length;
-  zeigeTafel('📖 Sammelbuch (' + n + '/' + ESSBAR.length + ')', '<ul class="liste">' + ESSBAR.map(k => {
+  zeigeTafel(' Sammelbuch (' + n + '/' + ESSBAR.length + ')', '<ul class="liste">' + ESSBAR.map(k => {
     const it = ITEMS[k], bek = META.buch[k];
-    return `<li class="${bek ? '' : 'zu'}"><span class="ic">${bek ? it.ic : '❔'}</span><div><b>${bek ? it.n : '???'}</b><span class="klein-text">${bek ? it.txt : 'Noch nicht probiert.'}</span></div></li>`;
+    return `<li class="${bek ? '' : 'zu'}"><span class="ic">${bek ? it.ic : ''}</span><div><b>${bek ? it.n : '???'}</b><span class="klein-text">${bek ? it.txt : 'Noch nicht probiert.'}</span></div></li>`;
   }).join('') + '</ul>');
 }
 function zeigeAbzeichen() {
-  zeigeTafel('🏅 Abzeichen (' + anzAbz(META) + '/' + ABZ.length + ')', '<ul class="liste">' + ABZ.map(a => `<li class="${META.abz[a.id] ? '' : 'zu'}"><span class="ic">${a.ic}</span><div><b>${a.n}</b><span class="klein-text">${a.txt}</span></div></li>`).join('') + '</ul>');
+  zeigeTafel(' Abzeichen (' + anzAbz(META) + '/' + ABZ.length + ')', '<ul class="liste">' + ABZ.map(a => `<li class="${META.abz[a.id] ? '' : 'zu'}"><span class="ic">${a.ic}</span><div><b>${a.n}</b><span class="klein-text">${a.txt}</span></div></li>`).join('') + '</ul>');
 }
 function zeigeBestenliste() {
   const b = META.best, l = META.laeufe.slice().sort((a, b) => a.zeit - b.zeit).slice(0, 8);
-  zeigeTafel('🏆 Bestenliste', `<ul class="liste">
-  <li><span class="ic">⏱️</span><div><b>Schnellster Gipfel</b><span class="klein-text">${b.zeit ? zeitTxt(b.zeit) : '–'}</span></div></li>
-  <li><span class="ic">🦅</span><div><b>Wenigste Stürze</b><span class="klein-text">${b.stuerze !== null ? b.stuerze : '–'}</span></div></li>
-  <li><span class="ic">🗓️</span><div><b>Tagesberg-Serie</b><span class="klein-text">Aktuell ${META.serie.n} · Rekord ${META.serie.max}</span></div></li>
-  <li><span class="ic">🏔️</span><div><b>Gipfel insgesamt</b><span class="klein-text">${META.gipfel}</span></div></li></ul>
+  zeigeTafel(' Bestenliste', `<ul class="liste">
+  <li><span class="ic"></span><div><b>Schnellster Gipfel</b><span class="klein-text">${b.zeit ? zeitTxt(b.zeit) : '–'}</span></div></li>
+  <li><span class="ic"></span><div><b>Wenigste Stürze</b><span class="klein-text">${b.stuerze !== null ? b.stuerze : '–'}</span></div></li>
+  <li><span class="ic"></span><div><b>Tagesberg-Serie</b><span class="klein-text">Aktuell ${META.serie.n} · Rekord ${META.serie.max}</span></div></li>
+  <li><span class="ic"></span><div><b>Gipfel insgesamt</b><span class="klein-text">${META.gipfel}</span></div></li></ul>
   <h3 style="margin:14px 0 6px">Deine besten Läufe</h3><ul class="liste">${l.length ? l.map((x, i) => `<li><span class="ic">${i + 1}.</span><div><b>${zeitTxt(x.zeit)} · ${x.stuerze} Stürze</b><span class="klein-text">${x.modus === 'tag' ? 'Tagesberg ' + x.datum : 'Seed ' + x.seed} · ${STUFEN[x.stufe].n}</span></div></li>`).join('') : '<li>Noch kein Gipfel – los geht\'s!</li>'}</ul>`);
 }
 function zeigeKleidung() {
   const reihe = (titel, liste, key) => `<h3 style="margin:10px 0 6px">${titel}</h3><div class="wahl" style="flex-wrap:wrap">` + liste.map(x => {
     const frei = x.frei(META);
-    return `<button data-k="${key}" data-v="${x.id}" class="${META[key] === x.id ? 'an' : ''}" ${frei ? '' : 'disabled style="opacity:.4"'}>${x.farbe !== undefined ? `<span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#${x.farbe.toString(16).padStart(6, '0')}"></span> ` : ''}${x.n}${frei ? '' : '<br><small>🔒 ' + x.wie + '</small>'}</button>`;
+    return `<button data-k="${key}" data-v="${x.id}" class="${META[key] === x.id ? 'an' : ''}" ${frei ? '' : 'disabled style="opacity:.4"'}>${x.farbe !== undefined ? `<span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:#${x.farbe.toString(16).padStart(6, '0')}"></span> ` : ''}${x.n}${frei ? '' : '<br><small> ' + x.wie + '</small>'}</button>`;
   }).join('') + '</div>';
-  zeigeTafel('🧢 Kleidung & Start', reihe('Mützen', MUETZEN, 'muetze') + reihe('Jacken', JACKEN, 'jacke') + reihe('Start-Werkzeug', STARTWERK, 'startwerk') +
-    `<p class="klein-text">📷 Fotomodus: ${META.gipfel >= 1 ? 'freigeschaltet (im Pause-Menü)' : '🔒 nach dem ersten Gipfel'}</p>`);
+  zeigeTafel(' Kleidung & Start', reihe('Mützen', MUETZEN, 'muetze') + reihe('Jacken', JACKEN, 'jacke') + reihe('Start-Werkzeug', STARTWERK, 'startwerk') +
+    `<p class="klein-text"> Fotomodus: ${META.gipfel >= 1 ? 'freigeschaltet (im Pause-Menü)' : ' nach dem ersten Gipfel'}</p>`);
   document.querySelectorAll('#tInhalt [data-k]').forEach(b => b.onclick = () => { META[b.dataset.k] = b.dataset.v; speichereMeta(); if (G.ok && G.figur) kleideFigur(); zeigeKleidung(); });
 }
 function zeigeOptionen() {
   const g = META.grafik;
-  zeigeTafel('⚙️ Ton & Grafik', `<b>Ton</b><div class="wahl"><button id="oTonAn" class="${META.ton ? 'an' : ''}">🔊 An</button><button id="oTonAus" class="${!META.ton ? 'an' : ''}">🔇 Aus</button></div>
+  zeigeTafel(' Ton & Grafik', `<b>Ton</b><div class="wahl"><button id="oTonAn" class="${META.ton ? 'an' : ''}"> An</button><button id="oTonAus" class="${!META.ton ? 'an' : ''}"> Aus</button></div>
   <b>Grafik</b><div class="wahl">${['auto', 'niedrig', 'mittel', 'hoch'].map(q => `<button data-q="${q}" class="${g === q ? 'an' : ''}">${{ auto: 'Auto', niedrig: 'Niedrig', mittel: 'Mittel', hoch: 'Hoch' }[q]}</button>`).join('')}</div>
   <p class="klein-text">Bei „Auto“ senkt das Spiel die Grafik von selbst, wenn es ruckelt.</p>`);
   $('oTonAn').onclick = () => { META.ton = true; Ton.setAn(true); speichereMeta(); zeigeOptionen(); };
@@ -2061,12 +2062,12 @@ function updateTutorial() {
   const p = SP.p, W = SP.W, u = W.uebung, T = IST_TOUCH;
   const beere = W.dinge.find(d => d.x === u.x && d.z === u.z);
   const texte = [
-    '👉 Lauf zum Übungsfelsen neben dem Lager (der graue Felsen).',
-    T ? '✋ Lauf an die Wand und tipp auf „Greifen“.' : '✋ Lauf an die Wand und halte eine Maustaste gedrückt.',
-    T ? '⬆ Schieb den Stick nach oben. Achte auf die grüne Kraft-Leiste!' : '⬆ Drück W zum Hochklettern. Achte auf die grüne Kraft-Leiste!',
-    T ? '🍊 Oben liegen Beeren – tipp auf 👆 zum Aufheben.' : '🍊 Oben liegen Beeren – drück E zum Aufheben.',
-    T ? '⛺ Super! Geh jetzt zum Zelt und tipp 👆: Feuer machen = Speichern.' : '⛺ Super! Geh jetzt zum Zelt und drück E: Feuer machen = Speichern.',
-    '🏔️ Jetzt rauf auf den Berg! Der Pfeil oben rechts zeigt zum nächsten Lager. Viel Glück!'
+    ' Lauf zum Übungsfelsen neben dem Lager (der graue Felsen).',
+    T ? ' Lauf an die Wand und tipp auf „Greifen“.' : ' Lauf an die Wand und halte eine Maustaste gedrückt.',
+    T ? ' Schieb den Stick nach oben. Achte auf die grüne Kraft-Leiste!' : ' Drück W zum Hochklettern. Achte auf die grüne Kraft-Leiste!',
+    T ? ' Oben liegen Beeren – tipp auf  zum Aufheben.' : ' Oben liegen Beeren – drück E zum Aufheben.',
+    T ? ' Super! Geh jetzt zum Zelt und tipp : Feuer machen = Speichern.' : ' Super! Geh jetzt zum Zelt und drück E: Feuer machen = Speichern.',
+    ' Jetzt rauf auf den Berg! Der Pfeil oben rechts zeigt zum nächsten Lager. Viel Glück!'
   ];
   const s = SP.tut;
   if (s === 0 && Math.hypot(p.x - u.x, p.z - u.z) < 7) SP.tut = 1;
@@ -2084,7 +2085,7 @@ function updateTutorial() {
 function gibAbzeichen(id, laut) {
   if (META.abz[id]) return false;
   META.abz[id] = heuteStr(); speichereMeta();
-  if (laut) { const a = ABZ.find(x => x.id === id); Ton.fanfare(); toast('🏅 Abzeichen: ' + a.n); }
+  if (laut) { const a = ABZ.find(x => x.id === id); Ton.fanfare(); toast(' Abzeichen: ' + a.n); }
   return true;
 }
 function pruefeLaufAbzeichen() {
@@ -2114,15 +2115,15 @@ function gipfelErreicht() {
   pr('buch', ESSBAR.every(k => META.buch[k])); pr('nacht', istNacht()); pr('hakenlos', st.haken === 0); pr('serie3', META.serie.n >= 3);
   speichereMeta(); lsDel(SAVE_KEY);
   const freiNeu = [...MUETZEN, ...JACKEN, ...STARTWERK].filter(x => x.frei(META)).map(x => x.n).filter(n => !freiVorher.includes(n));
-  if (!fotoVorher) freiNeu.push('📷 Fotomodus');
+  if (!fotoVorher) freiNeu.push(' Fotomodus');
   Ton.fanfare();
   $('hud').classList.add('hide'); $('touch').classList.add('hide');
   $('endeText').innerHTML = `<div class="klein-text">Kiri steht auf ${Math.round(SP.W.GIPFEL_Y * 5)} m und läutet die Gipfelglocke!</div>
-  <div class="stat"><span>⏱ Zeit</span><b>${zeitTxt(z)}${neuBest ? ' 🏆 Rekord!' : ''}</b><span>💥 Stürze</span><b>${st.stuerze}</b><span>😵 Abgestürzt</span><b>${st.tode}×</b>
-  <span>🍽️ Sorten gegessen</span><b>${Object.keys(st.gegessen).length}</b><span>🍳 Gekocht</span><b>${st.gekocht}</b><span>📌 Haken / 🪢 Seile</span><b>${st.haken} / ${st.seil}</b>
-  <span>Stufe</span><b>${STUFEN[SP.stufe].n}</b>${SP.modus === 'tag' ? `<span>🗓️ Tagesberg-Serie</span><b>${META.serie.n}</b>` : ''}</div>
-  ${neu.map(a => `<div class="abzneu">🏅 Neues Abzeichen: ${a.ic} ${a.n}</div>`).join('')}
-  ${freiNeu.map(n => `<div class="abzneu">🎁 Freigeschaltet: ${n}</div>`).join('')}`;
+  <div class="stat"><span> Zeit</span><b>${zeitTxt(z)}${neuBest ? '  Rekord!' : ''}</b><span> Stürze</span><b>${st.stuerze}</b><span> Abgestürzt</span><b>${st.tode}×</b>
+  <span> Sorten gegessen</span><b>${Object.keys(st.gegessen).length}</b><span> Gekocht</span><b>${st.gekocht}</b><span> Haken /  Seile</span><b>${st.haken} / ${st.seil}</b>
+  <span>Stufe</span><b>${STUFEN[SP.stufe].n}</b>${SP.modus === 'tag' ? `<span> Tagesberg-Serie</span><b>${META.serie.n}</b>` : ''}</div>
+  ${neu.map(a => `<div class="abzneu"> Neues Abzeichen: ${a.ic} ${a.n}</div>`).join('')}
+  ${freiNeu.map(n => `<div class="abzneu"> Freigeschaltet: ${n}</div>`).join('')}`;
   setTimeout(() => { $('ende').classList.remove('hide'); }, 2500);
   // Glocke
   [0, 900, 1800].forEach(t => setTimeout(() => { Ton.ton(660, 2.2, 'sine', 0.2); Ton.ton(1320, 1.5, 'sine', 0.08); }, t));
@@ -2131,7 +2132,7 @@ function gipfelErreicht() {
 $('eMenu').onclick = () => zumMenu();
 function spielVorbei(grund) {
   lsDel(SAVE_KEY);
-  dialog('⛔ Keine Leben mehr', grund + '<br>Der Lauf ist vorbei. Versuch es gleich noch einmal!', [['Zum Hauptmenü', () => zumMenu()]]);
+  dialog(' Keine Leben mehr', grund + '<br>Der Lauf ist vorbei. Versuch es gleich noch einmal!', [['Zum Hauptmenü', () => zumMenu()]]);
 }
 
 // ---------- Plyon: Notfall-Knopf und Einstellungen ----------
@@ -2210,7 +2211,7 @@ function bild(jetzt) {
     perfSumme += dt; perfN++; perfT += dt;
     if (perfT > 4) {
       const mittel = perfSumme / perfN;
-      if (mittel > 0.03 && G.qn !== 'niedrig' && autoGesenkt < 2) { autoGesenkt++; setzeQualitaet(G.qn === 'hoch' ? 'mittel' : 'niedrig'); toast('⚙️ Grafik automatisch gesenkt, damit es flüssig läuft.'); }
+      if (mittel > 0.03 && G.qn !== 'niedrig' && autoGesenkt < 2) { autoGesenkt++; setzeQualitaet(G.qn === 'hoch' ? 'mittel' : 'niedrig'); toast(' Grafik automatisch gesenkt, damit es flüssig läuft.'); }
       perfSumme = perfN = perfT = 0;
     }
   }

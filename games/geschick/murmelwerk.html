@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head>
+<script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="plyon:size" content="360x540">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -194,7 +195,7 @@ svg{display:block}
 <!-- HUD -->
 <div id="hud" class="hidden">
   <div class="hl"><div id="hLevel" class="chip">1-1</div><div id="hTime" class="chip">0:00.0</div></div>
-  <div class="hc"><div id="hGems" class="chip">💎 0/0</div></div>
+  <div class="hc"><div id="hGems" class="chip"> 0/0</div></div>
   <button id="bPause" class="hbtn" aria-label="Pause"><svg width="22" height="22" viewBox="0 0 22 22"><rect x="4" y="3" width="5" height="16" rx="2" fill="#fff"/><rect x="13" y="3" width="5" height="16" rx="2" fill="#fff"/></svg></button>
 </div>
 <div id="hint"></div>
@@ -213,16 +214,16 @@ svg{display:block}
 <div id="sStart" class="screen hidden">
   <div class="logo"><h1>Murmel<em>werk</em></h1><p>Roll, spring und sammle dich durch 5 Welten!</p></div>
   <div class="startbox">
-    <button id="stPlay" class="btn primary">▶ Spielen</button>
-    <button id="stMap" class="btn">🗺️ Levelkarte</button>
+    <button id="stPlay" class="btn primary"> Spielen</button>
+    <button id="stMap" class="btn"> Levelkarte</button>
     <div class="startrow">
-      <button id="stHelp" class="btn small">❓ So geht's</button>
-      <button id="stShop" class="btn small">🔧 Werkstatt</button>
+      <button id="stHelp" class="btn small"> So geht's</button>
+      <button id="stShop" class="btn small"> Werkstatt</button>
     </div>
     <div class="startrow">
-      <button id="stBadges" class="btn small">🏅 Abzeichen</button>
-      <button id="stSet" class="btn small">⚙️ Optionen</button>
-      <button id="stSound" class="btn small icon" aria-label="Ton an/aus">🔊</button>
+      <button id="stBadges" class="btn small"> Abzeichen</button>
+      <button id="stSet" class="btn small"> Optionen</button>
+      <button id="stSound" class="btn small icon" aria-label="Ton an/aus"></button>
     </div>
   </div>
 </div>
@@ -230,17 +231,17 @@ svg{display:block}
 <!-- Levelkarte -->
 <div id="sMap" class="screen dim hidden">
   <div class="panel wide">
-    <div class="topbar"><button id="mpBack" class="btn icon" aria-label="Zurück">←</button><h2>Levelkarte</h2><span id="mpStars" class="pill">⭐ 0</span><span id="mpGems" class="pill">💎 0</span></div>
+    <div class="topbar"><button id="mpBack" class="btn icon" aria-label="Zurück">←</button><h2>Levelkarte</h2><span id="mpStars" class="pill"> 0</span><span id="mpGems" class="pill"> 0</span></div>
     <div class="wsel"><button id="mpPrev" class="btn icon" aria-label="Vorherige Welt">‹</button><div id="mpWorld" class="wcard"></div><button id="mpNext" class="btn icon" aria-label="Nächste Welt">›</button></div>
     <div class="scroll"><div id="mpGrid" class="lgrid"></div></div>
-    <div class="btnrow"><button id="mpShop" class="btn small">🔧 Werkstatt</button><button id="mpBadges" class="btn small">🏅 Abzeichen</button></div>
+    <div class="btnrow"><button id="mpShop" class="btn small"> Werkstatt</button><button id="mpBadges" class="btn small"> Abzeichen</button></div>
   </div>
 </div>
 
 <!-- Werkstatt -->
 <div id="sShop" class="screen dim hidden">
   <div class="panel wide">
-    <div class="topbar"><button id="shBack" class="btn icon" aria-label="Zurück">←</button><h2>Werkstatt</h2><span id="shGems" class="pill">💎 0</span></div>
+    <div class="topbar"><button id="shBack" class="btn icon" aria-label="Zurück">←</button><h2>Werkstatt</h2><span id="shGems" class="pill"> 0</span></div>
     <div class="tabs"><button id="shT1" class="btn small sel">Upgrades</button><button id="shT2" class="btn small">Murmeln</button></div>
     <p class="muted" id="shInfo" style="text-align:center;font-size:14px">Kristalle bekommst du in den Leveln. Für jeden neuen Stern gibt es 5 extra.</p>
     <div class="scroll"><div id="shGrid" class="grid2"></div></div>
@@ -287,11 +288,11 @@ svg{display:block}
   <div class="panel" style="width:min(400px,100%)">
     <h2>Pause</h2>
     <p id="psInfo" class="muted" style="text-align:center"></p>
-    <button id="psGo" class="btn primary">▶ Weiter</button>
-    <button id="psCp" class="btn">🚩 Zum Kontrollpunkt</button>
+    <button id="psGo" class="btn primary"> Weiter</button>
+    <button id="psCp" class="btn"> Zum Kontrollpunkt</button>
     <button id="psRestart" class="btn">↻ Neu starten</button>
-    <button id="psHelp" class="btn">❓ Anleitung</button>
-    <div class="btnrow"><button id="psSound" class="btn small">🔊 Ton</button><button id="psMap" class="btn small">🗺️ Karte</button></div>
+    <button id="psHelp" class="btn"> Anleitung</button>
+    <div class="btnrow"><button id="psSound" class="btn small"> Ton</button><button id="psMap" class="btn small"> Karte</button></div>
   </div>
 </div>
 
@@ -302,8 +303,8 @@ svg{display:block}
     <div class="stars" id="rsStars"></div>
     <div class="rlines" id="rsLines"></div>
     <div id="rsExtra" style="text-align:center;font-weight:800"></div>
-    <div class="btnrow"><button id="rsMap" class="btn small">🗺️ Karte</button><button id="rsAgain" class="btn small">↻ Nochmal</button></div>
-    <button id="rsNext" class="btn primary">Weiter ▶</button>
+    <div class="btnrow"><button id="rsMap" class="btn small"> Karte</button><button id="rsAgain" class="btn small">↻ Nochmal</button></div>
+    <button id="rsNext" class="btn primary">Weiter </button>
   </div>
 </div>
 
@@ -351,23 +352,23 @@ svg{display:block}
 //   Anhängsel: c3 = 3 Kristalle in einer Reihe, z3 = 3 Kristalle im Zickzack
 
 const WORLDS = [
-  { id: 'werk', name: 'Werkstatt', sub: 'Holz, Messing und Zahnräder', need: 0, icon: '⚙️',
+  { id: 'werk', name: 'Werkstatt', sub: 'Holz, Messing und Zahnräder', need: 0, icon: '',
     sky: ['#ffe2b8', '#f0a868', '#b8643a'], fog: 0xf2bb8a, fogFar: 70, hemi: [0xfff1dd, 0x6b4a32], sun: 0xfff0d8,
     floor: [0xd59a5e, 0xc4874d], side: 0x8a5a36, rail: 0x6e4428, plat: 0x5aa9e6, accent: 0xffd35a, deco: 'gear', decoCol: [0xa8844a, 0x7a5230, 0xc09858],
     music: { bpm: 96, root: 57, scale: [0, 2, 4, 7, 9] } },
-  { id: 'frost', name: 'Frostgipfel', sub: 'Eis, Schnee und schmale Grate', need: 10, icon: '❄️',
+  { id: 'frost', name: 'Frostgipfel', sub: 'Eis, Schnee und schmale Grate', need: 10, icon: '',
     sky: ['#eaf6ff', '#9fd0f2', '#4f86c6'], fog: 0xb9dcf5, fogFar: 72, hemi: [0xf2f8ff, 0x4c6a8a], sun: 0xffffff,
     floor: [0xeef4fa, 0xdce8f3], side: 0x8fb0cf, rail: 0x5f86ad, plat: 0xff8c5a, accent: 0x7ff0ff, deco: 'ice', decoCol: [0xbfe6ff, 0x8cc8f0, 0xffffff],
     music: { bpm: 84, root: 62, scale: [0, 2, 3, 7, 9] } },
-  { id: 'duene', name: 'Sonnendüne', sub: 'Sand, Turbo und Sprungfedern', need: 22, icon: '🏜️',
+  { id: 'duene', name: 'Sonnendüne', sub: 'Sand, Turbo und Sprungfedern', need: 22, icon: '',
     sky: ['#fff3c4', '#ffc56b', '#e07a3a'], fog: 0xf7cf8a, fogFar: 70, hemi: [0xfff4d6, 0x8a5a2a], sun: 0xfff2c8,
     floor: [0xe8c28a, 0xdcb47a], side: 0xa8784a, rail: 0x8a5532, plat: 0x3fc2a6, accent: 0x5af0d0, deco: 'desert', decoCol: [0xd9a860, 0x5b9a4a, 0xc98d4e],
     music: { bpm: 104, root: 60, scale: [0, 1, 4, 5, 7, 8] } },
-  { id: 'nacht', name: 'Nachtwerk', sub: 'Neon, Laufbänder und Schalter', need: 36, icon: '🌙',
+  { id: 'nacht', name: 'Nachtwerk', sub: 'Neon, Laufbänder und Schalter', need: 36, icon: '',
     sky: ['#3a2a6e', '#1c1640', '#0a0818'], fog: 0x1c1640, fogFar: 62, hemi: [0x8a7ad8, 0x1a1030], sun: 0xc8c0ff,
     floor: [0x3c3a68, 0x34325c], side: 0x24224a, rail: 0x2be0ff, plat: 0xff5ad0, accent: 0x7dffb0, deco: 'neon', decoCol: [0x2be0ff, 0xff5ad0, 0xffd35a],
     music: { bpm: 110, root: 55, scale: [0, 3, 5, 7, 10] } },
-  { id: 'wolke', name: 'Wolkenreich', sub: 'Wind, Wippen und weite Sprünge', need: 50, icon: '☁️',
+  { id: 'wolke', name: 'Wolkenreich', sub: 'Wind, Wippen und weite Sprünge', need: 50, icon: '',
     sky: ['#ffffff', '#c6e4ff', '#8ab8f0'], fog: 0xd8ecff, fogFar: 80, hemi: [0xffffff, 0x7a90c0], sun: 0xfff8e8,
     floor: [0xe6def8, 0xd8cef2], side: 0xa494d8, rail: 0x9a86e0, plat: 0xffb14a, accent: 0xff7ad8, deco: 'cloud', decoCol: [0xffffff, 0xf2f6ff, 0xffe8f6],
     music: { bpm: 88, root: 64, scale: [0, 2, 4, 7, 11] } },
@@ -460,10 +461,10 @@ const SKINS = [
 ];
 
 const UPGRADES = [
-  { id: 'jump', name: 'Sprungfeder', icon: '🦘', desc: 'Du springst höher und weiter.', prices: [40, 100, 200] },
-  { id: 'grip', name: 'Griffring', icon: '🛞', desc: 'Schneller beschleunigen und besser lenken.', prices: [40, 100, 200] },
-  { id: 'mag', name: 'Kristall-Magnet', icon: '🧲', desc: 'Kristalle in der Nähe fliegen zu dir.', prices: [60, 140, 260] },
-  { id: 'hover', name: 'Schwebeflügel', icon: '🪶', desc: 'Halte ⤒ in der Luft gedrückt, um langsam zu fallen.', prices: [300] },
+  { id: 'jump', name: 'Sprungfeder', icon: '', desc: 'Du springst höher und weiter.', prices: [40, 100, 200] },
+  { id: 'grip', name: 'Griffring', icon: '', desc: 'Schneller beschleunigen und besser lenken.', prices: [40, 100, 200] },
+  { id: 'mag', name: 'Kristall-Magnet', icon: '', desc: 'Kristalle in der Nähe fliegen zu dir.', prices: [60, 140, 260] },
+  { id: 'hover', name: 'Schwebeflügel', icon: '', desc: 'Halte ⤒ in der Luft gedrückt, um langsam zu fallen.', prices: [300] },
 ];
 function ballStats(up) {
   up = up || {};
@@ -474,23 +475,23 @@ function ballStats(up) {
 }
 
 const BADGES = [
-  { id: 'erste', icon: '🎉', name: 'Erste Runde', desc: 'Schaffe dein erstes Level.' },
-  { id: 'w1', icon: '⚙️', name: 'Werkstatt-Profi', desc: 'Schaffe alle Level der Werkstatt.' },
-  { id: 'w2', icon: '❄️', name: 'Frost-Profi', desc: 'Schaffe alle Level am Frostgipfel.' },
-  { id: 'w3', icon: '🏜️', name: 'Dünen-Profi', desc: 'Schaffe alle Level der Sonnendüne.' },
-  { id: 'w4', icon: '🌙', name: 'Nacht-Profi', desc: 'Schaffe alle Level im Nachtwerk.' },
-  { id: 'w5', icon: '☁️', name: 'Wolken-Profi', desc: 'Schaffe alle Level im Wolkenreich. Belohnung: Sternenmurmel!' },
-  { id: 'k100', icon: '💎', name: 'Kristallsammler', desc: 'Sammle insgesamt 100 Kristalle.' },
-  { id: 'k500', icon: '👑', name: 'Kristallkönig', desc: 'Sammle insgesamt 500 Kristalle.' },
-  { id: 's40', icon: '⭐', name: 'Sternenfänger', desc: 'Sammle 40 Sterne.' },
-  { id: 's80', icon: '🌟', name: 'Sternenjäger', desc: 'Sammle 80 Sterne.' },
-  { id: 's120', icon: '🏆', name: 'Alle Sterne!', desc: 'Sammle alle 120 Sterne. Belohnung: Goldmurmel!' },
-  { id: 'felsenfest', icon: '🪨', name: 'Felsenfest', desc: 'Schaffe ein Level ab Welt 3, ohne runterzufallen.' },
-  { id: 'blitz', icon: '⚡', name: 'Blitzmurmel', desc: 'Hol in 10 Leveln den Zeit-Stern.' },
-  { id: 'hopser', icon: '🐸', name: 'Hüpfer', desc: 'Springe 300-mal.' },
-  { id: 'sammler', icon: '🎨', name: 'Murmel-Sammler', desc: 'Besitze 5 Murmeln.' },
-  { id: 'tueftler', icon: '🔧', name: 'Tüftler', desc: 'Bau ein Upgrade ganz aus.' },
-  { id: 'bonus', icon: '🏝️', name: 'Inselspringer', desc: 'Sammle alle Kristalle einer Bonus-Insel.' },
+  { id: 'erste', icon: '', name: 'Erste Runde', desc: 'Schaffe dein erstes Level.' },
+  { id: 'w1', icon: '', name: 'Werkstatt-Profi', desc: 'Schaffe alle Level der Werkstatt.' },
+  { id: 'w2', icon: '', name: 'Frost-Profi', desc: 'Schaffe alle Level am Frostgipfel.' },
+  { id: 'w3', icon: '', name: 'Dünen-Profi', desc: 'Schaffe alle Level der Sonnendüne.' },
+  { id: 'w4', icon: '', name: 'Nacht-Profi', desc: 'Schaffe alle Level im Nachtwerk.' },
+  { id: 'w5', icon: '', name: 'Wolken-Profi', desc: 'Schaffe alle Level im Wolkenreich. Belohnung: Sternenmurmel!' },
+  { id: 'k100', icon: '', name: 'Kristallsammler', desc: 'Sammle insgesamt 100 Kristalle.' },
+  { id: 'k500', icon: '', name: 'Kristallkönig', desc: 'Sammle insgesamt 500 Kristalle.' },
+  { id: 's40', icon: '', name: 'Sternenfänger', desc: 'Sammle 40 Sterne.' },
+  { id: 's80', icon: '', name: 'Sternenjäger', desc: 'Sammle 80 Sterne.' },
+  { id: 's120', icon: '', name: 'Alle Sterne!', desc: 'Sammle alle 120 Sterne. Belohnung: Goldmurmel!' },
+  { id: 'felsenfest', icon: '', name: 'Felsenfest', desc: 'Schaffe ein Level ab Welt 3, ohne runterzufallen.' },
+  { id: 'blitz', icon: '', name: 'Blitzmurmel', desc: 'Hol in 10 Leveln den Zeit-Stern.' },
+  { id: 'hopser', icon: '', name: 'Hüpfer', desc: 'Springe 300-mal.' },
+  { id: 'sammler', icon: '', name: 'Murmel-Sammler', desc: 'Besitze 5 Murmeln.' },
+  { id: 'tueftler', icon: '', name: 'Tüftler', desc: 'Bau ein Upgrade ganz aus.' },
+  { id: 'bonus', icon: '', name: 'Inselspringer', desc: 'Sammle alle Kristalle einer Bonus-Insel.' },
 ];
 
 // Zielzeiten für den Zeit-Stern (Sekunden). Erzeugt vom Test-Bot (test/bot.html):
@@ -1969,7 +1970,7 @@ function startLevel(i, asDemo) {
   updHud(true);
   const par = levelPar(L);
   sim.par = par;
-  banner(L.id + '  ' + L.n, '💎 ' + sim.lv.crystals.length + ' Kristalle · ⏱ Zielzeit ' + fmtPar(par));
+  banner(L.id + '  ' + L.n, ' ' + sim.lv.crystals.length + ' Kristalle ·  Zielzeit ' + fmtPar(par));
   Snd.music(true);
   try { $('c').focus({ preventScroll: true }); } catch (e) {}
 }
@@ -1987,10 +1988,10 @@ function updHud(force) {
   const t = Math.floor(sim.time * 10);
   if (t !== lastHudT || force) {
     lastHudT = t;
-    $('hTime').textContent = '⏱ ' + fmtTime(sim.time);
+    $('hTime').textContent = ' ' + fmtTime(sim.time);
     $('hTime').classList.toggle('over', sim.time > sim.par);
   }
-  if (force) $('hGems').textContent = '💎 ' + sim.got + '/' + sim.lv.crystals.length;
+  if (force) $('hGems').textContent = ' ' + sim.got + '/' + sim.lv.crystals.length;
 }
 
 // ---------- Ereignisse aus der Physik ----------
@@ -2003,9 +2004,9 @@ function handleEvents() {
         Snd.crystal(combo);
         Gfx.burst(sim.lv.crystals[e.i].p, 14, WORLDS[curL.w].accent, 4, 1, 3, 0.6);
         save.gems++; save.st.crys++; dirty = true;
-        $('hGems').textContent = '💎 ' + sim.got + '/' + sim.lv.crystals.length;
+        $('hGems').textContent = ' ' + sim.got + '/' + sim.lv.crystals.length;
         $('hGems').classList.remove('pop'); void $('hGems').offsetWidth; $('hGems').classList.add('pop');
-        if (sim.got === sim.lv.crystals.length) showHint('Alle Kristalle gesammelt! ⭐', false, 2.5);
+        if (sim.got === sim.lv.crystals.length) showHint('Alle Kristalle gesammelt! ', false, 2.5);
         break;
       }
       case 'jump': Snd.jump(); save.st.jumps++; break;
@@ -2014,7 +2015,7 @@ function handleEvents() {
       case 'bounce': Snd.bounce(); Gfx.burst(b.p, 16, 0xff6a80, 4, 2, 6, 0.6); break;
       case 'boost': Snd.boost(); Gfx.burst(b.p, 14, 0xffb02e, 3, 0.5, 0, 0.5); break;
       case 'push': Snd.push(); cam.shake = 0.12; break;
-      case 'cp': Snd.cp(); showHint('Kontrollpunkt! 🚩 Hier geht es weiter, wenn du runterfällst.', false, 3); Gfx.burst(sim.lv.cps[e.i].flag || b.p, 20, 0x3fe07a, 4, 2, 5, 0.8); break;
+      case 'cp': Snd.cp(); showHint('Kontrollpunkt!  Hier geht es weiter, wenn du runterfällst.', false, 3); Gfx.burst(sim.lv.cps[e.i].flag || b.p, 20, 0x3fe07a, 4, 2, 5, 0.8); break;
       case 'switch': Snd.sw(); showHint('Klick! Die Brücke kommt hoch.', false, 3); cam.shake = 0.08; break;
       case 'hint': if (curL.hints && curL.hints[e.i]) showHint(curL.hints[e.i], false, 5); break;
       case 'fall':
@@ -2056,15 +2057,15 @@ function finish() {
   const lab = ['Ziel erreicht', 'Alle Kristalle<br>' + sim.got + '/' + tot, 'Unter ' + fmtPar(sim.par)];
   $('rsStars').innerHTML = lab.map((l, k) => `<div class="star" id="rs${k}">${starSvg(false)}<small>${l}</small></div>`).join('');
   $('rsLines').innerHTML = `<div><small>Zeit</small>${fmtTime(sim.time)}${newRec ? ' <span class="newrec">Rekord!</span>' : ''}</div><div><small>Bestzeit</small>${fmtTime(r.t)}</div>` +
-    `<div><small>Kristalle</small>💎 ${sim.got}/${tot}</div><div><small>Stürze</small>${sim.falls}</div>`;
+    `<div><small>Kristalle</small> ${sim.got}/${tot}</div><div><small>Stürze</small>${sim.falls}</div>`;
   const ex = [];
-  if (bonus) ex.push('+' + bonus + ' 💎 für neue Sterne!');
+  if (bonus) ex.push('+' + bonus + '  für neue Sterne!');
   if (!got[1]) ex.push('Tipp: Es fehlen noch ' + (tot - sim.got) + ' Kristalle.');
   else if (!got[2]) ex.push('Tipp: Schaffst du es unter ' + fmtPar(sim.par) + '?');
   $('rsExtra').textContent = ex.join(' ');
   const next = L.i + 1;
   $('rsNext').classList.toggle('hidden', !(next < LEVELS.length && levelOpen(next)));
-  if (next < LEVELS.length && !levelOpen(next) && LEVELS[next].w !== L.w) $('rsExtra').textContent += ` Für ${WORLDS[LEVELS[next].w].name} brauchst du ${WORLDS[LEVELS[next].w].need} ⭐ (du hast ${totalStars()}).`;
+  if (next < LEVELS.length && !levelOpen(next) && LEVELS[next].w !== L.w) $('rsExtra').textContent += ` Für ${WORLDS[LEVELS[next].w].name} brauchst du ${WORLDS[LEVELS[next].w].need}  (du hast ${totalStars()}).`;
   show('sResult');
   got.forEach((g, k) => { if (g) setTimeout(() => { const el = $('rs' + k); if (!el) return; el.classList.add('on'); const pa = el.querySelector('path'); pa.setAttribute('fill', '#ffd35a'); pa.setAttribute('stroke', '#c98a10'); Snd.star(k); }, 350 + k * 380); });
   for (const b of fresh) toast(b.icon, 'Neues Abzeichen: ' + b.name, b.reward || b.desc);
@@ -2264,8 +2265,8 @@ function pauseGame() {
   state = 'paused';
   if (document.pointerLockElement) { try { document.exitPointerLock(); } catch (e) {} }
   inp.jx = inp.jy = 0; inp.keys.clear(); inp.jumpHeld = false; inp.brake = false;
-  $('psInfo').textContent = curL.id + ' · ' + curL.n + ' — 💎 ' + sim.got + '/' + sim.lv.crystals.length + ' · ⏱ ' + fmtTime(sim.time);
-  $('psSound').textContent = save.set.sound ? '🔊 Ton an' : '🔇 Ton aus';
+  $('psInfo').textContent = curL.id + ' · ' + curL.n + ' —  ' + sim.got + '/' + sim.lv.crystals.length + ' ·  ' + fmtTime(sim.time);
+  $('psSound').textContent = save.set.sound ? ' Ton an' : ' Ton aus';
   show('sPause');
   Snd.music(false);
   persist();
@@ -2285,16 +2286,16 @@ function openMap() {
 }
 function renderMap() {
   const W = WORLDS[mapW];
-  $('mpStars').textContent = '⭐ ' + totalStars() + '/120';
-  $('mpGems').textContent = '💎 ' + save.gems;
+  $('mpStars').textContent = ' ' + totalStars() + '/120';
+  $('mpGems').textContent = ' ' + save.gems;
   const ws = LEVELS.filter(L => L.w === mapW).reduce((a, L) => a + starsOf(L), 0);
   const wc = $('mpWorld');
   wc.style.background = `linear-gradient(120deg, ${W.sky[2]}, ${W.sky[1]})`;
-  wc.innerHTML = `<span class="wi">${W.icon}</span><div><b>${mapW + 1}. ${W.name}</b><small>${W.sub}</small></div><span class="ws">⭐ ${ws}/24</span>`;
+  wc.innerHTML = `<span class="wi">${W.icon}</span><div><b>${mapW + 1}. ${W.name}</b><small>${W.sub}</small></div><span class="ws"> ${ws}/24</span>`;
   $('mpPrev').disabled = mapW === 0; $('mpNext').disabled = mapW === WORLDS.length - 1;
   const g = $('mpGrid');
   if (!worldOpen(mapW)) {
-    g.innerHTML = `<div class="lock" style="grid-column:1/-1">🔒 Diese Welt öffnet sich mit ${W.need} ⭐<br><span class="muted">Du hast ${totalStars()} ⭐. Hol dir mehr Sterne in den Leveln davor!</span></div>`;
+    g.innerHTML = `<div class="lock" style="grid-column:1/-1"> Diese Welt öffnet sich mit ${W.need} <br><span class="muted">Du hast ${totalStars()} . Hol dir mehr Sterne in den Leveln davor!</span></div>`;
     return;
   }
   let firstOpen = -1;
@@ -2306,7 +2307,7 @@ function renderMap() {
     const b = document.createElement('button');
     b.className = 'ltile' + (open && !done(L) && firstOpen === i ? ' next' : '');
     b.disabled = !open;
-    b.innerHTML = `<span class="ln">${L.id}</span><span class="lt">${open ? L.n : '🔒'}</span><span class="lst">${r.s.map(s => s ? '⭐' : '☆').join('')}</span><span class="lb">${r.t ? '⏱ ' + fmtTime(r.t) : open ? 'Neu!' : ''}</span>`;
+    b.innerHTML = `<span class="ln">${L.id}</span><span class="lt">${open ? L.n : ''}</span><span class="lst">${r.s.map(s => s ? '' : '☆').join('')}</span><span class="lb">${r.t ? ' ' + fmtTime(r.t) : open ? 'Neu!' : ''}</span>`;
     b.onclick = () => { Snd.click(); startLevel(i); };
     g.appendChild(b);
   });
@@ -2314,7 +2315,7 @@ function renderMap() {
 let shopTab = 0;
 function openShop(from) { backFrom.sShop = from; show('sShop'); renderShop(); }
 function renderShop() {
-  $('shGems').textContent = '💎 ' + save.gems;
+  $('shGems').textContent = ' ' + save.gems;
   $('shT1').classList.toggle('sel', shopTab === 0); $('shT2').classList.toggle('sel', shopTab === 1);
   const g = $('shGrid'); g.innerHTML = '';
   if (shopTab === 0) {
@@ -2324,11 +2325,11 @@ function renderShop() {
       d.innerHTML = `<span class="ci">${u.icon}</span><b>${u.name}</b><small>${u.desc}</small><div class="lvl">${u.prices.map((_, k) => `<i class="${k < lvl ? 'on' : ''}"></i>`).join('')}</div>`;
       const btn = document.createElement('button');
       btn.className = 'btn small ' + (lvl < max ? 'primary' : '');
-      btn.textContent = lvl >= max ? '✔ Fertig' : '💎 ' + price;
+      btn.textContent = lvl >= max ? ' Fertig' : ' ' + price;
       btn.disabled = lvl >= max;
       btn.onclick = () => {
         Snd.init();
-        if (save.gems < price) { Snd.err(); showShopInfo('Dir fehlen noch ' + (price - save.gems) + ' 💎. Sammle mehr Kristalle in den Leveln!'); return; }
+        if (save.gems < price) { Snd.err(); showShopInfo('Dir fehlen noch ' + (price - save.gems) + ' . Sammle mehr Kristalle in den Leveln!'); return; }
         save.gems -= price; save.up[u.id] = lvl + 1; Snd.buy();
         const fr = checkBadges(); for (const b of fr) toast(b.icon, 'Neues Abzeichen: ' + b.name, b.reward || b.desc);
         persist(); renderShop();
@@ -2343,14 +2344,14 @@ function renderShop() {
       d.insertAdjacentHTML('beforeend', `<b>${s.name}</b>`);
       const btn = document.createElement('button');
       btn.className = 'btn small ' + (own ? (sel ? '' : 'green') : s.badge ? '' : 'primary');
-      if (own) btn.textContent = sel ? '✔ Gewählt' : 'Auswählen';
-      else if (s.badge) { const b = BADGES.find(x => x.id === s.badge); btn.textContent = '🏅 ' + b.name; }
-      else btn.textContent = '💎 ' + s.price;
+      if (own) btn.textContent = sel ? ' Gewählt' : 'Auswählen';
+      else if (s.badge) { const b = BADGES.find(x => x.id === s.badge); btn.textContent = ' ' + b.name; }
+      else btn.textContent = ' ' + s.price;
       btn.disabled = sel || (!own && !!s.badge);
       btn.onclick = () => {
         Snd.init();
         if (!own) {
-          if (save.gems < s.price) { Snd.err(); showShopInfo('Dir fehlen noch ' + (s.price - save.gems) + ' 💎.'); return; }
+          if (save.gems < s.price) { Snd.err(); showShopInfo('Dir fehlen noch ' + (s.price - save.gems) + ' .'); return; }
           save.gems -= s.price; save.skins.push(s.id); Snd.buy();
           const fr = checkBadges(); for (const b of fr) toast(b.icon, 'Neues Abzeichen: ' + b.name, b.reward || b.desc);
         }
@@ -2371,7 +2372,7 @@ function openBadges(from) {
   }
   $('bdCount').textContent = save.badges.length + '/' + BADGES.length;
   const S = save.st;
-  $('bdStats').textContent = `Gesammelt: ${S.crys} 💎 · Sprünge: ${S.jumps} · Stürze: ${S.falls} · Level geschafft: ${S.plays} · Spielzeit: ${Math.round(S.time / 60)} Min.`;
+  $('bdStats').textContent = `Gesammelt: ${S.crys}  · Sprünge: ${S.jumps} · Stürze: ${S.falls} · Level geschafft: ${S.plays} · Spielzeit: ${Math.round(S.time / 60)} Min.`;
 }
 function openSettings(from) { backFrom.sSet = from; show('sSet'); renderSettings(); }
 function renderSettings() {
@@ -2383,7 +2384,7 @@ function setupSeg(id, fn) {
 }
 function applySound() {
   Snd.setOn(!!save.set.sound); Snd.setMusic(!!save.set.music);
-  $('stSound').textContent = save.set.sound ? '🔊' : '🔇';
+  $('stSound').textContent = save.set.sound ? '' : '';
 }
 
 // ---------- Anleitung ----------
@@ -2396,10 +2397,10 @@ const HELP = [
     svg: `<rect x="0" y="0" width="300" height="180" fill="#cfe8ff"/><rect x="0" y="130" width="110" height="50" fill="#d59a5e"/><rect x="190" y="130" width="110" height="50" fill="#d59a5e"/><g class="anim" style="animation:aJump 2.2s infinite"><circle cx="40" cy="116" r="14" fill="#4fa8ff"/></g><g class="anim" style="animation:aPress 2.2s infinite"><circle cx="255" cy="45" r="26" fill="#3a3166"/><path d="M255 28 L268 45 H260 V60 H250 V45 H242 Z" fill="#fff"/></g>` },
   { t: 'Kristalle und Sterne', p: 'Jedes Level hat 3 Sterne: <b>Ziel erreichen</b>, <b>alle Kristalle</b> sammeln und <b>unter der Zielzeit</b> bleiben. Mit Sternen öffnen sich neue Welten.',
     svg: `<rect x="0" y="0" width="300" height="180" fill="#2a2450"/>${[60, 150, 240].map((x, k) => `<path class="anim" style="animation:aStar 2.4s ${k * 0.4}s infinite both" d="M${x} 50 l12 26 28 2 -22 18 8 28 -26 -16 -26 16 8 -28 -22 -18 28 -2z" fill="#ffd35a"/>`).join('')}${[80, 130, 180, 230].map((x, k) => `<path class="anim" style="animation:aSpark 1.6s ${k * 0.2}s infinite" d="M${x} 140 l10 14 -10 14 -10 -14z" fill="#7ff0ff"/>`).join('')}` },
-  { t: 'Runtergefallen?', p: 'Kein Problem! Du startest am letzten <b>Kontrollpunkt 🚩</b>. Es gibt keine Leben – probier es einfach nochmal.',
+  { t: 'Runtergefallen?', p: 'Kein Problem! Du startest am letzten <b>Kontrollpunkt </b>. Es gibt keine Leben – probier es einfach nochmal.',
     svg: `<rect x="0" y="0" width="300" height="180" fill="#cfe8ff"/><rect x="20" y="120" width="160" height="60" fill="#d59a5e"/><line x1="60" y1="120" x2="60" y2="60" stroke="#666" stroke-width="5"/><path d="M62 60 L100 72 L62 84 Z" fill="#3fe07a"/><g class="anim" style="animation:aFall 2.6s infinite"><circle cx="120" cy="106" r="14" fill="#4fa8ff"/></g>` },
   { t: 'Werkstatt', p: 'Mit Kristallen kaufst du in der <b>Werkstatt</b> Upgrades (höher springen, Magnet, Schweben …) und neue Murmeln. Viel Spaß!',
-    svg: `<rect x="0" y="0" width="300" height="180" fill="#ffe2b8"/><text x="150" y="105" font-size="58" text-anchor="middle">🦘 🧲 🪶</text><text x="150" y="160" font-size="30" text-anchor="middle">💎 → 🔧</text>` },
+    svg: `<rect x="0" y="0" width="300" height="180" fill="#ffe2b8"/><text x="150" y="105" font-size="58" text-anchor="middle">  </text><text x="150" y="160" font-size="30" text-anchor="middle"> → </text>` },
 ];
 let helpI = 0;
 function openHelp(from) { backFrom.sHelp = from; helpI = 0; show('sHelp'); renderHelp(); }
@@ -2420,7 +2421,7 @@ function goStart() {
   if (state !== 'menu') showMenuDemo();
   show('sStart');
   const any = Object.keys(save.lv).length > 0;
-  $('stPlay').textContent = any ? '▶ Weiterspielen' : '▶ Spielen';
+  $('stPlay').textContent = any ? ' Weiterspielen' : ' Spielen';
 }
 function playNext() {
   let i = LEVELS.findIndex((L, k) => levelOpen(k) && !done(L));
@@ -2459,14 +2460,14 @@ function initUI() {
   setupSeg('seSens', v => { save.set.sens = v; });
   tap('seReset', () => dialog('Spielstand löschen?', 'Alle Sterne, Kristalle, Upgrades und Murmeln sind dann weg. Das kann man nicht rückgängig machen.', 'Löschen', () => {
     const keep = save.set; save = defaultSave(); save.set = keep; save.seen = 1; persist();
-    Gfx.setSkin(SKINS[0]); showMenuDemo(); goStart(); toast('🗑️', 'Spielstand gelöscht', 'Viel Spaß beim Neustart!');
+    Gfx.setSkin(SKINS[0]); showMenuDemo(); goStart(); toast('', 'Spielstand gelöscht', 'Viel Spaß beim Neustart!');
   }));
   tap('bPause', pauseGame);
   tap('psGo', resumeGame);
   tap('psCp', () => { toCheckpoint(); resumeGame(); });
   tap('psRestart', () => startLevel(curL.i));
   tap('psHelp', () => openHelp('sPause'));
-  tap('psSound', () => { save.set.sound = save.set.sound ? 0 : 1; applySound(); persist(); $('psSound').textContent = save.set.sound ? '🔊 Ton an' : '🔇 Ton aus'; });
+  tap('psSound', () => { save.set.sound = save.set.sound ? 0 : 1; applySound(); persist(); $('psSound').textContent = save.set.sound ? ' Ton an' : ' Ton aus'; });
   tap('psMap', () => { persist(); $('hud').classList.add('hidden'); $('touch').classList.add('hidden'); showMenuDemo(); openMap(); });
   tap('rsNext', () => startLevel(curL.i + 1));
   tap('rsAgain', () => startLevel(curL.i));
@@ -2509,7 +2510,7 @@ function frame(now) {
         const avg = perf.acc / perf.n;
         if (avg > 1 / 42 && Gfx.quality > 0) {
           save.set.gfx = Gfx.quality - 1; Gfx.setQuality(save.set.gfx); Gfx.buildLevel(sim, curL.w); persist();
-          toast('⚙️', 'Grafik automatisch gesenkt', 'Damit es flüssig bleibt. Änderbar in den Optionen.');
+          toast('', 'Grafik automatisch gesenkt', 'Damit es flüssig bleibt. Änderbar in den Optionen.');
           perf.wait = 3;
         }
         perf.acc = 0; perf.n = 0;

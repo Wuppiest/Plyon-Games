@@ -1,0 +1,547 @@
+# Icon-Schrift der Seite: <Symbol aus Material Design Icons (Apache 2.0)> <Farbe> <Emojis, die es ersetzt>
+# Farbe "-": einfarbig, übernimmt die Textfarbe. Neue Zeilen unten anhängen (die Reihenfolge legt die Zeichencodes fest),
+# danach: python3 tools/icons/build.py
+play - ▶
+play - ◀ flip
+pause - ⏸
+cards-heart - ♥
+cards-diamond - ♦
+cards-club - ♣
+cards-spade - ♠
+check-bold - ✔
+close-thick - ✖
+arrow-left-bold - ⬅
+arrow-up-bold - ⬆
+arrow-down-bold - ⬇
+arrow-left-bold - ➡ flip
+arrow-left-right-bold - ↔
+arrow-up-down-bold - ↕
+undo-variant - ↩
+undo-variant - ↪ flip
+square-medium - ▪ ▫ ◾ ◽
+checkbox-marked - ☑
+record - ⏺
+eject - ⏏
+play-pause - ⏯
+fast-forward - ⏩
+rewind - ⏪
+stop - ⏹
+skip-next - ⏭
+skip-previous - ⏮
+arrow-top-right-thick - ↗
+arrow-top-left-thick - ↖
+arrow-bottom-right-thick - ↘
+arrow-bottom-left-thick - ↙
+plus-thick - ➕
+minus-thick - ➖
+division - ➗
+star g ⭐ 🌟
+volume-high t 🔊 🔈 🔉
+lock g 🔒
+creation y ✨ 💫
+volume-off s 🔇
+diamond-stone t 💎
+lightning-bolt y ⚡
+robot t 🤖
+timer-outline w ⏱
+medal g 🏅 🎖 🥇
+medal s 🥈
+medal o 🥉
+wrench s 🔧
+map l 🗺
+trophy g 🏆
+alert g ⚠
+cog s ⚙
+help w ❓ ❔
+_coin g 🪙
+cash v 💰 💵 💸 💶
+party-popper k 🎉 🎊
+home o 🏠 🏡 🏘
+package-variant-closed n 📦
+lightbulb-on y 💡 🔆
+bullseye-arrow r 🎯
+snowflake b ❄
+fire o 🔥
+flare o 💥
+music-note p 🎵
+music p 🎶
+weather-windy w 💨 🌬
+crown g 👑
+shield b 🛡
+check-bold v ✅
+heart r ❤ 💓 💖 💗
+heart v 💚
+heart y 💛
+heart p 💜
+heart b 💙
+heart w 🤍
+heart d 🖤
+heart-broken r 💔
+flag-checkered w 🏁
+_log n 🪵
+water b 💧 💦
+flag r 🚩
+mushroom r 🍄
+hexagon-multiple s 🪨 🗿
+infinity t ♾
+cloud w ☁
+book-open-variant w 📖
+sync t 🔄 🔁
+trash-can s 🗑
+hammer s 🔨
+dice-multiple w 🎲
+hurricane b 🌀
+palette k 🎨
+hand-pointing-up w 👆 ☝
+hand-pointing-right w 👉
+hand-pointing-left w 👈
+hand-pointing-down w 👇
+flashlight y 🔦
+battery-high v 🔋
+rocket-launch r 🚀
+skull w 💀 ☠ 😱 😵 🤯 😳
+bag-personal r 🎒
+lamp-outline r 🏮
+magnet r 🧲
+nut n 🌰 🥜
+_shell p 🦪
+train r 🚂 🚃
+satellite-uplink t 📡
+fish b 🐟 🐠
+gas-station r ⛽
+balloon r 🎈
+weather-lightning y 🌩 ⛈
+cart t 🛒
+food-apple r 🍎
+food-apple l 🍏
+moon-waning-crescent y 🌙
+weather-sunny y ☀
+wall o 🧱
+shoe-sneaker b 👟
+hammer-wrench s 🛠 ⚒
+circle-outline r ⭕
+water r 🩸
+monitor t 🖥
+knife s 🔪
+taxi y 🚕
+eye t 👁
+compass t 🧭
+flag w 🏳
+barley g 🌾
+fruit-grapes B 🫐
+fruit-grapes p 🍇
+tree v 🌳
+hat-fedora p 🎩
+cube-outline b 🧊
+pickaxe s ⛏
+script-text y 📜
+cup o 🥤
+hand-back-right y ✋ 🤚
+image-filter-hdr s 🏔 ⛰
+anchor s ⚓
+gift r 🎁
+sprout l 🌱
+pistol s 🔫
+pizza o 🍕
+handshake y 🤝
+food-variant r 🥫
+brush k 🖌
+castle s 🏰
+door n 🚪
+calendar-month r 🗓 📅
+infinity n 🪢
+pin r 📌
+flower y 🌼 🌻
+map-marker r 📍
+ufo l 🛸
+sleep b 💤 😴
+dolphin s 🦭
+note-text w 📝
+railroad-light r 🛤
+bank w 🏦 🏛
+leaf l 🌿 🍃
+arm-flex o 💪
+weather-night p 🌌 🌃
+waves b 🌊
+sword-cross s ⚔
+_sponge y 🧽
+airplane w ✈
+radio n 📻
+tshirt-crew b 👕
+cellphone t 📱
+crane y 🏗
+beehive-outline g 🍯
+coffee n ☕
+unicorn k 🦄
+alarm r ⏰
+subway-variant b 🚇
+bridge s 🌉
+bandage k 🩹
+_frog l 🐸
+content-save b 💾
+flower-tulip k 🌸 🌺
+broom y 🧹
+helicopter r 🚁
+chart-bar t 📊
+bird w 🕊
+sail-boat w ⛵
+sword s 🗡
+axe s 🪓
+cricket n 🏏
+telescope p 🔭
+account-multiple b 👥
+palm-tree v 🏝
+bottle-tonic w 🥛
+stop-circle r 🛑
+bird n 🦅
+egg-fried y 🍳
+weather-fog s 🌫
+tent o ⛺
+_shell k 🐚
+screw-lag s 🔩
+sheep w 🐑
+flask l 🧪
+pine-tree v 🌲
+gondola r 🚡
+truck o 🚚
+spa k 🪷
+looks p 🌈
+penguin w 🐧
+run-fast b 🏃
+bell g 🔔
+bottle-tonic-plus t 🧴
+bullhorn r 📢
+filmstrip s 🎞
+timer-sand y ⏳ ⌛
+account b 👤 🧑 👵
+train-variant b 🚄 🚅
+camera s 📷
+circle o 🟠
+circle B 🔵
+circle p 🟣
+circle r 🔴
+circle v 🟢
+circle w ⚪
+circle d ⚫
+circle y 🟡
+circle n 🟤
+square n 🟫
+square y 🟨
+square r 🟥
+square b 🟦
+square v 🟩
+square o 🟧
+square p 🟪
+square w ⬜
+square d ⬛
+candy n 🍫
+controller-classic p 🎮
+fruit-citrus o 🍊
+basket n 🧺
+lock-open-variant g 🔓
+image t 🖼
+tune-vertical t 🎛
+hook s 🪝
+earth b 🌍 🌎 🌏
+alarm-light r 🚨
+car r 🚗
+hand-wave y 👋
+tire d 🛞
+tractor v 🚜
+gamepad-variant r 🕹
+bee-flower d 🪰
+star-shooting y 🌠
+thermometer r 🌡
+magic-staff p 🪄
+duck l 🦆
+factory s 🏭
+bookshelf n 📚
+paper-roll w 🧻
+dance-ballroom k 🕺 💃
+ruler-square y 📐
+video r 📹
+dog-side o 🦊
+popcorn y 🍿
+fruit-cherries r 🍓 🍒
+pasta y 🍝
+_tomato r 🍅
+cheese y 🧀
+pail b 🪣
+chat b 💬
+bugle g 📯
+bow-arrow n 🏹
+radioactive y ☢
+pencil y ✏
+hat-fedora b 🧢
+bread-slice n 🍞
+bandage w 🤕
+snowflake t 🥶
+cactus v 🌵
+rodent s 🦡 🐀
+bird b 🐦
+weather-pouring b 🌧
+food-drumstick o 🍖 🍗
+feather w 🪶
+candle y 🕯
+owl n 🦉
+flower-tulip r 🌷
+information b ℹ
+barrel n 🛢
+crystal-ball p 🔮
+bomb d 💣
+volume-mute s 🤫 🙊
+orbit o 🪐
+needle t 💉
+kangaroo o 🦘
+chat k 👅
+shoe-print n 🦵 🦶 👣
+car-sports r 🏎
+bee y 🐝
+moon-new d 🌑
+cassette p 📼
+ticket o 🎫 🎟
+jellyfish p 🐙
+microphone s 🎙 🎤
+school B 🎓
+cellphone-sound k 🤳
+lifebuoy r 🛟
+laptop s 💻
+candycane k 🍭 🍬
+food-hot-dog o 🌭
+basketball o 🏀
+french-fries y 🍟
+_potato n 🥔
+shaker-outline w 🧂
+teddy-bear n 🧸
+egg w 🥚
+hand-saw s 🪚
+power-plug w 🔌
+shower-head b 🚿
+hamburger o 🍔
+ice-cream k 🍨 🍦
+food-steak r 🥩
+diamond b 💠 🔷 🔹
+diamond o 🔶 🔸
+walk r 🦯
+shoe-cleat n 🥾
+silverware-fork-knife s 🍽
+weather-snowy b 🌨
+movie-open w 🎥 🎬
+recycle v ♻
+jellyfish k 🪼
+fish y 🐡
+key g 🗝 🔑
+rodent o 🐹
+pot n 🏺
+weather-sunset-up o 🌅
+butterfly b 🦋
+firework r 🧨
+heart-flash o ❤‍🔥
+skull l 🧟
+human b 🧍
+lightning-bolt r 😡 😠
+snail n 🐌
+bed b 🛏
+thought-bubble w 🤔 🤷 🤦
+meditation p 🧘
+boxing-glove r 👊
+keyboard s ⌨
+volcano r 🌋
+silverware-fork g 🔱
+clover v 🍀
+chart-bubble b 🫧
+trending-up v 📈
+trending-down r 📉
+meteor o ☄
+mirror b 🪞
+ghost w 👻
+check-decagram r 💯
+paperclip s 📎
+slot-machine r 🎰
+hanger B 👖
+lungs k 🫁
+truck v 🚛
+thumb-up y 🙂 👍 😊 😌 😎
+rabbit w 🐰
+beach y 🏜
+cookie n 🍪
+human-handsdown b 🧎 🙇
+ear-hearing k 👂
+sunglasses d 🕶
+tortoise v 🐢
+teddy-bear o 🐻
+water b 😅 😢 😭 😰
+hand-clap y 😂 👏 🙌 🙋
+newspaper-variant w 🗞 📰
+tray-arrow-up t 📤
+cards-playing w 🃏
+magnify b 🔍 🔎
+soccer w ⚽
+dna t 🧬
+shopping k 🛍
+noodles y 🍜
+parking B 🅿
+fruit-citrus y 🍋
+pretzel n 🥨
+bowl-mix w 🥣
+food-croissant g 🥐
+baguette g 🥖
+seed n 🫘
+_bacon r 🥓
+moon-waning-crescent g 🍌
+carrot o 🥕
+tree l 🥦
+screwdriver r 🪛
+flower v 🪴
+hospital-box r ⛑
+hand-back-left g 🧤
+headphones p 🎧
+disc s 💿 📀
+guitar-electric r 🎸
+leaf v 🥬
+cake k 🎂
+fruit-pear o 🥭
+fruit-pear l 🍐
+cup o 🧃
+paw n 🐾
+clipboard-text n 📋
+city b 🏙
+home-variant s 🏚
+bell-off s 🔕
+circle-half-full n 🥥
+_kebab o 🍢
+cookie g 🥮
+tie r 🧣
+hiking n 🧗
+minus-circle r ⛔ 🚫
+ferry w 🚤 🚢
+pig k 🐷
+email r 📮
+firework p 🎆
+boomerang n 🪃
+circle-outline d 🕳
+alien l 👽
+microscope s 🔬
+walk b 🚶
+numeric t 🔢
+motorbike r 🏍
+parachute r 🪂
+hospital-building w 🏥
+police-badge B 🚓
+moped t 🛵
+hand-okay y 🙆
+hand-front-right y 🫡
+smoking w 🚬
+snake v 🐊
+surfing b 🏄
+arrow-left-bold t 🔙
+spider-web s 🕸
+vibrate t 📳
+shield-star v 🔰
+weather-partly-cloudy y 🌤
+airplane-landing w 🛩 🛬
+_drum r 🥁
+purse r 👜
+roller-skate b 🛼
+account-tie-hat B 🧑‍✈
+clock-outline n 🕰
+sheep k 🧶
+new-box g 🆕
+tent r 🎪
+snowman w ⛄ ☃
+horse n 🦌
+cross w ✝
+rodent n 🦔
+turtle v 🦖 🦕
+television s 📺
+bus y 🚌
+umbrella p ☂ ☔
+cat o 🐯 🦁
+shark s 🦈
+bird d 🐦‍⬛
+elephant s 🐘
+account-hard-hat y 🧑‍🔧
+bicycle t 🚲
+heart-pulse r 🫀
+weather-partly-rainy b 🌦
+flag B 🇬🇧
+flask t ⚗
+alphabetical t 🔠
+snake l 🐍
+mouse s 🖱
+ferris-wheel p 🎡
+roller-skate r 🎢
+volleyball y 🏐
+billiards d 🎱
+skate b ⛸
+bug l 🐛
+content-cut r ✂
+cup n 🧋
+food-hot-dog n 🥪
+rice w 🍚
+corn y 🌽
+toothbrush b 🪥
+spray-bottle k 🧼
+cat y 🐱
+dog n 🐶
+bone w 🦴
+tea l 🍵
+cube y 🧈
+fruit-watermelon r 🍉
+radiobox-marked w 🔘
+vector-curve w ➰
+faucet b 🚰
+fire-extinguisher r 🧯
+ruler y 📏
+safety-goggles t 🥽
+tshirt-v o 🦺
+sofa r 🛋
+shoe-print b 🩴
+weight-lifter r 🏋
+bottle-wine w 🍶
+book r 📕
+book v 📗
+book b 📘
+book o 📙
+lipstick r 💄
+bottle-tonic-outline k 💅
+watch s ⌚
+circle-double k 🍩
+candycane l 🍡
+seed l 🫛
+fish o 🍣 🦐
+food-croissant w 🥟
+circle-double n 🥯
+cake-variant k 🍰
+tag o 🏷
+file-document w 📄
+scale-balance g ⚖
+pill r 💊
+file-cabinet s 🗄
+window-closed-variant b 🪟
+road s 🛣
+fruit-cherries k 🍑
+seed v 🫒
+leaf-maple o 🍁 🍂
+pine-tree l 🎄
+cow w 🐄
+glass-cocktail k 🍹
+link-variant b 🔗
+train t 🚉
+hand-pointing-up o 🤏
+shuffle-variant t 🔀
+traffic-cone o 🚧
+pot-steam o 🍲
+horse-variant n 🐎
+castle r 🏯
+fountain-pen-tip s 🖋
+numeric-0-box b 0️⃣
+numeric-1-box b 1️⃣
+numeric-2-box b 2️⃣
+numeric-3-box b 3️⃣
+numeric-4-box b 4️⃣
+numeric-5-box b 5️⃣
+numeric-6-box b 6️⃣
+numeric-7-box b 7️⃣
+numeric-8-box b 8️⃣
+numeric-9-box b 9️⃣

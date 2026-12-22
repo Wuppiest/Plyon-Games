@@ -19,14 +19,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: node --test tools/build.test.mjs
+      - run: node tools/icons.mjs # Emojis in neu hochgeladenen Spielen durch Icons ersetzen
       - run: node tools/build.mjs
       # Eigene Version je Veröffentlichung, sonst mischt der Browser-Cache alte und neue Dateien
       - run: |
           v="?v=${GITHUB_SHA::8}"
-          sed -i -E "s#(assets/(style\.css|app\.js))\"#\1$v\"#" index.html
-          sed -i -E "s#(assets/retro\.(css|js))\"#\1$v\"#" games/*/*.html
+          sed -i -E "s#(assets/(style\.css|app\.js|icons\.js))\"#\1$v\"#" index.html
+          sed -i -E "s#(assets/(retro\.css|retro\.js|icons\.js))\"#\1$v\"#" $(find games -name '*.html')
           sed -i -E "s#^(import .* from '\./[a-z]+\.js)'#\1$v'#" assets/*.js
-          test "$(grep -c "$v" index.html)" = 2
+          test "$(grep -c "$v" index.html)" = 3
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

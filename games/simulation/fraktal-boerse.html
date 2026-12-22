@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de" style="--a:#6fe8d5">
 <head>
+<script src="../../assets/icons.js"></script>
 <script src="../../assets/retro.js" data-px="3"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -469,7 +470,7 @@ function updatePrices() {
   if (ds.phase === 'waiting' && globalRound >= ds.startRound) {
     ds.phase = 'falling';
     ds.fallRoundsLeft = 12;
-    notify(`⚠️ ${ds.sym} zeigt ungewöhnliche Bewegungen…`, 'err');
+    notify(` ${ds.sym} zeigt ungewöhnliche Bewegungen…`, 'err');
     SFX.warning();
   }
 
@@ -483,7 +484,7 @@ function updatePrices() {
     if (ds.fallRoundsLeft <= 0) {
       ds.phase = 'recovering';
       ds.recoverPhaseRound = globalRound;
-      notify(`💥 KOLLAPS: ${ds.sym} hat -57% erreicht – beginnt zu erholen`, 'err');
+      notify(` KOLLAPS: ${ds.sym} hat -57% erreicht – beginnt zu erholen`, 'err');
       SFX.collapse();
     }
     // Skip normal update for this stock
@@ -505,7 +506,7 @@ function updatePrices() {
         recoverPhaseRound: 0,
         prevSym: ds.sym,
       };
-      notify(`📈 ${ds.sym} erholt sich`, 'ok');
+      notify(` ${ds.sym} erholt sich`, 'ok');
       SFX.recover();
     }
     // Skip normal update for this stock
@@ -1008,7 +1009,7 @@ function checkAutoActions() {
         realizedPnL += curVal - origVal;
         cash += curVal;
         delete holdings[s.sym];
-        notify(`⚡ AUTO-SELL ${s.sym}: ${fmt(curVal)} erhalten (Ziel: ${fmtPct(ss.autoSellPct)} erreicht)`, 'ok');
+        notify(` AUTO-SELL ${s.sym}: ${fmt(curVal)} erhalten (Ziel: ${fmtPct(ss.autoSellPct)} erreicht)`, 'ok');
         SFX.autoSell();
       }
     }
@@ -1030,7 +1031,7 @@ function checkAutoActions() {
         });
         // Reset trigger so it doesn't fire every round
         ss.autoBuyPct = null;
-        notify(`⚡ AUTO-BUY ${s.sym}: ${fmt(amt)} gekauft bei ${fmtPct(s.cumPct)}`, 'ok');
+        notify(` AUTO-BUY ${s.sym}: ${fmt(amt)} gekauft bei ${fmtPct(s.cumPct)}`, 'ok');
         SFX.autoBuy();
       }
     }

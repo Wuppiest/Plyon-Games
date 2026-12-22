@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
+<script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Zahnwerk</title>
@@ -49,13 +50,13 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 <body>
 <canvas id="c"></canvas>
 <div id="hud">
-  <div class="chip" id="chip0"><div class="pt" style="background:var(--kup)"></div><div class="tx"><div class="nm" id="nm0">Kupfer</div><div class="sub" id="zr0">⚙ 0/6</div></div><span id="ck0"></span></div>
-  <div class="chip" id="chip1"><div class="pt" style="background:var(--stahl)"></div><div class="tx"><div class="nm" id="nm1">Stahl</div><div class="sub" id="zr1">⚙ 0/6</div></div><span id="ck1"></span></div>
-  <div id="knoepfe"><button class="btn klein" id="bTon" title="Ton">🔊</button><button class="btn klein" id="bMenue" title="Pause">⏸</button></div>
+  <div class="chip" id="chip0"><div class="pt" style="background:var(--kup)"></div><div class="tx"><div class="nm" id="nm0">Kupfer</div><div class="sub" id="zr0"> 0/6</div></div><span id="ck0"></span></div>
+  <div class="chip" id="chip1"><div class="pt" style="background:var(--stahl)"></div><div class="tx"><div class="nm" id="nm1">Stahl</div><div class="sub" id="zr1"> 0/6</div></div><span id="ck1"></span></div>
+  <div id="knoepfe"><button class="btn klein" id="bTon" title="Ton"></button><button class="btn klein" id="bMenue" title="Pause"></button></div>
 </div>
 <div id="status"></div>
 <div id="hinweis"></div>
-<div id="bar"><button class="btn" id="bZurueck">↶ Zurück</button><button class="btn gut" id="bOk">✔ Zug bestätigen</button></div>
+<div id="bar"><button class="btn" id="bZurueck">↶ Zurück</button><button class="btn gut" id="bOk"> Zug bestätigen</button></div>
 
 <div class="ov an" id="ovStart"><div class="karte">
   <h1>Zahnwerk</h1><p class="sub">Zwei Uhrmacher, ein Räderwerk – wer baut zuerst das Muster?</p>
@@ -65,21 +66,21 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
     <div class="schritt"><svg viewBox="0 0 100 78"><rect x="5" y="5" width="90" height="68" rx="8" fill="#26394a"/><g fill="#e0803c"><circle cx="30" cy="39" r="7"/><circle cx="50" cy="39" r="7"/><circle cx="70" cy="39" r="7"/><circle cx="50" cy="19" r="7"/><circle cx="50" cy="59" r="7"/></g></svg><b>3 · Gewinnen</b>Kreuz aus 5 Rädern oder 5 in einer Reihe (auch senkrecht).</div>
   </div>
   <p id="startInfo" style="font-size:14px;opacity:.8">Ziehen = Kamera drehen · Zwei Finger / Mausrad = Zoomen</p>
-  <div class="reihe"><button class="btn gut" id="bLos">▶ Los geht's</button><button class="btn" id="bWeiter" style="display:none">⏩ Weiterspielen</button></div>
+  <div class="reihe"><button class="btn gut" id="bLos"> Los geht's</button><button class="btn" id="bWeiter" style="display:none"> Weiterspielen</button></div>
 </div></div>
 
-<div class="ov" id="ovMenue"><div class="karte"><h2>⏸ Pause</h2>
+<div class="ov" id="ovMenue"><div class="karte"><h2> Pause</h2>
   <div class="reihe" style="flex-direction:column">
-    <button class="btn gut" id="mWeiter">▶ Weiter</button>
-    <button class="btn" id="mAnleitung">📖 So geht's</button>
-    <button class="btn" id="mTon">🔊 Ton: an</button>
-    <button class="btn" id="mGrafik">🎨 Grafik: Mittel</button>
-    <button class="btn" id="mNeu" style="display:none">🔁 Neue Partie</button>
-    <button class="btn" id="mAufgeben">🏳 Aufgeben</button>
+    <button class="btn gut" id="mWeiter"> Weiter</button>
+    <button class="btn" id="mAnleitung"> So geht's</button>
+    <button class="btn" id="mTon"> Ton: an</button>
+    <button class="btn" id="mGrafik"> Grafik: Mittel</button>
+    <button class="btn" id="mNeu" style="display:none"> Neue Partie</button>
+    <button class="btn" id="mAufgeben"> Aufgeben</button>
   </div></div></div>
 
 <div class="ov" id="ovEnde"><div class="karte"><h2 id="endTitel">Sieg!</h2><p id="endText"></p><p id="endStat" style="font-size:15px;opacity:.85"></p>
-  <div class="reihe"><button class="btn gut" id="eNochmal" style="display:none">🔁 Nochmal</button><button class="btn" id="eAnsehen">👁 Brett ansehen</button></div></div></div>
+  <div class="reihe"><button class="btn gut" id="eNochmal" style="display:none"> Nochmal</button><button class="btn" id="eAnsehen"> Brett ansehen</button></div></div></div>
 
 <div class="ov" id="ovFrage"><div class="karte"><h2 id="frText">Wirklich?</h2><div class="reihe"><button class="btn" id="frNein">Nein</button><button class="btn gut" id="frJa">Ja</button></div></div></div>
 <div id="nogl">Dein Gerät kann gerade keine 3D-Grafik zeigen (WebGL fehlt oder wurde unterbrochen). Lade die Seite neu oder versuche es später noch einmal.</div>
@@ -411,7 +412,7 @@ function setGrafik(name) {
   bgGears.forEach(function (b) { b.visible = c.bg; });
   scene.traverse(function (o) { if (o.material) { var m = o.material; if (m.needsUpdate !== undefined) m.needsUpdate = true; } });
   renderer.setSize(W, H, false);
-  $('mGrafik').textContent = '🎨 Grafik: ' + name;
+  $('mGrafik').textContent = ' Grafik: ' + name;
 }
 function resize() {
   W = Math.max(1, window.innerWidth); H = Math.max(1, window.innerHeight);
@@ -553,11 +554,11 @@ function updateHud() {
   var S = G.S, p;
   for (p = 0; p < 2; p++) {
     $('nm' + p).textContent = G.names[p] + (p === G.me && G.mode === 'duo' ? ' (du)' : '');
-    $('zr' + p).textContent = '⚙ ' + (S ? S.g[p].length : 0) + '/' + MAXG;
+    $('zr' + p).textContent = ' ' + (S ? S.g[p].length : 0) + '/' + MAXG;
     $('chip' + p).classList.toggle('am', !!S && !S.win && !S.draw && S.t === p && G.phase !== 'over');
     var ck = $('ck' + p);
     if (G.clock && G.clock.left && typeof G.clock.left[p] === 'number') {
-      var ms = G.clock.left[p]; if (S && S.t === p && G.phase !== 'over') ms -= Date.now() - G.clockT; ck.textContent = '⏱ ' + clockText(ms);
+      var ms = G.clock.left[p]; if (S && S.t === p && G.phase !== 'over') ms -= Date.now() - G.clockT; ck.textContent = ' ' + clockText(ms);
     } else ck.textContent = '';
   }
 }
@@ -638,7 +639,7 @@ function zeigeBestaetigen() {
   if (G.S.g[G.me].length >= MAXG && G.pre.b >= 0) r.push({ c: G.S.g[G.me][0], k: 'replace' });
   if (S2.win) S2.win.cells.forEach(function (c) { r.push({ c: c, k: 'win' }); });
   setMarks(r);
-  setStatus(S2.win ? '🏆 Das ist ein ' + S2.win.kind + '!' : 'Passt dir dieser Zug?', S2.win ? 'Bestätige, um zu gewinnen.' : 'Bestätigen schickt den Zug ab. „Zurück“ ändert ihn noch.');
+  setStatus(S2.win ? ' Das ist ein ' + S2.win.kind + '!' : 'Passt dir dieser Zug?', S2.win ? 'Bestätige, um zu gewinnen.' : 'Bestätigen schickt den Zug ab. „Zurück“ ändert ihn noch.');
   $('bar').style.display = 'flex'; $('bOk').style.display = ''; $('bZurueck').style.display = '';
 }
 $('bZurueck').onclick = function () {
@@ -667,7 +668,7 @@ $('bOk').onclick = function () {
 function botDran() {
   var tok = ++G.tok, bot = 1 - G.me;
   G.phase = 'wait';
-  setStatus('🤖 ' + G.names[bot] + ' überlegt …', 'Der ' + (SOLO ? 'Bot' : 'Computer') + ' baut nach denselben Regeln wie du.');
+  setStatus(' ' + G.names[bot] + ' überlegt …', 'Der ' + (SOLO ? 'Bot' : 'Computer') + ' baut nach denselben Regeln wie du.');
   var verz = 600 + Math.random() * 700;
   botWaehle(G.S, bot, G.stufe, function (a, ms) {
     setTimeout(function () {
@@ -696,7 +697,7 @@ function endReached() {
   var gew = S.win ? S.win.p : null, ichGew = gew === G.me, titel, text;
   if (gew === null) { titel = 'Unentschieden'; text = 'Nach 80 Zügen ist das Räderwerk festgefahren – keiner baute sein Muster.'; SFX.remis(); }
   else if (G.aufgegeben) { titel = 'Aufgegeben'; text = 'Du hast die Uhrmacher-Werkstatt verlassen.'; SFX.nieder(); }
-  else if (ichGew) { titel = '🏆 Sieg!'; text = 'Dein ' + S.win.kind + ' läuft rund – das Räderwerk gehört dir!'; SFX.sieg(); }
+  else if (ichGew) { titel = ' Sieg!'; text = 'Dein ' + S.win.kind + ' läuft rund – das Räderwerk gehört dir!'; SFX.sieg(); }
   else { titel = 'Niederlage'; text = G.names[gew] + ' hat einen ' + S.win.kind + ' gebaut. Beim nächsten Mal: früh Räder des Gegners blockieren!'; SFX.nieder(); }
   if (G.verlust) { titel = G.verlust.titel; text = G.verlust.text; }
   if (gew !== null && ichGew) for (var i = 0; i < 4; i++) setTimeout(function () { var c = S.win.cells[(Math.random() * 4) | 0], p = cellPos(c); funken(p.x, 0.6, p.z, 0xffd27a, 20); }, i * 250);
@@ -721,7 +722,7 @@ function endReached() {
 // ---------- Neue Partie (Solo / Testmodus) ----------
 function neuePartie(me) {
   G.tok++; G.me = me; G.S = startZustand(); G.phase = 'none'; G.gezaehlt = false; G.aufgegeben = false; G.verlust = null;
-  G.names = me === 0 ? ['Du', '🤖 Bot'] : ['🤖 Bot', 'Du']; if (G.mode === 'test') G.names = me === 0 ? ['Du', 'Computer'] : ['Computer', 'Du'];
+  G.names = me === 0 ? ['Du', ' Bot'] : [' Bot', 'Du']; if (G.mode === 'test') G.names = me === 0 ? ['Du', 'Computer'] : ['Computer', 'Du'];
   G.stufe = E.bot; for (var c in gearMeshes) entferneRad(+c, false);
   figs.forEach(function (f) { f.userData.cell = -1; });
   syncScene(G.S, false); cam.tt = me === 1 ? Math.PI : 0; cam.tp = 0.88;
@@ -731,7 +732,7 @@ function neuePartie(me) {
 }
 function weiterspielen(sp) {
   G.tok++; G.mode = 'solo'; G.me = sp.me; G.S = sp.S; G.stufe = sp.stufe || E.bot; G.gezaehlt = false; G.verlust = null;
-  G.names = G.me === 0 ? ['Du', '🤖 Bot'] : ['🤖 Bot', 'Du'];
+  G.names = G.me === 0 ? ['Du', ' Bot'] : [' Bot', 'Du'];
   for (var c in gearMeshes) entferneRad(+c, false); figs.forEach(function (f) { f.userData.cell = -1; });
   syncScene(G.S, false); cam.tt = G.me === 1 ? Math.PI : 0; $('ovStart').classList.remove('an'); beginTurn();
 }
@@ -741,7 +742,7 @@ function menue(an) {
   $('ovMenue').classList.toggle('an', an); if (an) { audioStart(); $('mNeu').style.display = (G.mode !== 'duo') ? '' : 'none'; $('mAufgeben').style.display = (G.phase === 'over' || !G.gestartet) ? 'none' : ''; }
 }
 function frage(text, ja) { $('frText').textContent = text; $('ovFrage').classList.add('an'); $('frJa').onclick = function () { $('ovFrage').classList.remove('an'); ja(); }; $('frNein').onclick = function () { $('ovFrage').classList.remove('an'); }; }
-function setTon(an) { E.ton = an; $('bTon').textContent = an ? '🔊' : '🔇'; $('mTon').textContent = an ? '🔊 Ton: an' : '🔇 Ton: aus'; if (SOLO) sichern(); else sichern(); }
+function setTon(an) { E.ton = an; $('bTon').textContent = an ? '' : ''; $('mTon').textContent = an ? ' Ton: an' : ' Ton: aus'; if (SOLO) sichern(); else sichern(); }
 $('bMenue').onclick = function () { menue(true); };
 $('mWeiter').onclick = function () { menue(false); };
 $('mAnleitung').onclick = function () { menue(false); $('ovStart').classList.add('an'); };
@@ -799,10 +800,10 @@ window.addEventListener('message', function (ev) {
     if (d.turn === 0 || d.turn === 1) N2.t = d.turn;
     G.warten = false; G.S = N2; G.lastGood = N2; G.ver = typeof d.ver === 'number' ? d.ver : G.ver + 1; G.clock = d.clock || G.clock; G.clockT = Date.now();
     syncScene(N2, true);
-    if (d.status === 'done' && !N2.win && !N2.draw) { var w = d.result && typeof d.result.winner === 'number' ? d.result.winner : (d.result && typeof d.result === 'object' && 'winner' in d.result ? d.result.winner : null); N2.win = typeof w === 'number' ? { p: w, cells: [], kind: (d.result && d.result.reason) || 'Aufgabe' } : null; N2.draw = !N2.win; if (N2.win && d.result && d.result.reason) G.verlust = w === G.me ? { titel: '🏆 Sieg!', text: 'Der Gegner hat aufgegeben – das Räderwerk gehört dir!' } : { titel: 'Niederlage', text: 'Diese Partie ist zu Ende (' + (d.result.reason || 'Aufgabe') + ').' }; }
+    if (d.status === 'done' && !N2.win && !N2.draw) { var w = d.result && typeof d.result.winner === 'number' ? d.result.winner : (d.result && typeof d.result === 'object' && 'winner' in d.result ? d.result.winner : null); N2.win = typeof w === 'number' ? { p: w, cells: [], kind: (d.result && d.result.reason) || 'Aufgabe' } : null; N2.draw = !N2.win; if (N2.win && d.result && d.result.reason) G.verlust = w === G.me ? { titel: ' Sieg!', text: 'Der Gegner hat aufgegeben – das Räderwerk gehört dir!' } : { titel: 'Niederlage', text: 'Diese Partie ist zu Ende (' + (d.result.reason || 'Aufgabe') + ').' }; }
     setTimeout(beginTurn, 700);
   } else if (d.type === 'plyon:mp:error') {
-    setStatus('⚠ ' + String(d.text || 'Zug abgelehnt').slice(0, 80), '');
+    setStatus(' ' + String(d.text || 'Zug abgelehnt').slice(0, 80), '');
     if (G.lastGood) { G.S = G.lastGood; syncScene(G.S, false); setTimeout(beginTurn, 1500); }
   }
 });
@@ -854,10 +855,10 @@ function start() {
   if (SOLO) {
     G.mode = 'solo'; $('startInfo').textContent = 'Du spielst gegen den Bot. Ziehen = Kamera drehen · Zwei Finger / Mausrad = Zoomen';
     if (G.spiel && G.spiel.S && zustandOk(G.spiel.S)) $('bWeiter').style.display = '';
-    $('nm0').textContent = 'Du'; $('nm1').textContent = '🤖 Bot';
+    $('nm0').textContent = 'Du'; $('nm1').textContent = ' Bot';
   } else {
     $('startInfo').textContent = 'Zwei Spieler, jeder an seinem eigenen Gerät. Ziehen = Kamera drehen · Zwei Finger / Mausrad = Zoomen';
-    $('bLos').textContent = '▶ Verstanden';
+    $('bLos').textContent = ' Verstanden';
     setStatus('Warte auf die Partie …', ''); $('bar').style.display = 'none';
     try { parent.postMessage({ type: 'plyon:mp:ready' }, '*'); } catch (e) { }
     // Testmodus (nur ohne Plyon): nach 1 Sekunde gegen einen einfachen Computer-Gegner

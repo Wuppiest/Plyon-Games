@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de" style="--a:#b48cff">
 <head>
+<script src="../../assets/icons.js"></script>
 <script src="../../assets/retro.js" data-px="2" data-light="0.45"></script>
 <meta charset="UTF-8">
 <title>Midnight Line</title>
@@ -1768,7 +1769,7 @@ function drawTicketUI(){
   ctx.strokeStyle='#4455aa';ctx.lineWidth=2;ctx.strokeRect(TX+1,TY+1,TW2-2,TH2-2);
   ctx.fillStyle='#0a0a1a';ctx.fillRect(TX+4,TY+4,TW2-8,24);
   ctx.fillStyle='#8899ff';ctx.font='bold 11px monospace';ctx.textAlign='center';
-  ctx.fillText('🎟  TICKETAUTOMAT',TX+TW2/2,TY+20);ctx.textAlign='left';
+  ctx.fillText('  TICKETAUTOMAT',TX+TW2/2,TY+20);ctx.textAlign='left';
   // Status stripe
   ctx.fillStyle=extraWagons>=3?'#1a0a0a':'#0a1a0a';ctx.fillRect(TX+14,TY+36,TW2-28,28);
   ctx.strokeStyle=extraWagons>=3?'#662222':'#226622';ctx.lineWidth=1;ctx.strokeRect(TX+14,TY+36,TW2-28,28);
@@ -1807,7 +1808,7 @@ function drawElecUI(){
   ctx.strokeStyle='#2233aa';ctx.lineWidth=2;ctx.strokeRect(EX+1,EY+1,EW-2,EH-2);
   ctx.fillStyle='#060614';ctx.fillRect(EX+4,EY+4,EW-8,24);
   ctx.fillStyle='#6688ff';ctx.font='bold 11px monospace';ctx.textAlign='center';
-  ctx.fillText('⚡  ELEKTRIKRAUM  ⚡',EX+EW/2,EY+20);ctx.textAlign='left';
+  ctx.fillText('  ELEKTRIKRAUM  ',EX+EW/2,EY+20);ctx.textAlign='left';
   // Cables – thick, bezier, overlapping
   const cDefs=[
     ['#ff2200',EY+36,EY+52,8],['#00aaff',EY+44,EY+34,6],
@@ -1917,7 +1918,7 @@ function drawHammerUI(){
   // Header
   ctx.fillStyle='#1a0e00';ctx.fillRect(HX+4,HY+4,HW-8,24);
   ctx.fillStyle='#ffbb44';ctx.font='bold 11px monospace';ctx.textAlign='center';
-  ctx.fillText('🔨  BAHN UPGRADEN',HX+HW/2,HY+20);ctx.textAlign='left';
+  ctx.fillText('  BAHN UPGRADEN',HX+HW/2,HY+20);ctx.textAlign='left';
   // Close button
   ctx.fillStyle='#3a1000';ctx.fillRect(HX+HW-30,HY+6,22,18);
   ctx.strokeStyle='#883300';ctx.lineWidth=1;ctx.strokeRect(HX+HW-30,HY+6,22,18);
@@ -2033,7 +2034,7 @@ function drawConfirm(){
   ctx.fillStyle='#0a0a14';ctx.fillRect(CFX,CFY,CFW,CFH);
   ctx.strokeStyle='#cc3300';ctx.lineWidth=2;ctx.strokeRect(CFX+1,CFY+1,CFW-2,CFH-2);
   ctx.fillStyle='#1a0600';ctx.fillRect(CFX+4,CFY+4,CFW-8,24);
-  ctx.fillStyle='#ff4422';ctx.font='bold 11px monospace';ctx.textAlign='center';ctx.fillText('⚠  JETZT LOSFAHREN?',CFX+CFW/2,CFY+20);
+  ctx.fillStyle='#ff4422';ctx.font='bold 11px monospace';ctx.textAlign='center';ctx.fillText('  JETZT LOSFAHREN?',CFX+CFW/2,CFY+20);
   ctx.fillStyle='#cccccc';ctx.font='11px monospace';ctx.fillText('Türen schließen und abfahren?',CFX+CFW/2,CFY+55);ctx.textAlign='left';
   const yH=mouse.x>=CFYES.x&&mouse.x<CFYES.x+CFYES.w&&mouse.y>=CFYES.y&&mouse.y<CFYES.y+CFYES.h;
   const nH=mouse.x>=CFNO.x&&mouse.x<CFNO.x+CFNO.w&&mouse.y>=CFNO.y&&mouse.y<CFNO.y+CFNO.h;
@@ -2130,7 +2131,7 @@ function drawFade(){
     ctx.fillStyle=`rgba(180,20,20,${a*0.9})`;ctx.font='bold 14px monospace';
     ctx.fillText('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━',W/2,H/2-70);
     ctx.fillStyle=`rgba(255,60,60,${a})`;ctx.font='bold 22px monospace';
-    ctx.fillText('☠  GAME OVER  ☠',W/2,H/2-42);
+    ctx.fillText('  GAME OVER  ',W/2,H/2-42);
     ctx.fillStyle=`rgba(180,20,20,${a*0.9})`;ctx.font='bold 14px monospace';
     ctx.fillText('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━',W/2,H/2-18);
     ctx.fillStyle=`rgba(220,160,80,${a*0.95})`;ctx.font='bold 13px monospace';

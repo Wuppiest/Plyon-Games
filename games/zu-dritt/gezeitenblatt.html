@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head>
+<script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Gezeitenblatt</title>
@@ -1305,7 +1306,7 @@ function bots(dt) {
 
 // ---------- Runden- und Endbildschirm ----------
 function scoreTable(GG, hi) {
-  const r = ranking(GG), medal = ['🥇', '🥈', '🥉', '4.'];
+  const r = ranking(GG), medal = ['', '', '', '4.'];
   return r.map((s, i) => '<tr><td>' + (GG.done ? medal[i] + ' ' : '') + esc(nm(s)) + (GG.out[s] ? ' <small>(aufgegeben)</small>' : '') + (hi === s ? ' <b style="color:#ffc83a">+' + GG.lr.pts + '</b>' : '') +
     '<div class="bar"><i style="width:' + Math.min(100, GG.sc[s] / GG.cfg.ziel * 100) + '%"></i></div></td><td class="r">' + GG.sc[s] + '</td></tr>').join('');
 }
