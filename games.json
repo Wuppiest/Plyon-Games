@@ -2,9 +2,12 @@
  {
   "id": "zu-zweit/ambossgrund",
   "title": "Ambossgrund",
-  "category": "Gegen den Bot",
+  "category": "Multiplayer",
   "path": "games/gegen-den-Bot/ambossgrund.html",
   "info": "Zwei Schmieden teilen sich eine Mine. Leg die Gänge so, dass die Erzträger bei dir ankommen und nicht beim Gegner.",
+  "online": {
+   "2": "games/zu-zweit/ambossgrund.html"
+  },
   "also": [
    "gegen-den-Bot/ambossgrund"
   ]
@@ -31,9 +34,12 @@
  {
   "id": "zu-zweit/bibergraben",
   "title": "Bibergraben",
-  "category": "Gegen den Bot",
+  "category": "Multiplayer",
   "path": "games/gegen-den-Bot/bibergraben.html",
   "info": "Leite das Wasser von der Quelle in deinen Teich. Grab Gräben und versperr dem anderen Biber mit Dämmen den Weg.",
+  "online": {
+   "2": "games/zu-zweit/bibergraben.html"
+  },
   "also": [
    "gegen-den-Bot/bibergraben"
   ]
@@ -48,10 +54,13 @@
  {
   "id": "zu-viert/brandungsritt",
   "title": "Brandungsritt",
-  "category": "Gegen den Bot",
+  "category": "Multiplayer",
   "path": "games/zu-viert/brandungsritt.html",
   "info": "Reite die Wellen, sammle Muscheln und zeig den anderen Surfern, wie es geht.",
-  "mp": true
+  "mp": true,
+  "online": {
+   "4": "games/zu-viert/brandungsritt.html"
+  }
  },
  {
   "id": "arcade/bubble-pop",
@@ -85,17 +94,23 @@
  {
   "id": "zu-viert/dachgebot",
   "title": "Dachgebot",
-  "category": "Gegen den Bot",
+  "category": "Multiplayer",
   "path": "games/zu-viert/dachgebot.html",
   "info": "Biete klug um Bauteile und setz sie auf dein Dach. Wer baut das beste?",
-  "mp": true
+  "mp": true,
+  "online": {
+   "4": "games/zu-viert/dachgebot.html"
+  }
  },
  {
   "id": "zu-zweit/dachsbau",
   "title": "Dachsbau",
-  "category": "Gegen den Bot",
+  "category": "Multiplayer",
   "path": "games/gegen-den-Bot/dachsbau.html",
   "info": "Der Winter kommt! Grab Tunnel durch den Hügel und bring mehr Vorräte in deinen Bau als der andere Dachs.",
+  "online": {
+   "2": "games/zu-zweit/dachsbau.html"
+  },
   "also": [
    "gegen-den-Bot/dachsbau"
   ]
@@ -103,10 +118,13 @@
  {
   "id": "zu-viert/dinohupf",
   "title": "Dinohupf",
-  "category": "Gegen den Bot",
+  "category": "Multiplayer",
   "path": "games/zu-viert/dinohupf.html",
   "info": "Hüpf über den Lavasee von Stein zu Stein und bring die Eier sicher in dein Nest.",
-  "mp": true
+  "mp": true,
+  "online": {
+   "4": "games/zu-viert/dinohupf.html"
+  }
  },
  {
   "id": "arcade/rocket-drift",
@@ -144,14 +162,17 @@
  {
   "id": "zu-zweit/eisenbrut",
   "title": "Eisenbrut",
-  "category": "Gegen den Bot",
+  "category": "Multiplayer",
   "path": "games/zu-zweit/eisenbrut.html",
   "info": "Brüte eiserne Monster aus und lass sie durch die Rostwüste zur gegnerischen Brutmutter marschieren.",
   "size": [
    360,
    540
   ],
-  "mp": true
+  "mp": true,
+  "online": {
+   "2": "games/zu-zweit/eisenbrut.html"
+  }
  },
  {
   "id": "arcade/erlkoenig",
@@ -177,9 +198,12 @@
  {
   "id": "zu-zweit/faltfeld",
   "title": "Faltfeld",
-  "category": "Gegen den Bot",
+  "category": "Multiplayer",
   "path": "games/gegen-den-Bot/faltfeld.html",
   "info": "Schieb ganze Reihen übers Brett und dreh die Sonne. Wer im Schatten eines Gegners steht, sitzt fest.",
+  "online": {
+   "2": "games/zu-zweit/faltfeld.html"
+  },
   "also": [
    "gegen-den-Bot/faltfeld"
   ]
@@ -219,10 +243,13 @@
  {
   "id": "zu-viert/folianten",
   "title": "Folianten",
-  "category": "Gegen den Bot",
+  "category": "Multiplayer",
   "path": "games/zu-viert/folianten.html",
   "info": "Magnetische Bücher stoßen und ziehen sich. Schieb deine Folianten geschickt durch die Bibliothek.",
-  "mp": true
+  "mp": true,
+  "online": {
+   "4": "games/zu-viert/folianten.html"
+  }
  },
  {
   "id": "simulation/fraktal-boerse",
@@ -241,17 +268,25 @@
  {
   "id": "zu-dritt/garbenturm",
   "title": "Garbenturm",
-  "category": "Gegen den Bot",
+  "category": "Multiplayer",
   "path": "games/zu-dritt/garbenturm.html",
   "info": "Stapel Kisten zu Türmen. Je höher dein Turm, desto weiter siehst du und desto mehr erntest du.",
-  "mp": true
+  "mp": true,
+  "online": {
+   "3": "games/zu-dritt/garbenturm.html"
+  }
  },
  {
   "id": "zu-zweit/gezeitenblatt",
   "title": "Gezeitenblatt",
-  "category": "Gegen den Bot",
+  "category": "Multiplayer",
   "path": "games/gegen-den-Bot/gezeitenblatt.html",
   "info": "Kartenspiel zum Ablegen: gleiche Farbe oder gleiche Zahl. Mit Wende, Aussetzen und Wirbel ärgerst du die anderen.",
+  "online": {
+   "2": "games/zu-zweit/gezeitenblatt.html",
+   "3": "games/zu-dritt/gezeitenblatt.html",
+   "4": "games/zu-viert/gezeitenblatt.html"
+  },
   "also": [
    "gegen-den-Bot/gezeitenblatt",
    "zu-dritt/gezeitenblatt",
@@ -268,17 +303,23 @@
  {
   "id": "zu-dritt/glasgarten",
   "title": "Glasgarten",
-  "category": "Gegen den Bot",
+  "category": "Multiplayer",
   "path": "games/zu-dritt/glasgarten.html",
   "info": "Drei Gärtner, ein Gewächshaus. Lass deine Blumen wachsen und schließ die Beete der anderen.",
-  "mp": true
+  "mp": true,
+  "online": {
+   "3": "games/zu-dritt/glasgarten.html"
+  }
  },
  {
   "id": "zu-zweit/hafenkran",
   "title": "Hafenkran",
-  "category": "Gegen den Bot",
+  "category": "Multiplayer",
   "path": "games/gegen-den-Bot/hafenkran.html",
   "info": "Dein Schiff braucht drei Farben in genau der richtigen Reihenfolge. Stapel die Container mit dem Kran klug um.",
+  "online": {
+   "2": "games/zu-zweit/hafenkran.html"
+  },
   "also": [
    "gegen-den-Bot/hafenkran"
   ]
@@ -286,10 +327,13 @@
  {
   "id": "zu-dritt/heuhatz",
   "title": "Heuhatz",
-  "category": "Gegen den Bot",
+  "category": "Multiplayer",
   "path": "games/zu-dritt/heuhatz.html",
   "info": "40 Sekunden Traktor fahren: Sammle Heuballen ein und bring sie rechtzeitig zur Scheune.",
-  "mp": true
+  "mp": true,
+  "online": {
+   "3": "games/zu-dritt/heuhatz.html"
+  }
  },
  {
   "id": "horror/hollow-toll",
@@ -305,7 +349,9 @@
   "path": "games/gegen-den-Bot/huetchenjagd.html",
   "info": "Würfeln, laufen, rauswerfen! Bring als Erster alle vier Hütchen nach Hause.",
   "online": {
-   "2": "games/zu-zweit/huetchenjagd.html"
+   "2": "games/zu-zweit/huetchenjagd.html",
+   "3": "games/zu-dritt/huetchenjagd.html",
+   "4": "games/zu-viert/huetchenjagd.html"
   },
   "also": [
    "gegen-den-Bot/huetchenjagd",
@@ -316,17 +362,23 @@
  {
   "id": "zu-viert/kadaverkante",
   "title": "Kadaverkante",
-  "category": "Gegen den Bot",
+  "category": "Multiplayer",
   "path": "games/zu-viert/kadaverkante.html",
   "info": "Vier Banden auf einem Dach, und die Zombies klettern hoch. Plan deine Befehle und schubs alle über die Kante.",
-  "mp": true
+  "mp": true,
+  "online": {
+   "4": "games/zu-viert/kadaverkante.html"
+  }
  },
  {
   "id": "zu-zweit/kaminkehrer",
   "title": "Kaminkehrer",
-  "category": "Gegen den Bot",
+  "category": "Multiplayer",
   "path": "games/gegen-den-Bot/kaminkehrer.html",
   "info": "Kletter über die Dächer der Altstadt und mach mehr Schornsteine blitzsauber als dein Gegner.",
+  "online": {
+   "2": "games/zu-zweit/kaminkehrer.html"
+  },
   "also": [
    "gegen-den-Bot/kaminkehrer"
   ]
@@ -362,9 +414,12 @@
  {
   "id": "zu-zweit/laternenfest",
   "title": "Laternenfest",
-  "category": "Gegen den Bot",
+  "category": "Multiplayer",
   "path": "games/gegen-den-Bot/laternenfest.html",
   "info": "Heute ist Dorffest! Häng Laternen an die Pfähle und schaff die längste Lichterkette.",
+  "online": {
+   "2": "games/zu-zweit/laternenfest.html"
+  },
   "also": [
    "gegen-den-Bot/laternenfest"
   ]
@@ -372,9 +427,12 @@
  {
   "id": "zu-zweit/leuchtturmwacht",
   "title": "Leuchtturmwacht",
-  "category": "Gegen den Bot",
+  "category": "Multiplayer",
   "path": "games/gegen-den-Bot/leuchtturmwacht.html",
   "info": "Zwei Leuchttürme, eine dunkle Bucht. Leite die Schiffe mit deinem Licht sicher zu dir.",
+  "online": {
+   "2": "games/zu-zweit/leuchtturmwacht.html"
+  },
   "also": [
    "gegen-den-Bot/leuchtturmwacht"
   ]
@@ -382,10 +440,13 @@
  {
   "id": "zu-dritt/lianenflug",
   "title": "Lianenflug",
-  "category": "Gegen den Bot",
+  "category": "Multiplayer",
   "path": "games/zu-dritt/lianenflug.html",
   "info": "Schwing dich 30 Sekunden von Liane zu Liane. Jeder Meter und jede Banane zählt.",
-  "mp": true
+  "mp": true,
+  "online": {
+   "3": "games/zu-dritt/lianenflug.html"
+  }
  },
  {
   "id": "abenteuer/lichtgaertner",
@@ -438,10 +499,13 @@
  {
   "id": "zu-zweit/moosmarsch",
   "title": "Moosmarsch",
-  "category": "Gegen den Bot",
+  "category": "Multiplayer",
   "path": "games/gegen-den-Bot/moosmarsch.html",
   "info": "Zwei Völkchen, ein Farnwald voller Tau. Schick deine Wichte los und lenk sie klüger als dein Gegner.",
   "mp": true,
+  "online": {
+   "2": "games/zu-zweit/moosmarsch.html"
+  },
   "also": [
    "gegen-den-Bot/moosmarsch"
   ]
@@ -467,9 +531,12 @@
  {
   "id": "zu-zweit/nachtzug-13",
   "title": "Nachtzug 13",
-  "category": "Gegen den Bot",
+  "category": "Multiplayer",
   "path": "games/gegen-den-Bot/nachtzug-13.html",
   "info": "Ein Abteil, ein Revolver, ein Fremder mit Porzellangesicht. Wer verliert zuerst die Nerven?",
+  "online": {
+   "2": "games/zu-zweit/nachtzug-13.html"
+  },
   "also": [
    "gegen-den-Bot/nachtzug-13"
   ]
@@ -492,10 +559,13 @@
  {
   "id": "zu-viert/nussflitzer",
   "title": "Nussflitzer",
-  "category": "Gegen den Bot",
+  "category": "Multiplayer",
   "path": "games/zu-viert/nussflitzer.html",
   "info": "Flitz als Eichhörnchen durch den Herbstwald und sammle den größten Wintervorrat.",
-  "mp": true
+  "mp": true,
+  "online": {
+   "4": "games/zu-viert/nussflitzer.html"
+  }
  },
  {
   "id": "geschick/ofenmaus",
@@ -529,17 +599,23 @@
  {
   "id": "zu-dritt/perlenspiegel",
   "title": "Perlenspiegel",
-  "category": "Gegen den Bot",
+  "category": "Multiplayer",
   "path": "games/zu-dritt/perlenspiegel.html",
   "info": "Bring Perlen durch eine gespiegelte Unterwasserstadt in deine Kuppel, ohne dass sie dir jemand klaut.",
-  "mp": true
+  "mp": true,
+  "online": {
+   "3": "games/zu-dritt/perlenspiegel.html"
+  }
  },
  {
   "id": "zu-zweit/pilzpost",
   "title": "Pilzpost",
-  "category": "Gegen den Bot",
+  "category": "Multiplayer",
   "path": "games/gegen-den-Bot/pilzpost.html",
   "info": "Zwei Briefträger im Pilzwald. Hol Briefe am Postpilz und stell als Erster fünf Stück zu.",
+  "online": {
+   "2": "games/zu-zweit/pilzpost.html"
+  },
   "also": [
    "gegen-den-Bot/pilzpost"
   ]
@@ -554,9 +630,12 @@
  {
   "id": "zu-zweit/polarmix",
   "title": "Polarmix",
-  "category": "Gegen den Bot",
+  "category": "Multiplayer",
   "path": "games/gegen-den-Bot/polarmix.html",
   "info": "Schieb bunte Kisten übers Eis in deine Luken. Gemischte Farben bringen mehr Punkte, wer zuerst acht hat, gewinnt.",
+  "online": {
+   "2": "games/zu-zweit/polarmix.html"
+  },
   "also": [
    "gegen-den-Bot/polarmix"
   ]
@@ -564,10 +643,13 @@
  {
   "id": "zu-zweit/porzellanmaske",
   "title": "Porzellanmaske",
-  "category": "Gegen den Bot",
+  "category": "Multiplayer",
   "path": "games/zu-zweit/porzellanmaske.html",
   "info": "Über dem Brett hängen Puppen an morschen Fäden. Lass sie auf die Figuren deines Gegners fallen.",
-  "mp": true
+  "mp": true,
+  "online": {
+   "2": "games/zu-zweit/porzellanmaske.html"
+  }
  },
  {
   "id": "arcade/quakflut",
@@ -608,17 +690,23 @@
  {
   "id": "zu-dritt/sandschlund",
   "title": "Sandschlund",
-  "category": "Gegen den Bot",
+  "category": "Multiplayer",
   "path": "games/zu-dritt/sandschlund.html",
   "info": "Drei Käfer-Clans holen Sonnensteine, und in der Mitte wartet der hungrige Sandschlund.",
-  "mp": true
+  "mp": true,
+  "online": {
+   "3": "games/zu-dritt/sandschlund.html"
+  }
  },
  {
   "id": "zu-zweit/schach3d",
   "title": "Schach 3D",
-  "category": "Gegen den Bot",
+  "category": "Multiplayer",
   "path": "games/gegen-den-Bot/schach3d.html",
   "info": "Das klassische Schach auf einem 3D-Brett, mit Anleitung und einstellbarer Computer-Stärke.",
+  "online": {
+   "2": "games/zu-zweit/schach3d.html"
+  },
   "also": [
    "gegen-den-Bot/schach3d"
   ]
@@ -633,18 +721,24 @@
  {
   "id": "zu-viert/schneewalze",
   "title": "Schneewalze",
-  "category": "Gegen den Bot",
+  "category": "Multiplayer",
   "path": "games/zu-viert/schneewalze.html",
   "info": "Roll deinen Schneeball 25 Sekunden den Hang runter und mach ihn so groß wie möglich.",
-  "mp": true
+  "mp": true,
+  "online": {
+   "4": "games/zu-viert/schneewalze.html"
+  }
  },
  {
   "id": "zu-zweit/schollensprung",
   "title": "Schollensprung",
-  "category": "Gegen den Bot",
+  "category": "Multiplayer",
   "path": "games/gegen-den-Bot/schollensprung.html",
   "info": "Spring mit deinem Pinguin und lass danach eine Eisscholle versinken. Wer nicht mehr springen kann, verliert.",
   "mp": true,
+  "online": {
+   "2": "games/zu-zweit/schollensprung.html"
+  },
   "also": [
    "gegen-den-Bot/schollensprung"
   ]
@@ -745,10 +839,13 @@
  {
   "id": "zu-dritt/strudelstadt",
   "title": "Strudelstadt",
-  "category": "Gegen den Bot",
+  "category": "Multiplayer",
   "path": "games/zu-dritt/strudelstadt.html",
   "info": "Krabbe, Qualle und Seepferdchen auf Perlenjagd. Jeder Zug besteht aus Bewegen und Bauen.",
-  "mp": true
+  "mp": true,
+  "online": {
+   "3": "games/zu-dritt/strudelstadt.html"
+  }
  },
  {
   "id": "arcade/sturmsegler",
@@ -836,9 +933,12 @@
  {
   "id": "zu-zweit/werbinich",
   "title": "Wer bin ich?",
-  "category": "Gegen den Bot",
+  "category": "Multiplayer",
   "path": "games/gegen-den-Bot/werbinich.html",
   "info": "Stell Ja-Nein-Fragen und klapp Monster um, bis nur noch eins übrig ist. Wer zuerst richtig rät, gewinnt.",
+  "online": {
+   "2": "games/zu-zweit/werbinich.html"
+  },
   "also": [
    "gegen-den-Bot/werbinich"
   ]
@@ -881,18 +981,24 @@
  {
   "id": "zu-dritt/wuergranke",
   "title": "Würgranke",
-  "category": "Gegen den Bot",
+  "category": "Multiplayer",
   "path": "games/zu-dritt/wuergranke.html",
   "info": "Ein verlassenes Gewächshaus, und aus der Erde kriecht die Brut. Lass deine Ranken mehr davon fressen als die anderen.",
-  "mp": true
+  "mp": true,
+  "online": {
+   "3": "games/zu-dritt/wuergranke.html"
+  }
  },
  {
   "id": "zu-zweit/zahnwerk",
   "title": "Zahnwerk",
-  "category": "Gegen den Bot",
+  "category": "Multiplayer",
   "path": "games/gegen-den-Bot/zahnwerk.html",
   "info": "Zwei Uhrmacher, ein Räderwerk. Setz deine Zahnräder und bau dein Muster vor dem anderen.",
   "mp": true,
+  "online": {
+   "2": "games/zu-zweit/zahnwerk.html"
+  },
   "also": [
    "gegen-den-Bot/zahnwerk"
   ]

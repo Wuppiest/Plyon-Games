@@ -4,6 +4,8 @@ import { call, getName, read, setName, socket, token, write } from './api.js';
 
 const ROOM = 'plyon.room'; // letzter Raum, zum Zurückkommen
 const CODE = /^[A-HJKMNP-Z2-9]{6}$/;
+// Diese Spiele würfeln bei jedem ein eigenes Brett aus. Mit dem ersten Zug bekommen die anderen deshalb das echte per start.
+const OWN_BOARD = /\/leuchtturmwacht$/;
 export const readCode = s => { const c = String(s).trim().toUpperCase().match(/(?:RAUM=)?([A-Z0-9]{6})$/)?.[1] ?? ''; return CODE.test(c) ? c : ''; };
 
 const COUNT = { 2: 'zu zweit', 3: 'zu dritt', 4: 'zu viert' };
@@ -186,13 +188,17 @@ export function createOnline({ find, card, color, onRoom, onStart, onClose }) {
     // Was der Server schon hat, muss nicht noch mal hin. Der Rest ging im Funkloch verloren.
     outbox = r.status === 'done' ? [] : outbox.filter(m => m.t !== 'move' || m.ver >= r.ver);
     if (!ready) return;
-    if (r.ver > ver || r.status === 'done' && !over) { ver = r.ver; over = r.status === 'done'; post({ type: 'plyon:mp:update', ...shape() }); }
+    if (r.ver > ver || r.status === 'done' && !over) { ver = r.ver; over = r.status === 'done'; r.ver === 1 && r.seat && OWN_BOARD.test(r.game) ? begin() : post({ type: 'plyon:mp:update', ...shape() });
+      // Manche passen ihr Brett erst dann richtig ein, wenn es wirklich da ist
+      if (r.ver === 1) setTimeout(() => frame?.contentWindow?.dispatchEvent(new Event('resize')), 150);
+    }
     else outbox.forEach(send);
   }
 
   /* Spiel */
   const shape = () => ({ state: room.state, ver: room.ver, turn: room.turn ?? undefined, status: room.status, result: room.result ?? undefined, ...(room.out && { out: room.out, resigned: room.resigned }) });
   const post = m => { if (ready) frame?.contentWindow?.postMessage(m, location.origin); };
+  const begin = () => post({ type: 'plyon:mp:start', seat: room.seat, names: room.players.map(p => p.name), settings: {}, ...shape() });
   function attach(f) {
     frame = f; ready = false;
     note = el('div', { className: 'net', role: 'status', hidden: true });
@@ -204,7 +210,7 @@ export function createOnline({ find, card, color, onRoom, onStart, onClose }) {
     const kind = d.type.replace('plyon:mp:', '');
     if (kind === 'ready') {
       ready = true; ver = room.ver; over = room.status === 'done';
-      return post({ type: 'plyon:mp:start', seat: room.seat, names: room.players.map(p => p.name), settings: {}, ...shape() });
+      return begin();
     }
     if (over || room.status !== 'play') return;
     let m = null;
