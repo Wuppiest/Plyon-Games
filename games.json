@@ -371,7 +371,8 @@
   "category": "Zu zweit",
   "path": "games/zu-zweit/huetchenjagd.html",
   "info": "Würfeln, laufen, rauswerfen! Bring als Erster alle vier Hütchen nach Hause.",
-  "mp": true
+  "mp": true,
+  "online": 2
  },
  {
   "id": "zu-viert/kadaverkante",

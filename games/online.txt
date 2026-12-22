@@ -1,0 +1,3 @@
+# Spiele, die über den Plyon-Server unter Freunden gehen: kategorie/name: Anzahl Spieler
+# Vorher mit zwei Browsern testen. Bisher nur für zwei Spieler ausprobiert.
+zu-zweit/huetchenjagd: 2

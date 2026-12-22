@@ -1,18 +1,7 @@
 import { DurableObject } from 'cloudflare:workers';
+import { DAY, LINK, MIN, clean, fail, newCode, sha, userOf } from './util.js';
 
-const MIN = 60_000, DAY = 1440 * MIN, PAGE = 30, HIDE_AT = 3; // so viele Meldungen blenden einen Kommentar aus
-const fail = (status, error) => { throw Object.assign(new Error(error), { status }); };
-async function sha(text) {
-  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
-  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
-}
-// Steuerzeichen und unsichtbare Zeichen raus, Leerraum zusammenfassen
-const clean = (v, lines) => {
-  if (typeof v !== 'string') return '';
-  const s = v.normalize('NFC').replace(/\r\n?/g, '\n').replace(/[\p{Cc}\p{Zl}\p{Zp}\u200b\u200e\u200f\u202a-\u202e\u2060-\u2069\ufeff]/gu, c => c === '\n' && lines ? c : c === '\n' || c === '\t' ? ' ' : '');
-  return s.replace(/\p{M}{4,}/gu, '').replace(/\n{3,}/g, '\n\n').trim();
-};
-const LINK = /https?:|www\.|\b[\w-]+\.(com|de|net|org|io|ru|gg|xyz|info|shop|link|me|tv|to)\b/i;
+const PAGE = 30, HIDE_AT = 3; // so viele Meldungen blenden einen Kommentar aus
 
 export class Store extends DurableObject {
   constructor(ctx, env) {
@@ -39,8 +28,7 @@ export class Store extends DurableObject {
   async route({ method, path, query, body, token, ip }) {
     const who = (await sha(this.salt + ip)).slice(0, 32);
     if (path.startsWith('admin/')) return this.admin(method, path.slice(6), token, who, query);
-    // Jeder Browser hat einen zufälligen Schlüssel, gespeichert wird nur sein Hash
-    const user = /^[\w-]{32,64}$/.test(token) ? await sha(token) : '';
+    const user = await userOf(token);
     let m;
     if (method === 'GET' && path === 'game') { await this.known(query.id); return this.game(query.id, user, Number(query.before) || 0); }
     if (method === 'GET') fail(404, 'Nicht gefunden');
@@ -57,6 +45,15 @@ export class Store extends DurableObject {
         this.sql.exec('INSERT INTO totals VALUES (?, ?, 1) ON CONFLICT DO UPDATE SET sum = sum + ?, n = n + ?', body.id, s, s - (old?.stars ?? 0), old ? 0 : 1);
       });
       return this.game(body.id, user, 0);
+    }
+    if (method === 'POST' && path === 'rooms') {
+      const n = await this.known(body.id, true);
+      if (!n) fail(400, 'Dieses Spiel geht noch nicht online');
+      this.limit(`p:${who}`, 30, 60 * MIN);
+      for (;;) {
+        const code = newCode();
+        if (await this.env.ROOM.get(this.env.ROOM.idFromName(code), { locationHint: 'weur' }).create(code, body.id, n)) return { code };
+      }
     }
     if (method === 'POST' && path === 'comments') {
       const name = clean(body.name, false).replace(/\s+/g, ' '), text = clean(body.text, true);
@@ -100,16 +97,18 @@ export class Store extends DurableObject {
   }
   remove(id) { this.sql.exec('DELETE FROM reports WHERE comment = ?', id); this.sql.exec('DELETE FROM comments WHERE id = ?', id); }
 
+  // Gibt zurück, zu wievielt das Spiel online geht (0 = gar nicht).
   // Nur Spiele, die es auf der Seite gibt. Neue Spiele kennt der Server nach spätestens einer Minute.
-  async known(id) {
+  async known(id, online) {
     if (typeof id !== 'string' || !id || id.length > 200) fail(400, 'Spiel fehlt');
-    if (this.ids?.has(id)) return;
+    if (this.ids?.has(id) && (!online || this.ids.get(id))) return this.ids.get(id);
     if (!this.ids || Date.now() - this.idsAt > MIN) {
       const res = await fetch(this.env.GAMES_URL, { signal: AbortSignal.timeout(5000) }).catch(() => null);
-      if (res?.ok) { this.ids = new Set((await res.json()).map(g => g.id)); this.idsAt = Date.now(); }
+      if (res?.ok) { this.ids = new Map((await res.json()).map(g => [g.id, g.online ?? 0])); this.idsAt = Date.now(); }
       else if (!this.ids) fail(503, 'Spieleliste nicht erreichbar');
     }
     if (!this.ids.has(id)) fail(404, 'Dieses Spiel gibt es nicht');
+    return this.ids.get(id);
   }
 
   limit(key, max, span) {

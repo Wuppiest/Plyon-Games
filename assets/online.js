@@ -1,0 +1,232 @@
+// Mit Freunden spielen: Raum aufmachen, Link teilen, warten, bis alle da sind, und Züge zwischen Spiel und Server hin- und herreichen.
+// Das Spiel spricht per postMessage (plyon:mp:ready/start/move/update/end/resign/error), der Server schickt immer den ganzen Stand.
+import { call, getName, read, setName, socket, token, write } from './api.js';
+
+const ROOM = 'plyon.room'; // letzter Raum, zum Zurückkommen
+const CODE = /^[A-HJKMNP-Z2-9]{6}$/;
+export const readCode = s => { const c = String(s).trim().toUpperCase().match(/(?:RAUM=)?([A-Z0-9]{6})$/)?.[1] ?? ''; return CODE.test(c) ? c : ''; };
+
+function el(tag, props = {}, ...kids) {
+  const n = Object.assign(document.createElement(tag), props);
+  n.append(...kids); return n;
+}
+
+// find(id): Spiel, card(game): Modul, color(game). onRoom(code): Adresse setzen, onStart(game, modul): Spiel öffnen, onClose(): zurück
+export function createOnline({ find, card, color, onRoom, onStart, onClose }) {
+  let root = null, panel, cart = null, game = null, code = '', name = '';
+  let ws = null, tries = 0, timer = 0, beat = 0, pong = true, opened = false;
+  let room = null, round = 0, ver = 0, over = false, outbox = [], frame = null, ready = false, note = null;
+
+  /* Fenster */
+  function dialog(g) {
+    root?.remove();
+    game = g; cart = null;
+    panel = el('div', { className: 'lobby-in' });
+    root = el('div', { className: 'detail lobby', role: 'dialog', ariaModal: 'true' }, el('div', { className: 'detail-bg', onclick: onClose }), panel,
+      el('button', { className: 'btn small detail-close', ariaLabel: 'Schließen', textContent: '×', onclick: onClose }));
+    root.setAttribute('aria-labelledby', 'lobby-title');
+    if (g) root.style.setProperty('--cat', color(g));
+    document.body.append(root);
+  }
+  function view(title, ...kids) {
+    if (game && !cart) { cart = card(game); cart.inert = true; }
+    panel.replaceChildren(...(cart ? [el('div', { className: 'lobby-card' }, cart)] : []), el('h2', { id: 'lobby-title', textContent: title }), ...kids);
+  }
+  const status = (text = '') => el('p', { className: 'status', role: 'status', textContent: text });
+  function nameField() {
+    const input = el('input', { id: 'lobby-name', maxLength: 20, value: name || getName(), autocomplete: 'nickname', placeholder: 'Nicht dein echter Name', enterKeyHint: 'done' });
+    return [input, el('label', { htmlFor: 'lobby-name', textContent: 'Dein Spitzname' })];
+  }
+  // Formular mit Spitzname und einem Knopf, der eine Weile braucht
+  function form(label, job, extra = []) {
+    const [input, lab] = nameField(), msg = status(), btn = el('button', { className: 'btn gold', type: 'submit', textContent: label });
+    const check = () => { btn.disabled = !input.value.trim(); };
+    input.oninput = check; check();
+    const f = el('form', { onsubmit: async e => {
+      e.preventDefault();
+      if (btn.disabled) return;
+      name = input.value.trim(); setName(name); btn.disabled = true; msg.textContent = '';
+      try { await job(); } catch (err) { console.error(err); msg.textContent = err.message; }
+      check();
+    } }, lab, input, ...extra, btn, msg);
+    return f;
+  }
+
+  // Erster Schritt: Raum aufmachen oder einen Code eingeben
+  function setup(g) {
+    close(); dialog(g);
+    const mine = root, codeIn = el('input', { id: 'lobby-code', maxLength: 80, autocomplete: 'off', autocapitalize: 'characters', spellcheck: false, placeholder: 'z. B. K7M2QX' });
+    const go = el('button', { className: 'btn small', type: 'submit', textContent: 'Beitreten' }), bad = status();
+    const last = read(ROOM), back = last?.game === g.id && Date.now() - last.at < 864e5 && CODE.test(last.code)
+      ? [el('button', { className: 'link', type: 'button', textContent: `Zurück in Raum ${last.code}`, onclick: () => onRoom(last.code) })] : [];
+    view('Mit Freunden spielen',
+      el('p', { textContent: `${g.title}: Mach einen Raum auf und schick ${g.online === 2 ? 'deinem Freund' : 'deinen Freunden'} den Link.` }),
+      form('Raum aufmachen', async () => { const r = await call('POST', 'rooms', { id: g.id }); if (root === mine) onRoom(r.code, name); }),
+      ...back,
+      el('form', { className: 'lobby-join', onsubmit: e => {
+        e.preventDefault();
+        const c = readCode(codeIn.value);
+        if (c) onRoom(c); else bad.textContent = 'Der Code hat 6 Zeichen, zum Beispiel K7M2QX.';
+      } }, el('label', { htmlFor: 'lobby-code', textContent: 'Du hast einen Code?' }), el('div', { className: 'lobby-row' }, codeIn, go), bad));
+    root.querySelector('input').value ? root.querySelector('.gold').focus({ preventScroll: true }) : root.querySelector('.detail-close').focus({ preventScroll: true });
+  }
+
+  // Über einen Link oder nach dem Aufmachen. as: Name, wenn gerade erst eingegeben
+  async function join(c, as) {
+    close(); code = c; name = as ?? '';
+    dialog(game); view(`Raum ${c}`, el('p', { textContent: 'Einen Moment …' }));
+    const mine = root;
+    let info;
+    try {
+      info = await call('GET', `rooms/${c}`);
+      if (root !== mine) return;
+      if (!find(info.game)) throw new Error('Dieses Spiel kennt die Seite nicht. Lad sie einmal neu.');
+    } catch (e) { if (root === mine) problem(e.message); return; }
+    if (find(info.game) !== game) dialog(find(info.game));
+    if (info.mine || as) { waiting(); return connect(); }
+    if (info.full) return problem('Der Raum ist schon voll.');
+    const host = info.players[0];
+    view(host ? `${host} lädt dich ein` : `Raum ${c}`, el('p', { textContent: `${game.title}, online auf zwei Geräten.` }), form('Mitspielen', async () => { waiting(); connect(); }));
+    root.querySelector('.gold').focus({ preventScroll: true });
+  }
+  function problem(text) {
+    stop();
+    if (frame) return say(text);
+    view('Das klappt nicht', el('p', { textContent: text }), el('button', { className: 'btn', textContent: 'Zurück', onclick: onClose }));
+  }
+
+  // Warteraum mit Code und Teilen
+  function waiting() {
+    const url = `${location.origin}${location.pathname}#raum=${code}`, share = { title: 'Plyon Games', text: `Spiel mit mir ${game.title}! Raum ${code}`, url };
+    const done = status(); done.classList.add('good');
+    const copy = async () => {
+      try { await navigator.clipboard.writeText(url); done.textContent = 'Link kopiert. Schick ihn deinem Freund.'; }
+      catch { done.textContent = url; }
+    };
+    const canShare = !!navigator.share && (!navigator.canShare || navigator.canShare(share));
+    view('Raum ist offen', el('p', { className: 'lobby-code', textContent: code, ariaLabel: `Code ${[...code].join(' ')}` }),
+      el('div', { className: 'lobby-row' },
+        ...(canShare ? [el('button', { className: 'btn gold', textContent: 'Teilen', onclick: () => navigator.share(share).catch(e => e.name === 'AbortError' || copy()) })] : []),
+        el('button', { className: canShare ? 'btn' : 'btn gold', textContent: 'Link kopieren', onclick: copy })),
+      done, el('ul', { className: 'lobby-seats' }), el('p', { className: 'lobby-note', role: 'status' }));
+    seats();
+    root.querySelector('.gold').focus({ preventScroll: true });
+  }
+  function seats() {
+    const ul = panel?.querySelector('.lobby-seats');
+    if (!ul) return;
+    const list = room?.players ?? Array(game.online).fill(null);
+    ul.replaceChildren(...list.map((p, i) => el('li', { className: p?.on ? 'on' : '' }, el('strong', { textContent: p ? p.name + (i === room.seat ? ' (du)' : '') : 'Freier Platz' }), p ? p.on ? 'ist da' : 'kommt gleich zurück' : 'wartet')));
+    panel.querySelector('.lobby-note').textContent = !room ? 'Verbinde …' : 'Das Spiel startet von allein, sobald alle da sind.';
+  }
+
+  /* Verbindung */
+  function connect() {
+    clearTimeout(timer);
+    const me = ws = socket(`rooms/${code}/ws`);
+    let sent = false;
+    pong = true;
+    me.onopen = () => { sent = true; me.send(JSON.stringify({ t: 'join', key: token(), name: name || getName() })); };
+    me.onmessage = e => {
+      if (me !== ws) return;
+      pong = true;
+      if (e.data === 'pong') return;
+      const m = JSON.parse(e.data);
+      if (m.t === 'room') { tries = 0; update(m); }
+      else if (m.t === 'no') { outbox = []; ver = -1; post({ type: 'plyon:mp:error', text: m.text }); }
+      else if (m.t === 'bye') problem(m.text);
+    };
+    me.onclose = () => { if (me === ws) again(); };
+    clearInterval(beat);
+    beat = setInterval(ping, 20000);
+  }
+  function again() {
+    const old = ws; ws = null; old?.close(); clearInterval(beat); clearTimeout(timer);
+    if (tries > 0 || !room) say('Keine Verbindung. Ich versuche es weiter …', true);
+    timer = setTimeout(connect, Math.min(8000, 400 * 2 ** tries++));
+  }
+  // Handys kappen die Verbindung im Hintergrund, ohne es zu melden
+  function ping(wait = 6000) {
+    if (ws?.readyState !== 1) return;
+    const me = ws; pong = false; me.send('ping');
+    setTimeout(() => { if (me === ws && !pong) again(); }, wait);
+  }
+  function stop() { const old = ws; ws = null; old?.close(); clearInterval(beat); clearTimeout(timer); }
+  const send = m => { if (ws?.readyState === 1) ws.send(JSON.stringify(m)); };
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden || !code) return;
+    if (ws) ping(2500); else if (room) { tries = 0; connect(); }
+  });
+
+  addEventListener('online', () => { if (ws) ping(2500); });
+
+  function update(r) {
+    const first = !room || r.round !== round;
+    room = r; name = r.players[r.seat].name;
+    write(ROOM, { code, game: r.game, at: Date.now() });
+    if (r.status === 'wait') return seats();
+    if (first) {
+      round = r.round; outbox = []; frame = null; ready = false;
+      const c = root ? cart : null; seats();
+      onStart(game, c, code); opened = true;
+      return;
+    }
+    notice();
+    // Was der Server schon hat, muss nicht noch mal hin. Der Rest ging im Funkloch verloren.
+    outbox = r.status === 'done' ? [] : outbox.filter(m => m.t !== 'move' || m.ver >= r.ver);
+    if (!ready) return;
+    if (r.ver > ver || r.status === 'done' && !over) { ver = r.ver; over = r.status === 'done'; post({ type: 'plyon:mp:update', ...shape() }); }
+    else outbox.forEach(send);
+  }
+
+  /* Spiel */
+  const shape = () => ({ state: room.state, ver: room.ver, turn: room.turn ?? undefined, status: room.status, result: room.result ?? undefined });
+  const post = m => { if (ready) frame?.contentWindow?.postMessage(m, location.origin); };
+  function attach(f) {
+    frame = f; ready = false;
+    note = el('div', { className: 'net', role: 'status', hidden: true });
+    f.after(note); notice();
+  }
+  addEventListener('message', e => {
+    const d = e.data;
+    if (!frame || e.source !== frame.contentWindow || !room || typeof d?.type !== 'string') return;
+    const kind = d.type.replace('plyon:mp:', '');
+    if (kind === 'ready') {
+      ready = true; ver = room.ver; over = room.status === 'done';
+      return post({ type: 'plyon:mp:start', seat: room.seat, names: room.players.map(p => p.name), settings: {}, ...shape() });
+    }
+    if (over || room.status !== 'play') return;
+    let m = null;
+    if (kind === 'move') { m = { t: 'move', round, ver, turn: d.turn, state: d.state }; ver++; }
+    else if (kind === 'end') m = { t: 'end', round, winner: d.winner, ranking: d.ranking, reason: d.reason };
+    else if (kind === 'resign') m = { t: 'resign', round };
+    // Kommt kein Lebenszeichen zurück, wird neu verbunden und der Zug noch mal geschickt
+    if (m) { outbox.push(m); send(m); if (ws?.readyState > 1) again(); else ping(4000); }
+  });
+
+  // Streifen über dem Spiel: nur sichtbar, wenn etwas los ist
+  function say(text, soft, ...btns) {
+    if (!note) { const n = panel?.querySelector('.lobby-note'); if (n) n.textContent = text; return; }
+    note.replaceChildren(el('span', { textContent: text }), ...btns); note.hidden = !text;
+  }
+  function notice() {
+    if (!room || !note) return;
+    const others = room.players.filter((p, i) => i !== room.seat), away = others.filter(p => !p.on).map(p => p.name);
+    if (room.status === 'done') {
+      const mine = room.players[room.seat].again, want = others.filter(p => p.again).map(p => p.name);
+      if (mine) return say(`Warte auf ${others.filter(p => !p.again).map(p => p.name).join(' und ')} …`);
+      return say(want.length ? `${want.join(' und ')} will eine Revanche!` : 'Noch eine Runde?', false,
+        el('button', { className: 'btn small gold', textContent: 'Revanche', onclick: () => send({ t: 'again', round }) }));
+    }
+    say(away.length ? `${away.join(' und ')} ist gerade weg. Der Spielstand bleibt.` : '');
+  }
+
+  // Fenster weg, sobald das Modul in der Konsole steckt
+  function hideLobby() { root?.remove(); root = panel = cart = null; }
+  function close() {
+    if (room?.status === 'wait') send({ t: 'leave' }); // Platz wieder frei
+    stop(); hideLobby();
+    code = ''; room = frame = note = null; round = ver = tries = 0; ready = over = opened = false; outbox = [];
+  }
+  return { setup, join, close, attach, hideLobby, get code() { return code; }, get open() { return !!root || !!code; }, get playing() { return opened; } };
+}

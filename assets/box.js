@@ -19,8 +19,8 @@ export function boxFace(game, cover) {
   ];
 }
 
-// color, cover(game), card(game): Farbe, Bild und Modul zum Spiel. onPlay(modul) und onClose() meldet die Box zurück.
-export function createDetail({ color, cover, card, onPlay, onClose }) {
+// color, cover(game), card(game): Farbe, Bild und Modul zum Spiel. onPlay(modul), onOnline(game) und onClose() meldet die Box zurück.
+export function createDetail({ color, cover, card, onPlay, onOnline, onClose }) {
   let game = null, root = null, wrap, kase, lid, sheet, cart, from = null, anims = [], slots = [];
 
   const pose = (x, y, z) => `translate(${x}px,${y}px) scale(${z})`; // die rechte Hälfte ist die geschlossene Box
@@ -41,7 +41,7 @@ export function createDetail({ color, cover, card, onPlay, onClose }) {
 
   function facts(g) {
     const bot = g.mp || g.category === 'Gegen den Bot';
-    return el('dl', {}, ...[['Kategorie', g.category], ['Spieler', bot ? 'Du gegen Computer' : '1 Spieler'], ['Steuerung', g.keys ? 'Tastatur' : 'Touch und PC']]
+    return el('dl', {}, ...[['Kategorie', g.category], ['Spieler', g.online ? `${g.online} online oder gegen Computer` : bot ? 'Du gegen Computer' : '1 Spieler'], ['Steuerung', g.keys ? 'Tastatur' : 'Touch und PC']]
       .flatMap(([k, v]) => [el('dt', { textContent: k }), el('dd', { textContent: v })]));
   }
 
@@ -122,7 +122,8 @@ export function createDetail({ color, cover, card, onPlay, onClose }) {
     wrap = el('div', { className: 'case-wrap' }, kase);
     const play = el('button', { className: 'btn gold', textContent: 'Spielen', onclick: () => onPlay(cart) });
     sheet = el('div', { className: 'sheet' },
-      el('h2', { id: 'detail-title', textContent: g.title }), el('p', { textContent: g.info || 'Zu diesem Spiel gibt es noch keine Beschreibung.' }), play, reviews(g));
+      el('h2', { id: 'detail-title', textContent: g.title }), el('p', { textContent: g.info || 'Zu diesem Spiel gibt es noch keine Beschreibung.' }), 
+      el('div', { className: 'sheet-go' }, play, ...(g.online && !LOCAL ? [el('button', { className: 'btn', textContent: 'Mit Freunden', onclick: () => onOnline(g) })] : [])), reviews(g));
     const bg = el('div', { className: 'detail-bg', onclick: onClose });
     root = el('div', { className: 'detail', role: 'dialog', ariaModal: 'true' }, bg,
       el('div', { className: 'detail-in' }, wrap, sheet), el('button', { className: 'btn small detail-close', ariaLabel: 'Box schließen', textContent: '×', onclick: onClose }));

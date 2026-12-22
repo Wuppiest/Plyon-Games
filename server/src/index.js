@@ -1,10 +1,13 @@
-// Plyon-Server: Sterne und Kommentare. Läuft als Cloudflare Worker im kostenlosen Plan.
+// Plyon-Server: Sterne, Kommentare und Räume zum Online-Spielen. Läuft als Cloudflare Worker im kostenlosen Plan.
 import { Store } from './store.js';
+import { Room } from './room.js';
+import { CODE } from './util.js';
 import ADMIN from './admin.js';
-export { Store };
+export { Room, Store };
 
 const JSON_HEAD = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' };
 const MAX_BODY = 4096;
+const bearer = req => req.headers.get('authorization')?.match(/^Bearer (.{1,200})$/)?.[1] ?? '';
 
 export default {
   async fetch(req, env) {
@@ -21,6 +24,18 @@ export default {
 
     // Schreiben darf nur unsere Seite (oder die Admin-Seite auf diesem Server)
     if (req.method !== 'GET' && origin !== env.SITE && origin !== url.origin) return send(403, { error: 'Falsche Seite' });
+    // Räume: api/rooms/<code> zeigt, wer da ist, api/rooms/<code>/ws ist die Verbindung zur Partie
+    const [, code, live] = url.pathname.match(/^\/api\/rooms\/([^/]+)(\/ws)?$/) ?? [];
+    if (code && req.method === 'GET') {
+      if (!CODE.test(code)) return send(404, { error: 'Diesen Raum gibt es nicht' });
+      const room = env.ROOM.get(env.ROOM.idFromName(code), { locationHint: 'weur' });
+      if (live) {
+        if (origin !== env.SITE) return send(403, { error: 'Falsche Seite' });
+        return req.headers.get('upgrade') === 'websocket' ? room.fetch(req) : send(426, { error: 'Nur als WebSocket' });
+      }
+      const info = await room.info(bearer(req)).catch(e => { console.error(e); return undefined; });
+      return info ? send(200, info) : info === null ? send(404, { error: 'Diesen Raum gibt es nicht oder nicht mehr' }) : send(503, { error: 'Der Server hat gerade ein Problem' });
+    }
     let body = {};
     if (req.method === 'PUT' || req.method === 'POST') {
       if (Number(req.headers.get('content-length')) > MAX_BODY) return send(413, { error: 'Zu lang' });
@@ -29,7 +44,7 @@ export default {
       try { body = JSON.parse(text || '{}'); } catch { return send(400, { error: 'Kein gültiges JSON' }); }
       if (!body || typeof body !== 'object') return send(400, { error: 'Kein gültiges JSON' });
     }
-    const token = req.headers.get('authorization')?.match(/^Bearer (.{1,200})$/)?.[1] ?? '';
+    const token = bearer(req);
     try {
       const store = env.STORE.get(env.STORE.idFromName('main'), { locationHint: 'weur' });
       const [status, out] = await store.handle({

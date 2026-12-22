@@ -35,6 +35,9 @@ export function scan(root) {
   const infoFile = join(root, 'games/infos.txt');
   const infos = new Map((existsSync(infoFile) ? readFileSync(infoFile, 'utf8').split('\n') : [])
     .map(l => l.match(/^([^#:\s][^:]*):\s*(.+)$/)).filter(Boolean).map(m => [m[1].trim(), m[2].trim()]));
+  // Spiele, die online unter Freunden gehen: "kategorie/name: Anzahl Spieler"
+  const onlineFile = join(root, 'games/online.txt');
+  const online = new Map([...(existsSync(onlineFile) ? readFileSync(onlineFile, 'utf8') : '').matchAll(/^([^#:\s][^:]*):\s*([2-4])\s*$/gm)].map(m => [m[1].trim(), Number(m[2])]));
   const list = dir => readdirSync(join(root, dir), { withFileTypes: true })
     .filter(e => !/^[._]/.test(e.name)).sort((a, b) => a.name.localeCompare(b.name));
 
@@ -56,6 +59,7 @@ export function scan(root) {
       ...(/^\d+x\d+$/.test(meta.size) && { size: meta.size.split('x').map(Number) }),
       ...(keysOnly.has(id) && { keys: true }),
       ...(html.includes('plyon:mp:') && { mp: true }),
+      ...(html.includes('plyon:mp:') && online.has(id) && { online: online.get(id) }),
     });
   };
   const addFile = (dir, file, category) => {

@@ -1,6 +1,7 @@
 import { drawCover } from './cover.js';
 import { boxFace, createDetail } from './box.js';
 import { insert } from './insert.js';
+import { createOnline, readCode } from './online.js';
 import { drawCabinet, startScene } from './scene.js';
 
 const $ = id => document.getElementById(id);
@@ -141,8 +142,8 @@ async function spin() {
   $('pick-play').disabled = false; spinning = false;
 }
 
-/* Box und Spiel haben eigene Adressen (#box=<id>, #spiel=<id>): lassen sich teilen, Zurück im Browser geht einen Schritt zurück */
-const detail = createDetail({ color: g => colorOf.get(g.category), cover, card: cart, onPlay: c => play(detail.game, c), onClose: () => inserting || back() });
+/* Box, Spiel und Raum haben eigene Adressen (#box=<id>, #spiel=<id>, #freunde=<id>, #raum=<code>): lassen sich teilen, Zurück im Browser geht einen Schritt zurück */
+const detail = createDetail({ color: g => colorOf.get(g.category), cover, card: cart, onPlay: c => play(detail.game, c), onOnline: g => go('#freunde=' + encodeURIComponent(g.id)), onClose: () => inserting || back() });
 function go(hash, from) { history.pushState({ in: true }, '', hash); route(from); }
 function back() {
   if (history.state?.in) return history.back();
@@ -170,10 +171,44 @@ async function play(game, from) {
   from.classList.remove('taken'); inserting = false;
 }
 let loaded = null;
-async function route(from) {
+
+const online = createOnline({ find: id => byId.get(id), card: cart, color: g => colorOf.get(g.category), onStart: playOnline, onClose: () => inserting || back(),
+  onRoom: (code, name) => { history.replaceState(history.state, '', '#raum=' + code); route(null, name); } });
+// Alle sind da: das Modul wandert aus dem Warteraum in die Konsole. Revanche und Wiedereinstieg starten direkt.
+async function playOnline(game, from, code) {
+  const open = () => { online.hideLobby(); start(game, true); document.title = `${game.title} | Plyon Games`; };
+  if (inserting || !from || calm.matches || !from.animate) return open();
+  inserting = true;
+  try {
+    const run = insert({ from, card: cart(game), cover: cover(game) });
+    from.style.visibility = 'hidden';
+    await run.clicked;
+    if (online.code === code) { open(); await run.done; await Promise.race([loaded, new Promise(ok => setTimeout(ok, 2500))]); }
+    else await run.done;
+    run.reveal();
+  } catch (e) {
+    console.error(e); document.querySelector('.insert')?.remove();
+    if (online.code === code && !current) open();
+  }
+  inserting = false;
+}
+async function route(from, name) {
   let kind = '', id = '';
-  try { [, kind = '', id = ''] = location.hash.match(/^#(spiel|box)=(.+)/) ?? []; id = decodeURIComponent(id); } catch { /* kaputter Link */ }
+  try { [, kind = '', id = ''] = location.hash.match(/^#(spiel|box|freunde|raum)=(.+)/) ?? []; id = decodeURIComponent(id); } catch { /* kaputter Link */ }
+  if (kind === 'raum') {
+    if (online.code && online.code === readCode(id)) return;
+    if (current) start(null);
+    $('hall').inert = detail.inert = true;
+    document.title = 'Raum | Plyon Games';
+    return online.join(readCode(id) || 'XXXXXX', name);
+  }
   const target = byId.get(id) ?? null, game = kind === 'spiel' ? target : null;
+  if (online.open) { if (current) start(null); online.close(); }
+  if (kind === 'freunde' && target?.online) {
+    lastBox = id; $('hall').inert = detail.inert = true;
+    if (detail.game && detail.game !== target) detail.hide(true);
+    return online.setup(target);
+  }
   if (target) lastBox = id;
   // Die Box bleibt hinter dem laufenden Spiel offen, damit man danach bewerten kann
   let closing = null;
@@ -191,7 +226,7 @@ async function route(from) {
   if (favsChanged) { favsChanged = false; redraw(); }
   if (lastBox && (f === document.body || !f?.isConnected)) [...document.querySelectorAll('.box')].findLast(b => b.dataset.id === lastBox)?.focus({ preventScroll: true });
 }
-function start(game) {
+function start(game, net) {
   current = game;
   $('player').hidden = !game;
   document.body.classList.toggle('playing', !!game);
@@ -207,8 +242,9 @@ function start(game) {
   const src = game.path.split('/').map(encodeURIComponent).join('/');
   const frame = el('iframe', { title: game.title, allow: 'fullscreen; autoplay; gamepad; accelerometer; gyroscope' });
   loaded = new Promise(ok => { frame.onload = () => { if (!frame.src && !frame.srcdoc) return; frame.focus(); tame(frame); ok(); }; });
-  if (game.mp) loadAlone(frame, src); else frame.src = src;
+  if (game.mp && !net) loadAlone(frame, src); else frame.src = src;
   $('stage').replaceChildren(frame);
+  if (net) online.attach(frame);
   fit();
 }
 // Kleine Bühne: Das Spiel bekommt trotzdem seine Mindestgröße (plyon:size, sonst 430 px Höhe) und wird
@@ -246,7 +282,7 @@ async function loadAlone(frame, src) {
 
 /* Start */
 drawCabinet($('cabinet'));
-startScene($('scene'), () => !!current || inserting || !!detail.game);
+startScene($('scene'), () => !!current || inserting || !!detail.game || online.open);
 $('search').oninput = () => { render(); toShelves(touch.matches && $('search').value); }; // sonst verdeckt die Handy-Tastatur die Treffer
 $('lever').onclick = spin;
 $('pick-play').onclick = () => pick && play(pick, $('pick-cover'));
@@ -256,7 +292,7 @@ if (document.fullscreenEnabled) $('full').onclick = () => document.fullscreenEle
 else $('full').hidden = true;
 addEventListener('hashchange', () => route());
 addEventListener('popstate', () => route());
-addEventListener('keydown', e => { if (e.key === 'Escape' && detail.game && !current && !inserting) back(); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && (detail.game || online.open) && !current && !inserting) back(); });
 new ResizeObserver(fit).observe($('stage'));
 
 try {
