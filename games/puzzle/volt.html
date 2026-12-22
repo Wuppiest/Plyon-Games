@@ -15,7 +15,7 @@ let S, Z, F, ox, oy, netz, strom, level, energie, voll, fertig, zuege, blick, fu
 const DX = [0, 1, 0, -1], DY = [-1, 0, 1, 0];
 const A = Arcade({
   name: 'volt', titel: 'Volt', farbe: '#ffd166', flaeche: 84000, form: [.78, 1.25],
-  hilfe: 'Dreh die Kabel, bis jede Lampe Strom aus der Batterie bekommt. Antippen dreht nach rechts. Am PC: Pfeiltasten und Leertaste, Rechtsklick dreht nach links.',
+  hilfe: 'Dreh die Kabel, bis jede Lampe Strom aus der Batterie bekommt. Antippen dreht nach rechts.{ Am PC: Pfeiltasten und Leertaste, Rechtsklick dreht nach links.|}',
   modi: { zeit: ['Auf Zeit', 'Jedes Rätsel lädt nach'], ruhe: ['In Ruhe', 'Ohne Uhr, so lang du willst'], nacht: ['Nachtschicht', 'Nur Kabel mit Strom leuchten'] },
   anzeige: { punkte: 'Punkte', level: 'Level', zuege: 'Züge', rekord: 'Rekord' },
   start() { level = 0; blick = null; funk = []; voll = 100; energie = 100; bau(); },

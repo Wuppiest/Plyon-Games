@@ -279,6 +279,42 @@
     #scr-main .main-buttons { margin-top: 0; gap: 9px; }
     #scr-main .big { padding: 11px 18px; font-size: 20px; flex: none; }
   }
+  /* Finger statt Tasten */
+  .nurFinger { display: none; }
+  @media (pointer: coarse) { .nurFinger { display: inline; } .nurTasten, .ap-hint { display: none; } }
+  #tPause { display: none; position: fixed; z-index: 41; top: max(10px, env(safe-area-inset-top)); left: max(10px, env(safe-area-inset-left)); width: 50px; height: 46px; border-radius: 14px; background: rgba(20,30,45,.55); }
+  #tPause::before { content: ''; position: absolute; left: 18px; top: 14px; width: 5px; height: 18px; border-left: 5px solid #fff; border-right: 5px solid #fff; }
+  .touch-an.fliegt #tPause { display: block; }
+  .leiste #tPause { display: none !important; }
+  .touch-an .touch button { height: 48px; }
+  .touch-an .touch button.gross { height: 54px; }
+  .leiste #hud { display: none !important; }
+  /* Anzeigen als kompakte Kacheln oben, unten liegen die Finger */
+  .touch-an #hud { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 6px; padding: max(10px, env(safe-area-inset-top)) 10px 0 calc(max(10px, env(safe-area-inset-left)) + 58px); }
+  .touch-an :is(.hud-top, .hud-side, .hud-bottom) { display: contents; }
+  .touch-an :is(.hud-hdg, .hud-big, .hud-side .hud-row, .hud-card, .hud-badges) { min-width: 0; padding: 3px 9px; border-radius: 10px; font-size: 13px; gap: 0 8px; background: rgba(20,30,45,.55); }
+  .touch-an .hud-badges { padding: 0; background: none; }
+  .touch-an :is(.hud-badges:empty, [data-k=mach], [data-k=gload], .hud-bar) { display: none !important; }
+  .touch-an .hud-big { flex-direction: row; align-items: baseline; }
+  .touch-an :is(.hud-hdg, .hud-big b) { font-size: 20px; }
+  .touch-an :is(.hud-big i, .hud-hdg small) { font-size: 12px; }
+  .touch-an #hud small { font-size: 10px; letter-spacing: .5px; }
+  .touch-an .hud-card:not(.wide) { flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .touch-an .hud-card .hud-row { gap: 5px; font-size: 13px; }
+  .touch-an .hud-card b { font-size: 13px; }
+  .touch-an .hud-card.wide { display: none !important; }
+  .touch-an.aufgabe .hud-card.wide { display: flex !important; order: 9; flex: 0 1 520px; padding: 7px 11px; background: rgba(38,100,170,.82); }
+  .touch-an .hud-radio { top: auto; bottom: 300px; right: 10px; }
+  .touch-an .hud-warn { font-size: 20px; top: 34%; }
+  .touch-an .hud-flash { font-size: 15px; top: 41%; width: max-content; max-width: 86vw; }
+  @media (pointer: coarse) { kbd { flex: none; min-width: 0; } }
+  @media (max-width: 640px) {
+    .controls-ref { grid-template-columns: 1fr; }
+    .tb-bar { left: 8px; right: 8px; transform: none; animation: none; flex-wrap: wrap; justify-content: center; }
+    .tb-sep { display: none; }
+    .tb-win { top: 124px; max-height: calc(100vh - 134px); }
+    #bigmap { top: 124px; }
+  }
 </style>
 </head>
 <body>
@@ -307,7 +343,7 @@
       <button class="big" data-go="tutorial">Tutorial<span>Fliegen lernen in 3 Lektionen</span></button>
       <button class="big" data-go="settings">Einstellungen<span>Grafik, Steuerung, Ton</span></button>
     </nav>
-    <div class="footer-note">Tipp: Im Cockpit liest du alles an den Instrumenten ab – mit K wechselst du in die Außenansicht mit Anzeigen.</div>
+    <div class="footer-note">Tipp: Im Cockpit liest du alles an den Instrumenten ab – mit <span class="nurTasten">K</span><span class="nurFinger">„Mehr“ und „Ansicht“</span> wechselst du in die Außenansicht mit Anzeigen.</div>
   </section>
 
   <section id="scr-free" class="screen wide hidden">
@@ -396,7 +432,7 @@
           </div>
         </div>
         <div>
-          <h3>Tastenbelegung</h3>
+          <h3>Steuerung</h3>
           <div class="controls-ref"></div>
         </div>
       </div>
@@ -431,6 +467,71 @@
   </div>
 </div>
 
+<button id="tPause" aria-label="Pause"></button>
+<script src="../../../assets/touch.js"></script>
+<script>
+// Finger: Stick lenkt, Knöpfe drücken die Tasten des Spiels. dist/game.js liest input.sx und input.sy und schickt Texte durch flugText.
+let mehr = false;
+const nurFinger = matchMedia('(pointer: coarse)').matches, spiel = () => window.__game, fm = () => spiel().player.fm;
+const fliegt = () => spiel()?.state === 'flying' && !spiel().toolbar.open && !fm().crashed;
+const vorn = f => () => fliegt() && !mehr && (!f || !!f()), hinten = f => () => fliegt() && mehr && (!f || !!f());
+const FINGER = Touch({
+  stick: fliegt, analog: true,
+  knoepfe: [
+    { taste: 'Space', name: 'Schub +', wann: vorn() },
+    { taste: 'ShiftLeft', name: 'Schub −', wann: vorn() },
+    { taste: 'KeyE', name: 'Ruder →', wann: vorn() },
+    { taste: 'KeyQ', name: '← Ruder', wann: vorn() },
+    { taste: 'KeyF', name: 'Klappen', wann: vorn(() => !fm().spec.flaps.none) },
+    { taste: 'KeyB', name: 'Bremse', wann: vorn(() => fm().state.onGround) },
+    { tu: () => { mehr = true; }, name: 'Mehr', wann: vorn() },
+    { taste: 'KeyP', name: 'Parkbremse lösen', gross: true, wann: vorn(() => fm().controls.parkingBrake) },
+    { taste: 'KeyX', name: 'Feuer löschen', gross: true, wann: vorn(() => spiel().challenge?.fires.some(f => !f.out)) },
+    { tu: () => { mehr = false; }, name: 'Zurück', wann: hinten() },
+    { taste: 'KeyK', name: 'Ansicht', wann: hinten() },
+    { taste: 'ArrowDown', name: 'Trimm hoch', wann: hinten() },
+    { taste: 'ArrowUp', name: 'Trimm runter', wann: hinten() },
+    { taste: 'KeyG', name: 'Fahr\u00ADwerk', wann: hinten(() => fm().spec.gear.retractable) },
+    { taste: 'KeyR', name: () => fm().spec.speedbrake ? 'Luft\u00ADbremse' : 'Spoiler', wann: hinten(() => fm().spec.groundSpoilers || fm().spec.speedbrake) },
+    { taste: 'KeyP', name: 'Park\u00ADbremse', wann: hinten(() => fm().state.onGround) },
+    { taste: 'KeyL', name: 'Licht', wann: hinten() },
+    { taste: 'KeyZ', name: 'Auto\u00ADpilot', wann: hinten() },
+    { taste: 'Tab', name: 'Karte, Wetter', wann: hinten() },
+  ],
+});
+(function lenken() {
+  requestAnimationFrame(lenken);
+  const g = spiel(); if (!g?.input) return;
+  g.input.sx = FINGER.x; g.input.sy = FINGER.y;
+  const k = document.body.classList;
+  k.toggle('fliegt', g.state === 'flying'); k.toggle('leiste', !!g.toolbar?.open); k.toggle('aufgabe', !!(g.tutorial || g.challenge));
+  if (g.state !== 'flying') mehr = false;
+})();
+document.getElementById('tPause').onclick = () => { const g = spiel(); g.toolbar.open ? g.toolbar.toggle(false) : g.pause(); };
+
+if (nurFinger) {
+  window.flugHilfe = [['Stick', 'Hoch: Nase runter, runter: Nase hoch, seitlich: rollen'], ['Schub + / −', 'Mehr / weniger Schub (Jet: über 85 % Nachbrenner)'], ['Ruder', 'Seitenruder, lenkt auch am Boden'], ['Klappen', 'Fliegen → Abheben → Landen'], ['Bremse', 'Halten, nur am Boden'], ['Mehr', 'Ansicht, Trimmung, Fahrwerk, Spoiler, Licht, Autopilot'], ['Karte, Wetter', 'Unter „Mehr“: auch Zeit, Autopilot und Flugzeug'], ['Wischen', 'Umschauen'], ['2 Finger', 'Spreizen zoomt'], ['Doppeltipp', 'Blick zentrieren']];
+  const WORTE = [
+    [/Schau dich mit der Maus um.*?spreizen\)\./, 'Wische übers Bild, um dich umzuschauen. Zwei Finger spreizen zoomt.'], [/Dieses Tablet/, 'Dieses Feld'],
+    [/Drücke P\./, 'Tippe auf „Parkbremse lösen“.'], [/Drücke F,/, 'Tippe auf „Klappen“,'],
+    [/Halte die LEERTASTE,/, 'Halte „Schub +“,'], [/mit Q und E \(Seitenruder\)/, 'mit den Ruder-Knöpfen'],
+    [/halte S gedrückt und hebe/, 'zieh den Stick nach unten und hebe'], [/mit A und D gerade/, 'mit dem Stick gerade'],
+    [/mit SHIFT/, 'mit „Schub −“'], [/Drücke die Nase mit W leicht nach unten/, 'Schieb den Stick leicht nach oben und senke die Nase'],
+    [/Lass W und S los/, 'Lass den Stick los'], [/mit Pfeil hoch und runter/, 'unter „Mehr“'], [/mit ESC das Menü/, 'mit dem Pause-Knopf das Menü'],
+    [/ESC: Menü/, 'Pause-Knopf: Menü'], [/mit D auf etwa/, 'mit dem Stick auf etwa'], [/Lass die Tasten los/, 'Lass den Stick los'],
+    [/mit A wieder gerade/, 'mit dem Stick wieder gerade'], [/mit A zurück/, 'zurück'], [/Seitenruder mit Q/, '„← Ruder“'],
+    [/Mit W und S hältst/, 'Mit dem Stick hältst'], [/sanft mit S ziehen/, 'den Stick sanft nach unten ziehen'], [/Halte B zum/, 'Halte „Bremse“ zum'],
+    [/B bremsen!/, 'Jetzt bremsen!'], [/FEUER – X: Löscher/, 'FEUER – Löscher'], [/M zum Ausschalten/, ''],
+    [/Windenstart: Leertaste/, 'Windenstart: Schub +'], [/Leertaste\/Shift Kollektiv/, 'Schub: Kollektiv'], [/Leertaste über/, 'Schub über'],
+  ];
+  const wort = t => {
+    if (typeof t !== 'string') return t;
+    for (const [a, b] of WORTE) t = t.replace(a, b);
+    return t.split(' · ').filter(x => x && !/^(Schub: Leertaste|Leertaste\/|[A-Z] [A-ZÄÖÜa-z(]|[WQ]\/|↑↓)/.test(x)).join(' · ');
+  };
+  window.flugText = p => typeof p === 'string' ? wort(p) : { ...p, ...('body' in p && { body: wort(p.body) }), ...('footer' in p && { footer: wort(p.footer) }) };
+}
+</script>
 <script src="dist/game.js"></script>
 </body>
 </html>

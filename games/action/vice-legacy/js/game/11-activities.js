@@ -13,7 +13,7 @@ const Menu = {
     const money = `<div class="am-money">$${GS.money.toLocaleString('de-DE')}</div>`;
     this.el.innerHTML = `<div class="am-box"><div class="am-head"><div><h2>${title}</h2><small>${sub || ''}</small></div>${money}</div><div class="am-list">` +
       items.map((it, i) => it.sep ? `<div class="am-sep">${it.sep}</div>` : `<button class="am-item${it.disabled ? ' off' : ''}${it.on ? ' on' : ''}" data-i="${i}"><span>${it.label}${it.desc ? `<small>${it.desc}</small>` : ''}</span><b>${it.price != null ? (it.price ? '$' + it.price.toLocaleString('de-DE') : 'gratis') : (it.right || '')}</b></button>`).join('') +
-      `</div><button class="am-close">Schließen (Esc)</button></div>`;
+      `</div><button class="am-close">Schließen${matchMedia('(pointer:coarse)').matches ? '' : ' (Esc)'}</button></div>`;
     this.el.classList.remove('hidden');
     this.el.querySelectorAll('.am-item').forEach(b => b.onclick = () => { const it = this.items[+b.dataset.i]; if (!it || it.disabled) { Audio.empty && Audio.empty(); return; }
       if (it.price && GS.money < it.price) { UI.notify(' Nicht genug Geld'); Audio.empty && Audio.empty(); return; } if (it.price) GS.addMoney(-it.price); Audio.click(880); const keep = it.action && it.action(); Save.dirty = true; if (keep !== 'keep') this.refresh && this.refresh(); });
@@ -130,7 +130,7 @@ const Act = {
     const v = Player.vehicle; items.push({ sep: 'Jobs' }, { label: this.job ? 'Aktuellen Job beenden' : (v && v.type === 'taxi' ? 'Taxi-Schicht starten' : 'Taxi-Schicht (nur im Taxi)'), disabled: !this.job && !(v && v.type === 'taxi'), right: '', action: () => { Menu.close(); this.job ? this.endJob() : this.startTaxi(); return 'keep'; } },
       { label: 'Pizza-Lieferjob', desc: 'Start bei Pizza Piazza', right: '', action: () => { Missions.userWP = LOC.pizza ? LOC.pizza.clone() : null; Menu.close(); UI.notify(' Pizza Piazza markiert'); return 'keep'; } });
     items.push({ sep: 'Orte' }, ...this.places.filter(p => p.k !== 'prop').map(p => ({ label: `${p.def.icon} ${p.def.name}`, right: '', action: () => { Missions.userWP = p.p.clone(); Menu.close(); UI.notify(` ${p.def.name} markiert`); return 'keep'; } })));
-    items.push({ sep: 'Spiel' }, { label: 'Spiel speichern', right: '', action: () => { Save.save(); } }, { label: 'Statistik', desc: `Taxi-Fahrten ${this.stats.taxi} · Pizzen ${this.stats.pizza} · Muscheln ${this.collected.size}/${this.shells.length} · Stunts ${this.stunts.size}/${Ramps.list.length}`, disabled: true });
+    items.push({ sep: 'Spiel' }, { label: 'Fotomodus', desc: 'Freie Kamera mit Filtern', right: '', action: () => { Menu.close(); if (GS.playing && !Photo.on) Photo.toggle(); return 'keep'; } }, { label: 'Spiel speichern', right: '', action: () => { Save.save(); } }, { label: 'Statistik', desc: `Taxi-Fahrten ${this.stats.taxi} · Pizzen ${this.stats.pizza} · Muscheln ${this.collected.size}/${this.shells.length} · Stunts ${this.stunts.size}/${Ramps.list.length}`, disabled: true });
     Menu.show(' Handy', `${Player.active.def.name} · ${Env.clockStr()}`, items); },
   // ---------- JOBS ----------
   startTaxi() { const v = Player.vehicle; if (!v || v.type !== 'taxi') { UI.notify('Du brauchst ein Taxi'); return; } this.job = { kind: 'taxi', stage: 0, v }; this.nextFare(); UI.bigText('TAXI-SCHICHT', 'Fahrgäste abholen und sicher ans Ziel bringen', 'title', 2.5); },
@@ -223,7 +223,7 @@ const Act = {
     this.objective = '';
     if (Menu.open && Menu.place) { const p = Player.targetPos(); if (Math.hypot(p.x - Menu.place.p.x, p.z - Menu.place.p.z) > 7) Menu.close(); }
     if (this.job) this.updateJob(dt); if (this.trial) this.updateTrial(dt); this.updateStunt(dt); this.updateCollect(dt); this.updateAmbient(dt);
-    if (!Menu.open && !Missions.active && !this.job && !this.trial) { const pl = this.nearPlace(); if (pl) UI.help(pl.k === 'customs' && !Player.vehicle ? `<b>${pl.def.name}</b><br>Fahr mit einem Fahrzeug hinein und drücke <kbd>E</kbd>.` : `<b>${pl.def.icon || ''} ${pl.def.name}</b><br>Drücke <kbd>E</kbd>${Settings.touch ? ' (EIN/AUS)' : ''} zum Betreten.`, 0.3);
+    if (!Menu.open && !Missions.active && !this.job && !this.trial) { const pl = this.nearPlace(); if (pl) UI.help(pl.k === 'customs' && !Player.vehicle ? `<b>${pl.def.name}</b><br>Fahr mit einem Fahrzeug hinein und drücke <kbd>E</kbd>.` : `<b>${pl.def.icon || ''} ${pl.def.name}</b><br>Drücke <kbd>E</kbd>${Settings.touch ? ' oder EIN/AUS' : ''} zum Betreten.`, 0.3);
       const t = this.nearTrial(); if (t) UI.help(`<b> ${t.name}</b><br>${Player.vehicle ? 'Drücke <kbd>E</kbd> für den Start.' : 'Du brauchst ein Fahrzeug.'} Gold: ${t.gold} s${this.best[t.id] ? ` · Bestzeit ${this.best[t.id]} s` : ''}`, 0.3); }
     // Werkstatt: mit Fahrzeug hineinfahren und anhalten öffnet das Menü
     const pv = Player.vehicle; if (pv && !Menu.open) { const pl = this.nearPlace(4); if (pl && pl.k === 'customs' && pv.hspeed < 1.5) { this.custT = (this.custT || 0) + dt; if (this.custT > 0.8) { this.custT = 0; this.openPlace(pl); } } else this.custT = 0; }

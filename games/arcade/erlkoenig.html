@@ -1759,6 +1759,8 @@ function drawIcons(){
   });
 })();
 
+// Auf dem Handy gibt es nur Wischen, da muss niemand waehlen
+if(matchMedia('(pointer:coarse)').matches){ const css=document.createElement('style'); css.textContent='#modeSelect,.mode-btn{display:none!important}'; document.head.append(css); document.getElementById('modeSelectTouch').click(); }
 document.getElementById('startBtn').addEventListener('click', startGame);
 document.getElementById('restartBtn').addEventListener('click', startGame);
 document.getElementById('modeKeyBtn').addEventListener('click',()=>{

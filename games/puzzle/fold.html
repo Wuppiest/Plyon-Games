@@ -15,7 +15,7 @@ const COVER = 'arcade/snake arcade/apple-worm arcade/orbit arcade/stack arcade/s
 let N, feld, lx, ly, zuege, zeit, bild, bildNr = -1, fertig, P, bx, by, gross, px, py, klein, ziel, start0 = 0;
 const A = Arcade({
   name: 'fold', titel: 'Fold', farbe: '#ff9a3d', flaeche: 92000, form: [.66, 1.5],
-  hilfe: 'Schieb die Teile zurecht, bis das Bild wieder stimmt. Tipp auf ein Teil in der Reihe oder Spalte der Lücke, dann rutschen alle mit. Oder nimm die Pfeiltasten. Welches Spiel steckt dahinter?',
+  hilfe: 'Schieb die Teile zurecht, bis das Bild wieder stimmt. Tipp auf ein Teil in der Reihe oder Spalte der Lücke, dann rutschen alle mit.{ Oder nimm die Pfeiltasten.|} Welches Spiel steckt dahinter?',
   modi: { 3: ['3 x 3', 'Zum Warmwerden'], 4: ['4 x 4', 'Der Klassiker'], 5: ['5 x 5', 'Für Geduldige'] },
   anzeige: { punkte: 'Punkte', zuege: 'Züge', zeit: 'Zeit', rekord: 'Rekord' },
   start(m) { N = +m; zuege = zeit = 0; fertig = 0; A.zeig('zuege', 0); A.zeig('zeit', '0:00'); masse(); mische(); lade(); },

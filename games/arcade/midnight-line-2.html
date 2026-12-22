@@ -4,7 +4,9 @@
 <script src="../../assets/speicher.js"></script>
 <script src="../../assets/icons.js"></script>
 <script src="../../assets/retro.js" data-px="2" data-light="0.45"></script>
+<script src="../../assets/touch.js"></script>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Midnight Line</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -12,6 +14,7 @@ body{background:#000;display:flex;justify-content:center;align-items:center;
   width:100vw;height:100vh;overflow:hidden}
 canvas{display:block;image-rendering:pixelated;image-rendering:crisp-edges;
   width:min(100vw,calc(100vh*(800/580)));height:min(100vh,calc(100vw*(580/800)))}
+.touch-an canvas{position:fixed;left:0;top:0;width:800px;height:580px;transform-origin:0 0;touch-action:none}
 </style>
 <link rel="stylesheet" href="../../assets/retro.css">
 </head>
@@ -1512,7 +1515,8 @@ function drawLighting(){
 }
 
 // ── HOTBAR & ICONS ────────────────────────────────────────────────────────────
-function drawHotbar(){
+function drawHotbar(){if(V.zu)return;ctx.save();ctx.translate(V.hx,V.hy);hotbarMalen();ctx.restore();}
+function hotbarMalen(){
   const S=44,G=5,bx=W-4*(S+G)-10,by=H-S-10;
   for(let i=0;i<4;i++){
     const x=bx+i*(S+G);
@@ -1666,7 +1670,7 @@ function drawContUI(){
       drawIcon(si2,r.x+5,r.y+5,r.w-10);
       if(si2==='coin'){
         ctx.fillStyle='#ffcc00';ctx.font='6px monospace';ctx.textAlign='center';
-        ctx.fillText('KLICK',r.x+r.w/2,r.y+r.h+8);
+        ctx.fillText('KLICK',r.x+r.w/2,r.y+r.h-2);
         if(sc>1){ctx.fillStyle='#fff';ctx.font='bold 8px monospace';ctx.fillText(`×${sc}`,r.x+r.w-2,r.y+10);ctx.textAlign='left';}
         ctx.textAlign='left';
       }
@@ -1892,7 +1896,7 @@ function drawCurseBar(){
   if(player.sitting)return;
   const outside=!inTrain();
   if(!outside&&curseExposure<=0)return;
-  const BW=300,BH=14,BX=W/2-BW/2,BY=12;
+  const BW=300,BH=14,BX=W/2-BW/2,BY=V.y0+(T.an?96:12);
   ctx.fillStyle='rgba(0,0,0,0.7)';ctx.fillRect(BX-2,BY-2,BW+4,BH+4);
   ctx.fillStyle='#1a0000';ctx.fillRect(BX,BY,BW,BH);
   const col=curseExposure>0.7?'#ff0000':curseExposure>0.4?'#cc2200':'#882200';
@@ -2045,7 +2049,8 @@ function drawConfirm(){
 }
 
 // ── STATUS BARS ───────────────────────────────────────────────────────────────
-function drawStatusBars(){
+function drawStatusBars(){if(V.zu)return;ctx.save();ctx.translate(V.sx,V.sy);statusMalen();ctx.restore();}
+function statusMalen(){
   if(state!=='STATION'&&state!=='RIDE')return;
   const bx=W-148,by=8,bw=104,bh=9,gap=4;
   ctx.fillStyle='rgba(0,0,0,0.68)';ctx.fillRect(bx-38,by-2,188,108);
@@ -2068,19 +2073,19 @@ function drawSB(x,y,bw,bh,lbl,frac,col){
 // ── HUD ───────────────────────────────────────────────────────────────────────
 function drawHUD(){
   if(state==='RIDE'){
-    ctx.fillStyle='rgba(0,0,0,0.55)';ctx.fillRect(8,8,230,20);
+    ctx.fillStyle='rgba(0,0,0,0.55)';ctx.fillRect(V.x0+8,V.y0+8,230,20);
     ctx.fillStyle='#334455';ctx.font='9px monospace';
-    ctx.fillText(`Fahrt läuft… ${Math.max(0,rideDuration-rideT).toFixed(0)}s bis Bahnhof`,14,22);
+    ctx.fillText(`Fahrt läuft… ${Math.max(0,rideDuration-rideT).toFixed(0)}s bis Bahnhof`,V.x0+14,V.y0+22);
   }
   msgs.forEach((m,i)=>{
     ctx.globalAlpha=Math.min(1,m.t/500);
-    ctx.fillStyle='rgba(0,0,0,0.78)';ctx.fillRect(W/2-260,H-86-i*28,520,22);
-    ctx.fillStyle='#d0d0d0';ctx.font='11px monospace';ctx.textAlign='center';ctx.fillText(m.txt,W/2,H-70-i*28);
+    ctx.fillStyle='rgba(0,0,0,0.78)';ctx.fillRect(V.x0+Math.max(8,(V.x1-V.x0-520)/2),H+V.hy-86-i*28,Math.min(520,V.x1-V.x0-16),22);
+    ctx.fillStyle='#d0d0d0';ctx.font='11px monospace';ctx.textAlign='center';ctx.fillText(m.txt,(V.x0+V.x1)/2,H+V.hy-70-i*28,V.x1-V.x0-30);
     ctx.textAlign='left';ctx.globalAlpha=1;
   });
   if(gamePaused&&!showKeys){ctx.fillStyle='rgba(0,0,0,0.45)';ctx.fillRect(0,0,W,H);ctx.fillStyle='#aaa';ctx.font='bold 18px monospace';ctx.textAlign='center';ctx.fillText('[ PAUSIERT – H fortfahren ]',W/2,H/2);ctx.textAlign='left';}
   ctx.fillStyle='rgba(60,60,70,0.4)';ctx.font='8px monospace';
-  if(state==='RIDE'){
+  if(T.an);else if(state==='RIDE'){
     ctx.fillText('E=Inventar · G=Essen/Trinken · 1-4=Hotbar · C=Cockpit · X=Hupen · H=Pause',8,H-6);
   }else{
     ctx.fillText(player.sitting&&state==='STATION'?'F=Aufstehen · C=Cockpit (vorne) · E=Elektrikraum (hinten) / Hammer':'WASD=Gehen · G=Essen/Trinken/Kreuz · F=Interagieren · T=Tasten · H=Pause',8,H-6);
@@ -2161,10 +2166,95 @@ function drawFade(){
   }
 }
 
+// ── TOUCH ─────────────────────────────────────────────────────────────────────
+// Stick und Knöpfe kommen aus assets/touch.js. Ausschnitt: Auf kleinen Schirmen rückt das Bild näher heran,
+// offene Fenster werden so groß wie möglich gezeigt. V: Anzeigen in die Ecken des Ausschnitts schieben.
+const V={zu:false,x0:0,x1:W,y0:0,hx:0,hy:0,sx:0,sy:0};
+const offen=()=>npcDialogOpen||hammerUI||elecUI||ticketUI||openShelf!==null||!!openCont||cpUI.open||confirmState||inv.open;
+const frei=()=>!gamePaused&&!gameOver&&!offen()&&(state==='STATION'||state==='RIDE');
+function aktion(){
+  if(!frei()||state!=='STATION')return'';
+  if(!player.sitting){
+    if(nearestNPC())return'Reden';
+    const nc=nearestCont();
+    if(nc)return nc.type==='ticket'?'Automat':nc.searched||nc.type==='refund'?'Öffnen':'Suchen (halten)';
+  }
+  if(inFCk())return player.sitting?'Aufstehen':'Hinsetzen';
+  if(inRCk())return'Elektrik';
+  const w=Math.floor((player.x-train.x-CW)/WW);
+  return inTrain()&&w>=0&&w<NW&&wagUpgrades[w]>=1?'Regal':'';
+}
+function benutzen(){
+  const d=frei()&&ITEMS[inv.hotbar[inv.slot]];if(!d)return'';
+  return d.hungerFx?'Essen':d.thirstFx?'Trinken':d.hpFx?'Verbinden':d.isCross&&state==='STATION'&&!player.sitting?'Kreuz benutzen':'';
+}
+const T=Touch({
+  stick:()=>frei()&&state==='STATION'&&!player.sitting,
+  knoepfe:[
+    {taste:'KeyF',name:aktion,wann:aktion,gross:true},
+    {taste:'Escape',name:'Zurück',wann:()=>!gamePaused&&!gameOver&&offen(),gross:true},
+    {taste:'KeyG',name:benutzen,wann:benutzen,gross:true},
+    {taste:'KeyC',name:'Cockpit',wann:()=>frei()&&player.sitting&&inFCk()},
+    {taste:'KeyX',name:'Hupe',wann:()=>frei()&&state==='RIDE'},
+    {tu(){lampOn=!lampOn;lampS();msg(lampOn?'Taschenlampe AN':'AUS',1500);},name:'Lampe',wann:()=>frei()&&inv.hotbar[inv.slot]==='lamp'},
+    {taste:'KeyE',name:()=>player.sitting&&state==='STATION'&&ITEMS[inv.hotbar[inv.slot]]?.isHammer?'Ausbauen':'Tasche',wann:()=>frei()&&!(state==='STATION'&&inRCk())},
+    {taste:'KeyH',name:()=>gamePaused?'Weiter':'Pause',wann:()=>gamePaused||frei()},
+  ],
+});
+function fenster(){
+  if(npcDialogOpen){const d=npcDialogPage<NPC_DIALOG.length,h=70+NPC_SHOP.length*40;return d?[W/2-180,H-160,360,120]:[W/2-200,H-h-30,400,h];}
+  if(confirmState)return[CFX,CFY,CFW,CFH];
+  if(hammerUI)return[W/2-260,H/2-100,520,200];
+  if(elecUI)return[W/2-343,H/2-145,686,290];
+  if(ticketUI)return[W/2-170,H/2-100,340,200];
+  if(openShelf!==null)return[shelfPanelX(),shelfPanelY(),shelfCurTOT(),SHELF_PH];
+  if(openCont)return openCont.type==='refund'?[REFUND_RX,REFUND_RY,REFUND_TOTAL,Math.max(REFUND_RH,REFUND_BAG_H)]:[CP2_X,CP2_Y,CP2_W,CP2_H];
+  if(cpUI.open)return[CKX,CKY,CKW,CKH];
+  return inv.open?[INV_X,INV_Y,252,340]:null;
+}
+let sichtAlt='';
+function sicht(){
+  if(!T.an)return;
+  const b=innerWidth,h=innerHeight,hoch=h>b,f=fenster(),bw=f&&!hoch?b-224:b,bh=hoch?h-230:h;
+  const[x,y,w,l]=f||[W/2-215,H/2-215,430,430],passt=Math.min(b/W,bh/H);
+  const z=f?Math.min(2,bw/(w+16),bh/(l+16)):Math.max(passt,Math.min(1.1,b/w,bh/l));
+  if(f&&!V.zu)msgs.length=0;V.zu=!!f;
+  const cx=x+w/2,cy=y+l/2,dx=bw/2-cx*z,dy=bh/2-cy*z,neu=`translate(${dx}px,${dy}px) scale(${z})`;
+  if(neu!==sichtAlt)canvas.style.transform=sichtAlt=neu;
+  V.x0=Math.max(0,-dx/z);V.x1=Math.min(W,(b-dx)/z);V.y0=Math.max(0,-dy/z);
+  V.hy=Math.min(0,(bh-dy)/z-H);V.hx=(V.x0+V.x1)/2-(W-108);V.sx=V.x1-W;V.sy=V.y0;
+}
+// Finger auf dem Bild: Fenster bedienen und Dinge ziehen wie mit der Maus, sonst den Platz in der Leiste wählen
+{
+  let finger=null;
+  const maus=(typ,e)=>canvas.dispatchEvent(new MouseEvent(typ,{clientX:e.clientX,clientY:e.clientY}));
+  canvas.addEventListener('pointerdown',e=>{
+    if(e.pointerType!=='touch'||finger!==null)return;
+    e.preventDefault();finger=e.pointerId;canvas.setPointerCapture(finger);AC_();tryStartMotor();maus('mousemove',e);
+    if(offen()||gameOver)return maus('mousedown',e);
+    if(gamePaused)return;
+    const i=Math.floor((mouse.x-V.hx-(W-206))/49);
+    if(i>=0&&i<4&&mouse.y>H+V.hy-62){inv.slot=i;syncL();T.neu();}
+  });
+  canvas.addEventListener('pointermove',e=>{if(e.pointerId===finger)maus('mousemove',e);});
+  const auf=e=>{if(e.pointerId!==finger)return;finger=null;if(e.type==='pointerup')maus('mousemove',e);maus('mouseup',e);};
+  canvas.addEventListener('pointerup',auf);canvas.addEventListener('pointercancel',auf);
+  canvas.addEventListener('touchstart',e=>e.preventDefault(),{passive:false}); // sonst schickt der Browser den Mausklick noch einmal
+}
+// Hinweise auf Tasten gibt es am Handy nicht
+{
+  const TEXT={'[ PAUSIERT – H fortfahren ]':'PAUSE','Klick oder Enter: nochmal versuchen':'Tippen: nochmal versuchen','KLICK':'TIPPEN','[Klick] Weiter':'Tippen: weiter','[Klick] bestätigen':'Tippen: bestätigen','[Y]=Ja  [N/ESC]=Nein':'','[E] Elektrikraum / [C] Cockpit':'Hingesetzt.'};
+  const mal=ctx.fillText;
+  ctx.fillText=(t,...a)=>{
+    if(T.an&&typeof t==='string')t=TEXT[t]??t.replace(/\[F halten\]/,'Halten:').replace(/ {0,2}\[[^\]]+\]( (oder|\/) \[ESC\])? ?/g,'').replace(/(· *)?schließen( · Drag&Drop.*)?$/i,'').replace(' Öffne mit F.','');
+    if(t!=='')mal.call(ctx,t,...a);
+  };
+}
+
 // ── LOOP ──────────────────────────────────────────────────────────────────────
 function loop(ts2){
   const dt=Math.min((ts2-lastTS)/1000,0.05);lastTS=ts2;
-  update(dt);
+  update(dt);sicht();
   ctx.clearRect(0,0,W,H);
   if(!gameOver&&state!=='END'){
     drawWorld();drawCurseOverlay();drawLighting();drawHotbar();drawStatusBars();

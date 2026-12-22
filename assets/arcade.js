@@ -1,5 +1,6 @@
 // Gerüst für kleine 2D-Spiele: Leinwand, Menü, Anzeige, Ton, Effekte, Steuerung, Rekord. Als Skript im <head> laden (nach icons.js).
 // const A = Arcade({ name, titel, farbe, hilfe, w, h (oder flaeche + form), modi, anzeige, pad, wahlHoehe + knopf (Antwortknöpfe unter dem Feld, A.knoepfe), start, schritt, male, taste, tipp, los })
+// hilfe: {Text am PC|Text am Handy} zeigt je nach Gerät das Passende.
 // Das Spiel rechnet immer 60 Schritte pro Sekunde, egal wie schnell der Bildschirm ist. Vorlage: games/arcade/mirror.html
 function Arcade(o) {
   const root = new URL('.', Arcade.src), el = (t, p = {}, ...k) => { const e = Object.assign(document.createElement(t), p); e.append(...k); return e; };
@@ -8,6 +9,7 @@ function Arcade(o) {
     ton: 'M1 5h3l4-3v12l-4-3H1zM10 5h1v1h1v4h-1v1h-1zM12 3h1v1h1v2h1v4h-1v2h-1v1h-1v-2h1v-2h1V7h-1V5h-1z', stumm: 'M1 5h3l4-3v12l-4-3H1zM10 5h2v1h1v1h1V6h1V5h1v2h-1v2h1v2h-1v-1h-1V9h-1v1h-1v1h-2V9h1V7h-1z',
     pause: 'M3 2h4v12H3zM9 2h4v12H9z', links: 'M10 2v12H8v-1H7v-1H6v-1H5v-1H4V9H3V7h1V6h1V5h1V4h1V3h1V2z',
   };
+  const jeNachGeraet = t => t.replace(/\{([^|{}]*)\|([^{}]*)\}/g, (_, pc, handy) => matchMedia('(pointer:coarse)').matches ? handy : pc);
   const svg = (n, dreh = 0) => `<svg viewBox="0 0 16 16" width="24" height="24" fill="currentColor" style="rotate:${dreh}deg"><path d="${ICON[n]}"/></svg>`;
 
   document.head.append(el('style', { textContent: `
@@ -167,7 +169,7 @@ h1{font:500 clamp(36px,12.5vmin,66px)/1 Pixel,sans-serif;color:var(--a);text-sha
   los.onclick = beginne; knopfPause.onclick = () => A.pause(); knopfTon.onclick = () => { ton = !ton; merk('arcade_ton', ton ? '1' : '0'); modiZeigen(); knopfTon.blur(); };
   addEventListener('resize', groesse);
   // Erst wenn das Spiel fertig geladen ist (das Skript steht unter dem Aufruf)
-  const fertig = () => { document.title = o.titel; document.body.append(kopf, feld, ...(o.wahlHoehe ? [wahl] : []), pad, menu); groesse(); modiZeigen(); neu(); zeigMenue(o.titel, o.hilfe, 'Spielen'); requestAnimationFrame(t => { letzte = t; bildlauf(t); }); };
+  const fertig = () => { document.title = o.titel; document.body.append(kopf, feld, ...(o.wahlHoehe ? [wahl] : []), pad, menu); groesse(); modiZeigen(); neu(); zeigMenue(o.titel, jeNachGeraet(o.hilfe), 'Spielen'); requestAnimationFrame(t => { letzte = t; bildlauf(t); }); };
   setTimeout(fertig); return A;
 }
 Arcade.src = document.currentScript.src;

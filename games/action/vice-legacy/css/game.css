@@ -270,10 +270,10 @@ body:has(#touch.on) #muteBtn{right:auto;left:400px;top:21px;bottom:auto}
   .tbtn[data-t="KeyR"]{right:192px!important;bottom:98px!important}
   .tbtn[data-t="KeyQ"]{right:100px!important;bottom:182px!important}
   .tbtn[data-t="KeyE2"]{right:154px!important;bottom:182px!important}
-  .tbtn[data-t="KeyC"]{right:246px!important;bottom:98px!important}
+  .tbtn[data-t="KeyC"],.tbtn[data-t="KeyJ"]{right:246px!important;bottom:98px!important}
   .tbtn[data-t="KeyH"]{right:256px!important;bottom:30px!important}
   .tbtn[data-t="KeyL"]{right:208px!important;bottom:160px!important}
-  .tbtn[data-t="emote"]{right:262px!important;bottom:160px!important}
+  .tbtn[data-t="emote"],.tbtn[data-t="KeyB"]{right:262px!important;bottom:160px!important}
 }
 @media (max-width:600px) and (orientation:portrait){
   .tbtn.small{width:46px;height:46px;font-size:10px}
@@ -287,7 +287,7 @@ body:has(#touch.on) #muteBtn{right:auto;left:400px;top:21px;bottom:auto}
   body:has(#touch.on) #topRight{top:62px;right:12px}#stars{font-size:22px;height:27px}#money{font-size:26px}#weaponBox{font-size:13px}#ammo{font-size:17px}
   body:has(#touch.on) #envBox{top:64px;left:12px;max-width:50vw;white-space:normal;font-size:11px}
   body:has(#touch.on) #topLeft{top:112px;left:12px;max-width:calc(100vw - 176px)}#helpBox{font-size:12px;padding:8px 10px;line-height:1.35}
-  body:has(#touch.on) #notify{top:200px;left:auto;right:12px;max-width:210px}
+  body:has(#touch.on) #notify{top:200px;left:auto;right:60px;max-width:210px}
   body:has(#touch.on) #muteBtn{left:auto;right:12px;top:200px}
   #radarWrap{left:12px;bottom:274px;width:116px}#minimap{width:116px;height:116px}
   body:has(#touch.on) #speedo,body:has(#touch.on) #flightHud{left:auto;right:12px;bottom:300px;text-align:right;min-width:120px}#speedVal,#flightHud .big{font-size:34px}
@@ -302,8 +302,8 @@ body:has(#touch.on) #muteBtn{right:auto;left:400px;top:21px;bottom:auto}
   .tbtn[data-t="KeyR"]{right:176px!important;bottom:96px!important}
   .tbtn[data-t="KeyQ"]{right:84px!important;bottom:232px!important}
   .tbtn[data-t="KeyE2"]{right:140px!important;bottom:232px!important}
-  .tbtn[data-t="KeyC"]{right:176px!important;bottom:152px!important}
+  .tbtn[data-t="KeyC"],.tbtn[data-t="KeyJ"]{right:176px!important;bottom:152px!important}
   .tbtn[data-t="KeyH"]{right:176px!important;bottom:40px!important}
   .tbtn[data-t="KeyL"]{right:196px!important;bottom:210px!important}
-  .tbtn[data-t="emote"]{right:22px!important;bottom:258px!important}
+  .tbtn[data-t="emote"],.tbtn[data-t="KeyB"]{right:22px!important;bottom:258px!important}
 }

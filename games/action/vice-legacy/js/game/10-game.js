@@ -213,6 +213,8 @@ const Cam = {
 };
 
 // ---------- UI ----------
+const TOUCH_CONTROLS = [['Links ziehen', 'Laufen, lenken, Gas und Bremse'], ['Rechts wischen', 'Kamera'], ['EIN/AUS', 'Fahrzeug ein- und aussteigen, benutzen'], ['E', 'Betreten, Mission starten'], ['FEUER · ZIELEN', 'Schießen, zielen'], ['WAFFE', 'Waffenrad'], ['R', 'Nachladen, Auto umdrehen, Sender im Flugzeug'],
+  ['SPRUNG/BREMSE', 'Springen, Handbremse'], ['SPRINT/BOOST', 'Rennen, steigen im Helikopter'], ['DUCK/RUNTER', 'Ducken, sinken im Helikopter'], ['BLINK · WARNLICHT · LICHT', 'Blinker links, rechts, aus · Warnblinker · Scheinwerfer'], ['TEMPOMAT', 'Tempo halten'], ['HANDY', 'Garage, Jobs, Orte, Speichern, Fotomodus'], ['FIGUR', 'Kai oder Elena'], ['KAMERA', 'Ego-Perspektive']];
 const CONTROLS = [
   ['W A S D / Pfeile', 'Bewegen / Fahren & Lenken'], ['Maus', 'Kamera (Klick fängt die Maus)'], ['Leertaste', 'Springen / Handbremse'], ['Shift', 'Sprinten / Nitro / Schub+ / Steigen'],
   ['F oder E', 'Ein-/Aussteigen, Mission starten'], ['Rechtsklick', 'Zielen (Jet: Rakete)'], ['Linksklick', 'Schießen (Jet: Bordkanone)'], ['Q / E', 'Nahkampf / Flug: Seitenruder bzw. seitwärts'],
@@ -224,7 +226,7 @@ const UI = {
   init() {
     this.mm = $('minimap').getContext('2d'); this.cmp = $('compass').getContext('2d');
     $('charBox').innerHTML = CFG.CHARACTERS.map((c, i) => `<span class="charChip" id="chip${i}" style="background:${c.color}55">${c.name}</span>`).join('');
-    const ctl = CONTROLS.map(([k, a]) => `<div><span>${k}</span><span>${a}</span></div>`).join('') + (IS_TOUCH ? '<div><span>Touch</span><span>Linker Stick bewegt, rechte Seite wischen = Kamera</span></div>' : '');
+    const ctl = (IS_TOUCH ? TOUCH_CONTROLS : CONTROLS).map(([k, a]) => `<div><span>${k}</span><span>${a}</span></div>`).join('');
     $('controlsMenu').innerHTML = ctl; $('controlsPause').innerHTML = ctl;
     this.buildOptions($('optsMenu')); this.buildOptions($('optsPause')); this.buildMissionList();
     $('btnPlay').onclick = () => Game.start(); $('btnResume').onclick = () => Game.resume();
@@ -255,7 +257,9 @@ const UI = {
   },
   set(id, val, prop = 'textContent') { if (this.last[id] !== val) { this.last[id] = val; $(id)[prop] = val; } },
   notify(text, dur = 3.5) { const d = document.createElement('div'); d.className = 'note'; d.innerHTML = text; const box = $('notify'); box.appendChild(d); while (box.children.length > 5) box.firstChild.remove(); setTimeout(() => { d.style.opacity = 0; setTimeout(() => d.remove(), 500); }, dur * 1000); },
-  help(html, dur = 4) { if (this.last.help !== html) { $('helpBox').innerHTML = html; this.last.help = html; } $('helpBox').classList.add('show'); this.helpT = dur; },
+  // Am Handy heißen die Tasten wie die Knöpfe
+  TASTEN: { Shift: 'SPRINT', C: 'RUNTER', H: 'HUPE', U: 'HANDY', K: 'KARTE', F: 'EIN/AUS', Leertaste: 'BREMSE', LMB: 'FEUER', RMB: 'ZIELEN' },
+  help(html, dur = 4) { if (Settings.touch) html = html.replace('<kbd>W</kbd>/<kbd>S</kbd>', '<kbd>Stick hoch</kbd>/<kbd>runter</kbd>').replace('<kbd>A</kbd>/<kbd>D</kbd>', '<kbd>Stick links</kbd>/<kbd>rechts</kbd>').replace(/<kbd>(\w+)<\/kbd>/g, (m, k) => this.TASTEN[k] ? `<kbd>${this.TASTEN[k]}</kbd>` : m); if (this.last.help !== html) { $('helpBox').innerHTML = html; this.last.help = html; } $('helpBox').classList.add('show'); this.helpT = dur; },
   bigText(title, sub, cls, dur) { const b = $('bigText'); b.className = 'show ' + cls; b.querySelector('h1').textContent = title; b.querySelector('p').textContent = sub || ''; this.bigT = dur; },
   hurt() { this.hurtT = 0.4; }, hitmark() { this.hitT = 0.15; },
   flash() { const f = $('flash'); f.style.transition = 'none'; f.style.opacity = 0.8; requestAnimationFrame(() => { f.style.transition = 'opacity .5s'; f.style.opacity = 0; }); },

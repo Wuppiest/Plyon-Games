@@ -13,7 +13,7 @@
 let korb, dinge, naechstes, leben, serie, fest, wirkung, regen, spritzer;
 const A = Arcade({
   name: 'ballcatcher', titel: 'Ball Catcher', farbe: '#ffd166', w: 260, h: 340, pad: 'ArrowLeft ArrowRight',
-  hilfe: 'Fang die Bälle im Korb und lass die Bomben fallen. Jeder verpasste Ball kostet ein Herz. Steuern: Maus, Finger oder Pfeiltasten.',
+  hilfe: 'Fang die Bälle im Korb und lass die Bomben fallen. Jeder verpasste Ball kostet ein Herz. Steuern: {Maus, Finger oder Pfeiltasten|ziehen oder Knöpfe}.',
   anzeige: { punkte: 'Punkte', serie: 'Serie', leben: 'Leben', rekord: 'Rekord' },
   start() { korb = { x: A.W / 2, v: 0, b: 52, neig: 0 }; dinge = []; naechstes = 30; leben = A.maxLeben = 3; serie = 0; wirkung = {}; regen = 0; spritzer = 0; A.zeig('leben', 3); A.zeig('serie', 'x1'); },
   schritt() {

@@ -1143,8 +1143,7 @@
   "category": "Arcade",
   "path": "games/arcade/midnight-line-2.html",
   "info": "Fahr nachts mit der U-Bahn von Station zu Station: Vorräte suchen, handeln, Generator laden und Waggons anhängen.",
-  "cover": "games/arcade/midnight-line-2.png",
-  "keys": true
+  "cover": "games/arcade/midnight-line-2.png"
  },
  {
   "id": "arcade/mirror",

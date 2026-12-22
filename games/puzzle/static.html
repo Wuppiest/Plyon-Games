@@ -18,7 +18,7 @@ const ART = {
 };
 const A = Arcade({
   name: 'static', titel: 'Static', farbe: '#7dff9b', flaeche: 84000, form: [.72, 1.5],
-  hilfe: 'Im Radio spuken Geister. Zieh den Zeiger auf ein Signal und bleib drauf, bis der Ring voll ist. Fang die roten Dämonen zuerst, sonst greifen sie an! Maus, Finger oder Pfeiltasten.',
+  hilfe: 'Im Radio spuken Geister. Zieh den Zeiger auf ein Signal und bleib drauf, bis der Ring voll ist. Fang die roten Dämonen zuerst, sonst greifen sie an!{ Maus, Finger oder Pfeiltasten.|}',
   anzeige: { punkte: 'Punkte', nacht: 'Nacht', leben: 'Energie', rekord: 'Rekord' },
   start() { nadel = A.W / 2; geister = []; naechst = 20; energie = A.maxLeben = 4; serie = gefangen = 0; nacht = 1; nachtZeit = 0; kurve = []; schreck = 0; hoer = 0; A.zeig('leben', 4); A.zeig('nacht', 1); },
   schritt() {

@@ -78,6 +78,7 @@
   #übungBanner { position: fixed; left: 50%; top: 50px; transform: translateX(-50%); background: #3a2c12; border: 1px solid var(--gold);
     border-radius: 10px; padding: 4px 12px; font-size: 13px; display: none; z-index: 4; }
   @media (min-width: 700px) { .spieler { font-size: 17px; } .item { min-width: 60px; min-height: 60px; } #geheim { top: 100px; } }
+@media (pointer:coarse){#aufMich small,#aufDich small,.nurPC{display:none}}
 </style>
 </head>
 <body>
@@ -1944,7 +1945,7 @@ var V = (function () {
       '<li>Wer keine Leben mehr hat, verliert die Runde. Wer die meisten Runden gewinnt, gewinnt die Partie. Jede Runde wird härter.</li></ul>' +
       '<p><b>Gegenstände</b> benutzt du vor dem Schuss, auch mehrere. Der Gegner sieht nur, <i>dass</i> du etwas benutzt – nicht, was du dabei erfährst.</p><ul>';
     Object.keys(R.ITEMS).forEach(function (k) { html += '<li>' + R.ITEMS[k].e + ' <b>' + R.ITEMS[k].n + '</b>: ' + R.ITEMS[k].d + '</li>'; });
-    html += '</ul><p>Tasten: <b>1–8</b> Gegenstand, <b>M</b> auf mich, <b>D</b> auf dich, <b>Enter</b> bestätigen, <b>Esc</b> zurück.</p>';
+    html += '</ul><p class="nurPC">Tasten: <b>1–8</b> Gegenstand, <b>M</b> auf mich, <b>D</b> auf dich, <b>Enter</b> bestätigen, <b>Esc</b> zurück.</p>';
     b.innerHTML = html;
     dialog('So geht\'s', b, [['Verstanden', 'haupt']]);
   }

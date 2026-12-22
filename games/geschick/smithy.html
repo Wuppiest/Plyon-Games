@@ -13,7 +13,7 @@
 let auftrag, nr, zeiger, zonen, schlaege, guete, serie, leben, stand, fertig, ofen, hammer, qualm;
 const A = Arcade({
   name: 'smithy', titel: 'Smithy', farbe: '#ff9a3d', flaeche: 92000, form: [.7, 1.5],
-  hilfe: 'Schlag zu, wenn der Hammer genau über der glühenden Zone ist: Tippen oder Leertaste. Weiß ist perfekt. Je besser du schmiedest, desto mehr zahlt die Kundschaft.',
+  hilfe: 'Schlag zu, wenn der Hammer genau über der glühenden Zone ist: Tippen{ oder Leertaste|}. Weiß ist perfekt. Je besser du schmiedest, desto mehr zahlt die Kundschaft.',
   anzeige: { punkte: 'Gold', serie: 'Combo', leben: 'Eisen', rekord: 'Rekord' },
   start() { nr = 0; serie = 0; leben = A.maxLeben = 3; hammer = 0; qualm = []; fertig = 0; A.zeig('leben', 3); A.zeig('serie', 'x1'); neuerAuftrag(); },
   tipp: schlag, taste(c) { if (c === 'Space' || c === 'Enter' || c === 'ArrowDown') schlag(); },

@@ -315,6 +315,8 @@ html,body{width:100%;height:100%;overflow:hidden;background:#000;touch-action:no
 #rotHint b{font-size:3rem}
 @media (orientation:portrait){body.mob #rotHint{display:flex}}
 body.mob #lapHint,body.mob #carControls{display:none!important}
+body.mob #lapBrand{color:#ffc200;padding:6px 20px;cursor:pointer}
+body.mob.lap #tut{top:auto;bottom:70px}
 body.mob #hudGear{width:40px;height:40px;font-size:1.2rem}
 body.mob #spd{bottom:auto;top:40px}
 body.mob #behaviorNotif{bottom:calc(112px + env(safe-area-inset-bottom));max-width:44vw;font-size:.6rem}
@@ -1837,7 +1839,7 @@ const lapScr=canvasTex(256,160,(x,w,h)=>{
   x.fillStyle='#fff';x.font='bold 8px Tahoma,sans-serif';x.textAlign='left';x.fillText(' Taxi-Req – Fahraufträge',64,26);
   x.fillStyle='#fff';x.fillRect(62,33,172,75);
   x.fillStyle='#000080';x.font='bold 8px Tahoma,sans-serif';x.fillText('Neue Aufträge abrufen…',68,46);
-  x.fillStyle='#555';x.font='8px Tahoma,sans-serif';x.fillText('[L] oder klicken zum Öffnen',68,60);
+  x.fillStyle='#555';x.font='8px Tahoma,sans-serif';x.fillText(MOB?'Antippen zum Öffnen':'[L] oder klicken zum Öffnen',68,60);
   // Taskleiste
   x.fillStyle='#c0c0c0';x.fillRect(0,h-16,w,16);x.fillStyle='#fff';x.fillRect(0,h-16,w,1);
   x.fillStyle='#000';x.font='bold 9px Tahoma,sans-serif';x.fillText(' Start',5,h-5);
@@ -2353,7 +2355,7 @@ function toggleLaptop(){G.lapOpen?closeLaptop():openLaptop();}
 function openLaptop(){
   if(G.lapOpen||!G.running||FOOT.on||GLANCE.on)return;
   closePanels();closeClip(true);closeMap(true);
-  G.lapOpen=true;sfx.click();LID_T=1;                       // Deckel klappt auf …
+  G.lapOpen=true;document.body.classList.add('lap');sfx.click();LID_T=1;                       // Deckel klappt auf …
   if(pLocked)document.exitPointerLock();
   LAPLOOK={y:car.lookYaw,p:car.pitch};
   glanceTo(scrM,LID<0.5?0.6:0.4,()=>{                     // … Kopf dreht sich zum Laptop, dann zoomt der Bildschirm heran
@@ -2376,7 +2378,7 @@ function osBoot(){
       if(G.lapOpen)openApp('taxireq');},250);}
   },90);
 }
-function closeLaptop(instant){
+function closeLaptop(instant){document.body.classList.remove('lap');
   if(!G.lapOpen)return;
   closeStart();if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
   const os=byId('lapOS');
@@ -2769,27 +2771,27 @@ function closeSettings(){byId('settings').style.display='none';sfx.click();}
 /* ══ TUTORIAL (eigener Modus im Hauptmenü) ═══════════════════ */
 const TS={look:0,turn:0,hb:false,bl:false,horn:false,map:false,ly:0,lp:0,yaw:0};
 const TUT=[
-  {t:'Willkommen in deinem Taxi! Klick ins Bild und <b>beweg die Maus</b>, um dich umzuschauen.',c:()=>TS.look>1.2},
-  {t:'<b>W</b> = Gas, <b>S</b> = Bremse / Rückwärts. Fahr los – das Taxi schaltet automatisch.',c:()=>car.speed*216>18},
-  {t:'<b>A / D</b> = Lenken. Fahr eine Kurve.',c:()=>TS.turn>1.3},
-  {t:'Signale: <b>Blinkerhebel</b> links am Lenkrad gedrückt halten und hoch/runter ziehen (oder <b>Y / X</b>). <b>Lichthebel</b> rechts: unten aus, Mitte Licht, oben Fernlicht (oder <b>H</b>). <b>Hupe</b>: Lenkradmitte gedrückt halten (oder <b>Leertaste</b>). Probier alle drei aus.',c:()=>TS.hb&&TS.bl&&TS.horn},
-  {t:'Halte an und öffne den Laptop: <b>L</b> oder auf den Laptop rechts neben dir klicken.',c:()=>G.lapOpen},
-  {t:'Doppelklicke auf <b>Taxi-Req</b> und nimm den Auftrag an.',c:()=>G.jobPhase==='toPickup'},
-  {t:'Öffne die Karte mit <b>M</b> (oder klick aufs Handy). Gelb ist deine Route. Schließ sie wieder mit <b>M</b>.',c:()=>TS.map&&!UI.mapOpen},
-  {t:'Fahr zur gelben Lichtsäule und halte an. <b>Steig aus (F)</b>, geh zum Fahrgast und sprich ihn an (<b>E</b>). Bitte ihn einzusteigen – dann steig selbst wieder ein (F an der Fahrertür).',c:()=>G.jobPhase==='toDest'&&!FOOT.on},
-  {t:'Der Fahrgast sitzt hinten rechts. <b>Schau ihn an</b> – direkt oder im Rückspiegel. Achte auf alles, was nicht menschlich wirkt.',c:()=>(G.observedT||0)>1},
-  {t:'Hol das <b>Klemmbrett</b> heraus (<b>C</b> oder links neben deinem Sitz klicken) und hake eine Beobachtung ab.',c:()=>G.checkedBehaviors.size>0},
-  {t:'Leg das Klemmbrett weg (<b>C</b>). Sprich den Fahrgast an: <b>T</b>, dann eine Frage mit <b>1–4</b>.',c:()=>G.currentJob&&G.currentJob.dlgLog.some(l=>l.c==='dl-sie')},
+  {m:'Willkommen in deinem Taxi! <b>Wisch übers Bild</b>, um dich umzuschauen.',t:'Willkommen in deinem Taxi! Klick ins Bild und <b>beweg die Maus</b>, um dich umzuschauen.',c:()=>TS.look>1.2},
+  {m:'Rechts: <b>GAS</b> und <b>BREMSE</b> (Bremse halten = rückwärts). Fahr los – das Taxi schaltet automatisch.',t:'<b>W</b> = Gas, <b>S</b> = Bremse / Rückwärts. Fahr los – das Taxi schaltet automatisch.',c:()=>car.speed*216>18},
+  {m:'Links: <b>Pfeile</b> = Lenken. Fahr eine Kurve.',t:'<b>A / D</b> = Lenken. Fahr eine Kurve.',c:()=>TS.turn>1.3},
+  {m:'Signale über den Pfeilen: <b>⇦ ⇨</b> blinken, dazwischen sind <b>Licht</b> und <b>Hupe</b>. Probier alle drei aus.',t:'Signale: <b>Blinkerhebel</b> links am Lenkrad gedrückt halten und hoch/runter ziehen (oder <b>Y / X</b>). <b>Lichthebel</b> rechts: unten aus, Mitte Licht, oben Fernlicht (oder <b>H</b>). <b>Hupe</b>: Lenkradmitte gedrückt halten (oder <b>Leertaste</b>). Probier alle drei aus.',c:()=>TS.hb&&TS.bl&&TS.horn},
+  {m:'Halte an und tippe oben auf <b>LAPTOP</b>.',t:'Halte an und öffne den Laptop: <b>L</b> oder auf den Laptop rechts neben dir klicken.',c:()=>G.lapOpen},
+  {m:'Tippe auf <b>Taxi-Req</b> und nimm den Auftrag an.',t:'Doppelklicke auf <b>Taxi-Req</b> und nimm den Auftrag an.',c:()=>G.jobPhase==='toPickup'},
+  {m:'Tippe oben auf <b>KARTE</b>. Gelb ist deine Route. Schließ sie wieder mit dem Kreuz.',t:'Öffne die Karte mit <b>M</b> (oder klick aufs Handy). Gelb ist deine Route. Schließ sie wieder mit <b>M</b>.',c:()=>TS.map&&!UI.mapOpen},
+  {m:'Fahr zur gelben Lichtsäule und halte an. Tippe auf <b>AUSSTEIGEN</b>, geh mit dem Stick zum Fahrgast und tippe auf <b>ANSPRECHEN</b>. Bitte ihn einzusteigen – dann geh zurück zur Fahrertür und tippe auf <b>EINSTEIGEN</b>.',t:'Fahr zur gelben Lichtsäule und halte an. <b>Steig aus (F)</b>, geh zum Fahrgast und sprich ihn an (<b>E</b>). Bitte ihn einzusteigen – dann steig selbst wieder ein (F an der Fahrertür).',c:()=>G.jobPhase==='toDest'&&!FOOT.on},
+  {m:'Der Fahrgast sitzt hinten rechts. <b>Schau ihn an</b> – direkt oder im Rückspiegel. Achte auf alles, was nicht menschlich wirkt.',t:'Der Fahrgast sitzt hinten rechts. <b>Schau ihn an</b> – direkt oder im Rückspiegel. Achte auf alles, was nicht menschlich wirkt.',c:()=>(G.observedT||0)>1},
+  {m:'Tippe oben auf <b>BRETT</b> und hake eine Beobachtung ab.',t:'Hol das <b>Klemmbrett</b> heraus (<b>C</b> oder links neben deinem Sitz klicken) und hake eine Beobachtung ab.',c:()=>G.checkedBehaviors.size>0},
+  {m:'Leg das Klemmbrett weg (<b>BRETT</b>). Tippe auf <b>FAHRGAST</b>, dann auf <b>ANSPRECHEN</b> und stell eine Frage.',t:'Leg das Klemmbrett weg (<b>C</b>). Sprich den Fahrgast an: <b>T</b>, dann eine Frage mit <b>1–4</b>.',c:()=>G.currentJob&&G.currentJob.dlgLog.some(l=>l.c==='dl-sie')},
   {t:'Bring ihn zum Ziel (Lichtsäule) und <b>halte an</b>, damit er aussteigt.',c:()=>G.jobPhase==='report'},
-  {t:'Melde den Fahrgast: Laptop (<b>L</b>) → <b>Disclone</b> → Typ wählen → Senden. Tipp: Er war ein <b>Mensch</b>.',c:()=>G.reports.length>0},
+  {m:'Melde den Fahrgast: <b>LAPTOP</b> → <b>Disclone</b> → Typ wählen → Senden. Tipp: Er war ein <b>Mensch</b>.',t:'Melde den Fahrgast: Laptop (<b>L</b>) → <b>Disclone</b> → Typ wählen → Senden. Tipp: Er war ein <b>Mensch</b>.',c:()=>G.reports.length>0},
 ];
 function renderTut(){
   const el=byId('tut');if(!G.tutorial){el.style.display='none';return;}
   el.style.display='block';const i=G.tutorial.i;
   if(i>=TUT.length){byId('tutStep').textContent='TUTORIAL ABGESCHLOSSEN';
-    byId('tutTxt').innerHTML='Geschafft! In echten Schichten können Fahrgäste <b>Anomalien</b> sein. Beobachte sie, nutze das Klemmbrett – und erschieße (<b>F</b>) nur, wenn du dir sicher bist.';
+    byId('tutTxt').innerHTML='Geschafft! In echten Schichten können Fahrgäste <b>Anomalien</b> sein. Beobachte sie, nutze das Klemmbrett – und erschieße'+(MOB?'':' (<b>F</b>)')+' nur, wenn du dir sicher bist.';
     byId('tutSkip').textContent=' ZUM MENÜ';return;}
-  byId('tutStep').textContent='TUTORIAL '+(i+1)+' / '+TUT.length;byId('tutTxt').innerHTML=TUT[i].t;byId('tutSkip').textContent='BEENDEN';
+  byId('tutStep').textContent='TUTORIAL '+(i+1)+' / '+TUT.length;byId('tutTxt').innerHTML=MOB&&TUT[i].m||TUT[i].t;byId('tutSkip').textContent='BEENDEN';
 }
 function updateTutorial(dt){
   if(!G.tutorial)return;
@@ -2831,6 +2833,19 @@ byId('pMenu').addEventListener('click',()=>{
   if(!G.tutorial){const best=getBest();if(G.score>best)setBest(G.score);}
   exitToMenu();
 });
+// Handy: Texte nennen Knöpfe statt Tasten
+const ohneTaste=t=>MOB?t.replace(/ ?\[[A-Z]\]/g,''):t;
+if(MOB){
+  document.querySelectorAll('.pBtn,#bmClose').forEach(b=>b.childNodes.forEach(n=>{if(n.nodeType===3)n.nodeValue=ohneTaste(n.nodeValue);}));
+  byId('clipFoot').textContent='Umschauen: oben ins Bild ziehen · Weglegen: BRETT';
+  byId('howBtn').querySelector('small').textContent='REGELN & STEUERUNG';
+  byId('setBtn').querySelector('small').textContent=byId('pSettings').querySelector('small').textContent='SICHT · GRAFIK · TON';
+  byId('lapBrand').innerHTML='<b>LAPTOP ZUKLAPPEN</b>';byId('lapBrand').onclick=()=>closeLaptop();
+  byId('pResume').querySelector('small').textContent='ZURÜCK INS TAXI';
+  byId('pKeys').innerHTML='<b>Pfeile links</b> Lenken · <b>GAS / BREMSE</b> rechts · <b>Wischen</b> Umschauen<br><b>⇦ ⇨</b> Blinker, dazwischen Licht und Hupe · Knöpfe im Auto (Radio, Klima, Innenlicht) antippen<br><b>LAPTOP, KARTE, BRETT</b> oben · Aussteigen, Ansprechen und Reparieren erscheinen, wenn es passt';
+  const h=byId('how');
+  h.innerHTML=h.innerHTML.replace(/<b>FAHREN:<\/b>[\s\S]*?<b>KLEMMBRETT:<\/b> Hake/,'<b>FAHREN:</b> Pfeile links lenken, GAS und BREMSE rechts · <b>UMSCHAUEN:</b> wischen<br><b>SIGNALE:</b> ⇦ ⇨ Blinker, dazwischen Licht und Hupe · Radio, Klima und Innenlicht direkt im Auto antippen<br><b>OBEN:</b> Laptop, Karte, Klemmbrett und Pause<br><b>ANHALTEN:</b> Dann erscheinen Aussteigen, Ansprechen und Fahrgast (Erschießen, Bluttest). Schäden reparieren: Knopf halten<br><b>KLEMMBRETT:</b> Hake');
+}
 byId('howClose').addEventListener('click',()=>{byId('how').style.display='none';sfx.click();});
 
 /* ══ HAUPTMENÜ-HINTERGRUND: Kamera kreist langsam um das Taxi ══ */
@@ -3230,7 +3245,7 @@ function updatePrompt(){
     else if(nearSpot)txt='[E] halten: '+nearSpot.label;
     else if(Math.hypot(FOOT.x-dp.x,FOOT.z-dp.z)<1.8)txt='[F] Einsteigen';
   } else if(!FOOT.on&&G.running&&!G.lapOpen){
-    if(DMG.stall)txt='Motor aus – [W] zum Starten';
+    if(DMG.stall)txt=MOB?'Motor aus – GAS zum Starten':'Motor aus – [W] zum Starten';
     else if(Math.abs(car.speed)<0.02&&G.jobPhase==='toPickup'&&BOARD.state==='wait'&&Math.hypot(car.x-walker.position.x,car.z-walker.position.z)<16)txt='[F] Aussteigen und Fahrgast begrüßen';
     else if(Math.abs(car.speed)<0.01&&(DMG.engine||DMG.tire||DMG.light||DMG.glass))txt='[F] Aussteigen und reparieren';
   }
@@ -3501,7 +3516,7 @@ function updateFearBar(){
   // Zu unruhig → Angst wird in der Ano-Analysis sichtbar
   if(j.isAnomaly&&!j.fearSeen&&f>=60&&FEAR_TRIGGERS[j.anomalyType]){
     j.fearSeen=true;
-    showBhvNotif(' Klemmbrett: Angst erkannt! [C]');
+    showBhvNotif(' Klemmbrett: Angst erkannt!'+(MOB?'':' [C]'));
     sfx.notif();
     if(UI.clipOpen)renderAnoAnalysis();
   }
@@ -3797,7 +3812,7 @@ function drawPhone(){
     c.fillStyle=G.jobPhase==='toPickup'?'#34d399':'#f97316';c.font='9px monospace';
     c.fillText((G.jobPhase==='toPickup'?'ABHOLEN: ':'ZIEL: ')+t.label.slice(0,13),W/2,194);
   } else {
-    c.fillStyle='#4a5470';c.font='9px monospace';c.textAlign='right';c.fillText('[M] KARTE',W-8,16);c.textAlign='center';
+    c.fillStyle='#4a5470';c.font='9px monospace';c.textAlign='right';c.fillText(MOB?'KARTE':'[M] KARTE',W-8,16);c.textAlign='center';
     c.fillStyle='#4a5470';c.font='10px monospace';c.fillText('KEIN ZIEL',W/2,181);
     c.fillStyle='#2a3350';c.font='8px monospace';c.fillText('Auftrag am Laptop annehmen',W/2,194);
   }
@@ -3818,7 +3833,7 @@ function drawPhone(){
   // Anhalten zum Ein-/Aussteigen (unter ca. 7 km/h, höchstens 11 m entfernt)
   const near=dist<11,stopped=Math.abs(car.speed)<0.035,lbl=document.getElementById('navLabel');
   if(G.jobPhase==='toPickup'){
-    lbl.textContent=near&&!stopped?'→ ANHALTEN':BOARD.state==='walkIn'?'FAHRGAST STEIGT EIN…':near&&BOARD.state==='wait'?'AUSSTEIGEN [F] · ANSPRECHEN [E]':'→ ABHOLEN';
+    lbl.textContent=near&&!stopped?'→ ANHALTEN':BOARD.state==='walkIn'?'FAHRGAST STEIGT EIN…':near&&BOARD.state==='wait'?ohneTaste('AUSSTEIGEN [F] · ANSPRECHEN [E]'):'→ ABHOLEN';
     if(near&&stopped&&!FOOT.on&&BOARD.state==='wait'&&!G.currentJob.greetHint){G.currentJob.greetHint=true;showToast(MOB?'Steig aus (), geh zum Fahrgast\nund sprich ihn an ().':'Steig aus (F), geh zum Fahrgast\nund sprich ihn an (E).',3200);}
   } else if(G.jobPhase==='toDest'){
     const nearD=dist<16;   // am Ziel großzügiger (Parkplatz, Tankstellenhof …)

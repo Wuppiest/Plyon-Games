@@ -13,7 +13,7 @@
 let ich, tore, steine, sterne, serie, zeit, neuS, rauch, letztes;
 const A = Arcade({
   name: 'drift', titel: 'Rocket Drift', farbe: '#6fe8d5', flaeche: 118000, form: [.68, 1.5], pad: 'ArrowLeft ArrowRight | ArrowDown=Bremse ArrowUp=Schub',
-  hilfe: 'Flieg durch das helle Tor, bevor die Zeit abläuft. Halt Maus oder Finger gedrückt: Die Rakete dreht sich dorthin und gibt Schub. Oder nimm die Pfeiltasten. Schräg durchdriften gibt Extrapunkte.',
+  hilfe: 'Flieg durch das helle Tor, bevor die Zeit abläuft. Halt {Maus oder Finger|den Finger} gedrückt: Die Rakete dreht sich dorthin und gibt Schub. Oder nimm die {Pfeiltasten|Knöpfe}. Schräg durchdriften gibt Extrapunkte.',
   anzeige: { punkte: 'Punkte', serie: 'Drift', leben: 'Schilde', rekord: 'Rekord' },
   start() { ich = { x: A.W / 2, y: A.H * .7, vx: 0, vy: 0, w: -Math.PI / 2, blink: 0, turbo: 0 }; tore = []; steine = []; sterne = []; rauch = []; serie = 0; zeit = 14; neuS = 420; A.maxLeben = 2; ich.leben = 2; letztes = null; A.zeig('leben', 2); A.zeig('serie', 'x1'); neuesTor(); neuesTor(); },
   schritt() {

@@ -15,7 +15,7 @@ const GR = 720, N = { klein: 7, viele: 11 };
 let wuermer, aepfel, ich, kam, platz;
 const A = Arcade({
   name: 'appleworm', titel: 'Apple Worm', farbe: '#a5ec6a', flaeche: 100000, form: [.6, 1.7], pad: '| Space=Sprint',
-  hilfe: 'Dein Wurm kriecht dahin, wo Maus oder Finger zeigen. Friss Äpfel und werde lang. Fahr niemandem in die Seite, aber schneid den anderen den Weg ab! Sprint (Leertaste) kostet Länge.',
+  hilfe: 'Dein Wurm kriecht dahin, wo {Maus oder Finger zeigen|dein Finger zeigt}. Friss Äpfel und werde lang. Fahr niemandem in die Seite, aber schneid den anderen den Weg ab! Sprint{ (Leertaste)|} kostet Länge.',
   modi: { klein: ['Garten', '6 andere Würmer'], viele: ['Obstplantage', '10 Würmer, mehr Äpfel'], allein: ['Alleine', 'Beiß dich nicht selbst'] },
   anzeige: { punkte: 'Punkte', laenge: 'Länge', platz: 'Platz', rekord: 'Rekord' },
   start(m) {

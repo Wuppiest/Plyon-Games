@@ -25,11 +25,13 @@ const Radial = {
 #radial .ri b{font-size:28px;line-height:32px} #radial .ri.on{background:rgba(255,210,58,.9);color:#111;transform:scale(1.14);border-color:#fff}
 #radial .rc{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);color:#fff;text-align:center;font-weight:bold;font-size:16px;text-shadow:0 2px 4px #000;width:150px}
 #radial .rc small{display:block;font-weight:normal;font-size:12px;opacity:.8;margin-top:4px}
-body.photo #hud,body.photo #touch,body.photo #notify{display:none!important}
+body.photo #hud,body.photo #notify,body.photo .tbtn:not(.foto){display:none!important}
+.tbtn.foto,.tbtn.fahrt,body.auto .tbtn.fuss{display:none}body.photo .tbtn.foto,body.auto .tbtn.fahrt{display:flex}
+body:has(#touch.on) #photoHint{bottom:auto;top:16px}
 #photoHint{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);color:#fff;background:rgba(0,0,0,.55);padding:8px 14px;border-radius:10px;font:13px Arial;z-index:61;display:none}
 body.photo #photoHint{display:block}`; document.head.appendChild(st);
     this.el = document.createElement('div'); this.el.id = 'radial'; document.body.appendChild(this.el);
-    const ph = document.createElement('div'); ph.id = 'photoHint'; ph.innerHTML = ' <b>Fotomodus</b> · WASD + Maus bewegen · Shift schnell · Q/E runter/hoch · Mausrad Zoom · F Filter · O beenden'; document.body.appendChild(ph);
+    const ph = document.createElement('div'); ph.id = 'photoHint'; ph.innerHTML = Settings.touch ? '<b>Fotomodus</b> · Stick fliegen · Wischen umsehen' : ' <b>Fotomodus</b> · WASD + Maus bewegen · Shift schnell · Q/E runter/hoch · Mausrad Zoom · F Filter · O beenden'; document.body.appendChild(ph);
   },
   show(kind, tap = false) {
     if (!this.el) this.build(); const c = Player.active; this.kind = kind; this.open = true; this.tap = tap; this.ax = this.ay = 0;
@@ -40,7 +42,7 @@ body.photo #photoHint{display:block}`; document.head.appendChild(st);
     for (const d of this.el.querySelectorAll('.ri')) { const pick = (e) => { e.preventDefault(); e.stopPropagation(); this.sel = +d.dataset.i; this.close(true); }; d.addEventListener('click', pick); d.addEventListener('touchend', pick, { passive: false }); }
     this.el.className = 'show' + (tap ? ' tap' : ''); this.paint(); if (GS.timeScale === 1) { GS.timeScale = 0.3; this.slow = true; } Audio.click(520);
   },
-  paint() { this.el.querySelectorAll('.ri').forEach((d, i) => d.classList.toggle('on', i === this.sel)); const it = this.items[this.sel]; const t = $('rcText'); if (t) t.innerHTML = it ? `${it.name}${it.sub ? '<small>' + it.sub + '</small>' : ''}` : (this.kind === 'weapon' ? 'Waffe wählen' : 'Geste wählen<small>Maus bewegen</small>'); },
+  paint() { this.el.querySelectorAll('.ri').forEach((d, i) => d.classList.toggle('on', i === this.sel)); const it = this.items[this.sel]; const t = $('rcText'); if (t) t.innerHTML = it ? `${it.name}${it.sub ? '<small>' + it.sub + '</small>' : ''}` : (this.kind === 'weapon' ? 'Waffe wählen' : this.tap ? 'Geste antippen' : 'Geste wählen<small>Maus bewegen</small>'); },
   update() { if (!this.open || this.tap) return; this.ax += In.mdx; this.ay += In.mdy; In.mdx = In.mdy = 0; const L = Math.hypot(this.ax, this.ay); if (L > 140) { this.ax *= 140 / L; this.ay *= 140 / L; }
     if (L > 28) { const n = this.items.length, a = Math.atan2(this.ay, this.ax) + Math.PI / 2, s = ((Math.round(a / (Math.PI * 2) * n) % n) + n) % n; if (s !== this.sel) { this.sel = s; this.paint(); Audio.click(980); } } },
   close(apply = true) { if (!this.open) return; this.open = false; this.el.className = ''; if (this.slow) { GS.timeScale = 1; this.slow = false; } if (!apply || this.sel < 0) return; const c = Player.active;
@@ -88,6 +90,7 @@ Player.updateOnFoot = function (c, dt) {
   _updOnFoot(c, dt); Feat.onFoot(c, dt);
 };
 Player.update = function (dt) {
+  if (Settings.touch) { const auto = this.active.vehicle?.cls === 'car'; if (auto !== Feat.auto) { Feat.auto = auto; document.body.classList.toggle('auto', auto); const q = document.querySelector('.tbtn[data-t=KeyQ]:not(.foto)'); if (q) q.textContent = auto ? 'BLINK' : 'Q'; } }
   if (Photo.on) { if (In.hit('KeyO')) Photo.toggle(); else { if (In.hit('KeyF')) { Photo.filter = (Photo.filter + 1) % Photo.FILTERS.length; renderer.domElement.style.filter = Photo.FILTERS[Photo.filter]; } if (In.wheel) Photo.fov = clamp(Photo.fov + In.wheel * 3, 15, 100); } return; }
   const c = this.active;
   if (GS.playing && !GS.switching && !Admin.open && !Menu.open) {
@@ -104,7 +107,7 @@ Player.update = function (dt) {
 Feat.driving = function (c, v, dt) {
   const inp = v.input;
   if (v.cls === 'car' && !v.dead) {
-    if (In.hit('KeyQ')) { v.blink = v.blink === -1 ? 0 : -1; v.blinkYaw = v.yaw; Audio.click(1400); }
+    if (In.hit('KeyQ')) { v.blink = Settings.touch ? (v.blink === -1 ? 1 : v.blink === 1 ? 0 : -1) : v.blink === -1 ? 0 : -1; v.blinkYaw = v.yaw; Audio.click(1400); }
     if (In.hit('KeyX')) { v.blink = v.blink === 1 ? 0 : 1; v.blinkYaw = v.yaw; Audio.click(1400); }
     if (In.hit('KeyB')) { v.blink = v.blink === 2 ? 0 : 2; Audio.click(1200); UI.notify(v.blink === 2 ? ' Warnblinker an' : 'Warnblinker aus', 1.5); }
     if ((v.blink === 1 || v.blink === -1) && Math.abs(wrapAngle(v.yaw - (v.blinkYaw ?? v.yaw))) > 0.9 && Math.abs(v.steer) < 0.12) v.blink = 0;
@@ -235,4 +238,6 @@ BigMap.init = function () { _bmInit(); Radial.build(); { const vl = document.cre
   if (LOC.base) blip('', '#6a7a4a', LOC.base.x, LOC.base.z, 'Militärbasis'); if (LOC.marina) blip('', '#2a8ad8', LOC.marina.x, LOC.marina.z, 'Marina');
   if (LOC.swamp) blip('', '#4a6a2a', LOC.swamp.x, LOC.swamp.z, 'Airboat-Touren'); if (LOC.beach) blip('', '#22b5d8', LOC.beach.x, LOC.beach.z, 'Jetski-Verleih'); if (LOC.quay) blip('', '#5a6a7a', LOC.quay.x, LOC.quay.z, 'Hafen');
   // Touch: Waffen- & Emote-Rad, Kamera, Licht
-  const tz = $('touch'); if (tz) for (const [k, txt, css] of [['emote', 'GESTE', 'right:330px;bottom:160px'], ['KeyV', 'KAMERA', 'left:330px;top:14px'], ['KeyL', 'LICHT', 'right:270px;bottom:200px']]) { const b = document.createElement('div'); b.className = 'tbtn small'; b.dataset.t = k; b.style.cssText = css; b.textContent = txt; tz.appendChild(b); } };
+  const tz = $('touch'); if (tz) for (const [k, txt, css, cls] of [['emote', 'GESTE', 'right:330px;bottom:160px', 'fuss'], ['KeyB', 'WARN<br>LICHT', 'right:330px;bottom:160px', 'fahrt'], ['KeyJ', 'TEMPO<br>MAT', 'right:270px;bottom:120px', 'fahrt'],
+    ['KeyF', 'FILTER', 'right:210px;bottom:60px', 'foto'], ['KeyQ', 'TIEFER', 'right:90px;bottom:240px', 'foto'], ['KeyE2', 'HÖHER', 'right:150px;bottom:240px', 'foto'], ['ShiftLeft', 'SCHNELL', 'right:30px;bottom:24px', 'foto'], ['zoom+', 'NÄHER', 'right:22px;bottom:110px', 'foto'], ['zoom-', 'WEITER', 'right:104px;bottom:110px', 'foto'], ['KeyO', 'FERTIG', 'right:14px;top:60px', 'foto'],
+    ['KeyV', 'KAMERA', 'left:330px;top:14px'], ['KeyL', 'LICHT', 'right:270px;bottom:200px']]) { const b = document.createElement('div'); b.className = 'tbtn small ' + (cls || ''); b.dataset.t = k; b.style.cssText = css; b.innerHTML = txt; tz.appendChild(b); } };

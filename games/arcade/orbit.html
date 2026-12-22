@@ -13,7 +13,7 @@
 let erde, kometen, staub, welle, neu, kraft, zeitlupe, sekunde, leben, blink;
 const A = Arcade({
   name: 'orbit', titel: 'Orbit', farbe: '#6fc8ff', flaeche: 96000, form: [.72, 1.35], pad: '| Space=Zeitlupe',
-  hilfe: 'Zieh die Erde mit Maus oder Finger um die Sonne, oder nimm die Pfeiltasten. Sammel Sternenstaub, weich Kometen aus. Leertaste: Zeitlupe, solange die Energie reicht.',
+  hilfe: 'Zieh die Erde mit {Maus oder Finger um die Sonne, oder nimm die Pfeiltasten|dem Finger um die Sonne}. Sammel Sternenstaub, weich Kometen aus. {Leertaste|Knopf unten}: Zeitlupe, solange die Energie reicht.',
   anzeige: { punkte: 'Punkte', welle: 'Welle', leben: 'Leben', rekord: 'Rekord' },
   masse() { M = { x: A.W / 2, y: A.H / 2, r: Math.min(A.W, A.H) * .31, s: Math.min(A.W, A.H) / 300 }; },
   start() { erde = { w: -Math.PI / 2, r: 0, x: M.x, y: M.y - M.r, spur: [] }; kometen = []; staub = []; welle = 1; neu = 60; kraft = 100; zeitlupe = false; sekunde = 0; leben = A.maxLeben = 3; blink = 0; A.zeig('leben', 3); A.zeig('welle', 1); for (let i = 0; i < 5; i++) neuerStaub(); },

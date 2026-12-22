@@ -14,7 +14,7 @@
 let boot, zellen, S, Z, F, ox, oy, level, luft, pings, dinge, minen, biester, ziel, wisch;
 const A = Arcade({
   name: 'sonar', titel: 'Sonar', farbe: '#7dff9b', flaeche: 90000, form: [.72, 1.4], pad: 'ArrowLeft ArrowUp ArrowDown ArrowRight | Space=Ping',
-  hilfe: 'Finde im Dunkeln den Ausgang, bevor die Luft ausgeht. Leertaste oder Antippen: Ping, dann siehst du kurz die Wände. Aber Vorsicht, die Seemonster hören ihn auch! Steuern: Pfeiltasten oder wischen.',
+  hilfe: 'Finde im Dunkeln den Ausgang, bevor die Luft ausgeht. {Leertaste oder Antippen|Antippen}: Ping, dann siehst du kurz die Wände. Aber Vorsicht, die Seemonster hören ihn auch! Steuern: {Pfeiltasten|Knöpfe} oder wischen.',
   anzeige: { punkte: 'Punkte', level: 'Tiefe', leben: 'Rumpf', rekord: 'Rekord' },
   start() { level = 0; luft = 100; A.maxLeben = 3; boot = { leben: 3, blink: 0 }; A.zeig('leben', 3); bau(); },
   tipp(x, y) { wisch = { x, y, weit: false }; }, auf() { if (wisch && !wisch.weit) ping(); wisch = null; boot.d2 = null; }, taste(c) { if (c === 'Space' || c === 'Enter') ping(); },

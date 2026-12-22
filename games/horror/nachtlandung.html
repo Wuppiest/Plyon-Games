@@ -3,6 +3,7 @@
 <head>
 <script src="../../assets/speicher.js"></script>
 <script src="../../assets/icons.js"></script>
+<script src="../../assets/touch.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -174,6 +175,13 @@ input[type=range]{width:220px;accent-color:#c2362f}
 #gameover p{font-size:26px;max-width:600px;text-align:center}
 #hint{position:fixed;left:50%;top:20%;transform:translateX(-50%);z-index:8;font-size:22px;background:rgba(0,0,0,.65);padding:6px 14px;pointer-events:none;text-align:center}
 @media (max-width:820px){#hudTL{font-size:18px}#objective{top:104px;max-width:260px;font-size:17px}.slot{width:52px;height:52px}#docs{max-width:60vw}.doc{width:250px}}
+/* ---------- Touch: Stick und Knöpfe aus assets/touch.js ---------- */
+.touch-an .slot{pointer-events:auto}.touch-an .slot .k,.touch-an #prompt:not(.lock){display:none}
+.touch-an #hotbar{bottom:max(14px,env(safe-area-inset-bottom))}.touch-an #carHud{right:14px;bottom:auto;top:60px}
+body .touch button{font-family:inherit;font-size:21px;color:var(--ui);background:var(--bg);border:2px solid #6a634f;box-shadow:none}
+body .touch button.gross{font-size:25px;font-weight:bold;color:#1a1408;background:var(--yel);border-color:#fff3c0;box-shadow:none}
+body .touch-stick i{background:rgba(8,8,10,.45);box-shadow:inset 0 0 0 2px #6a634f}body .touch-stick b{background:rgba(232,226,207,.75);box-shadow:none}
+@media (orientation:portrait){.touch-an #hotbar{bottom:calc(228px + env(safe-area-inset-bottom))}.touch-an #stamina{bottom:calc(218px + env(safe-area-inset-bottom))}}
 </style>
 <script type="importmap">
 {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
@@ -289,6 +297,7 @@ const L = {
     quality: 'Grafik', qLow: 'PIXEL', qMid: 'NORMAL', qHigh: 'SCHARF', invertY: 'Y invertieren', back: 'ZURÜCK', on: 'AN', off: 'AUS',
     cats: ['Lori „Klops“ (rot getigert)', 'Lori „Nebel“ (grau, Zunge raus)', 'Lori „Kuh“ (schwarz-weiß)'],
     days: ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'], day: 'Tag',
+    finger: '<b>Stick</b> Laufen<br><b>Stick bis zum Rand</b> Rennen<br><b>Wischen</b> Umsehen<br><b>Tippen</b> Benutzen oder Werkzeug<br><b>Leiste antippen</b> Werkzeug wählen<br><b>Knöpfe rechts</b> Lampe, Ablegen und mehr<br><b>Auto:</b> Stick hoch Gas, runter Bremse, seitlich lenken',
     keys: '<b>WASD</b> Laufen<br><b>Shift</b> Rennen<br><b>Maus / Wischen</b> Umsehen<br><b>E / Tippen</b> Benutzen<br><b>Leertaste / Klick</b> Werkzeug<br><b>1-4</b> Werkzeug wählen<br><b>F</b> Taschenlampe<br><b>G</b> Ablegen<br><b>Esc / Tab</b> Pause<br><b>Auto:</b> W/S Gas/Bremse, A/D Lenken, E Aussteigen, H Hupe',
     tools: ['Hände', 'Schläger', 'Besen', 'Müllsack'],
     // interaction prompts
@@ -360,6 +369,7 @@ const L = {
     quality: 'Graphics', qLow: 'PIXEL', qMid: 'NORMAL', qHigh: 'SHARP', invertY: 'Invert Y', back: 'BACK', on: 'ON', off: 'OFF',
     cats: ['Lori "Meatball" (ginger)', 'Lori "Fog" (grey, tongue out)', 'Lori "Cow" (black & white)'],
     days: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], day: 'Day',
+    finger: '<b>Stick</b> Move<br><b>Stick to the edge</b> Run<br><b>Swipe</b> Look<br><b>Tap</b> Use or tool<br><b>Tap the bar</b> Select tool<br><b>Buttons on the right</b> Light, drop and more<br><b>Truck:</b> Stick up gas, down brake, sideways steer',
     keys: '<b>WASD</b> Move<br><b>Shift</b> Run<br><b>Mouse / Swipe</b> Look<br><b>E / Tap</b> Use<br><b>Space / Click</b> Tool<br><b>1-4</b> Select tool<br><b>F</b> Flashlight<br><b>G</b> Drop<br><b>Esc / Tab</b> Pause<br><b>Truck:</b> W/S throttle/brake, A/D steer, E exit, H horn',
     tools: ['Hands', 'Bat', 'Broom', 'Trash bag'],
     pUsePC: 'Use PC', pDoorO: 'Open door', pDoorC: 'Close door', pServe: 'Serve guest', pTakeKey: 'Take key', pGiveKey: 'Hand over key',
@@ -426,7 +436,7 @@ const T2 = (de, en) => LANG === 'en' ? en : de;
 function applyLang() {
   document.documentElement.lang = LANG;
   $$('[data-i]').forEach(e => e.textContent = t(e.dataset.i));
-  $('#keysHelp').innerHTML = t('keys');
+  $('#keysHelp').innerHTML = t(matchMedia('(pointer:coarse)').matches ? 'finger' : 'keys');
 }
 
 /* ------------------------------------------------------------------ settings */
@@ -2399,6 +2409,22 @@ addEventListener('keydown', e => {
 addEventListener('keyup', e => { KEYS[e.code] = false; });
 addEventListener('blur', () => { for (const k in KEYS) KEYS[k] = false; });
 
+// --- Stick und Knöpfe
+const zuFuss = () => G_.mode === 'play' && (!G_.ui || G_.ui === 'desk') && !PL.inTruck, faehrt = () => G_.mode === 'play' && !G_.ui && PL.inTruck;
+const TOUCH = Touch({
+  analog: true, voll: 'ShiftLeft', stick: () => zuFuss() || faehrt(),
+  knoepfe: [
+    { taste: 'KeyE', name: () => T2('Benutzen', 'Use'), wann: () => zuFuss() && G_.aim, gross: true },
+    { taste: 'KeyE', name: () => T2('Aussteigen', 'Exit'), wann: () => faehrt() && Math.abs(TRUCK.speed) <= 2, gross: true },
+    { taste: 'Space', name: () => TOOL === 1 ? T2('Schlagen', 'Swing') : T2('Fegen', 'Sweep'), wann: () => zuFuss() && (TOOL === 1 || TOOL === 2) },
+    { taste: 'Space', name: () => T2('Bremse', 'Brake'), wann: faehrt },
+    { taste: 'KeyH', name: () => T2('Hupe', 'Horn'), wann: faehrt },
+    { taste: 'KeyF', name: () => T2('Lampe', 'Light'), wann: zuFuss },
+    { taste: 'KeyG', name: () => T2('Ablegen', 'Drop'), wann: () => zuFuss() && HELD.kind },
+  ],
+});
+$('#hotbar').addEventListener('pointerdown', e => { const s = e.target.closest('.slot'); if (s && G_.mode === 'play') selectTool([...s.parentNode.children].indexOf(s)); });
+
 // --- mouse / touch look
 const cv = document.getElementById('cv');
 let drag = null;
@@ -2457,12 +2483,12 @@ function updatePlayer(dt) {
   if (PL.inTruck) { updateTruck(dt); return; }
   let mx = 0, mz = 0;
   const canMove = G_.mode === 'play' && (!G_.ui || G_.ui === 'desk');
-  if (canMove) { if (KEYS.KeyW || KEYS.ArrowUp) mz += 1; if (KEYS.KeyS || KEYS.ArrowDown) mz -= 1; if (KEYS.KeyA || KEYS.ArrowLeft) mx -= 1; if (KEYS.KeyD || KEYS.ArrowRight) mx += 1; }
+  if (canMove) { if (KEYS.KeyW || KEYS.ArrowUp) mz += 1; if (KEYS.KeyS || KEYS.ArrowDown) mz -= 1; if (KEYS.KeyA || KEYS.ArrowLeft) mx -= 1; if (KEYS.KeyD || KEYS.ArrowRight) mx += 1; mx += TOUCH.x; mz -= TOUCH.y; }
   if (KEYS.KeyQ && canMove) PL.yaw += dt * 2.2; if (KEYS.KeyR && canMove && !PL.inTruck) PL.yaw -= dt * 2.2;
   const len = Math.hypot(mx, mz); const run = (KEYS.ShiftLeft || KEYS.ShiftRight) && PL.stamina > 0.05 && mz > 0;
   const heavy = HELD.kind === 'crate' || HELD.kind === 'fullbag';
   let sp = run ? 5.4 : 2.9; if (heavy) sp *= 0.75;
-  if (len > 0) { mx /= len; mz /= len; }
+  if (len > 1) { mx /= len; mz /= len; }
   _fw.set(-Math.sin(PL.yaw), 0, -Math.cos(PL.yaw)); _rt.set(Math.cos(PL.yaw), 0, -Math.sin(PL.yaw));
   const tv = V3().addScaledVector(_fw, mz * sp).addScaledVector(_rt, mx * sp);
   PL.vel = PL.vel || V3(); PL.vel.lerp(tv, 1 - Math.exp(-12 * dt));
@@ -2648,7 +2674,7 @@ function enterTruck() {
   if (HELD.kind) { notify(t('handsFull'), 'bad'); return; }
   PL.inTruck = true; AU.door(true, TRUCK.pos); setTimeout(() => AU.door(false, TRUCK.pos), 400);
   if (!TRUCK.engine) TRUCK.engine = AU.engine('truck');
-  $('#carHud').classList.remove('hide'); showHint(T2('W/S Gas/Bremse · A/D Lenken · E Aussteigen · H Hupe', 'W/S throttle/brake · A/D steer · E exit · H horn'), 4);
+  $('#carHud').classList.remove('hide'); showHint(TOUCH.an ? T2('Stick: hoch Gas, runter Bremse, seitlich lenken', 'Stick: up gas, down brake, sideways steer') : T2('W/S Gas/Bremse · A/D Lenken · E Aussteigen · H Hupe', 'W/S throttle/brake · A/D steer · E exit · H horn'), 4);
   PL.camYaw = TRUCK.yaw;
 }
 function exitTruck() {
@@ -2662,8 +2688,8 @@ function exitTruck() {
 }
 function updateTruck(dt) {
   const ctl = G_.mode === 'play' && !G_.ui;
-  const thr = ctl && (KEYS.KeyW || KEYS.ArrowUp) ? 1 : 0, brk = ctl && (KEYS.KeyS || KEYS.ArrowDown) ? 1 : 0;
-  const st = ctl ? ((KEYS.KeyA || KEYS.ArrowLeft) ? 1 : 0) - ((KEYS.KeyD || KEYS.ArrowRight) ? 1 : 0) : 0;
+  const thr = ctl && (KEYS.KeyW || KEYS.ArrowUp || TOUCH.y < -.35) ? 1 : 0, brk = ctl && (KEYS.KeyS || KEYS.ArrowDown || TOUCH.y > .35) ? 1 : 0;
+  const st = ctl ? clamp(((KEYS.KeyA || KEYS.ArrowLeft) ? 1 : 0) - ((KEYS.KeyD || KEYS.ArrowRight) ? 1 : 0) - TOUCH.x, -1, 1) : 0;
   const hand = ctl && KEYS.Space;
   const maxV = 21, acc = 6.5;
   if (thr) TRUCK.speed += (TRUCK.speed < 0 ? acc * 2 : acc * (1 - TRUCK.speed / maxV)) * dt;
@@ -3394,6 +3420,7 @@ function updateHUD(dt) {
 }
 function renderObjective() {
   const o = $('#objective'); const ob = getObjective(); if (!ob) { o.innerHTML = ''; return; }
+  if (TOUCH.an) ob.tx = ob.tx.replace(/ \((E|[1-4])\)/g, '').replace(/ (Taschenlampe: F|Flashlight: F)\./, '');
   o.innerHTML = `<div class="ttl">${t('objT')}</div>${ob.tx}` + (ob.list ? '<ul>' + ob.list.map(l => `<li class="${l[1] ? 'ok' : ''}">${l[0]}</li>`).join('') + '</ul>' : '');
 }
 function prepList() { return [[t('chk.bed'), S.room.bed], [t('chk.dirt'), S.room.dirt === 0], [t('chk.tp'), S.room.tp >= 1], [t('chk.soap'), !!S.room.soap], [t('chk.fridge'), S.room.drinks >= 2 && S.room.snacks >= 2]]; }
@@ -3821,7 +3848,7 @@ function startNewGame() {
     setTimeout(() => {
       PL.pos.set(-2.5, 0, 3.2); PL.yaw = Math.PI * 0.75; PL.pitch = 0; S.time = 7 * 60; G_.mode = 'play'; $('#hud').classList.remove('hide'); fade(0, 900);
       generateRequests(); saveGame(); refreshHotbar(); setObjectiveDirty();
-      showHint(T2('WASD laufen · Maus/Wischen umsehen · E benutzen · Esc Pause', 'WASD move · Mouse/Swipe look · E use · Esc pause'), 7);
+      showHint(TOUCH.an ? T2('Stick laufen, bis zum Rand rennen · Wischen umsehen', 'Stick to walk, to the edge to run · Swipe to look') : T2('WASD laufen · Maus/Wischen umsehen · E benutzen · Esc Pause', 'WASD move · Mouse/Swipe look · E use · Esc pause'), 7);
     }, 700);
   });
 }
