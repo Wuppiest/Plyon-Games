@@ -1448,11 +1448,204 @@
  {
   "id": "zu-viert/skizzo",
   "title": "Skizzo",
-  "category": "Gegen den Bot",
+  "category": "Multiplayer",
   "path": "games/zu-viert/skizzo.html",
   "info": "Einer malt, die anderen raten. Aber Vorsicht, die Tinte ist begrenzt.",
   "cover": "games/zu-viert/skizzo.png",
-  "mp": true
+  "online": {
+   "2": "games/zu-viert/skizzo.html",
+   "3": "games/zu-viert/skizzo.html",
+   "4": "games/zu-viert/skizzo.html"
+  },
+  "mp": true,
+  "settings": {
+   "2": [
+    {
+     "key": "runden",
+     "name": "Runden",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "std": 3
+    },
+    {
+     "key": "zeit",
+     "name": "Sekunden zum Malen",
+     "values": [
+      40,
+      60,
+      80,
+      120
+     ],
+     "std": 80
+    },
+    {
+     "key": "thema",
+     "name": "Wörter",
+     "values": [
+      "Alle",
+      "Tiere",
+      "Essen",
+      "Schule",
+      "Zuhause",
+      "Natur",
+      "Sport",
+      "Technik",
+      "Fantasie"
+     ],
+     "std": "Alle"
+    },
+    {
+     "key": "stufe",
+     "name": "Schwierigkeit",
+     "values": [
+      "Leicht",
+      "Normal",
+      "Schwer"
+     ],
+     "std": "Normal"
+    },
+    {
+     "key": "tipps",
+     "name": "Aufgedeckte Buchstaben",
+     "values": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "std": 2
+    }
+   ],
+   "3": [
+    {
+     "key": "runden",
+     "name": "Runden",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "std": 3
+    },
+    {
+     "key": "zeit",
+     "name": "Sekunden zum Malen",
+     "values": [
+      40,
+      60,
+      80,
+      120
+     ],
+     "std": 80
+    },
+    {
+     "key": "thema",
+     "name": "Wörter",
+     "values": [
+      "Alle",
+      "Tiere",
+      "Essen",
+      "Schule",
+      "Zuhause",
+      "Natur",
+      "Sport",
+      "Technik",
+      "Fantasie"
+     ],
+     "std": "Alle"
+    },
+    {
+     "key": "stufe",
+     "name": "Schwierigkeit",
+     "values": [
+      "Leicht",
+      "Normal",
+      "Schwer"
+     ],
+     "std": "Normal"
+    },
+    {
+     "key": "tipps",
+     "name": "Aufgedeckte Buchstaben",
+     "values": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "std": 2
+    }
+   ],
+   "4": [
+    {
+     "key": "runden",
+     "name": "Runden",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "std": 3
+    },
+    {
+     "key": "zeit",
+     "name": "Sekunden zum Malen",
+     "values": [
+      40,
+      60,
+      80,
+      120
+     ],
+     "std": 80
+    },
+    {
+     "key": "thema",
+     "name": "Wörter",
+     "values": [
+      "Alle",
+      "Tiere",
+      "Essen",
+      "Schule",
+      "Zuhause",
+      "Natur",
+      "Sport",
+      "Technik",
+      "Fantasie"
+     ],
+     "std": "Alle"
+    },
+    {
+     "key": "stufe",
+     "name": "Schwierigkeit",
+     "values": [
+      "Leicht",
+      "Normal",
+      "Schwer"
+     ],
+     "std": "Normal"
+    },
+    {
+     "key": "tipps",
+     "name": "Aufgedeckte Buchstaben",
+     "values": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "std": 2
+    }
+   ]
+  }
  },
  {
   "id": "geschick/smithy",

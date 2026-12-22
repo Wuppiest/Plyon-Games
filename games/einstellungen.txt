@@ -29,5 +29,6 @@ porzellanmaske: blut=Blut: ja*, nein
 sandschlund: runden=Runden: 8, 12*, 16
 schach3d: @ansicht=Ansicht: 3D*, 2D
 schneewalze: runden=Runden: 3, 5*, 7
+skizzo: runden=Runden: 1, 2, 3*, 4, 5; zeit=Sekunden zum Malen: 40, 60, 80*, 120; thema=Wörter: Alle*, Tiere, Essen, Schule, Zuhause, Natur, Sport, Technik, Fantasie; stufe=Schwierigkeit: Leicht, Normal*, Schwer; tipps=Aufgedeckte Buchstaben: 0, 1, 2*, 3
 strudelstadt: ziel=Perlen zum Sieg: 5, 7*, 10
 wuergranke: runden=Runden: 6, 10*, 14; blut=Blut: ja*, nein

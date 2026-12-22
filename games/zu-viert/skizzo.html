@@ -179,7 +179,7 @@ table.pts td{padding:3px 6px;border-bottom:1px solid var(--line)}
 @keyframes toast{0%{opacity:0;transform:translateY(-10px)}10%,80%{opacity:1;transform:none}100%{opacity:0}}
 body.gfx-low *,body.panic *{animation:none!important;transition:none!important}
 
-@media (max-width:520px){ .logo .lt{display:none} #top{gap:6px;padding-left:8px;padding-right:8px} .chip{padding:4px 8px;font-size:13px} }
+@media (max-width:520px){ .logo .lt{display:none} #top{gap:6px;padding-left:8px;padding-right:8px} #top{height:auto;flex-wrap:wrap} #round{margin-right:auto} #word{order:9;flex:1 0 100%;height:44px} .chip{padding:4px 8px;font-size:13px} }
 @media (max-height:520px){ #top{height:52px} .pl{height:38px} .tb{height:44px} .col{height:32px} }
 </style>
 </head>
@@ -349,8 +349,9 @@ function einstellungen(s) {
   if (!s || typeof s !== 'object') return c;
   const zahl = (k, a, b) => { const v = Number(s[k]); if (Number.isFinite(v) && v >= a && v <= b) c[k] = Math.round(v); };
   zahl('zeit', 15, 300); zahl('runden', 1, 10); zahl('wahl', 3, 30); zahl('tipps', 0, 3);
-  if (s.thema === 'alle' || THEMEN[s.thema]) c.thema = s.thema;
-  if (['leicht', 'normal', 'schwer'].includes(s.stufe)) c.stufe = s.stufe;
+  const thema = String(s.thema).toLowerCase(), stufe = String(s.stufe).toLowerCase();
+  if (thema === 'alle' || Object.hasOwn(THEMEN, thema)) c.thema = thema;
+  if (['leicht', 'normal', 'schwer'].includes(stufe)) c.stufe = stufe;
   return c;
 }
 
@@ -568,11 +569,20 @@ class Spiel {
     this.emit('sys', 'Du leitest jetzt das Spiel.');
     if (this.st.fin) return;
     this.H = null; this.speichern();
-    this.ht = setTimeout(() => this.hZug(), 1500);
+    clearTimeout(this.ht); this.ht = setTimeout(() => this.hZug(), 1500);
   }
+  // Der Leiter war zu lange still, ab jetzt führt ein anderes Gerät den Ablauf
+  leiter(seat) {
+    if (!(seat >= 0 && seat < this.n) || seat === this.host) return;
+    clearTimeout(this.ht); clearTimeout(this.hWarte); this.hWarte = null; this.H = null;
+    this.host = seat;
+    if (this.isHost()) this.hUebernehmen(); else this.net.send({ k: 'hi' }, seat);
+  }
+  // Nach einem längeren Funkloch fehlen Nachrichten: Stand neu holen
+  nachholen() { if (this.isHost()) this.hUebernehmen(); else this.net.send({ k: 'hi' }, this.host); }
 
   // ================= Nachrichten von anderen =================
-  empfang(from, d, selbst) {
+  empfang(from, d, selbst, spaet = 0) {           // spaet: so viele ms war die Nachricht unterwegs (nachgeliefert)
     if (this.tot || !d || typeof d !== 'object' || typeof d.k !== 'string') return;
     if (!selbst && from === this.me) return;       // eigenes Echo
     if (!(from >= 0 && from < this.n)) return;
@@ -583,9 +593,9 @@ class Spiel {
       case 'hi':
         if (this.isHost()) { this.hallo.add(from); if (this.hWarte) this.hAlleDa(); else this.hSync(from); }
         break;
-      case 'turn': this.aufZug(d); break;
+      case 'turn': d.left -= spaet; this.aufZug(d); break;
       case 'pick': c.pat = String(d.pat || '').slice(0, 40); this.emit('pat'); if (this.isHost() && this.H && this.H.t === d.t && !this.H.picked && !this.H.ended) { this.H.picked = true; this.hLos(); } break;
-      case 'go': if (!c || c.t !== d.t) break; this.phase = 'draw'; c.dl = Date.now() + d.left; this.aufLos(); break;
+      case 'go': if (!c || c.t !== d.t) break; this.phase = 'draw'; c.dl = Date.now() + d.left - spaet; this.aufLos(); break;
       case 'd': if (from !== this.me) { this.dr.empfange(Array.isArray(d.ops) ? d.ops : [], !!d.inst); c.ink = clamp(+d.ink || 0, 0, 1); this.emit('ink'); } break;
       case 'pic':
         if (from === this.me) break;
@@ -669,6 +679,7 @@ class Spiel {
       if (Array.isArray(d.cur.ok)) this.cur.ok = d.cur.ok.slice();
       if (Array.isArray(d.cur.reps)) this.cur.reps = d.cur.reps.slice();
       this.phase = ph;
+      if (ph === 'draw' && this.me === d.cur.p && this.sec && this.sec.word && !this.sendeUhr) this.aufLos();   // das "go" ging verloren
       if (ph !== 'result' && this.me === d.cur.p && !(this.sec && this.sec.word)) {
         if (!same) { this.net.send({ k: 'lost', t: d.cur.t }, this.host); }   // ich habe mein Wort verloren (neu geladen)
       } else if (ph === 'draw' && this.me !== d.cur.p) this.net.send({ k: 'need', t: d.cur.t }, d.cur.p);
@@ -1007,13 +1018,13 @@ class Ansicht {
     $('log').innerHTML = ''; this.punkteAlt = null;
     const on = (k, f) => g.on(k, a => { if (this.g === g) f(a); });
     on('state', () => this.alles());
-    on('sync', () => { this.papier.neu(g.dr); this.alles(); });
+    on('sync', () => { if (g.phase !== 'result') $('result').classList.add('hidden'); this.papier.neu(g.dr); this.alles(); });
     on('turn', () => {
       $('result').classList.add('hidden');
       const c = g.cur, r = Math.floor(c.t / g.n) + 1;
       if (c.t % g.n === 0 || !this.schonRunde || this.schonRunde !== r) { this.eintrag('sys', `Runde ${r} von ${g.st.cfg.runden}`); this.schonRunde = r; }
       this.eintrag('sys', g.me === c.p ? 'Du bist dran mit Malen! ' : `${g.names[c.p]} malt jetzt.`);
-      if (g.me === c.p) { Ton.dran(); this.werkzeug = 'pen'; }
+      if (g.me === c.p) { Ton.dran(); this.werkzeug = 'pen'; $('dlg').classList.add('hidden'); }   // die Hilfe darf die Wortwahl nicht verdecken
       this.alles();
     });
     on('picked', () => this.alles());
@@ -1488,7 +1499,7 @@ function plyonStart(m) {
   ansicht.verbinde(spiel);
   bootWeg();
   spiel.start(m.state || null);
-  if (!spiel.st.fin && spiel.st.t === 0 && !m.state) ansicht.hilfe();
+  if (!spiel.st.fin && !m.state && Merk.get('hilfe', '') !== 'ja') { Merk.set('hilfe', 'ja'); ansicht.hilfe(); }
 }
 
 (function boot() {
@@ -1502,7 +1513,9 @@ function plyonStart(m) {
       const m = e.data; if (!m || typeof m !== 'object') return;
       switch (m.type) {
         case 'plyon:mp:start': plyonStart(m); break;
-        case 'plyon:mp:msg': if (spiel) spiel.empfang(m.from, m.data); break;
+        case 'plyon:mp:msg': if (spiel) spiel.empfang(m.from, m.data, false, m.late); break;
+        case 'plyon:mp:lead': if (spiel) spiel.leiter(m.seat); break;
+        case 'plyon:mp:sync': if (spiel) spiel.nachholen(); break;
         case 'plyon:mp:left': if (spiel) spiel.verlassen(m.seat); break;
         case 'plyon:panic': ansicht.panikSetzen(!!m.on); break;
       }

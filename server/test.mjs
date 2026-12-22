@@ -135,6 +135,30 @@ test('Sterne, Kommentare, Meldungen, Admin, Räume', { timeout: 60_000 }, async 
   for (const [ver, turn] of [[0, 0], [1, 1], [0, 0]]) x.say({ t: 'move', round: 1, ver, turn, state: { z: ver } });
   await y.until(m => m.ver === 2); await new Promise(r => setTimeout(r, 150));
   assert.equal(x.all.some(m => m.t === 'no'), false); assert.deepEqual([x.all.at(-1).ver, x.all.at(-1).state.z], [2, 1]); x.ws.close(); y.ws.close();
+  // Live-Spiele: Nachrichten gehen nur an die Richtigen, nach einem Funkloch kommt genau das Fehlende, Leitung wechselt erst nach Funkstille
+  const c5 = (await call('POST', 'rooms', { body: { id: 'zu-zweit/duell', n: 3 } })).code, live = [];
+  for (const u of 'abc') live.push({ u, p: await open(u, 'Spieler ' + u, c5) });
+  await live[0].p.until(m => m.players?.every(p => p?.on)); live[0].p.say({ t: 'start', settings: { beginnt: 'Host' } });
+  for (const l of live) await l.p.until(m => m.status === 'play');
+  const [h, g, k] = live.map(l => l.p), msgs = p => p.all.filter(m => m.t === 'msg').map(m => [m.from, m.data?.x ?? 'lead ' + m.lead]), settle = () => new Promise(r => setTimeout(r, 200));
+  assert.deepEqual([h.all.at(-1).seat, h.all.at(-1).lead], [0, 0]);
+  const say = (p, c, x, to = 'all') => p.say({ t: 'msg', round: 1, c, to, data: { x } });
+  say(h, 1, 'a'); say(h, 1, 'a'); say(h, 2, 'nur g', 1); say(h, 3, '<b>'); say(h, 4, 'falsch', 7); say(g, 1, 'b', 0); await settle();
+  assert.deepEqual([msgs(h), msgs(g), msgs(k)], [[[1, 'b']], [[0, 'a'], [0, 'nur g']], [[0, 'a']]]);
+  assert.deepEqual(h.all.filter(m => m.t === 'ok').map(m => m.c), [1, 1, 2, 3, 4]);
+  const lastMsg = k.all.findLast(m => m.t === 'msg'), got = [lastMsg.e, lastMsg.i];
+  k.ws.close(); await h.until(m => m.players?.[2].on === false); say(h, 5, 'c'); say(h, 6, 'geheim', 1); say(h, 7, 'd'); await settle();
+  const back = await open('c', undefined, c5); back.say({ t: 'join', key: user('c'), got, round: 1 }); await settle();
+  assert.deepEqual(msgs(back), [[0, 'c'], [0, 'd']]);
+  back.say({ t: 'join', key: user('c'), got: ['alt', 3], round: 1 }); await back.until(m => m.t === 'gap');
+  g.say({ t: 'save', round: 1, c: 2, state: { v: 'nein' } }); h.say({ t: 'save', round: 1, c: 8, state: { v: 1 } }); g.say({ t: 'lead', round: 1, was: 0 }); await settle();
+  assert.equal(msgs(k).some(m => /lead/.test(m[1])), false);
+  await new Promise(r => setTimeout(r, 12_500)); g.say({ t: 'lead', round: 1, was: 0 }); back.say({ t: 'lead', round: 1, was: 0 });
+  await h.until(m => m.lead === 1); await settle(); assert.equal(back.all.filter(m => m.t === 'msg' && 'lead' in m).length, 1);
+  h.say({ t: 'end', round: 1, live: true, ranking: [0, 1, 2] }); await settle(); assert.equal(h.all.at(-1).status, undefined);
+  g.say({ t: 'end', round: 1, live: true, ranking: [1, 0, 2] }); const fin = await h.until(m => m.status === 'done');
+  assert.deepEqual([fin.state, fin.result.ranking], [{ v: 1 }, [1, 0, 2]]);
+  for (const p of [h, g, back]) p.ws.close();
   // Vor dem Start gibt "leave" den Platz wieder frei
   const c2 = (await call('POST', 'rooms', { body: { id: 'zu-zweit/duell', n: 2 } })).code, leo = await open('c', 'Leo', c2);
   await leo.until(m => m.players?.[0]); leo.say({ t: 'leave' }); await new Promise(r => setTimeout(r, 150));

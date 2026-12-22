@@ -75,7 +75,8 @@ export function scan(root) {
       // Mindestgröße, z. B. <meta name="plyon:size" content="600x620">: auf kleineren Schirmen verkleinert der Player das Spiel
       ...(/^\d+x\d+$/.test(meta.size) && { size: meta.size.split('x').map(Number) }),
       ...(keysOnly.has(id) && { keys: true }),
-      ...(range.has(id) ? { online: Object.fromEntries(range.get(id).map(n => [n, path])) } : html.includes('plyon:mp:') && { mp: true }),
+      ...(range.has(id) && { online: Object.fromEntries(range.get(id).map(n => [n, path])) }),
+      ...(html.includes('plyon:mp:') && (!range.has(id) || SEATS[category.toLowerCase()]) && { mp: true }),
     });
   };
   const addFile = (dir, file, category) => {
@@ -114,10 +115,10 @@ export function scan(root) {
   }
   for (const set of sets.values()) {
     set.sort((a, b) => a.n - b.n);
-    const main = set.find(v => v.n > 1) ?? set[0], net = set.filter(v => v.n > 1 && online.has(v.g.id));
+    const main = set.find(v => v.n > 1) ?? set[0], net = set.filter(v => v.n > 1 && (v.g.online || online.has(v.g.id)));
     const { path, size, keys, mp } = set[0].g;
     const one = { ...main.g, title: main.g.title.replace(/ (Solo|zu (zweit|dritt|viert))$/i, ''), category: net.length ? 'Multiplayer' : 'Gegen den Bot', path,
-      size, keys, mp, ...(net.length && { online: Object.fromEntries(net.map(v => [v.n, v.g.path])) }), ...(set.length > 1 && { also: set.filter(v => v !== main).map(v => v.g.id) }) };
+      size, keys, mp, ...(net.length && { online: Object.assign({}, ...net.map(v => v.g.online ?? { [v.n]: v.g.path })) }), ...(set.length > 1 && { also: set.filter(v => v !== main).map(v => v.g.id) }) };
     for (const v of set) games.splice(games.indexOf(v.g), 1);
     games.push(JSON.parse(JSON.stringify(one)));
   }

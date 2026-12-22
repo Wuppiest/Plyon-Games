@@ -1,5 +1,6 @@
 // Mit Freunden spielen: Raum aufmachen, Link teilen, Host stellt ein und startet, Züge zwischen Spiel und Server hin- und herreichen.
 // Das Spiel spricht per postMessage (plyon:mp:ready/start/move/update/end/resign/error), der Server schickt immer den ganzen Stand.
+// Live-Spiele wie Skizzo schicken stattdessen kleine Nachrichten (plyon:mp:send/save, zurück msg/lead/sync), ein Browser leitet (host).
 import { call, getName, read, setName, socket, token, write } from './api.js';
 
 const ROOM = 'plyon.room'; // letzter Raum, zum Zurückkommen
@@ -21,6 +22,8 @@ export function createOnline({ find, card, color, onRoom, onStart, onClose }) {
   let root = null, panel, cart = null, game = null, code = '', name = '';
   let ws = null, tries = 0, timer = 0, beat = 0, pong = true, opened = false;
   let seatsN = 2, room = null, round = 0, ver = 0, over = false, outbox = [], frame = null, ready = false, note = null, rows = null;
+  // Live-Nachrichten: was noch nicht bestätigt ist, was ankam, bevor das Spiel bereit war, bis wohin wir alles haben
+  let live = false, queue = [], inbox = [], got = null, count = 0, pulse = 0, lead = 0, heard = 0, behind = false;
 
   /* Fenster */
   function dialog(g) {
@@ -169,13 +172,21 @@ export function createOnline({ find, card, color, onRoom, onStart, onClose }) {
     const me = ws = socket(`rooms/${code}/ws`);
     let sent = false;
     pong = true;
-    me.onopen = () => { sent = true; me.send(JSON.stringify({ t: 'join', key: token(), name: name || getName() })); };
+    me.onopen = () => { sent = true; me.send(JSON.stringify({ t: 'join', key: token(), name: name || getName(), ...(live && got && { got, round }) })); behind = true; };
     me.onmessage = e => {
       if (me !== ws) return;
       pong = true;
       if (e.data === 'pong') return;
       const m = JSON.parse(e.data);
-      if (m.t === 'room') { tries = 0; update(m); }
+      if (m.t === 'room') { tries = 0; got ??= m.log; update(m); if (behind) { behind = false; queue.forEach(send); } }
+      else if (m.t === 'msg') {
+        got = [m.e, m.i];
+        if ('lead' in m) { lead = m.lead; heard = Date.now(); pass({ type: 'plyon:mp:lead', seat: lead }); }
+        else { if (m.from === lead) heard = Date.now(); pass({ type: 'plyon:mp:msg', from: m.from, data: m.data, late: m.late }); }
+      }
+      else if (m.t === 'ok') queue = queue.filter(x => x.c > m.c);
+      else if (m.t === 'beat') heard = Date.now();
+      else if (m.t === 'gap') { got = m.log; pass({ type: 'plyon:mp:sync' }); }
       else if (m.t === 'no') { outbox = []; ver = -1; post({ type: 'plyon:mp:error', text: m.text }); }
       else if (m.t === 'bye') problem(m.text);
     };
@@ -210,12 +221,14 @@ export function createOnline({ find, card, color, onRoom, onStart, onClose }) {
     if (r.status === 'wait') return seats();
     if (first) {
       round = r.round; outbox = []; frame = null; ready = false;
+      quiet(); lead = r.lead; got = r.log;
       const c = root ? cart : null; seats();
       onStart(game, c, code, game.online[seatsN]); opened = true;
       return;
     }
     notice();
     // Was der Server schon hat, muss nicht noch mal hin. Der Rest ging im Funkloch verloren.
+    if (r.status === 'done') queue = [];
     outbox = r.status === 'done' ? [] : outbox.filter(m => m.t !== 'move' || m.ver >= r.ver);
     if (!ready) return;
     if (r.ver > ver || r.status === 'done' && !over) { ver = r.ver; over = r.status === 'done'; r.ver === 1 && r.seat && OWN_BOARD.test(r.game) ? begin() : post({ type: 'plyon:mp:update', ...shape() });
@@ -228,7 +241,23 @@ export function createOnline({ find, card, color, onRoom, onStart, onClose }) {
   /* Spiel */
   const shape = () => ({ state: room.state, ver: room.ver, turn: room.turn ?? undefined, status: room.status, result: room.result ?? undefined, ...(room.out && { out: room.out, resigned: room.resigned }) });
   const post = m => { if (ready) frame?.contentWindow?.postMessage(m, location.origin); };
-  const begin = () => post({ type: 'plyon:mp:start', seat: room.seat, names: room.players.map(p => p.name), settings: { ...chosen(), ...Object.fromEntries(spec().filter(s => s.own).map(s => [s.key, current(s)])) }, ...shape() });
+  // Live-Nachrichten gehen der Reihe nach ins Spiel, auch wenn es noch lädt
+  const pass = m => { if (ready) post(m); else inbox.push(m); };
+  function quiet() { clearInterval(pulse); pulse = 0; live = false; queue = []; inbox = []; got = null; }
+  function goLive() {
+    if (live) return;
+    live = true; heard = Date.now();
+    let old = null;
+    pulse = setInterval(() => {
+      if (room?.status !== 'play') return;
+      if (room.seat === lead) send({ t: 'beat', round });
+      // Der Leiter schweigt: Handy gesperrt oder Seite zu
+      else if (Date.now() - heard > 15000) send({ t: 'lead', round, was: lead });
+      if (queue.length && queue[0] === old) ping(2500);
+      old = queue[0];
+    }, 5000);
+  }
+  const begin = () => post({ type: 'plyon:mp:start', seat: room.seat, host: lead, names: room.players.map(p => p.name), settings: { ...chosen(), ...Object.fromEntries(spec().filter(s => s.own).map(s => [s.key, current(s)])) }, ...shape() });
   function attach(f) {
     frame = f; ready = false;
     note = el('div', { className: 'net', role: 'status', hidden: true });
@@ -240,12 +269,19 @@ export function createOnline({ find, card, color, onRoom, onStart, onClose }) {
     const kind = d.type.replace('plyon:mp:', '');
     if (kind === 'ready') {
       ready = true; ver = room.ver; over = room.status === 'done';
-      return begin();
+      begin(); inbox.splice(0).forEach(post); return;
     }
     if (over || room.status !== 'play') return;
+    if (kind === 'send' || kind === 'save') {
+      goLive();
+      const m = { t: kind === 'send' ? 'msg' : 'save', round, c: ++count, ...(kind === 'send' ? { to: d.to, data: d.data } : { state: d.state }) };
+      queue.push(m); if (queue.length > 350) queue.shift();
+      if (!behind) send(m);
+      return;
+    }
     let m = null;
     if (kind === 'move') { m = { t: 'move', round, ver, turn: d.turn, state: d.state }; ver++; }
-    else if (kind === 'end') m = { t: 'end', round, state: d.state, winner: d.winner, ranking: d.ranking, reason: d.reason };
+    else if (kind === 'end') m = { t: 'end', round, state: d.state, winner: d.winner, ranking: d.ranking, reason: d.reason, ...(live && { live }) };
     else if (kind === 'resign') m = { t: 'resign', round };
     // Kommt kein Lebenszeichen zurück, wird neu verbunden und der Zug noch mal geschickt
     if (m) { outbox.push(m); send(m); if (ws?.readyState > 1) again(); else ping(4000); }
@@ -272,7 +308,7 @@ export function createOnline({ find, card, color, onRoom, onStart, onClose }) {
   function hideLobby() { root?.remove(); root = panel = cart = rows = null; }
   function close() {
     if (room?.status === 'wait') send({ t: 'leave' }); // Platz wieder frei
-    stop(); hideLobby();
+    stop(); hideLobby(); quiet();
     code = ''; room = frame = note = null; round = ver = tries = 0; ready = over = opened = false; outbox = [];
   }
   return { setup, join, close, attach, hideLobby, get code() { return code; }, get open() { return !!root || !!code; }, get playing() { return opened; } };
