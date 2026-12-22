@@ -1,0 +1,26 @@
+# Was man in der Spielebox einstellt, wenn man alleine spielt, eine Zeile je Spiel (Dateiname oder kategorie/name).
+# Aufbau wie in einstellungen.txt. Das Spiel bekommt die Werte als Nachricht: { type: 'plyon:settings', settings: {...} }.
+# Mehrspieler: Es zählt die Datei, die alleine startet, also meist die in gegen-den-Bot/.
+gegen-den-Bot/ambossgrund: bot=Bot: leicht, mittel*, schwer
+gegen-den-Bot/bibergraben: bot=Bot: leicht, mittel*, schwer; ziel=Punkte zum Sieg: 8, 12*, 16
+gegen-den-Bot/dachsbau: bot=Bot: leicht, mittel*, schwer; runden=Runden: 12, 15*, 20
+gegen-den-Bot/faltfeld: bot=Bot: leicht, mittel*, schwer
+gegen-den-Bot/gezeitenblatt: bot=Bot: leicht, mittel*, schwer; ziel=Punkte zum Sieg: 100, 150*, 200, 250, 300; stapeln=Ziehkarten stapeln: ja*, nein
+gegen-den-Bot/hafenkran: bot=Bot: leicht, mittel*, schwer; ziel=Punkte zum Sieg: 8, 10*, 14
+gegen-den-Bot/huetchenjagd: bot=Bot: leicht, mittel*, schwer; schlagzwang=Schlagzwang: ja, nein*
+gegen-den-Bot/kaminkehrer: bot=Bot: leicht, mittel*, schwer; runden=Runden: 14, 18*, 24
+gegen-den-Bot/laternenfest: bot=Bot: leicht, mittel*, schwer
+gegen-den-Bot/leuchtturmwacht: bot=Bot: leicht, mittel*, schwer; ziel=Schiffe zum Sieg: 2, 3*, 4
+gegen-den-Bot/moosmarsch: bot=Bot: leicht, mittel*, schwer; ziel=Tau zum Sieg: 6, 8*, 10, 12; runden=Runden: 12, 16, 20*, 24
+gegen-den-Bot/nachtzug-13: bot=Bot: leicht, mittel*, schwer; runden=Runden: 1, 3*, 5, 7; leben=Leben: 2, 3, 4*, 5, 7, 9; blut=Blut: ja*, nein
+gegen-den-Bot/pilzpost: bot=Bot: leicht, mittel*, schwer; ziel=Punkte zum Sieg: 3, 5*, 7
+gegen-den-Bot/polarmix: bot=Bot: leicht, mittel*, schwer; ziel=Punkte zum Sieg: 6, 8*, 12; runden=Züge pro Spieler: 15, 25*, 40
+gegen-den-Bot/schach3d: bot=Bot: leicht, mittel*, schwer
+gegen-den-Bot/schollensprung: bot=Bot: leicht, mittel*, schwer
+gegen-den-Bot/werbinich: bot=Bot: leicht, mittel*, schwer
+gegen-den-Bot/zahnwerk: bot=Bot: leicht, mittel*, schwer
+action/dummy-massaker: blut=Blut: ja*, nein
+abenteuer/gipfelruf: leben=Leben am Berg: ohne Grenze*, 3, 5, 10
+horror/blutbasar: blut=Blut: ja*, nein; schreck=Schreckmomente: ja*, nein
+horror/tiefschicht: schwierigkeit=Schwierigkeit: leicht, normal*, schwer; frist=Tage pro Ziel: 3*, 5, 7
+puzzle/wortballon: schwierigkeit=Schwierigkeit: leicht, normal*, schwer; fehler=Fehler bis zum Platzen: 5, 8*, 12; zeitjagd=Sekunden bei der Zeitjagd: 60, 120*, 180; hilfen=Hilfen: ja*, nein

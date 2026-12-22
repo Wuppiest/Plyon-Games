@@ -1,8 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
+import vm from 'node:vm';
+import { insert } from './speicher.mjs';
 import { scan } from './build.mjs';
 
 test('findet Spiele, Kategorien, Titel und Cover', () => {
@@ -24,6 +26,7 @@ test('findet Spiele, Kategorien, Titel und Cover', () => {
   put('games/zu-viert/malen.html', "<title>Malen</title><script>parent.postMessage({type:'plyon:mp:ready'},'*')</script>");
   put('games/online.txt', '# Hinweis\nzu-zweit/duell\nzu-viert/duell\narcade/snake 2-3\nzu-viert/malen 2-4\n');
   put('games/einstellungen.txt', '# Hinweis: x=Y: 1\nsnake: quatsch\nduell: runden=Runden: 3, 5*; blut=Blut: ja, nein*; @ansicht=Ansicht: 3D, 2D\nzu-viert/duell: ziel=Ziel: 7\n');
+  put('games/optionen.txt', 'gegen-den-Bot/duell: bot=Bot: leicht, mittel*\nblock: ton=Ton: ja*, nein\n');
   put('games/infos.txt', '# Hinweis: nichts\nduell: Zwei gegen: alle\nlose: x\npuzzle/block: Klötze\n');
   put('games/lose.html', '<meta name="plyon:info" content="Eigener Text">');
   put('games/ordner/index.html');
@@ -34,11 +37,13 @@ test('findet Spiele, Kategorien, Titel und Cover', () => {
   assert.equal(by['arcade/mein-spiel'].title, 'Mein Spiel');
   assert.equal(by['puzzle/block'].category, 'Knobeln');
   assert.deepEqual(by['puzzle/block'].size, [600, 500]);
+  assert.deepEqual(by['puzzle/block'].options, [{ key: 'ton', name: 'Ton', values: [true, false], std: true }]);
+  assert.equal(by['lose'].options, undefined);
   assert.equal(by['puzzle/block'].cover, 'games/puzzle/block/cover.webp');
   assert.equal(by['puzzle/solo/solo'].path, 'games/puzzle/solo/solo.html');
   assert.equal(by['lose'].category, 'Sonstige');
   assert.equal(by['ordner'].title, 'Ordner');
-  assert.deepEqual(by['zu-zweit/duell'], { id: 'zu-zweit/duell', title: 'Duell', category: 'Multiplayer', path: 'games/gegen-den-Bot/duell.html', info: 'Zwei gegen: alle',
+  assert.deepEqual(by['zu-zweit/duell'], { id: 'zu-zweit/duell', title: 'Duell', category: 'Multiplayer', path: 'games/gegen-den-Bot/duell.html', info: 'Zwei gegen: alle', options: [{ key: 'bot', name: 'Bot', values: ['leicht', 'mittel'], std: 'mittel' }],
     online: { 2: 'games/zu-zweit/duell.html', 4: 'games/zu-viert/duell.html' }, also: ['gegen-den-Bot/duell', 'zu-viert/duell'],
     settings: { 2: [{ key: 'runden', name: 'Runden', values: [3, 5], std: 5 }, { key: 'blut', name: 'Blut', values: [true, false], std: false }, { key: 'ansicht', name: 'Ansicht', values: ['3D', '2D'], std: '3D', own: true }],
       4: [{ key: 'ziel', name: 'Ziel', values: [7], std: 7 }] } });
@@ -50,4 +55,29 @@ test('findet Spiele, Kategorien, Titel und Cover', () => {
   assert.equal(by['lose'].info, 'Eigener Text');
   assert.equal(by['puzzle/block'].info, 'Klötze');
   assert.equal(warnings.length, 2);
+});
+
+test('speicher.js: jedes Spiel hat seinen eigenen Speicher', () => {
+  const tag = '<script src="../../assets/speicher.js"></script>';
+  assert.equal(insert('<!doctype html><html><head><title>x</title></head>', tag), `<!doctype html><html><head>\n${tag}<title>x</title></head>`);
+  assert.equal(insert('<p>ohne Kopf</p>', tag), `${tag}\n<p>ohne Kopf</p>`);
+  assert.equal(insert(insert('<head></head>', tag), tag), insert('<head></head>', tag));
+
+  const code = readFileSync(new URL('../assets/speicher.js', import.meta.url), 'utf8');
+  const echt = () => { // so klein wie nötig, aber mit den Schlüsseln als Eigenschaften wie im Browser
+    const s = {};
+    for (const [n, f] of Object.entries({ getItem: k => Object.hasOwn(s, k) ? s[k] : null, setItem: (k, v) => { s[k] = String(v); }, removeItem: k => { delete s[k]; } })) Object.defineProperty(s, n, { value: f });
+    return s;
+  };
+  const topf = echt(), spiel = pfad => { const window = { localStorage: topf, sessionStorage: echt() }; vm.runInNewContext(code, { window, document: { baseURI: `https://x.de/Plyon-Games/games/${pfad}` }, URL }); return window.localStorage; };
+  topf.setItem('save', 'fremd'); topf.setItem('rekord', '7'); topf.setItem('plyon.favs', '[]');
+  const a = spiel('arcade/a.html'), b = spiel('puzzle/b/index.html');
+  assert.equal(a.getItem('save'), null);
+  a.setItem('save', 'A'); b.save = 'B';
+  assert.deepEqual([a.getItem('save'), b.getItem('save'), a.length, a.key(0)], ['A', 'B', 1, 'save']);
+  assert.equal(a.getItem('rekord'), '7'); // alter Stand zieht einmal um
+  assert.equal(b.getItem('rekord'), null);
+  a.clear();
+  assert.deepEqual([a.getItem('save'), a.getItem('rekord'), b.save, 'nix' in b], [null, null, 'B', false]);
+  assert.equal(a.getItem('plyon.favs'), '[]');
 });

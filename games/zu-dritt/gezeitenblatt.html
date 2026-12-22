@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head>
+<script src="../../assets/speicher.js"></script>
 <script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -78,12 +79,13 @@ table.sc td.r{text-align:right;font-weight:800}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,#ffc83a,#ff7a5c)}
 @media (max-width:620px){#test{top:calc(max(14px,env(safe-area-inset-top)) + 54px);font-size:11px}}
 #nogl{position:fixed;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:30px;font-size:18px;z-index:30;background:#04121f}
+@media (max-width:620px){#test{display:none!important}}
 </style>
 </head>
 <body>
 <canvas id="gl"></canvas>
 <button id="menuBtn" aria-label="Menü">☰</button>
-<div id="test" class="hud">Testmodus · Computer-Gegner</div>
+<div id="test" class="hud">Gegen den Computer</div>
 <div id="status" class="hud"></div>
 <div id="acts" class="hud">
  <button id="bPlay" class="btn on">Ausspielen</button>
@@ -1146,7 +1148,7 @@ function startTest() {
   mode = 'test'; seat = 0; N = DEF_N; names = ['Du', 'Koralla', 'Bodo', 'Fina'].slice(0, N); cfg = readCfg();
   G = newMatch(N, cfg, randSeed(), 0); lastGood = G; ver = 0; clock = null; dealtOnce = false; endSent = false; resigned = false; sel = []; pend = null;
   G3.setSeats(seat, N); G3.sync(started ? G : emptyView(G));
-  $('#test').style.display = 'block'; $('#tstat').textContent = 'Testmodus: Du spielst gegen ' + (N - 1) + ' Computer-Gegner.';
+  $('#test').style.display = 'block'; $('#tstat').textContent = 'Du spielst gegen ' + (N - 1) + ' Computer-Gegner.';
   if (started) { dealtOnce = true; G3.deal(G, afterTurnChange); }
 }
 function onStart(d) {
@@ -1365,7 +1367,7 @@ $('#aNo').onclick = () => show('#ask', false);
 $('#aYes').onclick = () => { show('#ask', false); askCb && askCb(); };
 $('#pEnd').onclick = () => {
   show('#pause', false);
-  if (mode === 'test') ask('Neue Partie?', 'Die laufende Testpartie wird beendet.', () => startTest());
+  if (mode === 'test') ask('Neue Partie?', 'Die laufende Partie wird beendet.', () => startTest());
   else ask('Wirklich aufgeben?', 'Du scheidest aus, die anderen spielen weiter. Das kannst du nicht rückgängig machen.', () => { resigned = true; post({ type: 'plyon:mp:resign' }); toast('Du hast aufgegeben.'); refreshHand(); });
 };
 (function () {
@@ -1587,7 +1589,7 @@ window.addEventListener('pagehide', () => G3.dispose());
   if (!window.THREE || !G3.init(cv)) { $('#nogl').style.display = 'flex'; post({ type: 'plyon:mp:ready' }); return; }
   G3.applyGfx(save.gfx);
   G3.resize();
-  $('#tstat').textContent = 'Verbinde mit Plyon …';
+  $('#tstat').textContent = 'Verbinde …';
   post({ type: 'plyon:mp:ready' });
   testTimer = setTimeout(() => { if (!mode) startTest(); }, 1000);
   requestAnimationFrame(loop);

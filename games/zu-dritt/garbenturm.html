@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
+<script src="../../assets/speicher.js"></script>
 <script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -91,7 +92,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#2a1f33;color:#fff3d
  <div class="seg"><button class="btn dk" id="sOn">An</button><button class="btn dk" id="sOff">Aus</button></div>
  <div class="lbl">Grafik</div>
  <div class="seg"><button class="btn dk" data-g="0">Niedrig</button><button class="btn dk" data-g="1">Mittel</button><button class="btn dk" data-g="2">Hoch</button></div>
- <div class="row"><button class="btn dk" id="pNew">Neue Testpartie</button><button class="btn dk" id="pGive">Aufgeben</button></div>
+ <div class="row"><button class="btn dk" id="pNew">Neue Partie</button><button class="btn dk" id="pGive">Aufgeben</button></div>
 </div></div>
 
 <div class="ov" id="dlg"><div class="card">
@@ -717,7 +718,7 @@ $('pHelp').onclick=()=>showHelp();
 $('sOn').onclick=()=>{SV.ton=true;save();auInit();auSet();syncMenu();};
 $('sOff').onclick=()=>{SV.ton=false;save();auSet();syncMenu();};
 document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{SV.gfx=+b.dataset.g;save();syncMenu();SPR.clear();layout();});
-$('pNew').onclick=()=>ask('Neue Testpartie?','Die laufende Partie gegen die Computer-Bauern geht verloren.',()=>{togglePause();startTest(true);$('title').classList.remove('show');});
+$('pNew').onclick=()=>ask('Neue Partie?','Die laufende Partie gegen die Computer-Bauern geht verloren.',()=>{togglePause();startTest(true);$('title').classList.remove('show');});
 $('pGive').onclick=()=>ask('Wirklich aufgeben?','Du verlierst diese Partie. Die anderen spielen ohne dich weiter.',()=>{net.resigned=true;post({type:'plyon:mp:resign'});togglePause();refreshLegal();hud();});
 function ask(h,t,yes){$('dHead').textContent=h;$('dText').textContent=t;$('dlg').classList.add('show');$('dYes').onclick=()=>{$('dlg').classList.remove('show');yes();};$('dNo').onclick=()=>$('dlg').classList.remove('show');}
 $('hPrev').onclick=()=>{if(hIdx>0){hIdx--;renderHelp();}};
@@ -731,7 +732,7 @@ function titleMode(){
  const t=net.mode==='test';const cont=t&&S&&S.log.length>0&&!G.done;
  $('bPlay').textContent=net.mode==='plyon'?'Zur Partie':cont?'Weiterspielen':"Los geht's";
  $('bNew').style.display=cont?'':'none';
- $('tinfo').textContent=t?'Testmodus: Du spielst gegen zwei Computer-Bauern.':net.mode==='plyon'?'Du spielst als '+PC[net.seat].n+'.':'';
+ $('tinfo').textContent=t?'Du spielst gegen zwei Computer-Bauern.':net.mode==='plyon'?'Du spielst als '+PC[net.seat].n+'.':'';
 }
 let toastT=null;function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),2600);}
 function setPanic(on){panic=on;auSet();}

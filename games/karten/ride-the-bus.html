@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de" style="--a:#e8b84e">
 <head>
+<script src="../../assets/speicher.js"></script>
 <script src="../../assets/icons.js"></script>
 <script src="../../assets/retro.js" data-px="3"></script>
 <meta charset="UTF-8">
@@ -404,6 +405,7 @@ body::before{
 let _modalConfirmCb = null;
 function showModal(icon, title, text){
   _modalConfirmCb = null;
+  document.getElementById('modalCancelBtn').classList.add('hidden');
   document.getElementById('modalIcon').textContent  = icon;
   document.getElementById('modalTitle').textContent = title;
   document.getElementById('modalText').textContent  = text;
@@ -467,7 +469,7 @@ function buildDeck(){
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 
 // ─── STATE ────────────────────────────────────────────────────────────────────
-let account=1000, deck, drawn, pot, initialBet, round, busy;
+let account=(()=>{try{const v=+localStorage.getItem('ridethebus_konto');return v>=1?v:1000;}catch{return 1000;}})(), deck, drawn, pot, initialBet, round, busy;
 
 function fmt(n){return n.toLocaleString('de-DE',{minimumFractionDigits:0,maximumFractionDigits:2})+' €';}
 
@@ -475,6 +477,7 @@ function fmt(n){return n.toLocaleString('de-DE',{minimumFractionDigits:0,maximum
 function updateAcct(flash){
   const el=document.getElementById('accountDisplay');
   el.textContent=fmt(account);
+  try{localStorage.setItem('ridethebus_konto',account);}catch{}
   if(flash){el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');}
 }
 function hardReset(){
@@ -502,7 +505,7 @@ function setupBet(){
     if(b){b.disabled=v>account;b.classList.remove('sel');}
   });
   const inp=document.getElementById('betInput');
-  inp.value='';inp.max=account;
+  inp.value=initialBet&&initialBet<=account?initialBet:'';inp.max=account;
   document.getElementById('startBtn').disabled=broke;
 }
 function selPreset(btn,val){
@@ -516,7 +519,7 @@ function startGame(){
   SFX.click();
   const raw=parseFloat(document.getElementById('betInput').value);
   if(!raw||raw<1){showModal('','KEIN EINSATZ','Steig nicht ohne Einsatz in den Bus! Gib einen Betrag ein, bevor du loslegst.');return;}
-  if(raw>account){showModal('','NICHT GENUG KOHLE','Dein Konto reicht nicht für diesen Einsatz. Setz weniger oder drück ↺ für einen Neustart.');return;}
+  if(raw>account+1e-9){showModal('','NICHT GENUG KOHLE','Dein Konto reicht nicht für diesen Einsatz. Setz weniger oder drück ↺ für einen Neustart.');return;}
   deck=shuffle(buildDeck());
   drawn=[];pot=raw;initialBet=raw;round=1;busy=false;
   account-=raw;updateAcct(false);
@@ -620,7 +623,7 @@ function showRound(){
     'Ist die nächste Karte Rot (/) oder Schwarz (/)?',
     prev?`Ist die nächste Karte höher oder tiefer als ${prev.value}${prev.suit}?`:'…',
     drawn.length>=2
-      ?`INNEN = 2, 3, 4, 5, 6 · AUSSEN = 7, 8, 9, 10, Ass`
+      ?`Liegt die nächste Karte zwischen ${loName} und ${hiName} oder nicht?`
       :'…',
     'Welches Symbol wird aufgedeckt?'
   ];
@@ -629,6 +632,8 @@ function showRound(){
   renderChoices();showOdds();
 }
 
+// Innen: Wert liegt echt zwischen den ersten beiden Karten, gleich hoch zählt als außen
+function innen(c){return c.num>Math.min(drawn[0].num,drawn[1].num)&&c.num<Math.max(drawn[0].num,drawn[1].num);}
 function rangeLabel(){
   if(drawn.length<2)return'…';
   const lo=Math.min(drawn[0].num,drawn[1].num),hi=Math.max(drawn[0].num,drawn[1].num);
@@ -646,11 +651,10 @@ function renderChoices(){
     html=`<button class="choice-btn" onclick="pick('higher')">▲ HÖHER</button>
           <button class="choice-btn" onclick="pick('lower')">▼ TIEFER</button>`;
   } else if(round===3){
-    // Fixed split: Inside = 2–6, Outside = 7–Ass
-    const ins=deck.filter(c=>c.num>=2&&c.num<=6).length;
-    const out=deck.filter(c=>c.num>=7||c.num===14).length;
-    html=`<button class="choice-btn" onclick="pick('inside')"> INNEN (2–6)<br><small style="font-size:.65rem;opacity:.6">${ins} Karten</small></button>
-          <button class="choice-btn" onclick="pick('outside')"> AUSSEN (7–A)<br><small style="font-size:.65rem;opacity:.6">${out} Karten</small></button>`;
+    const ins=deck.filter(innen).length;
+    const out=deck.filter(c=>!innen(c)).length;
+    html=`<button class="choice-btn" onclick="pick('inside')"> INNEN<br><small style="font-size:.65rem;opacity:.6">${ins} Karten</small></button>
+          <button class="choice-btn" onclick="pick('outside')"> AUSSEN<br><small style="font-size:.65rem;opacity:.6">${out} Karten</small></button>`;
   } else if(round===4){
     html=`<button class="choice-btn red-btn"   onclick="pick('')"> HERZ</button>
           <button class="choice-btn red-btn"   onclick="pick('')"> KARO</button>
@@ -664,7 +668,7 @@ function showOdds(){
   const rem=deck.length;let text='';
   if(round===1){const r=deck.filter(c=>c.color==='red').length;text=`ROT: ${r}/${rem} · SCHWARZ: ${rem-r}/${rem}`;}
   else if(round===2){const p=drawn[drawn.length-1].num,hi=deck.filter(c=>c.num>p).length,lo=deck.filter(c=>c.num<p).length;text=`HÖHER: ${hi}/${rem} · TIEFER: ${lo}/${rem}`;}
-  else if(round===3){const ins=deck.filter(c=>c.num>=2&&c.num<=6).length,out=deck.filter(c=>c.num>=7||c.num===14).length;text=`INNEN (2–6): ${ins}/${rem} · AUSSEN (7–A): ${out}/${rem}`;}
+  else if(round===3){const ins=deck.filter(innen).length,out=deck.filter(c=>!innen(c)).length;text=`INNEN: ${ins}/${rem} · AUSSEN: ${out}/${rem}`;}
   else if(round===4){text=SUITS.map(s=>`${s}${deck.filter(c=>c.suit===s).length}`).join(' · ')+` von ${rem}`;}
   document.getElementById('oddsHint').textContent=text;
 }
@@ -702,7 +706,7 @@ function pick(choice){
           setTimeout(()=>endGame(true,false),900);
         } else {
           SFX.win();
-          round++;updateProgress();
+          round++;updateProgress();updatePot();
           setTimeout(()=>{
             // Cashout unlocked from round 3 onwards (i.e. after winning round 2)
             const canCashout=(round>=3);
@@ -726,8 +730,7 @@ function evaluate(choice,card){
   if(round===1)return card.color===choice;
   if(round===2){const p=drawn[drawn.length-2].num;return choice==='higher'?card.num>p:card.num<p;}
   if(round===3){
-    // Inside = 2,3,4,5,6  |  Outside = 7,8,9,10,Ass(14)
-    const isInside=(card.num>=2&&card.num<=6);
+    const isInside=innen(card);
     return choice==='inside'?isInside:!isInside;
   }
   if(round===4)return card.suit===choice;
@@ -762,7 +765,7 @@ function endGame(won,cashed){
   tEl.className='result-title '+(won?'win':'lose');
 
   if(won){
-    document.getElementById('resultSub').textContent=`Einsatz: ${fmt(initialBet)} · Faktor ×${MULTS[round-(cashed?1:1)]} · Gewinn: +${fmt(pot-initialBet)}`;
+    document.getElementById('resultSub').textContent=`Einsatz: ${fmt(initialBet)} · Faktor ×${MULTS[round-(cashed?2:1)]} · Gewinn: +${fmt(pot-initialBet)}`;
     document.getElementById('resultAmount').textContent=fmt(pot);
   } else {
     document.getElementById('resultSub').textContent=`Einsatz: ${fmt(initialBet)} · Verloren in Runde ${round}`;
@@ -771,12 +774,15 @@ function endGame(won,cashed){
   document.getElementById('resultCards').innerHTML=drawn.map(c=>cardSlotHTML(c,false)).join('');
 
   // Countdown and auto-return to bet screen
-  let secs = 3;
+  const panel = document.getElementById('resultPanel');
+  panel.style.cursor = 'pointer';
+  panel.onclick = () => { clearInterval(iv); goToBet(); };
+  let secs = 5;
   const cdEl = document.getElementById('countdownMsg');
-  cdEl.textContent = `Weiter in ${secs}…`;
+  cdEl.textContent = `Tippen zum Weitermachen (${secs})`;
   const iv = setInterval(()=>{
     secs--;
-    if(secs>0){ cdEl.textContent=`Weiter in ${secs}…`; }
+    if(secs>0){ cdEl.textContent=`Tippen zum Weitermachen (${secs})`; }
     else{ clearInterval(iv); goToBet(); }
   }, 1000);
 }

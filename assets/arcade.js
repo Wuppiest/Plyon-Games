@@ -96,7 +96,7 @@ h1{font:500 clamp(36px,12.5vmin,66px)/1 Pixel,sans-serif;color:var(--a);text-sha
     schrift(t, x, y, farbe = '#f3e9d2', gross = 12, lage = 'center') { g.font = `700 ${gross}px Figtree,sans-serif`; g.textAlign = lage; g.textBaseline = 'middle'; g.fillStyle = '#05070f'; g.fillText(t, x + 1, y + 1); g.fillStyle = farbe; g.fillText(t, x, y); },
     sterne(n = 60, tempo = 0) { const W = A.W, H = A.H; for (let i = 0; i < n; i++) { const e = i % 3, z = Math.sin(i * 12.9898) * 43758.5453, q = Math.sin(i * 78.233) * 12543.123, x = (z - Math.floor(z)) * W, y = ((q - Math.floor(q)) * H + A.t * tempo * (e + 1) / 3) % H; g.fillStyle = ['#2c3b69', '#4f63a3', '#7d92cc'][e]; if (e < 2 || (A.t + i * 9) % 120 > 12) g.fillRect(x | 0, y | 0, 1, e === 2 && i % 2 ? 2 : 1); } },
     ende(t = '') { if (A.lauf !== 'spiel') return; A.lauf = 'aus'; endText = t; uhr = 55; for (const k of taste) loslassen(k); },
-    pause() { if (A.lauf !== 'spiel') return; A.lauf = 'pause'; taste.clear(); zeigMenue('Pause', `Punkte: <b>${punkte}</b>`, 'Weiter'); modi.hidden = true; },
+    pause() { if (A.lauf !== 'spiel') return; A.lauf = 'pause'; taste.clear(); zeigMenue('Pause', o.pausenText?.() ?? `Punkte: <b>${punkte}</b>`, 'Weiter'); modi.hidden = true; },
   };
   const loslassen = k => { taste.delete(k); };
 

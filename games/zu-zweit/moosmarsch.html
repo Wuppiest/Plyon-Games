@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head>
+<script src="../../assets/speicher.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Moosmarsch</title>
@@ -655,7 +656,7 @@ function setStartUI(){
   if(G.mode==='wait'){pb.disabled=true;pb.textContent='Spielen';$('modeTag').textContent='Verbinde …';return}
   pb.disabled=false;
   if(G.mode==='plyon'){pb.textContent='Zur Partie';nb.style.display='none';$('modeTag').textContent=(G.names[0]||'')+' gegen '+(G.names[1]||'');$('newBtn2').style.display='none'}
-  else{const has=!!(SAVE.test&&SAVE.test.s&&validState(SAVE.test.s));pb.textContent=has?'Weiterspielen':'Spielen';nb.style.display=has?'block':'none';$('modeTag').textContent='Testmodus: du gegen den Computer';$('newBtn2').style.display='block'}
+  else{const has=!!(SAVE.test&&SAVE.test.s&&validState(SAVE.test.s));pb.textContent=has?'Weiterspielen':'Spielen';nb.style.display=has?'block':'none';$('modeTag').textContent='Du gegen den Computer';$('newBtn2').style.display='block'}
 }
 $('playBtn').onclick=()=>{auInit();
   if(G.mode==='test'&&!G.s){if(SAVE.test&&SAVE.test.s&&validState(SAVE.test.s)){G.seat=0;G.flip=false;G.names=['Du','Farnwicht'];G.s=clone(SAVE.test.s);afterLoad()}else newTest()}

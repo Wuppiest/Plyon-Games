@@ -1,4 +1,5 @@
 <!DOCTYPE html><html lang="de"><head>
+<script src="../../assets/speicher.js"></script>
 <script src="../../assets/icons.js"></script><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Heuhatz</title>
@@ -42,7 +43,7 @@ p{font-size:16px;line-height:1.4}
 <div class="ov hide" id="ovPause"><div class="box"><h1>Pause</h1>
 <button class="btn" id="bRes">Weiter</button><button class="btn s" id="bSnd">Ton: an</button><button class="btn s" id="bGfx">Grafik: Mittel</button><button class="btn s" id="bQuit">Aufgeben</button></div></div>
 <div class="ov hide" id="ovAsk"><div class="box"><h1>Wirklich aufgeben?</h1><div class="row"><button class="btn" id="bYes">Ja</button><button class="btn s" id="bNo">Nein</button></div></div></div>
-<div class="ov hide" id="ovEnd"><div class="box"><h1 id="eT">Ernte vorbei!</h1><p id="eP"></p><button class="btn hide" id="bAgain">Nochmal (Test)</button></div></div>
+<div class="ov hide" id="ovEnd"><div class="box"><h1 id="eT">Ernte vorbei!</h1><p id="eP"></p><button class="btn hide" id="bAgain">Nochmal</button></div></div>
 <div class="ov hide" id="ovErr"><div class="box"><h1>Oh je</h1><p>Dein Gerät kann leider kein 3D (WebGL). Probier es auf einem anderen Gerät.</p></div></div>
 <script>
 /**
@@ -199,7 +200,7 @@ cam.position.set(0,17,22);requestAnimationFrame(loop);
 // Menues
 var msgT;function showMsg(t,ms){$('msg').textContent=t;clearTimeout(msgT);msgT=setTimeout(function(){$('msg').textContent=''},ms)}
 function togglePause(){if(!running&&!paused)return;paused=!paused;$('ovPause').classList.toggle('hide',!paused);if(paused)motorOn(false);else if(running)motorOn(true)}
-$('bP').onclick=togglePause;$('bRes').onclick=togglePause;$('bGo').onclick=function(){if(M.turn===M.seat)startRun()};
+$('bP').onclick=togglePause;$('bRes').onclick=togglePause;$('bGo').onclick=function(){if(M.state&&M.turn===M.seat)startRun()};
 $('bSnd').textContent='Ton: '+(save.snd?'an':'aus');$('bSnd').onclick=function(){save.snd=!save.snd;store();this.textContent='Ton: '+(save.snd?'an':'aus');if(!save.snd)motorOn(false)};
 $('bGfx').onclick=function(){save.gfx=(save.gfx+1)%3;store();applyGfx()};
 $('bQuit').onclick=function(){$('ovAsk').classList.remove('hide')};$('bNo').onclick=function(){$('ovAsk').classList.add('hide')};

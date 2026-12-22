@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head>
+<script src="../../assets/speicher.js"></script>
 <script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -1761,7 +1762,7 @@ var Grafik = (function () {
       if (m === 'zu') { schliesse('menue'); return; }
       if (m === 'hilfe') { schliesse('menue'); zeigeHilfe(0); }
       else if (m === 'statistik') { schliesse('menue'); zeigeStatistik(); }
-      else if (m === 'stufe') toast('Die Bot-Stärke stellst du in Plyon bei den Spiel-Einstellungen ein.');
+      else if (m === 'stufe') toast('Die Bot-Stärke stellst du in der Spielebox ein, bevor du auf Spielen tippst.');
       else if (m === 'bestaetigen') { E.best = !E.best; speichern(); }
       else if (m === 'ansicht') ansicht(!E.flach);
       else if (m === 'grafik') { E.grafik = E.grafik === 'hoch' ? 'niedrig' : 'hoch'; speichern(); Grafik.setzeQualitaet(E.grafik); }

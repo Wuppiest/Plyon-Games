@@ -237,3 +237,73 @@ body:has(#menu:not(.hidden)) #touch{display:none}
   #menu .mm-shade{background:linear-gradient(0deg,rgba(8,3,20,.92) 0%,rgba(8,3,20,.55) 55%,rgba(8,3,20,.1) 100%)}
 }
 @media (max-height:520px){.mm-left{justify-content:center;padding-bottom:30px}.mm-logo .mm-l1,.mm-logo .mm-l2{font-size:clamp(36px,9vh,64px);display:inline-block}.mm-item.mm-primary .mm-t{font-size:30px}.mm-item .mm-t{font-size:20px}}
+/* Touch: obere Knöpfe in einer Reihe, Anzeigen darunter */
+body:has(#touch.on) #compass,body:has(#touch.on) #lockHint{display:none}
+body:has(#touch.on) #envBox{top:72px;left:18px;transform:none}
+body:has(#touch.on) #topLeft{top:104px;z-index:2}
+body:has(#touch.on) #helpBox{background:rgba(8,4,20,.92)}
+body:has(#touch.on) #notify{top:104px;left:396px;z-index:2}
+body:has(#touch.on) #speedo,body:has(#touch.on) #flightHud{right:auto;left:246px;text-align:left}
+body:has(#touch.on) #muteBtn{right:auto;left:400px;top:21px;bottom:auto}
+.tbtn[data-t="KeyZ"]{left:14px!important;top:14px!important}
+.tbtn[data-t="KeyV"]{left:68px!important;top:14px!important}
+.tbtn[data-t="KeyK"]{left:122px!important;top:14px!important}
+.tbtn[data-t="KeyM"]{left:176px!important;top:14px!important}
+.tbtn[data-t="F2"]{left:230px!important;top:14px!important}
+.tbtn[data-t="Escape"]{left:284px!important;top:14px!important}
+.tbtn[data-t="KeyU"]{left:338px!important;top:14px!important}
+@media (max-height:500px) and (orientation:landscape){
+  .tbtn.small{width:46px;height:46px;font-size:10px}
+  body:has(#touch.on) #topRight{top:6px}#stars{font-size:20px;height:25px}#money{font-size:24px}#weaponBox{font-size:12px;margin:0}#ammo{font-size:16px}#charBox{margin-top:3px}.charChip{padding:1px 8px;font-size:11px}
+  body:has(#touch.on) #topLeft{top:102px;max-width:290px}#helpBox{font-size:12px;padding:7px 10px;line-height:1.35}
+  body:has(#touch.on) #notify{top:102px;left:318px;max-width:180px}
+  #radarWrap{left:12px;bottom:10px;width:112px}#minimap{width:112px;height:112px}
+  body:has(#touch.on) #speedo,body:has(#touch.on) #flightHud{left:140px;bottom:10px;min-width:120px}#speedVal,#flightHud .big{font-size:32px}
+  body:has(#touch.on) #objective{bottom:auto;top:66px;left:52%;max-width:34vw;font-size:13px}
+  #timerBox{top:auto;bottom:10px;right:44%;font-size:22px}
+  .tbtn[data-t="fire"]{right:22px!important;bottom:100px!important}
+  .tbtn[data-t="ShiftLeft"]{right:30px!important;bottom:22px!important}
+  .tbtn[data-t="Space"]{right:112px!important;bottom:30px!important}
+  .tbtn[data-t="aim"]{right:116px!important;bottom:108px!important}
+  .tbtn[data-t="wheel"]{right:40px!important;bottom:188px!important}
+  .tbtn[data-t="KeyF"]{right:184px!important;bottom:22px!important}
+  .tbtn[data-t="KeyR"]{right:192px!important;bottom:98px!important}
+  .tbtn[data-t="KeyQ"]{right:100px!important;bottom:182px!important}
+  .tbtn[data-t="KeyE2"]{right:154px!important;bottom:182px!important}
+  .tbtn[data-t="KeyC"]{right:246px!important;bottom:98px!important}
+  .tbtn[data-t="KeyH"]{right:256px!important;bottom:30px!important}
+  .tbtn[data-t="KeyL"]{right:208px!important;bottom:160px!important}
+  .tbtn[data-t="emote"]{right:262px!important;bottom:160px!important}
+}
+@media (max-width:600px) and (orientation:portrait){
+  .tbtn.small{width:46px;height:46px;font-size:10px}
+  .tbtn[data-t="KeyZ"]{left:calc(50vw + -172px)!important;top:8px!important}
+  .tbtn[data-t="KeyV"]{left:calc(50vw + -122px)!important;top:8px!important}
+  .tbtn[data-t="KeyK"]{left:calc(50vw + -72px)!important;top:8px!important}
+  .tbtn[data-t="KeyM"]{left:calc(50vw + -22px)!important;top:8px!important}
+  .tbtn[data-t="F2"]{left:calc(50vw + 28px)!important;top:8px!important}
+  .tbtn[data-t="Escape"]{left:calc(50vw + 78px)!important;top:8px!important}
+  .tbtn[data-t="KeyU"]{left:calc(50vw + 128px)!important;top:8px!important}
+  body:has(#touch.on) #topRight{top:62px;right:12px}#stars{font-size:22px;height:27px}#money{font-size:26px}#weaponBox{font-size:13px}#ammo{font-size:17px}
+  body:has(#touch.on) #envBox{top:64px;left:12px;max-width:50vw;white-space:normal;font-size:11px}
+  body:has(#touch.on) #topLeft{top:112px;left:12px;max-width:calc(100vw - 176px)}#helpBox{font-size:12px;padding:8px 10px;line-height:1.35}
+  body:has(#touch.on) #notify{top:200px;left:auto;right:12px;max-width:210px}
+  body:has(#touch.on) #muteBtn{left:auto;right:12px;top:200px}
+  #radarWrap{left:12px;bottom:274px;width:116px}#minimap{width:116px;height:116px}
+  body:has(#touch.on) #speedo,body:has(#touch.on) #flightHud{left:auto;right:12px;bottom:300px;text-align:right;min-width:120px}#speedVal,#flightHud .big{font-size:34px}
+  body:has(#touch.on) #objective{bottom:auto;top:262px;max-width:92vw;font-size:14px;width:max-content}
+  #timerBox{top:240px;right:60px;font-size:24px}
+  .tbtn[data-t="fire"]{right:12px!important;bottom:110px!important}
+  .tbtn[data-t="ShiftLeft"]{right:22px!important;bottom:30px!important}
+  .tbtn[data-t="Space"]{right:104px!important;bottom:84px!important}
+  .tbtn[data-t="aim"]{right:104px!important;bottom:158px!important}
+  .tbtn[data-t="wheel"]{right:22px!important;bottom:204px!important}
+  .tbtn[data-t="KeyF"]{right:96px!important;bottom:12px!important}
+  .tbtn[data-t="KeyR"]{right:176px!important;bottom:96px!important}
+  .tbtn[data-t="KeyQ"]{right:84px!important;bottom:232px!important}
+  .tbtn[data-t="KeyE2"]{right:140px!important;bottom:232px!important}
+  .tbtn[data-t="KeyC"]{right:176px!important;bottom:152px!important}
+  .tbtn[data-t="KeyH"]{right:176px!important;bottom:40px!important}
+  .tbtn[data-t="KeyL"]{right:196px!important;bottom:210px!important}
+  .tbtn[data-t="emote"]{right:22px!important;bottom:258px!important}
+}

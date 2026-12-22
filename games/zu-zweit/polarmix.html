@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head>
+<script src="../../assets/speicher.js"></script>
 <script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -78,7 +79,7 @@ button { font: inherit; color: inherit; border: 0; cursor: pointer; touch-action
   #kUnten { bottom: auto; top: calc(12px + var(--sicher-o)); left: auto; right: 76px; }
   #runde { top: calc(78px + var(--sicher-o)); }
   #unten { bottom: calc(18px + var(--sicher-u)); }
-  #testband { left: 50%; top: calc(22px + var(--sicher-o)); transform: translateX(-50%); }
+  #testband { left: 130px; top: calc(78px + var(--sicher-o)); }
 }
 @media (max-width: 420px) {
   .pips { max-width: 72px; }
@@ -144,7 +145,7 @@ button { font: inherit; color: inherit; border: 0; cursor: pointer; touch-action
   <button id="kMenue" class="rund" aria-label="Menü">☰</button>
   <button id="kBlick" class="rund" aria-label="Blick zurücksetzen">⟲</button>
   <div id="runde">Runde 1</div>
-  <div id="testband" class="versteckt">Testmodus · gegen den Eisbot</div>
+  <div id="testband" class="versteckt">Gegen den Eisbot</div>
   <div id="unten">
     <div id="status">…</div>
     <div id="knoepfe">
@@ -193,7 +194,7 @@ button { font: inherit; color: inherit; border: 0; cursor: pointer; touch-action
     <div class="zeile"><span>Ton</span><div class="reihe"><button class="wahl" data-ton="1">An</button><button class="wahl" data-ton="0">Aus</button></div></div>
     <div class="zeile"><span>Grafik</span><div class="reihe"><button class="wahl" data-gfx="0">Niedrig</button><button class="wahl" data-gfx="1">Mittel</button><button class="wahl" data-gfx="2">Hoch</button></div></div>
     <div class="liste" style="margin-top:12px">
-      <button class="knopf" data-m="neu" id="mNeu">Neue Testpartie</button>
+      <button class="knopf" data-m="neu" id="mNeu">Neue Partie</button>
       <button class="knopf" data-m="aufgeben" id="mAufgeben">Aufgeben</button>
     </div>
   </div>
@@ -214,7 +215,7 @@ button { font: inherit; color: inherit; border: 0; cursor: pointer; touch-action
     <p id="eText"></p>
     <div class="liste">
       <button class="knopf haupt" id="eBrett">Brett ansehen</button>
-      <button class="knopf versteckt" id="eNeu">Neue Testpartie</button>
+      <button class="knopf versteckt" id="eNeu">Neue Partie</button>
     </div>
   </div>
 </div>
@@ -1792,7 +1793,7 @@ var Ton = (function () {
       var m = b.dataset.m;
       if (m === 'weiter') menue(false);
       else if (m === 'hilfe') { schliesse('menue'); hilfe.auf('menue'); }
-      else if (m === 'neu') zeigeFrage('Neue Testpartie?', 'Die jetzige Testpartie gegen den Eisbot ist dann weg.', [{ t: 'Abbrechen' }, { t: 'Neu starten', haupt: true, f: function () { menue(false); TestHost.neu(); } }]);
+      else if (m === 'neu') zeigeFrage('Neue Partie?', 'Die jetzige Partie gegen den Eisbot ist dann weg.', [{ t: 'Abbrechen' }, { t: 'Neu starten', haupt: true, f: function () { menue(false); TestHost.neu(); } }]);
       else if (m === 'aufgeben') zeigeFrage('Wirklich aufgeben?', gegnerName() + ' gewinnt dann diese Partie.', [{ t: 'Weiterspielen', haupt: true, f: function () { menue(false); } }, { t: 'Aufgeben', f: function () { menue(false); sende({ type: 'plyon:mp:resign' }); toast('Du hast aufgegeben.'); } }]);
     };
   });
@@ -2153,7 +2154,7 @@ var Ton = (function () {
   // Testmodus nur, wenn keine Startnachricht kommt. Im iframe (also vermutlich in Plyon) länger warten.
   setTimeout(function () {
     if (G.modus === 'warte') {
-      $('startHinweis').textContent = 'Testmodus: Du spielst gegen den Eisbot. In Plyon spielst du gegen echte Leute.';
+      $('startHinweis').textContent = 'Du spielst gegen den Eisbot. Echte Gegner gibt es über „Mit Freunden“.';
       TestHost.start();
     }
   }, window.parent === window ? 1000 : 5000);

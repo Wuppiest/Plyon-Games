@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html lang="de" style="--a:#a5ec6a">
 <head>
+<script src="../../assets/speicher.js"></script>
 <script src="../../assets/icons.js"></script>
-<script src="../../assets/retro.js" data-px="2" data-scene="space"></script>
+<script src="../../assets/retro.js" data-px="2" data-scene="space" data-pad="KeyS=Bremse KeyW=Gas"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>VOID</title>
@@ -38,11 +39,11 @@ canvas{display:block;width:100%;height:100%;}
   <div class="sub">Bio-Horror Sector</div>
   <div class="desc">
     Organismen aus dem Void dringen vor — vernichte sie alle.<br>
-    <b>A / D  (← / →)</b> — Schiff drehen<br>
+    <b>Maus oder Finger</b> — zielen, gedrückt halten zum Feuern<br>
     <b>W / ↑</b> — Gas geben &nbsp; <b>S / ↓</b> — Bremsen<br>
-    <b>SPACE / Linksklick</b> — Feuer<br>
+    <b>A / D und Leertaste</b> — drehen und feuern ohne Maus<br>
     <b>Blauer Stern</b> — volle Energie + Überschuss verlängert die Leiste<br>
-    3 Leben — dann ist der Void komplett.
+    3 Leben, alle fünf Wellen kommt ein Boss.
   </div>
   <button class="obtn" id="startBtn">EINTRETEN</button>
 </div>
@@ -58,6 +59,7 @@ canvas{display:block;width:100%;height:100%;}
 <div id="keysOv" class="ov off">
   <div class="kb">
     <h2>STEUERUNG</h2>
+    <div class="kr"><span class="k">MAUS / FINGER</span><span class="d">Zielen, halten = Feuer</span></div>
     <div class="kr"><span class="k">A / D &nbsp; (← / →)</span><span class="d">Schiff drehen</span></div>
     <div class="kr"><span class="k">W / ↑</span><span class="d">Gas geben</span></div>
     <div class="kr"><span class="k">S / ↓</span><span class="d">Bremsen</span></div>
@@ -71,7 +73,7 @@ canvas{display:block;width:100%;height:100%;}
 
 <div id="pauseOv" class="ov off">
   <h2>// PAUSE</h2>
-  <p>H ZUM WEITERMACHEN</p>
+  <p>H ODER TIPPEN ZUM WEITERMACHEN</p>
 </div>
 
 <script>
@@ -119,7 +121,8 @@ var player,bullets=[],enemies=[],particles=[],orbs=[],starOrbs=[];
 var keys={},shootCD=0,invincible=0;
 var waveClearing=false,waveDelay=0;
 var stars=[];
-var mouseX=0,mouseY=0,mouseDown=false;
+var mouseX=0,mouseY=0,mouseDown=false,aim=false;
+var best=0;try{best=+localStorage.getItem("void_best")||0;}catch(e){}
 var healOrbs=[];
 
 function initStars(){
@@ -138,7 +141,7 @@ function mkPlayer(){
 }
 
 function initGame(){
-  score=0;wave=0;frame=0;
+  score=0;wave=0;frame=0;lives=3;mouseDown=false;
   player=mkPlayer();
   bullets=[];enemies=[];particles=[];orbs=[];starOrbs=[];healOrbs=[];
   keys={};shootCD=0;invincible=0;
@@ -154,7 +157,11 @@ function spawnWave(){
   wave++;
   SFX.wave();
   showWaveBanner();
-  var count=4+wave*2;
+  if(wave%5===0){
+    var hp=40+wave*8;
+    enemies.push({x:W/2,y:-60,type:4,pulse:0,vx:0.7,vy:0.35,hp:hp,maxHp:hp,r:44,col:"#ff5a5f",shootCD:120});
+  }
+  var count=wave%5===0?3+wave:4+wave*2;
   var types=[0,0,0,1,1,2]; // weighted toward blobs early
   if(wave>=3)types=[0,0,1,1,2,2];
   if(wave>=6)types=[0,1,1,2,2,3];
@@ -169,7 +176,7 @@ function spawnWave(){
 
 var waveBanner={text:"",alpha:0,timer:0};
 function showWaveBanner(){
-  waveBanner.text="WELLE "+wave;
+  waveBanner.text=wave%5===0?"BOSS":"WELLE "+wave;
   waveBanner.alpha=1;waveBanner.timer=120;
 }
 
@@ -217,8 +224,13 @@ function update(){
 
   // ship rotation: A/Left = links drehen, D/Right = rechts drehen
   var rotSpd=0.055;
-  if(keys["ArrowLeft"]||keys["a"]||keys["A"])  player.angle-=rotSpd;
-  if(keys["ArrowRight"]||keys["d"]||keys["D"]) player.angle+=rotSpd;
+  if(keys["ArrowLeft"]||keys["a"]||keys["A"]){player.angle-=rotSpd;aim=false;}
+  if(keys["ArrowRight"]||keys["d"]||keys["D"]){player.angle+=rotSpd;aim=false;}
+  if(aim){
+    var da=Math.atan2(mouseY-player.y,mouseX-player.x)-player.angle;
+    da=Math.atan2(Math.sin(da),Math.cos(da));
+    player.angle+=Math.max(-0.14,Math.min(0.14,da));
+  }
 
   // thrust: W/Up = gas, S/Down = bremsen
   var thrust=0.10, brakeForce=0.90, drag=0.974;
@@ -309,7 +321,8 @@ function update(){
           SFX.kill();
           bullets.splice(i,1);hit=true;
           if(e.hp<=0){
-            score+=10*(e.type+1);
+            score+=e.type===4?300:10*(e.type+1);
+            if(e.type===4)healOrbs.push({x:e.x,y:e.y,r:10,pulse:0});
             spawnParticles(e.x,e.y,e.col,20,5);
             if(e.split){
               enemies.push(mkEnemy(0,e.x-20,e.y));
@@ -332,7 +345,7 @@ function update(){
         SFX.hit();spawnParticles(player.x,player.y,"#00ff88",14,4);
         player.hp-=18;player.healTimer=0;invincible=60;bullets.splice(i,1);
         updateHUD();
-        if(player.hp<=0){setTimeout(function(){endGame();},400);return;}
+        if(player.hp<=0&&loseLife())return;
         continue;
       }
     }
@@ -369,6 +382,14 @@ function update(){
         e.chargeTimer++;
         if(e.chargeTimer>35){e.charging=false;e.chargeTimer=140+Math.random()*80;}
       }
+    } else if(e.type===4){
+      e.x+=e.vx;e.y+=e.vy*Math.cos(frame*0.01);
+      if(e.y<90)e.y+=0.8;
+      if(--e.shootCD<=0){
+        for(var k=0;k<12;k++){var ba=k/12*Math.PI*2+frame*0.02;bullets.push({x:e.x,y:e.y,vx:Math.cos(ba)*2.6,vy:Math.sin(ba)*2.6,r:6,owner:"enemy"});}
+        beep(120,"sawtooth",0.2,0.12);
+        e.shootCD=Math.max(70,130-wave*3);
+      }
     } else if(e.type===3){
       e.x+=e.vx+(Math.cos(frame*0.04+i)*0.5);
       e.y+=e.vy;
@@ -386,7 +407,7 @@ function update(){
       if(dx2*dx2+dy2*dy2<(e.r-4+player.r)*(e.r-4+player.r)){
         SFX.hit();spawnParticles(player.x,player.y,"#00ff88",14,4);
         player.hp-=22;player.healTimer=0;invincible=60;updateHUD();
-        if(player.hp<=0){setTimeout(function(){endGame();},400);return;}
+        if(player.hp<=0&&loseLife())return;
       }
     }
   }
@@ -639,14 +660,15 @@ function render(){
   ctx.font="bold 22px 'Orbitron',sans-serif";ctx.fillStyle="#00ff88";
   ctx.shadowColor="#00ff88";ctx.shadowBlur=8;
   ctx.textAlign="left";ctx.textBaseline="top";ctx.fillText(score,16,14);
-  ctx.font="9px 'Share Tech Mono'";ctx.fillStyle="#0a3320";ctx.shadowBlur=0;ctx.fillText("PUNKTE",16,40);
+  ctx.font="9px 'Share Tech Mono'";ctx.fillStyle="#7fbf98";ctx.shadowBlur=0;ctx.fillText("PUNKTE",16,40);
 
   // wave
-  ctx.font="bold 14px 'Orbitron',sans-serif";ctx.fillStyle="#0a3320";
+  ctx.font="bold 14px 'Orbitron',sans-serif";ctx.fillStyle="#7fbf98";
   ctx.textAlign="center";ctx.fillText("WELLE "+wave,W/2,14);
+  for(var li=0;li<3;li++){ctx.fillStyle=li<lives?"#ff5a5f":"#2a2a35";ctx.beginPath();var lx=W/2-22+li*22,ly=44;ctx.moveTo(lx,ly-8);ctx.lineTo(lx-6,ly+6);ctx.lineTo(lx,ly+2);ctx.lineTo(lx+6,ly+6);ctx.closePath();ctx.fill();}
 
   // HP bar top-right
-  var hpBarW=160,hpBarH=8,hpBarX=W-hpBarW-14,hpBarY=14;
+  var hpBarW=Math.min(160,W*0.32),hpBarH=8,hpBarX=W-hpBarW-14,hpBarY=14;
   var hpPct=Math.max(0,player.hp/player.maxHp);
   var hpCol=hpPct>0.6?"#00ff88":hpPct>0.3?"#ffaa00":"#ff3300";
   ctx.shadowBlur=0;ctx.fillStyle="#0a1a10";ctx.fillRect(hpBarX,hpBarY,hpBarW,hpBarH);
@@ -658,11 +680,11 @@ function render(){
     ctx.fillStyle="#00ff88";ctx.fillRect(hpBarX+hpBarW*hpPct,hpBarY,3,hpBarH);
     ctx.globalAlpha=1;
   }
-  ctx.font="9px 'Share Tech Mono'";ctx.fillStyle="#0a3320";ctx.shadowBlur=0;ctx.textAlign="right";
+  ctx.font="9px 'Share Tech Mono'";ctx.fillStyle="#7fbf98";ctx.shadowBlur=0;ctx.textAlign="right";
   ctx.fillText("HP  "+Math.ceil(player.hp)+"/"+player.maxHp,W-14,hpBarY+hpBarH+10);
 
   // energy bar — standard + overflow extension in blue
-  var eBarW=140,eBarH=6,eBarX=16,eBarY=H-22;
+  var eBarW=140,eBarH=6,eBarX=16,eBarY=74;
   var overflowExtra=Math.floor(player.energyOverflow/player.maxEnergy*eBarW);
   ctx.shadowBlur=0;ctx.fillStyle="#0a1a10";ctx.fillRect(eBarX,eBarY,eBarW+overflowExtra,eBarH);
   // overflow segment (blue)
@@ -675,20 +697,30 @@ function render(){
   // main green segment
   ctx.fillStyle="#00ff88";ctx.shadowColor="#00ff88";ctx.shadowBlur=6;
   ctx.fillRect(eBarX,eBarY,eBarW*(player.energy/player.maxEnergy),eBarH);
-  ctx.font="9px 'Share Tech Mono'";ctx.fillStyle="#0a3320";ctx.shadowBlur=0;ctx.textAlign="left";
-  ctx.fillText("ENERGIE"+(player.energyOverflow>0?" + BOOST":""),eBarX,H-32);
+  ctx.font="9px 'Share Tech Mono'";ctx.fillStyle="#7fbf98";ctx.shadowBlur=0;ctx.textAlign="left";
+  ctx.fillText("ENERGIE"+(player.energyOverflow>0?" + BOOST":""),eBarX,60);
 
   // hint
-  ctx.textAlign="right";ctx.font="9px 'Share Tech Mono'";ctx.fillStyle="#0a1a10";
-  ctx.fillText("H=PAUSE · T=TASTEN",W-14,H-12);
+  ctx.textAlign="right";ctx.font="9px 'Share Tech Mono'";ctx.fillStyle="#7fbf98";
+  if(!matchMedia("(pointer:coarse)").matches)ctx.fillText("H=PAUSE · T=TASTEN",W-14,H-12);
   ctx.restore();
 }
 
+// Kein HP mehr: ein Leben weg, kurz unverwundbar neu starten. Beim letzten Leben ist Schluss
+function loseLife(){
+  lives--;spawnParticles(player.x,player.y,"#ff5a5f",50,7);SFX.die();
+  if(lives<=0){player.hp=0;endGame();return true;}
+  player.hp=player.maxHp;player.energy=player.maxEnergy;player.vx=player.vy=0;invincible=180;
+  bullets=bullets.filter(function(b){return b.owner==="player";});
+  return true;
+}
 function endGame(){
-  state="gameover";
+  if(state==="gameover")return;
+  state="gameover";mouseDown=false;
+  var neu=score>best;if(neu){best=score;try{localStorage.setItem("void_best",best);}catch(e){}}
   var gr=score>=1200?"VOID-MEISTER":score>=500?"STERNENKRIEGER":score>=200?"KADETT":"NEBLING";
   document.getElementById("ovScore").textContent=score;
-  document.getElementById("ovGrade").textContent=gr+" · WELLE "+wave;
+  document.getElementById("ovGrade").textContent=gr+" · WELLE "+wave+(neu?" · NEUER REKORD":" · REKORD "+best);
   document.getElementById("overOv").classList.remove("off");
 }
 
@@ -713,16 +745,24 @@ document.addEventListener("keydown",function(e){
 });
 document.addEventListener("keyup",function(e){keys[e.key]=false;keys[e.code]=false;});
 
-cv.addEventListener("mousemove",function(e){
+cv.style.touchAction="none";
+cv.addEventListener("pointermove",function(e){
+  aim=true;
   var rect=cv.getBoundingClientRect();
   mouseX=(e.clientX-rect.left)*(W/rect.width);
   mouseY=(e.clientY-rect.top)*(H/rect.height);
 });
-cv.addEventListener("mousedown",function(e){
+cv.addEventListener("pointerdown",function(e){
+  var rect=cv.getBoundingClientRect();
+  mouseX=(e.clientX-rect.left)*(W/rect.width);mouseY=(e.clientY-rect.top)*(H/rect.height);aim=true;
   if(e.button===0&&state==="playing"){resumeAC();mouseDown=true;}
 });
-cv.addEventListener("mouseup",function(e){if(e.button===0)mouseDown=false;});
-cv.addEventListener("mouseleave",function(){mouseDown=false;});
+addEventListener("pointerup",function(e){if(e.button===0)mouseDown=false;});
+addEventListener("pointercancel",function(){mouseDown=false;});
+addEventListener("blur",function(){keys={};mouseDown=false;});
+document.addEventListener("visibilitychange",function(){if(document.hidden&&state==="playing"){state="paused";document.getElementById("pauseOv").classList.remove("off");}});
+// Pause geht auch per Tipp weiter
+document.getElementById("pauseOv").addEventListener("click",function(){state="playing";this.classList.add("off");});
 
 document.getElementById("startBtn").addEventListener("click",function(){
   resumeAC();document.getElementById("startOv").classList.add("off");

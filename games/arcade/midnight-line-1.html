@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de" style="--a:#b48cff">
 <head>
+<script src="../../assets/speicher.js"></script>
 <script src="../../assets/icons.js"></script>
 <script src="../../assets/retro.js" data-px="2" data-light="0.45"></script>
 <meta charset="UTF-8">
@@ -48,7 +49,7 @@ let camX=player.x,camY=player.y;
 
 // ── STATE ─────────────────────────────────────────────────────────────────────
 let state='TITLE',gameT=0,lastTS=0,titleT=0,fadeOut=0;
-let gamePaused=false,showKeys=false;
+let gamePaused=false,showKeys=false,endT=0;
 const cpUI={open:false,light:false};
 let confirmState=false;
 
@@ -290,15 +291,12 @@ window.addEventListener('keydown',e=>{
   }
   if(k==='c'||k==='C'){if(player.sitting&&inFCk())cpUI.open=!cpUI.open;return;}
 });
-window.addEventListener('keyup',e=>{keys[e.key]=false;});
+window.addEventListener('keyup',e=>{keys[e.key]=keys[e.key.toLowerCase()]=keys[e.key.toUpperCase()]=false;});
+window.addEventListener('blur',()=>{for(const k in keys)keys[k]=false;});
 
 function doDeparture(){
   confirmState=false;cpUI.open=false;inv.open=false;
-  const w=window.open('https://friendly-gingersnap-d0315b.netlify.app','_blank');
-  setTimeout(()=>{
-    try{window.close();}catch(e){}
-    state='DONE';fadeOut=1;
-  },300);
+  train.speed=20;player.sitting=true;state='DEPART';startMotor();
 }
 
 // ── UPDATE ────────────────────────────────────────────────────────────────────
@@ -315,7 +313,7 @@ function update(dt){
     player.x=train.x+44;player.y=train.y+TH/2;
     camX=player.x;camY=player.y;
     fadeOut=Math.min(1,fadeOut+dt*0.4);
-    if(train.x<-TW-300){stopMotor();state='DONE';}
+    if(fadeOut>=1&&(endT+=dt)>1.5){stopMotor();state='DONE';location.replace('midnight-line-2.html');} // weiter mit Teil 2
     return;
   }
   if(state!=='PLAY'&&!confirmState)return;
@@ -791,11 +789,10 @@ function drawHUD(){
 function drawFade(){
   if(fadeOut<=0)return;
   ctx.fillStyle=`rgba(0,0,0,${fadeOut})`;ctx.fillRect(0,0,W,H);
-  if(state==='DONE'&&fadeOut>=0.8){
+  if(fadeOut>=0.8){
     ctx.textAlign='center';
     ctx.fillStyle='rgba(200,200,200,0.9)';ctx.font='bold 16px monospace';ctx.fillText('Der Zug fährt ab…',W/2,H/2-16);
-    ctx.fillStyle='rgba(120,160,120,0.8)';ctx.font='11px monospace';ctx.fillText('→ friendly-gingersnap-d0315b.netlify.app',W/2,H/2+14);
-    ctx.fillStyle='rgba(80,80,100,0.8)';ctx.font='9px monospace';ctx.fillText('(Tab manuell schließen falls nötig)',W/2,H/2+36);
+    ctx.fillStyle='rgba(120,160,120,0.9)';ctx.font='12px monospace';ctx.fillText('Weiter mit Midnight Line 2',W/2,H/2+14);
     ctx.textAlign='left';
   }
 }

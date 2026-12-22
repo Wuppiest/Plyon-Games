@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head>
+<script src="../../assets/speicher.js"></script>
 <script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -223,8 +224,8 @@ body.gfx-low *,body.panic *{animation:none!important;transition:none!important}
 <div id="dlg" class="modal hidden"><div class="card" id="dlgCard"></div></div>
 <div id="final" class="hidden"><h1> Siegerehrung</h1><div id="podium"></div><div id="fourth"></div><div id="finalBtns"></div></div>
 <canvas id="fx"></canvas>
-<div id="testbar" class="hidden">Testmodus · 3 Computer <button id="bTestNeu">Neu starten</button></div>
-<div id="boot"><div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="15" width="26" height="10" rx="2" transform="rotate(-35 20 20)" fill="#ffd23f" stroke="#22284a" stroke-width="2.5"/><path d="M8.5 31.5l2-7 5 5z" fill="#22284a"/><rect x="26" y="5" width="6" height="10" rx="2" transform="rotate(-35 20 20)" fill="#ff7eb6" stroke="#22284a" stroke-width="2.5"/></svg>Skizzo</div><div id="bootTxt">Warte auf Plyon …</div></div>
+<div id="testbar" class="hidden">3 Computer-Gegner <button id="bTestNeu">Neu starten</button></div>
+<div id="boot"><div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="15" width="26" height="10" rx="2" transform="rotate(-35 20 20)" fill="#ffd23f" stroke="#22284a" stroke-width="2.5"/><path d="M8.5 31.5l2-7 5 5z" fill="#22284a"/><rect x="26" y="5" width="6" height="10" rx="2" transform="rotate(-35 20 20)" fill="#ff7eb6" stroke="#22284a" stroke-width="2.5"/></svg>Skizzo</div><div id="bootTxt">Warte auf die anderen …</div></div>
 <script>
 'use strict';
 // ===== Wortliste =====
@@ -1471,7 +1472,7 @@ function testStart() {
   $('testbar').classList.remove('hidden');
   $('bTestNeu').onclick = () => { Merk.set('test', 'null'); bus.games.forEach(g => g.beenden()); testStart(); };
   $('finalBtns').innerHTML = '';
-  const nb = el('button', 'btn blue', 'Neues Testspiel'); nb.onclick = () => $('bTestNeu').onclick(); $('finalBtns').appendChild(nb);
+  const nb = el('button', 'btn blue', 'Neues Spiel'); nb.onclick = () => $('bTestNeu').onclick(); $('finalBtns').appendChild(nb);
   bootWeg();
   bus.games.forEach(g => g.start(alt));
   // Werkzeuge zum Testen (nur im Testmodus vorhanden)
@@ -1522,7 +1523,7 @@ function plyonStart(m) {
     });
     parent.postMessage({ type: 'plyon:mp:ready' }, '*');
   } else {
-    $('bootTxt').textContent = 'Kein Plyon gefunden – gleich startet der Testmodus …';
+    $('bootTxt').textContent = 'Gleich geht es gegen den Computer los …';
     setTimeout(testStart, 1000);
   }
 })();

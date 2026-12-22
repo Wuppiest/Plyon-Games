@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head>
+<script src="../../assets/speicher.js"></script>
 <script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -518,7 +519,7 @@ window.addEventListener('message', function (ev) {
   if (m.type === 'plyon:mp:error') { toast(m.text || 'Zug abgelehnt.'); SND.fehl(); if (G.S) { sync(true); startePlanung(); } return; }
 });
 
-// ---------- Testmodus (ohne Plyon) ----------
+// ---------- Gegen den Computer ----------
 function testStart() {
   if (G.bereit) return;
   G.test = true; G.seat = 0; G.names = KI_NAMEN.slice(); G.S = neuesSpiel(); G.turn = 0; G.status = 'play'; G.bereit = true;

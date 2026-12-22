@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head>
+<script src="../../assets/speicher.js"></script>
 <script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -76,11 +77,11 @@ body.land #status{font-size:14px}
 <canvas id="cv"></canvas>
 <div id="hudTop" class="hud"><div class="card" id="cardOpp"></div><button id="bMenu" aria-label="Menü">☰</button></div>
 <div id="hudBot" class="hud">
-  <div id="status">Warte auf Plyon …</div>
+  <div id="status">Warte auf die anderen …</div>
   <div class="card" id="cardMe"></div>
   <div id="acts"><button id="bCut"> Faden</button><button id="bBack"> Zurück</button><button id="bOk" class="main"> Bestätigen</button></div>
 </div>
-<div id="testTag">TESTMODUS</div>
+<div id="testTag">ÜBUNG</div>
 <div id="toast"></div>
 
 <div id="scrStart" class="scr show"><div class="box">
@@ -89,7 +90,7 @@ body.land #status{font-size:14px}
   <div class="col">
     <button id="sPlay" class="main">Zur Partie</button>
     <button id="sHow">So geht's</button>
-    <button id="sNew" style="display:none">Neue Testpartie</button>
+    <button id="sNew" style="display:none">Neue Partie</button>
     <button id="sTon" class="ghost"> Ton: an</button>
   </div>
   <div id="sInfo" class="lbl" style="text-align:center;margin-top:12px"></div>
@@ -112,7 +113,7 @@ body.land #status{font-size:14px}
     <button id="pTon"> Ton: an</button>
     <div class="lbl">Grafik</div>
     <div class="row" id="pGfx"><button data-g="lo">Niedrig</button><button data-g="mid">Mittel</button><button data-g="hi">Hoch</button></div>
-    <button id="pNew" style="display:none">Neue Testpartie</button>
+    <button id="pNew" style="display:none">Neue Partie</button>
     <button id="pRes"> Aufgeben</button>
   </div>
 </div></div>
@@ -123,7 +124,7 @@ body.land #status{font-size:14px}
   <h2 id="endT">Sieg</h2>
   <p id="endX"></p>
   <div class="stat" id="endS"></div>
-  <div class="col"><button id="eLook" class="main">Brett ansehen</button><button id="eNew" style="display:none">Neue Testpartie</button></div>
+  <div class="col"><button id="eLook" class="main">Brett ansehen</button><button id="eNew" style="display:none">Neue Partie</button></div>
 </div></div>
 
 <script>
@@ -742,7 +743,7 @@ function updHud(){
   card($('cardOpp'),1-G.seat,false);card($('cardMe'),G.seat,true);updClock();
   const st=$('status');let txt='',warn=false;const S=G.S;
   FX.danger=0;
-  if(G.status==='wait')txt='Warte auf Plyon …';
+  if(G.status==='wait')txt='Warte auf die anderen …';
   else if(!S)txt=esc(opp())+' baut das Brett auf …';
   else if(G.status==='done'||S.e){const r=G.result||(S.e?{winner:S.e.w,reason:S.e.why}:null);txt=r?(r.winner===null?'Unentschieden':(r.winner===G.seat?'Du hast gewonnen!':esc(opp())+' hat gewonnen.'))+' – '+esc(r.reason||''):'Die Partie ist vorbei.';}
   else if(A||AQ.length)txt='…';
@@ -897,7 +898,7 @@ function tonTxt(){const t=(SV.ton?' Ton: an':' Ton: aus');$('sTon').textCo
 function toggleTon(){SV.ton=!SV.ton;AU.setOn(SV.ton);save();tonTxt();SFX.click();}
 function gfxBtns(){document.querySelectorAll('#pGfx button').forEach(b=>b.classList.toggle('sel',b.dataset.g===SV.gfx));}
 function infoStart(){
-  $('sInfo').textContent=G.test?'Testmodus: Du (Moosvolk) gegen den Puppenspieler (Computer).':('Du spielst als '+VOLK[G.seat]+' gegen '+opp()+'.');
+  $('sInfo').textContent=G.test?'Du (Moosvolk) gegen den Puppenspieler (Computer).':('Du spielst als '+VOLK[G.seat]+' gegen '+opp()+'.');
   $('sNew').style.display=G.test?'':'none';$('pNew').style.display=G.test?'':'none';$('eNew').style.display=G.test?'':'none';
 }
 $('sPlay').onclick=()=>{AU.start();SFX.click();show('scrStart',false);if(!SV.howto){SV.howto=true;save();openHow();}else if(G.status==='done'&&G.result)showEnd();};

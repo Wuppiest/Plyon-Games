@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head>
+<script src="../../assets/speicher.js"></script>
 <script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -1983,7 +1984,7 @@ var V = (function () {
   function zeigeStatistik() {
     var b = document.createElement('div'), h = '<table style="width:100%;border-collapse:collapse;font-size:15px"><tr style="color:#d9b26a"><td>Bot</td><td>Siege</td><td>Niederl.</td><td>Unentsch.</td></tr>';
     ['leicht', 'mittel', 'schwer'].forEach(function (k) { var s = SP.stat[k] || { s: 0, n: 0, u: 0 }; h += '<tr><td>' + k + '</td><td>' + s.s + '</td><td>' + s.n + '</td><td>' + s.u + '</td></tr>'; });
-    h += '</table><p>Siegesserie: <b>' + SP.serie + '</b> · Beste Serie: <b>' + SP.beste + '</b></p><p style="opacity:.7;font-size:13px">Bot-Stärke jetzt: ' + CFG.bot + ' (stellst du in Plyon ein).</p>';
+    h += '</table><p>Siegesserie: <b>' + SP.serie + '</b> · Beste Serie: <b>' + SP.beste + '</b></p><p style="opacity:.7;font-size:13px">Bot-Stärke jetzt: ' + CFG.bot + ' (stellst du in der Spielebox ein).</p>';
     b.innerHTML = h;
     dialog('Statistik', b, [['OK', 'haupt']]);
   }

@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head>
+<script src="../../assets/speicher.js"></script>
 <script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -115,7 +116,7 @@ html,body{margin:0;width:100vw;height:100vh;overflow:hidden;background:#040807;c
     <button class="btn" id="how2B">So geht's</button>
     <button class="btn" id="tonB">Ton: an</button>
     <div class="seg"><button class="btn" data-g="0">Niedrig</button><button class="btn" data-g="1">Mittel</button><button class="btn" data-g="2">Hoch</button></div>
-    <button class="btn" id="newB" style="display:none">Neue Testpartie</button>
+    <button class="btn" id="newB" style="display:none">Neue Partie</button>
     <button class="btn red" id="resignB">Aufgeben</button>
   </div>
 </div></div>
@@ -130,7 +131,7 @@ html,body{margin:0;width:100vw;height:100vh;overflow:hidden;background:#040807;c
   <h2 id="endH">Ende</h2>
   <p id="endP"></p>
   <div id="rank"></div>
-  <div class="col"><button class="btn" id="viewB">Brett ansehen</button><button class="btn go" id="againB" style="display:none">Neue Testpartie</button></div>
+  <div class="col"><button class="btn" id="viewB">Brett ansehen</button><button class="btn go" id="againB" style="display:none">Neue Partie</button></div>
 </div></div>
 
 <script>
@@ -722,9 +723,9 @@ let toastT=0;function toast(t){const e=$('toast');e.textContent=t;e.classList.ad
 
 /* ---- Menüs ---- */
 function setupStart(){
-  $('playB').textContent=mode==='plyon'?'Zur Partie':'Neue Testpartie';
+  $('playB').textContent=mode==='plyon'?'Zur Partie':'Neue Partie';
   $('contB').style.display=mode==='test'&&save.test&&validState(save.test)?'':'none';
-  $('modeT').textContent=mode==='test'?'Testmodus: Du spielst gegen 2 Computer-Gegner.':'Plyon-Partie: Jeder spielt an seinem eigenen Gerät.';
+  $('modeT').textContent=mode==='test'?'Du spielst gegen 2 Computer-Gegner.':'Jeder spielt an seinem eigenen Gerät.';
   $('newB').style.display=mode==='test'?'':'none';
 }
 function hideAll(){document.querySelectorAll('.ov').forEach(o=>o.classList.remove('show'));paused=false;}

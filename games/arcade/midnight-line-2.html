@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de" style="--a:#b48cff">
 <head>
+<script src="../../assets/speicher.js"></script>
 <script src="../../assets/icons.js"></script>
 <script src="../../assets/retro.js" data-px="2" data-light="0.45"></script>
 <meta charset="UTF-8">
@@ -139,8 +140,8 @@ const CP2_W=500,CP2_H=330,CP2_X=W/2-250,CP2_Y=H/2-165;
 function spawnContainers(){
   containers=[];
   const visited=ckStats.stationsVisited;
-  isMegaStation=(visited>=7)&&((visited-7)%5===0);
-  isCursed=(visited>0&&visited%11===0);
+  isMegaStation=(visited>=4)&&((visited-4)%5===0);
+  isCursed=(visited>0&&visited%6===0);
   curseBroken=false;
   curseExposure=0;
   curseParticles=[];
@@ -405,7 +406,7 @@ canvas.addEventListener('mousemove',e=>{const r=canvas.getBoundingClientRect();m
 
 canvas.addEventListener('mousedown',e=>{
   AC_();
-  if(gameOver)return;
+  if(gameOver){if(endBlink>1)location.reload();return;}
   if(state==='DEPART'||state==='END')return;
   if(gamePaused)return;
 
@@ -701,8 +702,8 @@ canvas.addEventListener('mouseup',()=>{
 canvas.addEventListener('wheel',e=>{e.preventDefault();inv.slot=(inv.slot+(e.deltaY>0?1:3))%4;syncL();},{passive:false});
 
 window.addEventListener('keydown',e=>{
-  keys[e.key]=true;AC_();
-  if(gameOver)return;
+  keys[e.key]=true;if(e.key==='F')keys['f']=true;AC_();
+  if(gameOver){if(endBlink>1&&(e.key==='Enter'||e.key===' '))location.reload();return;}
   if(state==='DEPART'||state==='END')return;
   const k=e.key;
 
@@ -862,9 +863,11 @@ window.addEventListener('keydown',e=>{
   }
 });
 window.addEventListener('keyup',e=>{
-  keys[e.key]=false;
+  keys[e.key]=keys[e.key.toLowerCase()]=keys[e.key.toUpperCase()]=false;
   if(e.key==='f'||e.key==='F'){searchTarget=null;searchProgress=0;}
 });
+
+window.addEventListener('blur',()=>{for(const k in keys)keys[k]=false;searchTarget=null;searchProgress=0;});
 
 // ── DEPART ────────────────────────────────────────────────────────────────────
 let rideDuration=30+Math.random()*30;
@@ -872,7 +875,6 @@ let rideDuration=30+Math.random()*30;
 function doDepart(){
   if(train.doorsOpen){msg('Erst Türen schließen!',2000);return;}
   confirmState=false;cpUI.open=false;openCont=null;inv.open=false;hammerUI=false;openShelf=null;elecUI=false;ticketUI=false;
-  ckStats.stationsVisited++;
   if(ckStats.battery<=0){triggerGameOver('Batterie leer – Zug ausgefallen!');return;}
   ckStats.battery=Math.max(0,ckStats.battery-1);
   // FIX 5: Immediately switch to RIDE state; no DEPART animation delay
@@ -905,8 +907,7 @@ function update(dt){
   if(state==='END'){endBlink+=dt;return;}
   if(gamePaused)return;
 
-  // FIX 9: Game clock – 1 real minute = 1 game second
-  gameClockSec+=dt/60;
+  gameClockSec+=dt;
 
   // Damage sound cooldown
   if(dmgSoundCooldown>0)dmgSoundCooldown-=dt;
@@ -927,6 +928,7 @@ function update(dt){
   // FIX 7: HP game over
   if(pStats.hp<=0&&!gameOver)triggerGameOver('Erschöpft – kein HP mehr!');
 
+  for(let i=msgs.length-1;i>=0;i--){msgs[i].t-=dt*1000;if(msgs[i].t<0)msgs.splice(i,1);}
   if(state==='RIDE'){
     rideT+=dt;
     if(rideT<2)rideFade=Math.max(0,rideFade-dt*0.55);
@@ -952,7 +954,6 @@ function update(dt){
 
   // STATION
   stationT+=dt;
-  for(let i=msgs.length-1;i>=0;i--){msgs[i].t-=dt*1000;if(msgs[i].t<0)msgs.splice(i,1);}
 
   const s=dt/1.4;
   if(train.doorTarget>train.doorAnim)train.doorAnim=Math.min(1,train.doorAnim+s);
@@ -961,7 +962,7 @@ function update(dt){
   if(train.doorClosing){train.doorBlinkTimer+=dt;if(train.doorAnim<=0)train.doorClosing=false;}
 
   if(!player.sitting)movePlayer(dt);
-  camX+=(player.x-camX)*0.12;camY+=(player.y-camY)*0.12;
+  const cs=1-Math.pow(0.88,dt*60);camX+=(player.x-camX)*cs;camY+=(player.y-camY)*cs;
 
   // Search hold progress
   if(searchTarget&&keys['f']){
@@ -1085,7 +1086,7 @@ function movePlayer(dt){
   if(dx&&dy){dx*=0.707;dy*=0.707;}
   player.moving=dx!==0||dy!==0;
   if(player.moving){
-    const nx=player.x+dx*player.spd,ny=player.y+dy*player.spd;
+    const nx=player.x+dx*player.spd*60*dt,ny=player.y+dy*player.spd*60*dt;
     if(canWalk(nx,player.y))player.x=nx;if(canWalk(player.x,ny))player.y=ny;
     player.fr=(player.fr+dt*9)%2;player.stepT+=dt;if(player.stepT>0.32){stp();player.stepT=0;}
   }
@@ -2141,8 +2142,8 @@ function drawFade(){
     const goH=Math.floor(goSec/3600)%24,goM=Math.floor(goSec/60)%60,goS=goSec%60;
     const goTime=`${String(goH).padStart(2,'0')}:${String(goM).padStart(2,'0')}:${String(goS).padStart(2,'0')}`;
     ctx.fillText(`Bahnhöfe: ${ckStats.stationsVisited}   Train Coins: ${pStats.coins}   Spielzeit: ${goTime}`,W/2,H/2+36);
-    ctx.fillStyle=`rgba(80,80,120,${a*0.7})`;ctx.font='9px monospace';
-    ctx.fillText('Seite neu laden zum Neustart',W/2,H/2+62);
+    ctx.fillStyle=`rgba(200,200,230,${a})`;ctx.font='12px monospace';
+    ctx.fillText('Klick oder Enter: nochmal versuchen',W/2,H/2+62);
     ctx.textAlign='left';
     return;
   }

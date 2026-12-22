@@ -25,7 +25,7 @@ snake: Der Klassiker mit Extras: vier Spielarten, vom alten Feld mit Rand über 
 sonar: Ein U-Boot im Dunkeln. Dein Ping zeigt kurz die Wände, aber er weckt auch die Seemonster. Finde den Ausgang, bevor die Luft ausgeht.
 stack: Leg Block auf Block, von der Stadt bis ins Weltall. Perfekte Treffer in Folge machen den Turm wieder breiter.
 sturmsegler: Segle durch Wolkenwelten, sammle Kristalle und weich Möwen, Felsen und Gewittern aus. Am Ende wartet der Sturm.
-void: Kurv mit deinem Schiff durchs Nichts und schieß dich frei, bevor dich der Void verschluckt.
+void: Raumschiff gegen Weltraumwesen: Ziel mit Maus oder Finger, sammel Sterne und besieg alle fünf Wellen einen Boss.
 ambossgrund: Zwei Schmieden teilen sich eine Mine. Leg die Gänge so, dass die Erzträger bei dir ankommen und nicht beim Gegner.
 bibergraben: Leite das Wasser von der Quelle in deinen Teich. Grab Gräben und versperr dem anderen Biber mit Dämmen den Weg.
 dachsbau: Der Winter kommt! Grab Tunnel durch den Hügel und bring mehr Vorräte in deinen Bau als der andere Dachs.
@@ -64,7 +64,7 @@ cipher: Knack Geheimschriften gegen die Zeit: rückwärts, verschoben, durcheina
 echo: Merk dir, in welcher Reihenfolge die Kristalle leuchten. Auch rückwärts oder als Karussell, bei dem sie wandern.
 fold: Schiebepuzzle mit den Bildern der anderen Spiele, von 3 mal 3 bis 5 mal 5.
 memory: Finde alle Paare. Alleine, gegen den Bot oder zu zweit an einem Gerät, und mit Wirbel tauschen die Karten heimlich den Platz.
-nature-puzzle: Tausch die Puzzleteile, bis das Tierbild wieder stimmt.
+nature-puzzle: Tauschpuzzle mit Tierbildern: Was zusammenpasst, klebt aneinander. Als Reise, auf Zeit oder als Riesenpuzzle mit 64 Teilen.
 schrottgarten: Robo Rosti macht aus dem Schrottplatz einen Garten. Schieb jedes Schrottteil auf ein Beet.
 signal: Lern morsen! Schiffe im Nebel blinken dir Buchstaben, du lotst sie am Felsen vorbei.
 static: Fang Geister im Radio: Halt den Zeiger auf ihrem Signal, bis der Ring voll ist, und lass keinen Dämon entwischen.
@@ -81,7 +81,7 @@ taxinight: Nachtschicht in Eichenau. Bring deine Fahrgäste ans Ziel und finde h
 fly-a-plane: Flugsimulator mit offener Welt: 22 deutsche Flughäfen, Freiflug und Notfall-Aufgaben.
 fraktal-boerse: Start mit 1.000 € Spielgeld, kauf und verkauf 30 erfundene Aktien und mach ein Vermögen draus.
 kometenkurier: Pakete, Planeten, Schwerkraft. Bring die Lieferung mit wenig Sprit durchs All.
-patience-garden: Pflanz Samen, warte in Ruhe und ernte. Zwanzig Bäume warten auf deinen Garten.
+patience-garden: Pflanz und gieß 20 verschiedene Bäume, verkauf die Ernte und kauf neue Beete. Dein Garten wächst weiter, auch wenn das Spiel zu ist.
 schienenbaron: Leg Schienen, kauf Loks und bring Waren und Fahrgäste über die Inseln, bis dir alles gehört.
 sporenstube: Koch Suppen für die Waldgäste. Im Teich liegt eine gespiegelte zweite Stube mit eigenen Zutaten und Gästen.
 wolkeninsel: Bau dir ein Inselreich über den Wolken, in dem sich die Wolkenwesen wohlfühlen.

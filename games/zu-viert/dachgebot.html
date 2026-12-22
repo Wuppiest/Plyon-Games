@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
+<script src="../../assets/speicher.js"></script>
 <script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -74,7 +75,7 @@ html,body{width:100vw;height:100vh;overflow:hidden;position:fixed;inset:0;backgr
   <p>Vier Dach-Crews, ein Magnetkran, eine Stadt im Abendlicht.<br>Biete klug, setz deine Module geschickt ab und bau das beste Dach!</p>
   <div class="tag" id="modeTag">4 Spieler · Zug um Zug</div>
   <button class="btn big" id="bStart">Los geht's</button>
-  <button class="btn big sec" id="bNewTest" style="display:none">Neue Testpartie</button>
+  <button class="btn big sec" id="bNewTest" style="display:none">Neue Partie</button>
   <button class="btn big sec" id="bHow1">So geht's</button>
 </div></div>
 
@@ -92,7 +93,7 @@ html,body{width:100vw;height:100vh;overflow:hidden;position:fixed;inset:0;backgr
   <button class="btn big" id="bResume">Weiter</button>
   <button class="btn big sec" id="bHow2">So geht's</button>
   <div class="row"><button class="btn sec" id="bSnd2">Ton: an</button><button class="btn sec" id="bGfx">Grafik: Hoch</button></div>
-  <button class="btn big sec" id="bNewTest2" style="display:none">Neue Testpartie</button>
+  <button class="btn big sec" id="bNewTest2" style="display:none">Neue Partie</button>
   <button class="btn big red" id="bResign">Aufgeben</button>
 </div></div>
 
@@ -550,7 +551,7 @@ function syncUI(){
   let msg;if(G.phase==='done')msg='Feierabend auf den Dächern!';
   else if(my)msg=G.phase==='bid'?'Du bist dran: bieten oder passen?':'Gewonnen! Setz dein Modul aufs Dach.';
   else msg=nm(G.cur)+' ist am Zug …';
-  st.innerHTML=msg+'<br><span id="lotc">'+(mode==='test'?'Testmodus · ':'')+'Lieferung '+Math.min(G.lot+1,G.L)+' von '+G.L+'</span>';
+  st.innerHTML=msg+'<br><span id="lotc">'+(mode==='test'?'':'')+'Lieferung '+Math.min(G.lot+1,G.L)+' von '+G.L+'</span>';
   c.classList.toggle('on',my);
   document.getElementById('bidBox').style.display=my&&G.phase==='bid'?'flex':'none';
   document.getElementById('placeBox').style.display=my&&G.phase==='place'?'flex':'none';
@@ -583,7 +584,7 @@ function showEnd(){if(!G||G.phase!=='done'||endShown)return;endShown=true;const 
   show('ovEnd',true);if(iWon){SFX.win();for(let k=0;k<6;k++)setTimeout(()=>burst(Math.random()*W,H*.3,30,['#ffc857','#ff5d6c','#4aa8ff','#7fe07f','#fff'],220,200),k*250)}else SFX.turn()}
 function newTest(){mode='test';mySeat=0;names=['Du','Kiki','Bodo','Mira'];G=null;endShown=false;anims.length=0;
   const n=G;void n;G=newGame(4,loseSetting());resize();syncUI();saveTest();scheduleAI()}
-function startTest(){if(mode!=='none')return;mode='test';document.getElementById('modeTag').textContent='Testmodus gegen den Computer';
+function startTest(){if(mode!=='none')return;mode='test';document.getElementById('modeTag').textContent='Gegen den Computer';
   const s=loadSave();if(s.test&&validShape(s.test.st)&&s.test.st.phase!=='done'){G=s.test.st;names=s.test.names||['Du','Kiki','Bodo','Mira'];mySeat=0;
     document.getElementById('bStart').textContent='Weiterspielen';document.getElementById('bNewTest').style.display=''}
   else{names=['Du','Kiki','Bodo','Mira'];G=newGame(4,loseSetting())}

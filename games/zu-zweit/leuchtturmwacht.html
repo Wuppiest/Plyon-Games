@@ -1,4 +1,5 @@
 <!DOCTYPE html><html lang="de"><head>
+<script src="../../assets/speicher.js"></script>
 <script src="../../assets/icons.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Leuchtturmwacht</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-user-select:none;user-select:none}
@@ -25,6 +26,7 @@ button.sec{background:#cfe3f2;box-shadow:0 3px 0 #7aa0bd}
 #flash{position:fixed;top:40%;left:50%;transform:translateX(-50%);background:rgba(13,27,42,.9);padding:10px 16px;border-radius:12px;opacity:0;transition:opacity .3s;pointer-events:none;text-align:center;max-width:90vw}
 #test{display:none;position:fixed;bottom:70px;left:12px;font-size:11px;opacity:.6}
 #nowebgl{display:none;position:fixed;inset:0;align-items:center;justify-content:center;padding:30px;text-align:center;font-size:18px}
+#pauseB{top:92px}#turn{max-width:46vw}@media (max-width:520px){.pl{min-width:88px}}
 </style></head><body>
 <canvas id="cv"></canvas>
 <div class="bar" id="top">
@@ -34,7 +36,7 @@ button.sec{background:#cfe3f2;box-shadow:0 3px 0 #7aa0bd}
 </div>
 <button id="pauseB" class="sec" aria-label="Pause">II</button>
 <div class="bar" id="bot"><button id="undo" class="sec">Zurück</button><button id="ok">Leuchten!</button></div>
-<div id="flash"></div><div id="test">Testmodus gegen den Leuchtbot</div>
+<div id="flash"></div><div id="test">Gegen den Leuchtbot</div>
 <div id="nowebgl"><div>Dein Gerät kann leider keine 3D-Grafik zeigen. Probiere einen anderen Browser.</div></div>
 <div class="ov" id="intro" style="display:flex"><div class="box">
  <h1>Leuchtturmwacht</h1>

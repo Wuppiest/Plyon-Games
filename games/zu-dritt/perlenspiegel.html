@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
+<script src="../../assets/speicher.js"></script>
 <script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -685,7 +686,7 @@ addEventListener('message', function (e) {
     if (G.safe) { G.S = G.safe.S; G.ver = G.safe.ver; G.turn = G.safe.turn; G.safe = null; syncAll(G.S, false); G.busy = false; G.last = null; marks(); hud(); }
   }
 });
-// ---------- Testmodus (ohne Plyon) ----------
+// ---------- Gegen den Computer ----------
 var testT = 0;
 function startTest() {
   G.mode = 'test'; G.seat = 0; G.names = BOT_NAMEN.slice(); G.S = newState(Math.random() * 2e9); G.turn = 0; G.ver = 0; G.status = 'play'; G.over = false; G.busy = false; G.sel = -1; G.mv = []; G.last = null; G.resigned = false; G.clock = null;

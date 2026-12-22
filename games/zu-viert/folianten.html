@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
+<script src="../../assets/speicher.js"></script>
 <script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -99,7 +100,7 @@ body.land #players{grid-template-columns:1fr}
   <div class="col">
     <button id="pResume" class="main">Weiterspielen</button>
     <button id="pHow">So geht's</button>
-    <button id="pNew" hidden>Neue Testpartie</button>
+    <button id="pNew" hidden>Neue Partie</button>
     <button id="pResign" class="ghost">Aufgeben</button>
   </div>
 </div></div>
@@ -110,7 +111,7 @@ body.land #players{grid-template-columns:1fr}
   <h1 id="endH" style="font-size:36px">Ende</h1>
   <p id="endT" class="tag"></p>
   <div id="rank"></div>
-  <div class="col"><button id="eAgain" class="main" hidden>Neue Testpartie</button><button id="eLook">Brett ansehen</button></div>
+  <div class="col"><button id="eAgain" class="main" hidden>Neue Partie</button><button id="eLook">Brett ansehen</button></div>
 </div></div>
 <div id="toast"></div>
 
@@ -432,7 +433,7 @@ function updateBar(){const my=myTurn()&&!busy&&!anim;const res=S?S.pc.filter(q=>
   $('bFlip').hidden=!(my&&sel&&!pending);$('bDrop').hidden=!(my&&canDrop&&!dropMode&&!pending);$('bDrop').textContent='Einsetzen ('+res+')';
   $('bPol').hidden=!(my&&dropMode);$('bPol').textContent='Pol: '+(dropPol>0?'+ (gold)':'− (lila)');
   $('bCancel').hidden=!(my&&(sel||pending||dropMode));$('bOk').hidden=!(my&&pending);
-  let h='';if(!S)h='';else if(S.done)h='Tippe auf ☰ für das Menü.';else if(!myTurn())h=mode==='plyon'&&S.turn!==mySeat?'Warte auf den Zug. Du kannst Plyon schließen und später weiterspielen.':'Die anderen sind am Zug …';
+  let h='';if(!S)h='';else if(S.done)h='Tippe auf ☰ für das Menü.';else if(!myTurn())h=mode==='plyon'&&S.turn!==mySeat?'Warte auf den Zug. Du kannst das Spiel schließen und später weiterspielen.':'Die anderen sind am Zug …';
   else if(pending)h='Pfeile zeigen, was passiert. Bestätigen?';else if(dropMode)h='Tippe ein freies Heimatfeld. Pol wählen mit dem Knopf.';else if(sel)h='Tippe ein Ziel (1–2 Felder) oder polst um.';else h='Tippe eine deiner Folianten an.';
   $('hint').textContent=h;}
 let lt=0;function layoutSoon(){clearTimeout(lt);lt=setTimeout(()=>{const before=[BX,BY,CS].join();layoutMeasureOnly();if([BX,BY,CS].join()!==before){buildSprites();buildBg();}},30);}
@@ -486,7 +487,7 @@ function openPause(){if(!$('startOv').hidden||!$('howOv').hidden)return;paused=t
 function resume(){paused=false;$('pauseOv').hidden=true;}
 $('menuBtn').onclick=()=>{initAudio();openPause();};$('pResume').onclick=resume;
 $('pHow').onclick=()=>{$('pauseOv').hidden=true;openHow(()=>{$('pauseOv').hidden=false;});};
-$('pNew').onclick=()=>ask('Neue Testpartie?','Die laufende Testpartie geht verloren.',()=>{resume();startTest(true);});
+$('pNew').onclick=()=>ask('Neue Partie?','Die laufende Partie geht verloren.',()=>{resume();startTest(true);});
 $('pResign').onclick=()=>ask('Wirklich aufgeben?','Deine Folianten verlassen die Bibliothek. Die anderen spielen weiter.',()=>{resume();resign();});
 function ask(h,t,yes){$('dlgH').textContent=h;$('dlgT').textContent=t;$('dlgOv').hidden=false;$('dlgYes').onclick=()=>{$('dlgOv').hidden=true;yes();};$('dlgNo').onclick=()=>{$('dlgOv').hidden=true;};}
 function resign(){if(mode==='plyon'){send({type:'plyon:mp:resign'});S.out[mySeat]=true;clearSel();renderHud();toast('Du hast aufgegeben.');return;}
@@ -557,9 +558,9 @@ function drawTitle(){const c=$('titleC'),g=c.getContext('2d');const d=DPR;DPR=1;
 function showStartPlyon(){const b=$('startBtns');b.innerHTML='';const p=document.createElement('p');p.className='tag';p.textContent='Du spielst für '+HOUSE[mySeat]+'.';p.style.color=COLORS[mySeat];b.appendChild(p);
   const go=document.createElement('button');go.className='main';go.textContent='Zur Partie';go.onclick=()=>{initAudio();$('startOv').hidden=true;layout();if(myTurn())SFX.turn();};
   const how=document.createElement('button');how.textContent="So geht's";how.onclick=()=>{$('startOv').hidden=true;openHow(()=>{$('startOv').hidden=false;});};b.appendChild(go);b.appendChild(how);}
-function showStartTest(){const b=$('startBtns');b.innerHTML='<p class="tag">Testmodus: Du gegen drei Computer-Häuser.</p>';
+function showStartTest(){const b=$('startBtns');b.innerHTML='<p class="tag">Du gegen drei Computer-Häuser.</p>';
   if(SAVE.test&&SAVE.test.S&&!SAVE.test.S.done&&validShape(SAVE.test.S,SAVE.test.S.n)){const c=document.createElement('button');c.className='main';c.textContent='Weiterspielen';c.onclick=()=>{initAudio();$('startOv').hidden=true;startTest(false);};b.appendChild(c);}
-  const n=document.createElement('button');n.className=b.children.length>1?'':'main';n.textContent='Neue Testpartie';n.onclick=()=>{initAudio();$('startOv').hidden=true;startTest(true);};b.appendChild(n);
+  const n=document.createElement('button');n.className=b.children.length>1?'':'main';n.textContent='Neue Partie';n.onclick=()=>{initAudio();$('startOv').hidden=true;startTest(true);};b.appendChild(n);
   const how=document.createElement('button');how.textContent="So geht's";how.onclick=()=>{$('startOv').hidden=true;openHow(()=>{$('startOv').hidden=false;});};b.appendChild(how);}
 function startTest(fresh){mode='test';mySeat=0;names=['Du','Smaragda','Indigo','Bernhild'];clock=null;status='play';showEnd=false;lastMark=null;anim=null;busy=false;
   if(!fresh&&SAVE.test&&SAVE.test.S){S=SAVE.test.S;}else{S=newState(4,10);}SAVE.test={S,names};store();lastValid=S;clearSel();layout();syncDisp();renderHud();

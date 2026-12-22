@@ -20,8 +20,8 @@ export function boxFace(game, cover) {
   ];
 }
 
-// color, cover(game), card(game): Farbe, Bild und Modul zum Spiel. onPlay(modul), onOnline(game) und onClose() meldet die Box zurück.
-export function createDetail({ color, cover, card, onPlay, onOnline, onClose }) {
+// color, cover(game), card(game): Farbe, Bild und Modul zum Spiel. options: { get(game), set(game, schluessel, wert) } für die Einstellungen alleine. onPlay(modul), onOnline(game) und onClose() meldet die Box zurück.
+export function createDetail({ color, cover, card, options, onPlay, onOnline, onClose }) {
   let game = null, root = null, wrap, kase, lid, sheet, cart, from = null, anims = [], slots = [];
 
   const pose = (x, y, z) => `translate(${x}px,${y}px) scale(${z})`; // die rechte Hälfte ist die geschlossene Box
@@ -101,6 +101,16 @@ export function createDetail({ color, cover, card, onPlay, onOnline, onClose }) 
       el('h3', { textContent: 'Deine Bewertung' }), el('div', { className: 'rate-row' }, stars, verdict), form, status, note, list, more);
   }
 
+  // Einstellungen für das Spiel alleine (games/optionen.txt), merkt sich dieses Gerät
+  function settings(g) {
+    const now = options.get(g), words = v => typeof v === 'boolean' ? (v ? 'Ja' : 'Nein') : String(v).replace(/^./, c => c.toUpperCase());
+    return el('section', { className: 'sheet-set' }, el('h3', { textContent: g.online ? 'Einstellungen, wenn du alleine spielst' : 'Einstellungen' }), ...g.options.map(o => {
+      const id = `opt-${o.key}`, f = el('select', { id, onchange: () => options.set(g, o.key, o.values[f.selectedIndex]) }, ...o.values.map(v => el('option', { textContent: words(v) })));
+      f.selectedIndex = o.values.indexOf(now[o.key]);
+      return el('div', { className: 'lobby-opt' }, el('label', { htmlFor: id, textContent: o.name }), f);
+    }));
+  }
+
   function size() {
     if (!root) return;
     const vw = innerWidth, vh = innerHeight, side = vw > vh && vw >= 560;
@@ -124,7 +134,7 @@ export function createDetail({ color, cover, card, onPlay, onOnline, onClose }) 
     const play = el('button', { className: 'btn gold', textContent: 'Spielen', onclick: () => onPlay(cart) });
     sheet = el('div', { className: 'sheet' },
       el('h2', { id: 'detail-title', textContent: g.title }), el('p', { textContent: g.info || 'Zu diesem Spiel gibt es noch keine Beschreibung.' }), 
-      el('div', { className: 'sheet-go' }, play, ...(g.online && !LOCAL ? [el('button', { className: 'btn', textContent: 'Mit Freunden', onclick: () => onOnline(g) })] : [])), reviews(g));
+      el('div', { className: 'sheet-go' }, play, ...(g.online && !LOCAL ? [el('button', { className: 'btn', textContent: 'Mit Freunden', onclick: () => onOnline(g) })] : [])), ...(g.options ? [settings(g)] : []), reviews(g));
     const bg = el('div', { className: 'detail-bg', onclick: onClose });
     root = el('div', { className: 'detail', role: 'dialog', ariaModal: 'true' }, bg,
       el('div', { className: 'detail-in' }, wrap, sheet), el('button', { className: 'btn small detail-close', ariaLabel: 'Box schließen', textContent: '×', onclick: onClose }));

@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head>
+<script src="../../assets/speicher.js"></script>
 <script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -142,7 +143,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: none; }
 <div id="status">Lädt …</div>
 <div id="bestaetigen"><button class="knopf" id="kZurueck">✕ Zurück</button><button class="knopf haupt" id="kZug">✓ Zug machen</button></div>
 <div id="toast"></div>
-<div id="testbadge">Testmodus</div>
+<div id="testbadge">Gegen den Computer</div>
 
 <div class="schicht" id="menue"><div class="fenster">
   <h2 style="text-align:center">Menü</h2>
@@ -1326,7 +1327,7 @@ var Grafik = (function () {
   function zeigeStatus() {
     var G = aktiv(), el = $('status'), t, kl = '';
     var pos = G.rp.pos, schach = Regeln.imSchach(pos);
-    if (!G.gestartet) t = 'Warte auf Plyon …';
+    if (!G.gestartet) t = 'Warte auf die anderen …';
     else if (G.status !== 'play' || G.rp.ende) t = 'Partie vorbei' + (endeText(G) ? ' – ' + endeText(G).grund : '');
     else if (offen) { t = 'Zug machen?'; kl = 'meins'; }
     else if (binIchDran(G)) { t = schach ? 'Schach! Rette deinen König' : 'Du bist am Zug'; kl = schach ? 'schach' : 'meins'; }
@@ -1618,7 +1619,7 @@ var Grafik = (function () {
   }
   function beiFehler(d) {
     var G = P;
-    toast(typeof d.text === 'string' && d.text ? d.text : 'Plyon hat den Zug abgelehnt.');
+    toast(typeof d.text === 'string' && d.text ? d.text : 'Der Zug wurde abgelehnt.');
     Klang.fehler();
     if (!G) return;
     G.liste = G.bestaetigt.slice(); G.rp = Regeln.nachspielen(G.liste); G.wartet = false;
@@ -1908,7 +1909,7 @@ var Grafik = (function () {
     function schicke(msg) { setTimeout(function () { window.postMessage(msg, '*'); }, 30); }
     function neu(meineFarbe) {
       if (!meineFarbe) {
-        zeigeDialog('Testmodus', 'Hier spielt ein Computer die andere Seite, damit du alles ausprobieren kannst. In Plyon spielst du gegen echte Menschen. Welche Farbe willst du?',
+        zeigeDialog('Gegen den Computer', 'Hier spielt ein Computer die andere Seite, damit du alles ausprobieren kannst. In Plyon spielst du gegen echte Menschen. Welche Farbe willst du?',
           [['Weiß', 'haupt', function () { neu('w'); }], ['Schwarz', '', function () { neu('b'); }]]);
         return;
       }
@@ -1965,7 +1966,7 @@ var Grafik = (function () {
   setTimeout(function () {
     if (startGekommen) return;
     // In Plyon (also in einem iframe) gibt es nie einen Testmodus
-    if (parent !== window) { $('laden').textContent = 'Warte auf Plyon …'; return; }
+    if (parent !== window) { $('laden').textContent = 'Warte auf die anderen …'; return; }
     testmodus = true;
     $('testbadge').style.display = 'block';
     $('laden').style.opacity = 0; $('laden').style.pointerEvents = 'none'; setTimeout(function () { $('laden').style.display = 'none'; }, 500);

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
+<script src="../../assets/speicher.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Glasgarten</title>
@@ -624,7 +625,7 @@ function fillStart(){
   const add=(txt,act,cls)=>{const b=document.createElement('button');b.className='big'+(cls?' '+cls:'');b.textContent=txt;b.dataset.act=act;B.appendChild(b);};
   if(mode==='plyon')add('Zur Partie','go');
   else{if(SAVE.test&&SAVE.test.st&&SAVE.test.st.moves&&SAVE.test.st.moves.length<TOTAL)add('Weiterspielen','cont');add(SAVE.test?'Neue Übungspartie':'Übungspartie starten','fresh',SAVE.test?'alt':'');
-    const p=document.createElement('p');p.style.cssText='font-size:13px;opacity:.65';p.textContent='Übungsmodus: Du spielst gegen zwei Computer-Gärtner. In Plyon spielst du gegen echte Mitspieler.';B.appendChild(p);}
+    const p=document.createElement('p');p.style.cssText='font-size:13px;opacity:.65';p.textContent='Übungsmodus: Du spielst gegen zwei Computer-Gärtner. Echte Gegner gibt es über „Mit Freunden“.';B.appendChild(p);}
   $('newTestBtn').style.display=mode==='test'?'':'none';$('againBtn').style.display=mode==='test'?'':'none';
 }
 function begin(){show('startOv',false);started=true;audioInit();SFX.turn();updateHud();if(G&&G.moves.length>=TOTAL&&ended)setTimeout(showWin,400);}

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="de"><head>
+<script src="../../assets/speicher.js"></script>
 <script src="../../assets/icons.js"></script><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Dachsbau</title>
@@ -240,6 +241,6 @@ function loop(t){requestAnimationFrame(loop);const dt=Math.min(.05,(t-lt)/1000);
  fpsT+=dt;fpsN++;if(fpsT>3){if(fpsN/fpsT<28&&save.gfx>0)setGfx(save.gfx-1);fpsT=0;fpsN=0}}
 if(initGL()){resize();ui();requestAnimationFrame(loop);send({type:'plyon:mp:ready'});
  setTimeout(()=>{if(started)return;test=true;seat=0;names=['Du','Dachs-Bot'];
-  if(save.test&&valid(save.test.S)){load(save.test.S,false);ver=save.test.ver||0;if(mover(S)===1)setTimeout(botTurn,800)}else{S=newState(15);rebuild(S,true);beginTurn()}say('Testmodus gegen den Dachs-Bot');},1000)}
+  if(save.test&&valid(save.test.S)){load(save.test.S,false);ver=save.test.ver||0;if(mover(S)===1)setTimeout(botTurn,800)}else{S=newState(15);rebuild(S,true);beginTurn()}say('Gegen den Dachs-Bot');},1000)}
 addEventListener('beforeunload',()=>{if(renderer)renderer.dispose()});
 </script></body></html>

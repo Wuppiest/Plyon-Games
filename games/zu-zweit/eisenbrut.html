@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
+<script src="../../assets/speicher.js"></script>
 <script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="plyon:size" content="360x540">
@@ -70,6 +71,8 @@ body.land #goBtn{flex:1 1 100%}
 .seg{display:flex;gap:6px;margin-top:8px}.seg button{flex:1;min-height:48px;border-radius:12px;background:#2e1810;border:2px solid #5a2c1a;font-weight:700}
 .seg button.on{border-color:#ffb35a;background:#5a2a14}
 #shock{position:fixed;inset:0;z-index:8;pointer-events:none;display:none}
+body.land #pbtn{right:auto;left:4px;top:50px}
+@media (max-height:460px){body.land #hand{padding:6px 8px;gap:6px}body.land #cards{gap:4px}body.land .card{height:38px;border-width:1px}body.land .card canvas{width:30px;height:30px}body.land #btns{flex-wrap:nowrap}body.land #btns button{height:44px;font-size:12px;padding:0 4px}body.land #goBtn{flex:1.4}}
 </style>
 </head>
 <body>
@@ -86,7 +89,7 @@ body.land #goBtn{flex:1 1 100%}
 <p class="sub">Rostwüste. Zwei Brutmütter. Ein Magnetsturm.</p>
 <p>Brüte eiserne Monster aus, lass sie durch die wandernden Dünen marschieren und friss dich in die Brutmutter deines Gegners.</p>
 <span class="fsk">Ab 16</span>
-<p id="startInfo" style="font-size:13px;color:#c79a7c">Verbinde mit Plyon …</p>
+<p id="startInfo" style="font-size:13px;color:#c79a7c">Verbinde …</p>
 <button class="bt" id="bStart">Los geht's</button>
 <div class="row"><button class="bt alt" id="bNew" style="display:none">Neue Partie</button><button class="bt alt" id="bHow1">So geht's</button></div>
 </div></div>
@@ -857,7 +860,7 @@ function startTest(fresh){
  acts=[];work=null;sel=null;parts=[];twitch=[];if(dg)dg.clearRect(0,0,dec.width,dec.height);
  layout();buildCards();if(S.ply%2===seat)rebuild();refreshUI();
  if(S.ply%2!==seat)aiTurn();
- toast('Testmodus: du gegen die Gallbrut (Computer).');
+ toast('Du gegen die Gallbrut (Computer).');
 }
 function setPanic(on){panic=on;if(AC){if(on)AC.suspend();else if(!hidden)AC.resume();}}
 document.addEventListener('visibilitychange',()=>{hidden=document.hidden;if(AC){if(hidden)AC.suspend();else if(!panic)AC.resume();}});
@@ -887,7 +890,7 @@ setSnd(save.snd);syncGfx();
 layout();buildCards();refreshUI();
 if(window.parent!==window)post({type:'plyon:mp:ready'});
 let timerDone=false;
-setTimeout(()=>{timerDone=true;if(!plyonSeen){$('startInfo').textContent='Testmodus: du gegen den Computer';if(save.test&&save.test.S&&!save.test.S.over){$('bStart').textContent='Weiterspielen';$('bNew').style.display='block';}
+setTimeout(()=>{timerDone=true;if(!plyonSeen){$('startInfo').textContent='Du gegen den Computer';if(save.test&&save.test.S&&!save.test.S.over){$('bStart').textContent='Weiterspielen';$('bNew').style.display='block';}
  if(started&&mode==='wait')startTest(false);}},1000);
 requestAnimationFrame(loop);
 </script>

@@ -11,6 +11,12 @@ const store = {
   get(k) { try { const v = JSON.parse(localStorage.getItem('plyon.' + k)); return Array.isArray(v) ? v : []; } catch { return []; } },
   set(k, v) { try { localStorage.setItem('plyon.' + k, JSON.stringify(v)); } catch { /* privater Modus */ } },
 };
+// Einstellungen alleine, je Spiel: { id: { schluessel: wert } }
+const options = {
+  all() { try { return JSON.parse(localStorage.getItem('plyon.options')) ?? {}; } catch { return {}; } },
+  get(g) { const own = options.all()[g.id] ?? {}; return Object.fromEntries((g.options ?? []).map(o => [o.key, o.values.includes(own[o.key]) ? own[o.key] : o.std])); },
+  set(g, key, v) { const all = options.all(); store.set('options', { ...all, [g.id]: { ...all[g.id], [key]: v } }); },
+};
 const fold = s => s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
 
 let games = [], byId = new Map(), colorOf = new Map();
@@ -143,7 +149,7 @@ async function spin() {
 }
 
 /* Box, Spiel und Raum haben eigene Adressen (#box=<id>, #spiel=<id>, #freunde=<id>, #raum=<code>): lassen sich teilen, Zurück im Browser geht einen Schritt zurück */
-const detail = createDetail({ color: g => colorOf.get(g.category), cover, card: cart, onPlay: c => play(detail.game, c), onOnline: g => go('#freunde=' + encodeURIComponent(g.id)), onClose: () => inserting || back() });
+const detail = createDetail({ color: g => colorOf.get(g.category), cover, card: cart, options, onPlay: c => play(detail.game, c), onOnline: g => go('#freunde=' + encodeURIComponent(g.id)), onClose: () => inserting || back() });
 function go(hash, from) { history.pushState({ in: true }, '', hash); route(from); }
 function back() {
   if (history.state?.in) return history.back();
@@ -241,12 +247,18 @@ function start(game, net) {
   paintFav($('player-fav'), game);
   const src = (net || game.path).split('/').map(encodeURIComponent).join('/');
   const frame = el('iframe', { title: game.title, allow: 'fullscreen; autoplay; gamepad; accelerometer; gyroscope' });
-  loaded = new Promise(ok => { frame.onload = () => { if (!frame.src && !frame.srcdoc) return; frame.focus(); tame(frame); ok(); }; });
+  loaded = new Promise(ok => { frame.onload = () => { if (!frame.src && !frame.srcdoc) return; frame.focus(); tame(frame); if (!net) tell(frame, game); ok(); }; });
   if (game.mp && !net) loadAlone(frame, src); else frame.src = src;
   $('stage').replaceChildren(frame);
   if (net) online.attach(frame);
   fit();
 }
+// Das Spiel bekommt seine Einstellungen, sobald es da ist, und noch einmal, wenn es sich selbst bereit meldet
+function tell(frame, game) { if (game.options) frame.contentWindow?.postMessage({ type: 'plyon:settings', settings: options.get(game) }, '*'); }
+addEventListener('message', e => {
+  const frame = $('stage').firstChild;
+  if (e.data?.type === 'plyon:ready' && frame && e.source === frame.contentWindow && current && !online.code) tell(frame, current);
+});
 // Kleine Bühne: Das Spiel bekommt trotzdem seine Mindestgröße (plyon:size, sonst 430 px Höhe) und wird
 // dafür verkleinert. Sonst sind im Querformat Menüs und Startknöpfe abgeschnitten.
 function fit() {

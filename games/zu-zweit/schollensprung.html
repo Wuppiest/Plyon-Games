@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head>
+<script src="../../assets/speicher.js"></script>
 <script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -734,8 +735,8 @@ function fmtClock(ms) { ms = Math.max(0, ms); var s = Math.ceil(ms / 1000), m = 
 function updateUI() {
   var g = cur;
   $('chip').style.display = g && g.kind !== 'online' ? 'block' : 'none';
-  $('chip').textContent = g && g.kind === 'practice' ? '← Übung beenden' : 'Testmodus (ohne Plyon)';
-  if (!g || !g.st) { $('hint').textContent = 'Warte auf Plyon …'; return; }
+  $('chip').textContent = g && g.kind === 'practice' ? '← Übung beenden' : 'Gegen den Computer';
+  if (!g || !g.st) { $('hint').textContent = 'Warte auf die anderen …'; return; }
   var me = g.seat, other = 1 - me;
   [['plA', me], ['plB', other]].forEach(function (pair) {
     var el = $(pair[0]), s = pair[1];

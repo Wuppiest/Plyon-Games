@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head>
+<script src="../../assets/speicher.js"></script>
 <script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -87,7 +88,7 @@ body.side #menuBtn{position:absolute;top:max(10px,env(safe-area-inset-top));left
   <canvas class="demo" id="startDemo"></canvas>
   <p id="startTxt">Verbinde …</p>
   <button class="wide pri" id="btnGo" style="display:none">Los geht's!</button>
-  <button class="wide" id="btnNew" style="display:none">Neue Testpartie</button>
+  <button class="wide" id="btnNew" style="display:none">Neue Partie</button>
   <button class="wide" id="btnHelp1">So geht's</button>
 </div></div>
 
@@ -105,7 +106,7 @@ body.side #menuBtn{position:absolute;top:max(10px,env(safe-area-inset-top));left
   <button class="wide" id="pHelp">So geht's</button>
   <button class="wide" id="pSound">Ton: An</button>
   <button class="wide" id="pGfx">Grafik: Hoch</button>
-  <button class="wide" id="pNew" style="display:none">Neue Testpartie</button>
+  <button class="wide" id="pNew" style="display:none">Neue Partie</button>
   <button class="wide" id="pResign">Aufgeben</button>
 </div></div>
 
@@ -787,7 +788,7 @@ function showStartReady() {
   $('btnGo').style.display = '';
   if (G.mode === 'mp') { $('startTxt').textContent = 'Du spielst die ' + TEAM[G.seat] + ' gegen ' + (G.names[opp()] || 'deinen Gegner') + '.'; $('btnGo').textContent = 'Zur Partie'; $('btnNew').style.display = 'none'; }
   else { const cont = SAVE.test && valid(SAVE.test) && !outcome(SAVE.test) && SAVE.test.n > 0;
-    $('startTxt').textContent = 'Testspiel gegen den Papier-Bot.';
+    $('startTxt').textContent = 'Spiel gegen den Papier-Bot.';
     $('btnGo').textContent = cont ? 'Weiterspielen' : "Los geht's!"; $('btnNew').style.display = cont ? '' : 'none'; }
 }
 function dialog(title, text, yes) {
@@ -928,7 +929,7 @@ on('helpNext', () => { if (helpIdx < HELP.length - 1) { helpIdx++; renderHelp();
 on('pResume', () => setPaused(false));
 on('pSound', () => setSound(!SAVE.ton));
 on('pGfx', () => { SAVE.gfx = (SAVE.gfx + 2) % 3; saveNow(); gfxLabel(); layout(); });
-on('pNew', () => dialog('Neue Testpartie?', 'Die laufende Testpartie wird beendet.', () => { setPaused(false); startTest(true); }));
+on('pNew', () => dialog('Neue Partie?', 'Die laufende Partie wird beendet.', () => { setPaused(false); startTest(true); }));
 on('pResign', () => dialog('Wirklich aufgeben?', 'Dann gewinnt ' + (G.names[opp()] || 'dein Gegner') + ' diese Partie.', () => {
   setPaused(false);
   if (G.mode === 'mp') { post({ type: 'plyon:mp:resign' }); G.pending = true; updateHud(); }

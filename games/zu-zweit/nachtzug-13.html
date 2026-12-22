@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head>
+<script src="../../assets/speicher.js"></script>
 <script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -1842,7 +1843,7 @@ var V = (function () {
   }
   function beiFehler(d) {
     if (!G) return;
-    var text = String(d.text || 'Plyon hat den Zug nicht angenommen.');
+    var text = String(d.text || 'Der Zug wurde nicht angenommen.');
     // den letzten Stand, den Plyon bestätigt hat, neu laden
     var letzter = G.modus === 'online' ? online : (host && host._H ? { seat: G.seat, names: G.names, state: host._H.state, turn: host._H.turn, ver: host._H.ver, status: host._H.status } : null);
     if (letzter) beiStart(letzter, G.modus);
@@ -1982,13 +1983,13 @@ var V = (function () {
   try { if (parent !== window) parent.postMessage({ type: 'plyon:mp:ready' }, '*'); } catch (e) { }
   setTimeout(function () {
     if (startGekommen) return;
-    if (parent !== window) { hinweis.textContent = 'Warte auf Plyon …'; return; } // in Plyon nie ein Testmodus
+    if (parent !== window) { hinweis.textContent = 'Warte auf die anderen …'; return; } // in Plyon nie ein Testmodus
     tk.innerHTML = '';
-    var b = document.createElement('button'); b.className = 'haupt'; b.textContent = 'Einsteigen (Testmodus)';
+    var b = document.createElement('button'); b.className = 'haupt'; b.textContent = 'Einsteigen';
     b.onclick = function () { ersterTipp(); neuerTest('test'); };
     var h = document.createElement('button'); h.textContent = 'So geht\'s'; h.onclick = zeigeHilfe;
     tk.appendChild(b); tk.appendChild(h);
-    var p = document.createElement('p'); p.textContent = 'Ohne Plyon spielst du gegen den Computer.'; p.style.fontSize = '14px'; tk.appendChild(p);
+    var p = document.createElement('p'); p.textContent = 'Du spielst gegen den Computer.'; p.style.fontSize = '14px'; tk.appendChild(p);
   }, 1000);
 
   // für automatische Tests

@@ -11,6 +11,18 @@
   },
   "also": [
    "gegen-den-Bot/ambossgrund"
+  ],
+  "options": [
+   {
+    "key": "bot",
+    "name": "Bot",
+    "values": [
+     "leicht",
+     "mittel",
+     "schwer"
+    ],
+    "std": "mittel"
+   }
   ]
  },
  {
@@ -55,7 +67,29 @@
      "std": 12
     }
    ]
-  }
+  },
+  "options": [
+   {
+    "key": "bot",
+    "name": "Bot",
+    "values": [
+     "leicht",
+     "mittel",
+     "schwer"
+    ],
+    "std": "mittel"
+   },
+   {
+    "key": "ziel",
+    "name": "Punkte zum Sieg",
+    "values": [
+     8,
+     12,
+     16
+    ],
+    "std": 12
+   }
+  ]
  },
  {
   "id": "karten/blackjack",
@@ -144,7 +178,27 @@
   "category": "Horror",
   "path": "games/horror/blutbasar.html",
   "info": "Auf dem Monstermarkt geht ein Mörder um. Such Spuren, befrag die Händler und klag den Richtigen an.",
-  "cover": "games/horror/blutbasar.png"
+  "cover": "games/horror/blutbasar.png",
+  "options": [
+   {
+    "key": "blut",
+    "name": "Blut",
+    "values": [
+     true,
+     false
+    ],
+    "std": true
+   },
+   {
+    "key": "schreck",
+    "name": "Schreckmomente",
+    "values": [
+     true,
+     false
+    ],
+    "std": true
+   }
+  ]
  },
  {
   "id": "zu-viert/brandungsritt",
@@ -248,7 +302,29 @@
      "std": 15
     }
    ]
-  }
+  },
+  "options": [
+   {
+    "key": "bot",
+    "name": "Bot",
+    "values": [
+     "leicht",
+     "mittel",
+     "schwer"
+    ],
+    "std": "mittel"
+   },
+   {
+    "key": "runden",
+    "name": "Runden",
+    "values": [
+     12,
+     15,
+     20
+    ],
+    "std": 15
+   }
+  ]
  },
  {
   "id": "zu-viert/dinohupf",
@@ -282,7 +358,18 @@
   "category": "Action",
   "path": "games/action/dummy-massaker.html",
   "info": "Sie waren nur Testpuppen, dann haben sie die Augen aufgemacht. Halle 3 gehört dir und deinen Waffen. Ab 16.",
-  "cover": "games/action/dummy-massaker.png"
+  "cover": "games/action/dummy-massaker.png",
+  "options": [
+   {
+    "key": "blut",
+    "name": "Blut",
+    "values": [
+     true,
+     false
+    ],
+    "std": true
+   }
+  ]
  },
  {
   "id": "puzzle/echo",
@@ -375,6 +462,18 @@
   },
   "also": [
    "gegen-den-Bot/faltfeld"
+  ],
+  "options": [
+   {
+    "key": "bot",
+    "name": "Bot",
+    "values": [
+     "leicht",
+     "mittel",
+     "schwer"
+    ],
+    "std": "mittel"
+   }
   ]
  },
  {
@@ -569,7 +668,40 @@
      "std": true
     }
    ]
-  }
+  },
+  "options": [
+   {
+    "key": "bot",
+    "name": "Bot",
+    "values": [
+     "leicht",
+     "mittel",
+     "schwer"
+    ],
+    "std": "mittel"
+   },
+   {
+    "key": "ziel",
+    "name": "Punkte zum Sieg",
+    "values": [
+     100,
+     150,
+     200,
+     250,
+     300
+    ],
+    "std": 150
+   },
+   {
+    "key": "stapeln",
+    "name": "Ziehkarten stapeln",
+    "values": [
+     true,
+     false
+    ],
+    "std": true
+   }
+  ]
  },
  {
   "id": "abenteuer/gipfelruf",
@@ -577,7 +709,20 @@
   "category": "Abenteuer",
   "path": "games/abenteuer/gipfelruf.html",
   "info": "Kletter mit Kiri vom Strand bis zum Gipfel. Teil dir die Kraft gut ein und pack deinen Rucksack klug.",
-  "cover": "games/abenteuer/gipfelruf.png"
+  "cover": "games/abenteuer/gipfelruf.png",
+  "options": [
+   {
+    "key": "leben",
+    "name": "Leben am Berg",
+    "values": [
+     "ohne Grenze",
+     3,
+     5,
+     10
+    ],
+    "std": "ohne Grenze"
+   }
+  ]
  },
  {
   "id": "zu-dritt/glasgarten",
@@ -617,7 +762,29 @@
      "std": 10
     }
    ]
-  }
+  },
+  "options": [
+   {
+    "key": "bot",
+    "name": "Bot",
+    "values": [
+     "leicht",
+     "mittel",
+     "schwer"
+    ],
+    "std": "mittel"
+   },
+   {
+    "key": "ziel",
+    "name": "Punkte zum Sieg",
+    "values": [
+     8,
+     10,
+     14
+    ],
+    "std": 10
+   }
+  ]
  },
  {
   "id": "zu-dritt/heuhatz",
@@ -704,7 +871,28 @@
      "std": false
     }
    ]
-  }
+  },
+  "options": [
+   {
+    "key": "bot",
+    "name": "Bot",
+    "values": [
+     "leicht",
+     "mittel",
+     "schwer"
+    ],
+    "std": "mittel"
+   },
+   {
+    "key": "schlagzwang",
+    "name": "Schlagzwang",
+    "values": [
+     true,
+     false
+    ],
+    "std": false
+   }
+  ]
  },
  {
   "id": "zu-viert/kadaverkante",
@@ -767,7 +955,29 @@
      "std": 18
     }
    ]
-  }
+  },
+  "options": [
+   {
+    "key": "bot",
+    "name": "Bot",
+    "values": [
+     "leicht",
+     "mittel",
+     "schwer"
+    ],
+    "std": "mittel"
+   },
+   {
+    "key": "runden",
+    "name": "Runden",
+    "values": [
+     14,
+     18,
+     24
+    ],
+    "std": 18
+   }
+  ]
  },
  {
   "id": "arcade/kernschutz",
@@ -813,6 +1023,18 @@
   },
   "also": [
    "gegen-den-Bot/laternenfest"
+  ],
+  "options": [
+   {
+    "key": "bot",
+    "name": "Bot",
+    "values": [
+     "leicht",
+     "mittel",
+     "schwer"
+    ],
+    "std": "mittel"
+   }
   ]
  },
  {
@@ -841,7 +1063,29 @@
      "std": 3
     }
    ]
-  }
+  },
+  "options": [
+   {
+    "key": "bot",
+    "name": "Bot",
+    "values": [
+     "leicht",
+     "mittel",
+     "schwer"
+    ],
+    "std": "mittel"
+   },
+   {
+    "key": "ziel",
+    "name": "Schiffe zum Sieg",
+    "values": [
+     2,
+     3,
+     4
+    ],
+    "std": 3
+   }
+  ]
  },
  {
   "id": "zu-dritt/lianenflug",
@@ -958,7 +1202,41 @@
      "std": 20
     }
    ]
-  }
+  },
+  "options": [
+   {
+    "key": "bot",
+    "name": "Bot",
+    "values": [
+     "leicht",
+     "mittel",
+     "schwer"
+    ],
+    "std": "mittel"
+   },
+   {
+    "key": "ziel",
+    "name": "Tau zum Sieg",
+    "values": [
+     6,
+     8,
+     10,
+     12
+    ],
+    "std": 8
+   },
+   {
+    "key": "runden",
+    "name": "Runden",
+    "values": [
+     12,
+     16,
+     20,
+     24
+    ],
+    "std": 20
+   }
+  ]
  },
  {
   "id": "geschick/murmelwerk",
@@ -1032,19 +1310,60 @@
      "std": true
     }
    ]
-  }
+  },
+  "options": [
+   {
+    "key": "bot",
+    "name": "Bot",
+    "values": [
+     "leicht",
+     "mittel",
+     "schwer"
+    ],
+    "std": "mittel"
+   },
+   {
+    "key": "runden",
+    "name": "Runden",
+    "values": [
+     1,
+     3,
+     5,
+     7
+    ],
+    "std": 3
+   },
+   {
+    "key": "leben",
+    "name": "Leben",
+    "values": [
+     2,
+     3,
+     4,
+     5,
+     7,
+     9
+    ],
+    "std": 4
+   },
+   {
+    "key": "blut",
+    "name": "Blut",
+    "values": [
+     true,
+     false
+    ],
+    "std": true
+   }
+  ]
  },
  {
   "id": "puzzle/nature-puzzle",
   "title": "Nature Puzzle",
   "category": "Puzzle",
   "path": "games/puzzle/nature-puzzle.html",
-  "info": "Tausch die Puzzleteile, bis das Tierbild wieder stimmt.",
-  "cover": "games/puzzle/nature-puzzle.png",
-  "size": [
-   600,
-   600
-  ]
+  "info": "Tauschpuzzle mit Tierbildern: Was zusammenpasst, klebt aneinander. Als Reise, auf Zeit oder als Riesenpuzzle mit 64 Teilen.",
+  "cover": "games/puzzle/nature-puzzle.png"
  },
  {
   "id": "strategie/nebelwaechter",
@@ -1101,12 +1420,8 @@
   "title": "Patience Garden",
   "category": "Simulation",
   "path": "games/simulation/patience-garden.html",
-  "info": "Pflanz Samen, warte in Ruhe und ernte. Zwanzig Bäume warten auf deinen Garten.",
-  "cover": "games/simulation/patience-garden.png",
-  "size": [
-   400,
-   560
-  ]
+  "info": "Pflanz und gieß 20 verschiedene Bäume, verkauf die Ernte und kauf neue Beete. Dein Garten wächst weiter, auch wenn das Spiel zu ist.",
+  "cover": "games/simulation/patience-garden.png"
  },
  {
   "id": "zu-dritt/perlenspiegel",
@@ -1146,7 +1461,29 @@
      "std": 5
     }
    ]
-  }
+  },
+  "options": [
+   {
+    "key": "bot",
+    "name": "Bot",
+    "values": [
+     "leicht",
+     "mittel",
+     "schwer"
+    ],
+    "std": "mittel"
+   },
+   {
+    "key": "ziel",
+    "name": "Punkte zum Sieg",
+    "values": [
+     3,
+     5,
+     7
+    ],
+    "std": 5
+   }
+  ]
  },
  {
   "id": "geschick/plaetzchenwirbel",
@@ -1192,7 +1529,39 @@
      "std": 25
     }
    ]
-  }
+  },
+  "options": [
+   {
+    "key": "bot",
+    "name": "Bot",
+    "values": [
+     "leicht",
+     "mittel",
+     "schwer"
+    ],
+    "std": "mittel"
+   },
+   {
+    "key": "ziel",
+    "name": "Punkte zum Sieg",
+    "values": [
+     6,
+     8,
+     12
+    ],
+    "std": 8
+   },
+   {
+    "key": "runden",
+    "name": "Züge pro Spieler",
+    "values": [
+     15,
+     25,
+     40
+    ],
+    "std": 25
+   }
+  ]
  },
  {
   "id": "zu-zweit/porzellanmaske",
@@ -1323,7 +1692,19 @@
      "own": true
     }
    ]
-  }
+  },
+  "options": [
+   {
+    "key": "bot",
+    "name": "Bot",
+    "values": [
+     "leicht",
+     "mittel",
+     "schwer"
+    ],
+    "std": "mittel"
+   }
+  ]
  },
  {
   "id": "simulation/schienenbaron",
@@ -1372,6 +1753,18 @@
   },
   "also": [
    "gegen-den-Bot/schollensprung"
+  ],
+  "options": [
+   {
+    "key": "bot",
+    "name": "Bot",
+    "values": [
+     "leicht",
+     "mittel",
+     "schwer"
+    ],
+    "std": "mittel"
+   }
   ]
  },
  {
@@ -1720,7 +2113,29 @@
   "category": "Horror",
   "path": "games/horror/tiefschicht.html",
   "info": "Film in den U-Bahn-Schächten das Unheimliche und komm lebend wieder raus. Jedes Wesen hat seine eigenen Regeln.",
-  "cover": "games/horror/tiefschicht.png"
+  "cover": "games/horror/tiefschicht.png",
+  "options": [
+   {
+    "key": "schwierigkeit",
+    "name": "Schwierigkeit",
+    "values": [
+     "leicht",
+     "normal",
+     "schwer"
+    ],
+    "std": "normal"
+   },
+   {
+    "key": "frist",
+    "name": "Tage pro Ziel",
+    "values": [
+     3,
+     5,
+     7
+    ],
+    "std": 3
+   }
+  ]
  },
  {
   "id": "puzzle/trainswitch",
@@ -1743,9 +2158,8 @@
   "title": "VOID",
   "category": "Arcade",
   "path": "games/arcade/void.html",
-  "info": "Kurv mit deinem Schiff durchs Nichts und schieß dich frei, bevor dich der Void verschluckt.",
-  "cover": "games/arcade/void.png",
-  "keys": true
+  "info": "Raumschiff gegen Weltraumwesen: Ziel mit Maus oder Finger, sammel Sterne und besieg alle fünf Wellen einen Boss.",
+  "cover": "games/arcade/void.png"
  },
  {
   "id": "puzzle/volt",
@@ -1775,6 +2189,18 @@
   },
   "also": [
    "gegen-den-Bot/werbinich"
+  ],
+  "options": [
+   {
+    "key": "bot",
+    "name": "Bot",
+    "values": [
+     "leicht",
+     "mittel",
+     "schwer"
+    ],
+    "std": "mittel"
+   }
   ]
  },
  {
@@ -1815,7 +2241,52 @@
   "category": "Puzzle",
   "path": "games/puzzle/wortballon.html",
   "info": "Rate das Wort und halte deinen Ballon in der Luft. Jeder falsche Buchstabe lässt ihn sinken.",
-  "cover": "games/puzzle/wortballon.png"
+  "cover": "games/puzzle/wortballon.png",
+  "size": [
+   360,
+   560
+  ],
+  "options": [
+   {
+    "key": "schwierigkeit",
+    "name": "Schwierigkeit",
+    "values": [
+     "leicht",
+     "normal",
+     "schwer"
+    ],
+    "std": "normal"
+   },
+   {
+    "key": "fehler",
+    "name": "Fehler bis zum Platzen",
+    "values": [
+     5,
+     8,
+     12
+    ],
+    "std": 8
+   },
+   {
+    "key": "zeitjagd",
+    "name": "Sekunden bei der Zeitjagd",
+    "values": [
+     60,
+     120,
+     180
+    ],
+    "std": 120
+   },
+   {
+    "key": "hilfen",
+    "name": "Hilfen",
+    "values": [
+     true,
+     false
+    ],
+    "std": true
+   }
+  ]
  },
  {
   "id": "zu-dritt/wuergranke",
@@ -1865,6 +2336,18 @@
   },
   "also": [
    "gegen-den-Bot/zahnwerk"
+  ],
+  "options": [
+   {
+    "key": "bot",
+    "name": "Bot",
+    "values": [
+     "leicht",
+     "mittel",
+     "schwer"
+    ],
+    "std": "mittel"
+   }
   ]
  },
  {

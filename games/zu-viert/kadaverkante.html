@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="de">
 <head>
+<script src="../../assets/speicher.js"></script>
 <script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -75,6 +76,7 @@ button:disabled{opacity:.4;filter:grayscale(.6)}
 #scare{position:fixed;inset:0;z-index:40;display:none;pointer-events:none}
 #rank div{display:flex;justify-content:space-between;padding:8px 10px;border-radius:10px;background:#120c14;margin-bottom:6px;font-weight:700}
 #webglMsg{display:none}
+@media (max-width:900px){.ini{top:auto!important;bottom:4px!important}}
 </style>
 </head>
 <body>
@@ -813,7 +815,7 @@ function renderCards(){
 function renderCtl(){
   renderCards();const S=G.S;let st='';
   const mine=myTurn();
-  if(!S)st='Warte auf Plyon …';
+  if(!S)st='Warte auf die anderen …';
   else if(anim)st='Die Runde läuft …';
   else if(S.fin||G.status==='done')st='Die Nacht ist vorbei.';
   else if(G.resigned)st='Du hast aufgegeben – die anderen spielen weiter.';
@@ -956,7 +958,7 @@ function startTest(){
   if(G.gotStart)return;G.test=true;G.seat=0;G.names=['Du','Grit','Knochen-Kai','Madame Made'];applySettings({});
   const t=SAVE.test;
   if(t&&t.S&&validState(t.S)&&!t.S.fin&&t.S.n===4){G.S=t.S;G.ver=t.ver||0;G.turn=nextTurn(G.S)}else{G.S=newState(4,G.R);G.ver=0;G.turn=0}
-  G.status='play';$('testNote').textContent='Testmodus: Du spielst gegen 3 Computer-Gegner. In Plyon spielst du gegen echte Leute.';
+  G.status='play';$('testNote').textContent='Du spielst gegen 3 Computer-Gegner. Echte Gegner gibt es über „Mit Freunden“.';
   setupView();refresh();botTick();
 }
 function saveTest(){SAVE.test=G.S&&!G.S.fin?{S:G.S,ver:G.ver}:null;store()}

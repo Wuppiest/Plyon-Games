@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
+<script src="../../assets/speicher.js"></script>
 <script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -139,7 +140,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0}
 
 <div id="toast"></div>
 <div id="bubble"></div>
-<div id="testTag">TESTMODUS</div>
+<div id="testTag">ÜBUNG</div>
 
 <script>
 'use strict';
@@ -566,10 +567,10 @@ addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelecto
 document.addEventListener('visibilitychange', () => { try { AC && (document.hidden ? AC.suspend() : AC.resume()); } catch (e) { /* egal */ } });
 
 buildBoard(); syncMenu(); render(); fit(); setTimeout(fit, 300);
-// In Plyon kommt „start“ von Plyon. Ohne Plyon (Datei direkt geöffnet) nach 1 Sekunde: Testmodus gegen den Computer.
+// In Plyon kommt „start“ von Plyon. Ohne Plyon (Datei direkt geöffnet) nach 1 Sekunde: Gegen den Computer.
 try { parent.postMessage({ type: 'plyon:mp:ready' }, '*'); } catch (e) { /* egal */ }
 if (parent === window) setTimeout(() => { if (!G.inPlyon) { Test.start(); render(); } }, 1000);
-else $('startInfo').textContent = 'Warte auf Plyon …';
+else $('startInfo').textContent = 'Warte auf die anderen …';
 </script>
 </body>
 </html>
