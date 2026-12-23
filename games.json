@@ -2538,7 +2538,7 @@
   "title": "Ofenmaus",
   "category": "Geschick",
   "path": "games/geschick/ofenmaus.html",
-  "info": "Du bist die Maus in der Backstube. Hol Teig, back ihn fertig und bedien die Kunden, bevor die drei Minuten um sind.",
+  "info": "Pina backt für die ganze Winterstraße: Teig holen, ausstechen, goldbraun backen, verzieren. Zwölf Schichten, Kater Mops und eine lange Schicht für die Bestenliste.",
   "cover": "games/geschick/ofenmaus.webp",
   "wide": "games/geschick/ofenmaus-breit.webp",
   "logo": "games/geschick/ofenmaus-schrift.webp",
@@ -2546,8 +2546,9 @@
   "board": {
    "unit": "Punkte"
   },
-  "color": "#c9793f",
-  "shade": "#e4d3bd",
+  "color": "#c8553a",
+  "shade": "#5a2413",
+  "top": true,
   "added": "2026-12-21"
  },
  {

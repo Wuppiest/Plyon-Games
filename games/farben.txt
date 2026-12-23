@@ -45,7 +45,7 @@ nachtlandung: #a8702f #312012
 nachtzug-13: #8f3a2a #170a06
 nebelwaechter: #3f9ed0 #d0e9dd oben
 nussflitzer: #c4571b #513f1f oben
-ofenmaus: #c9793f #e4d3bd
+ofenmaus: #c8553a #5a2413 oben
 perlenspiegel: #157f95 #244a53 oben
 pilzpost: #d0342c #505538 oben
 plaetzchenwirbel: #b8392f #655544
