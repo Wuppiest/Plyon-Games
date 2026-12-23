@@ -52,7 +52,7 @@
  "arcade/quakflut": {"t": "Quak|flut", "f": "chango", "h": [0.52, 0.42, 1.12], "q": [0.5, 0.5, 1], "p": "o", "a": "#0d4a35", "c": "#2f9f72", "hm": 0.3, "n": 0.2, "over": 1},
  "abenteuer/riffretter": { "t": "Riff|retter", "f": "titan-one", "h": [0.55, 0.46, 1.02], "q": [0.45, 0.52, 1.12], "p": "o", "a": "#fff6c8", "c": "#1c8fae", "hm": 0.3, "n": 0.6 },
  "rennen/rodelstern": { "t": "Rodel|stern", "f": "kaushan-script", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#ffffff", "c": "#cf5a2f", "s": "#123a6a", "hm": 0.3 },
- "zu-dritt/sandschlund": { "t": "Sand|schlund", "f": "trade-winds", "h": [0.5, 0.62, 1], "q": [0.44, 0.46, 1.25], "p": "u", "a": "#ffe3b0", "c": "#c96a2c", "n": 0.5, "over": 1 },
+ "zu-dritt/sandschlund": { "t": "Sand|schlund", "f": "trade-winds", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "u", "a": "#ffe9b8", "c": "#c4622a", "s": "#4f240e", "hm": 0.2, "nc": "#3c1c0a" },
  "zu-zweit/schach3d": { "t": "Schach|3D", "f": "playfair-display", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#fff3d6", "c": "#2f7a5c", "hm": 0.24, "n": 0.55, "nc": "#2a1208" },
  "simulation/schienenbaron": { "t": "Schienen|baron", "f": "alfa-slab-one", "h": [0.5, 0.36, 1], "q": [0.45, 0.48, 1.1], "p": "o", "a": "#0c3a5e", "b": "#ffffff", "c": "#d0432c", "hm": 0.3, "n": 0.35, "over": 1 },
  "zu-viert/schneewalze": { "t": "Schnee|walze", "f": "dela-gothic-one", "h": [0.5, 0.56, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#ffffff", "b": "#1d3f6b", "c": "#3f86c8", "hm": 0.3, "n": 0.2, "nc": "#1f5fa8" },

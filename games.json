@@ -3321,19 +3321,45 @@
   "title": "Sandschlund",
   "category": "Multiplayer",
   "path": "games/zu-dritt/sandschlund.html",
-  "info": "Drei Käfer-Clans holen Sonnensteine, und in der Mitte wartet der hungrige Sandschlund.",
+  "info": "Schick deine Käfer los und bring Sonnensteine ins Nest. In der Mitte wartet ein hungriger Wurm.",
   "cover": "games/zu-dritt/sandschlund.webp",
   "wide": "games/zu-dritt/sandschlund-breit.webp",
   "logo": "games/zu-dritt/sandschlund-schrift.webp",
-  "mp": true,
   "online": {
-   "3": "games/zu-dritt/sandschlund.html"
+   "2": "games/zu-dritt/sandschlund.html",
+   "3": "games/zu-dritt/sandschlund.html",
+   "4": "games/zu-dritt/sandschlund.html"
   },
   "studio": "Phion Studios",
-  "color": "#c96a2c",
-  "shade": "#603b21",
+  "board": {
+   "unit": "Siege in Folge",
+   "modes": [
+    [
+     "schwer",
+     "Schwere Bots"
+    ],
+    [
+     "mittel",
+     "Mittlere Bots"
+    ]
+   ]
+  },
+  "color": "#c4622a",
+  "shade": "#4f240e",
   "added": "2026-12-21",
   "settings": {
+   "2": [
+    {
+     "key": "runden",
+     "name": "Runden",
+     "values": [
+      8,
+      12,
+      16
+     ],
+     "std": 12
+    }
+   ],
    "3": [
     {
      "key": "runden",
@@ -3345,8 +3371,52 @@
      ],
      "std": 12
     }
+   ],
+   "4": [
+    {
+     "key": "runden",
+     "name": "Runden",
+     "values": [
+      8,
+      12,
+      16
+     ],
+     "std": 12
+    }
    ]
-  }
+  },
+  "options": [
+   {
+    "key": "bot",
+    "name": "Bot",
+    "values": [
+     "leicht",
+     "mittel",
+     "schwer"
+    ],
+    "std": "mittel"
+   },
+   {
+    "key": "gegner",
+    "name": "Gegner",
+    "values": [
+     1,
+     2,
+     3
+    ],
+    "std": 2
+   },
+   {
+    "key": "runden",
+    "name": "Runden",
+    "values": [
+     8,
+     12,
+     16
+    ],
+    "std": 12
+   }
+  ]
  },
  {
   "id": "zu-zweit/schach3d",

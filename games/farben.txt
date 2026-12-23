@@ -54,7 +54,7 @@ porzellanmaske: #8f2f2a #120c09
 quakflut: #2f9f72 #adbf97 oben
 riffretter: #1c8fae #645a3e oben
 rodelstern: #cf5a2f #123a6a oben
-sandschlund: #c96a2c #603b21
+sandschlund: #c4622a #4f240e
 schach3d: #2f7a5c #4a4743 oben
 schienenbaron: #d0432c #385d4a oben
 schneewalze: #3f86c8 #eff1f1 oben
