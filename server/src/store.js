@@ -25,6 +25,7 @@ export class Store extends DurableObject {
       CREATE INDEX IF NOT EXISTS by_pts ON scores (game, mode, pts DESC, at);
       CREATE TABLE IF NOT EXISTS limits (key TEXT PRIMARY KEY, n INTEGER, until INTEGER) WITHOUT ROWID;
       CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT) WITHOUT ROWID;`);
+    this.sql.exec("DELETE FROM scores WHERE game = 'arcade/stack' AND name = 'Test' AND pts = 1"); // einmalig: eigener Testeintrag, danach wieder raus
     this.sql.exec("INSERT OR IGNORE INTO meta VALUES ('salt', ?)", crypto.randomUUID() + crypto.randomUUID());
     this.salt = this.one("SELECT v FROM meta WHERE k = 'salt'").v;
     ctx.waitUntil(ctx.storage.getAlarm().then(a => a ?? ctx.storage.setAlarm(Date.now() + MIN)));
