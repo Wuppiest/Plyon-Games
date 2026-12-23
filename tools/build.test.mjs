@@ -28,12 +28,13 @@ test('findet Spiele, Kategorien, Titel und Cover', () => {
   put('games/einstellungen.txt', '# Hinweis: x=Y: 1\nsnake: quatsch\nduell: runden=Runden: 3, 5*; blut=Blut: ja, nein*; @ansicht=Ansicht: 3D, 2D\nzu-viert/duell: ziel=Ziel: 7\n');
   put('games/optionen.txt', 'gegen-den-Bot/duell: bot=Bot: leicht, mittel*\nblock: ton=Ton: ja*, nein\n');
   put('games/infos.txt', '# Hinweis: nichts\nduell: Zwei gegen: alle\nlose: x\npuzzle/block: Klötze\n');
+  put('games/studios.txt', '# Hinweis: *\nA & B: *\nZwei Leute: duell, puzzle/block, gibtsnicht\n');
   put('games/lose.html', '<meta name="plyon:info" content="Eigener Text">');
   put('games/ordner/index.html');
   const { games, warnings } = scan(root);
   const by = Object.fromEntries(games.map(g => [g.id, g]));
   assert.equal(games.length, 9);
-  assert.deepEqual(by['arcade/snake'], { id: 'arcade/snake', title: 'Snake & Co', category: 'Arcade', path: 'games/arcade/snake.html', cover: 'games/arcade/snake.png', keys: true, online: { 2: 'games/arcade/snake.html', 3: 'games/arcade/snake.html' }, settings: { 2: [], 3: [] } });
+  assert.deepEqual(by['arcade/snake'], { id: 'arcade/snake', title: 'Snake & Co', category: 'Arcade', path: 'games/arcade/snake.html', cover: 'games/arcade/snake.png', keys: true, online: { 2: 'games/arcade/snake.html', 3: 'games/arcade/snake.html' }, settings: { 2: [], 3: [] }, studio: 'A & B' });
   assert.equal(by['arcade/mein-spiel'].title, 'Mein Spiel');
   assert.equal(by['puzzle/block'].category, 'Knobeln');
   assert.deepEqual(by['puzzle/block'].size, [600, 500]);
@@ -43,7 +44,7 @@ test('findet Spiele, Kategorien, Titel und Cover', () => {
   assert.equal(by['puzzle/solo/solo'].path, 'games/puzzle/solo/solo.html');
   assert.equal(by['lose'].category, 'Sonstige');
   assert.equal(by['ordner'].title, 'Ordner');
-  assert.deepEqual(by['zu-zweit/duell'], { id: 'zu-zweit/duell', title: 'Duell', category: 'Multiplayer', path: 'games/gegen-den-Bot/duell.html', info: 'Zwei gegen: alle', options: [{ key: 'bot', name: 'Bot', values: ['leicht', 'mittel'], std: 'mittel' }],
+  assert.deepEqual(by['zu-zweit/duell'], { id: 'zu-zweit/duell', title: 'Duell', category: 'Multiplayer', path: 'games/gegen-den-Bot/duell.html', info: 'Zwei gegen: alle', studio: 'Zwei Leute', options: [{ key: 'bot', name: 'Bot', values: ['leicht', 'mittel'], std: 'mittel' }],
     online: { 2: 'games/zu-zweit/duell.html', 4: 'games/zu-viert/duell.html' }, also: ['gegen-den-Bot/duell', 'zu-viert/duell'],
     settings: { 2: [{ key: 'runden', name: 'Runden', values: [3, 5], std: 5 }, { key: 'blut', name: 'Blut', values: [true, false], std: false }, { key: 'ansicht', name: 'Ansicht', values: ['3D', '2D'], std: '3D', own: true }],
       4: [{ key: 'ziel', name: 'Ziel', values: [7], std: 7 }] } });
@@ -54,7 +55,8 @@ test('findet Spiele, Kategorien, Titel und Cover', () => {
   assert.equal(by['zu-zweit/duell'].info, 'Zwei gegen: alle');
   assert.equal(by['lose'].info, 'Eigener Text');
   assert.equal(by['puzzle/block'].info, 'Klötze');
-  assert.equal(warnings.length, 2);
+  assert.equal(by['puzzle/block'].studio, 'Zwei Leute');
+  assert.equal(warnings.length, 3);
 });
 
 test('speicher.js: jedes Spiel hat seinen eigenen Speicher', () => {

@@ -36,6 +36,12 @@ export function scan(root) {
   const infoFile = join(root, 'games/infos.txt');
   const infos = new Map((existsSync(infoFile) ? readFileSync(infoFile, 'utf8').split('\n') : [])
     .map(l => l.match(/^([^#:\s][^:]*):\s*(.+)$/)).filter(Boolean).map(m => [m[1].trim(), m[2].trim()]));
+  // Studios, eine Zeile je Studio: "Studio: name, kategorie/name", * gilt für alle übrigen
+  const studioFile = join(root, 'games/studios.txt'), studios = new Map();
+  for (const l of existsSync(studioFile) ? readFileSync(studioFile, 'utf8').split('\n') : []) {
+    const [, studio, names] = l.match(/^([^#:\s][^:]*):\s*(.+)$/) ?? [];
+    for (const n of names?.split(',') ?? []) studios.set(n.trim(), studio.trim());
+  }
   // Spiele, die online unter Freunden gehen, eine Zeile je Datei: "zu-dritt/name".
   // Kann eine Datei alles selbst, auch alleine: "karten/name 2-4"
   const onlineFile = join(root, 'games/online.txt');
@@ -123,7 +129,10 @@ export function scan(root) {
     for (const v of set) games.splice(games.indexOf(v.g), 1);
     games.push(JSON.parse(JSON.stringify(one)));
   }
+  for (const n of studios.keys()) if (n !== '*' && !games.some(g => g.id === n || g.id.split('/').pop() === n)) warnings.push(`games/studios.txt: "${n}" gibt es nicht`);
   for (const g of games) {
+    const studio = studios.get(g.id) ?? studios.get(g.id.split('/').pop()) ?? studios.get('*');
+    if (studio) g.studio = studio;
     if (g.online) Object.assign(g, settings(g.online));
     const own = of(solo, g.path);
     if (own) g.options = own;

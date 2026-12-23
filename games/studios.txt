@@ -1,0 +1,4 @@
+# Von wem die Spiele sind, steht auf der Box und in der Spielebox.
+# Eine Zeile je Studio: "Studio: name, kategorie/name". Das Studio mit * gilt für alle übrigen Spiele.
+Phion Studios: *
+BSK Coorperation: climbup, dummy-massaker, eis-racer, fly-a-plane, hollow-toll, nachtlandung, shopping-drifters, shovel-sand, taxinight, vice-legacy, world-conquerer

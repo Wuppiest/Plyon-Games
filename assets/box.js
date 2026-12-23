@@ -16,7 +16,7 @@ export function boxFace(game, cover) {
     el('span', { className: 'box-top', textContent: 'Plyon' }),
     el('span', { className: 'box-art' }, cover),
     ...(game.online ? [el('span', { className: 'tag', textContent: 'Multiplayer' })] : []),
-    el('span', { className: 'box-name', textContent: game.title }),
+    el('span', { className: 'box-name' }, el('b', { textContent: game.title }), ...(game.studio ? [el('small', { textContent: game.studio })] : [])),
   ];
 }
 
@@ -133,7 +133,7 @@ export function createDetail({ color, cover, card, options, onPlay, onOnline, on
     wrap = el('div', { className: 'case-wrap' }, kase);
     const play = el('button', { className: 'btn gold', textContent: 'Spielen', onclick: () => onPlay(cart) });
     sheet = el('div', { className: 'sheet' },
-      el('h2', { id: 'detail-title', textContent: g.title }), el('p', { textContent: g.info || 'Zu diesem Spiel gibt es noch keine Beschreibung.' }), 
+      el('h2', { id: 'detail-title', textContent: g.title }), ...(g.studio ? [el('p', { className: 'studio', textContent: `von ${g.studio}` })] : []), el('p', { textContent: g.info || 'Zu diesem Spiel gibt es noch keine Beschreibung.' }), 
       el('div', { className: 'sheet-go' }, play, ...(g.online && !LOCAL ? [el('button', { className: 'btn', textContent: 'Mit Freunden', onclick: () => onOnline(g) })] : [])), ...(g.options ? [settings(g)] : []), reviews(g));
     const bg = el('div', { className: 'detail-bg', onclick: onClose });
     root = el('div', { className: 'detail', role: 'dialog', ariaModal: 'true' }, bg,

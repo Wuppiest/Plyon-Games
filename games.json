@@ -12,6 +12,7 @@
   "also": [
    "gegen-den-Bot/ambossgrund"
   ],
+  "studio": "Phion Studios",
   "options": [
    {
     "key": "bot",
@@ -31,7 +32,8 @@
   "category": "Arcade",
   "path": "games/arcade/apple-worm.html",
   "info": "Kriech frei durch den Garten, friss Äpfel und werde der längste Wurm. Fährt dir einer in die Seite, gehören seine Äpfel dir.",
-  "cover": "games/arcade/apple-worm.png"
+  "cover": "games/arcade/apple-worm.png",
+  "studio": "Phion Studios"
  },
  {
   "id": "arcade/ball-catcher",
@@ -39,7 +41,8 @@
   "category": "Arcade",
   "path": "games/arcade/ball-catcher.html",
   "info": "Jahrmarkt bei Nacht: Fang die Bälle mit dem Korb, lass die Bomben fallen und nutz den Ballregen.",
-  "cover": "games/arcade/ball-catcher.png"
+  "cover": "games/arcade/ball-catcher.png",
+  "studio": "Phion Studios"
  },
  {
   "id": "zu-zweit/bibergraben",
@@ -54,6 +57,7 @@
   "also": [
    "gegen-den-Bot/bibergraben"
   ],
+  "studio": "Phion Studios",
   "settings": {
    "2": [
     {
@@ -103,6 +107,7 @@
    "3": "games/karten/blackjack.html",
    "4": "games/karten/blackjack.html"
   },
+  "studio": "Phion Studios",
   "settings": {
    "2": [
     {
@@ -179,6 +184,7 @@
   "path": "games/horror/blutbasar.html",
   "info": "Auf dem Monstermarkt geht ein Mörder um. Such Spuren, befrag die Händler und klag den Richtigen an.",
   "cover": "games/horror/blutbasar.png",
+  "studio": "Phion Studios",
   "options": [
    {
     "key": "blut",
@@ -211,6 +217,7 @@
   "online": {
    "4": "games/zu-viert/brandungsritt.html"
   },
+  "studio": "Phion Studios",
   "settings": {
    "4": [
     {
@@ -232,7 +239,8 @@
   "category": "Arcade",
   "path": "games/arcade/bubble-pop.html",
   "info": "Lass Blasen platzen, bevor sie oben ankommen. Bomben räumen alles ab, aber tipp bloß nicht auf die Quallen.",
-  "cover": "games/arcade/bubble-pop.png"
+  "cover": "games/arcade/bubble-pop.png",
+  "studio": "Phion Studios"
  },
  {
   "id": "puzzle/cipher",
@@ -240,7 +248,8 @@
   "category": "Puzzle",
   "path": "games/puzzle/cipher.html",
   "info": "Knack Geheimschriften gegen die Zeit: rückwärts, verschoben, durcheinander. Alle fünf Wörter kommt eine neue dazu.",
-  "cover": "games/puzzle/cipher.png"
+  "cover": "games/puzzle/cipher.png",
+  "studio": "Phion Studios"
  },
  {
   "id": "geschick/climbup",
@@ -248,7 +257,8 @@
   "category": "Geschick",
   "path": "games/geschick/climbup.html",
   "info": "Hüpf mit deinem Pogo-Stick über einen Berg aus geklautem Krempel bis ganz nach oben. Ein Fehler, und es geht abwärts.",
-  "cover": "games/geschick/climbup.png"
+  "cover": "games/geschick/climbup.png",
+  "studio": "BSK Coorperation"
  },
  {
   "id": "zu-viert/dachgebot",
@@ -261,6 +271,7 @@
   "online": {
    "4": "games/zu-viert/dachgebot.html"
   },
+  "studio": "Phion Studios",
   "settings": {
    "4": [
     {
@@ -289,6 +300,7 @@
   "also": [
    "gegen-den-Bot/dachsbau"
   ],
+  "studio": "Phion Studios",
   "settings": {
    "2": [
     {
@@ -337,6 +349,7 @@
   "online": {
    "4": "games/zu-viert/dinohupf.html"
   },
+  "studio": "Phion Studios",
   "settings": {
    "4": [
     {
@@ -359,6 +372,7 @@
   "path": "games/action/dummy-massaker.html",
   "info": "Sie waren nur Testpuppen, dann haben sie die Augen aufgemacht. Halle 3 gehört dir und deinen Waffen. Ab 16.",
   "cover": "games/action/dummy-massaker.png",
+  "studio": "BSK Coorperation",
   "options": [
    {
     "key": "blut",
@@ -377,7 +391,8 @@
   "category": "Puzzle",
   "path": "games/puzzle/echo.html",
   "info": "Merk dir, in welcher Reihenfolge die Kristalle leuchten. Auch rückwärts oder als Karussell, bei dem sie wandern.",
-  "cover": "games/puzzle/echo.png"
+  "cover": "games/puzzle/echo.png",
+  "studio": "Phion Studios"
  },
  {
   "id": "rennen/eis-racer",
@@ -385,7 +400,8 @@
   "category": "Rennen",
   "path": "games/rennen/eis-racer.html",
   "info": "Kein Gas, keine Lenkung, nur ein Greifhaken: Schleuder dich auf deiner Eisscholle durch die Kart-Halle.",
-  "cover": "games/rennen/eis-racer.png"
+  "cover": "games/rennen/eis-racer.png",
+  "studio": "BSK Coorperation"
  },
  {
   "id": "zu-zweit/eisenbrut",
@@ -402,6 +418,7 @@
   "online": {
    "2": "games/zu-zweit/eisenbrut.html"
   },
+  "studio": "Phion Studios",
   "settings": {
    "2": [
     {
@@ -432,7 +449,8 @@
   "category": "Arcade",
   "path": "games/arcade/erlkoenig.html",
   "info": "„Wer reitet so spät durch Nacht und Wind?“ Spring und duck dich durch den dunklen Wald und bring das Kind sicher heim.",
-  "cover": "games/arcade/erlkoenig.png"
+  "cover": "games/arcade/erlkoenig.png",
+  "studio": "Phion Studios"
  },
  {
   "id": "geschick/erntetakt",
@@ -440,7 +458,8 @@
   "category": "Geschick",
   "path": "games/geschick/erntetakt.html",
   "info": "Rhythmusspiel zum Erntefest: Tipp genau mit der Trommel und füll die Körbe.",
-  "cover": "games/geschick/erntetakt.png"
+  "cover": "games/geschick/erntetakt.png",
+  "studio": "Phion Studios"
  },
  {
   "id": "geschick/fabelfutter",
@@ -448,7 +467,8 @@
   "category": "Geschick",
   "path": "games/geschick/fabelfutter.html",
   "info": "Schwarzer Humor in der Fabelwesen-Fabrik: oben rein, Dosen raus. Gib genug Dosen ab, bevor der Tag um ist.",
-  "cover": "games/geschick/fabelfutter.png"
+  "cover": "games/geschick/fabelfutter.png",
+  "studio": "Phion Studios"
  },
  {
   "id": "zu-zweit/faltfeld",
@@ -463,6 +483,7 @@
   "also": [
    "gegen-den-Bot/faltfeld"
   ],
+  "studio": "Phion Studios",
   "options": [
    {
     "key": "bot",
@@ -482,7 +503,8 @@
   "category": "Geschick",
   "path": "games/geschick/farbflut.html",
   "info": "Mal die Welt bunt, bevor die Grummel alles wieder wegwischen.",
-  "cover": "games/geschick/farbflut.png"
+  "cover": "games/geschick/farbflut.png",
+  "studio": "Phion Studios"
  },
  {
   "id": "horror/flimmerflure",
@@ -490,7 +512,8 @@
   "category": "Horror",
   "path": "games/horror/flimmerflure.html",
   "info": "Gelbe Flure ohne Ende, und etwas ist mit dir hier drin. Sammle die Lichtsplitter und versteck dich im Dunkeln.",
-  "cover": "games/horror/flimmerflure.png"
+  "cover": "games/horror/flimmerflure.png",
+  "studio": "Phion Studios"
  },
  {
   "id": "simulation/fly-a-plane",
@@ -498,7 +521,8 @@
   "category": "Simulation",
   "path": "games/simulation/fly-a-plane/index.html",
   "info": "Flugsimulator mit offener Welt: 22 deutsche Flughäfen, Freiflug und Notfall-Aufgaben.",
-  "cover": "games/simulation/fly-a-plane/cover.png"
+  "cover": "games/simulation/fly-a-plane/cover.png",
+  "studio": "BSK Coorperation"
  },
  {
   "id": "puzzle/fold",
@@ -506,7 +530,8 @@
   "category": "Puzzle",
   "path": "games/puzzle/fold.html",
   "info": "Schiebepuzzle mit den Bildern der anderen Spiele, von 3 mal 3 bis 5 mal 5.",
-  "cover": "games/puzzle/fold.png"
+  "cover": "games/puzzle/fold.png",
+  "studio": "Phion Studios"
  },
  {
   "id": "zu-viert/folianten",
@@ -519,6 +544,7 @@
   "online": {
    "4": "games/zu-viert/folianten.html"
   },
+  "studio": "Phion Studios",
   "settings": {
    "4": [
     {
@@ -544,7 +570,8 @@
   "category": "Simulation",
   "path": "games/simulation/fraktal-boerse.html",
   "info": "Start mit 1.000 € Spielgeld, kauf und verkauf 30 erfundene Aktien und mach ein Vermögen draus.",
-  "cover": "games/simulation/fraktal-boerse.png"
+  "cover": "games/simulation/fraktal-boerse.png",
+  "studio": "Phion Studios"
  },
  {
   "id": "arcade/funkenbrecher",
@@ -552,7 +579,8 @@
   "category": "Arcade",
   "path": "games/arcade/funkenbrecher.html",
   "info": "Schieß dich durch fünf Welten voller Störroboter. Bleib in Bewegung, sammle Verstärkungen und besieg die Bosse.",
-  "cover": "games/arcade/funkenbrecher.png"
+  "cover": "games/arcade/funkenbrecher.png",
+  "studio": "Phion Studios"
  },
  {
   "id": "zu-dritt/garbenturm",
@@ -565,6 +593,7 @@
   "online": {
    "3": "games/zu-dritt/garbenturm.html"
   },
+  "studio": "Phion Studios",
   "settings": {
    "3": [
     {
@@ -598,6 +627,7 @@
    "zu-dritt/gezeitenblatt",
    "zu-viert/gezeitenblatt"
   ],
+  "studio": "Phion Studios",
   "settings": {
    "2": [
     {
@@ -710,6 +740,7 @@
   "path": "games/abenteuer/gipfelruf.html",
   "info": "Kletter mit Kiri vom Strand bis zum Gipfel. Teil dir die Kraft gut ein und pack deinen Rucksack klug.",
   "cover": "games/abenteuer/gipfelruf.png",
+  "studio": "Phion Studios",
   "options": [
    {
     "key": "leben",
@@ -734,7 +765,8 @@
   "mp": true,
   "online": {
    "3": "games/zu-dritt/glasgarten.html"
-  }
+  },
+  "studio": "Phion Studios"
  },
  {
   "id": "zu-zweit/hafenkran",
@@ -749,6 +781,7 @@
   "also": [
    "gegen-den-Bot/hafenkran"
   ],
+  "studio": "Phion Studios",
   "settings": {
    "2": [
     {
@@ -797,6 +830,7 @@
   "online": {
    "3": "games/zu-dritt/heuhatz.html"
   },
+  "studio": "Phion Studios",
   "settings": {
    "3": [
     {
@@ -818,7 +852,8 @@
   "category": "Horror",
   "path": "games/horror/hollow-toll.html",
   "info": "Angekettet vor einer Spielmaschine, während die Decke sinkt. Zieh den Hebel und bezahl deine Schuld.",
-  "cover": "games/horror/hollow-toll.png"
+  "cover": "games/horror/hollow-toll.png",
+  "studio": "BSK Coorperation"
  },
  {
   "id": "zu-zweit/huetchenjagd",
@@ -837,6 +872,7 @@
    "zu-dritt/huetchenjagd",
    "zu-viert/huetchenjagd"
   ],
+  "studio": "Phion Studios",
   "settings": {
    "2": [
     {
@@ -905,6 +941,7 @@
   "online": {
    "4": "games/zu-viert/kadaverkante.html"
   },
+  "studio": "Phion Studios",
   "settings": {
    "4": [
     {
@@ -942,6 +979,7 @@
   "also": [
    "gegen-den-Bot/kaminkehrer"
   ],
+  "studio": "Phion Studios",
   "settings": {
    "2": [
     {
@@ -985,7 +1023,8 @@
   "category": "Arcade",
   "path": "games/arcade/kernschutz.html",
   "info": "Verteidige den Kern gegen Wellen von Drohnen. Er schießt von selbst, du zielst.",
-  "cover": "games/arcade/kernschutz.png"
+  "cover": "games/arcade/kernschutz.png",
+  "studio": "Phion Studios"
  },
  {
   "id": "arcade/kernschutz-2",
@@ -993,7 +1032,8 @@
   "category": "Arcade",
   "path": "games/arcade/kernschutz-2.html",
   "info": "Der Kern hält 100 Treffer aus. Ziel gut, rüste auf und schau, wie weit du kommst.",
-  "cover": "games/arcade/kernschutz-2.png"
+  "cover": "games/arcade/kernschutz-2.png",
+  "studio": "Phion Studios"
  },
  {
   "id": "simulation/kometenkurier",
@@ -1001,7 +1041,8 @@
   "category": "Simulation",
   "path": "games/simulation/kometenkurier.html",
   "info": "Pakete, Planeten, Schwerkraft. Bring die Lieferung mit wenig Sprit durchs All.",
-  "cover": "games/simulation/kometenkurier.png"
+  "cover": "games/simulation/kometenkurier.png",
+  "studio": "Phion Studios"
  },
  {
   "id": "strategie/kronenfeste",
@@ -1009,7 +1050,8 @@
   "category": "Strategie",
   "path": "games/strategie/kronenfeste.html",
   "info": "Bau deine Festung aus und erobere Burg für Burg das ganze Reich.",
-  "cover": "games/strategie/kronenfeste.png"
+  "cover": "games/strategie/kronenfeste.png",
+  "studio": "Phion Studios"
  },
  {
   "id": "zu-zweit/laternenfest",
@@ -1024,6 +1066,7 @@
   "also": [
    "gegen-den-Bot/laternenfest"
   ],
+  "studio": "Phion Studios",
   "options": [
    {
     "key": "bot",
@@ -1050,6 +1093,7 @@
   "also": [
    "gegen-den-Bot/leuchtturmwacht"
   ],
+  "studio": "Phion Studios",
   "settings": {
    "2": [
     {
@@ -1098,6 +1142,7 @@
   "online": {
    "3": "games/zu-dritt/lianenflug.html"
   },
+  "studio": "Phion Studios",
   "settings": {
    "3": [
     {
@@ -1119,7 +1164,8 @@
   "category": "Abenteuer",
   "path": "games/abenteuer/lichtgaertner.html",
   "info": "Bring das Licht zurück in den Wald. Sammle goldene Lichtsamen, pflanz sie ins Beet und öffne das Tor.",
-  "cover": "games/abenteuer/lichtgaertner.png"
+  "cover": "games/abenteuer/lichtgaertner.png",
+  "studio": "Phion Studios"
  },
  {
   "id": "geschick/manegenwurf",
@@ -1127,7 +1173,8 @@
   "category": "Geschick",
   "path": "games/geschick/manegenwurf.html",
   "info": "Der Zirkus hat zu, aber die Glocken hängen noch. Wirf Bälle über Trampoline und Kisten und läute sie alle.",
-  "cover": "games/geschick/manegenwurf.png"
+  "cover": "games/geschick/manegenwurf.png",
+  "studio": "Phion Studios"
  },
  {
   "id": "puzzle/memory",
@@ -1135,7 +1182,8 @@
   "category": "Puzzle",
   "path": "games/puzzle/memory.html",
   "info": "Finde alle Paare. Alleine, gegen den Bot oder zu zweit an einem Gerät, und mit Wirbel tauschen die Karten heimlich den Platz.",
-  "cover": "games/puzzle/memory.png"
+  "cover": "games/puzzle/memory.png",
+  "studio": "Phion Studios"
  },
  {
   "id": "arcade/midnight-line-2",
@@ -1143,7 +1191,8 @@
   "category": "Arcade",
   "path": "games/arcade/midnight-line-2.html",
   "info": "Fahr nachts mit der U-Bahn von Station zu Station: Vorräte suchen, handeln, Generator laden und Waggons anhängen.",
-  "cover": "games/arcade/midnight-line-2.png"
+  "cover": "games/arcade/midnight-line-2.png",
+  "studio": "Phion Studios"
  },
  {
   "id": "arcade/mirror",
@@ -1151,7 +1200,8 @@
   "category": "Arcade",
   "path": "games/arcade/mirror.html",
   "info": "Ein Knopf, zwei Seiten: Spring auf die andere Bahn, bevor dich eine Mauer trifft. Wer erst im letzten Moment springt, bekommt mehr.",
-  "cover": "games/arcade/mirror.png"
+  "cover": "games/arcade/mirror.png",
+  "studio": "Phion Studios"
  },
  {
   "id": "zu-zweit/moosmarsch",
@@ -1167,6 +1217,7 @@
   "also": [
    "gegen-den-Bot/moosmarsch"
   ],
+  "studio": "Phion Studios",
   "settings": {
    "2": [
     {
@@ -1238,7 +1289,8 @@
   "size": [
    360,
    540
-  ]
+  ],
+  "studio": "Phion Studios"
  },
  {
   "id": "horror/nachtlandung",
@@ -1246,7 +1298,8 @@
   "category": "Horror",
   "path": "games/horror/nachtlandung.html",
   "info": "Übernimm einen einsamen Flugplatz im Wald: Gäste prüfen, Zimmer vermieten, Flugzeuge betanken. Doch nicht jeder Gast ist, wer er sagt.",
-  "cover": "games/horror/nachtlandung.png"
+  "cover": "games/horror/nachtlandung.png",
+  "studio": "BSK Coorperation"
  },
  {
   "id": "zu-zweit/nachtzug-13",
@@ -1261,6 +1314,7 @@
   "also": [
    "gegen-den-Bot/nachtzug-13"
   ],
+  "studio": "Phion Studios",
   "settings": {
    "2": [
     {
@@ -1353,7 +1407,8 @@
   "category": "Puzzle",
   "path": "games/puzzle/nature-puzzle.html",
   "info": "Tauschpuzzle mit Tierbildern: Was zusammenpasst, klebt aneinander. Als Reise, auf Zeit oder als Riesenpuzzle mit 64 Teilen.",
-  "cover": "games/puzzle/nature-puzzle.png"
+  "cover": "games/puzzle/nature-puzzle.png",
+  "studio": "Phion Studios"
  },
  {
   "id": "strategie/nebelwaechter",
@@ -1361,7 +1416,8 @@
   "category": "Strategie",
   "path": "games/strategie/nebelwaechter.html",
   "info": "Bunte Nebelgeister ziehen auf. Bau Türme aus Licht und beschütz deinen Leuchtturm.",
-  "cover": "games/strategie/nebelwaechter.png"
+  "cover": "games/strategie/nebelwaechter.png",
+  "studio": "Phion Studios"
  },
  {
   "id": "zu-viert/nussflitzer",
@@ -1374,6 +1430,7 @@
   "online": {
    "4": "games/zu-viert/nussflitzer.html"
   },
+  "studio": "Phion Studios",
   "settings": {
    "4": [
     {
@@ -1395,7 +1452,8 @@
   "category": "Geschick",
   "path": "games/geschick/ofenmaus.html",
   "info": "Du bist die Maus in der Backstube. Hol Teig, back ihn fertig und bedien die Kunden, bevor die drei Minuten um sind.",
-  "cover": "games/geschick/ofenmaus.png"
+  "cover": "games/geschick/ofenmaus.png",
+  "studio": "Phion Studios"
  },
  {
   "id": "arcade/orbit",
@@ -1403,7 +1461,8 @@
   "category": "Arcade",
   "path": "games/arcade/orbit.html",
   "info": "Zieh die Erde um die Sonne, sammel Sternenstaub und weich Kometen aus. Die Zeitlupe hilft dir durch enge Lücken.",
-  "cover": "games/arcade/orbit.png"
+  "cover": "games/arcade/orbit.png",
+  "studio": "Phion Studios"
  },
  {
   "id": "simulation/patience-garden",
@@ -1411,7 +1470,8 @@
   "category": "Simulation",
   "path": "games/simulation/patience-garden.html",
   "info": "Pflanz und gieß 20 verschiedene Bäume, verkauf die Ernte und kauf neue Beete. Dein Garten wächst weiter, auch wenn das Spiel zu ist.",
-  "cover": "games/simulation/patience-garden.png"
+  "cover": "games/simulation/patience-garden.png",
+  "studio": "Phion Studios"
  },
  {
   "id": "zu-dritt/perlenspiegel",
@@ -1423,7 +1483,8 @@
   "mp": true,
   "online": {
    "3": "games/zu-dritt/perlenspiegel.html"
-  }
+  },
+  "studio": "Phion Studios"
  },
  {
   "id": "zu-zweit/pilzpost",
@@ -1438,6 +1499,7 @@
   "also": [
    "gegen-den-Bot/pilzpost"
   ],
+  "studio": "Phion Studios",
   "settings": {
    "2": [
     {
@@ -1481,7 +1543,8 @@
   "category": "Geschick",
   "path": "games/geschick/plaetzchenwirbel.html",
   "info": "Ausstechen, backen, verzieren: Mach bis Feierabend so viele Plätzchen fertig, wie du kannst.",
-  "cover": "games/geschick/plaetzchenwirbel.png"
+  "cover": "games/geschick/plaetzchenwirbel.png",
+  "studio": "Phion Studios"
  },
  {
   "id": "zu-zweit/polarmix",
@@ -1496,6 +1559,7 @@
   "also": [
    "gegen-den-Bot/polarmix"
   ],
+  "studio": "Phion Studios",
   "settings": {
    "2": [
     {
@@ -1564,6 +1628,7 @@
   "online": {
    "2": "games/zu-zweit/porzellanmaske.html"
   },
+  "studio": "Phion Studios",
   "settings": {
    "2": [
     {
@@ -1584,7 +1649,8 @@
   "category": "Arcade",
   "path": "games/arcade/quakflut.html",
   "info": "Hüpf, schnapp und schwimm! Als Frosch fängst du Fliegen, bevor die Sonne untergeht und die Flut kommt.",
-  "cover": "games/arcade/quakflut.png"
+  "cover": "games/arcade/quakflut.png",
+  "studio": "Phion Studios"
  },
  {
   "id": "arcade/quarry",
@@ -1596,7 +1662,8 @@
   "size": [
    500,
    540
-  ]
+  ],
+  "studio": "Phion Studios"
  },
  {
   "id": "karten/ride-the-bus",
@@ -1604,7 +1671,8 @@
   "category": "Karten",
   "path": "games/karten/ride-the-bus.html",
   "info": "Das Kartenspiel in vier Runden. Setz dein Spielgeld, rate die nächste Karte und steig rechtzeitig aus.",
-  "cover": "games/karten/ride-the-bus.png"
+  "cover": "games/karten/ride-the-bus.png",
+  "studio": "Phion Studios"
  },
  {
   "id": "abenteuer/riffretter",
@@ -1612,7 +1680,8 @@
   "category": "Abenteuer",
   "path": "games/abenteuer/riffretter.html",
   "info": "Tauch durchs Riff, räum es auf und nutz dein Sonar, bevor der Akku leer ist.",
-  "cover": "games/abenteuer/riffretter.png"
+  "cover": "games/abenteuer/riffretter.png",
+  "studio": "Phion Studios"
  },
  {
   "id": "arcade/rocket-drift",
@@ -1620,7 +1689,8 @@
   "category": "Arcade",
   "path": "games/arcade/rocket-drift.html",
   "info": "Drift deine Rakete gegen die Zeit durch die Tore. Je schräger du fliegst, desto mehr Punkte.",
-  "cover": "games/arcade/rocket-drift.png"
+  "cover": "games/arcade/rocket-drift.png",
+  "studio": "Phion Studios"
  },
  {
   "id": "rennen/rodelstern",
@@ -1628,7 +1698,8 @@
   "category": "Rennen",
   "path": "games/rennen/rodelstern.html",
   "info": "Saus mit dem Schlitten ins Tal, mach Tricks in der Luft und sammle Sterne.",
-  "cover": "games/rennen/rodelstern.png"
+  "cover": "games/rennen/rodelstern.png",
+  "studio": "Phion Studios"
  },
  {
   "id": "zu-dritt/sandschlund",
@@ -1641,6 +1712,7 @@
   "online": {
    "3": "games/zu-dritt/sandschlund.html"
   },
+  "studio": "Phion Studios",
   "settings": {
    "3": [
     {
@@ -1669,6 +1741,7 @@
   "also": [
    "gegen-den-Bot/schach3d"
   ],
+  "studio": "Phion Studios",
   "settings": {
    "2": [
     {
@@ -1702,7 +1775,8 @@
   "category": "Simulation",
   "path": "games/simulation/schienenbaron.html",
   "info": "Leg Schienen, kauf Loks und bring Waren und Fahrgäste über die Inseln, bis dir alles gehört.",
-  "cover": "games/simulation/schienenbaron.png"
+  "cover": "games/simulation/schienenbaron.png",
+  "studio": "Phion Studios"
  },
  {
   "id": "zu-viert/schneewalze",
@@ -1715,6 +1789,7 @@
   "online": {
    "4": "games/zu-viert/schneewalze.html"
   },
+  "studio": "Phion Studios",
   "settings": {
    "4": [
     {
@@ -1744,6 +1819,7 @@
   "also": [
    "gegen-den-Bot/schollensprung"
   ],
+  "studio": "Phion Studios",
   "options": [
    {
     "key": "bot",
@@ -1763,7 +1839,8 @@
   "category": "Puzzle",
   "path": "games/puzzle/schrottgarten.html",
   "info": "Robo Rosti macht aus dem Schrottplatz einen Garten. Schieb jedes Schrottteil auf ein Beet.",
-  "cover": "games/puzzle/schrottgarten.png"
+  "cover": "games/puzzle/schrottgarten.png",
+  "studio": "Phion Studios"
  },
  {
   "id": "arcade/shiny-diamond",
@@ -1771,7 +1848,8 @@
   "category": "Arcade",
   "path": "games/arcade/shiny-diamond.html",
   "info": "Dreh mit einem Tipp die Schwerkraft um und flieg durch die Lücken. Fünf Splitter in Folge machen dich kurz unverwundbar.",
-  "cover": "games/arcade/shiny-diamond.png"
+  "cover": "games/arcade/shiny-diamond.png",
+  "studio": "Phion Studios"
  },
  {
   "id": "rennen/shopping-drifters",
@@ -1779,7 +1857,8 @@
   "category": "Rennen",
   "path": "games/rennen/shopping-drifters.html",
   "info": "Einkaufswagen mit Motor, keine Regeln. Drifte durch den Supermarkt und arbeite die Einkaufsliste ab.",
-  "cover": "games/rennen/shopping-drifters.png"
+  "cover": "games/rennen/shopping-drifters.png",
+  "studio": "BSK Coorperation"
  },
  {
   "id": "simulation/shovel-sand",
@@ -1787,7 +1866,8 @@
   "category": "Simulation",
   "path": "games/simulation/shovel-sand.html",
   "info": "Schaufel eine ganze Wüste in den Geysir. Du fängst mit einem Teelöffel an und kaufst dich bis zum Tornado hoch.",
-  "cover": "games/simulation/shovel-sand.png"
+  "cover": "games/simulation/shovel-sand.png",
+  "studio": "BSK Coorperation"
  },
  {
   "id": "puzzle/signal",
@@ -1795,7 +1875,8 @@
   "category": "Puzzle",
   "path": "games/puzzle/signal.html",
   "info": "Lern morsen! Schiffe im Nebel blinken dir Buchstaben, du lotst sie am Felsen vorbei.",
-  "cover": "games/puzzle/signal.png"
+  "cover": "games/puzzle/signal.png",
+  "studio": "Phion Studios"
  },
  {
   "id": "zu-viert/skizzo",
@@ -1810,6 +1891,7 @@
    "4": "games/zu-viert/skizzo.html"
   },
   "mp": true,
+  "studio": "Phion Studios",
   "settings": {
    "2": [
     {
@@ -2005,7 +2087,8 @@
   "category": "Geschick",
   "path": "games/geschick/smithy.html",
   "info": "Schmiede Dolche, Schwerter und Kronen für deine Kundschaft. Triff die glühende Zone genau, dann zahlen sie am meisten.",
-  "cover": "games/geschick/smithy.png"
+  "cover": "games/geschick/smithy.png",
+  "studio": "Phion Studios"
  },
  {
   "id": "arcade/snake",
@@ -2013,7 +2096,8 @@
   "category": "Arcade",
   "path": "games/arcade/snake.html",
   "info": "Der Klassiker mit Extras: vier Spielarten, vom alten Feld mit Rand über Labyrinthe bis zum Duell gegen eine zweite Schlange.",
-  "cover": "games/arcade/snake.png"
+  "cover": "games/arcade/snake.png",
+  "studio": "Phion Studios"
  },
  {
   "id": "arcade/sonar",
@@ -2021,7 +2105,8 @@
   "category": "Arcade",
   "path": "games/arcade/sonar.html",
   "info": "Ein U-Boot im Dunkeln. Dein Ping zeigt kurz die Wände, aber er weckt auch die Seemonster. Finde den Ausgang, bevor die Luft ausgeht.",
-  "cover": "games/arcade/sonar.png"
+  "cover": "games/arcade/sonar.png",
+  "studio": "Phion Studios"
  },
  {
   "id": "simulation/sporenstube",
@@ -2029,7 +2114,8 @@
   "category": "Simulation",
   "path": "games/simulation/sporenstube.html",
   "info": "Koch Suppen für die Waldgäste. Im Teich liegt eine gespiegelte zweite Stube mit eigenen Zutaten und Gästen.",
-  "cover": "games/simulation/sporenstube.png"
+  "cover": "games/simulation/sporenstube.png",
+  "studio": "Phion Studios"
  },
  {
   "id": "arcade/stack",
@@ -2037,7 +2123,8 @@
   "category": "Arcade",
   "path": "games/arcade/stack.html",
   "info": "Leg Block auf Block, von der Stadt bis ins Weltall. Perfekte Treffer in Folge machen den Turm wieder breiter.",
-  "cover": "games/arcade/stack.png"
+  "cover": "games/arcade/stack.png",
+  "studio": "Phion Studios"
  },
  {
   "id": "puzzle/static",
@@ -2045,7 +2132,8 @@
   "category": "Puzzle",
   "path": "games/puzzle/static.html",
   "info": "Fang Geister im Radio: Halt den Zeiger auf ihrem Signal, bis der Ring voll ist, und lass keinen Dämon entwischen.",
-  "cover": "games/puzzle/static.png"
+  "cover": "games/puzzle/static.png",
+  "studio": "Phion Studios"
  },
  {
   "id": "zu-dritt/strudelstadt",
@@ -2058,6 +2146,7 @@
   "online": {
    "3": "games/zu-dritt/strudelstadt.html"
   },
+  "studio": "Phion Studios",
   "settings": {
    "3": [
     {
@@ -2079,7 +2168,8 @@
   "category": "Arcade",
   "path": "games/arcade/sturmsegler.html",
   "info": "Segle durch Wolkenwelten, sammle Kristalle und weich Möwen, Felsen und Gewittern aus. Am Ende wartet der Sturm.",
-  "cover": "games/arcade/sturmsegler.png"
+  "cover": "games/arcade/sturmsegler.png",
+  "studio": "Phion Studios"
  },
  {
   "id": "rennen/taxinight",
@@ -2087,7 +2177,8 @@
   "category": "Rennen",
   "path": "games/rennen/taxinight.html",
   "info": "Nachtschicht in Eichenau. Bring deine Fahrgäste ans Ziel und finde heraus, wer von ihnen kein Mensch ist.",
-  "cover": "games/rennen/taxinight.png"
+  "cover": "games/rennen/taxinight.png",
+  "studio": "BSK Coorperation"
  },
  {
   "id": "puzzle/thread",
@@ -2095,7 +2186,8 @@
   "category": "Puzzle",
   "path": "games/puzzle/thread.html",
   "info": "Lenk die Nadel durch die Ösen und näh eine perfekte Naht, ohne an Stecknadeln oder Scheren zu kommen.",
-  "cover": "games/puzzle/thread.png"
+  "cover": "games/puzzle/thread.png",
+  "studio": "Phion Studios"
  },
  {
   "id": "abenteuer/tiefgrund",
@@ -2103,7 +2195,8 @@
   "category": "Abenteuer",
   "path": "games/abenteuer/tiefgrund.html",
   "info": "Grab dich mit deinem Bohrer bis zum Herz der Tiefe. Tank und Panzer im Blick behalten und rechtzeitig zurück zur Basis.",
-  "cover": "games/abenteuer/tiefgrund.png"
+  "cover": "games/abenteuer/tiefgrund.png",
+  "studio": "Phion Studios"
  },
  {
   "id": "horror/tiefschicht",
@@ -2112,6 +2205,7 @@
   "path": "games/horror/tiefschicht.html",
   "info": "Film in den U-Bahn-Schächten das Unheimliche und komm lebend wieder raus. Jedes Wesen hat seine eigenen Regeln.",
   "cover": "games/horror/tiefschicht.png",
+  "studio": "Phion Studios",
   "options": [
    {
     "key": "schwierigkeit",
@@ -2141,7 +2235,8 @@
   "category": "Puzzle",
   "path": "games/puzzle/trainswitch.html",
   "info": "Stell die Weichen, damit jeder Zug in den Bahnhof mit seiner Farbe kommt. Es werden immer mehr Züge und Bahnhöfe.",
-  "cover": "games/puzzle/trainswitch.png"
+  "cover": "games/puzzle/trainswitch.png",
+  "studio": "Phion Studios"
  },
  {
   "id": "action/vice-legacy",
@@ -2149,7 +2244,8 @@
   "category": "Action",
   "path": "games/action/vice-legacy/index.html",
   "info": "Erlebe die Geschichte von Kai und Elena auf Solara Island, einer offenen Insel mit Autos, Flugzeugen und Fahndungssternen.",
-  "cover": "games/action/vice-legacy/cover.png"
+  "cover": "games/action/vice-legacy/cover.png",
+  "studio": "BSK Coorperation"
  },
  {
   "id": "arcade/void",
@@ -2157,7 +2253,8 @@
   "category": "Arcade",
   "path": "games/arcade/void.html",
   "info": "Raumschiff gegen Weltraumwesen: Ziel mit Maus oder Finger, sammel Sterne und besieg alle fünf Wellen einen Boss.",
-  "cover": "games/arcade/void.png"
+  "cover": "games/arcade/void.png",
+  "studio": "Phion Studios"
  },
  {
   "id": "puzzle/volt",
@@ -2165,7 +2262,8 @@
   "category": "Puzzle",
   "path": "games/puzzle/volt.html",
   "info": "Dreh die Kabel, bis alle Lampen Strom haben. Auf Zeit, in Ruhe oder in der Nachtschicht fast im Dunkeln.",
-  "cover": "games/puzzle/volt.png"
+  "cover": "games/puzzle/volt.png",
+  "studio": "Phion Studios"
  },
  {
   "id": "geschick/wabenpuck",
@@ -2173,7 +2271,8 @@
   "category": "Geschick",
   "path": "games/geschick/wabenpuck.html",
   "info": "Schnipp den Honig-Puck über die Waben und lass ihn langsam im Honigtopf landen.",
-  "cover": "games/geschick/wabenpuck.png"
+  "cover": "games/geschick/wabenpuck.png",
+  "studio": "Phion Studios"
  },
  {
   "id": "zu-zweit/werbinich",
@@ -2188,6 +2287,7 @@
   "also": [
    "gegen-den-Bot/werbinich"
   ],
+  "studio": "Phion Studios",
   "options": [
    {
     "key": "bot",
@@ -2207,7 +2307,8 @@
   "category": "Puzzle",
   "path": "games/puzzle/wichtelglas.html",
   "info": "Kipp die Schneekugel, damit Pim zu den Geschenken rutscht. Sechs Gläser, vier Minuten.",
-  "cover": "games/puzzle/wichtelglas.png"
+  "cover": "games/puzzle/wichtelglas.png",
+  "studio": "Phion Studios"
  },
  {
   "id": "simulation/wolkeninsel",
@@ -2215,7 +2316,8 @@
   "category": "Simulation",
   "path": "games/simulation/wolkeninsel.html",
   "info": "Bau dir ein Inselreich über den Wolken, in dem sich die Wolkenwesen wohlfühlen.",
-  "cover": "games/simulation/wolkeninsel.png"
+  "cover": "games/simulation/wolkeninsel.png",
+  "studio": "Phion Studios"
  },
  {
   "id": "abenteuer/wolkenwerft",
@@ -2223,7 +2325,8 @@
   "category": "Abenteuer",
   "path": "games/abenteuer/wolkenwerft.html",
   "info": "Bau dein eigenes Luftschiff und erobere den Himmel. Flieg durch Ringe, liefere Pakete aus und rüste in der Werft auf.",
-  "cover": "games/abenteuer/wolkenwerft.png"
+  "cover": "games/abenteuer/wolkenwerft.png",
+  "studio": "Phion Studios"
  },
  {
   "id": "strategie/world-conquerer",
@@ -2231,7 +2334,8 @@
   "category": "Strategie",
   "path": "games/strategie/world-conquerer.html",
   "info": "Setz deine Flagge auf die echte Weltkarte und erobere sie Pixel für Pixel. Mit Bündnissen und Verrat.",
-  "cover": "games/strategie/world-conquerer.png"
+  "cover": "games/strategie/world-conquerer.png",
+  "studio": "BSK Coorperation"
  },
  {
   "id": "puzzle/wortballon",
@@ -2244,6 +2348,7 @@
    360,
    560
   ],
+  "studio": "Phion Studios",
   "options": [
    {
     "key": "schwierigkeit",
@@ -2297,6 +2402,7 @@
   "online": {
    "3": "games/zu-dritt/wuergranke.html"
   },
+  "studio": "Phion Studios",
   "settings": {
    "3": [
     {
@@ -2335,6 +2441,7 @@
   "also": [
    "gegen-den-Bot/zahnwerk"
   ],
+  "studio": "Phion Studios",
   "options": [
    {
     "key": "bot",
@@ -2354,6 +2461,7 @@
   "category": "Puzzle",
   "path": "games/puzzle/zimmerpirsch.html",
   "info": "Nachts im Kinderzimmer schleicht Chamäleon Tupf an Aufzieh-Wächtern vorbei. Nimm die Farbe des Teppichs an.",
-  "cover": "games/puzzle/zimmerpirsch.png"
+  "cover": "games/puzzle/zimmerpirsch.png",
+  "studio": "Phion Studios"
  }
 ]

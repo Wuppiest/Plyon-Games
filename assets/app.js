@@ -86,7 +86,7 @@ function message(title, text, btn) {
 }
 function render() {
   const q = fold($('search').value.trim()), out = [];
-  const hits = games.filter(g => q ? fold(g.title + ' ' + g.category).includes(q) : !category || g.category === category);
+  const hits = games.filter(g => q ? fold(`${g.title} ${g.category} ${g.studio ?? ''}`).includes(q) : !category || g.category === category);
   if (!games.length) out.push(message('Noch keine Spiele', 'Leg eine HTML-Datei in den Ordner games, dann steht sie hier im Regal.'));
   else if (!hits.length) out.push(message('Nichts gefunden', 'Dazu gibt es hier kein Spiel.', el('button', {
     className: 'btn', textContent: 'Alle Spiele zeigen', onclick: () => { $('search').value = ''; setCategory(''); $('search').focus(); },
