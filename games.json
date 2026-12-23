@@ -2580,19 +2580,103 @@
   "title": "Perlenspiegel",
   "category": "Multiplayer",
   "path": "games/zu-dritt/perlenspiegel.html",
-  "info": "Bring Perlen durch eine gespiegelte Unterwasserstadt in deine Kuppel, ohne dass sie dir jemand klaut.",
+  "info": "Trag Perlen aus dem Tiefseetempel in deine Kuppel und spring durch den Spiegel, bevor dich jemand erwischt. Für zwei bis vier.",
   "cover": "games/zu-dritt/perlenspiegel.webp",
   "wide": "games/zu-dritt/perlenspiegel-breit.webp",
   "logo": "games/zu-dritt/perlenspiegel-schrift.webp",
-  "mp": true,
   "online": {
-   "3": "games/zu-dritt/perlenspiegel.html"
+   "2": "games/zu-dritt/perlenspiegel.html",
+   "3": "games/zu-dritt/perlenspiegel.html",
+   "4": "games/zu-dritt/perlenspiegel.html"
   },
   "studio": "Phion Studios",
-  "color": "#1f8fb0",
-  "shade": "#2c4f4d",
+  "board": {
+   "unit": "Siege in Folge",
+   "modes": [
+    [
+     "schwer",
+     "Schwere Bots"
+    ],
+    [
+     "mittel",
+     "Mittlere Bots"
+    ]
+   ]
+  },
+  "color": "#157f95",
+  "shade": "#244a53",
   "top": true,
-  "added": "2026-12-21"
+  "added": "2026-12-21",
+  "settings": {
+   "2": [
+    {
+     "key": "ziel",
+     "name": "Perlen zum Sieg",
+     "values": [
+      5,
+      8,
+      12
+     ],
+     "std": 8
+    }
+   ],
+   "3": [
+    {
+     "key": "ziel",
+     "name": "Perlen zum Sieg",
+     "values": [
+      5,
+      8,
+      12
+     ],
+     "std": 8
+    }
+   ],
+   "4": [
+    {
+     "key": "ziel",
+     "name": "Perlen zum Sieg",
+     "values": [
+      5,
+      8,
+      12
+     ],
+     "std": 8
+    }
+   ]
+  },
+  "options": [
+   {
+    "key": "bot",
+    "name": "Bot",
+    "values": [
+     "leicht",
+     "mittel",
+     "schwer"
+    ],
+    "std": "mittel"
+   },
+   {
+    "key": "gegner",
+    "name": "Gegner",
+    "values": [
+     1,
+     2,
+     3
+    ],
+    "std": 2
+   },
+   {
+    "key": "ziel",
+    "name": "Perlen zum Sieg",
+    "values": [
+     5,
+     8,
+     12
+    ],
+    "std": 8
+   }
+  ]
  },
  {
   "id": "zu-zweit/pilzpost",
@@ -3546,33 +3630,114 @@
   "title": "Strudelstadt",
   "category": "Multiplayer",
   "path": "games/zu-dritt/strudelstadt.html",
-  "info": "Krabbe, Qualle und Seepferdchen auf Perlenjagd. Jeder Zug besteht aus Bewegen und Bauen.",
+  "info": "Perlenjagd im Korallenriff. Saus durch die Strudel, leg Felsen und Nesseln aus und schubs die anderen weg. Für zwei bis vier.",
   "cover": "games/zu-dritt/strudelstadt.webp",
   "wide": "games/zu-dritt/strudelstadt-breit.webp",
   "logo": "games/zu-dritt/strudelstadt-schrift.webp",
-  "mp": true,
   "online": {
-   "3": "games/zu-dritt/strudelstadt.html"
+   "2": "games/zu-dritt/strudelstadt.html",
+   "3": "games/zu-dritt/strudelstadt.html",
+   "4": "games/zu-dritt/strudelstadt.html"
   },
   "studio": "Phion Studios",
-  "color": "#14979f",
-  "shade": "#3a5956",
+  "board": {
+   "unit": "Siege in Folge",
+   "modes": [
+    [
+     "schwer",
+     "Schwere Bots"
+    ],
+    [
+     "mittel",
+     "Mittlere Bots"
+    ]
+   ]
+  },
+  "color": "#0f8f98",
+  "shade": "#475d52",
   "top": true,
   "added": "2026-12-21",
   "settings": {
+   "2": [
+    {
+     "key": "ziel",
+     "name": "Perlen zum Sieg",
+     "values": [
+      7,
+      10,
+      15
+     ],
+     "std": 10
+    }
+   ],
    "3": [
     {
      "key": "ziel",
      "name": "Perlen zum Sieg",
      "values": [
-      5,
       7,
-      10
+      10,
+      15
      ],
-     "std": 7
+     "std": 10
+    }
+   ],
+   "4": [
+    {
+     "key": "ziel",
+     "name": "Perlen zum Sieg",
+     "values": [
+      7,
+      10,
+      15
+     ],
+     "std": 10
     }
    ]
-  }
+  },
+  "options": [
+   {
+    "key": "bot",
+    "name": "Bot",
+    "values": [
+     "leicht",
+     "mittel",
+     "schwer"
+    ],
+    "std": "mittel"
+   },
+   {
+    "key": "gegner",
+    "name": "Gegner",
+    "values": [
+     1,
+     2,
+     3
+    ],
+    "std": 2
+   },
+   {
+    "key": "tier",
+    "name": "Dein Tier",
+    "values": [
+     "Krabbe",
+     "Qualle",
+     "Seepferdchen",
+     "Krake"
+    ],
+    "std": "Krabbe"
+   },
+   {
+    "key": "ziel",
+    "name": "Perlen zum Sieg",
+    "values": [
+     7,
+     10,
+     15
+    ],
+    "std": 10
+   }
+  ]
  },
  {
   "id": "arcade/sturmsegler",
