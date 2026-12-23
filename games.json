@@ -1356,19 +1356,98 @@
   "title": "Glasgarten",
   "category": "Multiplayer",
   "path": "games/zu-dritt/glasgarten.html",
-  "info": "Drei Gärtner, ein Gewächshaus. Lass deine Blumen wachsen und schließ die Beete der anderen.",
+  "info": "Legt zusammen ein Gewächshaus voller Blumen an. Lass deine Beete groß aufblühen und mach die der anderen früh zu.",
   "cover": "games/zu-dritt/glasgarten.webp",
   "wide": "games/zu-dritt/glasgarten-breit.webp",
   "logo": "games/zu-dritt/glasgarten-schrift.webp",
-  "mp": true,
   "online": {
-   "3": "games/zu-dritt/glasgarten.html"
+   "2": "games/zu-dritt/glasgarten.html",
+   "3": "games/zu-dritt/glasgarten.html",
+   "4": "games/zu-dritt/glasgarten.html"
   },
   "studio": "Phion Studios",
-  "color": "#3f9a78",
-  "shade": "#332f26",
-  "top": true,
-  "added": "2026-12-21"
+  "board": {
+   "unit": "Siege in Folge",
+   "modes": [
+    [
+     "schwer",
+     "Schwere Bots"
+    ],
+    [
+     "mittel",
+     "Mittlere Bots"
+    ]
+   ]
+  },
+  "color": "#2f8a62",
+  "shade": "#1c4a34",
+  "added": "2026-12-21",
+  "settings": {
+   "2": [
+    {
+     "key": "garten",
+     "name": "Gewächshaus",
+     "values": [
+      "klein",
+      "groß"
+     ],
+     "std": "klein"
+    }
+   ],
+   "3": [
+    {
+     "key": "garten",
+     "name": "Gewächshaus",
+     "values": [
+      "klein",
+      "groß"
+     ],
+     "std": "klein"
+    }
+   ],
+   "4": [
+    {
+     "key": "garten",
+     "name": "Gewächshaus",
+     "values": [
+      "klein",
+      "groß"
+     ],
+     "std": "klein"
+    }
+   ]
+  },
+  "options": [
+   {
+    "key": "bot",
+    "name": "Bot",
+    "values": [
+     "leicht",
+     "mittel",
+     "schwer"
+    ],
+    "std": "mittel"
+   },
+   {
+    "key": "gegner",
+    "name": "Gegner",
+    "values": [
+     1,
+     2,
+     3
+    ],
+    "std": 2
+   },
+   {
+    "key": "garten",
+    "name": "Gewächshaus",
+    "values": [
+     "klein",
+     "groß"
+    ],
+    "std": "klein"
+   }
+  ]
  },
  {
   "id": "zu-zweit/hafenkran",
