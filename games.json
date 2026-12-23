@@ -2321,7 +2321,7 @@
   "title": "Nachtzug 13",
   "category": "Multiplayer",
   "path": "games/gegen-den-Bot/nachtzug-13.html",
-  "info": "Ein Abteil, ein Revolver, ein Fremder mit Porzellangesicht. Wer verliert zuerst die Nerven?",
+  "info": "Ein Abteil, ein Revolver und an jedem Halt ein neuer Gegner. Schaffst du alle acht bis zur Endstation?",
   "cover": "games/zu-zweit/nachtzug-13.webp",
   "wide": "games/zu-zweit/nachtzug-13-breit.webp",
   "logo": "games/zu-zweit/nachtzug-13-schrift.webp",
@@ -2332,8 +2332,21 @@
    "gegen-den-Bot/nachtzug-13"
   ],
   "studio": "Phion Studios",
+  "board": {
+   "unit": "Siege in Folge",
+   "modes": [
+    [
+     "schwer",
+     "Schwere Bots"
+    ],
+    [
+     "mittel",
+     "Mittlere Bots"
+    ]
+   ]
+  },
   "color": "#8f3a2a",
-  "shade": "#170a06",
+  "shade": "#29120c",
   "added": "2026-12-21",
   "settings": {
    "2": [

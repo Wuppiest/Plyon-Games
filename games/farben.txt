@@ -42,7 +42,7 @@ manegenwurf: #c62f35 #7d1820 oben
 moosmarsch: #3f8f45 #1b311b
 murmelwerk: #cf8a2c #2d2322 oben
 nachtlandung: #a8702f #312012
-nachtzug-13: #8f3a2a #170a06
+nachtzug-13: #8f3a2a #29120c
 nebelwaechter: #3f9ed0 #d0e9dd oben
 nussflitzer: #c4571b #513f1f oben
 ofenmaus: #c8553a #5a2413 oben

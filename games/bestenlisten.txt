@@ -66,3 +66,4 @@ wabenpuck: Punkte | zeit=Auf Zeit
 zimmerpirsch: Punkte | nacht=Nachtlauf
 zahnwerk: Siege in Folge | schwer=Schwere Bots, mittel=Mittlere Bots
 schach3d: Siege in Folge | schwer=Schwere Bots, mittel=Mittlere Bots
+nachtzug-13: Siege in Folge | schwer=Schwere Bots, mittel=Mittlere Bots
