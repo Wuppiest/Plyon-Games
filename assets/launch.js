@@ -1,4 +1,6 @@
 // Spielstart in Plyon Games: Das Bild rückt in die Mitte, ein Mauszeiger macht einen Doppelklick darauf, und es öffnet sich wie ein Fenster zum Spiel.
+import { dark } from './library.js';
+
 const POINTER = '<svg viewBox="0 0 28 34" aria-hidden="true"><path d="M3 2.5v24.2l6.1-5.4 4.2 9.6 5-2.2-4.2-9.4h8.2z" fill="#0f1d23" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/></svg>';
 const box = (cls, ...kids) => { const d = document.createElement('div'); d.className = cls; d.append(...kids); return d; };
 
@@ -8,8 +10,8 @@ const box = (cls, ...kids) => { const d = document.createElement('div'); d.class
 export function launch({ from, pic, bar, title }) {
   const r = from.getBoundingClientRect(), vw = innerWidth, vh = innerHeight;
   const head = box('launch-head', title), face = box('launch-face', pic), tile = box('launch-tile', head, face), hand = box('launch-hand'), ring = box('launch-ring'), root = box('launch', box('launch-bg'), tile, ring, hand);
-  const letters = pic.querySelector('.letters'), plain = box('launch-plain'), shade = pic.style.getPropertyValue('--s');
-  plain.style.background = shade === 'transparent' ? 'var(--c)' : shade; letters.before(plain);
+  const letters = pic.querySelector('.letters'), plain = box('launch-plain'), color = name => pic.style.getPropertyValue(name), shade = color('--s') === 'transparent' ? color('--c') : color('--s'), dash = box('launch-dash'), wait = box('launch-wait', dash);
+  plain.style.background = shade; plain.style.color = dark(shade) ? '#0e1f26' : '#fff'; plain.append(wait); letters.before(plain);
   hand.innerHTML = POINTER; root.setAttribute('aria-hidden', 'true');
   // Ziel in der Mitte: quer 16 zu 9, auf dem Handy so breit wie es passt
   const w = Math.min(vw * .74, vh * .9, 620), h = w * 9 / 16, x = (vw - w) / 2, y = (vh - h) / 2;
@@ -41,6 +43,9 @@ export function launch({ from, pic, bar, title }) {
     hand.firstChild.animate({ opacity: [1, 0] }, { duration: 200, delay: OPEN + 60, fill: 'forwards' }),
     plain.animate({ opacity: [0, 1] }, { duration: 260, delay: OPEN + 260, easing: 'ease-in-out', fill: 'both' }),
   ];
+  // Dauert das Laden länger, läuft unter dem Schriftzug ein Strich hin und her. Schon jetzt gestartet, damit er sich auch bewegt, während das Spiel rechnet.
+  wait.animate({ opacity: [0, 1] }, { duration: 250, delay: OPEN + 1000, fill: 'both' });
+  dash.animate({ transform: ['translateX(-100%)', 'translateX(250%)'] }, { duration: 1100, delay: OPEN + 1000, iterations: Infinity, direction: 'alternate', easing: 'ease-in-out', fill: 'backwards' });
   const skip = e => { if (e.repeat) return; e.preventDefault(); e.stopPropagation(); anims.forEach(a => a.finish()); };
   root.onclick = skip;
   addEventListener('keydown', skip, true);

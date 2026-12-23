@@ -13,7 +13,7 @@ import { report } from './scores.js';
 
 const $ = id => document.getElementById(id);
 const HOME = { modern: '', arcade: '#arcade' }, NAME = { modern: 'Plyon Games', arcade: 'Plyon Games Arcade' };
-let current = null, starting = false, loaded = null, favsChanged = false;
+let current = null, starting = false, loaded = null, favsChanged = false, first = true;
 
 /* Bereiche */
 const share = { go, onPlay: play, onType: untype, onRated };
@@ -53,6 +53,7 @@ function untype() { if (location.hash.startsWith('#studio=')) history.replaceSta
 // Mit Animation: in Arcade wandert das Modul in die Konsole, sonst klickt ein Mauszeiger auf das Bild. Dahinter lädt schon das Spiel.
 const animate = (game, from) => area() === 'arcade' ? insert({ from, card: views.arcade.cart(game), cover: views.arcade.cover(game) })
   : launch({ from, pic: wide(game), title: game.title, bar: innerHeight <= 480 && innerWidth > innerHeight ? 0 : 52 });
+const ready = () => Promise.race([loaded, new Promise(ok => setTimeout(ok, area() === 'arcade' ? 2500 : 8000))]); // dauert es länger, lädt das Spiel sichtbar zu Ende
 async function play(game, from) {
   if (starting || current || !game) return;
   const hash = '#spiel=' + encodeURIComponent(game.id);
@@ -64,7 +65,7 @@ async function play(game, from) {
     await run.clicked;
     go(hash);
     await run.done;
-    await Promise.race([loaded, new Promise(ok => setTimeout(ok, 2500))]); // sehr große Spiele laden sichtbar zu Ende
+    await ready();
     run.reveal();
   } catch (e) {
     console.error(e); document.querySelector('.insert,.launch')?.remove();
@@ -84,7 +85,7 @@ async function playOnline(game, from, code, path) {
     const run = animate(game, from);
     from.style.visibility = 'hidden';
     await run.clicked;
-    if (online.code === code) { open(); await run.done; await Promise.race([loaded, new Promise(ok => setTimeout(ok, 2500))]); }
+    if (online.code === code) { open(); await run.done; await ready(); }
     else await run.done;
     run.reveal();
   } catch (e) {
@@ -127,7 +128,7 @@ async function route(from, name) {
   title(target);
   if (game !== current) start(game);
   if (game) { if (area() === 'modern') wear(game); return; }
-  if (v.game) { if (!(from instanceof Element)) v.focus(); return; }
+  if (v.game) { if (!(from instanceof Element) && !first) v.focus(); return; } // über einen Link gekommen: noch nichts markieren
   await closing;
   if (current || v.game || v !== view()) return;
   // Die Box steht wieder an ihrem Platz. Neu sortiert wird das Regal erst beim nächsten Zeichnen, sonst taucht sofort eine zweite auf.
@@ -227,7 +228,7 @@ try {
   // Die Durchschnitte kommen vom Server. Bis dahin gelten die vom letzten Besuch.
   if (!LOCAL) call('GET', 'totals').then(all => { const old = seen(); write('plyon.totals', all); rate(all); if (seen() !== old) for (const v of Object.values(views)) if (!v.game) v.redraw(); }, e => console.warn(e.message));
   if (!location.hash && area() === 'arcade') history.replaceState(null, '', HOME.arcade); // zuletzt war man in Arcade
-  await route();
+  await route(); first = false;
 } catch (e) {
   console.error(e);
   view().fail('Spieleliste fehlt', 'games.json konnte nicht geladen werden. Prüf deine Verbindung und lad die Seite neu.',

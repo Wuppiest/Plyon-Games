@@ -254,6 +254,9 @@ svg.icon{display:block;width:22px;height:22px;flex:none;fill:none;stroke:current
 .launch{position:fixed;inset:0;z-index:20;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
 .launch-bg{position:absolute;inset:0;background:var(--page)}
 .launch-plain{position:absolute;z-index:1;inset:0;opacity:0} /* über Bild und Schatten, unter dem Schriftzug: der bleibt stehen, bis das Spiel da ist */
+.launch-wait{position:absolute;left:4cqw;bottom:3.2cqh;width:min(38cqw,180px);height:4px;border-radius:2px;overflow:hidden;opacity:0}
+.launch-wait::before{content:"";position:absolute;inset:0;background:currentColor;opacity:.2}
+.launch-dash{width:40%;height:100%;border-radius:2px;background:currentColor}
 .launch-tile{position:absolute;overflow:hidden;display:flex;flex-direction:column;background:var(--deep);box-shadow:0 2px 5px rgb(8 24 30/.28),0 40px 60px -26px rgb(8 24 30/.6)}
 .launch-head{flex:none;height:0;display:flex;align-items:center;padding:0 16px;color:#fff;font-weight:640;overflow:hidden;white-space:nowrap}
 .launch-face{flex:1;min-height:0}
@@ -288,6 +291,7 @@ svg.icon{display:block;width:22px;height:22px;flex:none;fill:none;stroke:current
   .feature-pic,.page-pic{height:auto;aspect-ratio:1/.82}
   .wide .letters{max-width:min(74cqw,110cqh);max-height:46cqh;left:5cqw;bottom:6cqh}
   .tile .letters{max-width:62cqw}
+  .launch-wait{left:5cqw;bottom:3cqh}
   .feature-bar{flex-direction:column;align-items:stretch;gap:16px;padding:16px 16px 4px}
   .feature-bar p{font-size:17px}
   .feature-bar .btn{flex:1 1 0;padding:0 12px}

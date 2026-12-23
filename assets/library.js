@@ -18,7 +18,7 @@ const icon = name => `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">$
 /* Farbe des Spiels: games/farben.txt, sonst eine feste aus dieser Reihe */
 const PAINT = ['#2f9488', '#d97a2b', '#3d86c6', '#cc4b40', '#6f9f3b', '#d9a52a', '#3c90a8', '#b86a3f'];
 export const tone = g => g.color ?? PAINT[[...g.id].reduce((h, c) => h * 31 + c.charCodeAt(0) >>> 0, 7) % PAINT.length];
-function dark(hex) { // Schrift auf dieser Farbe: dunkel oder weiß
+export function dark(hex) { // Schrift auf dieser Farbe: dunkel oder weiß
   const [r, g, b] = [1, 3, 5].map(i => { const v = parseInt(hex.slice(i, i + 2), 16) / 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; });
   return .2126 * r + .7152 * g + .0722 * b > .3;
 }
