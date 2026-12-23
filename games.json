@@ -2987,7 +2987,7 @@
   "title": "Rodelstern",
   "category": "Rennen",
   "path": "games/rennen/rodelstern.html",
-  "info": "Saus mit dem Schlitten ins Tal, mach Tricks in der Luft und sammle Sterne.",
+  "info": "Schlittenrennen gegen drei Tiere: Drehungen, Eisbahnen und Geschenke bringen dich nach vorn, dazu jeden Tag eine neue Strecke.",
   "cover": "games/rennen/rodelstern.webp",
   "wide": "games/rennen/rodelstern-breit.webp",
   "logo": "games/rennen/rodelstern-schrift.webp",
@@ -3006,11 +3006,20 @@
     [
      "2",
      "Nordlichtbahn"
+    ],
+    [
+     "3",
+     "Lichterdorf"
+    ],
+    [
+     "4",
+     "Gletscherbahn"
     ]
    ]
   },
   "color": "#cf5a2f",
-  "shade": "#fcffff",
+  "shade": "#123a6a",
+  "top": true,
   "added": "2026-12-21"
  },
  {

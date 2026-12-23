@@ -53,7 +53,7 @@ plaetzchenwirbel: Punkte
 quakflut: Fliegen
 manegenwurf: Punkte | gala=Galavorstellung
 quarry: Punkte
-rodelstern: Punkte | 0=Tannental, 1=Glitzerhang, 2=Nordlichtbahn
+rodelstern: Punkte | 0=Tannental, 1=Glitzerhang, 2=Nordlichtbahn, 3=Lichterdorf, 4=Gletscherbahn
 snake: Punkte | klassisch=Klassisch, offen=Ohne Rand, labyrinth=Labyrinth, bot=Gegen den Bot
 sturmsegler: Meter
 taxinight: Punkte
