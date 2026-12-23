@@ -4622,19 +4622,75 @@
   "cover": "games/zu-dritt/wuergranke.webp",
   "wide": "games/zu-dritt/wuergranke-breit.webp",
   "logo": "games/zu-dritt/wuergranke-schrift.webp",
-  "mp": true,
   "online": {
-   "3": "games/zu-dritt/wuergranke.html"
+   "2": "games/zu-dritt/wuergranke.html",
+   "3": "games/zu-dritt/wuergranke.html",
+   "4": "games/zu-dritt/wuergranke.html"
   },
   "studio": "Phion Studios",
-  "color": "#5f8f3a",
-  "shade": "#120d09",
+  "board": {
+   "unit": "Siege in Folge",
+   "modes": [
+    [
+     "schwer",
+     "Schwere Bots"
+    ],
+    [
+     "mittel",
+     "Mittlere Bots"
+    ]
+   ]
+  },
+  "color": "#4f8a2c",
+  "shade": "#16240e",
   "added": "2026-12-21",
   "settings": {
+   "2": [
+    {
+     "key": "runden",
+     "name": "Nächte",
+     "values": [
+      6,
+      10,
+      14
+     ],
+     "std": 10
+    },
+    {
+     "key": "blut",
+     "name": "Blut",
+     "values": [
+      true,
+      false
+     ],
+     "std": true
+    }
+   ],
    "3": [
     {
      "key": "runden",
-     "name": "Runden",
+     "name": "Nächte",
+     "values": [
+      6,
+      10,
+      14
+     ],
+     "std": 10
+    },
+    {
+     "key": "blut",
+     "name": "Blut",
+     "values": [
+      true,
+      false
+     ],
+     "std": true
+    }
+   ],
+   "4": [
+    {
+     "key": "runden",
+     "name": "Nächte",
      "values": [
       6,
       10,
@@ -4652,7 +4708,48 @@
      "std": true
     }
    ]
-  }
+  },
+  "options": [
+   {
+    "key": "bot",
+    "name": "Bot",
+    "values": [
+     "leicht",
+     "mittel",
+     "schwer"
+    ],
+    "std": "mittel"
+   },
+   {
+    "key": "gegner",
+    "name": "Gegner",
+    "values": [
+     1,
+     2,
+     3
+    ],
+    "std": 2
+   },
+   {
+    "key": "runden",
+    "name": "Nächte",
+    "values": [
+     6,
+     10,
+     14
+    ],
+    "std": 10
+   },
+   {
+    "key": "blut",
+    "name": "Blut",
+    "values": [
+     true,
+     false
+    ],
+    "std": true
+   }
+  ]
  },
  {
   "id": "zu-zweit/zahnwerk",

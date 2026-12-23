@@ -74,7 +74,7 @@
  "simulation/wolkeninsel": { "t": "Wolken|insel", "f": "fredoka", "h": [0.5, 0.46, 1], "q": [0.45, 0.5, 1.15], "p": "o", "a": "#2b679a", "c": "#4a9fd0", "hm": 0.3, "n": 0.4 },
  "abenteuer/wolkenwerft": { "t": "Wolken|werft", "f": "righteous", "h": [0.5, 0.42, 1], "q": [0.5, 0.48, 1.06], "p": "o", "a": "#8a2a20", "c": "#cf4534", "hm": 0.3, "n": 0.1, "over": 1 },
  "puzzle/wortballon": { "t": "Wort|ballon", "f": "baloo-2", "h": [0.5, 0.52, 1.15], "q": [0.46, 0.46, 1.45], "p": "u", "a": "#2a4a9a", "c": "#e0803a", "n": 0.1 },
- "zu-dritt/wuergranke": { "t": "Würg|ranke", "f": "grenze-gotisch", "h": [0.834, 0.58, 2.3], "q": [0.72, 0.52, 2.2], "p": "u", "a": "#b9e26a", "c": "#5f8f3a", "fx": "brightness(1.35)", "n": 0.5 },
+ "zu-dritt/wuergranke": { "t": "Würg|ranke", "f": "grenze-gotisch", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "u", "a": "#c8f08a", "c": "#4f8a2c", "s": "#16240e", "hm": 0.2, "nc": "#0c160a" },
  "zu-zweit/zahnwerk": { "t": "Zahn|werk", "f": "cinzel-decorative", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "u", "a": "#ffd98a", "c": "#b06a22", "hm": 0.3, "n": 0.3, "over": 1, "nc": "#2a180c" },
  "puzzle/zimmerpirsch": { "t": "Zimmer|pirsch", "f": "grandstander", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#ffe27a", "c": "#2f8f5a", "s": "#1f2a4a" }
 }

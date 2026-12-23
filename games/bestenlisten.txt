@@ -18,6 +18,7 @@ polarmix: Siege in Folge | schwer=Schwere Bots, mittel=Mittlere Bots
 glasgarten: Siege in Folge | schwer=Schwere Bots, mittel=Mittlere Bots
 garbenturm: Siege in Folge | schwer=Schwere Bots, mittel=Mittlere Bots
 sandschlund: Siege in Folge | schwer=Schwere Bots, mittel=Mittlere Bots
+wuergranke: Siege in Folge | schwer=Schwere Bots, mittel=Mittlere Bots
 schollensprung: Siege in Folge | schwer=Schwere Bots, mittel=Mittlere Bots
 faltfeld: Siege in Folge | schwer=Schwere Bots, mittel=Mittlere Bots
 moosmarsch: Siege in Folge | schwer=Schwere Bots, mittel=Mittlere Bots

@@ -36,4 +36,4 @@ schneewalze: runden=Runden: 1, 3*, 5, 7
 skizzo: runden=Runden: 1, 2, 3*, 4, 5; zeit=Sekunden zum Malen: 40, 60, 80*, 120; thema=Wörter: Alle*, Tiere, Essen, Schule, Zuhause, Natur, Sport, Technik, Fantasie; stufe=Schwierigkeit: Leicht, Normal*, Schwer; tipps=Aufgedeckte Buchstaben: 0, 1, 2*, 3
 strudelstadt: ziel=Perlen zum Sieg: 7, 10*, 15
 perlenspiegel: ziel=Perlen zum Sieg: 5, 8*, 12
-wuergranke: runden=Runden: 6, 10*, 14; blut=Blut: ja*, nein
+wuergranke: runden=Nächte: 6, 10*, 14; blut=Blut: ja*, nein

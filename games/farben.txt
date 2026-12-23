@@ -76,6 +76,6 @@ wichtelglas: #c0392f #402f23 oben
 wolkeninsel: #4a9fd0 #e9f0e7 oben
 wolkenwerft: #cf4534 #fdfdfc oben
 wortballon: #e0803a #c6daf5
-wuergranke: #5f8f3a #120d09
+wuergranke: #4f8a2c #16240e
 zahnwerk: #b06a22 #544226
 zimmerpirsch: #2f8f5a #1f2a4a oben
