@@ -258,7 +258,7 @@
   "path": "games/geschick/climbup.html",
   "info": "Hüpf mit deinem Pogo-Stick über einen Berg aus geklautem Krempel bis ganz nach oben. Ein Fehler, und es geht abwärts.",
   "cover": "games/geschick/climbup.png",
-  "studio": "BSK Coorperation"
+  "studio": "BSK Corporation"
  },
  {
   "id": "zu-viert/dachgebot",
@@ -372,7 +372,7 @@
   "path": "games/action/dummy-massaker.html",
   "info": "Sie waren nur Testpuppen, dann haben sie die Augen aufgemacht. Halle 3 gehört dir und deinen Waffen. Ab 16.",
   "cover": "games/action/dummy-massaker.png",
-  "studio": "BSK Coorperation",
+  "studio": "BSK Corporation",
   "options": [
    {
     "key": "blut",
@@ -401,7 +401,7 @@
   "path": "games/rennen/eis-racer.html",
   "info": "Kein Gas, keine Lenkung, nur ein Greifhaken: Schleuder dich auf deiner Eisscholle durch die Kart-Halle.",
   "cover": "games/rennen/eis-racer.png",
-  "studio": "BSK Coorperation"
+  "studio": "BSK Corporation"
  },
  {
   "id": "zu-zweit/eisenbrut",
@@ -522,7 +522,7 @@
   "path": "games/simulation/fly-a-plane/index.html",
   "info": "Flugsimulator mit offener Welt: 22 deutsche Flughäfen, Freiflug und Notfall-Aufgaben.",
   "cover": "games/simulation/fly-a-plane/cover.png",
-  "studio": "BSK Coorperation"
+  "studio": "BSK Corporation"
  },
  {
   "id": "puzzle/fold",
@@ -853,7 +853,7 @@
   "path": "games/horror/hollow-toll.html",
   "info": "Angekettet vor einer Spielmaschine, während die Decke sinkt. Zieh den Hebel und bezahl deine Schuld.",
   "cover": "games/horror/hollow-toll.png",
-  "studio": "BSK Coorperation"
+  "studio": "BSK Corporation"
  },
  {
   "id": "zu-zweit/huetchenjagd",
@@ -1299,7 +1299,7 @@
   "path": "games/horror/nachtlandung.html",
   "info": "Übernimm einen einsamen Flugplatz im Wald: Gäste prüfen, Zimmer vermieten, Flugzeuge betanken. Doch nicht jeder Gast ist, wer er sagt.",
   "cover": "games/horror/nachtlandung.png",
-  "studio": "BSK Coorperation"
+  "studio": "BSK Corporation"
  },
  {
   "id": "zu-zweit/nachtzug-13",
@@ -1858,7 +1858,7 @@
   "path": "games/rennen/shopping-drifters.html",
   "info": "Einkaufswagen mit Motor, keine Regeln. Drifte durch den Supermarkt und arbeite die Einkaufsliste ab.",
   "cover": "games/rennen/shopping-drifters.png",
-  "studio": "BSK Coorperation"
+  "studio": "BSK Corporation"
  },
  {
   "id": "simulation/shovel-sand",
@@ -1867,7 +1867,7 @@
   "path": "games/simulation/shovel-sand.html",
   "info": "Schaufel eine ganze Wüste in den Geysir. Du fängst mit einem Teelöffel an und kaufst dich bis zum Tornado hoch.",
   "cover": "games/simulation/shovel-sand.png",
-  "studio": "BSK Coorperation"
+  "studio": "BSK Corporation"
  },
  {
   "id": "puzzle/signal",
@@ -2178,7 +2178,7 @@
   "path": "games/rennen/taxinight.html",
   "info": "Nachtschicht in Eichenau. Bring deine Fahrgäste ans Ziel und finde heraus, wer von ihnen kein Mensch ist.",
   "cover": "games/rennen/taxinight.png",
-  "studio": "BSK Coorperation"
+  "studio": "BSK Corporation"
  },
  {
   "id": "puzzle/thread",
@@ -2245,7 +2245,7 @@
   "path": "games/action/vice-legacy/index.html",
   "info": "Erlebe die Geschichte von Kai und Elena auf Solara Island, einer offenen Insel mit Autos, Flugzeugen und Fahndungssternen.",
   "cover": "games/action/vice-legacy/cover.png",
-  "studio": "BSK Coorperation"
+  "studio": "BSK Corporation"
  },
  {
   "id": "arcade/void",
@@ -2335,7 +2335,7 @@
   "path": "games/strategie/world-conquerer.html",
   "info": "Setz deine Flagge auf die echte Weltkarte und erobere sie Pixel für Pixel. Mit Bündnissen und Verrat.",
   "cover": "games/strategie/world-conquerer.png",
-  "studio": "BSK Coorperation"
+  "studio": "BSK Corporation"
  },
  {
   "id": "puzzle/wortballon",
