@@ -20,6 +20,7 @@ garbenturm: Siege in Folge | schwer=Schwere Bots, mittel=Mittlere Bots
 sandschlund: Siege in Folge | schwer=Schwere Bots, mittel=Mittlere Bots
 wuergranke: Siege in Folge | schwer=Schwere Bots, mittel=Mittlere Bots
 dachgebot: Siege in Folge | schwer=Schwere Bots, mittel=Mittlere Bots
+folianten: Siege in Folge | schwer=Schwere Bots, mittel=Mittlere Bots
 schollensprung: Siege in Folge | schwer=Schwere Bots, mittel=Mittlere Bots
 faltfeld: Siege in Folge | schwer=Schwere Bots, mittel=Mittlere Bots
 moosmarsch: Siege in Folge | schwer=Schwere Bots, mittel=Mittlere Bots

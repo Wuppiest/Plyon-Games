@@ -1109,36 +1109,102 @@
   "title": "Folianten",
   "category": "Multiplayer",
   "path": "games/zu-viert/folianten.html",
-  "info": "Magnetische Bücher stoßen und ziehen sich. Schieb deine Folianten geschickt durch die Bibliothek.",
+  "info": "Magische Bücher mit Sonne und Mond stoßen und ziehen sich. Wirf die der anderen in die Tinte.",
   "cover": "games/zu-viert/folianten.webp",
   "wide": "games/zu-viert/folianten-breit.webp",
   "logo": "games/zu-viert/folianten-schrift.webp",
-  "mp": true,
   "online": {
+   "2": "games/zu-viert/folianten.html",
+   "3": "games/zu-viert/folianten.html",
    "4": "games/zu-viert/folianten.html"
   },
   "studio": "Phion Studios",
-  "color": "#a8622e",
-  "shade": "#362517",
+  "board": {
+   "unit": "Siege in Folge",
+   "modes": [
+    [
+     "schwer",
+     "Schwere Bots"
+    ],
+    [
+     "mittel",
+     "Mittlere Bots"
+    ]
+   ]
+  },
+  "color": "#a8521e",
+  "shade": "#2a150a",
   "added": "2026-12-21",
   "settings": {
+   "2": [
+    {
+     "key": "runden",
+     "name": "Runden",
+     "values": [
+      6,
+      10,
+      14
+     ],
+     "std": 10
+    }
+   ],
+   "3": [
+    {
+     "key": "runden",
+     "name": "Runden",
+     "values": [
+      6,
+      10,
+      14
+     ],
+     "std": 10
+    }
+   ],
    "4": [
     {
      "key": "runden",
      "name": "Runden",
      "values": [
-      4,
       6,
-      8,
       10,
-      12,
-      14,
-      16
+      14
      ],
      "std": 10
     }
    ]
-  }
+  },
+  "options": [
+   {
+    "key": "bot",
+    "name": "Bot",
+    "values": [
+     "leicht",
+     "mittel",
+     "schwer"
+    ],
+    "std": "mittel"
+   },
+   {
+    "key": "gegner",
+    "name": "Gegner",
+    "values": [
+     1,
+     2,
+     3
+    ],
+    "std": 3
+   },
+   {
+    "key": "runden",
+    "name": "Runden",
+    "values": [
+     6,
+     10,
+     14
+    ],
+    "std": 10
+   }
+  ]
  },
  {
   "id": "simulation/fraktal-boerse",

@@ -18,7 +18,7 @@ faltfeld: #d2602c #7a3a1c
 farbflut: #df2468 #d2e1bf oben
 flimmerflure: #b59a2a #2f2710
 fly-a-plane: #2c7fc0 #434842 oben
-folianten: #a8622e #362517
+folianten: #a8521e #2a150a
 funkenbrecher: #159fd0 #0c192e
 garbenturm: #c9621c #5a2c10
 gezeitenblatt: #1489b0 #0f4a60
