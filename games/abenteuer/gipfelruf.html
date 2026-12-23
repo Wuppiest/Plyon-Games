@@ -2128,7 +2128,7 @@ function gipfelErreicht() {
   setTimeout(() => { $('ende').classList.remove('hide'); }, 2500);
   // Glocke
   [0, 900, 1800].forEach(t => setTimeout(() => { Ton.ton(660, 2.2, 'sine', 0.2); Ton.ton(1320, 1.5, 'sine', 0.08); }, t));
-  try { parent.postMessage({ type: 'plyon:score', game: 'gipfelruf', score: Math.floor(z), zeit: Math.floor(z) }, '*'); } catch (e) { }
+  try { parent.postMessage({ type: 'plyon:score', game: 'gipfelruf', score: Math.round(z * 1000), mode: SP.stufe }, '*'); } catch (e) { }
 }
 $('eMenu').onclick = () => zumMenu();
 function spielVorbei(grund) {

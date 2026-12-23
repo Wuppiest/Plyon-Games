@@ -1032,7 +1032,7 @@ function ende(geschafft) {
   taler = Math.round((taler + neuSterne * 25 + G.gold * 5) * (1 + upg('beutel') * 0.2));
   S.taler += taler; S.gespielt++;
   for (const k in G.rez) S.rez[k] = (S.rez[k] || 0) + G.rez[k];
-  if (def.endlos) S.endlos = Math.max(S.endlos, G.score);
+  if (def.endlos) { S.endlos = Math.max(S.endlos, G.score); parent.postMessage({ type: 'plyon:score', score: G.score }, '*'); }
   else if (geschafft || rekord) S.s[def.id] = { b: Math.max(rekordAlt, G.score), st: Math.max(alt, sterne) };
   speichern(); clearNotes();
   hudZeigen(false);

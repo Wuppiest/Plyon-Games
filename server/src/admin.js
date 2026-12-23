@@ -7,10 +7,10 @@ button.red{border-color:#a8423c}form,.row{display:flex;gap:10px;flex-wrap:wrap;a
 li p{margin:4px 0 10px;white-space:pre-line;overflow-wrap:anywhere}small{color:#a3aecb}.warn{color:#ff9d8f}[hidden]{display:none!important}
 </style><main><h1>Plyon Verwaltung</h1>
 <form id="login"><input id="key" type="password" placeholder="Admin-Passwort" autocomplete="current-password" aria-label="Admin-Passwort"><button>Anmelden</button></form>
-<div id="tools" class="row" hidden><button id="all">Alle Kommentare</button><button id="rep">Gemeldete</button><button id="save">Sicherung herunterladen</button></div>
+<div id="tools" class="row" hidden><button id="all">Alle Kommentare</button><button id="rep">Gemeldete</button><button id="pts">Bestenlisten</button><button id="bak">Sicherungen</button></div>
 <p id="msg" role="status"></p><ul id="list"></ul><button id="more" hidden>Ältere laden</button></main>
 <script>
-const $=i=>document.getElementById(i);let key='',last=0;
+const $=i=>document.getElementById(i);let key='',last=0,next=null;
 async function api(p,method='GET'){const r=await fetch('/api/admin/'+p,{method,headers:{authorization:'Bearer '+key}});const j=await r.json();if(!r.ok)throw new Error(j.error);return j}
 const run=f=>async e=>{e&&e.preventDefault();$('msg').textContent='';try{await f(e)}catch(x){$('msg').textContent=x.message}};
 function item(c){const li=document.createElement('li'),h=document.createElement('strong'),s=document.createElement('small'),p=document.createElement('p'),d=document.createElement('div');
@@ -18,7 +18,13 @@ h.textContent=c.name+' ';s.textContent=c.game+' · '+new Date(c.at).toLocaleStri
 const del=document.createElement('button');del.textContent='Löschen';del.className='red';del.onclick=run(async()=>{if(!confirm('Kommentar von '+c.name+' endgültig löschen?'))return;await api('comments/'+c.id,'DELETE');li.remove()});d.append(del);
 if(c.reports||c.hidden){const w=document.createElement('span');w.className='warn';w.textContent=c.reports+'× gemeldet'+(c.hidden?', ausgeblendet':'');const ok=document.createElement('button');ok.textContent='In Ordnung, anzeigen';ok.onclick=run(async()=>{await api('comments/'+c.id,'POST');w.remove();ok.remove()});d.append(ok,w)}
 li.append(h,s,p,d);return li}
-async function load(rep,before){const l=await api('comments?'+(rep?'reported=1':'before='+(before||'')));if(!before)$('list').replaceChildren();$('list').append(...l.map(item));last=l.length?l[l.length-1].id:0;$('more').hidden=rep||l.length<100;if(!before&&!l.length)$('msg').textContent=rep?'Nichts gemeldet.':'Noch keine Kommentare.';$('login').hidden=true;$('tools').hidden=false}
-$('login').onsubmit=run(()=>{key=$('key').value;return load(false)});$('all').onclick=run(()=>load(false));$('rep').onclick=run(()=>load(true));$('more').onclick=run(()=>load(false,last));
-$('save').onclick=run(async()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(await api('backup'),null,1)],{type:'application/json'}));a.download='plyon-sicherung-'+new Date().toISOString().slice(0,10)+'.json';a.click()});
+const el=(t,p,...k)=>{const n=Object.assign(document.createElement(t),p);n.append(...k);return n},file=(d,day)=>{const a=el('a',{href:URL.createObjectURL(new Blob([JSON.stringify(d,null,1)],{type:'application/json'})),download:'plyon-sicherung-'+day+'.json'});a.click()};
+function points(s){const li=el('li',{},el('strong',{textContent:s.name+' '}),el('small',{textContent:s.game+(s.mode?' ('+s.mode+')':'')+' · '+new Date(s.at).toLocaleString('de')}),el('p',{textContent:s.pts<0?(-s.pts/1000).toLocaleString('de')+' Sekunden':s.pts.toLocaleString('de')}));
+li.append(el('div',{className:'row'},el('button',{className:'red',textContent:'Löschen',onclick:run(async()=>{if(!confirm('Eintrag von '+s.name+' löschen?'))return;await api('scores/'+s.id,'DELETE');li.remove()})})));return li}
+async function board(before){const l=await api('scores?before='+(before||''));if(!before)$('list').replaceChildren();$('list').append(...l.map(points));last=l.length?l[l.length-1].id:0;$('more').hidden=l.length<100;next=()=>board(last);if(!before&&!l.length)$('msg').textContent='Noch keine Einträge.'}
+async function saves(now){const l=await api('backups',now?'POST':'GET');$('more').hidden=true;$('list').replaceChildren(el('li',{},el('p',{textContent:'Jeden Tag wird automatisch gesichert, 14 Tage lang. Die Sicherungen liegen auch bei Cloudflare. Lad dir ab und zu eine herunter, dann hast du sie auch woanders.'}),el('div',{className:'row'},el('button',{textContent:'Jetzt sichern',onclick:run(()=>saves(true))}))),
+...l.map(b=>el('li',{},el('strong',{textContent:new Date(b.at).toLocaleString('de')}),el('p',{textContent:b.info}),el('div',{className:'row'},el('button',{textContent:'Herunterladen',onclick:run(async()=>file(await api('backups/'+b.day),b.day))}),
+el('button',{textContent:'Fehlendes zurückholen',onclick:run(async()=>{if(!confirm('Alles zurückholen, was seit dieser Sicherung fehlt? Auch Kommentare, die inzwischen gelöscht wurden, tauchen dann wieder auf.'))return;await api('backups/'+b.day,'POST');$('msg').textContent='Zurückgeholt.'})})))))}
+async function load(rep,before){next=()=>load(false,last);const l=await api('comments?'+(rep?'reported=1':'before='+(before||'')));if(!before)$('list').replaceChildren();$('list').append(...l.map(item));last=l.length?l[l.length-1].id:0;$('more').hidden=rep||l.length<100;if(!before&&!l.length)$('msg').textContent=rep?'Nichts gemeldet.':'Noch keine Kommentare.';$('login').hidden=true;$('tools').hidden=false}
+$('login').onsubmit=run(()=>{key=$('key').value;return load(false)});$('all').onclick=run(()=>load(false));$('rep').onclick=run(()=>load(true));$('more').onclick=run(()=>next());$('pts').onclick=run(()=>board());$('bak').onclick=run(()=>saves());
 </script></html>`;

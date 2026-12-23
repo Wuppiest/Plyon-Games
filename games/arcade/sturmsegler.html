@@ -1028,7 +1028,7 @@ function checkBadges(){
 function finish(won){
  const r={won,w:G.w,l:G.l,endless:G.endless,boss:G.boss,cr:G.cr,crTot:G.crTot,hits:G.hits,last:G.lastHit,meters:Math.floor(G.meters),stars:0,bonus:0,rec:false};
  mode='result';showHud(false);
- if(G.endless){if(r.meters>S.endless){S.endless=r.meters;r.rec=true;}}
+ if(G.endless){parent.postMessage({ type: 'plyon:score', score: r.meters }, '*');if(r.meters>S.endless){S.endless=r.meters;r.rec=true;}}
  else if(won){r.stars=calcStars();const key=G.w+'-'+G.l,old=S.lv[key]|0;if(r.stars>old){r.bonus=(r.stars-old)*10;S.lv[key]=r.stars;S.cr+=r.bonus;}if(G.hits===0)S.stats.perfect++;if(G.hp===1)S.stats.knapp=1;}
  S.stats.dist+=r.meters;lastRes=r;checkBadges();save();show('result',r);
 }

@@ -176,7 +176,7 @@ function schritt() {
   kopfzeile();
 }
 function vorbei(gewonnen) {
-  lauf = 'aus'; ruettel = 14; uhr = 900; ich.k.forEach((p, i) => i % 2 || funken(p, ['#8fe07a', '#4fae6a'], 4));
+  lauf = 'aus'; ruettel = 14; uhr = 900; parent.postMessage({ type: 'plyon:score', score: punkte, mode: modus }, '*'); ich.k.forEach((p, i) => i % 2 || funken(p, ['#8fe07a', '#4fae6a'], 4));
   gewonnen ? [523, 659, 784, 1047].forEach((f, i) => piep(f, 'triangle', .2, .1, i * .12)) : piep(320, 'sawtooth', .5, .12, 0, 50);
   kopfzeile();
 }

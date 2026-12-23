@@ -1169,7 +1169,7 @@ class Pool {
     R.zeit = runT;
     R.bonus = Math.max(0, Math.round((PAR - R.zeit) * 20));
     R.gesamt = Math.round(R.punkte + R.bonus);
-    post({ type: 'plyon:score', score: R.gesamt });
+    post({ type: 'plyon:score', score: R.gesamt, mode: String(ci) });
     Ton.ziel(); meldung('Im Ziel!', true);
     wpos(P.s + 4, 0, 3, _p2); for (let i = 0; i < 4; i++) wolke(_p2, 20, [C_GOLD, GESCHENK_FARBEN[0], GESCHENK_FARBEN[1], GESCHENK_FARBEN[2]][i], 9);
     if (AUTO) { const mx = maxScore(C); console.log('RUN_END ' + JSON.stringify({ strecke: ci, gesamt: R.gesamt, punkte: R.punkte, bonus: R.bonus, zeit: +R.zeit.toFixed(1), sterne: R.sterne, geschenke: R.geschenke, tore: R.tore, drehungen: R.drehungen, plumps: R.plumps, maxKette: R.maxKette, max: mx, maxZeitBonus: Math.round((PAR - L / 26) * 20) })); }

@@ -11,7 +11,7 @@ const PORT = 8791, BASE = `http://127.0.0.1:${PORT}`, SITE = 'http://seite.test'
 const user = c => c.repeat(40);
 
 test('Sterne, Kommentare, Meldungen, Admin, Räume', { timeout: 60_000 }, async t => {
-  const list = createServer((_, r) => r.end('[{"id":"arcade/snake"},{"id":"puzzle/memory"},{"id":"zu-zweit/duell","online":{"2":"a.html","3":"b.html"}}]')).listen(0);
+  const list = createServer((_, r) => r.end('[{"id":"arcade/snake","board":{"unit":"Punkte","modes":[["a","A"],["b","B"]]}},{"id":"geschick/climbup","board":{"unit":"Zeit","low":true}},{"id":"puzzle/memory"},{"id":"zu-zweit/duell","online":{"2":"a.html","3":"b.html"}}]')).listen(0);
   const dev = spawn('npx', ['wrangler', 'dev', '--port', PORT, '--persist-to', mkdtempSync(join(tmpdir(), 'plyon-')), '--show-interactive-dev-session=false',
     '--var', `SITE:${SITE}`, '--var', `GAMES_URL:http://127.0.0.1:${list.address().port}/`, '--var', `ADMIN_KEY:${KEY}`], { detached: true, stdio: 'ignore', env: { ...process.env, WRANGLER_SEND_METRICS: 'false', CI: '1' } });
   t.after(() => { try { process.kill(-dev.pid); } catch { /* schon weg */ } list.close(); });
@@ -61,6 +61,38 @@ test('Sterne, Kommentare, Meldungen, Admin, Räume', { timeout: 60_000 }, async 
   assert.equal(await seen(), 1);
   r = await call('GET', 'admin/backup', { as: KEY });
   assert.deepEqual([r.ratings.length, r.comments.length], [2, 1]);
+  assert.deepEqual((await call('GET', 'totals', { as: '' }))['arcade/snake'], [3, 2]);
+
+  // Bestenlisten: nur das beste Ergebnis zählt, bei Zeiten das kleinste
+  const score = (n, o = {}) => call('POST', 'scores', { ...o, body: { id: 'arcade/snake', mode: 'a', name: 'Mia', score: n, ...o.body } });
+  r = await score(50); assert.deepEqual([r.status, r.top, r.me], [200, [{ name: 'Mia', score: 50, mine: true }], { score: 50, rank: 1 }]);
+  r = await score(80, { as: user('b'), body: { name: 'Tom' } }); assert.deepEqual([r.top.map(s => s.name), r.top[0].mine, r.top[1].mine, r.me.rank], [['Tom', 'Mia'], true, false, 1]);
+  r = await score(20); assert.deepEqual(r.me, { score: 50, rank: 2 });
+  r = await score(80, { body: { name: 'Mia 2' } }); assert.deepEqual([r.top.map(s => s.name), r.me], [['Tom', 'Mia 2'], { score: 80, rank: 2 }]); // gleich viel: wer zuerst da war
+  for (let i = 0; i < 11; i++) r = await score(100 + i, { as: String(i % 10).repeat(39) + 'abcdefghijk'[i], ip: '3.3.3.3' });
+  assert.deepEqual([r.top.length, r.top[0].score], [10, 110]);
+  r = await call('GET', 'scores?id=arcade%2Fsnake&mode=a'); assert.deepEqual([r.top.length, r.me], [10, { score: 80, rank: 13 }]);
+  assert.equal((await call('GET', 'scores?id=arcade%2Fsnake&mode=b', { as: '' })).top.length, 0);
+  for (const b of [{ score: 0 }, { score: 1.5 }, { score: '9' }, { score: 2e9 }, { mode: 'x' }, { mode: null }, { mode: ['a'] }, { name: '' }, { name: 'www.spam.de' }, { id: 'puzzle/memory' }]) assert.equal((await score(5, { body: b })).status, 400, JSON.stringify(b));
+  assert.equal((await score(5, { as: '' })).status, 401);
+  const time = (n, u) => call('POST', 'scores', { as: user(u), body: { id: 'geschick/climbup', name: u, score: n } });
+  await time(9000, 'a'); await time(7000, 'b'); r = await time(8000, 'a'); assert.deepEqual([r.top.map(s => s.score), r.me], [[7000, 8000], { score: 8000, rank: 2 }]);
+  r = await call('DELETE', 'scores?id=geschick%2Fclimbup'); assert.deepEqual([r.top.length, r.me], [1, null]);
+
+  // Sicherung: Gelöschtes lässt sich zurückholen, Neues bleibt
+  r = await call('POST', 'admin/backups', { as: KEY, origin: BASE });
+  assert.deepEqual([r.list.length, r.list[0].info], [1, '1 Kommentare, 2 Bewertungen, 14 Punktzahlen']);
+  const day = r.list[0].day;
+  assert.equal((await call('GET', 'admin/backups', { as: 'falsch' })).status, 401);
+  assert.equal((await call('GET', 'admin/backups/2020-01-01', { as: KEY })).status, 404);
+  assert.equal((await call('GET', `admin/backups/${day}`, { as: KEY })).scores.length, 14);
+  assert.equal((await call('DELETE', `comments/${id}`)).comments.length, 0);
+  r = await call('GET', 'admin/scores', { as: KEY }); await call('DELETE', `admin/scores/${r.list.find(s => s.name === 'Tom').id}`, { as: KEY, origin: BASE });
+  await rate(1); await score(500); assert.equal((await call('GET', 'scores?id=arcade%2Fsnake&mode=a', { as: user('b') })).me, null);
+  assert.equal((await call('POST', `admin/backups/${day}`, { as: KEY, origin: BASE })).ok, true);
+  r = await call('GET', 'game?id=arcade%2Fsnake'); assert.deepEqual([r.comments[0].text, r.average, r.count], ['<b>Toll</b>\n\nweiter', 1.5, 2]);
+  assert.equal((await call('GET', 'scores?id=arcade%2Fsnake&mode=a', { as: user('b') })).me.score, 80);
+  assert.equal((await call('GET', 'scores?id=arcade%2Fsnake&mode=a')).me.score, 500);
   assert.equal((await call('DELETE', `comments/${id}`)).comments.length, 0);
 
   // Räume

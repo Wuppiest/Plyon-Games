@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import vm from 'node:vm';
 import { insert } from './speicher.mjs';
-import { scan } from './build.mjs';
+import { addedDates, scan } from './build.mjs';
 
 test('findet Spiele, Kategorien, Titel und Cover', () => {
   const root = mkdtempSync(join(tmpdir(), 'plyon-'));
@@ -29,12 +29,15 @@ test('findet Spiele, Kategorien, Titel und Cover', () => {
   put('games/optionen.txt', 'gegen-den-Bot/duell: bot=Bot: leicht, mittel*\nblock: ton=Ton: ja*, nein\n');
   put('games/infos.txt', '# Hinweis: nichts\nduell: Zwei gegen: alle\nlose: x\npuzzle/block: Klötze\n');
   put('games/studios.txt', '# Hinweis: *\nA & B: *\nZwei Leute: duell, puzzle/block, gibtsnicht\n');
+  put('games/bestenlisten.txt', '# Hinweis: x\nblock: Zeit\nlose: Punkte | a=Ruhig, b=Drei = viel\nweg: Punkte\n');
   put('games/lose.html', '<meta name="plyon:info" content="Eigener Text">');
   put('games/ordner/index.html');
-  const { games, warnings } = scan(root);
+  const { games, warnings } = scan(root, addedDates('@2026-02-02\n\ngames/zu-viert/duell.html\ngames/lose.html\n@2026-01-01\n\ngames/zu-zweit/duell.html\ngames/arcade/snake.html\ngames/lose.html\n'));
   const by = Object.fromEntries(games.map(g => [g.id, g]));
   assert.equal(games.length, 9);
-  assert.deepEqual(by['arcade/snake'], { id: 'arcade/snake', title: 'Snake & Co', category: 'Arcade', path: 'games/arcade/snake.html', cover: 'games/arcade/snake.png', keys: true, online: { 2: 'games/arcade/snake.html', 3: 'games/arcade/snake.html' }, settings: { 2: [], 3: [] }, studio: 'A & B' });
+  assert.deepEqual(by['arcade/snake'], { id: 'arcade/snake', title: 'Snake & Co', category: 'Arcade', path: 'games/arcade/snake.html', cover: 'games/arcade/snake.png', keys: true, online: { 2: 'games/arcade/snake.html', 3: 'games/arcade/snake.html' }, settings: { 2: [], 3: [] }, studio: 'A & B', added: '2026-01-01' });
+  assert.deepEqual([by['puzzle/block'].board, by['lose'].board, by['ordner'].board], [{ unit: 'Zeit', low: true }, { unit: 'Punkte', modes: [['a', 'Ruhig'], ['b', 'Drei = viel']] }, undefined]);
+  assert.deepEqual([by['lose'].added, by['ordner'].added], ['2026-01-01', new Date().toISOString().slice(0, 10)]);
   assert.equal(by['arcade/mein-spiel'].title, 'Mein Spiel');
   assert.equal(by['puzzle/block'].category, 'Knobeln');
   assert.deepEqual(by['puzzle/block'].size, [600, 500]);
@@ -44,7 +47,7 @@ test('findet Spiele, Kategorien, Titel und Cover', () => {
   assert.equal(by['puzzle/solo/solo'].path, 'games/puzzle/solo/solo.html');
   assert.equal(by['lose'].category, 'Sonstige');
   assert.equal(by['ordner'].title, 'Ordner');
-  assert.deepEqual(by['zu-zweit/duell'], { id: 'zu-zweit/duell', title: 'Duell', category: 'Multiplayer', path: 'games/gegen-den-Bot/duell.html', info: 'Zwei gegen: alle', studio: 'Zwei Leute', options: [{ key: 'bot', name: 'Bot', values: ['leicht', 'mittel'], std: 'mittel' }],
+  assert.deepEqual(by['zu-zweit/duell'], { id: 'zu-zweit/duell', title: 'Duell', category: 'Multiplayer', path: 'games/gegen-den-Bot/duell.html', info: 'Zwei gegen: alle', studio: 'Zwei Leute', added: '2026-01-01', options: [{ key: 'bot', name: 'Bot', values: ['leicht', 'mittel'], std: 'mittel' }],
     online: { 2: 'games/zu-zweit/duell.html', 4: 'games/zu-viert/duell.html' }, also: ['gegen-den-Bot/duell', 'zu-viert/duell'],
     settings: { 2: [{ key: 'runden', name: 'Runden', values: [3, 5], std: 5 }, { key: 'blut', name: 'Blut', values: [true, false], std: false }, { key: 'ansicht', name: 'Ansicht', values: ['3D', '2D'], std: '3D', own: true }],
       4: [{ key: 'ziel', name: 'Ziel', values: [7], std: 7 }] } });
@@ -56,7 +59,7 @@ test('findet Spiele, Kategorien, Titel und Cover', () => {
   assert.equal(by['lose'].info, 'Eigener Text');
   assert.equal(by['puzzle/block'].info, 'Klötze');
   assert.equal(by['puzzle/block'].studio, 'Zwei Leute');
-  assert.equal(warnings.length, 3);
+  assert.equal(warnings.length, 4);
 });
 
 test('speicher.js: jedes Spiel hat seinen eigenen Speicher', () => {

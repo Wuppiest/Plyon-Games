@@ -756,7 +756,7 @@ function lose(){
   G.L.forEach((c,i)=>{ if(!G.got.has(c)) openTile(i,true,0.05*i); });
   B.lost=true; B.mood='oh'; B.tflame=0; SFX.lose();
   if(G.mode==='tag'){ S.daily.last=dayKey(); S.daily.won=false; S.daily.streak=0; S.daily.word=G.w.w; }
-  if(G.mode==='endlos'){ st.bestEndlos=Math.max(st.bestEndlos,G.count); }
+  if(G.mode==='endlos'){ st.bestEndlos=Math.max(st.bestEndlos,G.count); parent.postMessage({ type: 'plyon:score', score: G.count, mode: 'endlos' }, '*'); }
   checkBadges(); save(); renderHelps(); kick();
   if(G.mode==='zeit'){ setTimeout(()=>{ if(G&&CUR==='game'&&G.time>0) nextWord(); }, 1500); return; }
   setTimeout(()=>resultDialog(false,0,0), 1400);
@@ -773,6 +773,7 @@ function startTimer(){
   }, 200);
 }
 function endZeit(){
+  parent.postMessage({ type: 'plyon:score', score: G.count, mode: 'zeit' }, '*');
   const st=S.stats, rec = G.count>st.bestZeit; st.bestZeit=Math.max(st.bestZeit,G.count);
   const coins = G.count>=5? 10:0; addCoins(coins); checkBadges(); save(); SFX.win(); if(G.count) confetti(40);
   dialog(`<h2> Zeit ist um!</h2><div class="big">${G.count} Wörter</div><p>${rec&&G.count?' Neuer Rekord!':'Rekord: '+st.bestZeit+' Wörter'}</p>${coins?`<p>Bonus: +${coins} </p>`:''}`,

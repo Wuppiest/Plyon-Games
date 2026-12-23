@@ -2792,6 +2792,7 @@ function win() {
   state = 'win'; timerRunning = false;
   const isRecord = best == null || runTime < best;
   if (isRecord) { best = runTime; store.set('best.map2', best); }
+  parent.postMessage({ type: 'plyon:score', score: Math.round(runTime * 1000) }, '*'); // Plyon-Bestenliste
   $('winTime').textContent = fmt(runTime);
   $('winRecord').classList.toggle('hidden', !isRecord);
   $('winBest').textContent = 'Bestzeit: ' + fmt(best);

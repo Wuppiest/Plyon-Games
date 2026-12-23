@@ -1,5 +1,6 @@
 // Geöffnete Spielebox: fliegt aus dem Regal, klappt auf und zeigt Infos, Modul, Sterne und Kommentare.
 import { LOCAL, addComment, getName, getReview, removeComment, reportComment, setStars } from './reviews.js';
+import { hasBoard, section } from './scores.js';
 
 const W = 132, H = 184; // eine Hälfte der Hülle, so groß wie die Box im Regal
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -10,6 +11,8 @@ function el(tag, props = {}, ...kids) {
   n.append(...kids); return n;
 }
 
+// Durchschnitt aus dem Regal: rated ist [Sterne, Anzahl]
+export const chip = ([average, n]) => el('span', { className: 'rated', title: `${average.toLocaleString('de')} von 5 Sternen, ${n === 1 ? '1 Bewertung' : `${n} Bewertungen`}`, innerHTML: `${STAR}<b>${average.toLocaleString('de')}</b>` });
 // Vorderseite der Box, im Regal und auf dem Deckel gleich
 export function boxFace(game, cover) {
   return [
@@ -17,12 +20,13 @@ export function boxFace(game, cover) {
     el('span', { className: 'box-art' }, cover),
     ...(game.online ? [el('span', { className: 'tag', textContent: 'Multiplayer' })] : []),
     el('span', { className: 'box-name' }, el('b', { textContent: game.title }), ...(game.studio ? [el('small', { textContent: game.studio })] : [])),
+    ...(game.rated ? [chip(game.rated)] : []),
   ];
 }
 
-// color, cover(game), card(game): Farbe, Bild und Modul zum Spiel. options: { get(game), set(game, schluessel, wert) } für die Einstellungen alleine. onPlay(modul), onOnline(game) und onClose() meldet die Box zurück.
-export function createDetail({ color, cover, card, options, onPlay, onOnline, onClose }) {
-  let game = null, root = null, wrap, kase, lid, sheet, cart, from = null, anims = [], slots = [];
+// color, cover(game), card(game): Farbe, Bild und Modul zum Spiel. options: { get(game), set(game, schluessel, wert) } für die Einstellungen alleine. onPlay(modul), onOnline(game), onStudio(name), onRated(game, [Sterne, Anzahl]) und onClose() meldet die Box zurück.
+export function createDetail({ color, cover, card, options, onPlay, onOnline, onStudio, onRated, onClose }) {
+  let game = null, root = null, wrap, kase, lid, sheet, cart, board, from = null, anims = [], slots = [];
 
   const pose = (x, y, z) => `translate(${x}px,${y}px) scale(${z})`; // die rechte Hälfte ist die geschlossene Box
   function shelfPlace() {
@@ -85,7 +89,7 @@ export function createDetail({ color, cover, card, options, onPlay, onOnline, on
     function paint(r, add) {
       mine = r.stars; light(mine);
       average.textContent = r.count ? `${r.average.toLocaleString('de')} von 5 Sternen, ${r.count === 1 ? '1 Bewertung' : `${r.count} Bewertungen`}` : 'Noch keine Bewertungen. Mach du den Anfang!';
-      if (!add) list.replaceChildren();
+      if (!add) { list.replaceChildren(); onRated(g, r.count ? [r.average, r.count] : null); }
       list.append(...r.comments.map(entry));
       more.hidden = !r.more; more.onclick = () => run(async () => { paint(await getReview(g.id, r.comments.at(-1).id), true); });
     }
@@ -132,9 +136,10 @@ export function createDetail({ color, cover, card, options, onPlay, onOnline, on
     kase = el('div', { className: 'case' }, el('div', { className: 'tray' }, cart), lid);
     wrap = el('div', { className: 'case-wrap' }, kase);
     const play = el('button', { className: 'btn gold', textContent: 'Spielen', onclick: () => onPlay(cart) });
+    board = hasBoard(g) ? section(g) : null;
     sheet = el('div', { className: 'sheet' },
-      el('h2', { id: 'detail-title', textContent: g.title }), ...(g.studio ? [el('p', { className: 'studio', textContent: `von ${g.studio}` })] : []), el('p', { textContent: g.info || 'Zu diesem Spiel gibt es noch keine Beschreibung.' }), 
-      el('div', { className: 'sheet-go' }, play, ...(g.online && !LOCAL ? [el('button', { className: 'btn', textContent: 'Mit Freunden', onclick: () => onOnline(g) })] : [])), ...(g.options ? [settings(g)] : []), reviews(g));
+      el('h2', { id: 'detail-title', textContent: g.title }), ...(g.studio ? [el('p', { className: 'studio' }, 'von ', el('button', { type: 'button', className: 'link', textContent: g.studio, title: `Alle Spiele von ${g.studio}`, onclick: () => onStudio(g.studio) }))] : []), el('p', { textContent: g.info || 'Zu diesem Spiel gibt es noch keine Beschreibung.' }), 
+      el('div', { className: 'sheet-go' }, play, ...(g.online && !LOCAL ? [el('button', { className: 'btn', textContent: 'Mit Freunden', onclick: () => onOnline(g) })] : [])), ...(g.options ? [settings(g)] : []), ...(board ? [board] : []), reviews(g));
     const bg = el('div', { className: 'detail-bg', onclick: onClose });
     root = el('div', { className: 'detail', role: 'dialog', ariaModal: 'true' }, bg,
       el('div', { className: 'detail-in' }, wrap, sheet), el('button', { className: 'btn small detail-close', ariaLabel: 'Box schließen', textContent: '×', onclick: onClose }));
@@ -183,5 +188,5 @@ export function createDetail({ color, cover, card, options, onPlay, onOnline, on
   }
 
   addEventListener('resize', size);
-  return { show, hide, get game() { return game; }, set inert(v) { if (root) root.inert = v; }, focus() { cart?.classList.remove('taken'); root?.querySelector('.gold').focus({ preventScroll: true }); } };
+  return { show, hide, get game() { return game; }, set inert(v) { if (root) root.inert = v; }, focus() { board?.refresh(); cart?.classList.remove('taken'); root?.querySelector('.gold').focus({ preventScroll: true }); } };
 }

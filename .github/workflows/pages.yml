@@ -18,6 +18,7 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with: { fetch-depth: 0, filter: 'blob:none' } # ganze Geschichte ohne alte Dateien, daraus liest build.mjs, was neu ist
       - run: node --test tools/build.test.mjs
       - run: node tools/icons.mjs # Emojis in neu hochgeladenen Spielen durch Icons ersetzen
       - run: node tools/speicher.mjs # eigener Speicher je Spiel

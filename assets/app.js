@@ -1,14 +1,17 @@
 import { drawCover } from './cover.js';
-import { boxFace, createDetail } from './box.js';
+import { boxFace, chip, createDetail } from './box.js';
 import { insert } from './insert.js';
 import { createOnline, readCode } from './online.js';
 import { drawCabinet, startScene } from './scene.js';
+import { report } from './scores.js';
+import { LOCAL, call } from './api.js';
 
 const $ = id => document.getElementById(id);
 const COLORS = ['#f0716a', '#5fb8f0', '#77cf6e', '#eab04a', '#ab95f5', '#f58f4f', '#4fcdb9', '#ee86bb', '#b9c65a', '#9fb0d6', '#d88f6a', '#5fd3e6', '#d98be8', '#e6d36a'];
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const store = {
   get(k) { try { const v = JSON.parse(localStorage.getItem('plyon.' + k)); return Array.isArray(v) ? v : []; } catch { return []; } },
+  map(k) { try { const v = JSON.parse(localStorage.getItem('plyon.' + k)); return v && typeof v === 'object' ? v : {}; } catch { return {}; } },
   set(k, v) { try { localStorage.setItem('plyon.' + k, JSON.stringify(v)); } catch { /* privater Modus */ } },
 };
 // Einstellungen alleine, je Spiel: { id: { schluessel: wert } }
@@ -91,11 +94,18 @@ function render() {
   else if (!hits.length) out.push(message('Nichts gefunden', 'Dazu gibt es hier kein Spiel.', el('button', {
     className: 'btn', textContent: 'Alle Spiele zeigen', onclick: () => { $('search').value = ''; setCategory(''); $('search').focus(); },
   })));
-  else if (q) out.push(shelf('Treffer', hits));
+  else if (q) out.push(shelf(hits.find(g => g.studio && fold(g.studio) === q)?.studio ?? 'Treffer', hits));
   else {
     if (!category) {
       const mine = [...new Set([...favs, ...recent].map(i => byId.get(i)))].filter(Boolean);
       if (mine.length) out.push(shelf('Dein Regal', mine, { note: 'Favoriten und zuletzt gespielt', strip: true }));
+      // Neu: was in den letzten zwei Monaten dazukam. Der Grundstock vom ersten Tag zählt nicht.
+      const first = games.reduce((a, g) => g.added < a ? g.added : a, '9'), since = new Date(Date.now() - 60 * 864e5).toISOString().slice(0, 10);
+      const fresh = games.filter(g => g.added > first && g.added >= since).sort((a, b) => b.added.localeCompare(a.added)).slice(0, 12);
+      if (fresh.length) out.push(shelf('Neu', fresh, { strip: true }));
+      // Beliebt: ab drei Bewertungen und vier Sternen. Wenige Stimmen zählen vorsichtiger, als kämen fünf mit drei Sternen dazu.
+      const score = ([average, n]) => (average * n + 15) / (n + 5), loved = games.filter(g => g.rated?.[1] >= 3 && g.rated[0] >= 4).sort((a, b) => score(b.rated) - score(a.rated)).slice(0, 12);
+      if (loved.length > 2) out.push(shelf('Beliebt', loved, { note: 'Am besten bewertet', strip: true }));
     }
     for (const c of colorOf.keys()) { const l = hits.filter(g => g.category === c); if (l.length) out.push(shelf(c, l, category ? {} : { strip: true, all: c })); }
   }
@@ -148,8 +158,14 @@ async function spin() {
   $('pick-play').disabled = false; spinning = false;
 }
 
-/* Box, Spiel und Raum haben eigene Adressen (#box=<id>, #spiel=<id>, #freunde=<id>, #raum=<code>): lassen sich teilen, Zurück im Browser geht einen Schritt zurück */
-const detail = createDetail({ color: g => colorOf.get(g.category), cover, card: cart, options, onPlay: c => play(detail.game, c), onOnline: g => go('#freunde=' + encodeURIComponent(g.id)), onClose: () => inserting || back() });
+/* Box, Spiel und Raum haben eigene Adressen (#box=<id>, #spiel=<id>, #freunde=<id>, #raum=<code>, #studio=<name>): lassen sich teilen, Zurück im Browser geht einen Schritt zurück */
+const detail = createDetail({ color: g => colorOf.get(g.category), cover, card: cart, options, onPlay: c => play(detail.game, c), onOnline: g => go('#freunde=' + encodeURIComponent(g.id)), onStudio: name => go('#studio=' + encodeURIComponent(name)), onRated, onClose: () => inserting || back() });
+// Neue Sterne gleich auf den Boxen im Regal zeigen, ohne es umzusortieren
+function onRated(game, rated) {
+  if (String(game.rated ?? '') === String(rated ?? '')) return;
+  game.rated = rated;
+  for (const b of document.querySelectorAll('.box')) if (b.dataset.id === game.id) { b.querySelector('.rated')?.remove(); if (rated) b.append(chip(rated)); }
+}
 function go(hash, from) { history.pushState({ in: true }, '', hash); route(from); }
 function back() {
   if (history.state?.in) return history.back();
@@ -200,7 +216,7 @@ async function playOnline(game, from, code, path) {
 }
 async function route(from, name) {
   let kind = '', id = '';
-  try { [, kind = '', id = ''] = location.hash.match(/^#(spiel|box|freunde|raum)=(.+)/) ?? []; id = decodeURIComponent(id); } catch { /* kaputter Link */ }
+  try { [, kind = '', id = ''] = location.hash.match(/^#(spiel|box|freunde|raum|studio)=(.+)/) ?? []; id = decodeURIComponent(id); } catch { /* kaputter Link */ }
   if (kind === 'raum') {
     if (online.code && online.code === readCode(id)) return;
     if (current) start(null);
@@ -214,6 +230,13 @@ async function route(from, name) {
     lastBox = target.id; $('hall').inert = detail.inert = true;
     if (detail.game && detail.game !== target) detail.hide(true);
     return online.setup(target);
+  }
+  if (kind === 'studio' && games.some(g => g.studio === id)) {
+    if (current) start(null);
+    if (detail.game) detail.hide(true);
+    $('hall').inert = false; document.title = `${id} | Plyon Games`;
+    if ($('search').value !== id) { $('search').value = id; render(); }
+    return toShelves(true);
   }
   if (target) lastBox = target.id;
   // Die Box bleibt hinter dem laufenden Spiel offen, damit man danach bewerten kann
@@ -257,7 +280,9 @@ function start(game, net) {
 function tell(frame, game) { if (game.options) frame.contentWindow?.postMessage({ type: 'plyon:settings', settings: options.get(game) }, '*'); }
 addEventListener('message', e => {
   const frame = $('stage').firstChild;
-  if (e.data?.type === 'plyon:ready' && frame && e.source === frame.contentWindow && current && !online.code) tell(frame, current);
+  if (!frame || e.source !== frame.contentWindow || !current || online.code) return;
+  if (e.data?.type === 'plyon:ready') tell(frame, current);
+  if (e.data?.type === 'plyon:score' || e.data?.type === 'plyon-highscore') report(current, e.data, $('stage'));
 });
 // Kleine Bühne: Das Spiel bekommt trotzdem seine Mindestgröße (plyon:size, sonst 430 px Höhe) und wird
 // dafür verkleinert. Sonst sind im Querformat Menüs und Startknöpfe abgeschnitten.
@@ -295,7 +320,7 @@ async function loadAlone(frame, src) {
 /* Start */
 drawCabinet($('cabinet'));
 startScene($('scene'), () => !!current || inserting || !!detail.game || online.open);
-$('search').oninput = () => { render(); toShelves(touch.matches && $('search').value); }; // sonst verdeckt die Handy-Tastatur die Treffer
+$('search').oninput = () => { if (location.hash.startsWith('#studio=')) history.replaceState(history.state, '', location.pathname + location.search); render(); toShelves(touch.matches && $('search').value); }; // sonst verdeckt die Handy-Tastatur die Treffer
 $('lever').onclick = spin;
 $('pick-play').onclick = () => pick && play(pick, $('pick-cover'));
 $('back').onclick = back;
@@ -319,7 +344,11 @@ try {
     return b;
   }));
   favs = [...new Set(favs.map(i => byId.get(i)?.id ?? i))]; // Favoriten auf alte Fassungen mitnehmen
+  const rate = all => games.forEach(g => { g.rated = all?.[g.id]; });
+  rate(store.map('totals'));
   setCategory('');
+  // Die Durchschnitte kommen vom Server. Bis dahin gelten die vom letzten Besuch.
+  if (!LOCAL) call('GET', 'totals').then(all => { const old = JSON.stringify(games.map(g => g.rated)); store.set('totals', all); rate(all); if (!detail.game && JSON.stringify(games.map(g => g.rated)) !== old) redraw(); }, e => console.warn(e.message));
   if (games.length) { show(pick = other(null)); $('pick-play').disabled = false; $('lever').disabled = games.length < 2; }
   route();
 } catch (e) {

@@ -2211,6 +2211,7 @@ function finishEndless() {
   const n = G.delivered, st = save.st, rec = n > (st.bestEndless || 0);
   const skinsBefore = SKINS.map(k => skinUnlocked(save, k));
   if (rec) st.bestEndless = n;
+  parent.postMessage({ type: 'plyon:score', score: n }, '*');
   st.del += n;
   const reward = n * 4;
   save.funken += reward;

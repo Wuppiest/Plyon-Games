@@ -227,7 +227,7 @@ function lauf_vorbei(sieg, text) {
   modus = 'menu'; pause = true;
   var fl = Run.gesamt + (Raum ? Raum.gefangen : 0), lil = fl + (Run.raum - (sieg ? 0 : 1)) * 5 + (sieg ? 20 : 0);
   if (lil < 0) lil = 0;
-  SAVE.lilien += lil; if (fl > SAVE.best) SAVE.best = fl; SAVE.run = null; speichern();
+  SAVE.lilien += lil; if (fl > SAVE.best) SAVE.best = fl; parent.postMessage({ type: 'plyon:score', score: fl }, '*'); SAVE.run = null; speichern();
   if (!sieg) SND.weg();
   karte('<h1>' + (sieg ? 'Froschkönig!' : 'Lauf vorbei') + '</h1><p>' + text + '</p><p> ' + fl + ' Fliegen gefangen<br> +' + lil + ' Seerosen verdient</p><div class="knoepfe"><button class="knopf haupt" id="neuBtn">Nochmal</button><button class="knopf" id="werkBtn"> Werkstatt</button><button class="knopf" id="menBtn">Hauptmenü</button></div>');
   el('neuBtn').onclick = function () { Run = neuerLauf(); starteRaum(); };

@@ -249,7 +249,7 @@ function update() {
   }
   if (!balls.length) {
     lives--; shake = 14;
-    if (lives <= 0) { state = 'over'; tune([400, 320, 240, 180], 'sawtooth', .18); menu('Vorbei', `Punkte: <b>${score}</b>${score >= best && score ? '<br>Neuer Rekord!' : `<br>Rekord: ${best}`}<br>Level ${level} erreicht`, 'Nochmal'); }
+    if (lives <= 0) { state = 'over'; parent.postMessage({ type: 'plyon:score', score: score }, '*'); tune([400, 320, 240, 180], 'sawtooth', .18); menu('Vorbei', `Punkte: <b>${score}</b>${score >= best && score ? '<br>Neuer Rekord!' : `<br>Rekord: ${best}`}<br>Level ${level} erreicht`, 'Nochmal'); }
     else { beep(180, 'sawtooth', .3, .2, 0, 60); serve(); note = { text: lives === 1 ? 'Letztes Leben' : `Noch ${lives} Leben`, life: 80 }; }
   }
   hud();

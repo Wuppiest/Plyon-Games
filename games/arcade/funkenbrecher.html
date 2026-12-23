@@ -1965,6 +1965,7 @@ const Game = (() => {
   }
   function gameOver(msg, tip) {
     const info = { win: false, arena: G.arena, endless: run.endless, wave: run.wave, kills: run.kills, funken: run.funken, msg, tip, hits: run.hits };
+    if (run.endless) parent.postMessage({ type: 'plyon:score', score: run.wave - 1 }, '*');
     if (run.endless && run.wave - 1 > (save.endlessBest || 0)) save.endlessBest = run.wave - 1;
     const rec = save.arenas[G.arena];
     if (!run.endless && run.wave > (rec.bestWave || 0)) rec.bestWave = run.wave;

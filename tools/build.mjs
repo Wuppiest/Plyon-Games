@@ -2,6 +2,7 @@
 // games/<kategorie>/<spiel>.html  oder  games/<kategorie>/<spiel>/index.html (mit eigenen Dateien)
 import { readdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 
 const isHtml = f => /\.html?$/i.test(f);
@@ -27,7 +28,14 @@ export function readMeta(html) {
   return out;
 }
 
-export function scan(root) {
+// Wann kam welche Datei dazu? Aus der Git-Geschichte, noch nicht eingecheckte Dateien fehlen darin.
+export function addedDates(log) {
+  const out = new Map(); let day = '';
+  for (const l of log.split('\n')) if (l[0] === '@') day = l.slice(1); else if (l) out.set(l, day); // neueste zuerst, das älteste Datum bleibt stehen
+  return out;
+}
+
+export function scan(root, dates) {
   const games = [], warnings = [];
   // Spiele ohne Touch-Steuerung, eine ID pro Zeile: bekommen auf dem Handy einen Hinweis
   const keysFile = join(root, 'games/nur-tastatur.txt');
@@ -55,6 +63,10 @@ export function scan(root) {
       const all = list.split(',').map(v => v.trim()), value = v => v === 'ja' ? true : v === 'nein' ? false : /^\d+$/.test(v) ? Number(v) : v;
       return { key, name: name.trim(), values: all.map(v => value(v.replace(/\*$/, ''))), std: value((all.find(v => v.endsWith('*')) ?? all[0]).replace(/\*$/, '')), ...(own && { own: true }) };
     }).filter(Boolean)]));
+  // Bestenlisten: "name: Einheit | modus=Name, modus=Name". Bei "Zeit" (Millisekunden) ist weniger besser.
+  const boardFile = join(root, 'games/bestenlisten.txt'), boards = new Map((existsSync(boardFile) ? readFileSync(boardFile, 'utf8').split('\n') : [])
+    .map(l => l.match(/^([^#:\s]+):\s*([^|]+?)\s*(?:\|\s*(.+))?$/)).filter(Boolean).map(([, id, unit, modes]) => [id, { unit, ...(unit === 'Zeit' && { low: true }),
+      ...(modes && { modes: modes.split(',').map(m => { const i = m.indexOf('='); return [m.slice(0, i).trim(), m.slice(i + 1).trim()]; }) }) }]));
   const rules = readRules('games/einstellungen.txt'), solo = readRules('games/optionen.txt');
   const of = (map, path) => { const id = path.replace(/^games\//, '').replace(/(\/index)?\.html?$/i, ''); return map.get(id) ?? map.get(id.split('/').pop()); };
   // { Spielerzahl: Einstellungen }, passend zu "online"
@@ -133,16 +145,22 @@ export function scan(root) {
   for (const g of games) {
     const studio = studios.get(g.id) ?? studios.get(g.id.split('/').pop()) ?? studios.get('*');
     if (studio) g.studio = studio;
+    const board = boards.get(g.id) ?? boards.get(g.id.split('/').pop());
+    if (board) g.board = board;
+    if (dates) g.added = [g.path, ...[g.id, ...(g.also ?? [])].map(id => `games/${id}.html`)].map(p => dates.get(p)).filter(Boolean).sort()[0] ?? new Date().toISOString().slice(0, 10);
     if (g.online) Object.assign(g, settings(g.online));
     const own = of(solo, g.path);
     if (own) g.options = own;
   }
+  for (const n of boards.keys()) if (!games.some(g => g.id === n || g.id.split('/').pop() === n)) warnings.push(`games/bestenlisten.txt: "${n}" gibt es nicht`);
   games.sort((a, b) => a.title.localeCompare(b.title, 'de', { numeric: true }));
   return { games, warnings };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const { games, warnings } = scan('.');
+  let dates; // ohne Git fehlt nur die Reihe "Neu"
+  try { dates = addedDates(execFileSync('git', ['-c', 'core.quotepath=off', 'log', '--format=@%cs', '--diff-filter=A', '--no-renames', '--name-only', '--', 'games'], { encoding: 'utf8', maxBuffer: 1e8 })); } catch (e) { console.warn('Achtung: keine Git-Geschichte', e.message); }
+  const { games, warnings } = scan('.', dates);
   writeFileSync('games.json', JSON.stringify(games, null, 1) + '\n');
   warnings.forEach(w => console.warn('Achtung:', w));
   console.log(`${games.length} Spiele in games.json`);

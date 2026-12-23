@@ -716,7 +716,7 @@ function loseLife(){
 }
 function endGame(){
   if(state==="gameover")return;
-  state="gameover";mouseDown=false;
+  state="gameover";mouseDown=false;parent.postMessage({ type: 'plyon:score', score: score }, '*');
   var neu=score>best;if(neu){best=score;try{localStorage.setItem("void_best",best);}catch(e){}}
   var gr=score>=1200?"VOID-MEISTER":score>=500?"STERNENKRIEGER":score>=200?"KADETT":"NEBLING";
   document.getElementById("ovScore").textContent=score;

@@ -1,0 +1,44 @@
+# Spiele mit Bestenliste, eine Zeile je Spiel: "name: Einheit" oder mit Modi "name: Einheit | modus=Name, modus=Name".
+# Einheit "Zeit": Weniger ist besser, das Spiel meldet Millisekunden.
+# Das Spiel meldet am Ende einer Runde: parent.postMessage({ type: 'plyon:score', score: 120, mode: 'modus' }, '*')
+# Spiele mit assets/arcade.js machen das von alleine. Nur Modi eintragen, die das Spiel auch meldet, andere zählen nicht.
+apple-worm: Punkte | klein=Garten, viele=Obstplantage, allein=Alleine
+ball-catcher: Punkte
+bubble-pop: Punkte
+cipher: Punkte | schnell=Agent, ruhig=Lehrling
+echo: Runden | klassisch=Klassisch, zurueck=Rückwärts, karussell=Karussell
+fold: Punkte | 3=3 x 3, 4=4 x 4, 5=5 x 5
+mirror: Punkte
+nature-puzzle: Punkte | reise=Reise, zeit=Zeitrennen, riese=Riesenpuzzle
+orbit: Punkte
+rocket-drift: Punkte
+shiny-diamond: Punkte
+signal: Punkte | lehrling=Lehrling, funker=Funker
+smithy: Gold
+sonar: Punkte
+stack: Punkte
+static: Punkte
+thread: Punkte
+trainswitch: Punkte | schicht=Schicht, express=Stoßzeit
+volt: Punkte | zeit=Auf Zeit, nacht=Nachtschicht
+climbup: Zeit
+eis-racer: Zeit | arena=Kart Arena, night=Nachtschicht, cold=Kühlhaus, factory=Fabrikhalle, fair=Kirmes, hangar=Flugzeughangar, garage=Parkhaus, gym=Turnhalle, pinball=Flipper, rink=Eisstadion
+erntetakt: Punkte
+fabelfutter: Dosen
+funkenbrecher: Wellen
+gipfelruf: Zeit | wanderer=Wanderer, bergsteiger=Bergsteiger, bergprofi=Bergprofi
+kernschutz: Punkte
+kernschutz-2: Punkte
+kometenkurier: Pakete
+nebelwaechter: Wellen | w0=Wiesental, w1=Nebelmoor, w2=Frostgipfel, w3=Sternenküste
+ofenmaus: Punkte
+plaetzchenwirbel: Punkte
+quakflut: Fliegen
+quarry: Punkte
+rodelstern: Punkte | 0=Tannental, 1=Glitzerhang, 2=Nordlichtbahn
+snake: Punkte | klassisch=Klassisch, offen=Ohne Rand, labyrinth=Labyrinth, bot=Gegen den Bot
+sturmsegler: Meter
+taxinight: Punkte
+void: Punkte
+wichtelglas: Punkte | 0=Tannenhain, 1=Wehenwiese, 2=Schlittenhof
+wortballon: Wörter | zeit=Zeitjagd, endlos=Endlos

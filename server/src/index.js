@@ -1,9 +1,10 @@
-// Plyon-Server: Sterne, Kommentare und Räume zum Online-Spielen. Läuft als Cloudflare Worker im kostenlosen Plan.
+// Plyon-Server: Sterne, Kommentare, Bestenlisten und Räume zum Online-Spielen. Läuft als Cloudflare Worker im kostenlosen Plan.
 import { Store } from './store.js';
 import { Room } from './room.js';
+import { Backup } from './backup.js';
 import { CODE } from './util.js';
 import ADMIN from './admin.js';
-export { Room, Store };
+export { Backup, Room, Store };
 
 const JSON_HEAD = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' };
 const MAX_BODY = 4096;

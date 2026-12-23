@@ -127,7 +127,8 @@ h1{font:500 clamp(36px,12.5vmin,66px)/1 Pixel,sans-serif;color:var(--a);text-sha
     for (const p of spruch) { p.y -= .35; p.z--; } spruch = spruch.filter(p => p.z > 0);
     if (ruettel > 0) ruettel--; if (blitz && --blitz.z <= 0) blitz = null;
     if (A.lauf === 'spiel') { o.schritt(); A.zeiger.neu = false; }
-    else if (A.lauf === 'aus' && --uhr <= 0) { A.lauf = 'menu'; const r = rekord(); zeigMenue(o.endTitel?.(punkte) || (punkte > vorher ? 'Neuer Rekord!' : 'Vorbei'), `${endText ? endText + '<br>' : ''}Punkte: <b>${punkte}</b> &nbsp; Rekord: <b>${r}</b>`, 'Nochmal'); los.focus({ preventScroll: true }); }
+    else if (A.lauf === 'aus' && --uhr <= 0) { A.lauf = 'menu'; const r = rekord(); parent.postMessage({ type: 'plyon:score', score: punkte, mode: modus }, '*'); // Bestenliste, siehe games/bestenlisten.txt
+      zeigMenue(o.endTitel?.(punkte) || (punkte > vorher ? 'Neuer Rekord!' : 'Vorbei'), `${endText ? endText + '<br>' : ''}Punkte: <b>${punkte}</b> &nbsp; Rekord: <b>${r}</b>`, 'Nochmal'); los.focus({ preventScroll: true }); }
   }
   function zeichne() {
     g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.fillStyle = o.grund || '#0b1020'; g.fillRect(0, 0, A.W, A.H);

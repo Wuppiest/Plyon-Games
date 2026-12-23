@@ -2143,6 +2143,7 @@ function showEnd(win) {
   if (s.endless) {
     const key = 'w' + def.w, prev = S.endless[key] || 0, best = Math.max(prev, s.wave);
     S.endless[key] = best;
+    parent.postMessage({ type: 'plyon:score', score: s.wave, mode: key }, '*');
     checkBadges();
     title = ' Welle ' + s.wave + ' erreicht!';
     body = `<div class="reason">${s.wave > prev ? ' <b>Neuer Rekord!</b>' : 'Dein Rekord: Welle ' + best}</div>

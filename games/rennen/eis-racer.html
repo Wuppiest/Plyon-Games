@@ -3513,6 +3513,7 @@ function finishRace() {
   else if (BEST.total == null || total < BEST.total) { BEST.total = total; rec.push('NEUE BESTZEIT!'); }
   if (!race.admin && (BEST.lap == null || fastest < BEST.lap)) { BEST.lap = fastest; rec.push('NEUE BESTE RUNDE!'); }
   store('eisracer_best2', BESTS);
+  if (!race.admin) parent.postMessage({ type: 'plyon:score', score: Math.round(total * 1000), mode: MAP.id }, '*'); // Plyon-Bestenliste
   if (rec.length && !race.admin) SFX.record();
   document.getElementById('resTotal').textContent = fmt(total);
   document.getElementById('resRec').textContent = rec.length ? ' ' + rec.join(' · ') : 'Bestzeit: ' + fmt(BEST.total);

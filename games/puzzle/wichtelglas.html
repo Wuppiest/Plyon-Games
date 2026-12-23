@@ -507,7 +507,7 @@ function rundeEnde(alle) {
   if (neu) save.rekord[spiel.paket] = p;
   save.sterne[spiel.paket] = Math.max(save.sterne[spiel.paket], sterne);
   speichern();
-  post({ type: 'plyon:score', score: Math.max(0, Math.round(p)) });
+  post({ type: 'plyon:score', score: Math.max(0, Math.round(p)), mode: String(spiel.paket) });
   if (AUTO) console.log('WICHTELGLAS_SCORE ' + p + ' zeit ' + Math.round(RUNDE - spiel.zeit));
   const zeilen = spiel.liste.map(l => `<tr><td>Glas ${l.n}</td><td>${l.z} / ${l.par} Züge</td><td>${l.s.toLocaleString('de-DE')}</td></tr>`).join('');
   zeigeSchirm(`<h2>${alle ? 'Alle Gläser geschafft!' : 'Die Zeit ist um!'}</h2>
