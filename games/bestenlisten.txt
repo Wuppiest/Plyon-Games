@@ -40,6 +40,7 @@ nebelwaechter: Wellen | w0=Wiesental, w1=Nebelmoor, w2=Frostgipfel, w3=Sternenk√
 ofenmaus: Punkte
 plaetzchenwirbel: Punkte
 quakflut: Fliegen
+manegenwurf: Punkte | gala=Galavorstellung
 quarry: Punkte
 rodelstern: Punkte | 0=Tannental, 1=Glitzerhang, 2=Nordlichtbahn
 snake: Punkte | klassisch=Klassisch, offen=Ohne Rand, labyrinth=Labyrinth, bot=Gegen den Bot

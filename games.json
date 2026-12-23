@@ -1790,11 +1790,20 @@
   "title": "Manegenwurf",
   "category": "Geschick",
   "path": "games/geschick/manegenwurf.html",
-  "info": "Der Zirkus hat zu, aber die Glocken hängen noch. Wirf Bälle über Trampoline und Kisten und läute sie alle.",
+  "info": "Schieß tierische Artisten aus der Kanone und bring alle Glocken zum Läuten. 32 Level, ein Tageswurf und die endlose Galavorstellung.",
   "cover": "games/geschick/manegenwurf.webp",
   "wide": "games/geschick/manegenwurf-breit.webp",
   "logo": "games/geschick/manegenwurf-schrift.webp",
   "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte",
+   "modes": [
+    [
+     "gala",
+     "Galavorstellung"
+    ]
+   ]
+  },
   "color": "#c62f35",
   "shade": "#7d1820",
   "top": true,
@@ -2459,7 +2468,7 @@
   "title": "Quakflut",
   "category": "Action",
   "path": "games/arcade/quakflut.html",
-  "info": "Hüpf, schnapp und schwimm! Als Frosch fängst du Fliegen, bevor die Sonne untergeht und die Flut kommt.",
+  "info": "Schnapp dir mit der Zunge genug Fliegen, bevor die Sonne untergeht. Bei Flut gehen die Steine unter, und am fünften Teich wartet der Storch.",
   "cover": "games/arcade/quakflut.webp",
   "wide": "games/arcade/quakflut-breit.webp",
   "logo": "games/arcade/quakflut-schrift.webp",
@@ -2468,7 +2477,7 @@
    "unit": "Fliegen"
   },
   "color": "#2f9f72",
-  "shade": "#a4e8bf",
+  "shade": "#adbf97",
   "top": true,
   "added": "2026-12-21"
  },

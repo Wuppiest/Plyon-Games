@@ -51,7 +51,7 @@ pilzpost: #d0342c #2b461f
 plaetzchenwirbel: #b8392f #655544
 polarmix: #2f72c4 #d6dce2
 porzellanmaske: #8f2f2a #120c09
-quakflut: #2f9f72 #a4e8bf oben
+quakflut: #2f9f72 #adbf97 oben
 riffretter: #1c8fae #645a3e oben
 rodelstern: #cf5a2f #fcffff
 sandschlund: #c96a2c #603b21

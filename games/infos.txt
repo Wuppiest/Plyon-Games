@@ -16,7 +16,7 @@ kernschutz-2: Der Kern hält 100 Treffer aus. Ziel gut, rüste auf und schau, wi
 midnight-line-2: Fahr nachts mit der U-Bahn von Station zu Station: Vorräte suchen, handeln, Generator laden und Waggons anhängen.
 mirror: Ein Knopf, zwei Seiten: Spring auf die andere Bahn, bevor dich eine Mauer trifft. Wer erst im letzten Moment springt, bekommt mehr.
 orbit: Zieh die Erde um die Sonne, sammel Sternenstaub und weich Kometen aus. Die Zeitlupe hilft dir durch enge Lücken.
-quakflut: Hüpf, schnapp und schwimm! Als Frosch fängst du Fliegen, bevor die Sonne untergeht und die Flut kommt.
+quakflut: Schnapp dir mit der Zunge genug Fliegen, bevor die Sonne untergeht. Bei Flut gehen die Steine unter, und am fünften Teich wartet der Storch.
 quarry: Steine zerlegen mit Ball und Schläger. Spreng ganze Reihen, fang Laser, Feuerball und Extrabälle und schaff alle Level.
 rocket-drift: Drift deine Rakete gegen die Zeit durch die Tore. Je schräger du fliegst, desto mehr Punkte.
 shiny-diamond: Dreh mit einem Tipp die Schwerkraft um und flieg durch die Lücken. Fünf Splitter in Folge machen dich kurz unverwundbar.
@@ -47,7 +47,7 @@ climbup: Hüpf mit deinem Pogo-Stick über einen Berg aus geklautem Krempel bis 
 erntetakt: Rhythmusspiel zum Erntefest: Tipp genau mit der Trommel und füll die Körbe.
 fabelfutter: Schwarzer Humor in der Fabelwesen-Fabrik: oben rein, Dosen raus. Gib genug Dosen ab, bevor der Tag um ist.
 farbflut: Mal die Welt bunt, bevor die Grummel alles wieder wegwischen.
-manegenwurf: Der Zirkus hat zu, aber die Glocken hängen noch. Wirf Bälle über Trampoline und Kisten und läute sie alle.
+manegenwurf: Schieß tierische Artisten aus der Kanone und bring alle Glocken zum Läuten. 32 Level, ein Tageswurf und die endlose Galavorstellung.
 murmelwerk: Roll, spring und sammle dich mit deiner Murmel durch fünf Welten.
 ofenmaus: Du bist die Maus in der Backstube. Hol Teig, back ihn fertig und bedien die Kunden, bevor die drei Minuten um sind.
 plaetzchenwirbel: Ausstechen, backen, verzieren: Mach bis Feierabend so viele Plätzchen fertig, wie du kannst.

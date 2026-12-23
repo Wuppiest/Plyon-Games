@@ -3,6 +3,12 @@
 //   S.schleife({ schritt(dt) {…}, bild(dt) {…} })   schritt läuft 60-mal je Sekunde und steht in der Pause, bild zeichnet
 //   S.leute([{ name, farbe, ich }]), S.punkte(i, n), S.dran(i), S.aus(i), S.uhr(sekunden), S.unter('Runde 2 von 5')
 //   S.ruf('Tanne platt!'), S.gross('3'), S.hinweis('…'), S.tafel({…}), S.frage({…}), S.mess(0 bis 1)
+//   Alleine statt S.leute: S.werte({ herz: { bild: 'herz', wert: 3, von: 5 }, fliegen: { bild: 'stern', wert: '0/8' } }), dann S.wert('fliegen', '1/8')
+//   S.karten({ titel, text, karten: [{ bild, name, text, rechts, aus, wert }], knoepfe }) zum Aussuchen und Einkaufen, gibt wert zurück
+//   raster: true macht daraus kleine Felder für die Levelwahl: [{ titel: 'Welt 1' }, { name: '1', sterne: 2, wert: 0 }, { name: '2', aus: true }]
+//   S.sterne(2) gibt drei große Sterne für extra in S.frage
+//   S.startbild({ knopf, stand: '12 Münzen', mehr: [['Werkstatt', fn], ['Neuer Lauf', fn, true]] })   true: startet auch das Spiel
+//   pausenwahl: [['Zum Menü', fn]] ersetzt „Neu starten“ in der Pause. Spiel.bild('fliege', '<path …>') legt ein Bildchen an
 //   const E = S.eingabe({ stick: true, ziehen: true, wisch(r) {…}, tasten: { a: { name: 'Sprung', code: ['Space'], gross: true } } })
 //   ganz: 'a' macht den ganzen Bildschirm zur Taste a (Finger oder Maus halten), versteckt: true lässt den Knopf dafür weg
 //   E.x, E.y (Stick, Pfeile, WASD), E.unten('a'), E.tipp('a') (einmal je Druck), E.zug (Finger: x, y, dx, dy oder null)
@@ -25,6 +31,16 @@
     pokal: '<path d="M7.500 4h9v6a4.500 4.500 0 0 1-9 0zM7.500 5.500H4c0 3.500 1.200 5 3.800 5.300M16.500 5.500H20c0 3.500-1.200 5-3.800 5.300M12 14.500V18M8 20h8"/>',
     hand: '<path d="M7 11.500V6.700a1.400 1.400 0 0 1 2.800 0V11M9.800 10V4.900a1.400 1.400 0 0 1 2.800 0V11M12.600 10V6.100a1.400 1.400 0 0 1 2.800 0v5.400M15.400 11V8.500a1.400 1.400 0 0 1 2.800 0V15a6 6 0 0 1-6 6h-.6a6 6 0 0 1-5-2.700l-2.900-4.700a1.500 1.500 0 0 1 2.400-1.700z"/>',
     bogen: '<path d="M4 17C6 8 18 8 20 17"/><path d="M16 15.500l4 2 1.500-4"/>',
+    herz: '<path d="M12 20S3.500 14.800 3.500 9.200A4.600 4.600 0 0 1 12 6.800a4.600 4.600 0 0 1 8.500 2.400C20.500 14.800 12 20 12 20z"/>',
+    muenze: '<circle cx="12" cy="12" r="8.500"/><path d="M12 7.500v9M9.500 9.500h3.700a1.700 1.700 0 0 1 0 3.400H9.500"/>',
+    uhr: '<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/>',
+    schild: '<path d="M12 3.500 5 6v5.500c0 4.500 3 7.500 7 9 4-1.500 7-4.500 7-9V6z"/>',
+    welle: '<path d="M3 9c2-2.500 4-2.500 6 0s4 2.500 6 0 4-2.500 6 0M3 15.500c2-2.500 4-2.500 6 0s4 2.500 6 0 4-2.500 6 0"/>',
+    blitz: '<path d="M13 3 5.500 13.500H12L11 21l7.500-10.500H12z"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    lupe: '<circle cx="10.500" cy="10.500" r="6.500"/><path d="m15.500 15.500 5 5"/>',
+    schloss: '<rect x="5.500" y="10.500" width="13" height="9.500" rx="2"/><path d="M8.500 10.500V8a3.500 3.500 0 0 1 7 0v2.500"/>',
+    haken: '<path d="m5 12.500 4.500 4.500L19 7.500"/>',
   };
   const svg = n => { const s = el('span'); s.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${BILD[n] ?? BILD.stern}</svg>`; return s.firstChild; };
   const lies = () => { try { return JSON.parse(localStorage.getItem('oberflaeche')) ?? {}; } catch { return {}; } };
@@ -38,7 +54,7 @@
 
     /* Anzeige */
     const uhr = el('div', { className: 'sp-uhr' }), uhrB = el('b'), uhrS = el('small'), leuteBox = el('div', { className: 'sp-leute' }), pauseKn = el('button', { className: 'sp-rund', ariaLabel: 'Pause', onclick: () => S.pause(true) }, svg('pause'));
-    uhr.append(uhrB, uhrS); const oben = el('div', { className: 'sp-oben weg' }, uhr, leuteBox, pauseKn), rufe = el('div', { className: 'sp-rufe', role: 'status' }), gross = el('div', { className: 'sp-gross', ariaHidden: 'true' });
+    const wertN = {}; uhr.append(uhrB, uhrS); const oben = el('div', { className: 'sp-oben weg' }, uhr, leuteBox, pauseKn), rufe = el('div', { className: 'sp-rufe', role: 'status' }), gross = el('div', { className: 'sp-gross', ariaHidden: 'true' });
     box.append(oben, rufe, gross); let L = [], hinweis = null, mess = null;
     let pausiert = false, laeuft = false, fenster = null, start = null;
 
@@ -50,6 +66,8 @@
         L = liste.map((p, i) => { const b = el('b', { textContent: p.punkte ?? 0 }), balken = el('i'); return { ...p, wert: p.punkte ?? 0, b, balken, n: el('div', { className: 'sp-mensch' + (p.ich ? ' ich' : ''), stil: { '--f': p.farbe } }, el('span', { textContent: p.name }), b, balken) }; });
         leuteBox.replaceChildren(...L.map(p => p.n)); balken();
       },
+      werte(w) { for (const k in wertN) delete wertN[k]; leuteBox.replaceChildren(...Object.entries(w).map(([k, v]) => { const n = el('div', { className: 'sp-wert', title: v.name ?? '' }); wertN[k] = { n, v, alt: null }; S.wert(k, v.wert, v.von); return n; })); },
+      wert(k, wert, von) { const q = wertN[k]; if (!q) return; von ??= q.v.von; const neu = wert + '/' + von; if (q.alt === neu) return; if (q.alt !== null) { q.n.classList.remove('hopp'); void q.n.offsetWidth; q.n.classList.add('hopp'); } q.alt = neu; q.n.replaceChildren(...(von ? Array.from({ length: von }, (_, i) => { const s = svg(q.v.bild); s.setAttribute('class', i < wert ? 'voll' : 'leer'); return s; }) : [svg(q.v.bild), el('b', { textContent: wert })])); if (q.v.farbe) q.n.style.setProperty('--f', q.v.farbe); },
       punkte(i, n, text) { const p = L[i]; if (!p || p.wert === n && !text) return; if (n > p.wert) { p.n.classList.remove('hopp'); void p.n.offsetWidth; p.n.classList.add('hopp'); } p.wert = n; p.b.textContent = text ?? n; balken(); },
       dran(i) { L.forEach((p, k) => p.n.classList.toggle('dran', k === i)); }, aus(i, v = true) { L[i]?.n.classList.toggle('aus', v); },
       uhr(s, knapp = 5) { if (s === null || s === undefined) { uhrB.textContent = ''; return; } const n = Math.max(0, Math.ceil(s)), t = n > 99 ? `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}` : String(n); if (uhrB.textContent !== t) { uhrB.textContent = t; const k = n <= knapp && n > 0; uhr.classList.toggle('knapp', k); if (k && laeuft && !pausiert) K?.fx('zaehl', { laut: .5, hoch: n === 1 ? 1.5 : 1 }); } },
@@ -65,6 +83,12 @@
       frage({ titel, text, knoepfe = [['Weiter', true, 'haupt']], extra = [], unten }) {
         return new Promise(ok => { const f = S.fenster([el('h2', { textContent: titel }), ...(text ? [el('p', { textContent: text })] : []), ...extra, el('div', { className: 'sp-knoepfe' + (knoepfe.length > 2 ? ' lang' : '') }, ...knoepfe.map(([t, w, k]) => el('button', { className: 'sp-btn ' + (k ?? ''), textContent: t, onclick: () => { K?.fx('klick'); if (fenster === f) S.zu(); ok(w); } })))], unten); if (!finger) f.querySelector('.haupt')?.focus({ preventScroll: true }); });
       },
+      sterne(n, von = 3, klein) { return el('div', { className: 'sp-sterne' + (klein ? ' klein' : '') }, ...Array.from({ length: von }, (_, i) => { const s = svg('stern'); s.setAttribute('class', i < n ? 'voll' : 'leer'); return s; })); },
+      karten({ titel, text, karten, knoepfe = [], unten, raster }) {
+        return new Promise(ok => { const fertig = w => { K?.fx('klick'); if (fenster === f) S.zu(); ok(w); }, f = S.fenster([el('h2', { textContent: titel }), ...(text ? [el('p', { textContent: text })] : []),
+          el('div', { className: 'sp-karten' + (raster ? ' raster' : '') }, ...karten.map(k => { if (k.titel) return el('h3', { textContent: k.titel }); const b = el('button', { className: 'sp-karte', disabled: !!k.aus, onclick: () => fertig(k.wert) }, ...(raster ? [k.aus ? svg('schloss') : el('b', { textContent: k.name }), ...(k.aus || k.sterne === undefined ? [] : [S.sterne(k.sterne, 3, true)])] : [svg(k.bild), el('span', {}, el('b', { textContent: k.name }), el('small', { textContent: k.text ?? '' })), ...(k.rechts === undefined ? [] : [el('i', { textContent: k.rechts })])])); if (k.farbe) b.style.setProperty('--f', k.farbe); return b; })),
+          ...(knoepfe.length ? [el('div', { className: 'sp-knoepfe' }, ...knoepfe.map(([t, w, k]) => el('button', { className: 'sp-btn ' + (k ?? ''), textContent: t, onclick: () => fertig(w) })))] : [])], unten); if (!finger) f.querySelector('button:not(:disabled)')?.focus({ preventScroll: true }); });
+      },
       // Tabelle: zeilen [{ name, farbe, ich, plus, wert, aus }] in der alten Reihenfolge, sie zählt hoch und sortiert sich
       tafel({ titel, zeilen, knopf, text, unten, neuSortieren = true }) {
         const z = zeilen.map(p => { const w = el('span', { className: 'wert', textContent: p.plus ? p.wert - p.plus : p.wert }), pl = el('span', { className: 'platz' }); return { p, w, pl, li: el('li', { className: (p.ich ? 'ich' : '') + (p.aus ? ' aus' : ''), stil: { '--f': p.farbe } }, pl, el('span', { className: 'farbe' }), el('span', { className: 'name', textContent: p.name }), el('span', { className: 'plus', textContent: p.plus === undefined ? '' : (p.plus < 0 ? '' : '+') + p.plus }), w) }; });
@@ -78,20 +102,20 @@
       pause(an) {
         if (an === pausiert || an && !laeuft) return; pausiert = an; if (!an) { S.zu(); return; }
         const schalter = (name, schluessel, werte) => el('div', { className: 'sp-zeile' }, el('span', { textContent: name }), el('div', { className: 'sp-wahl', role: 'group', ariaLabel: name }, ...werte.map(([t, w]) => { const b = el('button', { textContent: t, onclick: () => { wahl[schluessel] = w; sichern(); anwenden(); K?.fx('klick'); for (const x of b.parentNode.children) x.setAttribute('aria-pressed', x === b); } }); b.setAttribute('aria-pressed', wahl[schluessel] === w); return b; })));
-        const knoepfe = [['Weiter', 'weiter', 'haupt'], ...(S.live ? [['Aufgeben', 'aufgeben']] : [['Neu starten', 'neu']])];
+        const knoepfe = [['Weiter', 'weiter', 'haupt'], ...(S.live ? [['Aufgeben', 'aufgeben']] : o.pausenwahl ?? [['Neu starten', 'neu']])];
         S.frage({ titel: 'Pause', text: S.live ? 'Die anderen spielen weiter.' : '', extra: [el('div', {}, ...(K ? [schalter('Töne', 'ton', [['An', true], ['Aus', false]]), schalter('Musik', 'musik', [['An', true], ['Aus', false]])] : []), ...(W ? [schalter('Grafik', 'grafik', [['Auto', 'auto'], ['Niedrig', 'niedrig'], ['Mittel', 'mittel'], ['Hoch', 'hoch']])] : []))], knoepfe })
-          .then(async w => { pausiert = false; if (w === 'neu') o.neu?.(); if (w === 'aufgeben' && await S.frage({ titel: 'Wirklich aufgeben?', text: 'Die Runde läuft dann ohne dich weiter.', knoepfe: [['Aufgeben', true], ['Weiterspielen', false, 'haupt']] })) o.aufgeben?.(); });
+          .then(async w => { pausiert = false; if (typeof w === 'function') w(); if (w === 'neu') o.neu?.(); if (w === 'aufgeben' && await S.frage({ titel: 'Wirklich aufgeben?', text: 'Die Runde läuft dann ohne dich weiter.', knoepfe: [['Aufgeben', true], ['Weiterspielen', false, 'haupt']] })) o.aufgeben?.(); });
       },
 
       /* Startbild */
-      startbild({ knopf = 'Los geht’s' } = {}) {
+      startbild({ knopf = 'Los geht’s', stand = '', mehr = [] } = {}) {
         laeuft = false; S.anzeige(false); start?.remove();
         const name = decodeURIComponent(new URL(document.baseURI).pathname).replace(/(\/index)?\.html?$/i, '').split('/').pop(), schrift = el('img', { className: 'sp-schrift', src: `${name}-schrift.webp`, alt: o.titel });
         schrift.onerror = () => schrift.replaceWith(el('h1', { textContent: o.titel }));
         // Dunkle Schriftzüge sind für helle Bilder gemacht, auf dem dunklen Startbild werden sie weiß
         schrift.onload = () => { try { const c = el('canvas', { width: 48, height: 24 }), g = c.getContext('2d'); g.drawImage(schrift, 0, 0, 48, 24); const d = g.getImageData(0, 0, 48, 24).data; let s = 0, n = 0; for (let i = 0; i < d.length; i += 4) if (d[i + 3] > 160) { s += d[i] * .3 + d[i + 1] * .59 + d[i + 2] * .11; n++; } if (n && s / n < 120) schrift.style.filter = 'brightness(0) invert(1) drop-shadow(0 3px 12px rgb(6 18 24/.45))'; } catch { /* dann eben so */ } };
-        const los = el('button', { className: 'sp-btn haupt', textContent: knopf, onclick: () => { K?.wach(); K?.fx('klick'); start.classList.add('weg'); const s = start; start = null; setTimeout(() => s.remove(), 320); S.anzeige(true); laeuft = true; o.start?.(); } });
-        start = el('section', { className: 'sp-start' }, schrift, el('p', { className: 'sp-satz', textContent: o.satz ?? '' }), el('ul', { className: 'sp-tipps' }, ...(o.tipps ?? []).map(([bild, titel, f, t]) => el('li', {}, svg(bild), el('span', {}, el('b', { textContent: titel + ': ' }), finger ? f : t ?? f)))), el('div', { className: 'sp-reihe' }, los));
+        const auf = fn => { K?.wach(); K?.fx('klick'); start.classList.add('weg'); const s = start; start = null; setTimeout(() => s.remove(), 320); S.anzeige(true); laeuft = true; fn?.(); }, los = el('button', { className: 'sp-btn haupt', textContent: knopf, onclick: () => auf(o.start) });
+        start = el('section', { className: 'sp-start' }, schrift, el('p', { className: 'sp-satz', textContent: o.satz ?? '' }), el('ul', { className: 'sp-tipps' }, ...(o.tipps ?? []).map(([bild, titel, f, t]) => el('li', {}, svg(bild), el('span', {}, el('b', { textContent: titel + ': ' }), finger ? f : t ?? f)))), ...(stand ? [el('p', { className: 'sp-stand', textContent: stand })] : []), el('div', { className: 'sp-reihe' }, los, ...mehr.map(([t, fn, startet]) => el('button', { className: 'sp-btn', textContent: t, onclick: () => { if (startet) auf(fn); else { K?.wach(); K?.fx('klick'); fn(); } } }))));
         box.append(start); if (!finger) los.focus({ preventScroll: true });
       },
       ohneStartbild() { start?.remove(); start = null; laeuft = true; S.anzeige(true); },
@@ -148,5 +172,5 @@
     Spiel.da = S; return S;
   };
   Spiel.fehler = text => { document.body.append(el('div', { className: 'sp-ueber' }, el('div', { className: 'sp-blatt' }, el('h2', { textContent: 'Das klappt gerade nicht' }), el('p', { textContent: text }), el('button', { className: 'sp-btn haupt', textContent: 'Neu laden', onclick: () => location.reload() })))); };
-  Spiel.svg = svg; Spiel.el = el;
+  Spiel.svg = svg; Spiel.el = el; Spiel.bild = (name, pfade) => { BILD[name] = pfade; };
 })();
