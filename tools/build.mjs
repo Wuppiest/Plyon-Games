@@ -8,11 +8,15 @@ import { pathToFileURL } from 'node:url';
 const isHtml = f => /\.html?$/i.test(f);
 const COVER = ['png', 'webp', 'jpg', 'jpeg', 'gif', 'svg'];
 const GENERIC = /^(document|untitled|index|game|spiel|title|test|)$/i;
+const PIXEL = /assets\/(arcade\.js|retro\.js|retro\.css)\b/;
 const SEATS = { 'gegen-den-bot': 1, 'zu-zweit': 2, 'zu-dritt': 3, 'zu-viert': 4 };
 const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', auml: 'ä', ouml: 'ö', uuml: 'ü', Auml: 'Ä', Ouml: 'Ö', Uuml: 'Ü', szlig: 'ß' };
 
 const pretty = s => s.replace(/[-_]+/g, ' ').trim().replace(/(^|\s)\S/g, c => c.toUpperCase());
-const label = s => { const t = s.replace(/[-_]+/g, ' ').trim(); return t.charAt(0).toUpperCase() + t.slice(1); };
+// Der Ordner arcade ist älter als der Bereich Arcade und heißt auf der Seite deshalb "Action"
+const label = s => { const t = s.replace(/[-_]+/g, ' ').trim(); return t.toLowerCase() === 'arcade' ? 'Action' : t.charAt(0).toUpperCase() + t.slice(1); };
+// NACHTLANDUNG steht in der Bibliothek als Nachtlandung
+const calmDown = t => /\p{Lu}{5}/u.test(t) && t === t.toUpperCase() ? pretty(t.toLowerCase()) : t;
 const decode = s => s
   .replace(/&#(x?)([0-9a-f]+);/gi, (m, x, n) => { const c = parseInt(n, x ? 16 : 10); return c <= 0x10ffff ? String.fromCodePoint(c) : m; })
   .replace(/&(\w+);/g, (m, n) => ENT[n] ?? m).replace(/\s+/g, ' ').trim();
@@ -40,6 +44,12 @@ export function scan(root, dates) {
   // Spiele ohne Touch-Steuerung, eine ID pro Zeile: bekommen auf dem Handy einen Hinweis
   const keysFile = join(root, 'games/nur-tastatur.txt');
   const keysOnly = new Set(existsSync(keysFile) ? readFileSync(keysFile, 'utf8').split(/\s+/) : []);
+  // Bereich Arcade: alles mit unserem Pixel-Gerüst (arcade.js, retro.js, retro.css), dazu die Spiele aus games/arcade.txt
+  const arcadeFile = join(root, 'games/arcade.txt'), inArcade = new Set();
+  for (const l of existsSync(arcadeFile) ? readFileSync(arcadeFile, 'utf8').split('\n') : []) if (l.trim() && l[0] !== '#') inArcade.add(l.trim());
+  // Farben für den hellen Bereich, geschrieben von tools/bilder/bau.cjs: "name: #Farbe #Schatten oben"
+  const paintFile = join(root, 'games/farben.txt'), paints = new Map((existsSync(paintFile) ? readFileSync(paintFile, 'utf8').split('\n') : [])
+    .map(l => l.match(/^([^#:\s]+):\s*(#[0-9a-f]{6})(?:\s+(#[0-9a-f]{6}))?(\s+oben)?\s*$/i)).filter(Boolean).map(([, id, color, shade, top]) => [id, { color, ...(shade && { shade }), ...(top && { top: true }) }]));
   // Beschreibungen, eine Zeile je Spiel: "name: Text" oder "kategorie/name: Text"
   const infoFile = join(root, 'games/infos.txt');
   const infos = new Map((existsSync(infoFile) ? readFileSync(infoFile, 'utf8').split('\n') : [])
@@ -77,30 +87,33 @@ export function scan(root, dates) {
   const list = dir => readdirSync(join(root, dir), { withFileTypes: true })
     .filter(e => !/^[._]/.test(e.name)).sort((a, b) => a.name.localeCompare(b.name));
 
-  const add = (path, name, category, covers) => {
+  const add = (path, name, category, covers, stem) => {
     const html = readFileSync(join(root, path), 'utf8');
     const meta = readMeta(html);
     const cover = covers.find(c => existsSync(join(root, c)));
     const id = path.replace(/^games\//, '').replace(/\/index\.html?$/i, '').replace(/\.html?$/i, '');
     const info = meta.info || infos.get(id) || infos.get(id.split('/').pop());
+    const arcade = PIXEL.test(html) || inArcade.has(id) || inArcade.has(id.split('/').pop()), title = GENERIC.test(meta.title) ? pretty(name) : meta.title;
+    const has = (key, file) => !arcade && existsSync(join(root, stem + file)) && { [key]: stem + file };
     games.push({
       id,
-      title: GENERIC.test(meta.title) ? pretty(name) : meta.title,
+      title: arcade ? title : calmDown(title),
       category: meta.category || (category ? label(category) : 'Sonstige'),
       path,
       ...(info && { info }),
-      ...(cover && { cover }),
+      ...(cover && { cover }), ...has('wide', 'breit.webp'), ...has('logo', 'schrift.webp'),
       // Mehrspieler-Spiel, das auf eine Plyon-Gegenstelle wartet: der Player startet es im Computer-Modus
       // Mindestgröße, z. B. <meta name="plyon:size" content="600x620">: auf kleineren Schirmen verkleinert der Player das Spiel
       ...(/^\d+x\d+$/.test(meta.size) && { size: meta.size.split('x').map(Number) }),
       ...(keysOnly.has(id) && { keys: true }),
+      ...(arcade && { arcade: true }),
       ...(range.has(id) && { online: Object.fromEntries(range.get(id).map(n => [n, path])) }),
       ...(html.includes('plyon:mp:') && (!range.has(id) || SEATS[category.toLowerCase()]) && { mp: true }),
     });
   };
   const addFile = (dir, file, category) => {
     const base = file.replace(/\.html?$/i, '');
-    add(`${dir}/${file}`, base, category, COVER.map(x => `${dir}/${base}.${x}`));
+    add(`${dir}/${file}`, base, category, COVER.map(x => `${dir}/${base}.${x}`), `${dir}/${base}-`);
   };
   // Startdatei eines Spielordners: index.html, sonst die einzige HTML-Datei
   const entry = dir => {
@@ -108,7 +121,7 @@ export function scan(root, dates) {
     return html.find(f => /^index\.html?$/i.test(f)) ?? (html.length === 1 ? html[0] : null);
   };
   const addFolder = (dir, name, category, file) =>
-    add(`${dir}/${file}`, name, category, COVER.map(x => `${dir}/cover.${x}`));
+    add(`${dir}/${file}`, name, category, COVER.map(x => `${dir}/cover.${x}`), `${dir}/`);
 
   for (const e of list('games')) {
     const dir = `games/${e.name}`;
@@ -147,11 +160,13 @@ export function scan(root, dates) {
     if (studio) g.studio = studio;
     const board = boards.get(g.id) ?? boards.get(g.id.split('/').pop());
     if (board) g.board = board;
+    if (!g.arcade) Object.assign(g, paints.get(g.id) ?? paints.get(g.id.split('/').pop()));
     if (dates) g.added = [g.path, ...[g.id, ...(g.also ?? [])].map(id => `games/${id}.html`)].map(p => dates.get(p)).filter(Boolean).sort()[0] ?? new Date().toISOString().slice(0, 10);
     if (g.online) Object.assign(g, settings(g.online));
     const own = of(solo, g.path);
     if (own) g.options = own;
   }
+  for (const n of inArcade) if (!games.some(g => g.id === n || g.id.split('/').pop() === n)) warnings.push(`games/arcade.txt: "${n}" gibt es nicht`);
   for (const n of boards.keys()) if (!games.some(g => g.id === n || g.id.split('/').pop() === n)) warnings.push(`games/bestenlisten.txt: "${n}" gibt es nicht`);
   games.sort((a, b) => a.title.localeCompare(b.title, 'de', { numeric: true }));
   return { games, warnings };

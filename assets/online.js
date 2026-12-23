@@ -17,8 +17,8 @@ function el(tag, props = {}, ...kids) {
   n.append(...kids); return n;
 }
 
-// find(id): Spiel, card(game): Modul, color(game). onRoom(code): Adresse setzen, onStart(game, modul, code, datei): Spiel öffnen, onClose(): zurück
-export function createOnline({ find, card, color, onRoom, onStart, onClose }) {
+// find(id): Spiel, card(game): Modul oder Bild, color(game). onGame(game): das Fenster gehört jetzt zu diesem Spiel, onRoom(code): Adresse setzen, onStart(game, modul, code, datei): Spiel öffnen, onClose(): zurück
+export function createOnline({ find, card, color, onGame, onRoom, onStart, onClose }) {
   let root = null, panel, cart = null, game = null, code = '', name = '';
   let ws = null, tries = 0, timer = 0, beat = 0, pong = true, opened = false;
   let seatsN = 2, room = null, round = 0, ver = 0, over = false, outbox = [], frame = null, ready = false, note = null, rows = null;
@@ -33,7 +33,7 @@ export function createOnline({ find, card, color, onRoom, onStart, onClose }) {
     root = el('div', { className: 'detail lobby', role: 'dialog', ariaModal: 'true' }, el('div', { className: 'detail-bg', onclick: onClose }), panel,
       el('button', { className: 'btn small detail-close', ariaLabel: 'Schließen', textContent: '×', onclick: onClose }));
     root.setAttribute('aria-labelledby', 'lobby-title');
-    if (g) root.style.setProperty('--cat', color(g));
+    if (g) { root.style.setProperty('--cat', color(g)); onGame(g); }
     document.body.append(root);
   }
   function view(title, ...kids) {

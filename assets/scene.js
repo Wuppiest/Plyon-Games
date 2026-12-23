@@ -5,8 +5,10 @@ const GLYPH = {
   N: '10001 11001 11001 10101 10011 10011 10001', G: '01111 10000 10000 10011 10001 10001 01111',
   A: '01110 10001 10001 11111 10001 10001 10001', M: '10001 11011 10101 10101 10001 10001 10001',
   E: '11111 10000 10000 11110 10000 10000 11111', S: '01111 10000 10000 01110 00001 00001 11110',
+  R: '11110 10001 10001 11110 10100 10010 10001', C: '01111 10000 10000 10000 10000 10000 01111',
+  D: '11110 10001 10001 10001 10001 10001 11110',
 };
-const INK = '#0a0a14', TEAL = '#6fe8d5', GOLD = '#e8b84e', CAB_H = 118, CAB_LOW = 89; // auf dem Handy endet der Automat unter dem Pult
+const INK = '#0a0a14', TEAL = '#6fe8d5', GOLD = '#e8b84e', CORAL = '#f0716a', CAB_H = 118, CAB_LOW = 89; // auf dem Handy endet der Automat unter dem Pult
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const pen = g => (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(Math.round(x), Math.round(y), w, h); };
 const noise = i => { const s = Math.sin(i * 127.1) * 43758.5453; return s - Math.floor(s); };
@@ -34,7 +36,7 @@ export function drawCabinet(cv) {
 
 export function startScene(cv, isPaused) {
   const g = cv.getContext('2d'), p = pen(g), back = document.createElement('canvas');
-  let W = 0, H = 0, wide = false, small = null, floor = 0, machines = [], stars = [], visible = true, tick = 0;
+  let W = 0, H = 0, wide = false, row = false, small = null, floor = 0, machines = [], stars = [], visible = true, tick = 0;
 
   function word(text, x, y, s, color, core, lit) {
     [...text].forEach((ch, i) => {
@@ -48,7 +50,7 @@ export function startScene(cv, isPaused) {
       GLYPH[ch].split(' ').forEach((row, j) => [...row].forEach((b, k) => {
         if (b === '0') return;
         const X = x + (i * 6 + k) * s, Y = y + j * s;
-        p(X, Y, s, s, on ? color : '#3a3550'); if (on) p(X, Y, 1, 1, core);
+        p(X, Y, s, s, on ? color : '#3a3550'); if (on && s > 1) p(X, Y, 1, 1, core);
       }));
     });
   }
@@ -68,8 +70,8 @@ export function startScene(cv, isPaused) {
     const wpx = document.documentElement.clientWidth, phone = wpx <= 700 || innerHeight <= 480, unit = phone ? 3 : 4;
     const w = Math.ceil(wpx / unit);
     if (w === W && phone === small) return;
-    W = w; small = phone; wide = W >= 150;
-    H = (phone ? CAB_LOW : CAB_H) + 5 + (wide ? 27 : 43);
+    W = w; small = phone; wide = W >= 150; row = W >= 236; // row: der ganze Name passt nebeneinander aufs Schild
+    H = (phone ? CAB_LOW : CAB_H) + 5 + (row ? 27 : 43);
     document.documentElement.style.setProperty('--p', unit + 'px');
     document.documentElement.style.setProperty('--hero-h', H);
     cv.width = back.width = W; cv.height = back.height = H;
@@ -80,7 +82,7 @@ export function startScene(cv, isPaused) {
     // Wand
     b(0, 0, W, H, '#2a2232'); for (let x = 3; x < W; x += 9) b(x, 0, 3, H, '#2f2639');
     // Fensterfront mit Stadt
-    const wy = wide ? 27 : 42, wh = floor - wy - 22;
+    const wy = row ? 27 : 42, wh = floor - wy - 22;
     b(0, wy - 3, W, wh + 6, INK); b(0, wy - 2, W, 2, '#8a5a33'); b(0, wy + wh, W, 2, '#8a5a33');
     b(0, wy, W, wh, '#0d1730');
     for (let y = 0; y < 12; y++) for (let x = 0; x < W; x++) if ((x + y) % 2 === 0 && noise(x * 7 + y) < y / 12) b(x, wy + wh - 36 + y, 1, 1, '#1b2f57');
@@ -136,8 +138,8 @@ export function startScene(cv, isPaused) {
       g.globalAlpha = .16 + (tick + i * 3) % 9 / 90; p(x - 3, floor + 4, 28, 3, TEAL); p(x, floor + 7, 22, 2, TEAL); g.globalAlpha = 1;
     }
     const f = tick % 74, lit = k => i => !(i === k && (f === 40 || f === 42 || f === 43 || f === 46));
-    if (wide) { const x = Math.round(W / 2 - 65); word('PLYON', x, 7, 2, TEAL, '#fff', lit(2)); word('GAMES', x + 72, 7, 2, GOLD, '#fff', lit(9)); }
-    else { const x = Math.round(W / 2 - 29); word('PLYON', x, 5, 2, TEAL, '#fff', lit(2)); word('GAMES', x, 23, 2, GOLD, '#fff', lit(9)); }
+    if (row) { const x = Math.round(W / 2 - 107); word('PLYON', x, 7, 2, TEAL, '#fff', lit(2)); word('GAMES', x + 72, 7, 2, GOLD, '#fff', lit(9)); word('ARCADE', x + 144, 7, 2, CORAL, '#fff', lit(9)); }
+    else { const x = Math.round(W / 2 - 32); word('PLYON', x, 7, 1, TEAL, '#fff', lit(9)); word('GAMES', x + 36, 7, 1, GOLD, '#fff', lit(9)); word('ARCADE', W / 2 - 35 | 0, 19, 2, CORAL, '#fff', lit(2)); }
   }
 
   resize();

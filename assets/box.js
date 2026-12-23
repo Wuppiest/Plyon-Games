@@ -1,18 +1,13 @@
 // Geöffnete Spielebox: fliegt aus dem Regal, klappt auf und zeigt Infos, Modul, Sterne und Kommentare.
-import { LOCAL, addComment, getName, getReview, removeComment, reportComment, setStars } from './reviews.js';
+import { LOCAL } from './api.js';
+import { PIXEL_STAR, calm, el, players, reviews, settings, stars } from './parts.js';
 import { hasBoard, section } from './scores.js';
 
 const W = 132, H = 184; // eine Hälfte der Hülle, so groß wie die Box im Regal
-const calm = matchMedia('(prefers-reduced-motion: reduce)');
-const STAR = '<svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true"><path class="star-edge" d="M5 0h2v1h1v2h4v3h-1v1h-1v2h1v3H8v-1H4v1H1V9h1V7H1V6H0V3h4V1h1z"/><path class="star-in" d="M5 1h2v3h4v1h-1v1H9v3h1v2H8v-1H7V9H5v1H4v1H2V9h1V6H2V5H1V4h4z"/></svg>';
-
-function el(tag, props = {}, ...kids) {
-  const n = Object.assign(document.createElement(tag), props);
-  n.append(...kids); return n;
-}
+const HOP = [{ transform: ['none', 'translateY(-8px)', 'none'] }, { duration: 200, easing: 'steps(4)' }];
 
 // Durchschnitt aus dem Regal: rated ist [Sterne, Anzahl]
-export const chip = ([average, n]) => el('span', { className: 'rated', title: `${average.toLocaleString('de')} von 5 Sternen, ${n === 1 ? '1 Bewertung' : `${n} Bewertungen`}`, innerHTML: `${STAR}<b>${average.toLocaleString('de')}</b>` });
+export const chip = rated => el('span', { className: 'rated', title: stars(rated), innerHTML: `${PIXEL_STAR}<b>${rated[0].toLocaleString('de')}</b>` });
 // Vorderseite der Box, im Regal und auf dem Deckel gleich
 export function boxFace(game, cover) {
   return [
@@ -24,8 +19,8 @@ export function boxFace(game, cover) {
   ];
 }
 
-// color, cover(game), card(game): Farbe, Bild und Modul zum Spiel. options: { get(game), set(game, schluessel, wert) } für die Einstellungen alleine. onPlay(modul), onOnline(game), onStudio(name), onRated(game, [Sterne, Anzahl]) und onClose() meldet die Box zurück.
-export function createDetail({ color, cover, card, options, onPlay, onOnline, onStudio, onRated, onClose }) {
+// color, cover(game), card(game): Farbe, Bild und Modul zum Spiel. onPlay(modul), onOnline(game), onStudio(name), onRated(game, [Sterne, Anzahl]) und onClose() meldet die Box zurück.
+export function createDetail({ color, cover, card, onPlay, onOnline, onStudio, onRated, onClose }) {
   let game = null, root = null, wrap, kase, lid, sheet, cart, board, from = null, anims = [], slots = [];
 
   const pose = (x, y, z) => `translate(${x}px,${y}px) scale(${z})`; // die rechte Hälfte ist die geschlossene Box
@@ -45,74 +40,8 @@ export function createDetail({ color, cover, card, options, onPlay, onOnline, on
   }
 
   function facts(g) {
-    const bot = g.mp || g.category === 'Gegen den Bot';
-    return el('dl', {}, ...[['Kategorie', g.category], ['Spieler', g.online ? `1 ${Object.keys(g.online).length > 1 ? 'bis' : 'oder'} ${Object.keys(g.online).at(-1)} Spieler` : bot ? 'Du gegen Computer' : '1 Spieler'], ['Steuerung', g.keys ? 'Tastatur' : 'Touch und PC']]
+    return el('dl', {}, ...[['Kategorie', g.category], ['Spieler', players(g)], ['Steuerung', g.keys ? 'Tastatur' : 'Touch und PC']]
       .flatMap(([k, v]) => [el('dt', { textContent: k }), el('dd', { textContent: v })]));
-  }
-
-  function reviews(g) {
-    const stars = el('div', { className: 'rate', role: 'group', ariaLabel: 'Deine Bewertung' });
-    const verdict = el('span', { className: 'verdict' }), average = el('p', { className: 'average' }), status = el('p', { className: 'status', role: 'status' });
-    const list = el('ul', { className: 'comments' }), more = el('button', { type: 'button', className: 'btn small', textContent: 'Ältere zeigen', hidden: true });
-    const name = el('input', { id: 'nick', maxLength: 20, value: getName(), autocomplete: 'nickname', placeholder: 'Nicht dein echter Name' });
-    const text = el('textarea', { id: 'comment', maxLength: 300, rows: 2, placeholder: 'Wie findest du das Spiel?' });
-    const send = el('button', { className: 'btn small', textContent: LOCAL ? 'Speichern' : 'Abschicken', type: 'submit', disabled: true });
-    let busy = false;
-    const run = async (job, done) => {
-      if (busy) return;
-      busy = true; check(); status.textContent = '';
-      try { const r = await job(); if (r) paint(r); done?.(); } catch (e) { console.error(e); status.textContent = e.message; }
-      busy = false; check();
-    };
-    const check = () => { send.disabled = busy || !text.value.trim() || !LOCAL && !name.value.trim(); };
-    const btns = [1, 2, 3, 4, 5].map(n => {
-      const b = el('button', { type: 'button', innerHTML: STAR, ariaLabel: n === 1 ? '1 Stern' : `${n} Sterne` });
-      b.onclick = () => {
-        light(n); // sofort zeigen, der Server braucht einen Moment
-        run(() => setStars(g.id, n)).then(() => light(mine));
-        if (!calm.matches) btns.slice(0, n).forEach((x, i) => x.animate({ transform: ['none', 'translateY(-8px)', 'none'] }, { duration: 200, delay: i * 40, easing: 'steps(4)' }));
-      };
-      return b;
-    });
-    stars.append(...btns);
-    let mine = 0;
-    function light(n) {
-      btns.forEach((b, i) => { b.classList.toggle('on', i < n); b.setAttribute('aria-pressed', i + 1 === n); });
-      verdict.textContent = n ? `${n} von 5` : 'Noch nicht bewertet';
-    }
-    const entry = c => el('li', {},
-      ...(c.name ? [el('strong', { textContent: c.name })] : []),
-      el('p', { textContent: c.text }),
-      el('time', { textContent: new Date(c.at).toLocaleDateString('de', { day: 'numeric', month: 'long', year: 'numeric' }) }),
-      c.mine ? el('button', { type: 'button', className: 'link', textContent: 'Löschen', onclick: () => run(() => removeComment(g.id, c.id), () => text.focus({ preventScroll: true })) })
-        : el('button', { type: 'button', className: 'link', textContent: 'Melden', onclick: e => { const b = e.currentTarget; run(() => reportComment(c.id).then(() => null), () => { b.textContent = 'Gemeldet'; b.disabled = true; }); } }));
-    function paint(r, add) {
-      mine = r.stars; light(mine);
-      average.textContent = r.count ? `${r.average.toLocaleString('de')} von 5 Sternen, ${r.count === 1 ? '1 Bewertung' : `${r.count} Bewertungen`}` : 'Noch keine Bewertungen. Mach du den Anfang!';
-      if (!add) { list.replaceChildren(); onRated(g, r.count ? [r.average, r.count] : null); }
-      list.append(...r.comments.map(entry));
-      more.hidden = !r.more; more.onclick = () => run(async () => { paint(await getReview(g.id, r.comments.at(-1).id), true); });
-    }
-    text.oninput = name.oninput = check;
-    const form = el('form', { onsubmit: e => {
-      e.preventDefault();
-      if (!send.disabled) run(() => addComment(g.id, text.value.trim(), name.value.trim()), () => { text.value = ''; });
-    } }, ...(LOCAL ? [] : [el('label', { htmlFor: 'nick', textContent: 'Spitzname' }), name]), el('label', { htmlFor: 'comment', textContent: 'Kommentar' }), text, send);
-    light(0); run(() => getReview(g.id));
-    const note = el('p', { className: 'local' }, LOCAL ? 'Sterne und Kommentare siehst bisher nur du, auf diesem Gerät.' : 'Kommentare sehen alle. Schreib nichts Privates rein. ');
-    if (!LOCAL) note.append(el('a', { href: 'datenschutz.html', textContent: 'Datenschutz' }));
-    return el('section', { className: 'reviews' }, ...(LOCAL ? [] : [el('h3', { textContent: 'Bewertungen' }), average]),
-      el('h3', { textContent: 'Deine Bewertung' }), el('div', { className: 'rate-row' }, stars, verdict), form, status, note, list, more);
-  }
-
-  // Einstellungen für das Spiel alleine (games/optionen.txt), merkt sich dieses Gerät
-  function settings(g) {
-    const now = options.get(g), words = v => typeof v === 'boolean' ? (v ? 'Ja' : 'Nein') : String(v).replace(/^./, c => c.toUpperCase());
-    return el('section', { className: 'sheet-set' }, el('h3', { textContent: g.online ? 'Einstellungen, wenn du alleine spielst' : 'Einstellungen' }), ...g.options.map(o => {
-      const id = `opt-${o.key}`, f = el('select', { id, onchange: () => options.set(g, o.key, o.values[f.selectedIndex]) }, ...o.values.map(v => el('option', { textContent: words(v) })));
-      f.selectedIndex = o.values.indexOf(now[o.key]);
-      return el('div', { className: 'lobby-opt' }, el('label', { htmlFor: id, textContent: o.name }), f);
-    }));
   }
 
   function size() {
@@ -139,7 +68,7 @@ export function createDetail({ color, cover, card, options, onPlay, onOnline, on
     board = hasBoard(g) ? section(g) : null;
     sheet = el('div', { className: 'sheet' },
       el('h2', { id: 'detail-title', textContent: g.title }), ...(g.studio ? [el('p', { className: 'studio' }, 'von ', el('button', { type: 'button', className: 'link', textContent: g.studio, title: `Alle Spiele von ${g.studio}`, onclick: () => onStudio(g.studio) }))] : []), el('p', { textContent: g.info || 'Zu diesem Spiel gibt es noch keine Beschreibung.' }), 
-      el('div', { className: 'sheet-go' }, play, ...(g.online && !LOCAL ? [el('button', { className: 'btn', textContent: 'Mit Freunden', onclick: () => onOnline(g) })] : [])), ...(g.options ? [settings(g)] : []), ...(board ? [board] : []), reviews(g));
+      el('div', { className: 'sheet-go' }, play, ...(g.online && !LOCAL ? [el('button', { className: 'btn', textContent: 'Mit Freunden', onclick: () => onOnline(g) })] : [])), ...(g.options ? [settings(g)] : []), ...(board ? [board] : []), reviews(g, { star: PIXEL_STAR, hop: HOP, onRated }));
     const bg = el('div', { className: 'detail-bg', onclick: onClose });
     root = el('div', { className: 'detail', role: 'dialog', ariaModal: 'true' }, bg,
       el('div', { className: 'detail-in' }, wrap, sheet), el('button', { className: 'btn small detail-close', ariaLabel: 'Box schließen', textContent: '×', onclick: onClose }));

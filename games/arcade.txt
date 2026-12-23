@@ -1,0 +1,6 @@
+# Spiele, die in den Bereich "Plyon Games Arcade" gehören, eine Zeile je Spiel: name oder kategorie/name.
+# Spiele mit assets/arcade.js, assets/retro.js oder assets/retro.css landen dort von alleine, alles andere steht in "Plyon Games".
+snake
+memory
+blackjack
+world-conquerer

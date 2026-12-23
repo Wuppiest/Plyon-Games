@@ -1,0 +1,81 @@
+# Farben der Spiele im hellen Bereich: "name: Farbe Schatten", geschrieben von tools/bilder/bau.cjs.
+# Die Seite nimmt die erste Farbe an, die zweite liegt auf dem breiten Bild hinter dem Schriftzug.
+# "oben": Der Schriftzug steht oben auf dem Cover, das Multiplayer-Schild kommt dann nach unten. Ohne Zeile wählt die Seite selbst eine Farbe.
+ambossgrund: #d9701f #27170c
+bibergraben: #4fa83c #b9ec9a oben
+blutbasar: #b3241f #080b0c
+brandungsritt: #1b9fca #8afeff oben
+climbup: #2f7fb8 #413a25 oben
+dachgebot: #d9662f #2c1827
+dachsbau: #c8452b #425e25
+dinohupf: #e2571c #dae98e
+dummy-massaker: #d99f10 #232428 oben
+eis-racer: #2b8fd0 #343133
+eisenbrut: #b9552a #422a18 oben
+erntetakt: #df842a #d5cb8f oben
+fabelfutter: #cf3f3a #727676 oben
+faltfeld: #c9633c #f0e8dd
+farbflut: #df2468 #d2e1bf oben
+flimmerflure: #b59a2a #2f2710
+fly-a-plane: #2c7fc0 #434842 oben
+folianten: #a8622e #362517
+funkenbrecher: #159fd0 #0c192e
+garbenturm: #e07b2c #352f1b
+gezeitenblatt: #1f93a8 #19323b
+gipfelruf: #2e7fc4 #455b61 oben
+glasgarten: #3f9a78 #332f26 oben
+hafenkran: #2a83d6 #355b70 oben
+heuhatz: #c4341f #c7f492
+hollow-toll: #a06d2a #100904
+huetchenjagd: #cf4a2c #4b2f1e
+kadaverkante: #6f9a3a #242021
+kaminkehrer: #d9602f #edd7ba
+kernschutz: #1fa8c9 #05040b
+kernschutz-2: #d99a1f #0b0a0a
+kometenkurier: #d9792e #0e1524 oben
+kronenfeste: #c8962a #445e35
+laternenfest: #b8433a #333128
+leuchtturmwacht: #2478b8 #254b5f oben
+lianenflug: #3a9a4a #a9dbab
+lichtgaertner: #3f74c0 #2a3a4e oben
+manegenwurf: #c62f35 #7d1820 oben
+moosmarsch: #3f8f45 #1b311b
+murmelwerk: #cf8a2c #2d2322 oben
+nachtlandung: #a8702f #312012
+nachtzug-13: #8f3a2a #170a06
+nebelwaechter: #3f9ed0 #d0e9dd oben
+nussflitzer: #d9641f #ecb57f oben
+ofenmaus: #c9793f #e4d3bd
+perlenspiegel: #1f8fb0 #2c4f4d oben
+pilzpost: #d0342c #2b461f
+plaetzchenwirbel: #b8392f #655544
+polarmix: #2f72c4 #d6dce2
+porzellanmaske: #8f2f2a #120c09
+quakflut: #2f9f72 #a4e8bf oben
+riffretter: #1c8fae #645a3e oben
+rodelstern: #cf5a2f #fcffff
+sandschlund: #c96a2c #603b21
+schach3d: #3d62a8 #413f46 oben
+schienenbaron: #d0432c #385d4a oben
+schneewalze: #3f86c8 #e7f2ec oben
+schollensprung: #2a78b8 #29475d
+schrottgarten: #a8602c #bdb88c
+shopping-drifters: #2f62c8 #e8e3d9
+shovel-sand: #cf7434 #e4ccac oben
+skizzo: #e8603c #fbfbf8
+sporenstube: #2b9c97 #675338
+strudelstadt: #14979f #3a5956 oben
+sturmsegler: #c8383a #cddcef oben
+taxinight: #d9a512 #1a191c oben
+tiefgrund: #b0642f #493f25
+tiefschicht: #5c8f62 #141611
+vice-legacy: #e0506a #443030 oben
+wabenpuck: #d99a12 #c3b79e
+werbinich: #e39a10 #ffc02e
+wichtelglas: #c0392f #41414a oben
+wolkeninsel: #4a9fd0 #e9f0e7 oben
+wolkenwerft: #cf4534 #fdfdfc oben
+wortballon: #e0803a #c6daf5
+wuergranke: #5f8f3a #120d09
+zahnwerk: #b8863a #2c2e26 oben
+zimmerpirsch: #d9466a #493e3c oben

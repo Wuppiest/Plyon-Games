@@ -1,4 +1,4 @@
-@font-face{font-family:Pixel;src:url(fonts/pixelify.woff2) format("woff2");font-weight:400 700;font-display:swap}
+/* Bereich Arcade. Gemeinsames für beide Bereiche steht in base.css, der andere Bereich in modern.css. */
 @font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
 :root{
   --p:4px;
@@ -6,17 +6,10 @@
   --cream:#f3e9d2;--mute:#a3aecb;--gold:#e8b84e;--teal:#6fe8d5;
   color-scheme:dark;
 }
-*{box-sizing:border-box;margin:0}
-[hidden]{display:none!important}
-html{overscroll-behavior-y:none;background:var(--night);-webkit-text-size-adjust:100%}
+html{background:var(--night)}
 body{color:var(--cream);font:500 16px/1.5 Figtree,system-ui,sans-serif;min-height:100dvh}
-html:has(.playing),body.playing{overflow:hidden;overscroll-behavior:none}
-.playing .player{touch-action:none}
-button,input{font:inherit;color:inherit}
-button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 canvas,.crt img,.cover img{image-rendering:pixelated;display:block}
 :focus-visible{outline:4px solid var(--teal);outline-offset:4px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
 /* Klobiger Pixel-Knopf: vier Schatten ergeben die gestuften Ecken */
 .btn{
@@ -28,6 +21,9 @@ canvas,.crt img,.cover img{image-rendering:pixelated;display:block}
 .btn:active,.btn[aria-pressed=true]{box-shadow:inset 0 4px var(--lo),0 -4px var(--ink),0 4px var(--ink),-4px 0 var(--ink),4px 0 var(--ink)}
 .btn.gold{--c:var(--gold);--hi:#f7d98a;--lo:#b7842f;color:#2a1c08}
 .btn.small{min-height:40px;font-size:18px;padding:0 14px}
+
+/* Reiter oben, siehe base.css */
+.areas{--under:#05070f;--tab:#2a2232}
 
 /* Halle */
 .hero{position:relative;height:calc(var(--p)*var(--hero-h,166));overflow:hidden}
@@ -49,7 +45,7 @@ canvas,.crt img,.cover img{image-rendering:pixelated;display:block}
 .lever.pulled b{transform:translateY(calc(var(--p)*19))}
 
 /* Suchleiste */
-.bar{position:sticky;top:0;z-index:5;background:var(--night);border-bottom:4px solid var(--line);padding-top:env(safe-area-inset-top)}
+.bar{position:sticky;top:var(--top);z-index:5;background:var(--night);border-bottom:4px solid var(--line)}
 .bar-in{max-width:1180px;margin:auto;padding:14px 20px;display:flex;gap:20px;align-items:center}
 #search{flex:0 0 260px;min-width:0;height:44px;padding:0 14px;background:#070b17;border:0;border-radius:0;font-size:16px;box-shadow:0 -4px var(--line),0 4px var(--line),-4px 0 var(--line),4px 0 var(--line)}
 #search::placeholder{color:var(--mute);opacity:1}
@@ -107,14 +103,11 @@ main{max-width:1180px;margin:auto;padding:12px 20px calc(64px + env(safe-area-in
 .empty .btn{margin-top:22px;color:var(--cream)}
 
 /* Spiel */
-.player{position:fixed;inset:0;z-index:10;background:#000;display:flex;flex-direction:column}
 .player-bar{display:flex;align-items:center;gap:16px;background:var(--panel);border-bottom:4px solid var(--line);padding:calc(8px + env(safe-area-inset-top)) 12px 8px}
 .player-bar strong{flex:1;min-width:0;font:500 20px Pixel,monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .icon{padding:0 10px!important}
 .player-bar svg{display:block;width:24px;height:24px;fill:currentColor}
 #back svg,#full svg,#problem svg{display:none}
-.stage{position:relative;flex:1;min-width:0;min-height:0;overflow:hidden}
-.stage iframe{display:block;width:100%;height:100%;border:0;background:#fff}
 
 @media (min-width:701px){.filters{flex-wrap:wrap}}
 /* Kompakter Automat, passend zu "phone" in scene.js */
@@ -144,7 +137,6 @@ main{max-width:1180px;margin:auto;padding:12px 20px calc(64px + env(safe-area-in
   .strip li{scroll-snap-align:start}
 }
 /* Handy quer: Leiste an die Seite, damit das Spiel die volle Höhe bekommt */
-.stage{padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 @media (max-width:480px){
   .player-bar{gap:14px}
   #full span,#back span,#problem span{display:none}
@@ -152,13 +144,11 @@ main{max-width:1180px;margin:auto;padding:12px 20px calc(64px + env(safe-area-in
   #full,#back,#problem{padding:0 8px}
 }
 @media (max-height:480px) and (orientation:landscape){
-  .player{flex-direction:row}
   .player-bar{flex-direction:column;gap:16px;border:0;border-right:4px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 8px 10px calc(8px + env(safe-area-inset-left))}
   .player-bar strong{display:none}
   .player-bar .btn{padding:0 8px!important}
   #full span,#back span,#problem span{display:none}
   #full svg,#back svg,#problem svg{display:block}
-  .stage{padding-left:0}
   .bar{position:static}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
