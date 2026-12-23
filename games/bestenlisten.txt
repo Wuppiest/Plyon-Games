@@ -58,8 +58,9 @@ snake: Punkte | klassisch=Klassisch, offen=Ohne Rand, labyrinth=Labyrinth, bot=G
 sturmsegler: Meter
 taxinight: Punkte
 void: Punkte
-wichtelglas: Punkte | 0=Tannenhain, 1=Wehenwiese, 2=Schlittenhof
+wichtelglas: Punkte | 0=Tannenhain, 1=Wehenwiese, 2=Schlittenhof, 3=Eisweiher, 4=Mitternacht
 wortballon: Wörter | zeit=Zeitjagd, endlos=Endlos
 wabenpuck: Punkte | zeit=Auf Zeit
 zimmerpirsch: Punkte | nacht=Nachtlauf
 zahnwerk: Siege in Folge | schwer=Schwere Bots, mittel=Mittlere Bots
+schach3d: Siege in Folge | schwer=Schwere Bots, mittel=Mittlere Bots

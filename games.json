@@ -3060,8 +3060,21 @@
    "gegen-den-Bot/schach3d"
   ],
   "studio": "Phion Studios",
-  "color": "#3d62a8",
-  "shade": "#413f46",
+  "board": {
+   "unit": "Siege in Folge",
+   "modes": [
+    [
+     "schwer",
+     "Schwere Bots"
+    ],
+    [
+     "mittel",
+     "Mittlere Bots"
+    ]
+   ]
+  },
+  "color": "#2f7a5c",
+  "shade": "#4a4743",
   "top": true,
   "added": "2026-12-21",
   "settings": {
@@ -3977,7 +3990,7 @@
   "title": "Wichtelglas",
   "category": "Puzzle",
   "path": "games/puzzle/wichtelglas.html",
-  "info": "Kipp die Schneekugel, damit Pim zu den Geschenken rutscht. Sechs Gläser, vier Minuten.",
+  "info": "Kipp die Schneekugel, damit Pim zu den Geschenken rutscht. 30 Gläser von leicht bis richtig knifflig.",
   "cover": "games/puzzle/wichtelglas.webp",
   "wide": "games/puzzle/wichtelglas-breit.webp",
   "logo": "games/puzzle/wichtelglas-schrift.webp",
@@ -3996,11 +4009,19 @@
     [
      "2",
      "Schlittenhof"
+    ],
+    [
+     "3",
+     "Eisweiher"
+    ],
+    [
+     "4",
+     "Mitternacht"
     ]
    ]
   },
   "color": "#c0392f",
-  "shade": "#41414a",
+  "shade": "#402f23",
   "top": true,
   "added": "2026-12-21"
  },
