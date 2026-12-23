@@ -2833,7 +2833,7 @@
   "title": "Plätzchenwirbel",
   "category": "Geschick",
   "path": "games/geschick/plaetzchenwirbel.html",
-  "info": "Ausstechen, backen, verzieren: Mach bis Feierabend so viele Plätzchen fertig, wie du kannst.",
+  "info": "Weihnachtsbäckerei mit 24 Türchen: ausstechen, backen, verzieren. Der Weihnachtsmann hat Hunger, und eine Maus stibitzt Plätzchen.",
   "cover": "games/geschick/plaetzchenwirbel.webp",
   "wide": "games/geschick/plaetzchenwirbel-breit.webp",
   "logo": "games/geschick/plaetzchenwirbel-schrift.webp",
@@ -2842,7 +2842,7 @@
    "unit": "Punkte"
   },
   "color": "#b8392f",
-  "shade": "#655544",
+  "shade": "#4a1c14",
   "added": "2026-12-21"
  },
  {
