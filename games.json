@@ -3024,13 +3024,14 @@
   "title": "Schrottgarten",
   "category": "Puzzle",
   "path": "games/puzzle/schrottgarten.html",
-  "info": "Robo Rosti macht aus dem Schrottplatz einen Garten. Schieb jedes Schrottteil auf ein Beet.",
+  "info": "Schieb den Schrott auf die Beete, dann blüht der ganze Hof. 40 Gärten mit Öl, Förderbändern, Pfützen und Toren.",
   "cover": "games/puzzle/schrottgarten.webp",
   "wide": "games/puzzle/schrottgarten-breit.webp",
   "logo": "games/puzzle/schrottgarten-schrift.webp",
   "studio": "Phion Studios",
-  "color": "#a8602c",
-  "shade": "#bdb88c",
+  "color": "#c8602a",
+  "shade": "#4a2a12",
+  "top": true,
   "added": "2026-12-21"
  },
  {
@@ -3625,13 +3626,23 @@
   "title": "Wabenpuck",
   "category": "Geschick",
   "path": "games/geschick/wabenpuck.html",
-  "info": "Schnipp den Honig-Puck über die Waben und lass ihn langsam im Honigtopf landen.",
+  "info": "Schnipp den Honig-Puck über die Waben in den Topf. 40 Bahnen mit Bienen, Tunneln und Magneten, dazu ein Lauf auf Zeit.",
   "cover": "games/geschick/wabenpuck.webp",
   "wide": "games/geschick/wabenpuck-breit.webp",
   "logo": "games/geschick/wabenpuck-schrift.webp",
   "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte",
+   "modes": [
+    [
+     "zeit",
+     "Auf Zeit"
+    ]
+   ]
+  },
   "color": "#d99a12",
-  "shade": "#c3b79e",
+  "shade": "#4a2c04",
+  "top": true,
   "added": "2026-12-21"
  },
  {
@@ -3891,13 +3902,22 @@
   "title": "Zimmerpirsch",
   "category": "Puzzle",
   "path": "games/puzzle/zimmerpirsch.html",
-  "info": "Nachts im Kinderzimmer schleicht Chamäleon Tupf an Aufzieh-Wächtern vorbei. Nimm die Farbe des Teppichs an.",
+  "info": "Schleich als Chamäleon durchs Kinderzimmer. Misch die Farbe des Teppichs, dann sieht dich kein Wächter.",
   "cover": "games/puzzle/zimmerpirsch.webp",
   "wide": "games/puzzle/zimmerpirsch-breit.webp",
   "logo": "games/puzzle/zimmerpirsch-schrift.webp",
   "studio": "Phion Studios",
-  "color": "#d9466a",
-  "shade": "#493e3c",
+  "board": {
+   "unit": "Punkte",
+   "modes": [
+    [
+     "nacht",
+     "Nachtlauf"
+    ]
+   ]
+  },
+  "color": "#2f8f5a",
+  "shade": "#1f2a4a",
   "top": true,
   "added": "2026-12-21"
  }

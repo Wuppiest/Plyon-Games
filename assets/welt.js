@@ -1,6 +1,7 @@
 // Bausteine für die 3D-Spiele: Himmel, Licht, Wasser, Natur, Figuren, Teilchen, Kamera. Braucht assets/three-128.js davor.
 //   const W = Welt.neu(canvas, { himmel: ['#oben', '#horizont'], sonne: { von: [x, y, z], farbe, kraft }, licht: ['#oben', '#unten', kraft], nebel: [nah, fern], schatten: 22 });
 //   W.folge(x, y, z)  Licht und Schatten wandern mit          W.kamera(dt, ort, blick, tempo)  weich nachziehen
+//   W.rahmen(ecken, { neigung, dreh, oben, unten, links, rechts }) → { ort, blick }, damit alle Ecken in den freien Teil des Bildschirms passen
 //   W.funken(x, y, z, { n, farbe, tempo, hoch, leben, groesse, fall, form })    W.schweb(x, y, z, '+5', farbe)    W.wackeln(k)    W.bild(dt) zeichnet
 // Formen: Welt.bau([[Geometrie, Farbe oder [unten, oben], [x, y, z], [rx, ry, rz], Größe, flach], …]) klebt Teile zu einer bunten Form zusammen.
 // Alle Farben normal als '#rrggbb', um das Umrechnen kümmert sich diese Datei.
@@ -264,6 +265,13 @@ window.Welt = (() => {
     const kort = new T.Vector3(0, 6, 12), kblick = new T.Vector3(); let beben = 0, erst = true;
     function kamera(dt, ort, blick, tempo = 5) { const k = erst || dt === 0 ? 1 : sanft(tempo, dt); erst = false; kort.x += (ort[0] - kort.x) * k; kort.y += (ort[1] - kort.y) * k; kort.z += (ort[2] - kort.z) * k; kblick.x += (blick[0] - kblick.x) * k; kblick.y += (blick[1] - kblick.y) * k; kblick.z += (blick[2] - kblick.z) * k; }
 
+    /* Kamerastand, bei dem alle Eckpunkte genau in den freien Teil des Bildschirms passen. Ränder in Pixeln, dreh 0 = Blick nach hinten, π/2 = Kamera rechts vom Feld */
+    function rahmen(ecken, { neigung = 1, dreh = 0, oben = 0, unten = 0, links = 0, rechts = 0 } = {}) {
+      const w = innerWidth || 1, h = innerHeight || 1, P = new T.PerspectiveCamera(K.fov, w / h, .1, 900), v = new T.Vector3(), sd = Math.sin(dreh), cd = Math.cos(dreh), sn = Math.sin(neigung), cn = Math.cos(neigung), f = 2 * Math.tan(K.fov * Math.PI / 360) / h; let d = 30, x = 0, z = 0; const ort = () => [x + sd * cn * d, sn * d, z + cd * cn * d];
+      for (let k = 0; k < 40; k++) { P.position.set(...ort()); P.lookAt(x, 0, z); P.updateMatrixWorld(); let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (const e of ecken) { v.set(...e).project(P); const a = (v.x + 1) / 2 * w, b = (1 - v.y) / 2 * h; x0 = Math.min(x0, a); x1 = Math.max(x1, a); y0 = Math.min(y0, b); y1 = Math.max(y1, b); } const a = ((x0 + x1) - (links + w - rechts)) / 2 * f * d, b = ((y0 + y1) - (oben + h - unten)) / 2 * f * d / sn; x += (cd * a + sd * b) * .8; z += (cd * b - sd * a) * .8; d *= 1 + (Math.max((x1 - x0) / (w - links - rechts), (y1 - y0) / (h - oben - unten)) - 1) * .8; }
+      return { ort: ort(), blick: [x, 0, z] };
+    }
+
     /* Größe und Tempo: wird es langsam, sinkt erst die Auflösung, dann gehen die Schatten aus */
     const STUFEN = [[.85, 0], [1, 0], [1.3, 1024], [1.7, 1024], [2, 2048]]; let stufe = 4, fest = false, zeitN = 0, zeitS = 0, vorher = 0, zoom = 1;
     function passt() {
@@ -287,7 +295,7 @@ window.Welt = (() => {
       K.position.set(kort.x + Math.sin(t) * b, kort.y + Math.cos(t * 1.3) * b, kort.z); K.lookAt(kblick.x + Math.sin(t * .9) * b * .5, kblick.y, kblick.z);
       kuppel.position.copy(K.position); fern.position.set(K.position.x, o.fernMit ? K.position.y : 0, K.position.z); fern.rotation.y = uhr.value * .003; R.render(S, K); messen(dt);
     }
-    return { R, S, K, hemi, sonne, richtung, kuppel, fern, uhr, folge, stimmung, niederschlag, viele, endlos, netz, gras, funken, konfetti, spur, wasser, schild, schweb, kamera, bild, passt, wahl, nebel: S.fog,
+    return { R, S, K, hemi, sonne, richtung, kuppel, fern, uhr, folge, stimmung, niederschlag, viele, endlos, netz, gras, funken, konfetti, spur, wasser, schild, schweb, kamera, rahmen, bild, passt, wahl, nebel: S.fog,
       wackeln(k = 1) { beben = Math.min(1.6, Math.max(beben, k)); }, zoom(k) { if (Math.abs(k - zoom) > .002) { zoom = k; linse(); } }, springe() { erst = true; }, get zeit() { return uhr.value; }, get stufe() { return stufe; } };
   }
   /* Gemalte Kacheln als Bild fürs Material: malen(stift, größe), wdh = wie oft nebeneinander. pflaster malt Steine in Grau, die Farbe kommt vom Material */

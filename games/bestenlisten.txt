@@ -56,3 +56,5 @@ taxinight: Punkte
 void: Punkte
 wichtelglas: Punkte | 0=Tannenhain, 1=Wehenwiese, 2=Schlittenhof
 wortballon: Wörter | zeit=Zeitjagd, endlos=Endlos
+wabenpuck: Punkte | zeit=Auf Zeit
+zimmerpirsch: Punkte | nacht=Nachtlauf

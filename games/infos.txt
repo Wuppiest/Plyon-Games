@@ -52,7 +52,7 @@ murmelwerk: Roll, spring und sammle dich mit deiner Murmel durch fünf Welten.
 ofenmaus: Du bist die Maus in der Backstube. Hol Teig, back ihn fertig und bedien die Kunden, bevor die drei Minuten um sind.
 plaetzchenwirbel: Ausstechen, backen, verzieren: Mach bis Feierabend so viele Plätzchen fertig, wie du kannst.
 smithy: Schmiede Dolche, Schwerter und Kronen für deine Kundschaft. Triff die glühende Zone genau, dann zahlen sie am meisten.
-wabenpuck: Schnipp den Honig-Puck über die Waben und lass ihn langsam im Honigtopf landen.
+wabenpuck: Schnipp den Honig-Puck über die Waben in den Topf. 40 Bahnen mit Bienen, Tunneln und Magneten, dazu ein Lauf auf Zeit.
 blutbasar: Auf dem Monstermarkt geht ein Mörder um. Such Spuren, befrag die Händler und klag den Richtigen an.
 flimmerflure: Gelbe Flure ohne Ende, und etwas ist mit dir hier drin. Sammle die Lichtsplitter und versteck dich im Dunkeln.
 hollow-toll: Angekettet vor einer Spielmaschine, während die Decke sinkt. Zieh den Hebel und bezahl deine Schuld.
@@ -64,7 +64,7 @@ echo: Merk dir, in welcher Reihenfolge die Kristalle leuchten. Auch rückwärts 
 fold: Schiebepuzzle mit den Bildern der anderen Spiele, von 3 mal 3 bis 5 mal 5.
 memory: Finde alle Paare. Alleine, gegen den Bot oder zu zweit an einem Gerät, und mit Wirbel tauschen die Karten heimlich den Platz.
 nature-puzzle: Tauschpuzzle mit Tierbildern: Was zusammenpasst, klebt aneinander. Als Reise, auf Zeit oder als Riesenpuzzle mit 64 Teilen.
-schrottgarten: Robo Rosti macht aus dem Schrottplatz einen Garten. Schieb jedes Schrottteil auf ein Beet.
+schrottgarten: Schieb den Schrott auf die Beete, dann blüht der ganze Hof. 40 Gärten mit Öl, Förderbändern, Pfützen und Toren.
 signal: Lern morsen! Schiffe im Nebel blinken dir Buchstaben, du lotst sie am Felsen vorbei.
 static: Fang Geister im Radio: Halt den Zeiger auf ihrem Signal, bis der Ring voll ist, und lass keinen Dämon entwischen.
 thread: Lenk die Nadel durch die Ösen und näh eine perfekte Naht, ohne an Stecknadeln oder Scheren zu kommen.
@@ -72,7 +72,7 @@ trainswitch: Stell die Weichen, damit jeder Zug in den Bahnhof mit seiner Farbe 
 volt: Dreh die Kabel, bis alle Lampen Strom haben. Auf Zeit, in Ruhe oder in der Nachtschicht fast im Dunkeln.
 wichtelglas: Kipp die Schneekugel, damit Pim zu den Geschenken rutscht. Sechs Gläser, vier Minuten.
 wortballon: Rate das Wort und halte deinen Ballon in der Luft. Jeder falsche Buchstabe lässt ihn sinken.
-zimmerpirsch: Nachts im Kinderzimmer schleicht Chamäleon Tupf an Aufzieh-Wächtern vorbei. Nimm die Farbe des Teppichs an.
+zimmerpirsch: Schleich als Chamäleon durchs Kinderzimmer. Misch die Farbe des Teppichs, dann sieht dich kein Wächter.
 eis-racer: Kein Gas, keine Lenkung, nur ein Greifhaken: Schleuder dich auf deiner Eisscholle durch die Kart-Halle.
 rodelstern: Saus mit dem Schlitten ins Tal, mach Tricks in der Luft und sammle Sterne.
 shopping-drifters: Einkaufswagen mit Motor, keine Regeln. Drifte durch den Supermarkt und arbeite die Einkaufsliste ab.

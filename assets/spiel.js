@@ -10,6 +10,7 @@
 //   S.startbild({ knopf, stand: '12 Münzen', mehr: [['Werkstatt', fn], ['Neuer Lauf', fn, true]] })   true: startet auch das Spiel
 //   pausenwahl: [['Zum Menü', fn]] ersetzt „Neu starten“ in der Pause, livewahl kommt online vor „Aufgeben“. Spiel.bild('fliege', '<path …>') legt ein Bildchen an
 //   const E = S.eingabe({ stick: true, ziehen: true, wisch(r) {…}, tasten: { a: { name: 'Sprung', code: ['Space'], gross: true } } })
+//   wischWeiter: 90 heißt, beim selben Wisch kommt dieselbe Richtung erst nach 90 px noch mal (sonst 26)
 //   ganz: 'a' macht den ganzen Bildschirm zur Taste a (Finger oder Maus halten), versteckt: true lässt den Knopf dafür weg
 //   E.x, E.y (Stick, Pfeile, WASD), E.unten('a'), E.tipp('a') (einmal je Druck), E.zug (Finger: x, y, dx, dy oder null)
 // Der Schriftzug kommt aus <name>-schrift.webp neben der Spieldatei.
@@ -74,7 +75,8 @@
       gross_uhr(t) { uhrB.textContent = t; }, unter(t) { uhrS.textContent = t; },
       ruf(text, sek = 1.5) { const p = el('p', { textContent: text }); rufe.append(p); while (rufe.children.length > 2) rufe.firstChild.remove(); setTimeout(() => { p.classList.add('fort'); setTimeout(() => p.remove(), 320); }, sek * 1000); },
       gross(t) { gross.className = 'sp-gross' + (String(t).length > 2 ? ' wort' : ''); gross.replaceChildren(el('span', { textContent: t })); },
-      hinweis(t) { if (!t) { hinweis?.remove(); hinweis = null; return; } if (!hinweis) box.append(hinweis = el('div', { className: 'sp-hinweis' })); if (hinweis.textContent !== t) hinweis.textContent = t; },
+      hinweis(t) { if (!t) { hinweis?.remove(); hinweis = null; return; } if (!hinweis) box.append(hinweis = el('div', { className: 'sp-hinweis' })); if (hinweis.textContent !== t) hinweis.textContent = t; const st = hinweis.style; st.left = st.maxWidth = st.bottom = ''; // nicht über die Knöpfe legen
+        const n = [...box.querySelectorAll('.sp-taste:not([hidden])')].map(b => b.getBoundingClientRect()).filter(b => b.width), h = hinweis.getBoundingClientRect(), k = { left: Math.min(...n.map(b => b.left)), top: Math.min(...n.map(b => b.top)) }; if (n.length && h.right > k.left - 8 && h.bottom > k.top - 8) { if (k.left > 230 && !box.querySelector('.sp-stick')) { st.left = k.left / 2 + 'px'; st.maxWidth = k.left - 24 + 'px'; } else st.bottom = innerHeight - k.top + 12 + 'px'; } },
       mess(v, farbe) { if (v === null) { mess?.remove(); mess = null; return; } if (!mess) box.append(mess = el('div', { className: 'sp-mess' }, el('i'))); mess.firstChild.style.setProperty('--v', Math.max(0, Math.min(1, v))); if (farbe) mess.firstChild.style.setProperty('--f', farbe); },
 
       /* Fenster. knoepfe: [['Text', wert, 'haupt'], …], gibt ein Versprechen mit dem Wert zurück */
@@ -133,7 +135,7 @@
 
       /* Eingabe */
       eingabe(e = {}) {
-        const taste = new Set(), neu = new Set(), T = Object.entries(e.tasten ?? {}), feld = el('div', { className: 'sp-feld' }), lage = el('div', { className: 'sp-steuer' }, feld), E = { x: 0, y: 0, zug: null, lage, tasten: {} }; const ganz = new Set(); let stick = null, sx = 0, sy = 0, sid = null, zid = null, wx = 0, wy = 0, gewischt = false; const halt = new Map();
+        const taste = new Set(), neu = new Set(), T = Object.entries(e.tasten ?? {}), feld = el('div', { className: 'sp-feld' }), lage = el('div', { className: 'sp-steuer' }, feld), E = { x: 0, y: 0, zug: null, lage, tasten: {} }; const ganz = new Set(); let stick = null, sx = 0, sy = 0, sid = null, zid = null, wx = 0, wy = 0, gewischt = false, zuletzt = ''; const halt = new Map();
         const ruhe = () => { taste.clear(); neu.clear(); halt.clear(); ganz.clear(); sid = zid = null; sx = sy = 0; E.zug = null; if (stick) { stick.classList.add('ruhig'); stick.firstChild.style.transform = ''; if (!e.stickFest) stick.hidden = !finger; heim(); } for (const k in E.tasten) E.tasten[k].classList.remove('an'); };
         const heim = () => { if (stick) { stick.style.left = 'calc(var(--l) + 84px)'; stick.style.top = 'auto'; stick.style.bottom = 'calc(var(--u) + 84px)'; stick.style.margin = '0 0 -64px -64px'; } };
         if (e.stick) { stick = el('div', { className: 'sp-stick ruhig', hidden: !finger }, el('i')); lage.append(stick); heim(); }
@@ -145,7 +147,7 @@
         });
         feld.addEventListener('pointermove', ev => {
           if (ev.pointerId === sid) { const dx = ev.clientX - stick.dataset.x, dy = ev.clientY - stick.dataset.y, l = Math.hypot(dx, dy) || 1, m = Math.min(1, l / 50); sx = dx / l * m; sy = dy / l * m; if (m < .16) sx = sy = 0; stick.firstChild.style.transform = `translate(${dx / l * m * 40}px,${dy / l * m * 40}px)`; }
-          else if (ev.pointerId === zid && E.zug) { E.zug.dx += ev.clientX - E.zug.x; E.zug.dy += ev.clientY - E.zug.y; E.zug.x = ev.clientX; E.zug.y = ev.clientY; const dx = ev.clientX - wx, dy = ev.clientY - wy; if (e.wisch && Math.hypot(dx, dy) > 26 && !(gewischt && performance.now() - gewischt < 110)) { gewischt = performance.now(); wx = ev.clientX; wy = ev.clientY; e.wisch(Math.abs(dx) > Math.abs(dy) ? dx > 0 ? 'rechts' : 'links' : dy > 0 ? 'runter' : 'hoch'); } e.beweg?.(E.zug, ev); }
+          else if (ev.pointerId === zid && E.zug) { E.zug.dx += ev.clientX - E.zug.x; E.zug.dy += ev.clientY - E.zug.y; E.zug.x = ev.clientX; E.zug.y = ev.clientY; const dx = ev.clientX - wx, dy = ev.clientY - wy; const wr = Math.abs(dx) > Math.abs(dy) ? dx > 0 ? 'rechts' : 'links' : dy > 0 ? 'runter' : 'hoch'; if (e.wisch && Math.hypot(dx, dy) > (gewischt && wr === zuletzt ? e.wischWeiter ?? 26 : 26) && !(gewischt && performance.now() - gewischt < 110)) { gewischt = performance.now(); wx = ev.clientX; wy = ev.clientY; e.wisch(zuletzt = wr); } e.beweg?.(E.zug, ev); }
           else if (ev.pointerType === 'mouse') { E.maus = { x: ev.clientX, y: ev.clientY }; }
         });
         const los = ev => { if (ganz.delete(ev.pointerId) && !ganz.size) taste.delete('@' + e.ganz); if (ev.pointerId === sid) { sid = null; sx = sy = 0; stick.classList.add('ruhig'); stick.firstChild.style.transform = ''; heim(); stick.hidden = !finger; } if (ev.pointerId === zid) { const z = E.zug; zid = null; E.zug = null; if (z && !gewischt && Math.hypot(z.x - z.x0, z.y - z.y0) < 14 && performance.now() - z.zeit < 400) e.tippen?.(z, ev); e.hoch?.(z, ev); } };
