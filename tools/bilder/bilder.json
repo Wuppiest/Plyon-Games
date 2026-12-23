@@ -37,7 +37,7 @@
  "zu-dritt/lianenflug": { "t": "Lianen|flug", "f": "galindo", "h": [0.5, 0.42, 1], "q": [0.5, 0.5, 1], "p": "u", "a": "#fff6c8", "c": "#3a8f4a", "hm": 0.3, "n": 0.35, "nc": "#0f3d2a" },
  "abenteuer/lichtgaertner": { "t": "Licht|gärtner", "f": "grandstander", "h": [0.5, 0.5, 1.02], "q": [0.42, 0.5, 1.35], "p": "o", "a": "#ffe98a", "c": "#3f74c0" },
  "geschick/manegenwurf": {"t": "Manegen|wurf", "f": "ultra", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#fff1cf", "c": "#c62f35", "n": 0.7, "nc": "#8a1a24", "s": "#7d1820"},
- "zu-zweit/moosmarsch": { "t": "Moos|marsch", "f": "irish-grover", "h": [0.5, 0.5, 1.1], "q": [0.46, 0.5, 1.8], "p": "u", "a": "#d8f59a", "c": "#3f8f45" },
+ "zu-zweit/moosmarsch": { "t": "Moos|marsch", "f": "irish-grover", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "u", "a": "#fff6d8", "c": "#3f8f45", "s": "#1d3a24", "hm": 0.2, "nc": "#16301d" },
  "geschick/murmelwerk": { "t": "Murmel|werk", "f": "coiny", "h": [0.5, 0.55, 1], "q": [0.4, 0.4, 1.12], "p": "o", "a": "#ffc766", "c": "#cf8a2c" },
  "horror/nachtlandung": { "t": "Nacht|landung", "f": "staatliches", "h": [0.5, 0.66, 1.35], "q": [0.44, 0.5, 1.08], "p": "u", "a": "#f3e3c0", "c": "#a8702f", "fx": "brightness(1.9) contrast(1.05)", "hm": 0.3 },
  "zu-zweit/nachtzug-13": { "t": "Nachtzug|13", "f": "playfair-display", "h": [0.5, 0.5, 1.45], "q": [0.5, 0.42, 1.25], "p": "u", "a": "#f4d9a8", "c": "#8f3a2a", "fx": "brightness(1.15)", "hm": 0.24 },

@@ -17,6 +17,7 @@ perlenspiegel: Siege in Folge | schwer=Schwere Bots, mittel=Mittlere Bots
 polarmix: Siege in Folge | schwer=Schwere Bots, mittel=Mittlere Bots
 schollensprung: Siege in Folge | schwer=Schwere Bots, mittel=Mittlere Bots
 faltfeld: Siege in Folge | schwer=Schwere Bots, mittel=Mittlere Bots
+moosmarsch: Siege in Folge | schwer=Schwere Bots, mittel=Mittlere Bots
 gezeitenblatt: Siege in Folge | schwer=Schwere Bots, mittel=Mittlere Bots
 strudelstadt: Siege in Folge | schwer=Schwere Bots, mittel=Mittlere Bots
 kaminkehrer: Siege in Folge | schwer=Schwere Bots, mittel=Mittlere Bots

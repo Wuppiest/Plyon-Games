@@ -2258,21 +2258,30 @@
   "id": "zu-zweit/moosmarsch",
   "title": "Moosmarsch",
   "category": "Multiplayer",
-  "path": "games/gegen-den-Bot/moosmarsch.html",
-  "info": "Zwei Völkchen, ein Farnwald voller Tau. Schick deine Wichte los und lenk sie klüger als dein Gegner.",
+  "path": "games/zu-zweit/moosmarsch.html",
+  "info": "Deine Wichte marschieren von selbst durch den Wald. Lenk sie zum Tau und bring ihn heim, bevor das andere Dorf es tut.",
   "cover": "games/zu-zweit/moosmarsch.webp",
   "wide": "games/zu-zweit/moosmarsch-breit.webp",
   "logo": "games/zu-zweit/moosmarsch-schrift.webp",
-  "mp": true,
   "online": {
    "2": "games/zu-zweit/moosmarsch.html"
   },
-  "also": [
-   "gegen-den-Bot/moosmarsch"
-  ],
   "studio": "Phion Studios",
+  "board": {
+   "unit": "Siege in Folge",
+   "modes": [
+    [
+     "schwer",
+     "Schwere Bots"
+    ],
+    [
+     "mittel",
+     "Mittlere Bots"
+    ]
+   ]
+  },
   "color": "#3f8f45",
-  "shade": "#1b311b",
+  "shade": "#1d3a24",
   "added": "2026-12-21",
   "settings": {
    "2": [
