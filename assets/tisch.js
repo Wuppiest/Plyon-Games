@@ -5,7 +5,7 @@
 //     kamera: { weit: 5, tief: 5, hoch: 1, neigung: [1.0, .8] }      so viel muss zu sehen sein, weit auch als Funktion der Spielerzahl, Neigung hochkant und quer, dreh(i) Blick von Platz i
 //     stelle(Z)                        alles ohne Bewegung hinstellen
 //     async spiele(alt, neu, p, z)     einen Zug vorführen (await T.warte(s), T.bewege(netz, [x, y, z], { dauer, hoch }), T.tween(s, k => …)), danach kommt stelle(neu)
-//     ziele(Z, i) → [{ ort: [x, y, z], r, wert, farbe }]     was man gerade antippen darf, nimm(wert) bekommt es
+//     ziele(Z, i) → [{ ort: [x, y, z], r, wert, farbe }]     was man gerade antippen darf (farbe null = ohne Ring), nimm(wert) bekommt es
 //     knoepfe(Z, i) → [{ text, bild, tu, aus, an, haupt }], hilfe(Z, i) → was jetzt zu tun ist, schau(wert oder null) Vorschau unter dem Finger
 //     punkte(Z, i) → Zahl oder [Zahl, Text], oben(Z) → kleiner Text links oben, sieg(Z, i), bild(dt) })
 //   T.ziehe(z) eigener Zug, T.frisch() nach einem halben Zug Ziele und Knöpfe neu holen, T.meins ist man dran, T.ich eigener Platz, T.Z Stand, T.neuePartie() ruft beginn(Z)
@@ -105,7 +105,7 @@
     const marken = new G3.InstancedMesh(new G3.PlaneGeometry(2, 2).rotateX(-Math.PI / 2), new G3.MeshBasicMaterial({ map: ring, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4, fog: false }), MAX), matrix = new G3.Matrix4(); marken.count = 0; marken.frustumCulled = false; marken.renderOrder = 5; marken.instanceColor = new G3.InstancedBufferAttribute(new Float32Array(MAX * 3), 3); W.S.add(marken);
     marken.name = 'ziele';
     function setzZiele(l) { ziele = l.slice(0, MAX); zeiger = -1; feld.style.cursor = ''; marken.count = ziele.length; ziele.forEach((z, i) => marken.setColorAt(i, Welt.lin(z.farbe ?? '#ffe27a'))); marken.instanceColor.needsUpdate = true; }
-    function malZiele(zeit) { ziele.forEach((z, i) => { const s = (z.r ?? .45) * (i === zeiger ? 1.16 : .9 + Math.sin(zeit * 4 - (z.ort[0] + z.ort[2]) * .5) * .05 + zuckt * .25); matrix.makeScale(s, 1, s); matrix.setPosition(z.ort[0], z.ort[1] + .03, z.ort[2]); marken.setMatrixAt(i, matrix); }); if (ziele.length) marken.instanceMatrix.needsUpdate = true; }
+    function malZiele(zeit) { ziele.forEach((z, i) => { const s = (z.r ?? .45) * (i === zeiger ? 1.16 : .9 + Math.sin(zeit * 4 - (z.ort[0] + z.ort[2]) * .5) * .05 + zuckt * .25) * (z.farbe === null ? .001 : 1); matrix.makeScale(s, 1, s); matrix.setPosition(z.ort[0], z.ort[1] + .03, z.ort[2]); marken.setMatrixAt(i, matrix); }); if (ziele.length) marken.instanceMatrix.needsUpdate = true; }
 
     /* Anzeige */
     const punkt = (Z, i) => { const p = o.punkte?.(Z, i) ?? 0; return Array.isArray(p) ? p : [p]; };

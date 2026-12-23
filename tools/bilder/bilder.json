@@ -69,7 +69,7 @@
  "horror/tiefschicht": { "t": "Tief|schicht", "f": "league-gothic", "h": [0.5, 0.52, 1.15], "q": [0.42, 0.46, 1.15], "p": "u", "a": "#d9ecd2", "c": "#5c8f62", "fx": "brightness(1.4)", "hm": 0.3 },
  "action/vice-legacy": { "t": "Vice|Legacy", "f": "kaushan-script", "h": [0.5, 0.42, 1], "q": [0.45, 0.5, 1.02], "p": "o", "a": "#ffffff", "c": "#e0506a", "n": 0.2, "over": 1 },
  "geschick/wabenpuck": { "t": "Waben|puck", "f": "bungee", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#fff3c4", "c": "#d99a12", "s": "#4a2c04", "n": 0.4, "nc": "#2f5a18" },
- "zu-zweit/werbinich": { "t": "Wer|bin ich?", "f": "fredoka", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "u", "a": "#2a1a52", "c": "#e39a10", "hm": 0.26, "n": 0.94, "nc": "#ffc02e", "s": "#ffc02e" },
+ "zu-zweit/werbinich": { "t": "Wer|bin ich?", "f": "fredoka", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "u", "a": "#ffffff", "c": "#e0532f", "s": "#16324a", "hm": 0.2, "nc": "#122a40" },
  "puzzle/wichtelglas": { "t": "Wichtel|glas", "f": "mountains-of-christmas", "h": [0.5, 0.5, 1], "q": [0.55, 0.5, 1], "p": "o", "a": "#ffffff", "c": "#c0392f", "hm": 0.34, "n": 0.35, "over": 1 },
  "simulation/wolkeninsel": { "t": "Wolken|insel", "f": "fredoka", "h": [0.5, 0.46, 1], "q": [0.45, 0.5, 1.15], "p": "o", "a": "#2b679a", "c": "#4a9fd0", "hm": 0.3, "n": 0.4 },
  "abenteuer/wolkenwerft": { "t": "Wolken|werft", "f": "righteous", "h": [0.5, 0.42, 1], "q": [0.5, 0.48, 1.06], "p": "o", "a": "#8a2a20", "c": "#cf4534", "hm": 0.3, "n": 0.1, "over": 1 },

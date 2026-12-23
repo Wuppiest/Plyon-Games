@@ -71,7 +71,7 @@ tiefgrund: #b0642f #493f25
 tiefschicht: #5c8f62 #141611
 vice-legacy: #e0506a #443030 oben
 wabenpuck: #d99a12 #4a2c04 oben
-werbinich: #e39a10 #ffc02e
+werbinich: #e0532f #16324a
 wichtelglas: #c0392f #402f23 oben
 wolkeninsel: #4a9fd0 #e9f0e7 oben
 wolkenwerft: #cf4534 #fdfdfc oben

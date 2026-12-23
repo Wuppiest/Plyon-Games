@@ -4178,21 +4178,46 @@
   "id": "zu-zweit/werbinich",
   "title": "Wer bin ich?",
   "category": "Multiplayer",
-  "path": "games/gegen-den-Bot/werbinich.html",
-  "info": "Stell Ja-Nein-Fragen und klapp Monster um, bis nur noch eins übrig ist. Wer zuerst richtig rät, gewinnt.",
+  "path": "games/zu-zweit/werbinich.html",
+  "info": "Ein Haus voller Monster und jeder von euch ist eins davon. Frag dich durch, bis nur noch ein Fenster offen ist.",
   "cover": "games/zu-zweit/werbinich.webp",
   "wide": "games/zu-zweit/werbinich-breit.webp",
   "logo": "games/zu-zweit/werbinich-schrift.webp",
   "online": {
    "2": "games/zu-zweit/werbinich.html"
   },
-  "also": [
-   "gegen-den-Bot/werbinich"
-  ],
   "studio": "Phion Studios",
-  "color": "#e39a10",
-  "shade": "#ffc02e",
+  "board": {
+   "unit": "Siege in Folge",
+   "modes": [
+    [
+     "schwer",
+     "Schwere Bots"
+    ],
+    [
+     "mittel",
+     "Mittlere Bots"
+    ]
+   ]
+  },
+  "color": "#e0532f",
+  "shade": "#16324a",
   "added": "2026-12-21",
+  "settings": {
+   "2": [
+    {
+     "key": "ziel",
+     "name": "Punkte zum Sieg",
+     "values": [
+      1,
+      2,
+      3,
+      5
+     ],
+     "std": 3
+    }
+   ]
+  },
   "options": [
    {
     "key": "bot",
@@ -4203,6 +4228,17 @@
      "schwer"
     ],
     "std": "mittel"
+   },
+   {
+    "key": "ziel",
+    "name": "Punkte zum Sieg",
+    "values": [
+     1,
+     2,
+     3,
+     5
+    ],
+    "std": 3
    }
   ]
  },
