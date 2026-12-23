@@ -20,7 +20,7 @@ flimmerflure: #b59a2a #2f2710
 fly-a-plane: #2c7fc0 #434842 oben
 folianten: #a8622e #362517
 funkenbrecher: #159fd0 #0c192e
-garbenturm: #e07b2c #352f1b
+garbenturm: #c9621c #5a2c10
 gezeitenblatt: #1489b0 #0f4a60
 gipfelruf: #2e7fc4 #455b61 oben
 glasgarten: #2f8a62 #1c4a34

@@ -1103,19 +1103,45 @@
   "title": "Garbenturm",
   "category": "Multiplayer",
   "path": "games/zu-dritt/garbenturm.html",
-  "info": "Stapel Kisten zu Türmen. Je höher dein Turm, desto weiter siehst du und desto mehr erntest du.",
+  "info": "Stapel Kisten zu Türmen und halt Ausschau. Wer am höchsten steht, sieht am weitesten und bekommt die Ernte.",
   "cover": "games/zu-dritt/garbenturm.webp",
   "wide": "games/zu-dritt/garbenturm-breit.webp",
   "logo": "games/zu-dritt/garbenturm-schrift.webp",
-  "mp": true,
   "online": {
-   "3": "games/zu-dritt/garbenturm.html"
+   "2": "games/zu-dritt/garbenturm.html",
+   "3": "games/zu-dritt/garbenturm.html",
+   "4": "games/zu-dritt/garbenturm.html"
   },
   "studio": "Phion Studios",
-  "color": "#e07b2c",
-  "shade": "#352f1b",
+  "board": {
+   "unit": "Siege in Folge",
+   "modes": [
+    [
+     "schwer",
+     "Schwere Bots"
+    ],
+    [
+     "mittel",
+     "Mittlere Bots"
+    ]
+   ]
+  },
+  "color": "#c9621c",
+  "shade": "#5a2c10",
   "added": "2026-12-21",
   "settings": {
+   "2": [
+    {
+     "key": "kisten",
+     "name": "Kisten pro Spieler",
+     "values": [
+      9,
+      12,
+      15
+     ],
+     "std": 12
+    }
+   ],
    "3": [
     {
      "key": "kisten",
@@ -1123,13 +1149,56 @@
      "values": [
       9,
       12,
-      15,
-      18
+      15
      ],
-     "std": 15
+     "std": 12
+    }
+   ],
+   "4": [
+    {
+     "key": "kisten",
+     "name": "Kisten pro Spieler",
+     "values": [
+      9,
+      12,
+      15
+     ],
+     "std": 12
     }
    ]
-  }
+  },
+  "options": [
+   {
+    "key": "bot",
+    "name": "Bot",
+    "values": [
+     "leicht",
+     "mittel",
+     "schwer"
+    ],
+    "std": "mittel"
+   },
+   {
+    "key": "gegner",
+    "name": "Gegner",
+    "values": [
+     1,
+     2,
+     3
+    ],
+    "std": 2
+   },
+   {
+    "key": "kisten",
+    "name": "Kisten pro Spieler",
+    "values": [
+     9,
+     12,
+     15
+    ],
+    "std": 12
+   }
+  ]
  },
  {
   "id": "zu-zweit/gezeitenblatt",

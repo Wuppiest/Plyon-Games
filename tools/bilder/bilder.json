@@ -18,7 +18,7 @@
  "simulation/fly-a-plane": { "t": "Fly a|Plane", "f": "sansita-swashed", "h": [0.5, 0.34, 1.06], "q": [0.5, 0.4, 1.05], "p": "o", "a": "#12395a", "b": "#ffffff", "c": "#2c7fc0", "hm": 0.34, "n": 0, "over": 1 },
  "zu-viert/folianten": { "t": "Folianten", "f": "uncial-antiqua", "h": [0.5, 0.5, 1], "q": [0.36, 0.42, 1.25], "p": "u", "a": "#f3d59a", "c": "#a8622e" },
  "arcade/funkenbrecher": { "t": "Funken|brecher", "f": "orbitron", "h": [0.5, 0.45, 1], "q": [0.45, 0.42, 1.1], "p": "u", "a": "#66ecff", "c": "#159fd0" },
- "zu-dritt/garbenturm": { "t": "Garben|turm", "f": "ranchers", "h": [0.5, 0.68, 1], "q": [0.44, 0.58, 1.4], "p": "u", "a": "#ffdc9a", "c": "#e07b2c", "hm": 0.26, "n": 0.25, "over": 1 },
+ "zu-dritt/garbenturm": { "t": "Garben|turm", "f": "ranchers", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "u", "a": "#fff3cf", "c": "#c9621c", "s": "#5a2c10", "hm": 0.2, "nc": "#4a2410" },
  "zu-zweit/gezeitenblatt": { "t": "Gezeiten|blatt", "f": "galindo", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "u", "a": "#fff3c4", "c": "#1489b0", "s": "#0f4a60" },
  "abenteuer/gipfelruf": { "t": "Gipfel|ruf", "f": "abril-fatface", "h": [0.5, 0.28, 1], "q": [0.42, 0.46, 1.08], "p": "o", "a": "#ffffff", "c": "#2e7fc4", "hm": 0.3, "n": 0, "over": 1 },
  "zu-dritt/glasgarten": { "t": "Glas|garten", "f": "yeseva-one", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "u", "a": "#ffffff", "c": "#2f8a62", "s": "#1c4a34", "hm": 0.2, "nc": "#143a28" },

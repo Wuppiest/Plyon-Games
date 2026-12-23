@@ -11,6 +11,7 @@ zu-zweit/huetchenjagd: bot=Bot: leicht, mittel*, schwer; gegner=Gegner: 1*, 2, 3
 zu-dritt/strudelstadt: bot=Bot: leicht, mittel*, schwer; gegner=Gegner: 1, 2*, 3; tier=Dein Tier: Krabbe*, Qualle, Seepferdchen, Krake; ziel=Perlen zum Sieg: 7, 10*, 15
 zu-dritt/perlenspiegel: bot=Bot: leicht, mittel*, schwer; gegner=Gegner: 1, 2*, 3; ziel=Perlen zum Sieg: 5, 8*, 12
 zu-dritt/glasgarten: bot=Bot: leicht, mittel*, schwer; gegner=Gegner: 1, 2*, 3; garten=Gewächshaus: klein*, groß
+zu-dritt/garbenturm: bot=Bot: leicht, mittel*, schwer; gegner=Gegner: 1, 2*, 3; kisten=Kisten pro Spieler: 9, 12*, 15
 zu-zweit/kaminkehrer: bot=Bot: leicht, mittel*, schwer; gegner=Gegner: 1*, 2, 3; runden=Runden: 7, 10*, 14
 zu-zweit/laternenfest: bot=Bot: leicht, mittel*, schwer; gegner=Gegner: 1*, 2, 3
 zu-zweit/leuchtturmwacht: bot=Bot: leicht, mittel*, schwer; ziel=Punkte zum Sieg: 6, 10*, 14

@@ -1,791 +1,116 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
 <head>
 <script src="../../assets/speicher.js"></script>
 <script src="../../assets/icons.js"></script>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Garbenturm</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-html,body{width:100%;height:100%;overflow:hidden;background:#2a1f33;color:#fff3df;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;touch-action:none;overscroll-behavior:none}
-#cv{position:fixed;left:0;top:0;width:100vw;height:100vh;display:block;touch-action:none}
-#players{position:fixed;top:max(8px,env(safe-area-inset-top));left:8px;right:8px;display:flex;gap:6px;z-index:5;pointer-events:none}
-.pc{flex:1;min-width:0;background:rgba(44,26,18,.78);border:2px solid rgba(255,225,180,.16);border-radius:14px;padding:6px 8px;display:grid;grid-template-columns:auto 1fr auto;grid-template-rows:auto auto auto;column-gap:7px;align-items:center;transition:transform .25s,box-shadow .25s,opacity .3s}
-.pc .dot{grid-row:1/4;width:24px;height:30px;border-radius:6px;border:2px solid rgba(40,20,5,.7);box-shadow:inset 0 9px 0 rgba(255,255,255,.18)}
-.pc .nm{font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pc .pt{grid-row:1/4;grid-column:3;font:800 25px Georgia,"Palatino Linotype",serif;color:#ffd77a;text-shadow:0 2px 0 #6b3a10}
-.pc .sub,.pc .clk{font-size:11px;opacity:.88;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pc .clk{font-weight:700;color:#ffe7b5}
-.pc.on{transform:scale(1.04);box-shadow:0 0 0 2px var(--c),0 0 18px var(--c)}
-.pc.out{opacity:.45;filter:grayscale(1)}
-@media (min-aspect-ratio:4/3) and (min-width:760px){
- #players{flex-direction:column;right:auto;width:210px;top:14px;gap:10px}
- .pc{flex:none;padding:10px 12px}.pc .nm{font-size:16px}.pc .sub,.pc .clk{font-size:12px}.pc .pt{font-size:30px}
-}
-#bar{position:fixed;left:8px;right:8px;bottom:max(8px,env(safe-area-inset-bottom));display:flex;gap:8px;align-items:stretch;z-index:5}
-#msgBox{flex:1;min-width:0;background:rgba(44,26,18,.82);border:2px solid rgba(255,225,180,.14);border-radius:14px;padding:7px 12px;min-height:58px;display:flex;flex-direction:column;justify-content:center}
-#msg{font-weight:700;font-size:15px;line-height:1.25}
-#msg2{font-size:12px;opacity:.78;margin-top:2px;line-height:1.2}
-.btn{min-width:58px;min-height:58px;border:none;border-radius:14px;font:800 17px system-ui,-apple-system,sans-serif;color:#3a220e;background:linear-gradient(#ffe7a6,#f0b44c);box-shadow:0 4px 0 #a5661d,0 6px 14px rgba(0,0,0,.35);cursor:pointer;padding:0 16px;touch-action:manipulation}
-.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #a5661d}
-.btn.dk{background:linear-gradient(#77533c,#4d3222);color:#ffe9c8;box-shadow:0 4px 0 #2a180c,0 6px 14px rgba(0,0,0,.35)}
-.btn.sel{background:linear-gradient(#bff0a0,#6fbf4a);box-shadow:0 4px 0 #3d7a22}
-.btn[disabled]{opacity:.4}
-#ok{display:none}#ok.show{display:block;animation:pulse 1.1s ease-in-out infinite}
-@keyframes pulse{50%{filter:brightness(1.18);transform:scale(1.04)}}
-.ov{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;background:rgba(24,13,22,.74);padding:14px}
-.ov.show{display:flex}
-.card{background:linear-gradient(#5d3c29,#3c2518);border:3px solid #c68b44;border-radius:22px;padding:18px;max-width:540px;width:100%;max-height:100%;overflow:auto;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.55);touch-action:pan-y}
-.card h1{font:800 46px Georgia,"Palatino Linotype",serif;color:#ffd77a;text-shadow:0 3px 0 #7a3c0c,0 0 24px rgba(255,180,80,.35);letter-spacing:1px}
-.card h2{font:800 26px Georgia,serif;color:#ffd77a;margin-bottom:8px}
-.card p{font-size:15px;line-height:1.4;margin:8px 0}
-.card .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
-.card canvas{width:100%;height:auto;display:block;border-radius:14px;background:rgba(0,0,0,.18)}
-#title{background:radial-gradient(ellipse at 50% 40%,rgba(80,40,30,.55),rgba(20,10,20,.85))}
-.sub1{font-size:15px;opacity:.9;margin:4px 0 10px}
-#hdots{display:flex;gap:6px;justify-content:center;margin-top:8px}#hdots i{width:10px;height:10px;border-radius:5px;background:rgba(255,230,190,.3)}#hdots i.on{background:#ffd77a}
-#htext{min-height:84px}
-.seg{display:flex;gap:6px;justify-content:center}.seg .btn{min-width:0;flex:1;font-size:15px;padding:0 8px}
-.lbl{font-size:13px;opacity:.8;margin:12px 0 6px;text-align:left}
-#fest{position:fixed;left:50%;top:34%;transform:translate(-50%,-50%) scale(.6);z-index:15;pointer-events:none;opacity:0;transition:opacity .3s,transform .4s cubic-bezier(.3,1.6,.5,1);text-align:center;background:linear-gradient(#ffdf8a,#f0a83c);color:#4a250a;border:3px solid #7a3c0c;border-radius:18px;padding:12px 26px;box-shadow:0 12px 30px rgba(0,0,0,.45)}
-#fest.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
-#fest b{display:block;font:800 30px Georgia,serif}#fest span{font-weight:700;font-size:15px}
-#toast{position:fixed;left:50%;top:22%;transform:translateX(-50%);z-index:16;background:rgba(40,20,12,.92);border:2px solid #c68b44;padding:10px 16px;border-radius:12px;font-weight:700;font-size:14px;max-width:88vw;text-align:center;opacity:0;transition:opacity .3s;pointer-events:none}
-#toast.show{opacity:1}
-.rk{display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.22);border-radius:12px;padding:8px 12px;margin:6px 0;text-align:left;font-weight:700}
-.rk .pl{font:800 24px Georgia,serif;width:34px;color:#ffd77a}.rk .d{width:20px;height:26px;border-radius:5px;border:2px solid rgba(0,0,0,.5)}.rk .n{flex:1}.rk .p{font:800 22px Georgia,serif;color:#ffd77a}
-#wcv{max-width:360px;margin:0 auto}
-</style>
+<link rel="stylesheet" href="../../assets/spiel.css">
+<script src="../../assets/three-128.js"></script>
+<script src="../../assets/welt.js"></script>
+<script src="../../assets/klang.js"></script>
+<script src="../../assets/spiel.js"></script>
+<script src="../../assets/figuren.js"></script>
+<script src="../../assets/tisch.js"></script>
 </head>
 <body>
-<canvas id="cv"></canvas>
-<div id="players"></div>
-<div id="bar">
- <div id="msgBox"><div id="msg">Garbenturm</div><div id="msg2"></div></div>
- <button class="btn" id="ok" aria-label="Kiste legen">✓</button>
- <button class="btn dk" id="menuBtn" aria-label="Menü">☰</button>
-</div>
-<div id="fest"><b></b><span></span></div>
-<div id="toast"></div>
-
-<div class="ov show" id="title"><div class="card">
- <h1>Garbenturm</h1>
- <div class="sub1">Stapeln, Ausschau halten, ernten – zu dritt.</div>
- <canvas id="tcv" width="480" height="300"></canvas>
- <div class="row"><button class="btn" id="bPlay">Los geht's</button><button class="btn dk" id="bNew" style="display:none">Neue Partie</button><button class="btn dk" id="bHelp1">So geht's</button></div>
- <p id="tinfo" style="font-size:13px;opacity:.7"></p>
-</div></div>
-
-<div class="ov" id="help"><div class="card">
- <h2 id="hhead">So geht's</h2>
- <canvas id="hcv" width="480" height="280"></canvas>
- <p id="htext"></p>
- <div id="hdots"></div>
- <div class="row"><button class="btn dk" id="hPrev"></button><button class="btn" id="hNext">Weiter </button></div>
-</div></div>
-
-<div class="ov" id="pause"><div class="card">
- <h2>Pause</h2>
- <div class="row"><button class="btn" id="pGo">Weiterspielen</button><button class="btn dk" id="pHelp">So geht's</button></div>
- <div class="lbl">Ton</div>
- <div class="seg"><button class="btn dk" id="sOn">An</button><button class="btn dk" id="sOff">Aus</button></div>
- <div class="lbl">Grafik</div>
- <div class="seg"><button class="btn dk" data-g="0">Niedrig</button><button class="btn dk" data-g="1">Mittel</button><button class="btn dk" data-g="2">Hoch</button></div>
- <div class="row"><button class="btn dk" id="pNew">Neue Partie</button><button class="btn dk" id="pGive">Aufgeben</button></div>
-</div></div>
-
-<div class="ov" id="dlg"><div class="card">
- <h2 id="dHead">Sicher?</h2><p id="dText"></p>
- <div class="row"><button class="btn" id="dYes">Ja</button><button class="btn dk" id="dNo">Nein</button></div>
-</div></div>
-
-<div class="ov" id="win"><div class="card">
- <h2 id="wHead">Die Ernte ist eingefahren!</h2>
- <canvas id="wcv" width="360" height="150"></canvas>
- <div id="wList"></div>
- <p id="wText" style="font-size:13px;opacity:.8"></p>
- <div class="row"><button class="btn" id="wNew">Neue Partie</button><button class="btn dk" id="wBoard">Zum Brett</button></div>
-</div></div>
-
+<body>
+<canvas id="c"></canvas>
 <script>
 'use strict';
-/* ================= Grundlagen ================= */
-const $=id=>document.getElementById(id);
-const cv=$('cv'),cx=cv.getContext('2d');
-const SQ3=Math.sqrt(3),SQ=0.72,MAXH=6,NP=3;
-const PC=[{c:'#de4a3c',d:'#8f2219',l:'#ffa08c',n:'Rot'},{c:'#2f83d6',d:'#174f86',l:'#8fcaff',n:'Blau'},{c:'#9c5ad3',d:'#5b2d86',l:'#d7adff',n:'Lila'}];
-const FNAME={1:'Kürbisfeld',2:'Apfelbaum',3:'Sonnenblumen'};
-const KISTEN=[9,12,15,18];
-
-const RAD=3,CELLS=[],IDX={};
-for(let r=-RAD;r<=RAD;r++)for(let q=-RAD;q<=RAD;q++){if(Math.abs(q+r)>RAD)continue;IDX[q+','+r]=CELLS.length;CELLS.push({q,r});}
-const NC=CELLS.length,CENTER=IDX['0,0'];
-const DIRS=[[1,0],[1,-1],[0,-1],[-1,0],[-1,1],[0,1]];
-const NB=CELLS.map(({q,r})=>DIRS.map(([a,b])=>IDX[(q+a)+','+(r+b)]).filter(x=>x!==undefined));
-const LINES=CELLS.map(({q,r})=>DIRS.map(([a,b])=>{const L=[];for(let k=1;;k++){const i=IDX[(q+a*k)+','+(r+b*k)];if(i===undefined)break;L.push(i);}return L;}));
-const SETUP=[0,1,2,2,1,0,0,1,2]; // 0-2 Startturm, 3-5 Apfelbaum (2), 6-8 Sonnenblumen (3)
-function setupKind(si){return si<3?0:si<6?2:3;}
-function hexDist(a,b){const A=CELLS[a],B=CELLS[b],dq=B.q-A.q,dr=B.r-A.r;return Math.max(Math.abs(dq),Math.abs(dr),Math.abs(dq+dr));}
-function lineDist(a,b){const A=CELLS[a],B=CELLS[b],dq=B.q-A.q,dr=B.r-A.r;if(dq===0||dr===0||dq+dr===0)return hexDist(a,b);return 0;}
-
-/* ================= Regeln ================= */
-function newGame(k){
- // 6 Kürbisfelder, je 2 in jedem Drittel des Dorfangers (faire Verteilung)
- const sec=[[],[],[]];
- for(let i=0;i<NC;i++){if(i===CENTER)continue;const {q,r}=CELLS[i];let a=Math.atan2(r*SQ3/2,q+r/2)+Math.PI;sec[Math.min(2,Math.floor(a/(2*Math.PI/3)))].push(i);}
- for(let tries=0;tries<200;tries++){
-  const f=[];let ok=true;
-  for(const s of sec){const pool=s.slice();let n=0;
-   while(n<2&&pool.length){const i=pool.splice(Math.floor(Math.random()*pool.length),1)[0];if(f.some(j=>NB[j].includes(i)))continue;f.push(i);n++;}
-   if(n<2)ok=false;}
-  if(ok)return {v:1,k,f0:f,log:[]};
- }
- return {v:1,k,f0:[1,5,12,24,31,35],log:[]};
-}
-function fresh(S){
- const G={k:S.k,h:new Array(NC).fill(0),st:Array.from({length:NC},()=>[]),fd:new Array(NC).fill(0),fo:new Array(NC).fill(-1),
-  placed:[0,0,0],pts:[0,0,0],aus:[false,false,false],si:0,cur:-1,phase:'setup',fi:0,fests:[],done:false,last:[-1,-1,-1],n:0};
- for(const i of S.f0)G.fd[i]=1;
- return G;
-}
-function clone(G){return Object.assign({},G,{h:G.h.slice(),st:G.st.map(a=>a.slice()),fd:G.fd.slice(),fo:G.fo.slice(),placed:G.placed.slice(),pts:G.pts.slice(),aus:G.aus.slice(),fests:G.fests.slice(),last:G.last.slice()});}
-function topOf(G,i){const s=G.st[i];return s.length?s[s.length-1]:-1;}
-function festAt(G,i){return Math.round(G.k*(i+1)/3);}
-function active(G){return [0,1,2].filter(p=>!G.aus[p]);}
-function nextSeat(G,s){for(let k=1;k<=3;k++){const p=(s+k)%3;if(!G.aus[p])return p;}return -1;}
-function toMove(G){if(G.done)return -1;if(G.phase==='setup')return G.si<9?SETUP[G.si]:-1;return G.cur;}
-function finish(G){G.done=true;G.phase='done';G.cur=-1;}
-function norm(G){
- if(G.done)return;
- if(active(G).length<=1){finish(G);return;}
- if(G.phase==='setup'){while(G.si<9&&G.aus[SETUP[G.si]])G.si++;if(G.si>=9){G.phase='main';G.cur=1;}}
- if(G.phase==='main'){checkFest(G);if(!G.done&&G.aus[G.cur])G.cur=nextSeat(G,G.cur);}
-}
-function sight(G){
- const best=new Array(NC).fill(0),who=new Array(NC).fill(-1);
- for(let t=0;t<NC;t++){const H=G.h[t];if(!H)continue;const p=topOf(G,t);
-  for(let d=0;d<6;d++){const L=LINES[t][d];
-   for(let k=0;k<H&&k<L.length;k++){const c=L[k];if(G.h[c]>=H)break;
-    if(G.fd[c]){if(H>best[c]){best[c]=H;who[c]=p;}else if(H===best[c]&&who[c]!==p)who[c]=-2;}}}}
- return {best,who};
-}
-function seersOf(G,c){const out=[];for(let t=0;t<NC;t++){const H=G.h[t];if(!H)continue;const ld=lineDist(t,c);if(!ld||ld>H)continue;
- const {q,r}=CELLS[t],B=CELLS[c];const dq=Math.sign(B.q-q),dr=Math.sign(B.r-r);let ok=true;
- for(let k=1;k<ld;k++){const i=IDX[(q+dq*k)+','+(r+dr*k)];if(G.h[i]>=H){ok=false;break;}}
- if(ok)out.push([t,H,topOf(G,t)]);}return out;}
-function seenBy(G,t){const out=[];const H=G.h[t];if(!H)return out;for(let d=0;d<6;d++){const L=LINES[t][d];for(let k=0;k<H&&k<L.length;k++){const c=L[k];if(G.h[c]>=H)break;if(G.fd[c])out.push(c);}}return out;}
-function proj(G){const o=sight(G).who,pr=[0,0,0];for(let i=0;i<NC;i++)if(G.fd[i]&&o[i]>=0)pr[o[i]]+=G.fd[i];return pr;}
-function checkFest(G){
- while(G.fi<3){const t=festAt(G,G.fi);const act=active(G);
-  if(act.length&&act.every(p=>G.placed[p]>=t)){const o=sight(G).who,add=[0,0,0];
-   for(let i=0;i<NC;i++)if(G.fd[i]&&o[i]>=0)add[o[i]]+=G.fd[i];
-   for(let p=0;p<3;p++)G.pts[p]+=add[p];
-   G.fests.push({n:G.n,add,who:o});G.fi++;}
-  else break;}
- if(G.fi>=3)finish(G);
-}
-function legal(G,s){
- const out=[];
- if(G.phase==='setup'){const kd=setupKind(G.si);
-  for(let i=0;i<NC;i++){if(G.h[i]||G.fd[i])continue;if(kd===0&&NB[i].some(j=>G.h[j]))continue;out.push(i);}
-  return out;}
- let own=false;for(let i=0;i<NC;i++)if(G.h[i]&&topOf(G,i)===s){own=true;break;}
- if(own){
-  for(let i=0;i<NC;i++){if(G.fd[i])continue;const h=G.h[i];
-   if(h===0){if(NB[i].some(j=>G.h[j]&&topOf(G,j)===s))out.push(i);}
-   else if(h<MAXH){if(topOf(G,i)===s)out.push(i);else if(NB[i].some(j=>G.h[j]>=h&&topOf(G,j)===s))out.push(i);}}}
- if(!out.length)for(let i=0;i<NC;i++)if(!G.h[i]&&!G.fd[i])out.push(i);
- if(!out.length)out.push(-1);
- return out;
-}
-function apply(G,s,c){
- if(G.phase==='setup'){const kd=setupKind(G.si);
-  if(kd===0){G.st[c].push(s);G.h[c]=1;}else{G.fd[c]=kd;G.fo[c]=s;}
-  G.last[s]=c;G.si++;G.n++;norm(G);return;}
- if(c>=0){G.st[c].push(s);G.h[c]++;}
- G.placed[s]++;G.last[s]=c;G.n++;G.cur=nextSeat(G,s);norm(G);
-}
-function replay(S,upto){
- if(!S||typeof S!=='object'||S.v!==1||!Array.isArray(S.f0)||!Array.isArray(S.log))return null;
- if(!KISTEN.includes(S.k))return null;
- if(S.f0.length!==6||S.f0.some(i=>!Number.isInteger(i)||i<0||i>=NC)||new Set(S.f0).size!==6)return null;
- if(S.log.length>200)return null;
- const G=fresh(S),n=upto==null?S.log.length:upto;
- for(let m=0;m<n;m++){const e=S.log[m];if(!Array.isArray(e)||e.length!==2)return null;const s=e[0],c=e[1];
-  if(G.done||![0,1,2].includes(s)||G.aus[s]||!Number.isInteger(c))return null;
-  if(toMove(G)!==s){ // übersprungene Plätze = haben aufgegeben
-   if(G.phase==='setup'){let si=G.si;const skip=[];while(si<9&&SETUP[si]!==s){skip.push(SETUP[si]);si++;}if(si>=9)return null;skip.forEach(p=>G.aus[p]=true);}
-   else{let p=G.cur,guard=0;while(p!==s&&guard++<3){G.aus[p]=true;p=nextSeat(G,p);if(p<0)return null;}}
-   norm(G);if(toMove(G)!==s)return null;}
-  if(!legal(G,s).includes(c))return null;
-  apply(G,s,c);}
- return G;
-}
-function sumH(G,p){let t=0;for(let i=0;i<NC;i++)if(G.h[i]&&topOf(G,i)===p)t+=G.h[i];return t;}
-function ranking(G){return [0,1,2].sort((a,b)=>(G.aus[a]-G.aus[b])||(G.pts[b]-G.pts[a])||(sumH(G,b)-sumH(G,a))||(a-b));}
-function winnerOf(G){const r=ranking(G);const a=r[0],b=r[1];if(!G.aus[b]&&G.pts[a]===G.pts[b]&&sumH(G,a)===sumH(G,b))return null;return a;}
-
-/* ================= Computer-Gegner (nur Testmodus) ================= */
-function evalG(G,s){
- const pr=proj(G);let v=pr[s]-0.55*Math.max(...[0,1,2].filter(p=>p!==s).map(p=>pr[p]));
- for(let i=0;i<NC;i++)if(G.h[i]&&topOf(G,i)===s){const h=G.h[i];v+=0.13*h;
-  if(h===MAXH)v+=0.5;else if(NB[i].some(j=>G.h[j]>=h&&topOf(G,j)>=0&&topOf(G,j)!==s))v-=0.22*h;}
- return v;
-}
-function aiMove(G,s){
- const L=legal(G,s);if(L[0]===-1)return -1;
- let best=-1e9,bc=L[0];
- if(G.phase==='setup'){const kd=setupKind(G.si);
-  for(const c of L){let v=Math.random()*0.8;
-   if(kd===0){for(let d=0;d<6;d++)LINES[c][d].forEach((x,k)=>{if(G.fd[x]&&k<4)v+=G.fd[x]*1.2/(k+1);});v-=Math.abs(hexDist(c,CENTER)-1.5)*0.5;}
-   else{for(let t=0;t<NC;t++)if(G.h[t]){const dl=lineDist(t,c);if(dl>0&&dl<=3)v+=(topOf(G,t)===s?3.2:-2.2)/dl;else if(hexDist(t,c)<=2)v+=topOf(G,t)===s?0.6:-0.6;}}
-   if(v>best){best=v;bc=c;}}
-  return bc;}
- for(const c of L){const H=clone(G);H.st[c].push(s);H.h[c]++;const v=evalG(H,s)+Math.random()*0.35;if(v>best){best=v;bc=c;}}
- return bc;
-}
-
-/* ================= Speichern ================= */
-let SV={ton:true,gfx:1,test:null};
-try{const r=localStorage.getItem('save');if(r)Object.assign(SV,JSON.parse(r));}catch(e){}
-function save(){try{localStorage.setItem('save',JSON.stringify(SV));}catch(e){}}
-
-/* ================= Ton (Web Audio) ================= */
-const AU={ctx:null,m:null,mus:null,next:0,step:0,timer:null};
-function auInit(){
- if(AU.ctx){if(AU.ctx.state==='suspended'&&!frozen())AU.ctx.resume();return;}
- const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
- try{AU.ctx=new C();}catch(e){return;}
- AU.m=AU.ctx.createGain();AU.m.gain.value=SV.ton?0.8:0;AU.m.connect(AU.ctx.destination);
- AU.mus=AU.ctx.createGain();AU.mus.gain.value=0.5;AU.mus.connect(AU.m);
- AU.next=AU.ctx.currentTime+0.3;AU.timer=setInterval(music,120);
-}
-function auSet(){if(!AU.ctx)return;AU.m.gain.setTargetAtTime(SV.ton&&!frozen()?0.8:0,AU.ctx.currentTime,0.05);
- if(frozen())AU.ctx.suspend&&AU.ctx.suspend();else if(AU.ctx.state==='suspended')AU.ctx.resume();}
-function tone(f,t0,d,type,v,f2,dest){const a=AU.ctx;if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type=type||'triangle';o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+d);
- g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(v||0.2,t0+0.012);g.gain.exponentialRampToValueAtTime(0.0001,t0+d);o.connect(g);g.connect(dest||AU.m);o.start(t0);o.stop(t0+d+0.05);}
-let NOISE=null;
-function noise(t0,d,v,fc){const a=AU.ctx;if(!a)return;if(!NOISE){NOISE=a.createBuffer(1,a.sampleRate*0.5,a.sampleRate);const b=NOISE.getChannelData(0);for(let i=0;i<b.length;i++)b[i]=Math.random()*2-1;}
- const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=NOISE;f.type='lowpass';f.frequency.value=fc||900;g.gain.setValueAtTime(v,t0);g.gain.exponentialRampToValueAtTime(0.0001,t0+d);s.connect(f);f.connect(g);g.connect(AU.m);s.start(t0);s.stop(t0+d+0.02);}
-const SFX={
- tock(h){if(!AU.ctx)return;const t=AU.ctx.currentTime;noise(t,0.09,0.5,1100);tone(190-h*12,t,0.14,'sine',0.35,90);},
- pop(){if(!AU.ctx)return;const t=AU.ctx.currentTime;tone(420,t,0.12,'sine',0.25,820);noise(t,0.05,0.2,3000);},
- grab(){if(!AU.ctx)return;const t=AU.ctx.currentTime;[660,880,1175].forEach((f,i)=>tone(f,t+i*0.07,0.22,'triangle',0.16));},
- lose(){if(!AU.ctx)return;const t=AU.ctx.currentTime;tone(330,t,0.25,'triangle',0.15,220);},
- click(){if(!AU.ctx)return;tone(950,AU.ctx.currentTime,0.04,'sine',0.12);},
- fest(){if(!AU.ctx)return;const t=AU.ctx.currentTime;[523,659,784,659,784,1047].forEach((f,i)=>{tone(f,t+i*0.12,0.3,'triangle',0.18);tone(f/2,t+i*0.12,0.25,'sine',0.08);});},
- coin(){if(!AU.ctx)return;const t=AU.ctx.currentTime;tone(1320+Math.random()*300,t,0.08,'square',0.04);},
- win(){if(!AU.ctx)return;const t=AU.ctx.currentTime;[392,523,659,784,1047,784,1047].forEach((f,i)=>tone(f,t+i*0.14,0.4,'triangle',0.18));}
-};
-// leise Erntefest-Musik (Fiedel-Melodie über Bass)
-const MEL=[0,2,4,7,4,2,4,9,7,4,2,0,2,4,2,-1,0,4,7,9,7,4,7,12,11,7,9,7,4,2,0,-1];
-const BASS=[0,0,7,7,5,5,7,7];
-function music(){
- const a=AU.ctx;if(!a||frozen()||!SV.ton)return;
- while(AU.next<a.currentTime+0.4){const t=AU.next,i=AU.step;
-  const n=MEL[i%MEL.length];if(i%2===0||Math.random()<0.5)tone(392*Math.pow(2,n/12),t,0.3,'triangle',0.045,0,AU.mus);
-  if(i%4===0)tone(98*Math.pow(2,BASS[(i>>2)%8]/12),t,0.5,'sine',0.07,0,AU.mus);
-  if(i%4===2)noise(t,0.04,0.04,4000);
-  AU.next+=0.24;AU.step++;}
-}
-
-/* ================= Layout & Sprites ================= */
-let W=0,H=0,DPR=1,L={s:30,CH:15,ox:0,oy:0};
-const bgC=document.createElement('canvas'),bgX=bgC.getContext('2d');
-function gfxDpr(){return Math.min(window.devicePixelRatio||1,SV.gfx===0?1:2);}
-function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();}
-function hexPath(g,x,y,s){g.beginPath();for(let k=0;k<6;k++){const a=Math.PI/180*(60*k-30);const px=x+s*Math.cos(a),py=y+s*Math.sin(a)*SQ;k?g.lineTo(px,py):g.moveTo(px,py);}g.closePath();}
-function cpos(q,r,Lx){return [Lx.ox+Lx.s*SQ3*(q+r/2),Lx.oy+Lx.s*1.5*r*SQ];}
-function pos(i){const c=CELLS[i];return cpos(c.q,c.r,L);}
-const SPR=new Map();
-function spr(kind,s){const key=kind+'|'+Math.round(s*4)+'|'+DPR;let o=SPR.get(key);if(o)return o;
- if(SPR.size>160)SPR.clear();
- const [k,arg]=kind.split(':');const d=SPRITES[k](s,arg);
- const c=document.createElement('canvas');c.width=Math.max(1,Math.ceil(d.w*DPR));c.height=Math.max(1,Math.ceil(d.h*DPR));const g=c.getContext('2d');g.scale(DPR,DPR);d.f(g);
- o={c,w:d.w,h:d.h,ax:d.ax,ay:d.ay};SPR.set(key,o);return o;}
-function put(g,o,x,y,sc,al){sc=sc||1;if(al!=null)g.globalAlpha=al;g.drawImage(o.c,x-o.ax*sc,y-o.ay*sc,o.w*sc,o.h*sc);g.globalAlpha=1;}
-const SPRITES={
- crate(s,p){const cw=s*1.12,CH=s*0.42,tf=CH*0.62,w=cw+4,h=CH+tf+4;const col=PC[+p];return{w,h,ax:w/2,ay:h-2,f(g){
-  const x=2,y=2;
-  g.fillStyle='#e9c48e';rr(g,x,y,cw,tf+3,Math.min(6,tf*.4));g.fill();
-  g.fillStyle='#74461c';rr(g,x+cw*0.09,y+tf*0.2,cw*0.82,tf*0.62,tf*0.25);g.fill();
-  const gr=g.createLinearGradient(0,y+tf,0,y+tf+CH);gr.addColorStop(0,'#cf9350');gr.addColorStop(1,'#8f5c29');
-  g.fillStyle=gr;rr(g,x,y+tf,cw,CH,4);g.fill();
-  g.fillStyle=col.c;g.fillRect(x+1,y+tf+CH*0.33,cw-2,CH*0.36);
-  g.fillStyle=col.l;g.globalAlpha=0.55;g.fillRect(x+1,y+tf+CH*0.33,cw-2,CH*0.08);g.globalAlpha=1;
-  g.fillStyle=col.d;g.globalAlpha=0.6;g.fillRect(x+1,y+tf+CH*0.62,cw-2,CH*0.07);g.globalAlpha=1;
-  g.fillStyle='rgba(70,38,12,.42)';g.fillRect(x,y+tf,cw*0.09,CH);g.fillRect(x+cw*0.91,y+tf,cw*0.09,CH);
-  g.strokeStyle='rgba(60,32,10,.5)';g.lineWidth=1;g.beginPath();g.moveTo(x+cw*0.09,y+tf+CH*0.16);g.lineTo(x+cw*0.91,y+tf+CH*0.16);g.moveTo(x+cw*0.09,y+tf+CH*0.86);g.lineTo(x+cw*0.91,y+tf+CH*0.86);g.stroke();
-  g.strokeStyle='#45280c';g.lineWidth=1.6;rr(g,x,y,cw,tf+CH,5);g.stroke();
-  g.fillStyle='#2e1b08';for(const nx of [x+cw*0.045,x+cw*0.955])for(const ny of [y+tf+CH*0.22,y+tf+CH*0.8]){g.beginPath();g.arc(nx,ny,Math.max(1,s*0.03),0,7);g.fill();}
- }};},
- pump(s){const w=s*1.05,h=s*0.9;return{w,h,ax:w/2,ay:h*0.88,f(g){const cx=w/2,cy=h*0.58,R=w*0.3;
-  g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.ellipse(cx,h*0.86,R*1.35,R*0.3,0,0,7);g.fill();
-  g.strokeStyle='#4f7a22';g.lineWidth=Math.max(1.5,s*0.04);g.beginPath();g.moveTo(cx-R*1.4,h*0.84);g.quadraticCurveTo(cx-R*0.5,h*0.62,cx+R*0.2,cy-R*0.9);g.stroke();
-  for(const [ox,sc] of [[-0.75,0.82],[0.75,0.82],[0,1]]){const x0=cx+ox*R;const gr=g.createRadialGradient(x0-R*0.25,cy-R*0.35,R*0.1,x0,cy,R*1.05);gr.addColorStop(0,'#ffbf5a');gr.addColorStop(1,'#d1600e');
-   g.fillStyle=gr;g.beginPath();g.ellipse(x0,cy,R*0.62*sc+R*0.08,R*0.8*sc,0,0,7);g.fill();g.strokeStyle='#8f3d06';g.lineWidth=1.2;g.stroke();}
-  g.fillStyle='#5d4116';g.fillRect(cx-R*0.12,cy-R*1.05,R*0.24,R*0.35);
-  g.fillStyle='#6aa130';g.beginPath();g.ellipse(cx+R*0.42,cy-R*0.86,R*0.34,R*0.16,-0.5,0,7);g.fill();
- }};},
- apple(s){const w=s*1.2,h=s*1.55;return{w,h,ax:w/2,ay:h*0.9,f(g){const cx=w/2;
-  g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.ellipse(cx,h*0.89,w*0.34,w*0.09,0,0,7);g.fill();
-  g.fillStyle='#6b4420';g.beginPath();g.moveTo(cx-w*0.06,h*0.9);g.lineTo(cx-w*0.04,h*0.48);g.lineTo(cx+w*0.04,h*0.48);g.lineTo(cx+w*0.07,h*0.9);g.fill();
-  const blobs=[[0,0.36,0.33],[-0.2,0.45,0.24],[0.21,0.44,0.25],[-0.12,0.24,0.22],[0.13,0.25,0.22]];
-  for(const [ox,oy,r] of blobs){const gr=g.createRadialGradient(cx+ox*w-w*0.06,h*oy-w*0.08,w*0.02,cx+ox*w,h*oy,r*w);gr.addColorStop(0,'#9fd458');gr.addColorStop(1,'#3e7a26');g.fillStyle=gr;g.beginPath();g.arc(cx+ox*w,h*oy,r*w,0,7);g.fill();}
-  const ap=[[-0.2,0.4],[0.06,0.3],[0.24,0.45],[-0.05,0.5],[0.15,0.2],[-0.24,0.26],[0.02,0.12]];
-  for(const [ox,oy] of ap){g.fillStyle='#d8322a';g.beginPath();g.arc(cx+ox*w,h*oy,w*0.055,0,7);g.fill();g.fillStyle='rgba(255,255,255,.55)';g.beginPath();g.arc(cx+ox*w-w*0.018,h*oy-w*0.018,w*0.017,0,7);g.fill();}
- }};},
- sun(s){const w=s*1.1,h=s*1.45;return{w,h,ax:w/2,ay:h*0.9,f(g){const cx=w/2;
-  g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.ellipse(cx,h*0.89,w*0.32,w*0.08,0,0,7);g.fill();
-  const fl=[[-0.22,0.42,0.17],[0.23,0.36,0.17],[0,0.2,0.2]];
-  g.strokeStyle='#4c8a2a';g.lineWidth=Math.max(2,s*0.06);
-  for(const [ox,oy] of fl){g.beginPath();g.moveTo(cx+ox*w*0.4,h*0.88);g.quadraticCurveTo(cx+ox*w*1.1,h*0.65,cx+ox*w,h*oy);g.stroke();}
-  g.fillStyle='#5d9b33';for(const [ox,oy,a] of [[-0.12,0.68,-0.7],[0.14,0.62,0.7],[0,0.78,0.2]]){g.beginPath();g.ellipse(cx+ox*w,h*oy,w*0.13,w*0.05,a,0,7);g.fill();}
-  for(const [ox,oy,r] of fl){const x=cx+ox*w,y=h*oy,R=r*w;
-   for(let k=0;k<12;k++){const a=k/12*Math.PI*2;g.fillStyle=k%2?'#ffd23a':'#f5b417';g.beginPath();g.ellipse(x+Math.cos(a)*R*0.62,y+Math.sin(a)*R*0.62,R*0.42,R*0.15,a,0,7);g.fill();}
-   g.fillStyle='#6b3d12';g.beginPath();g.arc(x,y,R*0.42,0,7);g.fill();g.fillStyle='#3e220a';for(let k=0;k<6;k++){g.beginPath();g.arc(x+Math.cos(k)*R*0.2,y+Math.sin(k)*R*0.2,R*0.06,0,7);g.fill();}}
- }};}
-};
-function fieldSpr(v,s){return spr(v===1?'pump':v===2?'apple':'sun',s);}
-
-function drawTile(g,x,y,s,shade){
- hexPath(g,x,y+s*0.2,s*0.98);g.fillStyle='#4a2f17';g.fill();
- hexPath(g,x,y,s*0.98);const gr=g.createLinearGradient(0,y-s*SQ,0,y+s*SQ);
- const c=[['#9cb655','#7e9a3c'],['#a8bd5c','#86a142'],['#93ad4e','#768f36']][shade];gr.addColorStop(0,c[0]);gr.addColorStop(1,c[1]);g.fillStyle=gr;g.fill();
- g.strokeStyle='rgba(50,70,20,.6)';g.lineWidth=1.2;g.stroke();
-}
-function buildBg(){
- bgC.width=Math.ceil(W*DPR);bgC.height=Math.ceil(H*DPR);const g=bgX;g.setTransform(DPR,0,0,DPR,0,0);
- const sky=g.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#2c2550');sky.addColorStop(0.35,'#7a3f5c');sky.addColorStop(0.58,'#e07b45');sky.addColorStop(0.7,'#f4b062');sky.addColorStop(1,'#5a4024');
- g.fillStyle=sky;g.fillRect(0,0,W,H);
- const hz=H*0.62,sr=Math.min(W,H)*0.12;
- const sg=g.createRadialGradient(W*0.7,hz-sr*0.3,0,W*0.7,hz-sr*0.3,sr*3);sg.addColorStop(0,'rgba(255,230,150,.9)');sg.addColorStop(0.25,'rgba(255,190,100,.35)');sg.addColorStop(1,'rgba(255,160,80,0)');
- g.fillStyle=sg;g.fillRect(0,0,W,H);g.fillStyle='#ffe3a0';g.beginPath();g.arc(W*0.7,hz-sr*0.3,sr*0.6,0,7);g.fill();
- // Sterne oben
- let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
- g.fillStyle='rgba(255,245,220,.7)';for(let i=0;i<50;i++){const x=rnd()*W,y=rnd()*H*0.3;g.fillRect(x,y,1.3,1.3);}
- // Hügel
- const hill=(base,amp,col,f)=>{g.fillStyle=col;g.beginPath();g.moveTo(0,H);for(let x=0;x<=W+10;x+=10)g.lineTo(x,base+Math.sin(x*f+amp)*amp*0.4+Math.sin(x*f*2.3)*amp*0.15);g.lineTo(W,H);g.fill();};
- hill(hz-20,40,'#6a3d4c',0.006);hill(hz,30,'#4e3340',0.011);
- // Dorf-Silhouette mit Fenstern
- seed=11;let x=-10;while(x<W){const bw=30+rnd()*40,bh=25+rnd()*30,by=hz+8-bh*0.2;
-  g.fillStyle='#3a2430';g.fillRect(x,by-bh,bw,bh+40);g.beginPath();g.moveTo(x-5,by-bh);g.lineTo(x+bw/2,by-bh-bw*0.45);g.lineTo(x+bw+5,by-bh);g.fill();
-  if(rnd()<0.8){g.fillStyle='rgba(255,200,110,.85)';g.fillRect(x+bw*0.3,by-bh*0.6,6,7);if(rnd()<0.5)g.fillRect(x+bw*0.62,by-bh*0.6,6,7);}
-  x+=bw+8+rnd()*40;}
- g.fillStyle='#3d2a1b';g.fillRect(0,hz+20,W,H);
- const gr=g.createLinearGradient(0,hz+20,0,H);gr.addColorStop(0,'#5b4425');gr.addColorStop(1,'#2e2012');g.fillStyle=gr;g.fillRect(0,hz+20,W,H);
- // Wimpelkette
- const cols=['#de4a3c','#f0c040','#2f83d6','#9c5ad3','#e8853a'];
- for(let row=0;row<2;row++){const y0=H*(0.08+row*0.07),sag=24;g.strokeStyle='rgba(60,30,20,.8)';g.lineWidth=1.5;g.beginPath();
-  for(let x=0;x<=W;x+=8){const y=y0+Math.sin(x/W*Math.PI)*sag;x?g.lineTo(x,y):g.moveTo(x,y);}g.stroke();
-  for(let x=20+row*18,i=0;x<W;x+=36,i++){const y=y0+Math.sin(x/W*Math.PI)*sag;g.fillStyle=cols[(i+row*2)%5];g.globalAlpha=0.85;g.beginPath();g.moveTo(x-9,y);g.lineTo(x+9,y+1);g.lineTo(x,y+18);g.fill();g.globalAlpha=1;}}
- // Dorfanger
- const ord=[...CELLS.keys()].sort((a,b)=>CELLS[a].r-CELLS[b].r);
- const [ccx,ccy]=pos(CENTER);g.fillStyle='rgba(0,0,0,.28)';g.beginPath();g.ellipse(ccx,ccy+L.s*0.6,L.s*SQ3*3.9,L.s*1.5*3.4*SQ+L.s,0,0,7);g.fill();
- for(const i of ord){const [x,y]=pos(i);const c=CELLS[i];drawTile(g,x,y,L.s,((c.q-c.r)%3+3)%3);}
- seed=3;g.strokeStyle='rgba(60,90,25,.7)';g.lineWidth=1;for(const i of ord){const [x,y]=pos(i);for(let k=0;k<3;k++){const tx=x+(rnd()-0.5)*L.s*1.1,ty=y+(rnd()-0.5)*L.s*0.8*SQ;g.beginPath();g.moveTo(tx,ty);g.lineTo(tx-2,ty-5);g.moveTo(tx,ty);g.lineTo(tx+2,ty-5);g.stroke();}}
-}
-function layout(){
- W=window.innerWidth;H=window.innerHeight;DPR=gfxDpr();
- cv.width=Math.ceil(W*DPR);cv.height=Math.ceil(H*DPR);
- const pr=$('players').getBoundingClientRect(),br=$('bar').getBoundingClientRect();
- const side=pr.height>pr.width;
- const left=side?pr.right+10:8,right=W-8,topY=side?8:pr.bottom+4,bot=br.top-4;
- const aw=right-left,ah=bot-topY;
- const s=Math.max(10,Math.min(aw/(SQ3*7.15),ah/(11*SQ+3.1)));
- const tot=s*(11*SQ+3.1);
- L={s,CH:s*0.42,ox:(left+right)/2,oy:topY+(ah-tot)/2+3.1*s+5.5*s*SQ};
- buildBg();
- for(const p of parts)p.dead=p.type!=='leaf';
-}
-
-/* ================= Zustand ================= */
-const net={mode:null,seat:0,names:['Du','Ole','Rike'],ver:0,turn:0,status:'play',clock:null,clockAt:0,resigned:false};
-let S=null,G=null,D=null,shown=0,lastValid=null;
-let sel=-1,info=-1,prevG=null;
-let anim=null,festT=0,festPts=null,winShown=false,aiWait=0;
-let paused=false,panic=false,hidden=false,time=0;
-const parts=[];
-function frozen(){return panic||hidden;}
-function nm(p){if(p===net.seat)return 'Du';return net.names[p]||PC[p].n;}
-function nmGen(p){if(p===net.seat)return 'deinen';const n=nm(p);return /[sßxz]$/.test(n)?n+"'":n+'s';}
-function me(){return net.seat;}
-function idle(){return S&&shown===S.log.length&&!anim&&festT<=0;}
-function myTurn(){
- if(!G||!idle()||G.done||net.resigned)return false;
- if(net.mode==='test')return toMove(G)===me();
- return net.status==='play'&&net.turn===me();
-}
-function curTurn(){if(!G||G.done)return -1;return net.mode==='test'?toMove(G):net.turn;}
-let LEG=[];
-function refreshLegal(){LEG=myTurn()?legal(G,me()):[];if(!LEG.includes(sel)){sel=-1;prevG=null;}}
-
-function setState(st,animate){
- const g=replay(st);if(!g)return false;
- S=st;G=g;
- if(!animate||!D){shown=S.log.length;D=replay(S,shown);anim=null;festT=0;}
- else if(shown>S.log.length){shown=S.log.length;D=replay(S,shown);}
- sel=-1;prevG=null;refreshLegal();hud();return true;
-}
-
-/* ================= Plyon-Verbindung ================= */
-function post(m){try{window.parent.postMessage(m,'*');}catch(e){}}
-window.addEventListener('message',e=>{
- const m=e.data;if(!m||typeof m!=='object'||typeof m.type!=='string')return;
- if(m.type==='plyon:panic'){setPanic(!!m.on);return;}
- if(m.type.indexOf('plyon:mp:')!==0)return;
- if(m.type==='plyon:mp:start')onStart(m);
- else if(m.type==='plyon:mp:update')onUpdate(m);
- else if(m.type==='plyon:mp:error')onError(m);
-});
-function readClock(m){net.clock=m.clock&&Array.isArray(m.clock.left)?m.clock.left.slice():null;net.clockAt=performance.now();}
-function snap(){lastValid={S:S?JSON.parse(JSON.stringify(S)):null,turn:net.turn,ver:net.ver,status:net.status};}
-function onStart(m){
- net.mode='plyon';net.seat=[0,1,2].includes(m.seat)?m.seat:0;
- const nn=Array.isArray(m.names)?m.names:[];net.names=[0,1,2].map(i=>String(nn[i]||PC[i].n).slice(0,24));
- net.ver=m.ver|0;net.turn=m.turn|0;net.status=m.status||'play';net.resigned=false;readClock(m);
- const st=m.settings||{};const k=KISTEN.includes(+st.kisten)?+st.kisten:15;
- winShown=false;$('win').classList.remove('show');
- if(m.state){if(!setState(m.state,false)){S=null;G=null;D=null;toast('Der Spielstand passt nicht zu den Regeln.');}}
- else{S=null;G=null;D=null;shown=0;if(net.seat===0){setState(newGame(k),false);}}
- snap();titleMode();hud();
-}
-function onUpdate(m){
- if(typeof m.ver==='number'&&m.ver<net.ver)return;
- readClock(m);
- if(m.state){const ok=setState(m.state,true);if(!ok){toast('Ungültiger Spielstand – wird nicht übernommen.');return;}}
- if(typeof m.ver==='number')net.ver=m.ver;if(typeof m.turn==='number')net.turn=m.turn;if(m.status)net.status=m.status;
- snap();refreshLegal();hud();
-}
-function onError(m){
- toast(m.text?String(m.text).slice(0,140):'Der Zug wurde abgelehnt.');SFX.lose();
- if(lastValid){net.turn=lastValid.turn;net.ver=lastValid.ver;net.status=lastValid.status;if(lastValid.S)setState(lastValid.S,false);}
- hud();
-}
-function sendMove(){
- const nt=toMove(G);
- if(G.done){net.status='done';const r=ranking(G);post({type:'plyon:mp:end',state:S,winner:winnerOf(G),ranking:r,reason:'Das dritte Erntefest ist vorbei'});}
- else{post({type:'plyon:mp:move',state:S,turn:nt,ver:net.ver});net.ver++;net.turn=nt;}
-}
-function startTest(fresh){
- net.mode='test';net.seat=0;net.names=['Du','Ole','Rike'];net.status='play';net.clock=null;net.resigned=false;
- winShown=false;$('win').classList.remove('show');
- let st=!fresh&&SV.test&&replay(SV.test)?SV.test:null;
- if(st&&replay(st).done)st=null;
- if(!st){st=newGame(15);SV.test=st;save();}
- D=null;setState(st,false);titleMode();
-}
-
-/* ================= Züge ================= */
-function doMove(c){
- if(!myTurn()||!LEG.includes(c))return;
- const st={v:1,k:S.k,f0:S.f0,log:S.log.concat([[me(),c]])};
- const g=replay(st);if(!g){toast('Dieser Zug geht nicht.');return;}
- S=st;G=g;sel=-1;prevG=null;info=-1;LEG=[];
- if(net.mode==='test'){SV.test=S;save();}else sendMove();
- hud();
-}
-function stepShown(){
- const prev=D;shown++;D=replay(S,shown);const [s,c]=S.log[shown-1];
- if(c<0){toast(nm(s)+' kann keine Kiste legen.');return;}
- if(D.st[c].length>prev.st[c].length){
-  const cap=prev.h[c]>0&&topOf(prev,c)!==s;
-  anim={type:'drop',c,t:0,dur:0.42,cap,from:cap?topOf(prev,c):-1,s};
- }else anim={type:'pop',c,t:0,dur:0.45,s};
- anim.before=sight(prev).who;anim.after=sight(D).who;
- if(D.fests.length>prev.fests.length)anim.fest=D.fests[D.fests.length-1];
-}
-function landed(a){
- const [x,y]=pos(a.c);
- if(a.type==='drop'){SFX.tock(D.h[a.c]);puff(x,y+L.s*0.35*SQ-(D.h[a.c]-1)*L.CH,'#d9b98a',8);
-  if(a.cap){SFX.grab();sparks(x,y-D.h[a.c]*L.CH,PC[a.s].c,16);
-   if(a.from===me()&&a.s!==me())toast(nm(a.s)+' schnappt sich deinen Turm!');
-   else if(a.s===me())toast('Turm geschnappt!');}
-  if(D.h[a.c]===MAXH)toast((a.s===me()?'Dein':nmGen(a.s).replace(/s$|'$/,'')+'s')+' Turm ist fertig – 6 Kisten, jetzt sicher!');}
- else{SFX.pop();sparks(x,y,'#ffe08a',10);}
- for(let i=0;i<NC;i++)if(D.fd[i]&&a.before[i]!==a.after[i]){const [fx,fy]=pos(i);sparks(fx,fy,a.after[i]>=0?PC[a.after[i]].c:'#bbbbbb',8);}
- if(a.fest)startFest(a.fest);
-}
-function startFest(f){
- festT=2.6;festPts=f;const k=D.fests.length;
- $('fest').querySelector('b').textContent=k+'. Erntefest!';
- $('fest').querySelector('span').textContent=[0,1,2].map(p=>nm(p)+' +'+f.add[p]).join(' · ');
- $('fest').classList.add('show');SFX.fest();
- const rects=[0,1,2].map(p=>{const r=$('pc'+p).getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2];});
- let n=0;for(let i=0;i<NC;i++){if(!D.fd[i]||f.who[i]<0)continue;const [x,y]=pos(i);
-  for(let k2=0;k2<D.fd[i];k2++){parts.push({type:'coin',x,y:y-L.s*0.3,sx:x,sy:y-L.s*0.3,tx:rects[f.who[i]][0],ty:rects[f.who[i]][1],t:-(n++)*0.05-0.4,dur:0.8});}}
-}
-
-/* ================= Partikel ================= */
-function puff(x,y,col,n){if(SV.gfx===0)n=Math.ceil(n/3);for(let i=0;i<n;i++){const a=Math.random()*Math.PI;parts.push({type:'dust',x,y,vx:Math.cos(a)*(30+Math.random()*50)*(Math.random()<0.5?-1:1),vy:-Math.random()*30,life:0.5+Math.random()*0.3,t:0,col,r:2+Math.random()*3});}}
-function sparks(x,y,col,n){if(SV.gfx===0)n=Math.ceil(n/3);for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=60+Math.random()*120;parts.push({type:'spark',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-60,life:0.6+Math.random()*0.4,t:0,col,r:2+Math.random()*2.5});}}
-function confetti(){for(let i=0;i<60;i++)parts.push({type:'spark',x:Math.random()*W,y:-10-Math.random()*100,vx:(Math.random()-0.5)*60,vy:60+Math.random()*80,life:3,t:0,col:['#de4a3c','#f0c040','#2f83d6','#9c5ad3','#e8853a'][i%5],r:3+Math.random()*2});}
-function updParts(dt){
- const want=[0,10,26][SV.gfx];let leaves=0;
- for(const p of parts)if(p.type==='leaf')leaves++;
- if(leaves<want&&Math.random()<dt*4)parts.push({type:'leaf',x:Math.random()*W,y:-20,vx:10+Math.random()*25,vy:25+Math.random()*30,rot:Math.random()*6,vr:(Math.random()-0.5)*3,ph:Math.random()*6,col:['#d9622b','#e89a2c','#b8432a','#f0c040'][Math.floor(Math.random()*4)],r:4+Math.random()*4});
- for(const p of parts){
-  if(p.type==='leaf'){p.ph+=dt;p.x+=(p.vx+Math.sin(p.ph*1.5)*20)*dt;p.y+=p.vy*dt;p.rot+=p.vr*dt;if(p.y>H+20||p.x>W+20)p.dead=true;}
-  else if(p.type==='coin'){p.t+=dt;if(p.t>=p.dur){p.dead=true;SFX.coin();}}
-  else{p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=(p.type==='spark'?160:-20)*dt;p.vx*=0.98;if(p.t>p.life)p.dead=true;}
- }
- for(let i=parts.length-1;i>=0;i--)if(parts[i].dead)parts.splice(i,1);
-}
-function drawParts(g){
- for(const p of parts){
-  if(p.type==='leaf'){g.save();g.translate(p.x,p.y);g.rotate(p.rot);g.fillStyle=p.col;g.beginPath();g.ellipse(0,0,p.r,p.r*0.5,0,0,7);g.fill();g.strokeStyle='rgba(80,30,10,.5)';g.lineWidth=0.8;g.beginPath();g.moveTo(-p.r,0);g.lineTo(p.r,0);g.stroke();g.restore();}
-  else if(p.type==='coin'){if(p.t<0){continue;}const k=p.t/p.dur,e=k*k*(3-2*k);const x=p.sx+(p.tx-p.sx)*e,y=p.sy+(p.ty-p.sy)*e-Math.sin(k*Math.PI)*80;
-   g.fillStyle='#ffd34d';g.strokeStyle='#9a6a10';g.lineWidth=1.5;g.beginPath();g.arc(x,y,6,0,7);g.fill();g.stroke();g.fillStyle='#fff3b0';g.beginPath();g.arc(x-2,y-2,1.8,0,7);g.fill();}
-  else{const a=1-p.t/p.life;g.globalAlpha=Math.max(0,a);g.fillStyle=p.col;g.beginPath();g.arc(p.x,p.y,p.r*(p.type==='dust'?1+p.t*2:1),0,7);g.fill();g.globalAlpha=1;}
- }
-}
-
-/* ================= Zeichnen ================= */
-function stackBase(y,Lx){return y+Lx.s*SQ*0.42;}
-function drawStack(g,x,y,st,Lx,dropOff,dropAl){
- const n=st.length;if(!n)return;const yb=stackBase(y,Lx),s=Lx.s,CH=Lx.CH;
- g.fillStyle='rgba(0,0,0,.28)';g.beginPath();g.ellipse(x,yb-2,s*0.62,s*0.2,0,0,7);g.fill();
- for(let k=0;k<n;k++){let yy=yb-k*CH,al=1;if(k===n-1&&dropOff){yy-=dropOff;al=dropAl;}put(g,spr('crate:'+st[k],s),x,yy,1,al);}
- const tf=CH*0.62,ty=yb-(n-1)*CH-(dropOff||0)-CH-tf*0.5,p=st[n-1];
- const fr=['#e0402f','#f2b233','#8fbf3a','#e0402f'];
- for(let k=0;k<4;k++){g.fillStyle=fr[k];g.beginPath();g.arc(x+(k-1.5)*s*0.2,ty-s*0.03+(k%2)*s*0.05,s*0.1,0,7);g.fill();}
- // Wimpel mit Höhe
- const py=ty-s*0.82;g.strokeStyle='#3b230d';g.lineWidth=Math.max(1.5,s*0.05);g.beginPath();g.moveTo(x,ty);g.lineTo(x,py);g.stroke();
- g.fillStyle=PC[p].c;g.strokeStyle=PC[p].d;g.lineWidth=1.5;g.beginPath();g.moveTo(x,py);g.lineTo(x+s*0.62,py+s*0.17);g.lineTo(x,py+s*0.4);g.closePath();g.fill();g.stroke();
- g.fillStyle='#fff';g.font='800 '+Math.round(s*0.27)+'px system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(n,x+s*0.2,py+s*0.2);
-}
-function towerTop(x,y,n,Lx){return [x,stackBase(y,Lx)-(n-1)*Lx.CH-Lx.CH-Lx.CH*0.31-Lx.s*0.4];}
-function drawPips(g,x,y,v,s){for(let k=0;k<v;k++){const px=x+(k-(v-1)/2)*s*0.26,py=y+s*SQ*0.62;g.fillStyle='#ffd34d';g.strokeStyle='#8a5a0c';g.lineWidth=1.2;g.beginPath();g.arc(px,py,s*0.1,0,7);g.fill();g.stroke();}}
-function tint(g,x,y,s,o,alpha){
- if(o>=0){hexPath(g,x,y,s*0.9);g.fillStyle=PC[o].c;g.globalAlpha=alpha;g.fill();g.globalAlpha=1;g.strokeStyle=PC[o].l;g.lineWidth=3;g.stroke();}
- else if(o===-2){hexPath(g,x,y,s*0.9);g.fillStyle='rgba(200,200,200,.25)';g.fill();g.setLineDash([5,4]);g.strokeStyle='#eee';g.lineWidth=2.5;g.stroke();g.setLineDash([]);}
-}
-function sightLine(g,x1,y1,x2,y2,col,t){g.save();g.strokeStyle=col;g.lineWidth=3;g.setLineDash([8,6]);g.lineDashOffset=-t*30;g.globalAlpha=0.9;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();g.setLineDash([]);g.fillStyle=col;g.beginPath();g.arc(x2,y2,5,0,7);g.fill();g.restore();}
-let ORDER=[...CELLS.keys()].sort((a,b)=>(CELLS[a].r-CELLS[b].r)||(CELLS[a].q-CELLS[b].q));
-function draw(){
- const g=cx;g.setTransform(DPR,0,0,DPR,0,0);
- g.drawImage(bgC,0,0,W,H);
- if(D){
-  const V=prevG||D,sv=sight(V).who,s=L.s;
-  for(let i=0;i<NC;i++)if(V.fd[i]){const [x,y]=pos(i);tint(g,x,y,s,sv[i],prevG&&sv[i]!==sight(D).who[i]?0.35+0.25*Math.sin(time*8):0.42);}
-  if(LEG.length){const a=0.45+0.35*Math.sin(time*4);for(const i of LEG){if(i<0)continue;const [x,y]=pos(i);hexPath(g,x,y,s*0.86);g.fillStyle='rgba(255,236,140,'+(0.18+a*0.3)+')';g.fill();g.strokeStyle='rgba(255,250,200,'+(0.5+a*0.5)+')';g.lineWidth=3;g.stroke();}}
-  if(D.phase!=='setup')for(let p=0;p<3;p++){const c=D.last[p];if(p===me()||c<0)continue;const [x,y]=pos(c);hexPath(g,x,y,s*0.97);g.setLineDash([6,5]);g.strokeStyle=PC[p].l;g.lineWidth=2.5;g.stroke();g.setLineDash([]);}
-  if(sel>=0){const [x,y]=pos(sel);hexPath(g,x,y,s*0.95);g.strokeStyle='#fff';g.lineWidth=4;g.stroke();}
-  if(info>=0){const [x,y]=pos(info);hexPath(g,x,y,s*0.95);g.strokeStyle='#fff';g.lineWidth=3;g.setLineDash([4,4]);g.stroke();g.setLineDash([]);}
-  for(const i of ORDER){const [x,y]=pos(i);
-   if(D.fd[i]){let sc=1;if(anim&&anim.type==='pop'&&anim.c===i){const k=Math.min(1,anim.t/anim.dur);sc=k<1?1+2.7*Math.pow(k-1,3)+1.7*Math.pow(k-1,2):1;}
-    put(g,fieldSpr(D.fd[i],s),x,y+s*SQ*0.32,Math.max(0.01,sc));drawPips(g,x,y,D.fd[i],s);}
-   if(D.h[i]){let off=0,al=1;if(anim&&anim.type==='drop'&&anim.c===i){const k=Math.min(1,anim.t/anim.dur);off=(1-k)*(1-k)*s*4;al=Math.min(1,k*3+0.2);}
-    let st=D.st[i];drawStack(g,x,y,st,L,off,al);}
-   if(sel===i&&prevG){const bob=Math.sin(time*5)*3;
-    if(prevG.h[i]>D.h[i]){const yb=stackBase(y,L)-D.h[i]*L.CH-6+bob;put(g,spr('crate:'+me(),s),x,yb,1,0.6);}
-    else if(prevG.fd[i]&&!D.fd[i])put(g,fieldSpr(prevG.fd[i],s),x,y+s*SQ*0.32+bob,1,0.6);}
+/* Regeln. 37 Sechseckfelder, t: Türme (Liste der Besitzer von unten nach oben), f: Ernte je Feld (1 Kürbis, 2 Apfelbaum, 3 Sonnenblume). Zug: [Feld].
+   Erst stellt jeder zwei Starttürme (die zweite Runde rückwärts), dann legt jeder reihum eine Kiste: auf den eigenen Turm, daneben, oder auf einen fremden Nachbarn, der nicht höher ist als der eigene.
+   Ein Turm mit h Kisten sieht h Felder weit in alle sechs Richtungen, bis ein gleich hoher Turm im Weg steht. Der höchste Turm, der ein Feld sieht, erntet es. */
+function Regeln(H) {
+  const RAD = 3, C = [], IX = {}; for (let r = -RAD; r <= RAD; r++) for (let q = -RAD; q <= RAD; q++) if (Math.abs(q + r) <= RAD) { IX[q + ',' + r] = C.length; C.push([q, r]); }
+  const D = [[1, 0], [1, -1], [0, -1], [-1, 0], [-1, 1], [0, 1]], NB = C.map(([q, r]) => D.map(([a, b]) => IX[(q + a) + ',' + (r + b)]).filter(x => x !== undefined)), LI = C.map(([q, r]) => D.map(([a, b]) => { const l = []; for (let k = 1; ; k++) { const i = IX[(q + a * k) + ',' + (r + b * k)]; if (i === undefined) return l; l.push(i); } })), MAX = 6;
+  const wer = (Z, i) => Z.t[i].length ? Z.t[i][Z.t[i].length - 1] : -1;
+  function sicht(Z) { const h = Array(37).fill(0), w = Array(37).fill(-1), von = Array(37).fill(-1); for (let i = 0; i < 37; i++) { const g = Z.t[i].length; if (!g) continue; const p = wer(Z, i); for (const l of LI[i]) for (let k = 0; k < g && k < l.length; k++) { const c = l[k]; if (Z.t[c].length >= g) break; if (!Z.f[c]) continue; if (g > h[c]) { h[c] = g; w[c] = p; von[c] = i; } else if (g === h[c] && w[c] !== p) { w[c] = -2; } } } return { w, von }; }
+  const aussicht = Z => { const { w } = sicht(Z), p = Array(Z.leute).fill(0); w.forEach((s, c) => { if (s >= 0) p[s] += Z.f[c]; }); return p; }, sieht = (Z, i) => { const g = Z.t[i].length, o = []; for (const l of LI[i]) for (let k = 0; k < g && k < l.length; k++) { if (Z.t[l[k]].length >= g) break; if (Z.f[l[k]]) o.push(l[k]); } return o; };
+  function zuege(Z, s) {
+    const o = []; if (Z.start > 0) { for (let i = 0; i < 37; i++) if (!Z.f[i] && !Z.t[i].length && !NB[i].some(j => Z.t[j].length)) o.push(i); return o; }
+    for (let i = 0; i < 37; i++) { if (Z.f[i]) continue; const h = Z.t[i].length; if (h >= MAX) continue; if (h && wer(Z, i) === s || NB[i].some(j => wer(Z, j) === s && Z.t[j].length >= Math.max(h, 1))) o.push(i); }
+    if (!o.length) for (let i = 0; i < 37; i++) if (!Z.f[i] && !Z.t[i].length) o.push(i); if (!o.length) for (let i = 0; i < 37; i++) if (!Z.f[i] && Z.t[i].length < MAX) o.push(i); return o.length ? o : [-1];
   }
-  // Sichtlinien
-  if(sel>=0&&prevG&&prevG.h[sel]){const [x,y]=pos(sel);const [tx,ty]=towerTop(x,y,prevG.h[sel],L);for(const c of seenBy(prevG,sel)){const [fx,fy]=pos(c);sightLine(g,tx,ty,fx,fy,PC[topOf(prevG,sel)].l,time);}}
-  else if(sel>=0&&prevG&&prevG.fd[sel]){for(const [t,h,p] of seersOf(prevG,sel)){const [x,y]=pos(t);const [tx,ty]=towerTop(x,y,h,L);const [fx,fy]=pos(sel);sightLine(g,tx,ty,fx,fy,PC[p].l,time);}}
-  if(info>=0){const V2=D;if(V2.fd[info]){for(const [t,h,p] of seersOf(V2,info)){const [x,y]=pos(t);const [tx,ty]=towerTop(x,y,h,L);const [fx,fy]=pos(info);sightLine(g,tx,ty,fx,fy,PC[p].l,time);}}
-   else if(V2.h[info]){const [x,y]=pos(info);const [tx,ty]=towerTop(x,y,V2.h[info],L);for(const c of seenBy(V2,info)){const [fx,fy]=pos(c);sightLine(g,tx,ty,fx,fy,PC[topOf(V2,info)].l,time);}}}
- }
- drawParts(g);
+  function gut(Z, s) { const p = aussicht(Z); let v = p[s] - .55 * Math.max(...p.filter((_, i) => i !== s)); for (let i = 0; i < 37; i++) if (wer(Z, i) === s) { const h = Z.t[i].length; v += .13 * h; if (h === MAX) v += .5; else if (NB[i].some(j => Z.t[j].length >= h && wer(Z, j) !== s)) v -= .22 * h; } return v; }
+  const mit = (Z, c, s) => { const t = Z.t.slice(); if (c >= 0) t[c] = [...t[c], s]; return { ...Z, t }; }, faellig = Z => Math.round(Z.kisten * (Z.e + 1) / 3) - Math.floor(Z.n / Z.leute);
+  const R = {
+    C, NB, LI, MAX, wer, blick: sicht, sieht, aussicht, zuege, faellig, mit,
+    anfang(n, wahl, keim, start) {
+      const Z = { dran: start, erst: start, leute: n, k: keim, t: Array.from({ length: 37 }, () => []), f: Array(37).fill(0), p: Array(n).fill(0), start: n * 2, n: 0, e: 0, kisten: +wahl.kisten || 12, l2: null, out: Array(n).fill(false) }, sek = [[], [], []];
+      for (let i = 0; i < 37; i++) { const [q, r] = C[i]; if (!q && !r) continue; sek[Math.min(2, Math.floor((Math.atan2(r * .866, q + r / 2) + Math.PI) / (Math.PI * 2 / 3)))].push(i); }
+      for (const l of sek) { const m = H.mische(Z, l), w = [3, 2, 1, 1]; for (const i of m) { if (!w.length) break; if (NB[i].some(j => Z.f[j])) continue; Z.f[i] = w.shift(); } for (const i of m) { if (!w.length) break; if (!Z.f[i] && NB[i].filter(j => Z.f[j]).length < 2) Z.f[i] = w.shift(); } } return Z;
+    },
+    zug(Z, s, z) {
+      const c = Array.isArray(z) ? z[0] : -9; if (!zuege(Z, s).includes(c)) return null; const Y = H.kopie(Z); Y.l2 = { s, c, auf: c >= 0 ? Z.t[c].length : 0 }; if (c >= 0) Y.t[c].push(s); Y.dran = H.weiter(Y); if (Z.start > 0) { const N = Z.leute; do { Y.start--; const i = N * 2 - Y.start; Y.dran = (Z.erst + (i < N ? i : Y.start ? N * 2 - 1 - i : 1)) % N; } while (Y.start && Z.out[Y.dran]); if (Z.out[Y.dran]) Y.dran = H.weiter(Y); return Y; } Y.n++;
+      if (Y.n % Y.leute === 0 && faellig(Y) <= 0) { const { w, von } = sicht(Y), a = Array(Y.leute).fill(0); w.forEach((x, i) => { if (x >= 0) a[x] += Y.f[i]; }); a.forEach((x, i) => Y.p[i] += x); Y.e++; Y.l2.ernte = { w, von, a }; } return Y;
+    },
+    ende(Z) { if (Z.e < 3) return null; const h = Z.p.map((p, s) => p + Z.t.reduce((n, t) => n + (t.length && t[t.length - 1] === s ? t.length : 0), 0) / 100); return { ...H.rang(h, Z.out), grund: 'Die dritte Ernte ist eingefahren.' }; }, wert: gut,
+    bot(Z, s, stufe) {
+      const l = zuege(Z, s); if (l[0] === -1) return [-1]; const n = Z.leute;
+      if (Z.start > 0) { let b = -1e9, z = l[0]; for (const c of l) { let v = H.wurf(Z) * .1 + Math.random() * (stufe === 'schwer' ? .4 : 1.5); for (const r of LI[c]) r.slice(0, 4).forEach((x, k) => v += Z.f[x] * 1.2 / (k + 1)); const [q, r] = C[c], d = Math.max(Math.abs(q), Math.abs(r), Math.abs(q + r)); v -= Math.abs(d - 1.5) * .5; if (v > b) { b = v; z = c; } } return [z]; }
+      const m = l.map(c => { const Y = mit(Z, c, s); return { c, Y, w: gut(Y, s) + Math.random() * (stufe === 'leicht' ? 7 : stufe === 'mittel' ? 1.6 : .05) }; }).sort((a, b) => b.w - a.w); if (stufe !== 'schwer') return [m[0].c];
+      for (const e of m.slice(0, 9)) { let Y = e.Y; for (let k = 1; k < n; k++) { const g = (s + k) % n; if (Z.out[g]) continue; let b = -1e9, X = null; for (const c of zuege(Y, g)) { const V = mit(Y, c, g), w = gut(V, g); if (w > b) { b = w; X = V; } } Y = X ?? Y; } let b = -1e9; for (const c of zuege(Y, s)) b = Math.max(b, gut(mit(Y, c, s), s)); e.w = b + e.w * (faellig(Z) <= 1 ? 1.5 : .3); } return [m.slice(0, 9).sort((a, b) => b.w - a.w)[0].c];
+    },
+  };
+  return R;
 }
 
-/* ================= Mini-Szenen (Titel & Anleitung) ================= */
-function miniDraw(g,w,h,sp,t){
- g.clearRect(0,0,w,h);
- let a=1e9,b=-1e9,c=1e9,d=-1e9;for(const [q,r] of sp.cells){const x=SQ3*(q+r/2),y=1.5*r*SQ;a=Math.min(a,x);b=Math.max(b,x);c=Math.min(c,y);d=Math.max(d,y);}
- const head=sp.head||2.4;const s=Math.min(w/((b-a)+SQ3+0.3),h/((d-c)+2*SQ+head+0.4));
- const Lm={s,CH:s*0.42,ox:w/2-(a+b)/2*s,oy:h/2-((c-SQ-head)+(d+SQ+0.4))/2*s};
- const key=(q,r)=>q+','+r;const cells=sp.cells.slice().sort((A,B)=>A[1]-B[1]||A[0]-B[0]);
- for(const [q,r] of cells){const [x,y]=cpos(q,r,Lm);drawTile(g,x,y,s,((q-r)%3+3)%3);}
- for(const [q,r] of cells){const k=key(q,r),[x,y]=cpos(q,r,Lm);
-  if(sp.tint&&sp.tint[k]!=null)tint(g,x,y,s,sp.tint[k],0.42);
-  if(sp.glow&&sp.glow.includes(k)){const al=0.45+0.35*Math.sin(t*4);hexPath(g,x,y,s*0.86);g.strokeStyle='rgba(255,243,176,'+al+')';g.lineWidth=2.5;g.stroke();}}
- for(const [q,r] of cells){const k=key(q,r),[x,y]=cpos(q,r,Lm);
-  const f=sp.fields&&sp.fields[k];if(f){const sc=sp.pop&&sp.pop[k]!=null?sp.pop[k]:1;if(sc>0.01){put(g,fieldSpr(f,s),x,y+s*SQ*0.32,sc);drawPips(g,x,y,f,s);}}
-  const st=sp.st&&sp.st[k];if(st&&st.length){const dr=sp.drop&&sp.drop[k];drawStack(g,x,y,st,Lm,dr?dr:0,dr?Math.min(1,1.2-dr/(s*4)):1);}}
- if(sp.lines)for(const [f,tq,p] of sp.lines){const [q1,r1]=f.split(',').map(Number),[q2,r2]=tq.split(',').map(Number);const n=sp.st[f].length;const [x,y]=cpos(q1,r1,Lm);const [tx,ty]=towerTop(x,y,n,Lm);const [fx,fy]=cpos(q2,r2,Lm);sightLine(g,tx,ty,fx,fy,PC[p].l,t);}
- if(sp.coins){const [q,r]=sp.coins[0].split(',').map(Number);const [x,y]=cpos(q,r,Lm);for(let i=0;i<sp.coins[1];i++){const k=(sp.coins[2]+i*0.15)%1;g.globalAlpha=1-k;g.fillStyle='#ffd34d';g.strokeStyle='#8a5a0c';g.beginPath();g.arc(x+(i-1)*s*0.3,y-s*0.6-k*s*1.2,s*0.14,0,7);g.fill();g.stroke();g.globalAlpha=1;}}
-}
-const R1=[[0,0],[1,0],[1,-1],[0,-1],[-1,0],[-1,1],[0,1]];
-const R2=[];for(let r=-2;r<=2;r++)for(let q=-2;q<=2;q++)if(Math.abs(q+r)<=2)R2.push([q,r]);
-function dropAt(t,t0,s){const k=Math.max(0,Math.min(1,(t-t0)/0.4));return (1-k)*(1-k)*s;}
-const SCENES=[
- {h:'1 · Das Dorf aufbauen',x:'Vor dem Spiel stellt jeder seinen <b>Startturm</b> aufs Brett. Danach legt jeder einen <b>Apfelbaum</b> (2 Punkte) und ein <b>Sonnenblumenfeld</b> (3 Punkte) dazu. Die Kürbisse (1 Punkt) liegen schon da.',
-  f(t){const p=t%5;return{cells:R1,st:p>0.2?{'-1,0':[0]}:{},drop:{'-1,0':dropAt(p,0.2,120)},fields:{'1,-1':1,'0,1':p>1.6?2:0,'1,0':p>3?3:0},pop:{'0,1':Math.min(1,(p-1.6)*3),'1,0':Math.min(1,(p-3)*3)}};}},
- {h:'2 · Kisten stapeln',x:'Bist du dran, legst du <b>eine Kiste</b>: auf deinen eigenen Turm oder auf ein freies Feld direkt daneben. Die leuchtenden Felder zeigen, wo es geht.',
-  f(t){const p=t%4;const st={'0,0':p>0.6?[0,0,0]:[0,0]};if(p>2.2)st['1,0']=[0];return{cells:R1,st,glow:['0,0','1,0','1,-1','0,-1','-1,0','-1,1','0,1'],drop:{'0,0':dropAt(p,0.6,100),'1,0':dropAt(p,2.2,100)}};}},
- {h:'3 · Ausschau halten',x:'Ein Turm schaut in die <b>6 geraden Richtungen</b> so viele Felder weit, wie er <b>Kisten hoch</b> ist. Ein gleich hoher oder höherer Turm dazwischen versperrt die Sicht.',
-  f(t){return{cells:[[-2,0],[-1,0],[0,0],[1,0],[2,0],[-2,1],[-1,1],[0,1],[1,1]],head:2.7,st:{'-2,0':[0,0,0]},fields:{'-1,0':1,'0,0':2,'1,0':3,'2,0':1},tint:{'-1,0':0,'0,0':0,'1,0':0},lines:[['-2,0','-1,0',0],['-2,0','0,0',0],['-2,0','1,0',0]]};}},
- {h:'4 · Türme schnappen',x:'Leg deine Kiste auf einen <b>fremden Turm</b>, der nicht höher ist als dein Turm daneben – dann gehört er <b>dir</b>! Mit 6 Kisten ist ein Turm fertig und kann nicht mehr geschnappt werden.',
-  f(t){const p=t%4;return{cells:R1,head:2.7,st:{'-1,0':[0,0,0],'0,0':p>1?[1,1,0]:[1,1]},glow:p<1?['0,0']:[],drop:{'0,0':dropAt(p,1,100)},fields:{'1,0':2},tint:{'1,0':p>1.4?0:1}};}},
- {h:'5 · Erntefest!',x:'Dreimal im Spiel ist <b>Erntefest</b>. Jedes Feld bringt dem seine Punkte, dessen Turm es <b>am höchsten</b> sieht. Gleich hoch? Dann bekommt keiner etwas. Nach dem 3. Fest gewinnt, wer die meisten Punkte hat.',
-  f(t){return{cells:R2,head:2.7,st:{'-2,0':[0,0,0],'0,-2':[1,1]},fields:{'0,0':3,'1,1':1},tint:{'0,0':0},lines:[['-2,0','0,0',0],['0,-2','0,0',1]],coins:['0,0',3,(t*0.6)%1]};}}
-];
-let hIdx=0;
-function showHelp(){hIdx=0;$('help').classList.add('show');renderHelp();}
-function renderHelp(){const sc=SCENES[hIdx];$('hhead').textContent=sc.h;$('htext').innerHTML=sc.x;
- $('hdots').innerHTML=SCENES.map((_,i)=>'<i class="'+(i===hIdx?'on':'')+'"></i>').join('');
- $('hPrev').disabled=hIdx===0;$('hNext').textContent=hIdx===SCENES.length-1?'Fertig ✓':'Weiter ';}
-function sizeMini(c){const w=c.clientWidth||300,h=Math.round(w*c.height/c.width);const d=Math.min(window.devicePixelRatio||1,2);if(c._w!==w){c._w=w;c.width=Math.round(w*d);c.height=Math.round(h*d);c._d=d;c._h=h;}return [c.getContext('2d'),w,c._h,c._d];}
-const TITLE_SC={cells:R2,head:2.4};
-function titleScene(t){const p=t%6;const st={'-1,0':[0,0,1,0],'1,-1':[1,1,1],'0,1':[2,2],'1,1':[2]};
- if(p>1)st['0,1']=[2,2,2];if(p>3)st['1,-1']=[1,1,1,0];
- return Object.assign({},TITLE_SC,{st,fields:{'0,0':3,'-2,2':1,'2,0':2,'0,-2':1,'-1,-1':2,'2,-2':1},drop:{'0,1':dropAt(p,1,110),'1,-1':dropAt(p,3,110)}});}
+const { G: F, bau, mat, zufall, sanft, TAU, natur } = Welt, RE = Regeln(Tisch.Hilfe()), FARBE = ['#d63a2c', '#2874cc', '#e0a010', '#8a48c4'], KISTE = [['#9c2418', '#f0604a'], ['#17508f', '#56a4f0'], ['#a87008', '#f8cc48'], ['#5a2a8c', '#b880ee']], KH = .37;
+const P = (i, y = 0) => { const [q, r] = RE.C[i]; return [(q + r / 2) * 1.09, y, r * .944]; };
+const W = Welt.neu(document.getElementById('c'), { himmel: ['#5ca3d8', '#fbe3b0', '#b9a35a'], sonne: { von: [-7, 9, 4], farbe: '#ffe2a8', kraft: .95 }, licht: ['#eaf4ff', '#a08a50', .55], nebel: [28, 75], schatten: 10, fov: 36, breit: 70, weit: 80, wolken: { n: 7 } });
+const K = Klang({ tempo: 116, ton: 'G', art: 'dur', akkorde: [1, 4, 1, 5, 1, 4, 5, 1], stimme: 'akkordeon', begleitung: 'zupf', schlag: 'tanz', keim: 88, ruhe: .3, swing: .1 });
+const bunt = mat('#ffffff', { bunt: true });
 
-/* ================= HUD ================= */
-function buildCards(){$('players').innerHTML=[0,1,2].map(p=>'<div class="pc" id="pc'+p+'" style="--c:'+PC[p].c+'"><div class="dot" style="background:linear-gradient('+PC[p].l+','+PC[p].c+' 45%,'+PC[p].d+')"></div><div class="nm"></div><div class="pt">0</div><div class="sub"></div><div class="clk"></div></div>').join('');}
-function fmtClock(ms){ms=Math.max(0,ms);const s=Math.ceil(ms/1000);const m=Math.floor(s/60);return m+':'+String(s%60).padStart(2,'0');}
-function hud(){
- const V=D,pr=V?proj(V):[0,0,0],ct=curTurn();
- for(let p=0;p<3;p++){const el=$('pc'+p);if(!el)continue;
-  el.querySelector('.nm').textContent=(p===me()&&net.mode==='plyon'?net.names[p]+' (du)':nm(p));
-  let pts=V?V.pts[p]:0;if(festT>1.1&&festPts)pts-=festPts.add[p];el.querySelector('.pt').textContent=pts;
-  const aus=V&&V.aus[p]||(p===me()&&net.resigned);
-  el.querySelector('.sub').textContent=!V?'':aus?'hat aufgegeben':V.phase==='setup'?'baut auf …':''+(V.k-V.placed[p])+' · Fest +'+pr[p];
-  let ck='';if(net.clock&&net.clock[p]!=null){let ms=net.clock[p];if(p===ct&&net.status==='play')ms-=performance.now()-net.clockAt;ck=' '+fmtClock(ms);}
-  el.querySelector('.clk').textContent=ck;
-  el.classList.toggle('on',p===ct&&!!V&&!V.done);el.classList.toggle('out',!!aus);}
- let m='',m2='';
- if(!S){m=net.mode==='plyon'?'Warte, bis '+net.names[0]+' das Dorf aufbaut …':'Einen Moment …';}
- else if(D.done||net.status==='done'){m='Die Ernte ist vorbei!';const w=winnerOf(D);m2=w==null?'Unentschieden.':(w===me()?'Du hast gewonnen!':nm(w)+' gewinnt.');}
- else if(net.resigned){m='Du hast aufgegeben.';m2='Die anderen spielen weiter.';}
- else if(!idle()){m=festT>0?'Erntefest – die Punkte werden verteilt …':'…';m2=$('msg2').textContent;}
- else if(myTurn()){
-  if(G.phase==='setup'){const kd=setupKind(G.si);m=kd===0?'Stell deinen Startturm auf ein freies Feld.':kd===2?'Leg deinen Apfelbaum (2 Punkte) hin.':'Leg dein Sonnenblumenfeld (3 Punkte) hin.';
-   m2=kd===0?'Nicht direkt neben einen anderen Turm. Tipp auf ein leuchtendes Feld.':'Tipp: Leg es dorthin, wo dein Turm gut hinschaut.';}
-  else{m='Du bist dran! Leg eine Kiste.';m2='Noch '+(G.k-G.placed[me()])+' Kisten · '+festInfo(G);}
-  if(sel>=0&&prevG)[m,m2]=previewText();
- }
- else{const t=ct;m=t>=0?nm(t)+' ist am Zug …':'…';m2=G&&G.phase==='main'?festInfo(G):'Das Dorf wird aufgebaut.';
-  if(info>=0)[m,m2]=infoText();}
- if(myTurn()&&info>=0&&sel<0)[m,m2]=infoText();
- $('msg').textContent=m;$('msg2').textContent=m2;
- $('ok').classList.toggle('show',sel>=0&&myTurn());
-}
-function festInfo(G){if(G.fi>=3)return '';const t=festAt(G,G.fi);const left=Math.max(0,t-G.placed[me()]);return (G.fi+1)+'. Erntefest, wenn jeder '+t+' Kisten gelegt hat'+(left?' (bei dir noch '+left+')':'');}
-function previewText(){
- const c=sel,a=proj(D)[me()],b=proj(prevG)[me()];
- if(D.phase==='setup'){const kd=setupKind(D.si);return [kd===0?'Startturm hierhin?':FNAME[kd]+' hierhin?','Tippe nochmal auf das Feld oder auf ✓.'];}
- let t='';if(D.h[c]&&topOf(D,c)!==me())t='Du schnappst dir '+nmGen(topOf(D,c))+' Turm! ';
- t+=prevG.h[c]===MAXH?'Der Turm wird fertig (6)!':'Turm wird '+prevG.h[c]+' hoch.';
- return [t,'Beim Fest: '+b+' Punkte statt '+a+' · Nochmal tippen oder ✓'];
-}
-function infoText(){
- const c=info;if(D.fd[c]){const se=seersOf(D,c),o=sight(D).who[c];
-  const who=o>=0?(o===me()?'Es gehört gerade dir.':'Es gehört gerade '+(o===me()?'dir':nm(o))+'.'):o===-2?'Gleich hoch gesehen – keiner bekommt es.':'Noch sieht es kein Turm.';
-  return [FNAME[D.fd[c]]+' ('+D.fd[c]+' Punkt'+(D.fd[c]>1?'e':'')+')',who+(se.length?' Türme: '+se.map(([t,h,p])=>nm(p)+' '+h).join(', '):'')];}
- if(D.h[c]){const p=topOf(D,c);return [(p===me()?'Dein':nmGen(p).replace(/(s|')$/,'')+'s')+' Turm, '+D.h[c]+' Kisten hoch','Er schaut '+D.h[c]+' Felder weit und sieht '+seenBy(D,c).length+' Ernte-Feld(er).'];}
- return ['',''];
-}
+/* Hof, Felder und Himmel */
+{ const hof = (x, z) => Math.hypot(x, z * 1.05), hoch = (x, z) => { const r = Math.max(hof(x, z) - 6, 0); return -.2 + Math.min(r * r * .012, 2.6) * (.55 + .45 * Math.sin(x * .22 + 1) * Math.cos(z * .2)); }, b = new THREE.Mesh(Welt.gelaende(90, 90, 70, 70, hoch, (x, z) => hof(x, z) < 5 ? '#b98f52' : ['#c9b04a', '#8fae4a', '#d8bf5c', '#7fa446'][(Math.floor((x + z * .3) / 5) + Math.floor(z / 7) * 3 + 60) % 4]), bunt); b.receiveShadow = true; W.S.add(b);
+  const t = []; for (let i = 0; i < 37; i++) { const [x, , z] = P(i), k = (RE.C[i][0] - RE.C[i][1] + 30) % 3; t.push([F.rohr(.6, .62, .22, 6), [['#5f8f3a', '#8cc050'], ['#588636', '#82b64a'], ['#669640', '#96c858']][k], [x, -.11, z]]); } W.netz(bau(t), bunt, { faengt: true, wirft: false });
+  const s = [[F.kasten(3.4, 2, 2.4, .04), ['#a83222', '#cf5038'], [0, 1, 0]], [F.prisma([[-1.75, 0], [1.75, 0], [1.2, 1], [0, 1.6], [-1.2, 1]], 2.4), ['#a83222', '#cf5038'], [0, 2, 0]]]; for (const [x1, y1, x2, y2] of [[-1.9, 1.95, -1.25, 3.05], [-1.25, 3.05, 0, 3.7], [0, 3.7, 1.25, 3.05], [1.25, 3.05, 1.9, 1.95]]) { const l = Math.hypot(x2 - x1, y2 - y1) + .1; s.push([F.kasten(l, .14, 2.8, .03), ['#6b6257', '#9a9084'], [(x1 + x2) / 2, (y1 + y2) / 2, 0], [0, 0, Math.atan2(y2 - y1, x2 - x1)]]); } s.push([F.kasten(1.3, 1.5, .08, .02), ['#e8dcc4', '#fff8ea'], [0, .75, 1.21]], [F.kasten(1.1, 1.3, .1, .02), ['#8a2618', '#b8402c'], [0, .72, 1.22]], [F.kasten(.08, 1.7, .12, .01), '#fff8ea', [0, .72, 1.24], [0, 0, .7]], [F.kasten(.08, 1.7, .12, .01), '#fff8ea', [0, .72, 1.24], [0, 0, -.7]], [F.kasten(.6, .5, .1, .02), '#fff8ea', [0, 2.7, 1.2]], [F.kasten(.46, .38, .12, .02), '#3a2a1c', [0, 2.7, 1.21]]); const sch = W.netz(bau(s), bunt, { ort: [-4.6, -.2, -7.4] }); sch.rotation.y = .45; sch.scale.setScalar(1.15);
+  const st = [[F.dreh([[.0001, 0], [.8, 0], [.55, 3], [.0001, 3]], 10), ['#d8c8a8', '#fff6e2'], [0, 0, 0]], [F.kegel(.75, .8, 10), ['#7a3a26', '#b05a3c'], [0, 3.38, 0]], [F.kasten(.4, .8, .1, .02), '#6b4426', [0, .4, .76]], [F.kasten(.26, .3, .1, .02), '#4a5a68', [0, 1.8, .66]]]; const mu = W.netz(bau(st), bunt, { ort: [5.6, -.1, -8.2] }); mu.scale.setScalar(1.15); mu.rotation.y = -.35; W.FL = new THREE.Group(); W.netz(bau([[F.kugel(.12, 10), '#6b4426', [0, 0, 0]], ...[0, 1, 2, 3].flatMap(i => { const a = i * TAU / 4, c = Math.cos(a), q = Math.sin(a); return [[F.kasten(.07, 1.7, .05, .01), '#7a5430', [-q * .85, c * .85, 0], [0, 0, a]], [F.kasten(.4, 1.25, .03, .01), ['#e8dcc4', '#fffaf0'], [-q * 1.02 + c * .2, c * 1.02 + q * .2, .01], [0, 0, a]]]; })]), bunt, { in: W.FL }); W.FL.position.set(0, 2.9, .85); mu.add(W.FL);
+  const z = zufall(8), ballen = bau([[F.rohr(.55, .55, .8, 20), ['#c99a34', '#f2d06a'], [0, .5, 0], [0, 0, Math.PI / 2]], [F.ring(.36, .03, 20), '#a87c24', [.41, .5, 0], [0, Math.PI / 2, 0]], [F.ring(.2, .03, 20), '#a87c24', [.41, .5, 0], [0, Math.PI / 2, 0]]]); for (const [x, w, g] of [[-6, -2.6, 1], [-6.9, -1, .9], [6.4, -3.2, 1.05], [6.6, 1.6, .9], [-5.9, 3.4, .95], [10, -7, 1.4], [-10.5, -5, 1.4], [1, -10.5, 1.3]]) { const m = W.netz(ballen, bunt, { ort: [x, hoch(x, w), w] }); m.scale.setScalar(g); m.rotation.y = z() * 6; }
+  const zaun = []; for (let i = 0; i < 30; i++) { const a = i / 30 * TAU, r = 5.35, x = Math.sin(a) * r, w = Math.cos(a) * r * .95; if (Math.abs(a - Math.PI) < .2) continue; zaun.push([F.kasten(.1, .66, .1, .02), ['#a08a68', '#d8c49c'], [x, .1, w]]); const b = a + TAU / 60; for (const y of [.12, .32]) if (Math.abs(b - Math.PI) > .3) zaun.push([F.kasten(1.14, .07, .05, .01), ['#b09a74', '#e0cca4'], [Math.sin(b) * r, y, Math.cos(b) * r * .95], [0, b, 0]]); } W.netz(bau(zaun), bunt);
+  for (const [x, w, g] of [[-9, -11, 1.6], [2.6, -12, 1.7], [9.5, -11.5, 1.8], [-13, -8, 1.8], [13.5, -5, 1.7], [-9.4, 3, 1.3], [9.6, 4, 1.3], [-2, -14, 1.9]]) { const m = W.netz(natur.kugelbaum(), bunt, { ort: [x, hoch(x, w) - .1, w] }); m.scale.setScalar(g); m.rotation.y = z() * 6; }
+  W.gras(700, () => { const a = z() * TAU, r = 6 + z() * 8, x = Math.sin(a) * r, w = Math.cos(a) * r; return [x, hoch(x, w), w]; }, ['#c99a2c', '#ffe07a'], .75, .22); }
 
-/* ================= Eingabe ================= */
-function cellAt(px,py){
- if(!D)return -1;const s=L.s;
- for(let j=ORDER.length-1;j>=0;j--){const i=ORDER[j];const n=D.h[i];if(!n)continue;const [x,y]=pos(i);const yb=stackBase(y,L);
-  if(px>x-s*0.58&&px<x+s*0.58&&py<yb&&py>yb-n*L.CH-L.CH*0.6-s*0.5)return i;}
- let best=-1,bd=1e9;for(let i=0;i<NC;i++){const [x,y]=pos(i);const d=(px-x)**2+((py-y)/SQ)**2;if(d<bd){bd=d;best=i;}}
- return bd<(s*0.95)**2?best:-1;
-}
-function tapCell(c){
- if(c<0){sel=-1;prevG=null;info=-1;hud();return;}
- if(myTurn()&&LEG.includes(c)){
-  if(sel===c){doMove(c);return;}
-  sel=c;info=-1;prevG=clone(G);
-  if(G.phase==='setup'){const kd=setupKind(G.si);if(kd===0){prevG.st[c]=[me()];prevG.h[c]=1;}else prevG.fd[c]=kd;}
-  else{prevG.st[c].push(me());prevG.h[c]++;}
-  SFX.click();hud();return;}
- sel=-1;prevG=null;info=(D&&(D.fd[c]||D.h[c]))?(info===c?-1:c):-1;hud();
-}
-cv.addEventListener('pointerdown',e=>{auInit();if(paused)return;e.preventDefault();tapCell(cellAt(e.clientX,e.clientY));});
-document.addEventListener('pointerdown',()=>auInit(),{capture:true});
-window.addEventListener('keydown',e=>{
- if(e.key==='Escape'){e.preventDefault();if($('help').classList.contains('show'))$('help').classList.remove('show');else if($('dlg').classList.contains('show'))$('dlg').classList.remove('show');else if(!$('title').classList.contains('show'))togglePause();return;}
- if(paused||!myTurn()||!LEG.length||LEG[0]<0)return;
- if(['ArrowRight','ArrowDown','ArrowLeft','ArrowUp'].includes(e.key)){e.preventDefault();const L2=LEG.slice().sort((a,b)=>ORDER.indexOf(a)-ORDER.indexOf(b));let k=L2.indexOf(sel);k=(k+(e.key==='ArrowRight'||e.key==='ArrowDown'?1:-1)+L2.length)%L2.length;if(sel<0)k=0;sel=-1;tapCell(L2[k]);}
- else if((e.key==='Enter'||e.key===' ')&&sel>=0){e.preventDefault();doMove(sel);}
+/* Was auf den Feldern wächst: ein Kürbis, zwei Apfelbäume, drei Sonnenblumen, so viel zählt es auch */
+const kuerbis = (x, z, s) => [...Array.from({ length: 7 }, (_, i) => { const a = i * TAU / 7; return [F.kugel(.17 * s, 10, 8), i % 2 ? ['#d85e10', '#ff9a3a'] : ['#c65008', '#f58a2a'], [x + Math.sin(a) * .13 * s, .17 * s, z + Math.cos(a) * .13 * s], [0, a, 0], [.8, 1, 1]]; }), [F.rohr(.025 * s, .04 * s, .13 * s, 6), '#4d6a26', [x, .36 * s, z], [.2, 0, .2]]], baum = (x, z, s) => [[F.rohr(.04, .06, .4, 7), ['#6b4426', '#8a5a34'], [x, .2, z]], [F.kugel(.23 * s, 12, 9), ['#3a7a2c', '#7cc04c'], [x, .55, z]], [F.kugel(.15 * s, 10, 8), ['#3a7a2c', '#8acc56'], [x + .1, .68, z + .05]], ...Array.from({ length: 7 }, (_, i) => { const a = i * 2.4, y = -.5 + i % 4 * .4, r = Math.sqrt(1 - y * y) * .23 * s; return [F.kugel(.05, 8, 6), ['#b81818', '#ff4a3a'], [x + Math.sin(a) * r, .55 + y * .23 * s, z + Math.cos(a) * r]]; })], sonne = (x, z, h) => [[F.rohr(.02, .025, h, 6), '#4d8a30', [x, h / 2, z]], [F.kugel(.08, 8, 6), ['#3a7a2c', '#7cc04c'], [x + .07, h * .45, z], [0, 0, .5], [1.2, .3, .7]], ...Array.from({ length: 10 }, (_, i) => { const a = i * TAU / 10; return [F.kugel(.055, 7, 5), ['#e79a0a', '#ffdc3a'], [x + Math.sin(a) * .115, h + Math.cos(a) * .115 * .75, z + .06 + Math.cos(a) * -.07], [-.8, 0, -a], [.7, 1.35, .4]]; }), [F.kugel(.075, 10, 8), ['#3c2210', '#7a4a20'], [x, h, z + .07], [-.8, 0, 0], [1, 1, .5]]];
+const erde = [F.rohr(.5, .52, .06, 6), ['#5c3a20', '#8a5c34'], [0, .03, 0]], WUCHS = [null, bau([erde, ...kuerbis(0, .02, 1.25), [F.kugel(.1, 8, 6), ['#3a7a2c', '#7cc04c'], [.3, .08, .18], [0, 0, 0], [1.2, .4, 1]], [F.kugel(.1, 8, 6), ['#3a7a2c', '#7cc04c'], [-.3, .08, -.1], [0, 0, 0], [1.2, .4, 1]]]), bau([erde, ...baum(-.2, -.08, 1), ...baum(.2, .12, .95)]), bau([erde, ...sonne(-.24, .08, .62), ...sonne(.02, -.12, .78), ...sonne(.25, .1, .56)])], FRUCHT = [null, bau([...kuerbis(0, 0, .7)]), bau([[F.kugel(.14, 12, 10), ['#b81818', '#ff4a3a'], [0, 0, 0]], [F.rohr(.012, .012, .1, 5), '#5c3a20', [0, .16, 0]]]), bau([...sonne(0, 0, .02)])];
+const KIS = KISTE.map(f => bau([[F.kasten(.78, KH - .02, .78, .03), ['#8a5a30', '#c08a50'], [0, KH / 2, 0]], ...[.08, .29].map(y => [F.kasten(.82, .11, .82, .02), f, [0, y, 0]]), ...[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([x, z]) => [F.kasten(.1, KH, .1, .02), f, [x * .37, KH / 2, z * .37]])]));
+let TU = [], FE = [], stand = null, plan = null, froh = -1; const FARMER = [];
+const RING = Array.from({ length: 37 }, (_, i) => { const m = new THREE.Mesh(new THREE.RingGeometry(.47, .585, 6).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false })); m.rotation.y = Math.PI / 6; m.position.set(...P(i, .02)); W.S.add(m); return { m, soll: 0 }; });
+const STRAHL = Array.from({ length: 20 }, () => { const m = new THREE.Mesh(new THREE.BoxGeometry(.07, .02, 1).translate(0, 0, .5), new THREE.MeshBasicMaterial({ transparent: true, opacity: .75, depthWrite: false })); m.visible = false; W.S.add(m); return m; }), GEIST = W.netz(KIS[0], new THREE.MeshLambertMaterial({ vertexColors: true, transparent: true, opacity: .6 }), { wirft: false }); GEIST.visible = false;
+const bauer = s => { const f = Figur('mensch', { farbe: FARBE[s], hut: 'stroh', hutFarbe: FARBE[s], hose: FARBE[s], haar: ['#6b3a1c', '#2a2a30', '#e0b050', '#a8482a'][s], aussehen: {} }); f.scale.multiplyScalar(.42); return f; };
+function turm(i) { let t = TU[i]; if (!t) { const g = new THREE.Group(); g.position.set(...P(i)); W.S.add(g); t = TU[i] = { g, k: [], f: null, s: -1, y: 0 }; } return t; }
+function kiste(i, s) { const t = turm(i), m = W.netz(KIS[s], bunt, { in: t.g, ort: [0, t.k.length * KH, 0], faengt: true }); m.rotation.y = ((i * 7 + t.k.length * 5) % 5 - 2) * .06; t.k.push(m); return m; }
+function besetz(i, s) { const t = turm(i); if (t.s !== s) { if (t.f) t.g.remove(t.f); t.f = bauer(s); t.s = s; t.g.add(t.f); t.f.rotation.y = (i * 1.7) % 1.2 - .6; } t.f.position.y = t.k.length * KH; }
+function beginn(Z) { froh = -1; plan = null; for (const t of TU) if (t) W.S.remove(t.g); for (const f of FE) if (f) W.S.remove(f.m); TU = Array(37).fill(null); FE = Z.f.map((n, i) => { if (!n) return null; const m = W.netz(WUCHS[n], bunt, { ort: P(i), faengt: true }); m.rotation.y = n === 1 ? i : (i % 3 - 1) * .3; return { m, n, st: 1 }; }); }
+function stelle(Z) { stand = Z; Z.t.forEach((l, i) => { const t = TU[i]; if (!l.length) { if (t) { W.S.remove(t.g); TU[i] = null; } return; } if (!t || t.k.length > l.length) { if (t) { W.S.remove(t.g); TU[i] = null; } } while (turm(i).k.length < l.length) kiste(i, l[TU[i].k.length]); besetz(i, l[l.length - 1]); }); ringe(Z); strahlen(null); }
+function ringe(Z) { const { w } = RE.blick(Z); RING.forEach((r, i) => { r.soll = Z.f[i] && w[i] !== -1 ? 1 : 0; if (r.soll) r.m.material.color.copy(Welt.lin(w[i] >= 0 ? FARBE[w[i]] : '#f4efe0')); }); }
+function strahlen(Z, i) { for (const m of STRAHL) m.visible = false; if (!Z) return; const s = RE.wer(Z, i), a = P(i, Z.t[i].length * KH + .1); RE.sieht(Z, i).forEach((c, k) => { const m = STRAHL[k]; if (!m) return; const b = P(c, .5); m.visible = true; m.position.set(...a); m.lookAt(...b); m.scale.z = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]); m.material.color.copy(Welt.lin(KISTE[s][1])); }); }
+Spiel.bild('gtturm', '<rect x="7" y="15" width="10" height="6"/><rect x="7" y="9" width="10" height="6"/><path d="M12 9V3l5 2-5 2"/>'); Spiel.bild('gtblick', '<path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.800"/>'); Spiel.bild('gternte', '<path d="M4 11h16l-2 9H6zM7 11c0-4 2-7 5-7s5 3 5 7M9 14v3M12 14v3M15 14v3"/>');
+const T = Tisch({
+  titel: 'Garbenturm', farbe: '#c9621c', auf: '#ffffff', satz: 'Wer am höchsten steht, sieht am weitesten und erntet am meisten.', welt: W, klang: K, regeln: Regeln, leute: [['Du', FARBE[0]], ['Ole', FARBE[1]], ['Rike', FARBE[2]], ['Jette', FARBE[3]]], spieler: [2, 4], wahl: { kisten: 12, gegner: 2 },
+  tipps: [['gtturm', 'Kisten stapeln', 'Leg jede Runde eine Kiste auf deinen Turm oder daneben.'], ['gtblick', 'Weit gucken', 'Ein Turm aus drei Kisten sieht drei Felder weit, in alle sechs Richtungen.'], ['gternte', 'Ernten', 'Dreimal wird geerntet. Ein Feld gehört dem höchsten Turm, der es sieht.']],
+  anleitung: [['gtturm', 'Bauen', 'Zuerst stellt jeder zwei Türme auf. Danach legt ihr reihum je eine Kiste: auf einen eigenen Turm oder auf ein Feld direkt daneben.'], ['achtung', 'Türme klauen', 'Du darfst auch auf einen fremden Turm neben deinem bauen, wenn er nicht höher ist als deiner. Dann gehört er dir. Bei sechs Kisten ist Schluss.'], ['gtblick', 'Sehen', 'Ein Turm sieht in gerader Linie so viele Felder weit, wie er Kisten hat. Ein gleich hoher oder höherer Turm versperrt den Blick.'], ['gternte', 'Ernten', 'Die Farbe am Boden zeigt, wem ein Feld gerade gehört: dem höchsten Turm, der es sieht. Bei Gleichstand bekommt es keiner.'], ['pokal', 'Punkte', 'Ein Kürbis zählt 1, zwei Apfelbäume zählen 2, drei Sonnenblumen zählen 3. Oben siehst du deine Punkte und was die nächste Ernte gerade bringen würde. Nach der dritten Ernte gewinnt, wer am meisten hat.']],
+  kamera: { mitte: [0, 0, 0], weit: 3.05, tief: 3.4, hoch: .8, neigung: [.98, .8], dreh: () => 0 }, oben: Z => Z.start ? 'Starttürme' : Z.e > 2 ? 'Letzte Ernte' : (n => `${Z.e + 1}. Ernte ${n > 1 ? `in ${n} Runden` : 'nach dieser Runde'}`)(RE.faellig(Z)), punkte: (Z, i) => [Z.p[i], Z.start || Z.e > 2 ? `${Z.p[i]}` : `${Z.p[i]} + ${RE.aussicht(Z)[i]}`], beginn, stelle,
+  ziele: (Z, s) => RE.zuege(Z, s).filter(c => c >= 0).map(c => ({ ort: P(c, Z.t[c].length * KH + .04), r: Z.t[c].length ? .47 : .34, wert: [c], farbe: Z.t[c].length && RE.wer(Z, c) !== s ? '#ffe27a' : '#ffffff' })),
+  schau(w) { if (T.phase !== 'spiel' || !stand || T.demo) return; GEIST.visible = !!w; if (!w) { strahlen(null); ringe(stand); return; } const c = w[0], Y = RE.mit(stand, c, T.ich); GEIST.geometry = KIS[T.ich]; GEIST.position.set(...P(c, stand.t[c].length * KH)); strahlen(Y, c); ringe(Y); },
+  knoepfe: (Z, s) => RE.zuege(Z, s)[0] === -1 ? [{ text: 'Weiter', haupt: true, tu() { T.ziehe([-1]); } }] : [],
+  hilfe: Z => Z.start ? Z.start > Z.leute ? 'Stell deinen ersten Turm auf' : 'Stell deinen zweiten Turm auf' : 'Leg eine Kiste',
+  async spiele(alt, neu) {
+    const { s, c, auf, ernte } = neu.l2; GEIST.visible = false; if (c < 0) return; const m = kiste(c, s), t = TU[c], y = auf * KH, f = t.f, fremd = t.s >= 0 && t.s !== s; if (f) f.position.y = y; T.fx('wusch', { laut: .4 });
+    if (fremd) { T.fx('klatschen', { laut: .3 }); T.tween(.5, k => { f.position.set(k * .9, y + Math.sin(k * Math.PI) * .9 - k * y, k * .3); f.rotation.z = -k * 2.4; f.scale.setScalar(.42 * .92 * (1 - k * .7)); }, 'gerade').then(() => { if (t.f === f) { t.g.remove(f); t.f = null; t.s = -1; } }); }
+    await T.tween(.42, k => { m.position.y = y + (1 - k) * 2.6; if (f && !fremd) f.position.y = Math.max(y + (1 - k) * 2.6 + KH, y); }, 'ein'); T.fx('holz', { hoch: 1.15 - auf * .06 }); const [x, , z] = P(c); W.funken(x, y + .1, z, { n: 9, farbe: ['#f2d06a', '#c99a34'], tempo: 1.7, hoch: 1.6, leben: .5, groesse: .1, form: 3 }); if (fremd) await T.warte(.12); besetz(c, s); await T.tween(.2, k => { t.g.scale.y = 1 - Math.sin(k * Math.PI) * .07; }, 'gerade'); t.g.scale.y = 1; ringe(neu); strahlen(neu, c); await T.warte(neu.start ? .15 : .4); strahlen(null);
+    if (ernte) { S_ruf(`${neu.e}. Ernte!`); T.fx('glocke'); await T.warte(.7); const l = []; for (let i = 0; i < 37; i++) if (ernte.w[i] >= 0) l.push(i); l.sort((a, b) => ernte.w[a] - ernte.w[b]); await Promise.all(l.map(async (i, n) => { await T.warte(n * .13); const g = FE[i], v = ernte.von[i], A = P(i, .4), E = P(v, neu.t[v].length * KH + .6), q = W.netz(FRUCHT[g.n], bunt); g.st = 0; T.fx('plopp', { hoch: .8 + n * .06 }); q.scale.setScalar(1.2); await T.tween(.55, k => { q.position.set(A[0] + (E[0] - A[0]) * k, A[1] + (E[1] - A[1]) * k + Math.sin(k * Math.PI) * 1.4, A[2] + (E[2] - A[2]) * k); q.rotation.y = k * 7; }, 'gerade'); W.S.remove(q); if (TU[v]) TU[v].freu = 1.1; W.schweb(E[0], E[1] + .5, E[2], '+' + g.n, FARBE[ernte.w[i]]); T.fx('muenze', { laut: .6 }); })); await T.warte(.6); }
+  },
+  async sieg(Z, s) { if (s === null) return; froh = s; for (let i = 0; i < 4; i++) { TU.forEach((t, c) => { if (t?.s === s) W.funken(...P(c, t.k.length * KH + .8), { n: 7, farbe: ['#ffe27a', '#ffffff', KISTE[s][1]], tempo: 2, hoch: 3.4, leben: 1, groesse: .15, form: 3 }); }); T.fx('plopp', { hoch: 1 + i * .15 }); await T.warte(.3); } },
+  bild(dt, zeit) {
+    W.FL.rotation.z = -zeit * .5; for (const r of RING) r.m.material.opacity += (r.soll * .92 - r.m.material.opacity) * sanft(9, dt); for (const f of FE) if (f) { f.st += (1 - f.st) * sanft(2.2, dt); f.m.scale.setScalar(Math.max(.05, f.st)); }
+    TU.forEach((t, i) => { if (!t?.f) return; if (t.freu > 0) t.freu -= dt; t.f.lebe(dt, { pose: froh === t.s || t.freu > 0 ? 'jubel' : 'steh' }); if (!(t.freu > 0)) t.f.rotation.y = Math.sin(zeit * .5 + i * 1.7) * .7; });
+  },
 });
-$('ok').onclick=()=>{if(sel>=0)doMove(sel);};
-$('menuBtn').onclick=()=>{SFX.click();togglePause();};
-function togglePause(){paused=!paused;$('pause').classList.toggle('show',paused);if(paused)syncMenu();}
-function syncMenu(){$('sOn').classList.toggle('sel',SV.ton);$('sOff').classList.toggle('sel',!SV.ton);
- document.querySelectorAll('[data-g]').forEach(b=>b.classList.toggle('sel',+b.dataset.g===SV.gfx));
- $('pNew').style.display=net.mode==='test'?'':'none';
- $('pGive').style.display=net.mode==='plyon'&&!net.resigned&&net.status==='play'&&S?'':'none';}
-$('pGo').onclick=()=>togglePause();
-$('pHelp').onclick=()=>showHelp();
-$('sOn').onclick=()=>{SV.ton=true;save();auInit();auSet();syncMenu();};
-$('sOff').onclick=()=>{SV.ton=false;save();auSet();syncMenu();};
-document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{SV.gfx=+b.dataset.g;save();syncMenu();SPR.clear();layout();});
-$('pNew').onclick=()=>ask('Neue Partie?','Die laufende Partie gegen die Computer-Bauern geht verloren.',()=>{togglePause();startTest(true);$('title').classList.remove('show');});
-$('pGive').onclick=()=>ask('Wirklich aufgeben?','Du verlierst diese Partie. Die anderen spielen ohne dich weiter.',()=>{net.resigned=true;post({type:'plyon:mp:resign'});togglePause();refreshLegal();hud();});
-function ask(h,t,yes){$('dHead').textContent=h;$('dText').textContent=t;$('dlg').classList.add('show');$('dYes').onclick=()=>{$('dlg').classList.remove('show');yes();};$('dNo').onclick=()=>$('dlg').classList.remove('show');}
-$('hPrev').onclick=()=>{if(hIdx>0){hIdx--;renderHelp();}};
-$('hNext').onclick=()=>{if(hIdx<SCENES.length-1){hIdx++;renderHelp();}else $('help').classList.remove('show');};
-$('bHelp1').onclick=()=>showHelp();
-$('bPlay').onclick=()=>{auInit();$('title').classList.remove('show');if(!net.mode)startTest(false);refreshLegal();hud();};
-$('bNew').onclick=()=>{auInit();startTest(true);$('title').classList.remove('show');};
-$('wNew').onclick=()=>{$('win').classList.remove('show');startTest(true);};
-$('wBoard').onclick=()=>$('win').classList.remove('show');
-function titleMode(){
- const t=net.mode==='test';const cont=t&&S&&S.log.length>0&&!G.done;
- $('bPlay').textContent=net.mode==='plyon'?'Zur Partie':cont?'Weiterspielen':"Los geht's";
- $('bNew').style.display=cont?'':'none';
- $('tinfo').textContent=t?'Du spielst gegen zwei Computer-Bauern.':net.mode==='plyon'?'Du spielst als '+PC[net.seat].n+'.':'';
-}
-let toastT=null;function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),2600);}
-function setPanic(on){panic=on;auSet();}
-document.addEventListener('visibilitychange',()=>{hidden=document.hidden;auSet();});
-window.addEventListener('resize',()=>{layout();});
-window.addEventListener('orientationchange',()=>setTimeout(layout,120));
-
-/* ================= Siegbildschirm ================= */
-function showWin(){
- winShown=true;const r=ranking(D),w=winnerOf(D);
- $('wHead').textContent=w==null?'Gleichstand beim Erntefest!':w===me()?'Du bist Erntesieger!':nm(w)+' ist Erntesieger!';
- $('wList').innerHTML=r.map((p,i)=>'<div class="rk"><div class="pl">'+(i+1)+'.</div><div class="d" style="background:'+PC[p].c+'"></div><div class="n">'+nm(p)+(D.aus[p]?' (aufgegeben)':'')+'</div><div class="p">'+D.pts[p]+'</div></div>').join('');
- $('wText').textContent='Bei Gleichstand zählen die Kisten in den eigenen Türmen.';
- $('wNew').style.display=net.mode==='test'?'':'none';
- $('win').classList.add('show');w===me()?SFX.win():SFX.fest();confetti();
- if(net.mode==='test'){SV.test=null;save();}
-}
-function drawWin(t){const c=$('wcv');const [g,w,h,d]=sizeMini(c);g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);if(!D)return;
- const r=ranking(D),hs=[1,0,2],ph=[0.75,0.55,0.4];
- for(let k=0;k<3;k++){const p=r[hs[k]];if(p==null)continue;const x=w*(0.2+k*0.3),bh=h*ph[hs[k]]*0.8;
-  g.fillStyle='#7a4f2a';g.fillRect(x-w*0.12,h-bh,w*0.24,bh);g.fillStyle='#ffd77a';g.font='800 '+Math.round(h*0.16)+'px Georgia';g.textAlign='center';g.fillText(hs[k]+1,x,h-bh*0.4);
-  const n=Math.max(1,Math.min(6,3-hs[k]+1));const Lm={s:h*0.13,CH:h*0.065};const st=Array(n).fill(p);drawStack(g,x,h-bh-h*0.13*SQ*0.42+Math.sin(t*3+k)*2,st,Lm,0,1);}}
-
-/* ================= Hauptschleife ================= */
-let last=0,acc=0,fpsT=0,fpsN=0,clockTick=0;
-function frame(ts){
- requestAnimationFrame(frame);
- const dt=Math.min(0.05,last?(ts-last)/1000:0.016);last=ts;
- if(frozen())return;
- time+=dt;
- // Leistung beobachten, Grafik ggf. senken
- fpsT+=dt;fpsN++;if(fpsT>3){const fps=fpsN/fpsT;if(fps<28&&SV.gfx>0&&!paused){SV.gfx--;save();SPR.clear();layout();toast('Grafik automatisch gesenkt.');}fpsT=0;fpsN=0;}
- if($('title').classList.contains('show')){const c=$('tcv');const [g,w,h,d]=sizeMini(c);g.setTransform(d,0,0,d,0,0);miniDraw(g,w,h,titleScene(time),time);}
- if($('help').classList.contains('show')){const c=$('hcv');const [g,w,h,d]=sizeMini(c);g.setTransform(d,0,0,d,0,0);miniDraw(g,w,h,SCENES[hIdx].f(time),time);}
- if($('win').classList.contains('show'))drawWin(time);
- if(paused){draw();return;}
- if(anim){anim.t+=dt;if(anim.t>=anim.dur&&!anim.done){anim.done=true;landed(anim);}if(anim.t>=anim.dur+0.25){anim=null;refreshLegal();hud();}}
- if(festT>0){const before=festT;festT-=dt;if(before>1.1&&festT<=1.1)hud();if(festT<=0.6)$('fest').classList.remove('show');if(festT<=0){festT=0;refreshLegal();hud();}}
- if(S&&D&&!anim&&festT<=0&&shown<S.log.length){stepShown();hud();}
- if(net.mode==='test'&&G&&!G.done&&idle()&&!$('title').classList.contains('show')&&toMove(G)!==me()){
-  aiWait+=dt;if(aiWait>0.85){aiWait=0;const s=toMove(G),c=aiMove(G,s);S={v:1,k:S.k,f0:S.f0,log:S.log.concat([[s,c]])};G=replay(S);SV.test=S;save();}}
- else aiWait=0;
- if(D&&(D.done||net.status==='done')&&idle()&&!winShown&&!$('title').classList.contains('show'))showWin();
- clockTick+=dt;if(clockTick>0.5){clockTick=0;if(net.clock)hud();}
- updParts(dt);draw();
-}
-
-/* ================= Start ================= */
-buildCards();layout();hud();
-setInterval(()=>{if(net.mode==='test'&&S){SV.test=G&&G.done?null:S;save();}},10000);
-if(window.parent!==window)post({type:'plyon:mp:ready'});
-setTimeout(()=>{if(!net.mode)startTest(false);},1000);
-requestAnimationFrame(frame);
+const S_ruf = t => T.S.ruf(t, 1.6);
 </script>
 </body>
 </html>

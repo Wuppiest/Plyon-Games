@@ -16,6 +16,7 @@ huetchenjagd: Siege in Folge | schwer=Schwere Bots, mittel=Mittlere Bots
 perlenspiegel: Siege in Folge | schwer=Schwere Bots, mittel=Mittlere Bots
 polarmix: Siege in Folge | schwer=Schwere Bots, mittel=Mittlere Bots
 glasgarten: Siege in Folge | schwer=Schwere Bots, mittel=Mittlere Bots
+garbenturm: Siege in Folge | schwer=Schwere Bots, mittel=Mittlere Bots
 schollensprung: Siege in Folge | schwer=Schwere Bots, mittel=Mittlere Bots
 faltfeld: Siege in Folge | schwer=Schwere Bots, mittel=Mittlere Bots
 moosmarsch: Siege in Folge | schwer=Schwere Bots, mittel=Mittlere Bots
