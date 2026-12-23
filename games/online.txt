@@ -19,7 +19,7 @@ zu-viert/kadaverkante
 zu-viert/nussflitzer 2-4
 zu-viert/schneewalze 2-4
 zu-viert/skizzo 2-4
-zu-zweit/ambossgrund
+zu-zweit/ambossgrund 2-2
 zu-zweit/bibergraben 2-2
 zu-zweit/dachsbau 2-4
 zu-zweit/eisenbrut
@@ -38,5 +38,5 @@ zu-zweit/porzellanmaske
 zu-zweit/schach3d
 zu-zweit/schollensprung
 zu-zweit/werbinich
-zu-zweit/zahnwerk
+zu-zweit/zahnwerk 2-2
 karten/blackjack 2-4

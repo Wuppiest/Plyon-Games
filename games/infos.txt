@@ -25,7 +25,7 @@ sonar: Ein U-Boot im Dunkeln. Dein Ping zeigt kurz die Wände, aber er weckt auc
 stack: Leg Block auf Block, von der Stadt bis ins Weltall. Perfekte Treffer in Folge machen den Turm wieder breiter.
 sturmsegler: Segle durch Wolkenwelten, sammle Kristalle und weich Möwen, Felsen und Gewittern aus. Am Ende wartet der Sturm.
 void: Raumschiff gegen Weltraumwesen: Ziel mit Maus oder Finger, sammel Sterne und besieg alle fünf Wellen einen Boss.
-ambossgrund: Zwei Schmieden teilen sich eine Mine. Leg die Gänge so, dass die Erzträger bei dir ankommen und nicht beim Gegner.
+ambossgrund: Zwei Schmieden, eine Mine mitten in der Lava. Leg die Gleise so, dass die Loren mit dem Erz zu dir rollen.
 bibergraben: Leite das Wasser von der Quelle in deinen Teich. Grab Gräben und versperr dem anderen Biber mit Dämmen den Weg.
 dachsbau: Der Winter kommt! Grab Tunnel durch den Hügel, klau den anderen Dachsen die Vorräte und füll deinen Bau. Für zwei bis vier.
 faltfeld: Schieb ganze Reihen übers Brett und dreh die Sonne. Wer im Schatten eines Gegners steht, sitzt fest.
@@ -42,7 +42,7 @@ polarmix: Schieb bunte Kisten übers Eis in deine Luken. Gemischte Farben bringe
 schach3d: Das klassische Schach auf einem 3D-Brett, mit Anleitung und einstellbarer Computer-Stärke.
 schollensprung: Spring mit deinem Pinguin und lass danach eine Eisscholle versinken. Wer nicht mehr springen kann, verliert.
 werbinich: Stell Ja-Nein-Fragen und klapp Monster um, bis nur noch eins übrig ist. Wer zuerst richtig rät, gewinnt.
-zahnwerk: Zwei Uhrmacher, ein Räderwerk. Setz deine Zahnräder und bau dein Muster vor dem anderen.
+zahnwerk: Zwei Mäuse bauen im Uhrturm um die Wette. Fünf Zahnräder in Kreuz oder Reihe ergeben eine Uhr, drei Uhren gewinnen.
 climbup: Hüpf mit deinem Pogo-Stick über einen Berg aus geklautem Krempel bis ganz nach oben. Ein Fehler, und es geht abwärts.
 erntetakt: Rhythmusspiel zum Erntefest: Tipp genau mit der Trommel und füll die Körbe.
 fabelfutter: Schwarzer Humor in der Fabelwesen-Fabrik: oben rein, Dosen raus. Gib genug Dosen ab, bevor der Tag um ist.

@@ -3,21 +3,46 @@
   "id": "zu-zweit/ambossgrund",
   "title": "Ambossgrund",
   "category": "Multiplayer",
-  "path": "games/gegen-den-Bot/ambossgrund.html",
-  "info": "Zwei Schmieden teilen sich eine Mine. Leg die Gänge so, dass die Erzträger bei dir ankommen und nicht beim Gegner.",
+  "path": "games/zu-zweit/ambossgrund.html",
+  "info": "Zwei Schmieden, eine Mine mitten in der Lava. Leg die Gleise so, dass die Loren mit dem Erz zu dir rollen.",
   "cover": "games/zu-zweit/ambossgrund.webp",
   "wide": "games/zu-zweit/ambossgrund-breit.webp",
   "logo": "games/zu-zweit/ambossgrund-schrift.webp",
   "online": {
    "2": "games/zu-zweit/ambossgrund.html"
   },
-  "also": [
-   "gegen-den-Bot/ambossgrund"
-  ],
   "studio": "Phion Studios",
-  "color": "#d9701f",
-  "shade": "#27170c",
+  "board": {
+   "unit": "Siege in Folge",
+   "modes": [
+    [
+     "schwer",
+     "Schwere Bots"
+    ],
+    [
+     "mittel",
+     "Mittlere Bots"
+    ]
+   ]
+  },
+  "color": "#d9601f",
+  "shade": "#403130",
+  "top": true,
   "added": "2026-12-21",
+  "settings": {
+   "2": [
+    {
+     "key": "ziel",
+     "name": "Barren zum Sieg",
+     "values": [
+      3,
+      5,
+      7
+     ],
+     "std": 5
+    }
+   ]
+  },
   "options": [
    {
     "key": "bot",
@@ -28,6 +53,16 @@
      "schwer"
     ],
     "std": "mittel"
+   },
+   {
+    "key": "ziel",
+    "name": "Barren zum Sieg",
+    "values": [
+     3,
+     5,
+     7
+    ],
+    "std": 5
    }
   ]
  },
@@ -3867,23 +3902,45 @@
   "id": "zu-zweit/zahnwerk",
   "title": "Zahnwerk",
   "category": "Multiplayer",
-  "path": "games/gegen-den-Bot/zahnwerk.html",
-  "info": "Zwei Uhrmacher, ein Räderwerk. Setz deine Zahnräder und bau dein Muster vor dem anderen.",
+  "path": "games/zu-zweit/zahnwerk.html",
+  "info": "Zwei Mäuse bauen im Uhrturm um die Wette. Fünf Zahnräder in Kreuz oder Reihe ergeben eine Uhr, drei Uhren gewinnen.",
   "cover": "games/zu-zweit/zahnwerk.webp",
   "wide": "games/zu-zweit/zahnwerk-breit.webp",
   "logo": "games/zu-zweit/zahnwerk-schrift.webp",
-  "mp": true,
   "online": {
    "2": "games/zu-zweit/zahnwerk.html"
   },
-  "also": [
-   "gegen-den-Bot/zahnwerk"
-  ],
   "studio": "Phion Studios",
-  "color": "#b8863a",
-  "shade": "#2c2e26",
-  "top": true,
+  "board": {
+   "unit": "Siege in Folge",
+   "modes": [
+    [
+     "schwer",
+     "Schwere Bots"
+    ],
+    [
+     "mittel",
+     "Mittlere Bots"
+    ]
+   ]
+  },
+  "color": "#b06a22",
+  "shade": "#544226",
   "added": "2026-12-21",
+  "settings": {
+   "2": [
+    {
+     "key": "ziel",
+     "name": "Uhren zum Sieg",
+     "values": [
+      2,
+      3,
+      5
+     ],
+     "std": 3
+    }
+   ]
+  },
   "options": [
    {
     "key": "bot",
@@ -3894,6 +3951,16 @@
      "schwer"
     ],
     "std": "mittel"
+   },
+   {
+    "key": "ziel",
+    "name": "Uhren zum Sieg",
+    "values": [
+     2,
+     3,
+     5
+    ],
+    "std": 3
    }
   ]
  },

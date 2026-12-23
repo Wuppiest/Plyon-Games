@@ -1,5 +1,5 @@
 {
- "zu-zweit/ambossgrund": { "t": "Amboss|grund", "f": "skranji", "h": [0.5, 0.66, 1.25], "q": [0.42, 0.56, 1.55], "p": "u", "a": "#ffb648", "c": "#d9701f", "n": 0.2, "over": 1 },
+ "zu-zweit/ambossgrund": { "t": "Amboss|grund", "f": "skranji", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#ffb648", "c": "#d9601f", "n": 0.3, "over": 1, "nc": "#1e1014" },
  "zu-zweit/bibergraben": { "t": "Biber|graben", "f": "chewy", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#fff6cf", "c": "#4fa83c", "n": 0.35, "over": 1, "nc": "#14522f" },
  "horror/blutbasar": { "t": "Blut|basar", "f": "new-rocker", "h": [0.55, 0.62, 1.45], "q": [0.47, 0.46, 1.75], "p": "u", "a": "#ff6a55", "b": "#ff7a66", "c": "#b3241f", "fx": "brightness(1.5)", "n": 0.7, "over": 1, "sk": 0.8 },
  "zu-viert/brandungsritt": { "t": "Brandungs|ritt", "f": "shrikhand", "h": [0.5, 0.56, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#0d4a73", "c": "#137fa8", "n": 0 },
@@ -75,6 +75,6 @@
  "abenteuer/wolkenwerft": { "t": "Wolken|werft", "f": "righteous", "h": [0.5, 0.42, 1], "q": [0.5, 0.48, 1.06], "p": "o", "a": "#8a2a20", "c": "#cf4534", "hm": 0.3, "n": 0.1, "over": 1 },
  "puzzle/wortballon": { "t": "Wort|ballon", "f": "baloo-2", "h": [0.5, 0.52, 1.15], "q": [0.46, 0.46, 1.45], "p": "u", "a": "#2a4a9a", "c": "#e0803a", "n": 0.1 },
  "zu-dritt/wuergranke": { "t": "Würg|ranke", "f": "grenze-gotisch", "h": [0.834, 0.58, 2.3], "q": [0.72, 0.52, 2.2], "p": "u", "a": "#b9e26a", "c": "#5f8f3a", "fx": "brightness(1.35)", "n": 0.5 },
- "zu-zweit/zahnwerk": { "t": "Zahn|werk", "f": "cinzel-decorative", "h": [0.5, 0.42, 1.05], "q": [0.46, 0.5, 1.1], "p": "o", "a": "#f0c070", "c": "#b8863a", "hm": 0.3, "n": 0.1, "over": 1 },
+ "zu-zweit/zahnwerk": { "t": "Zahn|werk", "f": "cinzel-decorative", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "u", "a": "#ffd98a", "c": "#b06a22", "hm": 0.3, "n": 0.3, "over": 1, "nc": "#2a180c" },
  "puzzle/zimmerpirsch": { "t": "Zimmer|pirsch", "f": "grandstander", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#ffe27a", "c": "#2f8f5a", "s": "#1f2a4a" }
 }

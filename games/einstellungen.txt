@@ -1,7 +1,9 @@
 # Was der Host im Warteraum einstellen kann, eine Zeile je Online-Spiel (Dateiname oder kategorie/name).
 # Aufbau: name: schluessel=Text: Wert, Wert*, Wert; ...   Der Stern ist der Standard, ja/nein wird true/false.
 # @ vor dem Schlüssel: Das stellt jeder nur für sich ein. Das Spiel bekommt alles als settings mit plyon:mp:start.
+ambossgrund: ziel=Barren zum Sieg: 3, 5*, 7
 bibergraben: ziel=Tropfen zum Sieg: 8, 12*, 16
+zahnwerk: ziel=Uhren zum Sieg: 2, 3*, 5
 blackjack: runden=Runden: 5, 10*, 20; geld=Startgeld: 500, 1000*, 5000
 brandungsritt: runden=Runden: 1, 3*, 5, 7
 dachgebot: lose=Lose zum Start: 16, 24*, 32

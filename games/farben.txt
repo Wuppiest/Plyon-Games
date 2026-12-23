@@ -1,7 +1,7 @@
 # Farben der Spiele im hellen Bereich: "name: Farbe Schatten", geschrieben von tools/bilder/bau.cjs.
 # Die Seite nimmt die erste Farbe an, die zweite liegt auf dem breiten Bild hinter dem Schriftzug.
 # "oben": Der Schriftzug steht oben auf dem Cover, das Multiplayer-Schild kommt dann nach unten. Ohne Zeile wählt die Seite selbst eine Farbe.
-ambossgrund: #d9701f #27170c
+ambossgrund: #d9601f #403130 oben
 bibergraben: #4fa83c #494f27 oben
 blutbasar: #b3241f #080b0c
 brandungsritt: #137fa8 #80ccd4 oben
@@ -77,5 +77,5 @@ wolkeninsel: #4a9fd0 #e9f0e7 oben
 wolkenwerft: #cf4534 #fdfdfc oben
 wortballon: #e0803a #c6daf5
 wuergranke: #5f8f3a #120d09
-zahnwerk: #b8863a #2c2e26 oben
+zahnwerk: #b06a22 #544226
 zimmerpirsch: #2f8f5a #1f2a4a oben
