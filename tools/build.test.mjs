@@ -74,7 +74,7 @@ test('speicher.js: jedes Spiel hat seinen eigenen Speicher', () => {
     for (const [n, f] of Object.entries({ getItem: k => Object.hasOwn(s, k) ? s[k] : null, setItem: (k, v) => { s[k] = String(v); }, removeItem: k => { delete s[k]; } })) Object.defineProperty(s, n, { value: f });
     return s;
   };
-  const topf = echt(), spiel = pfad => { const window = { localStorage: topf, sessionStorage: echt() }; vm.runInNewContext(code, { window, document: { baseURI: `https://x.de/Plyon-Games/games/${pfad}` }, URL }); return window.localStorage; };
+  const topf = echt(), spiel = pfad => { const window = { localStorage: topf, sessionStorage: echt() }; vm.runInNewContext(code, { window, document: { baseURI: `https://x.de/Plyon-Games/games/${pfad}` }, URL, addEventListener() {} }); return window.localStorage; };
   topf.setItem('save', 'fremd'); topf.setItem('rekord', '7'); topf.setItem('plyon.favs', '[]');
   const a = spiel('arcade/a.html'), b = spiel('puzzle/b/index.html');
   assert.equal(a.getItem('save'), null);
@@ -85,4 +85,22 @@ test('speicher.js: jedes Spiel hat seinen eigenen Speicher', () => {
   a.clear();
   assert.deepEqual([a.getItem('save'), a.getItem('rekord'), b.save, 'nix' in b], [null, null, 'B', false]);
   assert.equal(a.getItem('plyon.favs'), '[]');
+});
+
+test('speicher.js: ein kurzer Tipp mit dem zweiten Finger wird zum Klick', () => {
+  const code = readFileSync(new URL('../assets/speicher.js', import.meta.url), 'utf8'), hoert = {};
+  vm.runInNewContext(code, { window: {}, document: { baseURI: 'https://x.de/games/a.html' }, URL, performance, setTimeout: f => f(), MouseEvent: class { constructor(type) { this.type = type; } }, addEventListener: (t, f) => { hoert[t] = f; } });
+  let klicks = 0;
+  const target = { tagName: 'BUTTON', isConnected: true, dispatchEvent: () => klicks++ };
+  const tipp = ({ finger = 2, ms = 80, weg = 0, selbst = false }) => {
+    const t = { identifier: 9, clientX: 5, clientY: 5, target };
+    hoert.touchstart({ changedTouches: [t], touches: Array(finger), timeStamp: 0, defaultPrevented: selbst });
+    hoert.touchend({ changedTouches: [{ ...t, clientX: 5 + weg }], touches: Array(finger - 1), timeStamp: ms });
+    return klicks;
+  };
+  assert.equal(tipp({}), 1);
+  assert.equal(tipp({ finger: 1 }), 1); // den schickt der Browser selbst
+  assert.equal(tipp({ ms: 900 }), 1);
+  assert.equal(tipp({ weg: 40 }), 1);
+  assert.equal(tipp({ selbst: true }), 1); // das Spiel hat die Berührung schon verarbeitet
 });

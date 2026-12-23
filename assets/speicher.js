@@ -36,3 +36,24 @@
     try { Object.defineProperty(window, art, { value: eigen, configurable: true, enumerable: true }); } catch { /* dann eben gemeinsam */ }
   }
 })();
+
+// Handy: Solange ein Finger den Stick hält, schickt der Browser für einen zweiten keinen Klick, und Knöpfe wie "Benutzen"
+// wären beim Laufen tot. Darum holt das hier den Klick für kurze Tipps nach. Das Spiel merkt auch davon nichts.
+(() => {
+  const start = new Map(), opt = { capture: true, passive: true };
+  let selbst = null; // eben nachgeholt: Kommt vom Browser doch noch ein Klick, zählt er nicht doppelt
+  addEventListener('touchstart', e => { for (const t of e.changedTouches) start.set(t.identifier, { e, x: t.clientX, y: t.clientY, zeit: e.timeStamp, zweiter: e.touches.length > 1 }); }, opt);
+  addEventListener('touchcancel', e => { for (const t of e.changedTouches) start.delete(t.identifier); }, opt);
+  addEventListener('touchend', e => {
+    for (const t of e.changedTouches) {
+      const s = start.get(t.identifier); start.delete(t.identifier);
+      if (!s || !(s.zweiter || e.touches.length) || e.timeStamp - s.zeit > 500 || Math.hypot(t.clientX - s.x, t.clientY - s.y) > 12 || t.target.tagName === 'CANVAS') continue;
+      setTimeout(() => { // erst jetzt steht fest, ob das Spiel die Berührung selbst verarbeitet hat
+        if (s.e.defaultPrevented || e.defaultPrevented || !t.target.isConnected) return;
+        selbst = { ziel: t.target, bis: performance.now() + 500 };
+        t.target.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, composed: true, view: window, clientX: t.clientX, clientY: t.clientY }));
+      });
+    }
+  }, opt);
+  addEventListener('click', e => { if (e.isTrusted && selbst?.ziel === e.target && performance.now() < selbst.bis) { e.preventDefault(); e.stopImmediatePropagation(); selbst = null; } }, true);
+})();
