@@ -449,23 +449,61 @@
   "title": "Dachgebot",
   "category": "Multiplayer",
   "path": "games/zu-viert/dachgebot.html",
-  "info": "Biete klug um Bauteile und setz sie auf dein Dach. Wer baut das beste?",
+  "info": "Ersteigere Bauteile am Kran und setz sie auf dein Dach. Pass auf die Magnete auf, sonst rutscht alles weg.",
   "cover": "games/zu-viert/dachgebot.webp",
   "wide": "games/zu-viert/dachgebot-breit.webp",
   "logo": "games/zu-viert/dachgebot-schrift.webp",
-  "mp": true,
   "online": {
+   "2": "games/zu-viert/dachgebot.html",
+   "3": "games/zu-viert/dachgebot.html",
    "4": "games/zu-viert/dachgebot.html"
   },
   "studio": "Phion Studios",
-  "color": "#d9662f",
-  "shade": "#2c1827",
+  "board": {
+   "unit": "Siege in Folge",
+   "modes": [
+    [
+     "schwer",
+     "Schwere Bots"
+    ],
+    [
+     "mittel",
+     "Mittlere Bots"
+    ]
+   ]
+  },
+  "color": "#d2591f",
+  "shade": "#3a1a10",
   "added": "2026-12-21",
   "settings": {
+   "2": [
+    {
+     "key": "lose",
+     "name": "Bauteile",
+     "values": [
+      16,
+      24,
+      32
+     ],
+     "std": 24
+    }
+   ],
+   "3": [
+    {
+     "key": "lose",
+     "name": "Bauteile",
+     "values": [
+      16,
+      24,
+      32
+     ],
+     "std": 24
+    }
+   ],
    "4": [
     {
      "key": "lose",
-     "name": "Lose zum Start",
+     "name": "Bauteile",
      "values": [
       16,
       24,
@@ -474,7 +512,39 @@
      "std": 24
     }
    ]
-  }
+  },
+  "options": [
+   {
+    "key": "bot",
+    "name": "Bot",
+    "values": [
+     "leicht",
+     "mittel",
+     "schwer"
+    ],
+    "std": "mittel"
+   },
+   {
+    "key": "gegner",
+    "name": "Gegner",
+    "values": [
+     1,
+     2,
+     3
+    ],
+    "std": 3
+   },
+   {
+    "key": "lose",
+    "name": "Bauteile",
+    "values": [
+     16,
+     24,
+     32
+    ],
+    "std": 24
+   }
+  ]
  },
  {
   "id": "zu-zweit/dachsbau",

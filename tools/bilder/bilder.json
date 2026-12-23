@@ -4,7 +4,7 @@
  "horror/blutbasar": { "t": "Blut|basar", "f": "new-rocker", "h": [0.55, 0.62, 1.45], "q": [0.47, 0.46, 1.75], "p": "u", "a": "#ff6a55", "b": "#ff7a66", "c": "#b3241f", "fx": "brightness(1.5)", "n": 0.7, "over": 1, "sk": 0.8 },
  "zu-viert/brandungsritt": { "t": "Brandungs|ritt", "f": "shrikhand", "h": [0.5, 0.56, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#0d4a73", "c": "#137fa8", "n": 0 },
  "geschick/climbup": { "t": "ClimbUP", "f": "bowlby-one", "h": [0.55, 0.5, 1], "q": [0.55, 0.45, 1.05], "p": "o", "a": "#16283a", "b": "#ffd23a", "c": "#2f7fb8", "n": 0 },
- "zu-viert/dachgebot": { "t": "Dach|gebot", "f": "ranchers", "h": [0.61, 0.6, 1.95], "q": [0.7, 0.52, 2.3], "p": "u", "a": "#ffd27a", "c": "#d9662f", "flip": 1, "hm": 0.3 },
+ "zu-viert/dachgebot": { "t": "Dach|gebot", "f": "ranchers", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "u", "a": "#ffd9a0", "c": "#d2591f", "s": "#3a1a10", "hm": 0.2, "nc": "#2a1610" },
  "zu-zweit/dachsbau": { "t": "Dachs|bau", "f": "caprasimo", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "u", "a": "#fff1cf", "c": "#c8452b", "n": 0.25, "over": 1, "hm": 0.25, "nc": "#5a2c12" },
  "zu-viert/dinohupf": { "t": "Dino|hupf", "f": "luckiest-guy", "h": [0.5, 0.46, 1], "q": [0.5, 0.5, 1], "p": "u", "a": "#fff1b8", "c": "#c9481c", "hm": 0.3, "n": 0.25, "nc": "#8a2a10" },
  "action/dummy-massaker": { "t": "Dummy|Massaker", "f": "rubik-distressed", "h": [0.58, 0.55, 1.08], "q": [0.5, 0.5, 1.1], "p": "o", "a": "#ffc61a", "c": "#d99f10" },

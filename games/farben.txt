@@ -6,7 +6,7 @@ bibergraben: #4fa83c #494f27 oben
 blutbasar: #b3241f #080b0c
 brandungsritt: #137fa8 #80ccd4 oben
 climbup: #2f7fb8 #413a25 oben
-dachgebot: #d9662f #2c1827
+dachgebot: #d2591f #3a1a10
 dachsbau: #c8452b #503816
 dinohupf: #c9481c #6a361d
 dummy-massaker: #d99f10 #232428 oben

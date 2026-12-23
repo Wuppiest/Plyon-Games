@@ -14,6 +14,7 @@ zu-dritt/glasgarten: bot=Bot: leicht, mittel*, schwer; gegner=Gegner: 1, 2*, 3; 
 zu-dritt/garbenturm: bot=Bot: leicht, mittel*, schwer; gegner=Gegner: 1, 2*, 3; kisten=Kisten pro Spieler: 9, 12*, 15
 zu-dritt/sandschlund: bot=Bot: leicht, mittel*, schwer; gegner=Gegner: 1, 2*, 3; runden=Runden: 8, 12*, 16
 zu-dritt/wuergranke: bot=Bot: leicht, mittel*, schwer; gegner=Gegner: 1, 2*, 3; runden=Nächte: 6, 10*, 14; blut=Blut: ja*, nein
+zu-viert/dachgebot: bot=Bot: leicht, mittel*, schwer; gegner=Gegner: 1, 2, 3*; lose=Bauteile: 16, 24*, 32
 zu-zweit/kaminkehrer: bot=Bot: leicht, mittel*, schwer; gegner=Gegner: 1*, 2, 3; runden=Runden: 7, 10*, 14
 zu-zweit/laternenfest: bot=Bot: leicht, mittel*, schwer; gegner=Gegner: 1*, 2, 3
 zu-zweit/leuchtturmwacht: bot=Bot: leicht, mittel*, schwer; ziel=Punkte zum Sieg: 6, 10*, 14
