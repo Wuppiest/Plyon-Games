@@ -32,7 +32,7 @@ async function change(name, words = '') {
   if (changing) return;
   if (name === area()) { if (location.hash && location.hash !== HOME[name]) go(HOME[name]); else view().home?.(); return scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' }); }
   changing = true;
-  await sweep(name, document.querySelector(`.areas [data-area=${name}]`), () => { go(HOME[name]); if (words) view().search(words); else scrollTo(0, 0); });
+  await sweep(name, document.querySelector(`.switch [data-area=${name}]`), () => { go(HOME[name]); if (words) view().search(words); else scrollTo(0, 0); });
   changing = false;
 }
 
@@ -205,7 +205,7 @@ async function loadAlone(frame, src) {
 
 /* Start */
 history.scrollRestoration = 'manual'; // wohin gescrollt wird, wissen die Bereiche selbst
-for (const a of document.querySelectorAll('.areas a')) a.onclick = e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); change(a.dataset.area); };
+for (const a of document.querySelectorAll('.switch a')) a.onclick = e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); change(a.dataset.area); };
 $('back').onclick = back;
 if (LOCAL) $('problem').hidden = true; else $('problem').onclick = () => askProblem(current, $('stage'), !!online.code);
 $('player-fav').onclick = () => { toggleFav(current); paintFav($('player-fav'), current, area() === 'arcade' ? PIXEL_STAR : STAR); favsChanged = true; };

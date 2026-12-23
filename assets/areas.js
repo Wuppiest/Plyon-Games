@@ -8,14 +8,21 @@ export const area = () => page.dataset.area;
 export function wearArea(name) {
   page.dataset.area = name;
   for (const l of document.querySelectorAll('link[data-area]')) l.media = l.dataset.area === name ? 'all' : 'not all';
-  for (const a of document.querySelectorAll('.areas a')) { if (a.dataset.area === name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }
+  document.querySelector('meta[name=theme-color]').content = name === 'arcade' ? '#2a2232' : '#f6f8f9';
+  mark(name);
   write('plyon.area', name);
 }
+function mark(name) {
+  for (const a of document.querySelectorAll('.switch a')) { if (a.dataset.area === name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }
+}
+// Gescrollt: Dann bekommt die Leiste oben eine Kante
+addEventListener('scroll', () => page.classList.toggle('down', scrollY > 2), { passive: true });
 
-// Übergang vom angetippten Reiter aus. change() tauscht die Bereiche, sobald alles verdeckt ist.
+// Erst rutscht der Schalter, dann breitet sich der andere Bereich von ihm aus. change() tauscht, sobald alles verdeckt ist.
 export async function sweep(to, tab, change) {
   if (calm.matches || !tab.animate) return change();
-  const r = tab.getBoundingClientRect(), x = r.left + r.width / 2, y = r.bottom;
+  mark(to); await new Promise(ok => setTimeout(ok, 150));
+  const r = tab.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
   if (to === 'arcade') return blocks(x, y, change);
   const sheet = document.createElement('div'), far = Math.hypot(Math.max(x, innerWidth - x), innerHeight) + 40;
   sheet.className = 'sweep'; document.body.append(sheet);

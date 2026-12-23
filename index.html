@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Plyon Games</title>
 <meta name="description" content="Über 100 Spiele direkt im Browser, alleine oder mit Freunden.">
-<meta name="theme-color" content="#0b1020">
+<meta name="theme-color" content="#f6f8f9">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="https://wuppiest.github.io/Plyon-Games/apple-touch-icon.png?3">
 <meta name="mobile-web-app-capable" content="yes">
@@ -34,8 +34,10 @@
 </head>
 <body>
 <nav class="areas" aria-label="Bereich">
-  <a href="./" data-area="modern">Plyon Games</a>
-  <a href="#arcade" data-area="arcade">Arcade</a>
+  <div class="switch">
+    <a href="./" data-area="modern">Plyon Games</a>
+    <a href="#arcade" data-area="arcade">Arcade</a>
+  </div>
 </nav>
 
 <div id="library" class="library" hidden>

@@ -1,7 +1,8 @@
-/* Gemeinsam für beide Bereiche: Schriften, Reiter oben, Gerüst der Spielansicht. Aussehen: modern.css (Plyon Games) und style.css (Arcade). */
+/* Gemeinsam für beide Bereiche: Schriften, Umschalter oben, Gerüst der Spielansicht. Aussehen: modern.css (Plyon Games) und style.css (Arcade). */
 @font-face{font-family:Pixel;src:url(fonts/pixelify.woff2) format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:"Plyon Sans";src:url(fonts/plyon-sans.woff2) format("woff2");font-weight:400 800;font-stretch:100% 125%;font-display:swap}
-:root{--strip:42px;--top:calc(var(--strip) + env(safe-area-inset-top))}
+:root{--gap:8px;--strip:calc(38px + var(--gap)*2);--top:calc(var(--strip) + env(safe-area-inset-top))}
+@media (min-width:941px){:root{--gap:14px}}
 *{box-sizing:border-box;margin:0}
 [hidden]{display:none!important}
 html{overscroll-behavior-y:none;-webkit-text-size-adjust:100%}
@@ -11,22 +12,14 @@ button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:tran
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .wait :is(#library,#hall){visibility:hidden}
 
-/* Reiter am oberen Rand. Jeder sieht schon aus wie sein Bereich, der offene geht in die Seite über. */
-.areas{position:sticky;top:0;z-index:6;height:var(--top);display:flex;align-items:flex-end;gap:14px;padding:0 calc(14px + env(safe-area-inset-right)) 0 calc(14px + env(safe-area-inset-left));background:var(--under)}
-.areas a{--t:#eef2f2;position:relative;display:grid;place-items:center;height:32px;padding:0 18px;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:height .18s}
-.areas a::before,.areas a::after{content:"";position:absolute;bottom:0;width:10px;height:10px;opacity:0}
-.areas a::before{right:100%}.areas a::after{left:100%}
-.areas a[aria-current]{--t:var(--tab);height:36px}
-.areas a[aria-current]::before,.areas a[aria-current]::after{opacity:1}
-.areas a[data-area=modern]{border-radius:10px 10px 0 0;background:var(--t);color:#11242b;font:640 15px/1 "Plyon Sans",system-ui,sans-serif;font-stretch:116%;letter-spacing:-.01em}
-.areas a[data-area=modern]::before{background:radial-gradient(circle at 0 0,transparent 9.5px,var(--t) 10px)}
-.areas a[data-area=modern]::after{background:radial-gradient(circle at 100% 0,transparent 9.5px,var(--t) 10px)}
-.areas a[data-area=arcade]{--t:#2a3970;color:#f3e9d2;font:500 19px/1 Pixel,monospace;transition-timing-function:steps(3);
-  background:linear-gradient(var(--t),var(--t)) 8px 0/calc(100% - 16px) 100% no-repeat,linear-gradient(var(--t),var(--t)) 4px 4px/calc(100% - 8px) 100% no-repeat,linear-gradient(var(--t),var(--t)) 0 8px/100% 100% no-repeat}
-.areas a[data-area=arcade][aria-current]{--t:var(--tab)}
-.areas a[data-area=arcade]::before{width:8px;height:8px;background:linear-gradient(var(--t),var(--t)) 0 4px/8px 4px no-repeat,linear-gradient(var(--t),var(--t)) 4px 0/4px 4px no-repeat}
-.areas a[data-area=arcade]::after{width:8px;height:8px;background:linear-gradient(var(--t),var(--t)) 0 4px/8px 4px no-repeat,linear-gradient(var(--t),var(--t)) 0 0/4px 4px no-repeat}
-@media (hover:hover){.areas a:not([aria-current]):hover{height:38px}}
+/* Umschalter am oberen Rand: hier Lage und Maße, das Aussehen steht in modern.css und style.css. Beide Hälften sehen immer aus wie der offene Bereich. */
+.areas{position:sticky;top:0;z-index:6;height:var(--top);padding:calc(var(--gap) + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) 0 calc(14px + env(safe-area-inset-left))}
+.switch{position:relative;display:grid;grid-template-columns:1fr 1fr;max-width:288px;height:38px;margin:0 auto}
+.switch::before{content:"";position:absolute;left:var(--in,0px);top:var(--in,0px);bottom:var(--in,0px);width:calc(50% - var(--in,0px));transition:transform .2s cubic-bezier(.3,.7,.2,1)}
+.switch:has([data-area=arcade][aria-current])::before{transform:translateX(100%)}
+.switch a{position:relative;display:grid;place-items:center;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.switch a::after{content:"";position:absolute;inset:calc(var(--gap)*-1) 0} /* tippen geht auf der ganzen Höhe der Leiste */
+@media (prefers-reduced-motion:reduce){.switch::before{transition:none}}
 
 /* Spielansicht */
 .player{position:fixed;inset:0;z-index:10;background:#000;display:flex;flex-direction:column}

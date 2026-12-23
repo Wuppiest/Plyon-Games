@@ -22,8 +22,16 @@ canvas,.crt img,.cover img{image-rendering:pixelated;display:block}
 .btn.gold{--c:var(--gold);--hi:#f7d98a;--lo:#b7842f;color:#2a1c08}
 .btn.small{min-height:40px;font-size:18px;padding:0 14px}
 
-/* Reiter oben, siehe base.css */
-.areas{--under:#05070f;--tab:#2a2232}
+/* Umschalter oben: hängt über dem Leuchtschild an der Wand, die bis an den Rand durchläuft (Streifen wie in scene.js) */
+:root{--strip:calc(42px + var(--gap)*2)}
+.areas{background:#2a2232 repeating-linear-gradient(90deg,transparent 0 calc(var(--p)*3),#2f2639 0 calc(var(--p)*6),transparent 0 calc(var(--p)*9))}
+.down .areas{box-shadow:inset 0 -4px #8a5a33,0 4px var(--ink)}
+.switch{top:1px;height:36px;background:#0d0a14;box-shadow:0 -4px var(--ink),0 4px var(--ink),-4px 0 var(--ink),4px 0 var(--ink);font:500 19px/1 Pixel,monospace}
+.switch::before{background:var(--cream);box-shadow:inset 0 4px #fffaf0,inset 0 -4px #b9ab8c;transition-timing-function:steps(4)}
+.switch a{color:#a99cc0;transition:color 0s .1s} /* wenn der Schalter halb drüben ist */
+.switch a[aria-current]{color:#10131f}
+.switch a:focus-visible{outline-offset:0}
+@media (hover:hover){.switch a:not([aria-current]):hover{color:var(--cream)}}
 
 /* Halle */
 .hero{position:relative;height:calc(var(--p)*var(--hero-h,166));overflow:hidden}

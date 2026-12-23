@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="assets/base.css">
 <link rel="stylesheet" href="assets/modern.css">
 <style>
-.text{max-width:720px;margin:auto;padding:36px 20px 64px}
+.text{max-width:720px;margin:auto;padding:calc(36px + env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) 64px max(20px,env(safe-area-inset-left))}
 .text h1{font:680 40px/1.1 "Plyon Sans",system-ui,sans-serif;font-stretch:118%;letter-spacing:-.03em;margin:28px 0 12px}
 .text h2{margin:34px 0 6px}
 .text p,.text li{max-width:65ch}.text ul{padding-left:20px}
