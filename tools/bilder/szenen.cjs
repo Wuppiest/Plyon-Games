@@ -39,6 +39,8 @@ module.exports={
   (G,W)=>[[-.75,1.15,.35],[-.62,.55,-3.6],1],(G,W)=>[[-.5,1.15,.6],[-1.15,.35,-3.4],1]),
  zahnwerk:brett('zu-zweit/zahnwerk',2,17,()=>{froh=[1e9,0];M[0].position.set(-.6,.03,1);M[0].rotation.y=.3;M[1].position.set(1,.03,-1.1);M[1].rotation.y=-.2;stand={...stand,f:[16,8]};D=[[0,17],[0,12],[0,21],[1,13],[1,7],[1,6],[0,22],[1,3]].map(([p,i])=>({p,i,y:0,k:1,gold:0}))},
   (G,W)=>[[.15,1.35,3.9],[-.1,.75,.2],1],(G,W)=>[[-.9,1.3,4],[-1.55,.6,.2],1]),
+ huetchenjagd:brett('zu-zweit/huetchenjagd',4,26,()=>{const q=(s,i,x,z,a,y=.13)=>{const o=H0[s][i];Object.assign(o,{x,y,z,a,st:1,lauf:true})};H0.flat().forEach((o,i)=>{Object.assign(o,{x:-9+i,z:-30})});q(0,0,.1,4.2,.25,.55);q(1,0,1.15,2.1,.1);q(2,0,-1.2,2,.3);q(3,0,-2.4,3.3,.5);q(0,1,2.4,.6,-.2);q(2,1,0,-1.4,.1);PUNKT.netz.visible=false;for(const o of H0.flat())o.y+=.02;WU.g.position.set(-1.15,.42,4.3);WU.g.quaternion.setFromEuler(new THREE.Euler(.1,.5,0))},
+  (G,W)=>[[.15,1.05,7],[0,.95,3.4],1],(G,W)=>[[-.1,1.1,7],[-1.05,.8,3.4],1]),
  bibergraben:brett('zu-zweit/bibergraben',2,30,()=>{},
   (G,W)=>{const f=biber[0].f;f.position.set(.5,0,4.75);f.rotation.y=.25;biber[1].f.position.set(-1.6,0,-3.9);return[[1.1,1.7,7.6],[.4,1.05,3.4]]},
   (G,W)=>{const f=biber[0].f;f.position.set(1.2,0,4.75);f.rotation.y=.1;biber[1].f.position.set(-2.6,0,-3.9);return[[.7,1.65,8],[-.2,.95,3.4]]}),

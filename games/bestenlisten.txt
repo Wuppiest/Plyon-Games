@@ -12,6 +12,7 @@ ambossgrund: Siege in Folge | schwer=Schwere Bots, mittel=Mittlere Bots
 bibergraben: Siege in Folge | schwer=Schwere Bots, mittel=Mittlere Bots
 dachsbau: Siege in Folge | schwer=Schwere Bots, mittel=Mittlere Bots
 hafenkran: Siege in Folge | schwer=Schwere Bots, mittel=Mittlere Bots
+huetchenjagd: Siege in Folge | schwer=Schwere Bots, mittel=Mittlere Bots
 kaminkehrer: Siege in Folge | schwer=Schwere Bots, mittel=Mittlere Bots
 laternenfest: Siege in Folge | schwer=Schwere Bots, mittel=Mittlere Bots
 leuchtturmwacht: Siege in Folge | schwer=Schwere Bots, mittel=Mittlere Bots

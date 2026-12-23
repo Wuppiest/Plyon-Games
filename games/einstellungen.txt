@@ -17,7 +17,7 @@ zu-dritt/gezeitenblatt: ziel=Punkte zum Sieg: 100, 150, 200*, 250, 300; stapeln=
 zu-viert/gezeitenblatt: ziel=Punkte zum Sieg: 100, 150, 200, 250*, 300; stapeln=Ziehkarten stapeln: ja*, nein
 hafenkran: ziel=Punkte zum Sieg: 10, 15*, 20
 heuhatz: runden=Runden: 1, 3*, 5, 7
-huetchenjagd: schlagzwang=Schlagzwang: ja, nein*
+huetchenjagd: huete=Hütchen: 2, 3*, 4; extra=Besondere Felder: ja*, nein; schlagzwang=Schlagzwang: ja, nein*
 kadaverkante: runden=Runden: 8, 12*, 16; blut=Blut: ja*, nein
 kaminkehrer: runden=Runden: 7, 10*, 14
 leuchtturmwacht: ziel=Punkte zum Sieg: 6, 10*, 14

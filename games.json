@@ -1486,27 +1486,55 @@
   "id": "zu-zweit/huetchenjagd",
   "title": "Hütchenjagd",
   "category": "Multiplayer",
-  "path": "games/gegen-den-Bot/huetchenjagd.html",
-  "info": "Würfeln, laufen, rauswerfen! Bring als Erster alle vier Hütchen nach Hause.",
+  "path": "games/zu-zweit/huetchenjagd.html",
+  "info": "Würfeln, hüpfen, rauswerfen! Bring deine Hütchen rund um den Baumstumpf und als Erster nach Hause. Für zwei bis vier.",
   "cover": "games/zu-zweit/huetchenjagd.webp",
   "wide": "games/zu-zweit/huetchenjagd-breit.webp",
   "logo": "games/zu-zweit/huetchenjagd-schrift.webp",
   "online": {
    "2": "games/zu-zweit/huetchenjagd.html",
-   "3": "games/zu-dritt/huetchenjagd.html",
-   "4": "games/zu-viert/huetchenjagd.html"
+   "3": "games/zu-zweit/huetchenjagd.html",
+   "4": "games/zu-zweit/huetchenjagd.html"
   },
-  "also": [
-   "gegen-den-Bot/huetchenjagd",
-   "zu-dritt/huetchenjagd",
-   "zu-viert/huetchenjagd"
-  ],
   "studio": "Phion Studios",
-  "color": "#cf4a2c",
-  "shade": "#4b2f1e",
+  "board": {
+   "unit": "Siege in Folge",
+   "modes": [
+    [
+     "schwer",
+     "Schwere Bots"
+    ],
+    [
+     "mittel",
+     "Mittlere Bots"
+    ]
+   ]
+  },
+  "color": "#2f8f46",
+  "shade": "#635d4a",
+  "top": true,
   "added": "2026-12-21",
   "settings": {
    "2": [
+    {
+     "key": "huete",
+     "name": "Hütchen",
+     "values": [
+      2,
+      3,
+      4
+     ],
+     "std": 3
+    },
+    {
+     "key": "extra",
+     "name": "Besondere Felder",
+     "values": [
+      true,
+      false
+     ],
+     "std": true
+    },
     {
      "key": "schlagzwang",
      "name": "Schlagzwang",
@@ -1519,6 +1547,25 @@
    ],
    "3": [
     {
+     "key": "huete",
+     "name": "Hütchen",
+     "values": [
+      2,
+      3,
+      4
+     ],
+     "std": 3
+    },
+    {
+     "key": "extra",
+     "name": "Besondere Felder",
+     "values": [
+      true,
+      false
+     ],
+     "std": true
+    },
+    {
      "key": "schlagzwang",
      "name": "Schlagzwang",
      "values": [
@@ -1529,6 +1576,25 @@
     }
    ],
    "4": [
+    {
+     "key": "huete",
+     "name": "Hütchen",
+     "values": [
+      2,
+      3,
+      4
+     ],
+     "std": 3
+    },
+    {
+     "key": "extra",
+     "name": "Besondere Felder",
+     "values": [
+      true,
+      false
+     ],
+     "std": true
+    },
     {
      "key": "schlagzwang",
      "name": "Schlagzwang",
@@ -1550,6 +1616,35 @@
      "schwer"
     ],
     "std": "mittel"
+   },
+   {
+    "key": "gegner",
+    "name": "Gegner",
+    "values": [
+     1,
+     2,
+     3
+    ],
+    "std": 1
+   },
+   {
+    "key": "huete",
+    "name": "Hütchen",
+    "values": [
+     2,
+     3,
+     4
+    ],
+    "std": 3
+   },
+   {
+    "key": "extra",
+    "name": "Besondere Felder",
+    "values": [
+     true,
+     false
+    ],
+    "std": true
    },
    {
     "key": "schlagzwang",

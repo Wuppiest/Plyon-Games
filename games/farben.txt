@@ -27,7 +27,7 @@ glasgarten: #3f9a78 #332f26 oben
 hafenkran: #2a83d6 #47463b oben
 heuhatz: #c4341f #ddd1a8
 hollow-toll: #a06d2a #100904
-huetchenjagd: #cf4a2c #4b2f1e
+huetchenjagd: #2f8f46 #635d4a oben
 kadaverkante: #6f9a3a #242021
 kaminkehrer: #d9602f #4c2d24
 kernschutz: #1fa8c9 #05040b

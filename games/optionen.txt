@@ -7,7 +7,7 @@ zu-zweit/dachsbau: bot=Bot: leicht, mittel*, schwer; gegner=Gegner: 1*, 2, 3; ru
 gegen-den-Bot/faltfeld: bot=Bot: leicht, mittel*, schwer
 gegen-den-Bot/gezeitenblatt: bot=Bot: leicht, mittel*, schwer; ziel=Punkte zum Sieg: 100, 150*, 200, 250, 300; stapeln=Ziehkarten stapeln: ja*, nein
 zu-zweit/hafenkran: bot=Bot: leicht, mittel*, schwer; gegner=Gegner: 1*, 2, 3; ziel=Punkte zum Sieg: 10, 15*, 20
-gegen-den-Bot/huetchenjagd: bot=Bot: leicht, mittel*, schwer; schlagzwang=Schlagzwang: ja, nein*
+zu-zweit/huetchenjagd: bot=Bot: leicht, mittel*, schwer; gegner=Gegner: 1*, 2, 3; huete=Hütchen: 2, 3*, 4; extra=Besondere Felder: ja*, nein; schlagzwang=Schlagzwang: ja, nein*
 zu-zweit/kaminkehrer: bot=Bot: leicht, mittel*, schwer; gegner=Gegner: 1*, 2, 3; runden=Runden: 7, 10*, 14
 zu-zweit/laternenfest: bot=Bot: leicht, mittel*, schwer; gegner=Gegner: 1*, 2, 3
 zu-zweit/leuchtturmwacht: bot=Bot: leicht, mittel*, schwer; ziel=Punkte zum Sieg: 6, 10*, 14

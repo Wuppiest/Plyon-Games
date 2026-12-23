@@ -25,7 +25,7 @@
  "zu-zweit/hafenkran": { "t": "Hafen|kran", "f": "russo-one", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#0c2c4d", "b": "#ffffff", "c": "#2a83d6", "n": 0, "over": 1 },
  "zu-dritt/heuhatz": { "t": "Heu|hatz", "f": "irish-grover", "h": [0.5, 0.42, 1], "q": [0.5, 0.5, 1], "p": "u", "a": "#7d2412", "c": "#c4341f", "hm": 0.34, "n": 0 },
  "horror/hollow-toll": { "t": "Hollow|Toll", "f": "limelight", "h": [0.52, 0.5, 1], "q": [0.4, 0.45, 1.25], "p": "u", "a": "#f0c878", "c": "#a06d2a", "hm": 0.3 },
- "zu-zweit/huetchenjagd": { "t": "Hütchen|jagd", "f": "bagel-fat-one", "h": [0.5, 0.7, 1], "q": [0.42, 0.52, 1.35], "p": "u", "a": "#ffd79a", "c": "#cf4a2c", "hm": 0.3, "n": 0.2, "over": 1 },
+ "zu-zweit/huetchenjagd": { "t": "Hütchen|jagd", "f": "bagel-fat-one", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#ffffff", "c": "#2f8f46", "n": 0.15, "over": 1, "nc": "#1c5a34" },
  "zu-viert/kadaverkante": { "t": "Kadaver|kante", "f": "rubik-distressed", "h": [0.5, 0.52, 1], "q": [0.32, 0.42, 1.4], "p": "u", "a": "#a8d84e", "c": "#6f9a3a", "fx": "brightness(1.2)" },
  "zu-zweit/kaminkehrer": { "t": "Kamin|kehrer", "f": "carter-one", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "u", "a": "#fff1d6", "c": "#d9602f", "n": 0.55, "nc": "#6a2412", "hm": 0.27 },
  "arcade/kernschutz": { "t": "Kern|schutz", "f": "audiowide", "h": [0.4986, 0.56, 2.9], "q": [0.455, 0.56, 3.4], "p": "u", "a": "#7ff0ff", "c": "#1fa8c9", "fx": "brightness(1.25)", "n": 0.3 },

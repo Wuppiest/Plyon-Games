@@ -3,7 +3,6 @@ zu-dritt/garbenturm
 zu-dritt/gezeitenblatt
 zu-dritt/glasgarten
 zu-dritt/heuhatz 2-4
-zu-dritt/huetchenjagd
 zu-dritt/lianenflug 2-4
 zu-dritt/perlenspiegel
 zu-dritt/sandschlund
@@ -14,7 +13,6 @@ zu-viert/dachgebot
 zu-viert/dinohupf 2-4
 zu-viert/folianten
 zu-viert/gezeitenblatt
-zu-viert/huetchenjagd
 zu-viert/kadaverkante
 zu-viert/nussflitzer 2-4
 zu-viert/schneewalze 2-4
@@ -26,7 +24,7 @@ zu-zweit/eisenbrut
 zu-zweit/faltfeld
 zu-zweit/gezeitenblatt
 zu-zweit/hafenkran 2-4
-zu-zweit/huetchenjagd
+zu-zweit/huetchenjagd 2-4
 zu-zweit/kaminkehrer 2-4
 zu-zweit/laternenfest 2-4
 zu-zweit/leuchtturmwacht 2-2
