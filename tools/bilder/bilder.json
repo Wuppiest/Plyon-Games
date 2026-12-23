@@ -56,7 +56,7 @@
  "zu-zweit/schach3d": { "t": "Schach|3D", "f": "playfair-display", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#fff3d6", "c": "#2f7a5c", "hm": 0.24, "n": 0.55, "nc": "#2a1208" },
  "simulation/schienenbaron": { "t": "Schienen|baron", "f": "alfa-slab-one", "h": [0.5, 0.36, 1], "q": [0.45, 0.48, 1.1], "p": "o", "a": "#0c3a5e", "b": "#ffffff", "c": "#d0432c", "hm": 0.3, "n": 0.35, "over": 1 },
  "zu-viert/schneewalze": { "t": "Schnee|walze", "f": "dela-gothic-one", "h": [0.5, 0.56, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#ffffff", "b": "#1d3f6b", "c": "#3f86c8", "hm": 0.3, "n": 0.2, "nc": "#1f5fa8" },
- "zu-zweit/schollensprung": { "t": "Schollen|sprung", "f": "bagel-fat-one", "h": [0.52, 0.74, 1.7], "q": [0.45, 0.66, 1.9], "p": "u", "a": "#e9f7ff", "c": "#2a78b8", "n": 0, "over": 1 },
+ "zu-zweit/schollensprung": { "t": "Schollen|sprung", "f": "bagel-fat-one", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "u", "a": "#ffffff", "c": "#d9643c", "s": "#274a80", "hm": 0.17, "nc": "#1c3a68" },
  "puzzle/schrottgarten": { "t": "Schrott|garten", "f": "russo-one", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#ffe9a8", "c": "#c8602a", "s": "#4a2a12", "n": 0.5, "nc": "#5a3a1a" },
  "rennen/shopping-drifters": { "t": "Shopping|Drifters", "f": "racing-sans-one", "h": [0.45, 0.56, 1.02], "q": [0.55, 0.48, 1.04], "p": "u", "a": "#c81824", "c": "#2f62c8", "n": 0.75 },
  "simulation/shovel-sand": { "t": "Shovel|Sand", "f": "ranchers", "h": [0.5, 0.42, 1], "q": [0.6, 0.52, 1.08], "p": "o", "a": "#8a3418", "c": "#cf7434", "hm": 0.3, "n": 0, "over": 1 },

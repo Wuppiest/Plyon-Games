@@ -32,7 +32,7 @@ zu-zweit/pilzpost 2-4
 zu-zweit/polarmix 2-4
 zu-zweit/porzellanmaske
 zu-zweit/schach3d
-zu-zweit/schollensprung
+zu-zweit/schollensprung 2-4
 zu-zweit/werbinich
 zu-zweit/zahnwerk 2-2
 karten/blackjack 2-4

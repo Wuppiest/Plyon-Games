@@ -58,7 +58,7 @@ sandschlund: #c96a2c #603b21
 schach3d: #2f7a5c #4a4743 oben
 schienenbaron: #d0432c #385d4a oben
 schneewalze: #3f86c8 #eff1f1 oben
-schollensprung: #2a78b8 #29475d
+schollensprung: #d9643c #274a80
 schrottgarten: #c8602a #4a2a12 oben
 shopping-drifters: #2f62c8 #e8e3d9
 shovel-sand: #cf7434 #e4ccac oben

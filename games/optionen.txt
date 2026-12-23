@@ -18,7 +18,7 @@ gegen-den-Bot/nachtzug-13: bot=Bot: leicht, mittel*, schwer; runden=Runden: 1, 3
 zu-zweit/pilzpost: bot=Bot: leicht, mittel*, schwer; gegner=Gegner: 1*, 2, 3; ziel=Punkte zum Sieg: 8, 12*, 16
 zu-zweit/polarmix: bot=Bot: leicht, mittel*, schwer; gegner=Gegner: 1*, 2, 3; ziel=Punkte zum Sieg: 15, 25*, 40
 gegen-den-Bot/schach3d: bot=Bot: leicht, mittel*, schwer
-gegen-den-Bot/schollensprung: bot=Bot: leicht, mittel*, schwer
+zu-zweit/schollensprung: bot=Bot: leicht, mittel*, schwer; gegner=Gegner: 1*, 2, 3; feld=Eisfeld: klein*, groß
 gegen-den-Bot/werbinich: bot=Bot: leicht, mittel*, schwer
 zu-zweit/zahnwerk: bot=Bot: leicht, mittel*, schwer; ziel=Uhren zum Sieg: 2, 3*, 5
 zu-dritt/heuhatz: bot=Bots: leicht, mittel*, schwer; runden=Runden: 1, 3*, 5, 7

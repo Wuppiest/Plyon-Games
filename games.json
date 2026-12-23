@@ -3312,22 +3312,68 @@
   "id": "zu-zweit/schollensprung",
   "title": "Schollensprung",
   "category": "Multiplayer",
-  "path": "games/gegen-den-Bot/schollensprung.html",
-  "info": "Spring mit deinem Pinguin und lass danach eine Eisscholle versinken. Wer nicht mehr springen kann, verliert.",
+  "path": "games/zu-zweit/schollensprung.html",
+  "info": "Spring mit deinem Pinguin von Scholle zu Scholle und lass das Eis neben den anderen versinken. Wer nicht mehr springen kann, geht baden. Für zwei bis vier.",
   "cover": "games/zu-zweit/schollensprung.webp",
   "wide": "games/zu-zweit/schollensprung-breit.webp",
   "logo": "games/zu-zweit/schollensprung-schrift.webp",
-  "mp": true,
   "online": {
-   "2": "games/zu-zweit/schollensprung.html"
+   "2": "games/zu-zweit/schollensprung.html",
+   "3": "games/zu-zweit/schollensprung.html",
+   "4": "games/zu-zweit/schollensprung.html"
   },
-  "also": [
-   "gegen-den-Bot/schollensprung"
-  ],
   "studio": "Phion Studios",
-  "color": "#2a78b8",
-  "shade": "#29475d",
+  "board": {
+   "unit": "Siege in Folge",
+   "modes": [
+    [
+     "schwer",
+     "Schwere Bots"
+    ],
+    [
+     "mittel",
+     "Mittlere Bots"
+    ]
+   ]
+  },
+  "color": "#d9643c",
+  "shade": "#274a80",
   "added": "2026-12-21",
+  "settings": {
+   "2": [
+    {
+     "key": "feld",
+     "name": "Eisfeld",
+     "values": [
+      "klein",
+      "groß"
+     ],
+     "std": "klein"
+    }
+   ],
+   "3": [
+    {
+     "key": "feld",
+     "name": "Eisfeld",
+     "values": [
+      "klein",
+      "groß"
+     ],
+     "std": "klein"
+    }
+   ],
+   "4": [
+    {
+     "key": "feld",
+     "name": "Eisfeld",
+     "values": [
+      "klein",
+      "groß"
+     ],
+     "std": "klein"
+    }
+   ]
+  },
   "options": [
    {
     "key": "bot",
@@ -3338,6 +3384,25 @@
      "schwer"
     ],
     "std": "mittel"
+   },
+   {
+    "key": "gegner",
+    "name": "Gegner",
+    "values": [
+     1,
+     2,
+     3
+    ],
+    "std": 1
+   },
+   {
+    "key": "feld",
+    "name": "Eisfeld",
+    "values": [
+     "klein",
+     "groß"
+    ],
+    "std": "klein"
    }
   ]
  },
