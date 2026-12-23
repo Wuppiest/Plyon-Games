@@ -847,7 +847,7 @@
   "title": "Erntetakt",
   "category": "Geschick",
   "path": "games/geschick/erntetakt.html",
-  "info": "Rhythmusspiel zum Erntefest: Tipp genau mit der Trommel und füll die Körbe.",
+  "info": "Rhythmusspiel zum Erntefest: Tipp im Takt, lass die Krähen vorbei und trommel auf die Riesenfrucht. 20 Lieder und eine endlose Nacht.",
   "cover": "games/geschick/erntetakt.webp",
   "wide": "games/geschick/erntetakt-breit.webp",
   "logo": "games/geschick/erntetakt-schrift.webp",
@@ -856,7 +856,7 @@
    "unit": "Punkte"
   },
   "color": "#df842a",
-  "shade": "#d5cb8f",
+  "shade": "#dda490",
   "top": true,
   "added": "2026-12-21"
  },

@@ -12,7 +12,7 @@ dinohupf: #c9481c #6a361d
 dummy-massaker: #d99f10 #232428 oben
 eis-racer: #2b8fd0 #343133
 eisenbrut: #b9552a #422a18 oben
-erntetakt: #df842a #d5cb8f oben
+erntetakt: #df842a #dda490 oben
 fabelfutter: #cf3f3a #727676 oben
 faltfeld: #c9633c #f0e8dd
 farbflut: #df2468 #d2e1bf oben

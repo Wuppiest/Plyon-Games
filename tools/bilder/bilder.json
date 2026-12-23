@@ -10,7 +10,7 @@
  "action/dummy-massaker": { "t": "Dummy|Massaker", "f": "rubik-distressed", "h": [0.58, 0.55, 1.08], "q": [0.5, 0.5, 1.1], "p": "o", "a": "#ffc61a", "c": "#d99f10" },
  "rennen/eis-racer": { "t": "Eis-|Racer", "f": "racing-sans-one", "h": [0.5, 0.45, 1], "q": [0.48, 0.5, 1.05], "p": "u", "a": "#ffffff", "c": "#2b8fd0" },
  "zu-zweit/eisenbrut": { "t": "Eisen|brut", "f": "grenze-gotisch", "h": [0.5, 0.7, 1.45], "q": [0.43, 0.72, 2.3], "p": "o", "a": "#ffd9a0", "c": "#b9552a" },
- "geschick/erntetakt": { "t": "Ernte|takt", "f": "ranchers", "h": [0.5, 0.32, 1], "q": [0.45, 0.5, 1.05], "p": "o", "a": "#5b2a0c", "c": "#df842a", "hm": 0.25, "n": 0.2, "over": 1 },
+ "geschick/erntetakt": { "t": "Ernte|takt", "f": "ranchers", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#5b2a0c", "c": "#df842a", "hm": 0.22, "n": 0.2, "over": 1 },
  "geschick/fabelfutter": { "t": "Fabel|futter", "f": "bungee", "h": [0.6, 0.5, 1.5], "q": [0.56, 0.62, 1.35], "p": "o", "a": "#ffd23f", "c": "#cf3f3a" },
  "zu-zweit/faltfeld": { "t": "Falt|feld", "f": "gloock", "h": [0.5, 0.72, 1.12], "q": [0.45, 0.5, 1.7], "p": "u", "a": "#b5452c", "c": "#c9633c", "hm": 0.3, "n": 0, "over": 1 },
  "geschick/farbflut": { "t": "Farb|flut", "f": "rubik-wet-paint", "h": [0.5, 0.4, 1.05], "q": [0.45, 0.5, 1.12], "p": "o", "a": "#cf0f5c", "c": "#df2468", "hm": 0.3, "n": 0.6, "over": 1 },
