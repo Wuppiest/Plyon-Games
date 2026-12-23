@@ -6,8 +6,6 @@ import { call, getName, read, setName, socket, token, write } from './api.js';
 const ROOM = 'plyon.room'; // letzter Raum, zum Zurückkommen
 const OWN = 'plyon.eigen'; // was jeder nur für sich einstellt, z. B. { ansicht: '2D' } (Schach schreibt es auch selbst)
 const CODE = /^[A-HJKMNP-Z2-9]{6}$/;
-// Diese Spiele würfeln bei jedem ein eigenes Brett aus. Mit dem ersten Zug bekommen die anderen deshalb das echte per start.
-const OWN_BOARD = /\/leuchtturmwacht$/;
 export const readCode = s => { const c = String(s).trim().toUpperCase().match(/(?:RAUM=)?([A-Z0-9]{6})$/)?.[1] ?? ''; return CODE.test(c) ? c : ''; };
 
 const COUNT = { 2: 'zu zweit', 3: 'zu dritt', 4: 'zu viert' };
@@ -231,7 +229,7 @@ export function createOnline({ find, card, color, onGame, onRoom, onStart, onClo
     if (r.status === 'done') queue = [];
     outbox = r.status === 'done' ? [] : outbox.filter(m => m.t !== 'move' || m.ver >= r.ver);
     if (!ready) return;
-    if (r.ver > ver || r.status === 'done' && !over) { ver = r.ver; over = r.status === 'done'; r.ver === 1 && r.seat && OWN_BOARD.test(r.game) ? begin() : post({ type: 'plyon:mp:update', ...shape() });
+    if (r.ver > ver || r.status === 'done' && !over) { ver = r.ver; over = r.status === 'done'; post({ type: 'plyon:mp:update', ...shape() });
       // Manche passen ihr Brett erst dann richtig ein, wenn es wirklich da ist
       if (r.ver === 1) setTimeout(() => frame?.contentWindow?.dispatchEvent(new Event('resize')), 150);
     }
@@ -257,7 +255,9 @@ export function createOnline({ find, card, color, onGame, onRoom, onStart, onClo
       old = queue[0];
     }, 5000);
   }
-  const begin = () => post({ type: 'plyon:mp:start', seat: room.seat, host: lead, names: room.players.map(p => p.name), settings: { ...chosen(), ...Object.fromEntries(spec().filter(s => s.own).map(s => [s.key, current(s)])) }, ...shape() });
+  // keim: für alle gleich und in jeder Runde anders, damit sich das Spiel daraus dasselbe Brett würfeln kann
+  const seed = () => [...code + round].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261) % 2147483647;
+  const begin = () => post({ type: 'plyon:mp:start', keim: seed(), seat: room.seat, host: lead, names: room.players.map(p => p.name), settings: { ...chosen(), ...Object.fromEntries(spec().filter(s => s.own).map(s => [s.key, current(s)])) }, ...shape() });
   function attach(f) {
     frame = f; ready = false;
     note = el('div', { className: 'net', role: 'status', hidden: true });

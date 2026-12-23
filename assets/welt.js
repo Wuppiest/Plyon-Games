@@ -59,6 +59,7 @@ window.Welt = (() => {
       }
       return g;
     },
+    prisma: (punkte, t = .1) => new T.ExtrudeGeometry(new T.Shape(punkte.map(p => new T.Vector2(p[0], p[1]))), { depth: t, bevelEnabled: false }).translate(0, 0, -t / 2), // Vieleck mit Dicke, steht aufrecht
     stein(seed = 1, r = 1, d = 1) { const z = zufall(seed), g = new T.IcosahedronGeometry(r, d), p = g.attributes.position, m = new Map(); for (let i = 0; i < p.count; i++) { const k = [p.getX(i), p.getY(i), p.getZ(i)].map(v => v.toFixed(3)).join(); if (!m.has(k)) m.set(k, .78 + z() * .36); const f = m.get(k); p.setXYZ(i, p.getX(i) * f, p.getY(i) * f * .82, p.getZ(i) * f); } g.computeVertexNormals(); return g; },
   };
   function bau(teile) {
@@ -289,5 +290,10 @@ window.Welt = (() => {
     return { R, S, K, hemi, sonne, richtung, kuppel, fern, uhr, folge, stimmung, niederschlag, viele, endlos, netz, gras, funken, konfetti, spur, wasser, schild, schweb, kamera, bild, passt, wahl, nebel: S.fog,
       wackeln(k = 1) { beben = Math.min(1.6, Math.max(beben, k)); }, zoom(k) { if (Math.abs(k - zoom) > .002) { zoom = k; linse(); } }, springe() { erst = true; }, get zeit() { return uhr.value; }, get stufe() { return stufe; } };
   }
-  return { neu, mat, bau, G, natur, gelaende, zufall, klemm, misch, sanft, lin, uhr, TAU };
+  /* Gemalte Kacheln als Bild fürs Material: malen(stift, größe), wdh = wie oft nebeneinander. pflaster malt Steine in Grau, die Farbe kommt vom Material */
+  const kachel = (malen, wdh = 1, g = 128) => { const c = document.createElement('canvas'); c.width = c.height = g; malen(c.getContext('2d'), g); const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(wdh, wdh); t.encoding = T.sRGBEncoding; t.anisotropy = 4; return t; };
+  const pflaster = (wdh = 8, reihen = 6) => kachel((s, g) => { const r = zufall(5), h = g / reihen; s.fillStyle = '#a8a29c'; s.fillRect(0, 0, g, g); for (let j = 0; j < reihen; j++) for (let i = -1; i < reihen; i++) { const v = 214 + r() * 41 | 0, x = (i + j % 2 / 2) * h, n = i < 0 ? 0 : v; if (i < 0 && !(j % 2)) continue; s.fillStyle = `rgb(${i < 0 ? 235 : n},${i < 0 ? 235 : n},${i < 0 ? 235 : n})`; s.beginPath(); const e = h * .22, a = x + h * .06, b = j * h + h * .06, w = h * .88; s.moveTo(a + e, b); s.arcTo(a + w, b, a + w, b + w, e); s.arcTo(a + w, b + w, a, b + w, e); s.arcTo(a, b + w, a, b, e); s.arcTo(a, b, a + w, b, e); s.fill(); } }, wdh);
+  /* Weicher runder Lichtfleck zum Auflegen: Leuchtstoff mit dieser Farbe, addiert sich zum Boden */
+  const schein = (farbe = '#ffffff', mitte = .85) => new T.MeshBasicMaterial({ color: farbe, map: kachel((s, g) => { const v = s.createRadialGradient(g / 2, g / 2, 2, g / 2, g / 2, g / 2); v.addColorStop(0, `rgba(255,255,255,${mitte})`); v.addColorStop(.4, `rgba(255,255,255,${mitte * .38})`); v.addColorStop(1, 'rgba(255,255,255,0)'); s.fillStyle = v; s.fillRect(0, 0, g, g); }, 1, 64), transparent: true, blending: T.AdditiveBlending, depthWrite: false, fog: false, polygonOffset: true, polygonOffsetFactor: -2 });
+  return { neu, mat, bau, G, natur, gelaende, zufall, klemm, misch, sanft, lin, uhr, TAU, kachel, pflaster, schein };
 })();

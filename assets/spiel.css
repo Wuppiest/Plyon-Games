@@ -126,6 +126,25 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .sp-tafel .wert{text-align:right;font-weight:740;font-stretch:112%;font-size:19px}
 .sp-tafel .aus{opacity:.5}
 
+/* Brettspiele (tisch.js): unten steht, was zu tun ist, darunter die Knöpfe */
+.ti-unten{position:fixed;z-index:5;left:var(--l);right:var(--r);bottom:var(--u);display:grid;justify-items:center;gap:9px;pointer-events:none;transition:opacity .22s,transform .22s}
+.ti-unten.weg{opacity:0;transform:translateY(14px)}
+.ti-unten.weg *{pointer-events:none}
+.ti-hilfe{max-width:min(100%,560px);padding:7px 15px 8px;border-radius:9px;background:var(--glas);font-weight:600;line-height:1.3;text-align:center;text-wrap:balance}
+.ti-hilfe:empty{display:none}
+.ti-knoepfe{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;pointer-events:auto}
+.ti-knoepfe:empty{display:none}
+.ti-kn{display:flex;align-items:center;justify-content:center;gap:8px;min-width:52px;min-height:50px;padding:0 15px 0 12px;border:0;border-radius:10px;background:rgb(251 252 252/.95);color:var(--tinte);font-weight:640;box-shadow:0 5px 16px -6px rgb(4 14 20/.6);transition:transform .1s,background .15s}
+.ti-kn.an,.ti-kn.haupt{background:var(--c);color:var(--on)}
+.ti-kn:active{transform:scale(.96)}
+.ti-kn:disabled{opacity:.55}
+.ti-kn:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px rgb(8 20 26/.7)}
+@media (max-height:480px){.ti-unten{grid-auto-flow:column;justify-content:center;align-items:center}.ti-hilfe{font-size:15px}.ti-kn{min-height:44px}}
+.ti-regeln{list-style:none;padding:0;display:grid;gap:13px}
+.ti-regeln li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;line-height:1.38}
+.ti-regeln svg{width:34px;height:34px;padding:6px;border-radius:8px;background:var(--c);color:var(--on)}
+.ti-regeln b{display:block;font-weight:680}
+
 /* Steuerung mit dem Finger */
 .sp-steuer{position:fixed;inset:0;z-index:3;touch-action:none;pointer-events:none}
 .sp-steuer>*{pointer-events:auto}

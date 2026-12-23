@@ -20,19 +20,19 @@ zu-viert/nussflitzer 2-4
 zu-viert/schneewalze 2-4
 zu-viert/skizzo 2-4
 zu-zweit/ambossgrund
-zu-zweit/bibergraben
-zu-zweit/dachsbau
+zu-zweit/bibergraben 2-2
+zu-zweit/dachsbau 2-4
 zu-zweit/eisenbrut
 zu-zweit/faltfeld
 zu-zweit/gezeitenblatt
-zu-zweit/hafenkran
+zu-zweit/hafenkran 2-4
 zu-zweit/huetchenjagd
-zu-zweit/kaminkehrer
-zu-zweit/laternenfest
-zu-zweit/leuchtturmwacht
+zu-zweit/kaminkehrer 2-4
+zu-zweit/laternenfest 2-4
+zu-zweit/leuchtturmwacht 2-2
 zu-zweit/moosmarsch
 zu-zweit/nachtzug-13
-zu-zweit/pilzpost
+zu-zweit/pilzpost 2-4
 zu-zweit/polarmix
 zu-zweit/porzellanmaske
 zu-zweit/schach3d

@@ -33,6 +33,7 @@
       ownKeys: () => alle(),
       getOwnPropertyDescriptor: (t, k) => { const v = typeof k === 'string' ? t.getItem(k) : null; return v === null ? undefined : { value: v, enumerable: true, configurable: true, writable: true }; },
     });
+    if (art === 'localStorage') window.plyonSpeicher = (von, k) => echt.getItem(`spiel:${von}:${k}`); // alter Stand, wenn ein Spiel umgezogen ist
     try { Object.defineProperty(window, art, { value: eigen, configurable: true, enumerable: true }); } catch { /* dann eben gemeinsam */ }
   }
 })();

@@ -77,7 +77,7 @@
   "id": "zu-zweit/bibergraben",
   "title": "Bibergraben",
   "category": "Multiplayer",
-  "path": "games/gegen-den-Bot/bibergraben.html",
+  "path": "games/zu-zweit/bibergraben.html",
   "info": "Leite das Wasser von der Quelle in deinen Teich. Grab Gräben und versperr dem anderen Biber mit Dämmen den Weg.",
   "cover": "games/zu-zweit/bibergraben.webp",
   "wide": "games/zu-zweit/bibergraben-breit.webp",
@@ -85,19 +85,29 @@
   "online": {
    "2": "games/zu-zweit/bibergraben.html"
   },
-  "also": [
-   "gegen-den-Bot/bibergraben"
-  ],
   "studio": "Phion Studios",
+  "board": {
+   "unit": "Siege in Folge",
+   "modes": [
+    [
+     "schwer",
+     "Schwere Bots"
+    ],
+    [
+     "mittel",
+     "Mittlere Bots"
+    ]
+   ]
+  },
   "color": "#4fa83c",
-  "shade": "#b9ec9a",
+  "shade": "#494f27",
   "top": true,
   "added": "2026-12-21",
   "settings": {
    "2": [
     {
      "key": "ziel",
-     "name": "Punkte zum Sieg",
+     "name": "Tropfen zum Sieg",
      "values": [
       8,
       12,
@@ -120,7 +130,7 @@
    },
    {
     "key": "ziel",
-    "name": "Punkte zum Sieg",
+    "name": "Tropfen zum Sieg",
     "values": [
      8,
      12,
@@ -435,23 +445,59 @@
   "id": "zu-zweit/dachsbau",
   "title": "Dachsbau",
   "category": "Multiplayer",
-  "path": "games/gegen-den-Bot/dachsbau.html",
-  "info": "Der Winter kommt! Grab Tunnel durch den Hügel und bring mehr Vorräte in deinen Bau als der andere Dachs.",
+  "path": "games/zu-zweit/dachsbau.html",
+  "info": "Der Winter kommt! Grab Tunnel durch den Hügel, klau den anderen Dachsen die Vorräte und füll deinen Bau. Für zwei bis vier.",
   "cover": "games/zu-zweit/dachsbau.webp",
   "wide": "games/zu-zweit/dachsbau-breit.webp",
   "logo": "games/zu-zweit/dachsbau-schrift.webp",
   "online": {
-   "2": "games/zu-zweit/dachsbau.html"
+   "2": "games/zu-zweit/dachsbau.html",
+   "3": "games/zu-zweit/dachsbau.html",
+   "4": "games/zu-zweit/dachsbau.html"
   },
-  "also": [
-   "gegen-den-Bot/dachsbau"
-  ],
   "studio": "Phion Studios",
+  "board": {
+   "unit": "Siege in Folge",
+   "modes": [
+    [
+     "schwer",
+     "Schwere Bots"
+    ],
+    [
+     "mittel",
+     "Mittlere Bots"
+    ]
+   ]
+  },
   "color": "#c8452b",
-  "shade": "#425e25",
+  "shade": "#503816",
   "added": "2026-12-21",
   "settings": {
    "2": [
+    {
+     "key": "runden",
+     "name": "Runden",
+     "values": [
+      12,
+      15,
+      20
+     ],
+     "std": 15
+    }
+   ],
+   "3": [
+    {
+     "key": "runden",
+     "name": "Runden",
+     "values": [
+      12,
+      15,
+      20
+     ],
+     "std": 15
+    }
+   ],
+   "4": [
     {
      "key": "runden",
      "name": "Runden",
@@ -474,6 +520,16 @@
      "schwer"
     ],
     "std": "mittel"
+   },
+   {
+    "key": "gegner",
+    "name": "Gegner",
+    "values": [
+     1,
+     2,
+     3
+    ],
+    "std": 1
    },
    {
     "key": "runden",
@@ -1185,20 +1241,32 @@
   "id": "zu-zweit/hafenkran",
   "title": "Hafenkran",
   "category": "Multiplayer",
-  "path": "games/gegen-den-Bot/hafenkran.html",
-  "info": "Dein Schiff braucht drei Farben in genau der richtigen Reihenfolge. Stapel die Container mit dem Kran klug um.",
+  "path": "games/zu-zweit/hafenkran.html",
+  "info": "Dein Schiff braucht drei Container in genau der richtigen Reihenfolge. Stapel klug um und leg den anderen etwas in den Weg.",
   "cover": "games/zu-zweit/hafenkran.webp",
   "wide": "games/zu-zweit/hafenkran-breit.webp",
   "logo": "games/zu-zweit/hafenkran-schrift.webp",
   "online": {
-   "2": "games/zu-zweit/hafenkran.html"
+   "2": "games/zu-zweit/hafenkran.html",
+   "3": "games/zu-zweit/hafenkran.html",
+   "4": "games/zu-zweit/hafenkran.html"
   },
-  "also": [
-   "gegen-den-Bot/hafenkran"
-  ],
   "studio": "Phion Studios",
+  "board": {
+   "unit": "Siege in Folge",
+   "modes": [
+    [
+     "schwer",
+     "Schwere Bots"
+    ],
+    [
+     "mittel",
+     "Mittlere Bots"
+    ]
+   ]
+  },
   "color": "#2a83d6",
-  "shade": "#355b70",
+  "shade": "#47463b",
   "top": true,
   "added": "2026-12-21",
   "settings": {
@@ -1207,11 +1275,35 @@
      "key": "ziel",
      "name": "Punkte zum Sieg",
      "values": [
-      6,
       10,
-      15
+      15,
+      20
      ],
-     "std": 10
+     "std": 15
+    }
+   ],
+   "3": [
+    {
+     "key": "ziel",
+     "name": "Punkte zum Sieg",
+     "values": [
+      10,
+      15,
+      20
+     ],
+     "std": 15
+    }
+   ],
+   "4": [
+    {
+     "key": "ziel",
+     "name": "Punkte zum Sieg",
+     "values": [
+      10,
+      15,
+      20
+     ],
+     "std": 15
     }
    ]
   },
@@ -1227,14 +1319,24 @@
     "std": "mittel"
    },
    {
+    "key": "gegner",
+    "name": "Gegner",
+    "values": [
+     1,
+     2,
+     3
+    ],
+    "std": 1
+   },
+   {
     "key": "ziel",
     "name": "Punkte zum Sieg",
     "values": [
-     8,
      10,
-     14
+     15,
+     20
     ],
-    "std": 10
+    "std": 15
    }
   ]
  },
@@ -1470,20 +1572,32 @@
   "id": "zu-zweit/kaminkehrer",
   "title": "Kaminkehrer",
   "category": "Multiplayer",
-  "path": "games/gegen-den-Bot/kaminkehrer.html",
-  "info": "Kletter über die Dächer der Altstadt und mach mehr Schornsteine blitzsauber als dein Gegner.",
+  "path": "games/zu-zweit/kaminkehrer.html",
+  "info": "Turn über die Dächer der Altstadt und feg die Rußkobolde aus den Kaminen, bevor die Sonne untergeht.",
   "cover": "games/zu-zweit/kaminkehrer.webp",
   "wide": "games/zu-zweit/kaminkehrer-breit.webp",
   "logo": "games/zu-zweit/kaminkehrer-schrift.webp",
   "online": {
-   "2": "games/zu-zweit/kaminkehrer.html"
+   "2": "games/zu-zweit/kaminkehrer.html",
+   "3": "games/zu-zweit/kaminkehrer.html",
+   "4": "games/zu-zweit/kaminkehrer.html"
   },
-  "also": [
-   "gegen-den-Bot/kaminkehrer"
-  ],
   "studio": "Phion Studios",
+  "board": {
+   "unit": "Siege in Folge",
+   "modes": [
+    [
+     "schwer",
+     "Schwere Bots"
+    ],
+    [
+     "mittel",
+     "Mittlere Bots"
+    ]
+   ]
+  },
   "color": "#d9602f",
-  "shade": "#edd7ba",
+  "shade": "#4c2d24",
   "added": "2026-12-21",
   "settings": {
    "2": [
@@ -1491,11 +1605,35 @@
      "key": "runden",
      "name": "Runden",
      "values": [
-      14,
-      18,
-      24
+      7,
+      10,
+      14
      ],
-     "std": 18
+     "std": 10
+    }
+   ],
+   "3": [
+    {
+     "key": "runden",
+     "name": "Runden",
+     "values": [
+      7,
+      10,
+      14
+     ],
+     "std": 10
+    }
+   ],
+   "4": [
+    {
+     "key": "runden",
+     "name": "Runden",
+     "values": [
+      7,
+      10,
+      14
+     ],
+     "std": 10
     }
    ]
   },
@@ -1511,14 +1649,24 @@
     "std": "mittel"
    },
    {
+    "key": "gegner",
+    "name": "Gegner",
+    "values": [
+     1,
+     2,
+     3
+    ],
+    "std": 1
+   },
+   {
     "key": "runden",
     "name": "Runden",
     "values": [
-     14,
-     18,
-     24
+     7,
+     10,
+     14
     ],
-    "std": 18
+    "std": 10
    }
   ]
  },
@@ -1592,20 +1740,33 @@
   "id": "zu-zweit/laternenfest",
   "title": "Laternenfest",
   "category": "Multiplayer",
-  "path": "games/gegen-den-Bot/laternenfest.html",
-  "info": "Heute ist Dorffest! Häng Laternen an die Pfähle und schaff die längste Lichterkette.",
+  "path": "games/zu-zweit/laternenfest.html",
+  "info": "Heute ist Dorffest! Häng Laternen an die Pfähle und schaff die längste Lichterkette. Für zwei bis vier.",
   "cover": "games/zu-zweit/laternenfest.webp",
   "wide": "games/zu-zweit/laternenfest-breit.webp",
   "logo": "games/zu-zweit/laternenfest-schrift.webp",
   "online": {
-   "2": "games/zu-zweit/laternenfest.html"
+   "2": "games/zu-zweit/laternenfest.html",
+   "3": "games/zu-zweit/laternenfest.html",
+   "4": "games/zu-zweit/laternenfest.html"
   },
-  "also": [
-   "gegen-den-Bot/laternenfest"
-  ],
   "studio": "Phion Studios",
+  "board": {
+   "unit": "Siege in Folge",
+   "modes": [
+    [
+     "schwer",
+     "Schwere Bots"
+    ],
+    [
+     "mittel",
+     "Mittlere Bots"
+    ]
+   ]
+  },
   "color": "#b8433a",
-  "shade": "#333128",
+  "shade": "#343c48",
+  "top": true,
   "added": "2026-12-21",
   "options": [
    {
@@ -1617,6 +1778,16 @@
      "schwer"
     ],
     "std": "mittel"
+   },
+   {
+    "key": "gegner",
+    "name": "Gegner",
+    "values": [
+     1,
+     2,
+     3
+    ],
+    "std": 1
    }
   ]
  },
@@ -1624,33 +1795,43 @@
   "id": "zu-zweit/leuchtturmwacht",
   "title": "Leuchtturmwacht",
   "category": "Multiplayer",
-  "path": "games/gegen-den-Bot/leuchtturmwacht.html",
-  "info": "Zwei Leuchttürme, eine dunkle Bucht. Leite die Schiffe mit deinem Licht sicher zu dir.",
+  "path": "games/zu-zweit/leuchtturmwacht.html",
+  "info": "Lotse Schiffe mit deinem Licht durch die Bucht. Sie fahren, bis etwas im Weg ist, und drüben wartet der andere Leuchtturm.",
   "cover": "games/zu-zweit/leuchtturmwacht.webp",
   "wide": "games/zu-zweit/leuchtturmwacht-breit.webp",
   "logo": "games/zu-zweit/leuchtturmwacht-schrift.webp",
   "online": {
    "2": "games/zu-zweit/leuchtturmwacht.html"
   },
-  "also": [
-   "gegen-den-Bot/leuchtturmwacht"
-  ],
   "studio": "Phion Studios",
+  "board": {
+   "unit": "Siege in Folge",
+   "modes": [
+    [
+     "schwer",
+     "Schwere Bots"
+    ],
+    [
+     "mittel",
+     "Mittlere Bots"
+    ]
+   ]
+  },
   "color": "#2478b8",
-  "shade": "#254b5f",
+  "shade": "#39404f",
   "top": true,
   "added": "2026-12-21",
   "settings": {
    "2": [
     {
      "key": "ziel",
-     "name": "Schiffe zum Sieg",
+     "name": "Punkte zum Sieg",
      "values": [
-      2,
-      3,
-      4
+      6,
+      10,
+      14
      ],
-     "std": 3
+     "std": 10
     }
    ]
   },
@@ -1667,13 +1848,13 @@
    },
    {
     "key": "ziel",
-    "name": "Schiffe zum Sieg",
+    "name": "Punkte zum Sieg",
     "values": [
-     2,
-     3,
-     4
+     6,
+     10,
+     14
     ],
-    "std": 3
+    "std": 10
    }
   ]
  },
@@ -2287,20 +2468,33 @@
   "id": "zu-zweit/pilzpost",
   "title": "Pilzpost",
   "category": "Multiplayer",
-  "path": "games/gegen-den-Bot/pilzpost.html",
-  "info": "Zwei Briefträger im Pilzwald. Hol Briefe am Postpilz und stell als Erster fünf Stück zu.",
+  "path": "games/zu-zweit/pilzpost.html",
+  "info": "Hol Briefe am Postpilz und bring sie zu den Pilzhäusern. Sprungpilze helfen, und wer frech ist, pflanzt den anderen Pilze in den Weg.",
   "cover": "games/zu-zweit/pilzpost.webp",
   "wide": "games/zu-zweit/pilzpost-breit.webp",
   "logo": "games/zu-zweit/pilzpost-schrift.webp",
   "online": {
-   "2": "games/zu-zweit/pilzpost.html"
+   "2": "games/zu-zweit/pilzpost.html",
+   "3": "games/zu-zweit/pilzpost.html",
+   "4": "games/zu-zweit/pilzpost.html"
   },
-  "also": [
-   "gegen-den-Bot/pilzpost"
-  ],
   "studio": "Phion Studios",
+  "board": {
+   "unit": "Siege in Folge",
+   "modes": [
+    [
+     "schwer",
+     "Schwere Bots"
+    ],
+    [
+     "mittel",
+     "Mittlere Bots"
+    ]
+   ]
+  },
   "color": "#d0342c",
-  "shade": "#2b461f",
+  "shade": "#505538",
+  "top": true,
   "added": "2026-12-21",
   "settings": {
    "2": [
@@ -2308,11 +2502,35 @@
      "key": "ziel",
      "name": "Punkte zum Sieg",
      "values": [
-      3,
-      5,
-      7
+      8,
+      12,
+      16
      ],
-     "std": 5
+     "std": 12
+    }
+   ],
+   "3": [
+    {
+     "key": "ziel",
+     "name": "Punkte zum Sieg",
+     "values": [
+      8,
+      12,
+      16
+     ],
+     "std": 12
+    }
+   ],
+   "4": [
+    {
+     "key": "ziel",
+     "name": "Punkte zum Sieg",
+     "values": [
+      8,
+      12,
+      16
+     ],
+     "std": 12
     }
    ]
   },
@@ -2328,14 +2546,24 @@
     "std": "mittel"
    },
    {
+    "key": "gegner",
+    "name": "Gegner",
+    "values": [
+     1,
+     2,
+     3
+    ],
+    "std": 1
+   },
+   {
     "key": "ziel",
     "name": "Punkte zum Sieg",
     "values": [
-     3,
-     5,
-     7
+     8,
+     12,
+     16
     ],
-    "std": 5
+    "std": 12
    }
   ]
  },

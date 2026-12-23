@@ -8,7 +8,7 @@
 //   raster: true macht daraus kleine Felder für die Levelwahl: [{ titel: 'Welt 1' }, { name: '1', sterne: 2, wert: 0 }, { name: '2', aus: true }]
 //   S.sterne(2) gibt drei große Sterne für extra in S.frage
 //   S.startbild({ knopf, stand: '12 Münzen', mehr: [['Werkstatt', fn], ['Neuer Lauf', fn, true]] })   true: startet auch das Spiel
-//   pausenwahl: [['Zum Menü', fn]] ersetzt „Neu starten“ in der Pause. Spiel.bild('fliege', '<path …>') legt ein Bildchen an
+//   pausenwahl: [['Zum Menü', fn]] ersetzt „Neu starten“ in der Pause, livewahl kommt online vor „Aufgeben“. Spiel.bild('fliege', '<path …>') legt ein Bildchen an
 //   const E = S.eingabe({ stick: true, ziehen: true, wisch(r) {…}, tasten: { a: { name: 'Sprung', code: ['Space'], gross: true } } })
 //   ganz: 'a' macht den ganzen Bildschirm zur Taste a (Finger oder Maus halten), versteckt: true lässt den Knopf dafür weg
 //   E.x, E.y (Stick, Pfeile, WASD), E.unten('a'), E.tipp('a') (einmal je Druck), E.zug (Finger: x, y, dx, dy oder null)
@@ -90,11 +90,11 @@
           ...(knoepfe.length ? [el('div', { className: 'sp-knoepfe' }, ...knoepfe.map(([t, w, k]) => el('button', { className: 'sp-btn ' + (k ?? ''), textContent: t, onclick: () => fertig(w) })))] : [])], unten); if (!finger) f.querySelector('button:not(:disabled)')?.focus({ preventScroll: true }); });
       },
       // Tabelle: zeilen [{ name, farbe, ich, plus, wert, aus }] in der alten Reihenfolge, sie zählt hoch und sortiert sich
-      tafel({ titel, zeilen, knopf, text, unten, neuSortieren = true }) {
+      tafel({ titel, zeilen, knopf, knoepfe, text, unten, neuSortieren = true }) {
         const z = zeilen.map(p => { const w = el('span', { className: 'wert', textContent: p.plus ? p.wert - p.plus : p.wert }), pl = el('span', { className: 'platz' }); return { p, w, pl, li: el('li', { className: (p.ich ? 'ich' : '') + (p.aus ? ' aus' : ''), stil: { '--f': p.farbe } }, pl, el('span', { className: 'farbe' }), el('span', { className: 'name', textContent: p.name }), el('span', { className: 'plus', textContent: p.plus === undefined ? '' : (p.plus < 0 ? '' : '+') + p.plus }), w) }; });
         const vorher = p => p.wert - (p.plus ?? 0), rang = f => [...z].sort((a, b) => (a.p.aus ?? 0) - (b.p.aus ?? 0) || f(b.p) - f(a.p)), alt = rang(vorher), neu = rang(p => p.wert), H = 46;
         const ordne = l => l.forEach((x, i) => { x.li.style.transform = `translateY(${(i - alt.indexOf(x)) * H}px)`; const gleich = i && l[i - 1].p.wert === x.p.wert && l === neu; x.pl.textContent = gleich ? l[i - 1].pl.textContent : i + 1; });
-        const ol = el('ol', { className: 'sp-tafel' }, ...alt.map(x => x.li)), ok = S.frage({ titel, text, extra: [ol], knoepfe: knopf ? [[knopf, true, 'haupt']] : [], unten }); ordne(neuSortieren ? alt : neu);
+        const ol = el('ol', { className: 'sp-tafel' }, ...alt.map(x => x.li)), ok = S.frage({ titel, text, extra: [ol], knoepfe: knoepfe ?? (knopf ? [[knopf, true, 'haupt']] : []), unten }); ordne(neuSortieren ? alt : neu);
         const t0 = performance.now(); (function zaehl() { if (!ol.isConnected) return; const k = Math.min(1, Math.max(0, (performance.now() - t0 - 450) / 800)); for (const x of z) if (x.p.plus) x.w.textContent = Math.round(vorher(x.p) + x.p.plus * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(zaehl); else ordne(neu); })();
         return ok;
       },
@@ -102,7 +102,7 @@
       pause(an) {
         if (an === pausiert || an && !laeuft) return; pausiert = an; if (!an) { S.zu(); return; }
         const schalter = (name, schluessel, werte) => el('div', { className: 'sp-zeile' }, el('span', { textContent: name }), el('div', { className: 'sp-wahl', role: 'group', ariaLabel: name }, ...werte.map(([t, w]) => { const b = el('button', { textContent: t, onclick: () => { wahl[schluessel] = w; sichern(); anwenden(); K?.fx('klick'); for (const x of b.parentNode.children) x.setAttribute('aria-pressed', x === b); } }); b.setAttribute('aria-pressed', wahl[schluessel] === w); return b; })));
-        const knoepfe = [['Weiter', 'weiter', 'haupt'], ...(S.live ? [['Aufgeben', 'aufgeben']] : o.pausenwahl ?? [['Neu starten', 'neu']])];
+        const knoepfe = [['Weiter', 'weiter', 'haupt'], ...(S.live ? [...o.livewahl ?? [], ['Aufgeben', 'aufgeben']] : o.pausenwahl ?? [['Neu starten', 'neu']])];
         S.frage({ titel: 'Pause', text: S.live ? 'Die anderen spielen weiter.' : '', extra: [el('div', {}, ...(K ? [schalter('Töne', 'ton', [['An', true], ['Aus', false]]), schalter('Musik', 'musik', [['An', true], ['Aus', false]])] : []), ...(W ? [schalter('Grafik', 'grafik', [['Auto', 'auto'], ['Niedrig', 'niedrig'], ['Mittel', 'mittel'], ['Hoch', 'hoch']])] : []))], knoepfe })
           .then(async w => { pausiert = false; if (typeof w === 'function') w(); if (w === 'neu') o.neu?.(); if (w === 'aufgeben' && await S.frage({ titel: 'Wirklich aufgeben?', text: 'Die Runde läuft dann ohne dich weiter.', knoepfe: [['Aufgeben', true], ['Weiterspielen', false, 'haupt']] })) o.aufgeben?.(); });
       },

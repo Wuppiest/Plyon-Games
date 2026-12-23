@@ -2,12 +2,12 @@
 # Die Seite nimmt die erste Farbe an, die zweite liegt auf dem breiten Bild hinter dem Schriftzug.
 # "oben": Der Schriftzug steht oben auf dem Cover, das Multiplayer-Schild kommt dann nach unten. Ohne Zeile wählt die Seite selbst eine Farbe.
 ambossgrund: #d9701f #27170c
-bibergraben: #4fa83c #b9ec9a oben
+bibergraben: #4fa83c #494f27 oben
 blutbasar: #b3241f #080b0c
 brandungsritt: #137fa8 #80ccd4 oben
 climbup: #2f7fb8 #413a25 oben
 dachgebot: #d9662f #2c1827
-dachsbau: #c8452b #425e25
+dachsbau: #c8452b #503816
 dinohupf: #c9481c #6a361d
 dummy-massaker: #d99f10 #232428 oben
 eis-racer: #2b8fd0 #343133
@@ -24,18 +24,18 @@ garbenturm: #e07b2c #352f1b
 gezeitenblatt: #1f93a8 #19323b
 gipfelruf: #2e7fc4 #455b61 oben
 glasgarten: #3f9a78 #332f26 oben
-hafenkran: #2a83d6 #355b70 oben
+hafenkran: #2a83d6 #47463b oben
 heuhatz: #c4341f #ddd1a8
 hollow-toll: #a06d2a #100904
 huetchenjagd: #cf4a2c #4b2f1e
 kadaverkante: #6f9a3a #242021
-kaminkehrer: #d9602f #edd7ba
+kaminkehrer: #d9602f #4c2d24
 kernschutz: #1fa8c9 #05040b
 kernschutz-2: #d99a1f #0b0a0a
 kometenkurier: #d9792e #0e1524 oben
 kronenfeste: #c8962a #445e35
-laternenfest: #b8433a #333128
-leuchtturmwacht: #2478b8 #254b5f oben
+laternenfest: #b8433a #343c48 oben
+leuchtturmwacht: #2478b8 #39404f oben
 lianenflug: #3a8f4a #2f3817
 lichtgaertner: #3f74c0 #2a3a4e oben
 manegenwurf: #c62f35 #7d1820 oben
@@ -47,7 +47,7 @@ nebelwaechter: #3f9ed0 #d0e9dd oben
 nussflitzer: #c4571b #513f1f oben
 ofenmaus: #c9793f #e4d3bd
 perlenspiegel: #1f8fb0 #2c4f4d oben
-pilzpost: #d0342c #2b461f
+pilzpost: #d0342c #505538 oben
 plaetzchenwirbel: #b8392f #655544
 polarmix: #2f72c4 #d6dce2
 porzellanmaske: #8f2f2a #120c09

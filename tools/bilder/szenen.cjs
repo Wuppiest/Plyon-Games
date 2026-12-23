@@ -1,4 +1,6 @@
 // Szenen für foto.cjs. Läuft im Spiel: G ist die Partie, W die Welt, zurück kommt [Kamera, Blick, Zoom]. t: so viele Sekunden nach dem Start.
+// Brettspiele mit tisch.js: Bots spielen so viele Züge, dann steht das Bild. zurecht läuft davor (Posen setzen)
+const brett=(spiel,leute,zuege,zurecht,h,q)=>({spiel,warte:2600,vor:`()=>{const T=Tisch.da;dispatchEvent(new MessageEvent('message',{data:{type:'plyon:settings',settings:{gegner:${leute-1}}}}));document.querySelector('.sp-start .haupt').click();let Z=T.R.anfang(${leute},T.wahl,7,0),k=0;for(;k<${zuege};k++){const z=T.H.denk(T.R,Z,Z.dran,'mittel',40),Y=T.R.zug(Z,Z.dran,z);if(T.R.ende(Y))break;Z=Y}Z.dran=0;Z.n=k;Z.z=null;T.test.setz(Z);for(const s of document.querySelectorAll('.sp-start'))s.remove();(${zurecht})(T)}`,h,q});
 module.exports={
  schneewalze:{spiel:'zu-viert/schneewalze',t:3,
   h:(G,W)=>{const z=G.P[0].z;[[.2,0,1.75],[-3.6,4.6,1.25],[4.1,5.4,1.35],[-.6,11,1.1]].forEach(([x,d,r],i)=>{const p=G.P[i];p.x=x;p.z=z+d;p.r=r;p.y=hang(x,z+d)});return[[1.5,hang(0,z-7.5)+1.9,z-8.4],[.2,hang(0,z)+4.5,z+1]]},
@@ -24,4 +26,25 @@ module.exports={
  manegenwurf:{spiel:'geschick/manegenwurf',warte:2500,vor:()=>{document.querySelector('.sp-start').remove();Spiel.da.ohneStartbild();SAVE.skin=0;spiele(4)},
   h:(G,W)=>{const q=L.bells;q[0]=[-3.5,4.7,-9];q[1]=[3.6,3.4,-12];L.reif=null;L.boxes=[];L.ballons=[[2.6,7.4,-7],[-3.2,2.2,-5],[4,2,-8]];lade(L);schuss(.6);phase='steht';imFlug=1;warten=1e9;jubel=1;b.p=[.35,4.9,-1.4];b.v=[0,0,0];traeger.quaternion.setFromEuler(new THREE.Euler(-.25,.35,-.3));for(const s of strahler)s.f.material.opacity=0;return[[.9,4.1,2.2],[.1,5.25,-2]]},
   q:(G,W)=>{const q=L.bells;q[0]=[5.4,4.6,-9];q[1]=[-5.5,3.2,-14];L.reif=null;L.boxes=[];L.ballons=[[3.9,1.9,-6],[-3.4,6.4,-8],[-7,2.6,-10]];lade(L);schuss(.6);phase='steht';imFlug=1;warten=1e9;jubel=1;b.p=[1.6,4.4,-1.2];b.v=[0,0,0];traeger.quaternion.setFromEuler(new THREE.Euler(-.2,-.15,-.3));for(const s of strahler)s.f.material.opacity=0;return[[.7,3.9,3.2],[-.7,4.5,-3]]}},
+ bibergraben:brett('zu-zweit/bibergraben',2,30,()=>{},
+  (G,W)=>{const f=biber[0].f;f.position.set(.5,0,4.75);f.rotation.y=.25;biber[1].f.position.set(-1.6,0,-3.9);return[[1.1,1.7,7.6],[.4,1.05,3.4]]},
+  (G,W)=>{const f=biber[0].f;f.position.set(1.2,0,4.75);f.rotation.y=.1;biber[1].f.position.set(-2.6,0,-3.9);return[[.7,1.65,8],[-.2,.95,3.4]]}),
+ dachsbau:brett('zu-zweit/dachsbau',4,44,()=>{},
+  (G,W)=>{const p=D[0].f.position;D[0].f.rotation.y=.3;return[[p.x+.7,p.y+2.1,p.z+2.9],[p.x-.1,p.y+.75,p.z-.4]]},
+  (G,W)=>{const p=D[0].f.position;D[0].f.rotation.y=0;return[[p.x-.1,p.y+2.5,p.z+3],[p.x-.95,p.y+.45,p.z-.3]]}),
+ hafenkran:brett('zu-zweit/hafenkran',2,26,()=>{schiffe[0].froh=99},
+  (G,W)=>{const x=schiffe[0].x;return[[x+1.05,1.75,7.3],[x+.3,1.5,3.2]]},
+  (G,W)=>{const x=schiffe[0].x;return[[x+.1,1.5,8.5],[x-1,1.25,3.2]]}),
+ laternenfest:brett('zu-zweit/laternenfest',2,24,()=>{},
+  (G,W)=>{const f=leute[0].f;f.position.set(.2,0,3.75);f.rotation.y=.35;return[[.95,1.35,6.6],[0,1.25,2.6]]},
+  (G,W)=>{const f=leute[0].f;f.position.set(1.1,0,3.75);f.rotation.y=.15;return[[.6,1.3,6.9],[-.2,1.1,2.6]]}),
+ pilzpost:brett('zu-zweit/pilzpost',3,33,()=>{},
+  (G,W)=>{const f=D[0].f;f.position.set(.4,0,2);f.rotation.y=.3;return[[.9,1.45,4.7],[.3,1.05,1]]},
+  (G,W)=>{const f=D[0].f;f.position.set(1.15,0,2);f.rotation.y=.1;return[[.6,1.45,5.2],[-.1,.9,1]]}),
+ kaminkehrer:brett('zu-zweit/kaminkehrer',2,22,()=>{},
+  (G,W)=>{const f=D[0].f,i=[...Zs.h].map((h,i)=>[+h*10-Math.abs(i%b-2.5)*3-Math.abs((i/b|0)-4)*6,i]).sort((a,c)=>c[0]-a[0])[0][1],o=ort(i);f.position.set(...o);f.rotation.y=.35;return[[o[0]+.9,o[1]+1.35,o[2]+2.7],[o[0]+.05,o[1]+.7,o[2]-.3]]},
+  (G,W)=>{const f=D[0].f,i=[...Zs.h].map((h,i)=>[+h*10-Math.abs(i%b-3.5)*3-Math.abs((i/b|0)-4)*6,i]).sort((a,c)=>c[0]-a[0])[0][1],o=ort(i);f.position.set(...o);f.rotation.y=.2;return[[o[0]-.1,o[1]+1.25,o[2]+2.7],[o[0]-1.15,o[1]+.5,o[2]-.3]]}),
+ leuchtturmwacht:brett('zu-zweit/leuchtturmwacht',2,8,()=>{},
+  (G,W)=>{S.forEach((s,i)=>{const [x,z,a]=[[-.2,-2.4,2.6],[1.9,-.5,2.2],[.6,.4,2.4],[-1.6,1.4,2]][i];s.n.position.set(x,s.n.position.y,z);s.n.rotation.y=a});const g=S.find(s=>s.w===3)??S[0];dies=S.indexOf(g);S[0].n.position.copy(g.n.position);g.n.position.set(.5,.06,-1.6);g.n.rotation.y=2.5;strahl[0].x=.6;strahl[0].z=-1.4;return[[-1,1.5,-4.6],[1.15,1.55,1]]},
+  (G,W)=>{S.forEach((s,i)=>{const [x,z,a]=[[1.4,-2,2.6],[-1.6,.5,2.2],[-.4,1.9,2.4],[-3,-1,2]][i];s.n.position.set(x,s.n.position.y,z);s.n.rotation.y=a});const g=S.find(s=>s.w===3)??S[0];dies=S.indexOf(g);S[0].n.position.copy(g.n.position);g.n.position.set(.1,.06,-1.7);g.n.rotation.y=2.5;strahl[0].x=.2;strahl[0].z=-1.5;return[[-1.7,1.5,-4.9],[2.3,1.35,1]]}),
 };
