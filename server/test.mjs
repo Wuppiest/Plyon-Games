@@ -63,6 +63,20 @@ test('Sterne, Kommentare, Meldungen, Admin, Räume', { timeout: 60_000 }, async 
   assert.deepEqual([r.ratings.length, r.comments.length], [2, 1]);
   assert.deepEqual((await call('GET', 'totals', { as: '' }))['arcade/snake'], [3, 2]);
 
+  // Problem melden: landet nur in der Verwaltung, ohne Kennung
+  const bug = (text, o = {}) => call('POST', 'bugs', { ip: '4.4.4.4', ...o, body: { id: 'arcade/snake', text, info: 'iPhone\nFehler: x', ...o.body } });
+  assert.equal((await bug('Bild steht')).ok, true);
+  for (const x of [bug(''), bug('x'.repeat(501)), bug('a', { body: { info: 'x'.repeat(1501) } })]) assert.equal((await x).status, 400);
+  assert.equal((await bug('a', { body: { id: 'gibts/nicht' } })).status, 404);
+  assert.equal((await call('GET', 'bugs')).status, 404);
+  assert.equal((await call('GET', 'admin/bugs', { as: 'falsch' })).status, 401);
+  r = await call('GET', 'admin/bugs', { as: KEY });
+  assert.deepEqual([r.list.length, Object.keys(r.list[0]), r.list[0].text, r.list[0].info], [1, ['id', 'game', 'text', 'info', 'at'], 'Bild steht', 'iPhone\nFehler: x']);
+  await call('DELETE', `admin/bugs/${r.list[0].id}`, { as: KEY, origin: BASE });
+  assert.equal((await call('GET', 'admin/bugs', { as: KEY })).list.length, 0);
+  for (let i = 0; i < 7; i++) r = await bug('Nr ' + i);
+  assert.equal(r.status, 200); assert.equal((await bug('zu viel')).status, 429);
+
   // Bestenlisten: nur das beste Ergebnis zählt, bei Zeiten das kleinste
   const score = (n, o = {}) => call('POST', 'scores', { ...o, body: { id: 'arcade/snake', mode: 'a', name: 'Mia', score: n, ...o.body } });
   r = await score(50); assert.deepEqual([r.status, r.top, r.me], [200, [{ name: 'Mia', score: 50, mine: true }], { score: 50, rank: 1 }]);

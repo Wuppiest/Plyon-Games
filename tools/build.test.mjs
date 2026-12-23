@@ -104,3 +104,16 @@ test('speicher.js: ein kurzer Tipp mit dem zweiten Finger wird zum Klick', () =>
   assert.equal(tipp({ weg: 40 }), 1);
   assert.equal(tipp({ selbst: true }), 1); // das Spiel hat die Berührung schon verarbeitet
 });
+
+test('speicher.js: merkt sich die letzten Fehler für "Problem melden"', () => {
+  const code = readFileSync(new URL('../assets/speicher.js', import.meta.url), 'utf8'), hoert = {}, window = {};
+  vm.runInNewContext(code, { window, document: { baseURI: 'https://x.de/games/a.html' }, URL, addEventListener: (t, f) => { hoert[t] = f; } });
+  const wirf = message => hoert.error({ message, filename: 'https://x.de/games/a.html?v=1', lineno: 3, colno: 7 });
+  wirf('kaputt'); wirf('kaputt');
+  hoert.error({ target: { tagName: 'IMG', src: 'https://x.de/weg.png' } });
+  hoert.unhandledrejection({ reason: new Error('nein') });
+  assert.deepEqual([...window.plyonFehler], ['kaputt (a.html:3:7)', 'Nicht geladen: https://x.de/weg.png', 'nein']);
+  for (let i = 0; i < 9; i++) wirf(i + 'x'.repeat(400));
+  wirf('letzter');
+  assert.deepEqual([window.plyonFehler.length <= 5, window.plyonFehler.at(-1), window.plyonFehler[2].length], [true, 'letzter (a.html:3:7)', 250]);
+});

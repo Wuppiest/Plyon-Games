@@ -3,6 +3,7 @@ import { boxFace, chip, createDetail } from './box.js';
 import { insert } from './insert.js';
 import { createOnline, readCode } from './online.js';
 import { drawCabinet, startScene } from './scene.js';
+import { askProblem } from './problem.js';
 import { report } from './scores.js';
 import { LOCAL, call } from './api.js';
 
@@ -324,6 +325,7 @@ $('search').oninput = () => { if (location.hash.startsWith('#studio=')) history.
 $('lever').onclick = spin;
 $('pick-play').onclick = () => pick && play(pick, $('pick-cover'));
 $('back').onclick = back;
+if (LOCAL) $('problem').hidden = true; else $('problem').onclick = () => askProblem(current, $('stage'), !!online.code);
 $('player-fav').onclick = () => { toggleFav(current); paintFav($('player-fav'), current); favsChanged = true; };
 if (document.fullscreenEnabled) $('full').onclick = () => document.fullscreenElement ? document.exitFullscreen() : $('stage').requestFullscreen().then(() => $('stage').firstChild?.focus(), () => {});
 else $('full').hidden = true;

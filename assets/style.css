@@ -112,7 +112,7 @@ main{max-width:1180px;margin:auto;padding:12px 20px calc(64px + env(safe-area-in
 .player-bar strong{flex:1;min-width:0;font:500 20px Pixel,monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .icon{padding:0 10px!important}
 .player-bar svg{display:block;width:24px;height:24px;fill:currentColor}
-#back svg,#full svg{display:none}
+#back svg,#full svg,#problem svg{display:none}
 .stage{position:relative;flex:1;min-width:0;min-height:0;overflow:hidden}
 .stage iframe{display:block;width:100%;height:100%;border:0;background:#fff}
 
@@ -147,17 +147,17 @@ main{max-width:1180px;margin:auto;padding:12px 20px calc(64px + env(safe-area-in
 .stage{padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 @media (max-width:480px){
   .player-bar{gap:14px}
-  #full span,#back span{display:none}
-  #full svg,#back svg{display:block}
-  #full,#back{padding:0 8px}
+  #full span,#back span,#problem span{display:none}
+  #full svg,#back svg,#problem svg{display:block}
+  #full,#back,#problem{padding:0 8px}
 }
 @media (max-height:480px) and (orientation:landscape){
   .player{flex-direction:row}
   .player-bar{flex-direction:column;gap:16px;border:0;border-right:4px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 8px 10px calc(8px + env(safe-area-inset-left))}
   .player-bar strong{display:none}
   .player-bar .btn{padding:0 8px!important}
-  #full span,#back span{display:none}
-  #full svg,#back svg{display:block}
+  #full span,#back span,#problem span{display:none}
+  #full svg,#back svg,#problem svg{display:block}
   .stage{padding-left:0}
   .bar{position:static}
 }
@@ -299,3 +299,9 @@ main{max-width:1180px;margin:auto;padding:12px 20px calc(64px + env(safe-area-in
 .score-note{position:absolute;z-index:2;top:12px;left:50%;translate:-50%;width:min(440px,calc(100% - 24px));padding:12px 16px;background:var(--panel);box-shadow:0 0 0 4px var(--ink),0 0 0 8px var(--line)}
 .score-note p{padding-right:34px}
 .note-close{position:absolute;right:0;top:0;width:44px;height:44px;border:0;background:none;color:var(--cream);font:700 24px/1 Figtree,sans-serif}
+.problem{z-index:3;max-height:calc(100% - 24px);overflow-y:auto;touch-action:pan-y}
+.problem label{display:block;font:500 20px/1.2 Pixel,monospace;padding-right:34px}
+.problem textarea{display:block;width:100%;margin:12px 0 10px;padding:10px 12px;resize:none;background:#070b17;color:inherit;font:16px/1.4 Figtree,sans-serif;border:4px solid var(--line);border-radius:0;user-select:text;-webkit-user-select:text}
+.problem textarea:focus{outline:0;border-color:var(--teal)}
+.problem p:not(.status){padding:0;font-size:14px;color:#b3bddd}
+.problem .status:empty{display:none}

@@ -37,6 +37,16 @@
   }
 })();
 
+// Die letzten Fehler des Spiels, damit "Problem melden" sie mitschicken kann (assets/problem.js)
+(() => {
+  const liste = window.plyonFehler = [], merke = t => { t = String(t).slice(0, 250); if (!liste.includes(t)) liste.push(t); if (liste.length > 5) liste.shift(); };
+  addEventListener('error', e => {
+    if (e.message) merke(`${e.message} (${String(e.filename).split('/').pop().split('?')[0]}:${e.lineno}:${e.colno})`);
+    else if (e.target?.tagName) merke(`Nicht geladen: ${e.target.src || e.target.href || e.target.tagName}`);
+  }, true);
+  addEventListener('unhandledrejection', e => merke(e.reason?.message ?? e.reason));
+})();
+
 // Handy: Solange ein Finger den Stick hält, schickt der Browser für einen zweiten keinen Klick, und Knöpfe wie "Benutzen"
 // wären beim Laufen tot. Darum holt das hier den Klick für kurze Tipps nach. Das Spiel merkt auch davon nichts.
 (() => {

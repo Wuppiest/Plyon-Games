@@ -23,6 +23,7 @@ export class Store extends DurableObject {
       CREATE TABLE IF NOT EXISTS reports (comment INTEGER, who TEXT, PRIMARY KEY (comment, who)) WITHOUT ROWID;
       CREATE TABLE IF NOT EXISTS scores (id INTEGER PRIMARY KEY AUTOINCREMENT, game TEXT, mode TEXT, user TEXT, name TEXT, pts INTEGER, at INTEGER, UNIQUE (game, mode, user));
       CREATE INDEX IF NOT EXISTS by_pts ON scores (game, mode, pts DESC, at);
+      CREATE TABLE IF NOT EXISTS bugs (id INTEGER PRIMARY KEY AUTOINCREMENT, game TEXT, text TEXT, info TEXT, at INTEGER);
       CREATE TABLE IF NOT EXISTS limits (key TEXT PRIMARY KEY, n INTEGER, until INTEGER) WITHOUT ROWID;
       CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT) WITHOUT ROWID;`);
     this.sql.exec("INSERT OR IGNORE INTO meta VALUES ('salt', ?)", crypto.randomUUID() + crypto.randomUUID());
@@ -79,6 +80,17 @@ export class Store extends DurableObject {
       this.limit('alle', 3000, DAY);
       this.sql.exec('INSERT INTO comments (game, user, name, text, at) VALUES (?, ?, ?, ?, ?)', body.id, user, name, text, Date.now());
       return this.game(body.id, user, 0);
+    }
+    // Problem melden: ohne Name und ohne Kennung des Browsers, zu sehen nur in der Verwaltung
+    if (method === 'POST' && path === 'bugs') {
+      const text = clean(body.text, true), info = clean(body.info, true);
+      if (!text || [...text].length > 500) fail(400, 'Bitte 1 bis 500 Zeichen schreiben');
+      if (info.length > 1500) fail(400, 'Zu lang');
+      await this.known(body.id);
+      this.limit(`b:${who}`, 8, 60 * MIN);
+      this.limit('probleme', 500, DAY);
+      this.sql.exec('INSERT INTO bugs (game, text, info, at) VALUES (?, ?, ?, ?)', body.id, text, info, Date.now());
+      return { ok: true };
     }
     // Bestenlisten: je Spiel, Modus und Browser zählt nur das beste Ergebnis. Punkte kommen vom Spiel im Browser, prüfen kann der Server sie nicht.
     if (method === 'POST' && path === 'scores') {
@@ -193,6 +205,8 @@ export class Store extends DurableObject {
     }
     if (method === 'GET' && path === 'scores') return this.sql.exec('SELECT id, game, mode, name, pts, at FROM scores WHERE id < ? ORDER BY id DESC LIMIT 100', Number(query.before) || Number.MAX_SAFE_INTEGER).toArray();
     if (method === 'DELETE' && (m = path.match(/^scores\/(\d{1,15})$/))) { this.sql.exec('DELETE FROM scores WHERE id = ?', Number(m[1])); return { ok: true }; }
+    if (method === 'GET' && path === 'bugs') return this.sql.exec('SELECT * FROM bugs ORDER BY id DESC LIMIT 500').toArray();
+    if (method === 'DELETE' && (m = path.match(/^bugs\/(\d{1,15})$/))) { this.sql.exec('DELETE FROM bugs WHERE id = ?', Number(m[1])); return { ok: true }; }
     if (method === 'GET' && path === 'backup') return this.dump();
     if (path === 'backups') { if (method === 'POST') await this.backup(); return this.safe.list(); }
     if ((m = path.match(/^backups\/(\d{4}-\d\d-\d\d)$/))) {
