@@ -49,7 +49,7 @@ ofenmaus: #c8553a #5a2413 oben
 perlenspiegel: #157f95 #244a53 oben
 pilzpost: #d0342c #505538 oben
 plaetzchenwirbel: #b8392f #655544
-polarmix: #2f72c4 #d6dce2
+polarmix: #1c84c6 #0c3f68
 porzellanmaske: #8f2f2a #120c09
 quakflut: #2f9f72 #adbf97 oben
 riffretter: #1c8fae #645a3e oben

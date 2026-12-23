@@ -2849,20 +2849,32 @@
   "id": "zu-zweit/polarmix",
   "title": "Polarmix",
   "category": "Multiplayer",
-  "path": "games/gegen-den-Bot/polarmix.html",
-  "info": "Schieb bunte Kisten übers Eis in deine Luken. Gemischte Farben bringen mehr Punkte, wer zuerst acht hat, gewinnt.",
+  "path": "games/zu-zweit/polarmix.html",
+  "info": "Schieb bunte Eisblöcke von der Scholle ins Meer und bau daraus die höchste Eistüte. Gemischte Farben zählen dreifach, der Regenbogen sechsfach. Für zwei bis vier.",
   "cover": "games/zu-zweit/polarmix.webp",
   "wide": "games/zu-zweit/polarmix-breit.webp",
   "logo": "games/zu-zweit/polarmix-schrift.webp",
   "online": {
-   "2": "games/zu-zweit/polarmix.html"
+   "2": "games/zu-zweit/polarmix.html",
+   "3": "games/zu-zweit/polarmix.html",
+   "4": "games/zu-zweit/polarmix.html"
   },
-  "also": [
-   "gegen-den-Bot/polarmix"
-  ],
   "studio": "Phion Studios",
-  "color": "#2f72c4",
-  "shade": "#d6dce2",
+  "board": {
+   "unit": "Siege in Folge",
+   "modes": [
+    [
+     "schwer",
+     "Schwere Bots"
+    ],
+    [
+     "mittel",
+     "Mittlere Bots"
+    ]
+   ]
+  },
+  "color": "#1c84c6",
+  "shade": "#0c3f68",
   "added": "2026-12-21",
   "settings": {
    "2": [
@@ -2870,15 +2882,29 @@
      "key": "ziel",
      "name": "Punkte zum Sieg",
      "values": [
-      6,
-      8,
-      12
+      15,
+      25,
+      40
      ],
-     "std": 8
-    },
+     "std": 25
+    }
+   ],
+   "3": [
     {
-     "key": "runden",
-     "name": "Züge pro Spieler",
+     "key": "ziel",
+     "name": "Punkte zum Sieg",
+     "values": [
+      15,
+      25,
+      40
+     ],
+     "std": 25
+    }
+   ],
+   "4": [
+    {
+     "key": "ziel",
+     "name": "Punkte zum Sieg",
      "values": [
       15,
       25,
@@ -2900,18 +2926,18 @@
     "std": "mittel"
    },
    {
-    "key": "ziel",
-    "name": "Punkte zum Sieg",
+    "key": "gegner",
+    "name": "Gegner",
     "values": [
-     6,
-     8,
-     12
+     1,
+     2,
+     3
     ],
-    "std": 8
+    "std": 1
    },
    {
-    "key": "runden",
-    "name": "Züge pro Spieler",
+    "key": "ziel",
+    "name": "Punkte zum Sieg",
     "values": [
      15,
      25,
