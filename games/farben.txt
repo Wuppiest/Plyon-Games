@@ -21,7 +21,7 @@ fly-a-plane: #2c7fc0 #434842 oben
 folianten: #a8622e #362517
 funkenbrecher: #159fd0 #0c192e
 garbenturm: #e07b2c #352f1b
-gezeitenblatt: #1f93a8 #19323b
+gezeitenblatt: #1489b0 #0f4a60
 gipfelruf: #2e7fc4 #455b61 oben
 glasgarten: #3f9a78 #332f26 oben
 hafenkran: #2a83d6 #47463b oben

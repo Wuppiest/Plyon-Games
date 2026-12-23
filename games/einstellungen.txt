@@ -12,9 +12,7 @@ dinohupf: runden=Runden: 1, 3*, 5, 7
 eisenbrut: zuege=Runden: 10, 15*, 20; blut=Blut: ja*, nein
 folianten: runden=Runden: 4, 6, 8, 10*, 12, 14, 16
 garbenturm: kisten=Kisten pro Spieler: 9, 12, 15*, 18
-zu-zweit/gezeitenblatt: ziel=Punkte zum Sieg: 100, 150*, 200, 250, 300; stapeln=Ziehkarten stapeln: ja*, nein
-zu-dritt/gezeitenblatt: ziel=Punkte zum Sieg: 100, 150, 200*, 250, 300; stapeln=Ziehkarten stapeln: ja*, nein
-zu-viert/gezeitenblatt: ziel=Punkte zum Sieg: 100, 150, 200, 250*, 300; stapeln=Ziehkarten stapeln: ja*, nein
+gezeitenblatt: ziel=Punkte zum Sieg: 100*, 200, 300; stapeln=Ziehkarten stapeln: ja*, nein; flut=Springflut: ja*, nein
 hafenkran: ziel=Punkte zum Sieg: 10, 15*, 20
 heuhatz: runden=Runden: 1, 3*, 5, 7
 huetchenjagd: huete=Hütchen: 2, 3*, 4; extra=Besondere Felder: ja*, nein; schlagzwang=Schlagzwang: ja, nein*

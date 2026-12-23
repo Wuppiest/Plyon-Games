@@ -1083,24 +1083,32 @@
   "id": "zu-zweit/gezeitenblatt",
   "title": "Gezeitenblatt",
   "category": "Multiplayer",
-  "path": "games/gegen-den-Bot/gezeitenblatt.html",
-  "info": "Kartenspiel zum Ablegen: gleiche Farbe oder gleiche Zahl. Mit Wende, Aussetzen und Wirbel ärgerst du die anderen.",
+  "path": "games/zu-zweit/gezeitenblatt.html",
+  "info": "Kartenspiel am Strand: gleiche Farbe oder gleiches Zeichen, Zwillinge auf einmal. Jede Karte lässt das Wasser steigen, bis die Springflut die Karten vertauscht. Für zwei bis vier.",
   "cover": "games/zu-zweit/gezeitenblatt.webp",
   "wide": "games/zu-zweit/gezeitenblatt-breit.webp",
   "logo": "games/zu-zweit/gezeitenblatt-schrift.webp",
   "online": {
    "2": "games/zu-zweit/gezeitenblatt.html",
-   "3": "games/zu-dritt/gezeitenblatt.html",
-   "4": "games/zu-viert/gezeitenblatt.html"
+   "3": "games/zu-zweit/gezeitenblatt.html",
+   "4": "games/zu-zweit/gezeitenblatt.html"
   },
-  "also": [
-   "gegen-den-Bot/gezeitenblatt",
-   "zu-dritt/gezeitenblatt",
-   "zu-viert/gezeitenblatt"
-  ],
   "studio": "Phion Studios",
-  "color": "#1f93a8",
-  "shade": "#19323b",
+  "board": {
+   "unit": "Siege in Folge",
+   "modes": [
+    [
+     "schwer",
+     "Schwere Bots"
+    ],
+    [
+     "mittel",
+     "Mittlere Bots"
+    ]
+   ]
+  },
+  "color": "#1489b0",
+  "shade": "#0f4a60",
   "added": "2026-12-21",
   "settings": {
    "2": [
@@ -1109,16 +1117,23 @@
      "name": "Punkte zum Sieg",
      "values": [
       100,
-      150,
       200,
-      250,
       300
      ],
-     "std": 150
+     "std": 100
     },
     {
      "key": "stapeln",
      "name": "Ziehkarten stapeln",
+     "values": [
+      true,
+      false
+     ],
+     "std": true
+    },
+    {
+     "key": "flut",
+     "name": "Springflut",
      "values": [
       true,
       false
@@ -1132,16 +1147,23 @@
      "name": "Punkte zum Sieg",
      "values": [
       100,
-      150,
       200,
-      250,
       300
      ],
-     "std": 200
+     "std": 100
     },
     {
      "key": "stapeln",
      "name": "Ziehkarten stapeln",
+     "values": [
+      true,
+      false
+     ],
+     "std": true
+    },
+    {
+     "key": "flut",
+     "name": "Springflut",
      "values": [
       true,
       false
@@ -1155,16 +1177,23 @@
      "name": "Punkte zum Sieg",
      "values": [
       100,
-      150,
       200,
-      250,
       300
      ],
-     "std": 250
+     "std": 100
     },
     {
      "key": "stapeln",
      "name": "Ziehkarten stapeln",
+     "values": [
+      true,
+      false
+     ],
+     "std": true
+    },
+    {
+     "key": "flut",
+     "name": "Springflut",
      "values": [
       true,
       false
@@ -1185,20 +1214,37 @@
     "std": "mittel"
    },
    {
+    "key": "gegner",
+    "name": "Gegner",
+    "values": [
+     1,
+     2,
+     3
+    ],
+    "std": 2
+   },
+   {
     "key": "ziel",
     "name": "Punkte zum Sieg",
     "values": [
      100,
-     150,
      200,
-     250,
      300
     ],
-    "std": 150
+    "std": 100
    },
    {
     "key": "stapeln",
     "name": "Ziehkarten stapeln",
+    "values": [
+     true,
+     false
+    ],
+    "std": true
+   },
+   {
+    "key": "flut",
+    "name": "Springflut",
     "values": [
      true,
      false

@@ -5,7 +5,7 @@ zu-zweit/ambossgrund: bot=Bot: leicht, mittel*, schwer; ziel=Barren zum Sieg: 3,
 zu-zweit/bibergraben: bot=Bot: leicht, mittel*, schwer; ziel=Tropfen zum Sieg: 8, 12*, 16
 zu-zweit/dachsbau: bot=Bot: leicht, mittel*, schwer; gegner=Gegner: 1*, 2, 3; runden=Runden: 12, 15*, 20
 gegen-den-Bot/faltfeld: bot=Bot: leicht, mittel*, schwer
-gegen-den-Bot/gezeitenblatt: bot=Bot: leicht, mittel*, schwer; ziel=Punkte zum Sieg: 100, 150*, 200, 250, 300; stapeln=Ziehkarten stapeln: ja*, nein
+zu-zweit/gezeitenblatt: bot=Bot: leicht, mittel*, schwer; gegner=Gegner: 1, 2*, 3; ziel=Punkte zum Sieg: 100*, 200, 300; stapeln=Ziehkarten stapeln: ja*, nein; flut=Springflut: ja*, nein
 zu-zweit/hafenkran: bot=Bot: leicht, mittel*, schwer; gegner=Gegner: 1*, 2, 3; ziel=Punkte zum Sieg: 10, 15*, 20
 zu-zweit/huetchenjagd: bot=Bot: leicht, mittel*, schwer; gegner=Gegner: 1*, 2, 3; huete=Hütchen: 2, 3*, 4; extra=Besondere Felder: ja*, nein; schlagzwang=Schlagzwang: ja, nein*
 zu-dritt/strudelstadt: bot=Bot: leicht, mittel*, schwer; gegner=Gegner: 1, 2*, 3; tier=Dein Tier: Krabbe*, Qualle, Seepferdchen, Krake; ziel=Perlen zum Sieg: 7, 10*, 15

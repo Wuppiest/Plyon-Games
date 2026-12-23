@@ -1,6 +1,5 @@
 # Fassungen, die online unter Freunden gehen, eine je Zeile. "karten/name 2-4" heißt: Die Datei kann alleine und zu zweit bis viert. Vorher mit so vielen Browsern wie Spielern testen.
 zu-dritt/garbenturm
-zu-dritt/gezeitenblatt
 zu-dritt/glasgarten
 zu-dritt/heuhatz 2-4
 zu-dritt/lianenflug 2-4
@@ -12,7 +11,6 @@ zu-viert/brandungsritt 2-4
 zu-viert/dachgebot
 zu-viert/dinohupf 2-4
 zu-viert/folianten
-zu-viert/gezeitenblatt
 zu-viert/kadaverkante
 zu-viert/nussflitzer 2-4
 zu-viert/schneewalze 2-4
@@ -22,7 +20,7 @@ zu-zweit/bibergraben 2-2
 zu-zweit/dachsbau 2-4
 zu-zweit/eisenbrut
 zu-zweit/faltfeld
-zu-zweit/gezeitenblatt
+zu-zweit/gezeitenblatt 2-4
 zu-zweit/hafenkran 2-4
 zu-zweit/huetchenjagd 2-4
 zu-zweit/kaminkehrer 2-4
