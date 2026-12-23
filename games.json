@@ -882,21 +882,54 @@
   "id": "zu-zweit/faltfeld",
   "title": "Faltfeld",
   "category": "Multiplayer",
-  "path": "games/gegen-den-Bot/faltfeld.html",
-  "info": "Schieb ganze Reihen übers Brett und dreh die Sonne. Wer im Schatten eines Gegners steht, sitzt fest.",
+  "path": "games/zu-zweit/faltfeld.html",
+  "info": "Papierfüchse gegen Papierkraniche: Schieb ganze Reihen und dreh die Sonne. Wer im Schatten steht, klemmt fest.",
   "cover": "games/zu-zweit/faltfeld.webp",
   "wide": "games/zu-zweit/faltfeld-breit.webp",
   "logo": "games/zu-zweit/faltfeld-schrift.webp",
   "online": {
    "2": "games/zu-zweit/faltfeld.html"
   },
-  "also": [
-   "gegen-den-Bot/faltfeld"
-  ],
   "studio": "Phion Studios",
-  "color": "#c9633c",
-  "shade": "#f0e8dd",
+  "board": {
+   "unit": "Siege in Folge",
+   "modes": [
+    [
+     "schwer",
+     "Schwere Bots"
+    ],
+    [
+     "mittel",
+     "Mittlere Bots"
+    ]
+   ]
+  },
+  "color": "#d2602c",
+  "shade": "#7a3a1c",
   "added": "2026-12-21",
+  "settings": {
+   "2": [
+    {
+     "key": "ziel",
+     "name": "Figuren zum Sieg",
+     "values": [
+      2,
+      3,
+      4
+     ],
+     "std": 3
+    },
+    {
+     "key": "gummi",
+     "name": "Radiergummis",
+     "values": [
+      true,
+      false
+     ],
+     "std": true
+    }
+   ]
+  },
   "options": [
    {
     "key": "bot",
@@ -907,6 +940,25 @@
      "schwer"
     ],
     "std": "mittel"
+   },
+   {
+    "key": "ziel",
+    "name": "Figuren zum Sieg",
+    "values": [
+     2,
+     3,
+     4
+    ],
+    "std": 3
+   },
+   {
+    "key": "gummi",
+    "name": "Radiergummis",
+    "values": [
+     true,
+     false
+    ],
+    "std": true
    }
   ]
  },
