@@ -144,7 +144,7 @@ export function createOnline({ find, card, color, onGame, onRoom, onStart, onClo
   }
 
   /* Einstellungen: Der Host stellt für alle ein, "own" jeder für sich */
-  const spec = () => [...(game.settings?.[seatsN] ?? []), { key: 'beginnt', name: 'Wer fängt an?', values: seatsN === 2 ? ['Zufall', 'Host', 'Gast'] : ['Zufall', 'Host'], std: 'Zufall' }];
+  const spec = () => [...(game.settings?.[seatsN] ?? []), ...(game.zugleich ? [] : [{ key: 'beginnt', name: 'Wer fängt an?', values: seatsN === 2 ? ['Zufall', 'Host', 'Gast'] : ['Zufall', 'Host'], std: 'Zufall' }])];
   const current = s => { const v = (s.own ? read(OWN) : room?.settings)?.[s.key]; return s.values.includes(v) ? v : s.std; };
   const chosen = () => Object.fromEntries(spec().filter(s => !s.own).map(s => [s.key, current(s)]));
   const words = v => v === true ? 'Ja' : v === false ? 'Nein' : String(v);
@@ -161,7 +161,7 @@ export function createOnline({ find, card, color, onGame, onRoom, onStart, onClo
         } }, ...s.values.map(v => el('option', { textContent: words(v) }))) : el('strong', { id });
         return { s, f, row: el('div', { className: 'lobby-opt' }, el(edit ? 'label' : 'span', { ...(edit && { htmlFor: id }), textContent: s.name + (s.own ? ' (nur bei dir)' : '') }), f) };
       }), { host });
-      box.replaceChildren(el('h3', { textContent: 'Einstellungen' }), ...rows.map(r => r.row));
+      box.replaceChildren(...(rows.length ? [el('h3', { textContent: 'Einstellungen' })] : []), ...rows.map(r => r.row));
     }
     for (const { s, f } of rows) { const v = current(s); if (f.options) f.selectedIndex = s.values.indexOf(v); else f.textContent = words(v); }
   }
@@ -275,7 +275,7 @@ export function createOnline({ find, card, color, onGame, onRoom, onStart, onClo
     if (kind === 'send' || kind === 'save') {
       goLive();
       const m = { t: kind === 'send' ? 'msg' : 'save', round, c: ++count, ...(kind === 'send' ? { to: d.to, data: d.data } : { state: d.state }) };
-      queue.push(m); if (queue.length > 350) queue.shift();
+      if (!d.kurz) { queue.push(m); if (queue.length > 350) queue.shift(); } // kurz: Positionen und Ähnliches, nach einem Funkloch wertlos
       if (!behind) send(m);
       return;
     }

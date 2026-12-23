@@ -107,6 +107,7 @@ export function scan(root, dates) {
       ...(/^\d+x\d+$/.test(meta.size) && { size: meta.size.split('x').map(Number) }),
       ...(keysOnly.has(id) && { keys: true }),
       ...(arcade && { arcade: true }),
+      ...(html.includes('assets/party.js') && { zugleich: true }), // alle spielen gleichzeitig, niemand fängt an
       ...(range.has(id) && { online: Object.fromEntries(range.get(id).map(n => [n, path])) }),
       ...(html.includes('plyon:mp:') && (!range.has(id) || SEATS[category.toLowerCase()]) && { mp: true }),
     });

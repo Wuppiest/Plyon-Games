@@ -4,11 +4,11 @@
 ambossgrund: #d9701f #27170c
 bibergraben: #4fa83c #b9ec9a oben
 blutbasar: #b3241f #080b0c
-brandungsritt: #1b9fca #8afeff oben
+brandungsritt: #137fa8 #80ccd4 oben
 climbup: #2f7fb8 #413a25 oben
 dachgebot: #d9662f #2c1827
 dachsbau: #c8452b #425e25
-dinohupf: #e2571c #dae98e
+dinohupf: #c9481c #6a361d
 dummy-massaker: #d99f10 #232428 oben
 eis-racer: #2b8fd0 #343133
 eisenbrut: #b9552a #422a18 oben
@@ -25,7 +25,7 @@ gezeitenblatt: #1f93a8 #19323b
 gipfelruf: #2e7fc4 #455b61 oben
 glasgarten: #3f9a78 #332f26 oben
 hafenkran: #2a83d6 #355b70 oben
-heuhatz: #c4341f #c7f492
+heuhatz: #c4341f #ddd1a8
 hollow-toll: #a06d2a #100904
 huetchenjagd: #cf4a2c #4b2f1e
 kadaverkante: #6f9a3a #242021
@@ -36,7 +36,7 @@ kometenkurier: #d9792e #0e1524 oben
 kronenfeste: #c8962a #445e35
 laternenfest: #b8433a #333128
 leuchtturmwacht: #2478b8 #254b5f oben
-lianenflug: #3a9a4a #a9dbab
+lianenflug: #3a8f4a #2f3817
 lichtgaertner: #3f74c0 #2a3a4e oben
 manegenwurf: #c62f35 #7d1820 oben
 moosmarsch: #3f8f45 #1b311b
@@ -44,7 +44,7 @@ murmelwerk: #cf8a2c #2d2322 oben
 nachtlandung: #a8702f #312012
 nachtzug-13: #8f3a2a #170a06
 nebelwaechter: #3f9ed0 #d0e9dd oben
-nussflitzer: #d9641f #ecb57f oben
+nussflitzer: #c4571b #513f1f oben
 ofenmaus: #c9793f #e4d3bd
 perlenspiegel: #1f8fb0 #2c4f4d oben
 pilzpost: #d0342c #2b461f
@@ -57,7 +57,7 @@ rodelstern: #cf5a2f #fcffff
 sandschlund: #c96a2c #603b21
 schach3d: #3d62a8 #413f46 oben
 schienenbaron: #d0432c #385d4a oben
-schneewalze: #3f86c8 #e7f2ec oben
+schneewalze: #3f86c8 #eff1f1 oben
 schollensprung: #2a78b8 #29475d
 schrottgarten: #a8602c #bdb88c
 shopping-drifters: #2f62c8 #e8e3d9

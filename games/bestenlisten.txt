@@ -2,6 +2,12 @@
 # Einheit "Zeit": Weniger ist besser, das Spiel meldet Millisekunden.
 # Das Spiel meldet am Ende einer Runde: parent.postMessage({ type: 'plyon:score', score: 120, mode: 'modus' }, '*')
 # Spiele mit assets/arcade.js machen das von alleine. Nur Modi eintragen, die das Spiel auch meldet, andere zählen nicht.
+brandungsritt: Punkte | runde=Beste Runde
+dinohupf: Punkte | runde=Beste Runde
+heuhatz: Punkte | runde=Beste Runde
+lianenflug: Punkte | runde=Beste Runde
+nussflitzer: Punkte | runde=Beste Runde
+schneewalze: Punkte | runde=Beste Runde
 apple-worm: Punkte | klein=Garten, viele=Obstplantage, allein=Alleine
 ball-catcher: Punkte
 bubble-pop: Punkte

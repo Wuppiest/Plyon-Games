@@ -168,6 +168,8 @@ addEventListener('message', e => {
   const frame = $('stage').firstChild;
   if (!frame || e.source !== frame.contentWindow || !current || online.code) return;
   if (e.data?.type === 'plyon:ready') tell(frame, current);
+  // Spiele mit assets/party.js fragen nach einer Partie unter Freunden: Hier spielt man alleine
+  if (e.data?.type === 'plyon:mp:ready') { tell(frame, current); frame.contentWindow.postMessage({ type: 'plyon:allein' }, '*'); }
   if (e.data?.type === 'plyon:score' || e.data?.type === 'plyon-highscore') report(current, e.data, $('stage'));
 });
 // Kleine Bühne: Das Spiel bekommt trotzdem seine Mindestgröße (plyon:size, sonst 430 px Höhe) und wird

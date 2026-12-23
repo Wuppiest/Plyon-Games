@@ -2,22 +2,22 @@
 zu-dritt/garbenturm
 zu-dritt/gezeitenblatt
 zu-dritt/glasgarten
-zu-dritt/heuhatz
+zu-dritt/heuhatz 2-4
 zu-dritt/huetchenjagd
-zu-dritt/lianenflug
+zu-dritt/lianenflug 2-4
 zu-dritt/perlenspiegel
 zu-dritt/sandschlund
 zu-dritt/strudelstadt
 zu-dritt/wuergranke
-zu-viert/brandungsritt
+zu-viert/brandungsritt 2-4
 zu-viert/dachgebot
-zu-viert/dinohupf
+zu-viert/dinohupf 2-4
 zu-viert/folianten
 zu-viert/gezeitenblatt
 zu-viert/huetchenjagd
 zu-viert/kadaverkante
-zu-viert/nussflitzer
-zu-viert/schneewalze
+zu-viert/nussflitzer 2-4
+zu-viert/schneewalze 2-4
 zu-viert/skizzo 2-4
 zu-zweit/ambossgrund
 zu-zweit/bibergraben

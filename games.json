@@ -253,33 +253,94 @@
   "title": "Brandungsritt",
   "category": "Multiplayer",
   "path": "games/zu-viert/brandungsritt.html",
-  "info": "Reite die Wellen, sammle Muscheln und zeig den anderen Surfern, wie es geht.",
+  "info": "Hol auf der Riesenwelle Schwung, spring über die Kante und lande deine Überschläge, bevor es die anderen tun.",
   "cover": "games/zu-viert/brandungsritt.webp",
   "wide": "games/zu-viert/brandungsritt-breit.webp",
   "logo": "games/zu-viert/brandungsritt-schrift.webp",
-  "mp": true,
+  "zugleich": true,
   "online": {
+   "2": "games/zu-viert/brandungsritt.html",
+   "3": "games/zu-viert/brandungsritt.html",
    "4": "games/zu-viert/brandungsritt.html"
   },
   "studio": "Phion Studios",
-  "color": "#1b9fca",
-  "shade": "#8afeff",
+  "board": {
+   "unit": "Punkte",
+   "modes": [
+    [
+     "runde",
+     "Beste Runde"
+    ]
+   ]
+  },
+  "color": "#137fa8",
+  "shade": "#80ccd4",
   "top": true,
   "added": "2026-12-21",
   "settings": {
+   "2": [
+    {
+     "key": "runden",
+     "name": "Runden",
+     "values": [
+      1,
+      3,
+      5,
+      7
+     ],
+     "std": 3
+    }
+   ],
+   "3": [
+    {
+     "key": "runden",
+     "name": "Runden",
+     "values": [
+      1,
+      3,
+      5,
+      7
+     ],
+     "std": 3
+    }
+   ],
    "4": [
     {
      "key": "runden",
      "name": "Runden",
      "values": [
+      1,
       3,
       5,
       7
      ],
-     "std": 5
+     "std": 3
     }
    ]
-  }
+  },
+  "options": [
+   {
+    "key": "bot",
+    "name": "Bots",
+    "values": [
+     "leicht",
+     "mittel",
+     "schwer"
+    ],
+    "std": "mittel"
+   },
+   {
+    "key": "runden",
+    "name": "Runden",
+    "values": [
+     1,
+     3,
+     5,
+     7
+    ],
+    "std": 3
+   }
+  ]
  },
  {
   "id": "arcade/bubble-pop",
@@ -431,32 +492,93 @@
   "title": "Dinohupf",
   "category": "Multiplayer",
   "path": "games/zu-viert/dinohupf.html",
-  "info": "Hüpf über den Lavasee von Stein zu Stein und bring die Eier sicher in dein Nest.",
+  "info": "Hüpf über den Lavasee von Stein zu Stein, stapel Eier auf deinem Kopf und bring sie heil in dein Nest.",
   "cover": "games/zu-viert/dinohupf.webp",
   "wide": "games/zu-viert/dinohupf-breit.webp",
   "logo": "games/zu-viert/dinohupf-schrift.webp",
-  "mp": true,
+  "zugleich": true,
   "online": {
+   "2": "games/zu-viert/dinohupf.html",
+   "3": "games/zu-viert/dinohupf.html",
    "4": "games/zu-viert/dinohupf.html"
   },
   "studio": "Phion Studios",
-  "color": "#e2571c",
-  "shade": "#dae98e",
+  "board": {
+   "unit": "Punkte",
+   "modes": [
+    [
+     "runde",
+     "Beste Runde"
+    ]
+   ]
+  },
+  "color": "#c9481c",
+  "shade": "#6a361d",
   "added": "2026-12-21",
   "settings": {
+   "2": [
+    {
+     "key": "runden",
+     "name": "Runden",
+     "values": [
+      1,
+      3,
+      5,
+      7
+     ],
+     "std": 3
+    }
+   ],
+   "3": [
+    {
+     "key": "runden",
+     "name": "Runden",
+     "values": [
+      1,
+      3,
+      5,
+      7
+     ],
+     "std": 3
+    }
+   ],
    "4": [
     {
      "key": "runden",
      "name": "Runden",
      "values": [
+      1,
       3,
       5,
       7
      ],
-     "std": 5
+     "std": 3
     }
    ]
-  }
+  },
+  "options": [
+   {
+    "key": "bot",
+    "name": "Bots",
+    "values": [
+     "leicht",
+     "mittel",
+     "schwer"
+    ],
+    "std": "mittel"
+   },
+   {
+    "key": "runden",
+    "name": "Runden",
+    "values": [
+     1,
+     3,
+     5,
+     7
+    ],
+    "std": 3
+   }
+  ]
  },
  {
   "id": "action/dummy-massaker",
@@ -1121,24 +1243,62 @@
   "title": "Heuhatz",
   "category": "Multiplayer",
   "path": "games/zu-dritt/heuhatz.html",
-  "info": "40 Sekunden Traktor fahren: Sammle Heuballen ein und bring sie rechtzeitig zur Scheune.",
+  "info": "Vier Traktoren, ein Feld. Lade deinen Anhänger voll, ramm den anderen die Ballen runter und bring dein Heu heim.",
   "cover": "games/zu-dritt/heuhatz.webp",
   "wide": "games/zu-dritt/heuhatz-breit.webp",
   "logo": "games/zu-dritt/heuhatz-schrift.webp",
-  "mp": true,
+  "zugleich": true,
   "online": {
-   "3": "games/zu-dritt/heuhatz.html"
+   "2": "games/zu-dritt/heuhatz.html",
+   "3": "games/zu-dritt/heuhatz.html",
+   "4": "games/zu-dritt/heuhatz.html"
   },
   "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte",
+   "modes": [
+    [
+     "runde",
+     "Beste Runde"
+    ]
+   ]
+  },
   "color": "#c4341f",
-  "shade": "#c7f492",
+  "shade": "#ddd1a8",
   "added": "2026-12-21",
   "settings": {
+   "2": [
+    {
+     "key": "runden",
+     "name": "Runden",
+     "values": [
+      1,
+      3,
+      5,
+      7
+     ],
+     "std": 3
+    }
+   ],
    "3": [
     {
      "key": "runden",
      "name": "Runden",
      "values": [
+      1,
+      3,
+      5,
+      7
+     ],
+     "std": 3
+    }
+   ],
+   "4": [
+    {
+     "key": "runden",
+     "name": "Runden",
+     "values": [
+      1,
       3,
       5,
       7
@@ -1146,7 +1306,30 @@
      "std": 3
     }
    ]
-  }
+  },
+  "options": [
+   {
+    "key": "bot",
+    "name": "Bots",
+    "values": [
+     "leicht",
+     "mittel",
+     "schwer"
+    ],
+    "std": "mittel"
+   },
+   {
+    "key": "runden",
+    "name": "Runden",
+    "values": [
+     1,
+     3,
+     5,
+     7
+    ],
+    "std": 3
+   }
+  ]
  },
  {
   "id": "horror/hollow-toll",
@@ -1499,24 +1682,62 @@
   "title": "Lianenflug",
   "category": "Multiplayer",
   "path": "games/zu-dritt/lianenflug.html",
-  "info": "Schwing dich 30 Sekunden von Liane zu Liane. Jeder Meter und jede Banane zählt.",
+  "info": "Vier Affen schwingen um die Wette durch den Dschungel. Lass im richtigen Moment los und schnapp dir die Bananen.",
   "cover": "games/zu-dritt/lianenflug.webp",
   "wide": "games/zu-dritt/lianenflug-breit.webp",
   "logo": "games/zu-dritt/lianenflug-schrift.webp",
-  "mp": true,
+  "zugleich": true,
   "online": {
-   "3": "games/zu-dritt/lianenflug.html"
+   "2": "games/zu-dritt/lianenflug.html",
+   "3": "games/zu-dritt/lianenflug.html",
+   "4": "games/zu-dritt/lianenflug.html"
   },
   "studio": "Phion Studios",
-  "color": "#3a9a4a",
-  "shade": "#a9dbab",
+  "board": {
+   "unit": "Punkte",
+   "modes": [
+    [
+     "runde",
+     "Beste Runde"
+    ]
+   ]
+  },
+  "color": "#3a8f4a",
+  "shade": "#2f3817",
   "added": "2026-12-21",
   "settings": {
+   "2": [
+    {
+     "key": "runden",
+     "name": "Runden",
+     "values": [
+      1,
+      3,
+      5,
+      7
+     ],
+     "std": 3
+    }
+   ],
    "3": [
     {
      "key": "runden",
      "name": "Runden",
      "values": [
+      1,
+      3,
+      5,
+      7
+     ],
+     "std": 3
+    }
+   ],
+   "4": [
+    {
+     "key": "runden",
+     "name": "Runden",
+     "values": [
+      1,
       3,
       5,
       7
@@ -1524,7 +1745,30 @@
      "std": 3
     }
    ]
-  }
+  },
+  "options": [
+   {
+    "key": "bot",
+    "name": "Bots",
+    "values": [
+     "leicht",
+     "mittel",
+     "schwer"
+    ],
+    "std": "mittel"
+   },
+   {
+    "key": "runden",
+    "name": "Runden",
+    "values": [
+     1,
+     3,
+     5,
+     7
+    ],
+    "std": 3
+   }
+  ]
  },
  {
   "id": "abenteuer/lichtgaertner",
@@ -1880,33 +2124,94 @@
   "title": "Nussflitzer",
   "category": "Multiplayer",
   "path": "games/zu-viert/nussflitzer.html",
-  "info": "Flitz als Eichhörnchen durch den Herbstwald und sammle den größten Wintervorrat.",
+  "info": "Vier Eichhörnchen flitzen durch den Herbstwald. Spring, duck dich und sammel die meisten Nüsse bis zur großen Eiche.",
   "cover": "games/zu-viert/nussflitzer.webp",
   "wide": "games/zu-viert/nussflitzer-breit.webp",
   "logo": "games/zu-viert/nussflitzer-schrift.webp",
-  "mp": true,
+  "zugleich": true,
   "online": {
+   "2": "games/zu-viert/nussflitzer.html",
+   "3": "games/zu-viert/nussflitzer.html",
    "4": "games/zu-viert/nussflitzer.html"
   },
   "studio": "Phion Studios",
-  "color": "#d9641f",
-  "shade": "#ecb57f",
+  "board": {
+   "unit": "Punkte",
+   "modes": [
+    [
+     "runde",
+     "Beste Runde"
+    ]
+   ]
+  },
+  "color": "#c4571b",
+  "shade": "#513f1f",
   "top": true,
   "added": "2026-12-21",
   "settings": {
+   "2": [
+    {
+     "key": "runden",
+     "name": "Runden",
+     "values": [
+      1,
+      3,
+      5,
+      7
+     ],
+     "std": 3
+    }
+   ],
+   "3": [
+    {
+     "key": "runden",
+     "name": "Runden",
+     "values": [
+      1,
+      3,
+      5,
+      7
+     ],
+     "std": 3
+    }
+   ],
    "4": [
     {
      "key": "runden",
      "name": "Runden",
      "values": [
+      1,
       3,
       5,
       7
      ],
-     "std": 5
+     "std": 3
     }
    ]
-  }
+  },
+  "options": [
+   {
+    "key": "bot",
+    "name": "Bots",
+    "values": [
+     "leicht",
+     "mittel",
+     "schwer"
+    ],
+    "std": "mittel"
+   },
+   {
+    "key": "runden",
+    "name": "Runden",
+    "values": [
+     1,
+     3,
+     5,
+     7
+    ],
+    "std": 3
+   }
+  ]
  },
  {
   "id": "geschick/ofenmaus",
@@ -2355,33 +2660,94 @@
   "title": "Schneewalze",
   "category": "Multiplayer",
   "path": "games/zu-viert/schneewalze.html",
-  "info": "Roll deinen Schneeball 25 Sekunden den Hang runter und mach ihn so groß wie möglich.",
+  "info": "Vier Pinguine rollen den Hang hinunter. Mach deinen Schneeball riesig und schubs die anderen aus der Bahn.",
   "cover": "games/zu-viert/schneewalze.webp",
   "wide": "games/zu-viert/schneewalze-breit.webp",
   "logo": "games/zu-viert/schneewalze-schrift.webp",
-  "mp": true,
+  "zugleich": true,
   "online": {
+   "2": "games/zu-viert/schneewalze.html",
+   "3": "games/zu-viert/schneewalze.html",
    "4": "games/zu-viert/schneewalze.html"
   },
   "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte",
+   "modes": [
+    [
+     "runde",
+     "Beste Runde"
+    ]
+   ]
+  },
   "color": "#3f86c8",
-  "shade": "#e7f2ec",
+  "shade": "#eff1f1",
   "top": true,
   "added": "2026-12-21",
   "settings": {
+   "2": [
+    {
+     "key": "runden",
+     "name": "Runden",
+     "values": [
+      1,
+      3,
+      5,
+      7
+     ],
+     "std": 3
+    }
+   ],
+   "3": [
+    {
+     "key": "runden",
+     "name": "Runden",
+     "values": [
+      1,
+      3,
+      5,
+      7
+     ],
+     "std": 3
+    }
+   ],
    "4": [
     {
      "key": "runden",
      "name": "Runden",
      "values": [
+      1,
       3,
       5,
       7
      ],
-     "std": 5
+     "std": 3
     }
    ]
-  }
+  },
+  "options": [
+   {
+    "key": "bot",
+    "name": "Bots",
+    "values": [
+     "leicht",
+     "mittel",
+     "schwer"
+    ],
+    "std": "mittel"
+   },
+   {
+    "key": "runden",
+    "name": "Runden",
+    "values": [
+     1,
+     3,
+     5,
+     7
+    ],
+    "std": 3
+   }
+  ]
  },
  {
   "id": "zu-zweit/schollensprung",

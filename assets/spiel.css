@@ -1,0 +1,117 @@
+/* Oberfläche der 3D-Spiele von Phion: Anzeige, Startbild, Pause, Tabellen. Gebaut von spiel.js, die Farbe des Spiels ist --c. */
+@font-face{font-family:"Plyon Sans";src:url(fonts/plyon-sans.woff2) format("woff2");font-weight:400 800;font-stretch:100% 125%;font-display:swap}
+:root{--c:#2f9488;--on:#fff;--tinte:#10222a;--glas:rgb(12 25 32/.7);--papier:#fbfcfc;--grau:#e9eef0;--leise:#5a6c74;
+  --o:max(10px,env(safe-area-inset-top));--u:max(12px,env(safe-area-inset-bottom));--l:max(12px,env(safe-area-inset-left));--r:max(12px,env(safe-area-inset-right))}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none;background:#16262d;color:#fff;font:500 16px/1.4 "Plyon Sans",system-ui,sans-serif;-webkit-text-size-adjust:100%;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+body>canvas{position:fixed;inset:0;width:100%!important;height:100%!important;display:block;touch-action:none;outline:0}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+.sp svg{display:block;width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* Anzeige oben: links Uhr und Runde, daneben die Spieler, rechts Pause */
+.sp-oben{position:fixed;z-index:5;top:var(--o);left:var(--l);right:var(--r);display:grid;grid-template:"uhr leute knoepfe" auto/minmax(74px,auto) minmax(0,1fr) auto;gap:8px 14px;align-items:start;pointer-events:none;transition:opacity .25s}
+.sp-oben.weg{opacity:0}
+.sp-uhr{grid-area:uhr;font-weight:760;font-stretch:122%;font-size:38px;line-height:44px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;text-shadow:0 1px 10px rgb(6 18 24/.55),0 1px 2px rgb(6 18 24/.6)}
+.sp-uhr small{display:block;font-size:14px;line-height:18px;font-weight:600;font-stretch:104%;letter-spacing:0;white-space:nowrap}
+.sp-uhr.knapp b{color:#ffd23e}
+.sp-uhr b{font-weight:inherit}
+.sp-leute{grid-area:leute;display:flex;gap:6px;justify-content:center}
+.sp-mensch{position:relative;flex:0 1 148px;min-width:0;padding:5px 10px 8px;border-radius:8px;background:var(--glas);line-height:1.2;overflow:hidden}
+.sp-mensch span{display:block;font-size:13px;font-weight:560;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp-mensch b{display:block;font-size:20px;font-weight:720;font-stretch:112%;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.sp-mensch i{position:absolute;left:0;bottom:0;height:4px;width:100%;background:var(--f);transform:scaleX(var(--anteil,0));transform-origin:0 50%;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.sp-mensch.ich{background:rgb(251 252 252/.94);color:var(--tinte)}
+.sp-mensch.dran{box-shadow:0 0 0 3px var(--f)}
+.sp-mensch.aus{opacity:.45}
+.sp-mensch.hopp b{animation:sp-hopp .32s}
+@keyframes sp-hopp{40%{transform:translateY(-3px) scale(1.12)}}
+.sp-rund{pointer-events:auto;grid-area:knoepfe;display:grid;place-items:center;width:46px;height:46px;border:0;border-radius:50%;background:var(--glas)}
+.sp-rund:active{background:rgb(12 25 32/.92)}
+@media (max-width:620px) and (orientation:portrait){.sp-oben{grid-template:"uhr . knoepfe" auto "leute leute leute" auto/auto 1fr auto}.sp-leute{gap:5px}.sp-mensch{flex:1 1 0;padding:5px 8px 8px}}
+@media (max-height:480px){.sp-uhr{font-size:30px;line-height:34px}.sp-mensch{flex-basis:118px;padding:4px 9px 7px}.sp-mensch b{font-size:17px}}
+
+/* Kurze Rufe in der Mitte und schwebende Zahlen */
+.sp-rufe{position:fixed;z-index:6;left:0;right:0;top:calc(var(--o) + 142px);display:grid;justify-items:center;gap:6px;pointer-events:none}
+@media (orientation:landscape){.sp-rufe{top:calc(var(--o) + 72px)}}
+.sp-rufe p{padding:6px 14px 7px;border-radius:8px;background:var(--glas);font-weight:680;font-size:18px;font-stretch:106%;text-align:center;max-width:88vw;animation:sp-rein .22s cubic-bezier(.2,.8,.3,1.2)}
+.sp-rufe p.fort{opacity:0;transform:translateY(-10px);transition:.3s}
+@keyframes sp-rein{from{opacity:0;transform:translateY(10px) scale(.94)}}
+.sp-gross{position:fixed;z-index:6;inset:0;display:grid;place-items:center;pointer-events:none;font-weight:800;font-stretch:125%;font-size:min(34vw,34vh);line-height:1;letter-spacing:-.04em;text-shadow:0 .03em 0 color-mix(in srgb,var(--c) 70%,#08161c),0 .06em .3em rgb(6 18 24/.4)}
+.sp-gross span{animation:sp-zahl .9s both}
+.sp-gross.wort{font-size:min(17vw,24vh)}
+@keyframes sp-zahl{0%{opacity:0;transform:scale(1.7)}18%{opacity:1;transform:none}72%{opacity:1;transform:none}to{opacity:0;transform:scale(.86)}}
+.schweb{position:fixed;z-index:4;pointer-events:none;translate:-50% -50%;font-weight:760;font-stretch:112%;font-size:calc(23px*var(--g,1));white-space:nowrap;text-shadow:0 1px 3px rgb(6 18 24/.7),0 0 12px rgb(6 18 24/.35);animation:sp-hoch .9s cubic-bezier(.15,.7,.3,1) both}
+@keyframes sp-hoch{0%{opacity:0;transform:translateY(8px) scale(.6)}16%{opacity:1;transform:translateY(-8px) scale(1.12)}70%{opacity:1}to{opacity:0;transform:translateY(-58px)}}
+
+/* Knöpfe */
+.sp-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 22px;border:0;border-radius:8px;background:var(--grau);color:var(--tinte);font-weight:620;transition:transform .1s,filter .15s}
+.sp-btn.haupt{background:var(--c);color:var(--on)}
+.sp-btn:active{transform:scale(.97)}
+.sp-btn:disabled{opacity:.45}
+@media (hover:hover){.sp-btn:not(:disabled):hover{filter:brightness(1.07)}}
+:is(.sp-btn,.sp-rund,.sp-wahl button):focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px rgb(8 20 26/.7)}
+
+/* Startbild: Die Szene bleibt zu sehen, der Text steht auf einem dunklen Verlauf */
+.sp-start{position:fixed;z-index:10;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;padding:calc(var(--o) + 8px) calc(var(--r) + 10px) calc(var(--u) + 14px) calc(var(--l) + 10px);background:linear-gradient(to top,rgb(8 20 26/.93) 24%,rgb(8 20 26/.62) 52%,rgb(8 20 26/0) 78%);transition:opacity .3s;overflow:auto}
+.sp-start.weg{opacity:0;pointer-events:none}
+.sp-schrift{width:min(76vw,400px);max-height:30vh;object-fit:contain;object-position:0 100%;filter:drop-shadow(0 3px 12px rgb(6 18 24/.45));margin-bottom:auto}
+.sp-start h1{font-weight:780;font-stretch:122%;font-size:min(13vw,58px);line-height:1;letter-spacing:-.035em;margin-bottom:auto}
+.sp-satz{font-size:18px;line-height:1.42;max-width:46ch;text-wrap:pretty}
+.sp-tipps{list-style:none;padding:0;display:grid;gap:9px;max-width:560px}
+.sp-tipps li{display:grid;grid-template-columns:26px 1fr;gap:12px;align-items:start}
+.sp-tipps svg{width:26px;height:26px;color:color-mix(in oklab,var(--c) 45%,#fff)}
+.sp-tipps b{font-weight:680}
+.sp-reihe{display:flex;gap:10px;align-items:center;margin-top:4px}
+.sp-reihe .sp-btn.haupt{flex:1;max-width:340px;min-height:56px;font-size:19px}
+.sp-start .sp-btn:not(.haupt){background:rgb(255 255 255/.14);color:#fff;padding:0 16px}
+@media (orientation:landscape){.sp-start{align-items:flex-start;padding-left:max(var(--l),4vw);background:linear-gradient(to right,rgb(8 20 26/.93),rgb(8 20 26/.7) 34%,rgb(8 20 26/0) 66%)}.sp-schrift{width:min(34vw,430px);max-height:40vh}.sp-start>:not(.sp-schrift,h1){width:min(42vw,480px)}}
+@media (orientation:landscape) and (max-height:480px){.sp-start{gap:9px;padding-bottom:var(--u);padding-top:var(--o)}.sp-schrift{max-height:26vh}.sp-satz{font-size:15.5px}.sp-tipps{gap:5px;font-size:14.5px}.sp-start>:not(.sp-schrift,h1){width:min(54vw,480px)}}
+@media (max-height:640px) and (orientation:portrait){.sp-schrift{max-height:20vh}.sp-tipps{font-size:15px;gap:6px}}
+
+/* Fenster: Pause, Frage, Tabelle */
+.sp-ueber{position:fixed;z-index:12;inset:0;display:grid;place-items:center;padding:calc(var(--o) + 6px) var(--r) calc(var(--u) + 6px) var(--l);background:rgb(8 20 26/.55);animation:sp-auf .18s;overflow:auto}
+.sp-ueber.unten{place-items:end center;background:none;pointer-events:none}
+.sp-ueber.unten .sp-blatt{pointer-events:auto}
+@keyframes sp-auf{from{opacity:0}}
+.sp-blatt{width:min(100%,430px);padding:22px 22px 20px;border-radius:14px;background:var(--papier);color:var(--tinte);box-shadow:0 24px 60px -18px rgb(4 14 20/.7);display:grid;gap:14px;animation:sp-blatt .26s cubic-bezier(.2,.8,.25,1)}
+@keyframes sp-blatt{from{transform:translateY(22px)}}
+.sp-blatt h2{font-weight:700;font-stretch:116%;font-size:26px;line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
+.sp-blatt p{color:var(--leise);text-wrap:pretty}
+.sp-knoepfe{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:10px}
+.sp-knoepfe.lang{grid-auto-flow:row}
+.sp-zeile{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:46px}
+.sp-zeile+.sp-zeile{border-top:1px solid #dde4e7}
+.sp-wahl{display:flex;background:var(--grau);border-radius:8px;padding:3px}
+.sp-wahl button{min-height:40px;padding:0 12px;border:0;border-radius:6px;background:none;color:var(--leise);font-weight:560;font-size:15px}
+.sp-wahl button[aria-pressed=true]{background:#fff;color:var(--tinte);font-weight:660;box-shadow:0 1px 3px rgb(8 24 30/.22)}
+.sp-tafel{list-style:none;padding:0;position:relative}
+.sp-tafel li{display:grid;grid-template-columns:26px 14px 1fr auto minmax(58px,auto);align-items:center;gap:10px;height:46px;font-variant-numeric:tabular-nums;transition:transform .5s cubic-bezier(.3,.8,.2,1);background:var(--papier)}
+.sp-tafel li+li{border-top:1px solid #dde4e7}
+.sp-tafel .platz{font-weight:720;font-stretch:112%;color:var(--leise)}
+.sp-tafel .farbe{width:14px;height:14px;border-radius:4px;background:var(--f)}
+.sp-tafel .name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:560}
+.sp-tafel .ich .name{font-weight:720}
+.sp-tafel .plus{color:var(--leise);font-size:15px}
+.sp-tafel .wert{text-align:right;font-weight:740;font-stretch:112%;font-size:19px}
+.sp-tafel .aus{opacity:.5}
+
+/* Steuerung mit dem Finger */
+.sp-steuer{position:fixed;inset:0;z-index:3;touch-action:none;pointer-events:none}
+.sp-steuer>*{pointer-events:auto}
+.sp-feld{position:absolute;inset:0;touch-action:none}
+.sp-stick{position:absolute;width:128px;height:128px;margin:-64px;border-radius:50%;background:rgb(10 24 30/.34);border:2px solid rgb(255 255 255/.4);pointer-events:none;transition:opacity .2s}
+.sp-stick i{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px;border-radius:50%;background:rgb(255 255 255/.92);box-shadow:0 3px 10px rgb(4 16 22/.35)}
+.sp-stick.ruhig{opacity:.55}
+.sp-tasten{position:absolute;right:calc(var(--r) + 6px);bottom:calc(var(--u) + 10px);display:flex;flex-flow:row-reverse wrap-reverse;gap:14px;align-items:center;max-width:60vw;pointer-events:none}
+.sp-taste{pointer-events:auto;display:grid;place-items:center;align-content:center;width:78px;height:78px;padding:0;border:0;border-radius:50%;background:rgb(10 24 30/.6);color:#fff;font-weight:660;font-size:14px;line-height:1.1;touch-action:none;box-shadow:inset 0 0 0 2px rgb(255 255 255/.34)}
+.sp-taste.gross{width:98px;height:98px;font-size:16px;background:var(--c);color:var(--on);box-shadow:0 6px 0 color-mix(in srgb,var(--c) 62%,#08161c)}
+.sp-taste.an{transform:translateY(4px);filter:brightness(1.12)}
+.sp-taste.gross.an{box-shadow:0 2px 0 color-mix(in srgb,var(--c) 62%,#08161c)}
+.sp-taste:disabled{opacity:.4}
+.sp-taste svg{width:32px;height:32px}
+.sp-taste .lade{position:absolute;inset:0;border-radius:50%;background:conic-gradient(transparent var(--voll,100%),rgb(8 20 26/.55) 0)}
+.sp-mess{position:fixed;z-index:4;left:50%;bottom:calc(var(--u) + 14px);translate:-50% 0;width:min(46vw,240px);height:12px;border-radius:6px;background:var(--glas);overflow:hidden;pointer-events:none}
+.sp-mess i{display:block;height:100%;width:100%;background:var(--f,#ffd23e);transform:scaleX(var(--v,0));transform-origin:0 50%}
+.sp-hinweis{position:fixed;z-index:4;left:50%;bottom:calc(var(--u) + 26px);translate:-50% 0;padding:9px 16px;border-radius:8px;background:var(--glas);font-weight:600;text-align:center;max-width:88vw;pointer-events:none;animation:sp-rein .25s}
+@media (prefers-reduced-motion:reduce){.sp-gross span,.sp-blatt,.sp-ueber,.sp-rufe p{animation-duration:.01s}}

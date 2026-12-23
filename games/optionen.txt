@@ -19,6 +19,12 @@ gegen-den-Bot/schach3d: bot=Bot: leicht, mittel*, schwer
 gegen-den-Bot/schollensprung: bot=Bot: leicht, mittel*, schwer
 gegen-den-Bot/werbinich: bot=Bot: leicht, mittel*, schwer
 gegen-den-Bot/zahnwerk: bot=Bot: leicht, mittel*, schwer
+zu-dritt/heuhatz: bot=Bots: leicht, mittel*, schwer; runden=Runden: 1, 3*, 5, 7
+zu-dritt/lianenflug: bot=Bots: leicht, mittel*, schwer; runden=Runden: 1, 3*, 5, 7
+zu-viert/brandungsritt: bot=Bots: leicht, mittel*, schwer; runden=Runden: 1, 3*, 5, 7
+zu-viert/dinohupf: bot=Bots: leicht, mittel*, schwer; runden=Runden: 1, 3*, 5, 7
+zu-viert/nussflitzer: bot=Bots: leicht, mittel*, schwer; runden=Runden: 1, 3*, 5, 7
+zu-viert/schneewalze: bot=Bots: leicht, mittel*, schwer; runden=Runden: 1, 3*, 5, 7
 action/dummy-massaker: blut=Blut: ja*, nein
 abenteuer/gipfelruf: leben=Leben am Berg: ohne Grenze*, 3, 5, 10
 horror/blutbasar: blut=Blut: ja*, nein; schreck=Schreckmomente: ja*, nein

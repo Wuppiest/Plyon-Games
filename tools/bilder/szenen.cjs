@@ -1,0 +1,21 @@
+// Szenen für foto.cjs. Läuft im Spiel: G ist die Partie, W die Welt, zurück kommt [Kamera, Blick, Zoom]. t: so viele Sekunden nach dem Start.
+module.exports={
+ schneewalze:{spiel:'zu-viert/schneewalze',t:3,
+  h:(G,W)=>{const z=G.P[0].z;[[.2,0,1.75],[-3.6,4.6,1.25],[4.1,5.4,1.35],[-.6,11,1.1]].forEach(([x,d,r],i)=>{const p=G.P[i];p.x=x;p.z=z+d;p.r=r;p.y=hang(x,z+d)});return[[1.5,hang(0,z-7.5)+1.9,z-8.4],[.2,hang(0,z)+4.5,z+1]]},
+  q:(G,W)=>{const z=G.P[0].z;[[-1.2,0,1.75],[-5.4,3.6,1.25],[3.2,4.4,1.35],[-7.2,9,1.1]].forEach(([x,d,r],i)=>{const p=G.P[i];p.x=x;p.z=z+d;p.r=r;p.y=hang(x,z+d)});return[[-1.6,hang(0,z-7.5)+1.6,z-7.8],[1.2,hang(0,z)+2.2,z+1]]}},
+ nussflitzer:{spiel:'zu-viert/nussflitzer',t:3,
+  h:(G,W)=>{const s=H.filter(h=>h.art==='stamm'&&h.s>45)[0].s-.2;[[.05,0,1.15],[-1.12,2.1,0],[1.1,1.7,.1],[.42,4.6,.5]].forEach(([l,d,h],i)=>{const p=G.P[i];Object.assign(p,{s:s-d,lx:l,l,h,vh:h?2:0,duck:0,weh:0,v:16});p.x=WO(p.s,l);p.z=-p.s});return[[mitte(s+7)+.8,tal(s+7)+1.6,-s-7],[mitte(s),tal(s)+3.1,-s]]},
+  q:(G,W)=>{const s=H.filter(h=>h.art==='stamm'&&h.s>45)[0].s-.2;[[.05,0,1.15],[-1.12,2.1,0],[1.1,1.7,.1],[.42,4.6,.5]].forEach(([l,d,h],i)=>{const p=G.P[i];Object.assign(p,{s:s-d,lx:l,l,h,vh:h?2:0,duck:0,weh:0,v:16});p.x=WO(p.s,l);p.z=-p.s});return[[mitte(s+7)+.3,tal(s+7)+1.5,-s-6.8],[mitte(s)+2.7,tal(s)+1.9,-s]]}},
+ brandungsritt:{spiel:'zu-viert/brandungsritt',t:3,
+  h:(G,W)=>{const x=G.P[0].x+30;[[0,2.6,0],[-3.3,4.9,0],[2.4,8.2,-2.4],[3.9,3.9,0]].forEach(([d,w,th],i)=>Object.assign(G.P[i],{x:x+d,w,th,luft:w>6,vw:i?-6:-5,om:-8,weh:0,blink:0}));return[[x+3,3.4,6.4],[x-.1,5.9,-6]]},
+  q:(G,W)=>{const x=G.P[0].x+30;[[0,2.6,0],[-3.6,5,0],[2.6,7.9,-2.4],[4.6,3.7,0]].forEach(([d,w,th],i)=>Object.assign(G.P[i],{x:x+d,w,th,luft:w>6,vw:i?-6:-5,om:-8,weh:0,blink:0}));return[[x+.4,3.6,5.8],[x-4.2,4.9,-6]]}},
+ dinohupf:{spiel:'zu-viert/dinohupf',t:3,
+  h:(G,W)=>{const s=ST.filter(s=>s.art==='fest'&&Math.abs(s.x)<5&&s.z<2&&s.z>-9)[0],x=s.x,z=s.z;[[0,0,1.5,3,.15],[-4.2,-4.2,.9,1,.3],[4.4,-5.4,2.2,2,-.3],[1,-10,1,0,0]].forEach(([a,b,y,e,w],i)=>Object.assign(G.P[i],{x:x+a,z:z+b,y,eier:e,w,sprung:{t:0,d:1e9,x0:x+a,x1:x+a,z0:z+b,z1:z+b,h:0},auf:-2,weh:0,zielv:null}));return[[x+1.6,3.9,z+8.4],[x-.1,2.4,z]]},
+  q:(G,W)=>{const s=ST.filter(s=>s.art==='fest'&&Math.abs(s.x)<5&&s.z<2&&s.z>-9)[0],x=s.x,z=s.z;[[0,0,1.5,3,.15],[-4.4,-4.4,.9,1,.3],[3.6,-3.4,2.2,2,-.3],[-7,-9,1,0,0]].forEach(([a,b,y,e,w],i)=>Object.assign(G.P[i],{x:x+a,z:z+b,y,eier:e,w,sprung:{t:0,d:1e9,x0:x+a,x1:x+a,z0:z+b,z1:z+b,h:0},auf:-2,weh:0,zielv:null}));return[[x-1.5,3.7,z+8],[x-3.8,2.9,z]]}},
+ lianenflug:{spiel:'zu-dritt/lianenflug',t:5,
+  h:(G,W)=>{const v=V[4],th=.62,r=v.l-.4,x=v.x+Math.sin(th)*r,y=v.y-Math.cos(th)*r;[[x,y,4,th],[x+4,y+3.1,-1,0],[x-3.7,y+2.2,-1,0],[x+2.2,y-3.3,-1,0]].forEach(([x,y,an,th],i)=>Object.assign(G.P[i],{x,y,an,th,r,vx:9,vy:i===3?-3:4,nass:0,frei:0,z:0}));return[[x+2.4,y-1.4,11],[x+.4,y-1.7,0]]},
+  q:(G,W)=>{const v=V[4],th=.62,r=v.l-.4,x=v.x+Math.sin(th)*r,y=v.y-Math.cos(th)*r;[[x,y,4,th],[x+4,y+3.1,-1,0],[x-3.7,y+2.2,-1,0],[x+2.2,y-3.3,-1,0]].forEach(([x,y,an,th],i)=>Object.assign(G.P[i],{x,y,an,th,r,vx:9,vy:i===3?-3:4,nass:0,frei:0,z:0}));return[[x,y-1,10],[x-3.6,y-.2,0]]}},
+ heuhatz:{spiel:'zu-dritt/heuhatz',t:15,
+  h:(G,W)=>{const m=G.P[0];Object.assign(m,{x:1,z:3,w:-.75,v:9,last:Array(6).fill(0)});m.hx=m.x-Math.sin(m.w)*3.1;m.hz=m.z-Math.cos(m.w)*3.1;m.hw=m.w-.12;G.P.slice(1).forEach((p,i)=>{p.x=[-11,9,-4][i];p.z=[-9,-12,-19][i]});const s=Math.sin(m.w),c=Math.cos(m.w);return[[m.x+s*7.5+c*4.5,3.7,m.z+c*7.5-s*4.5],[m.x-s*1.6,-.5,m.z-c*1.6]]},
+  q:(G,W)=>{const m=G.P[0];Object.assign(m,{x:1,z:3,w:-.75,v:9,last:Array(6).fill(0)});m.hx=m.x-Math.sin(m.w)*3.1;m.hz=m.z-Math.cos(m.w)*3.1;m.hw=m.w-.12;G.P.slice(1).forEach((p,i)=>{p.x=[-11,9,-4][i];p.z=[-9,-12,-19][i]});const s=Math.sin(m.w),c=Math.cos(m.w);return[[m.x+s*7+c*5,3.4,m.z+c*7-s*5],[m.x-s*2.4-c*3.2,1.5,m.z-c*2.4+s*3.2]]}},
+};
