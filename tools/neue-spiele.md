@@ -63,12 +63,12 @@ Fertig heißt: gespielt und getestet (PC, Handy), Cover, Text in `games/infos.tx
 - [x] karten/patience: Der Klassiker zum Runterkommen, mit Tagesspiel
 - [x] karten/pokerautomat: Fünf Karten, behalten oder tauschen
 - [x] karten/wuerfelwirt: Würfelabend im Wirtshaus mit Glücksbringern
-- [ ] strategie/kippvier: Vier in einer Reihe, und einmal pro Spiel darf man das Brett drehen
-- [ ] strategie/muehle: Mühle gegen den Müller
-- [ ] strategie/kaestchen: Punkte verbinden, Kästchen schließen
-- [ ] strategie/burgwall: Mauern flicken und Kanonen setzen, dann kommt die Flotte
-- [ ] strategie/pilzkrieg: Pilzkolonien schicken Sporen und übernehmen den Wald
-- [ ] strategie/reversi: Steine umdrehen auf Brettern mit Löchern
+- [x] strategie/kippvier: Vier in einer Reihe, und einmal pro Spiel darf man das Brett drehen
+- [x] strategie/muehle: Mühle gegen den Müller
+- [x] strategie/kaestchen: Punkte verbinden, Kästchen schließen
+- [x] strategie/burgwall: Mauern flicken und Kanonen setzen, dann kommt die Flotte
+- [x] strategie/pilzkrieg: Pilzkolonien schicken Sporen und übernehmen den Wald
+- [x] strategie/reversi: Steine umdrehen auf Brettern mit Löchern
 - [ ] simulation/limostand: Wetter, Preis und Rezept, 14 Tage bis zum Sommerfest
 - [ ] simulation/nachtapotheke: Tränke für Monster mischen
 - [ ] simulation/ameisenstaat: Ein Hügel, der weiterwächst

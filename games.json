@@ -490,6 +490,20 @@
   "added": "2026-12-24"
  },
  {
+  "id": "strategie/burgwall",
+  "title": "Burgwall",
+  "category": "Strategie",
+  "path": "games/strategie/burgwall.html",
+  "info": "Kanonen setzen, Schiffe versenken und die Mauer flicken, bevor die nächste Flotte kommt.",
+  "cover": "games/strategie/burgwall.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
+  },
+  "added": "2026-12-24"
+ },
+ {
   "id": "puzzle/cipher",
   "title": "Cipher",
   "category": "Puzzle",
@@ -2653,6 +2667,20 @@
   "added": "2026-12-24"
  },
  {
+  "id": "strategie/kaestchen",
+  "title": "Käsekästchen",
+  "category": "Strategie",
+  "path": "games/strategie/kaestchen.html",
+  "info": "Linien ziehen, Kästchen schließen und der Maus den goldenen Käse wegschnappen.",
+  "cover": "games/strategie/kaestchen.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
+  },
+  "added": "2026-12-24"
+ },
+ {
   "id": "arcade/kernschutz",
   "title": "Kernschutz",
   "category": "Action",
@@ -2754,6 +2782,20 @@
      "Achterbahn"
     ]
    ]
+  },
+  "added": "2026-12-24"
+ },
+ {
+  "id": "strategie/kippvier",
+  "title": "Kippvier",
+  "category": "Strategie",
+  "path": "games/strategie/kippvier.html",
+  "info": "Vier in einer Reihe, aber jeder darf einmal pro Spiel das ganze Brett kippen.",
+  "cover": "games/strategie/kippvier.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
   },
   "added": "2026-12-24"
  },
@@ -3284,6 +3326,20 @@
     "std": 20
    }
   ]
+ },
+ {
+  "id": "strategie/muehle",
+  "title": "Mühle",
+  "category": "Strategie",
+  "path": "games/strategie/muehle.html",
+  "info": "Das klassische Mühlespiel gegen fünf Müller, vom Lehrling bis zum alten Sturm.",
+  "cover": "games/strategie/muehle.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
+  },
+  "added": "2026-12-24"
  },
  {
   "id": "geschick/murmelwerk",
@@ -3828,6 +3884,20 @@
   "path": "games/arcade/perlentaucher.html",
   "info": "Tauch nach Perlen, je tiefer, desto wertvoller. Aber die Luft muss auch noch für den Weg nach oben reichen.",
   "cover": "games/arcade/perlentaucher.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
+  },
+  "added": "2026-12-24"
+ },
+ {
+  "id": "strategie/pilzkrieg",
+  "title": "Pilzkrieg",
+  "category": "Strategie",
+  "path": "games/strategie/pilzkrieg.html",
+  "info": "Lass deine Pilze wachsen, schick Sporen los und erobere den ganzen Wald.",
+  "cover": "games/strategie/pilzkrieg.png",
   "arcade": true,
   "studio": "Phion Studios",
   "board": {
@@ -5223,6 +5293,20 @@
    "unit": "Punkte"
   },
   "added": "2026-12-21"
+ },
+ {
+  "id": "strategie/reversi",
+  "title": "Sonne und Mond",
+  "category": "Strategie",
+  "path": "games/strategie/reversi.html",
+  "info": "Dreh Monde zu Sonnen und mach die Nacht zum Tag, auf Brettern mit Löchern und Ecken.",
+  "cover": "games/strategie/reversi.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
+  },
+  "added": "2026-12-24"
  },
  {
   "id": "simulation/sporenstube",

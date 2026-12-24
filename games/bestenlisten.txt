@@ -150,3 +150,9 @@ mau-mau: Punkte
 patience: Punkte | frei=Freies Spiel, tag=Spiel des Tages
 pokerautomat: Punkte
 wuerfelwirt: Punkte
+kippvier: Punkte
+muehle: Punkte
+kaestchen: Punkte
+burgwall: Punkte
+pilzkrieg: Punkte
+reversi: Punkte
