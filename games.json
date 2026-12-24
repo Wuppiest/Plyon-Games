@@ -2953,7 +2953,7 @@
   "title": "Nebelwächter",
   "category": "Strategie",
   "path": "games/strategie/nebelwaechter.html",
-  "info": "Bunte Nebelgeister ziehen auf. Bau Türme aus Licht und beschütz deinen Leuchtturm.",
+  "info": "Nebelgeister ziehen auf. Bau Türme aus Licht und lenk selbst den Strahl deines Leuchtturms.",
   "cover": "games/strategie/nebelwaechter.webp",
   "wide": "games/strategie/nebelwaechter-breit.webp",
   "logo": "games/strategie/nebelwaechter-schrift.webp",
@@ -2980,7 +2980,7 @@
    ]
   },
   "color": "#3f9ed0",
-  "shade": "#d0e9dd",
+  "shade": "#1c5c80",
   "top": true,
   "added": "2026-12-21"
  },
