@@ -1499,9 +1499,9 @@ class Pool {
   const fotoFahrer = (id) => foto(id, makeRider, [1.5, 1.5, -5], [0, 0.98, 0]), fotoSchlitten = (id) => foto(id, makeSled, [2.6, 2.1, -3.6], [0, 0.32, 0]);
   function hilfe(zurueck) {
     zeig(`<h2>So geht’s</h2>
-      <div class="schritt">${HILFE_SVG[0]}<div><b>Lenken</b><span>Halte links oder rechts auf dem Bildschirm gedrückt. Am PC: Pfeiltasten oder A/D.</span></div></div>
+      <div class="schritt">${HILFE_SVG[0]}<div><b>Lenken</b><span>${TOUCH ? 'Halte links oder rechts auf dem Bildschirm gedrückt.' : 'Mit den Pfeiltasten oder A und D.'}</span></div></div>
       <div class="schritt">${HILFE_SVG[1]}<div><b>Sammeln</b><span>Sterne, Geschenke und Glockentore geben Punkte. Viele hintereinander ohne Plumps = Kette x2, x3! Weich den Bäumen aus.</span></div></div>
-      <div class="schritt">${HILFE_SVG[2]}<div><b>Schanzen</b><span>Fahr über eine Schanze und tipp in der Luft (Leertaste) für eine Drehung. Zweimal tippen = Doppeldreher. Wer gerade landet, bekommt Schub!</span></div></div>
+      <div class="schritt">${HILFE_SVG[2]}<div><b>Schanzen</b><span>Fahr über eine Schanze und ${TOUCH ? 'tipp in der Luft' : 'drück in der Luft die Leertaste'}, dann drehst du dich. Zweimal gibt einen Doppeldreher. Wer gerade landet, bekommt Schub!</span></div></div>
       <div class="mini">Vier Tiere fahren um die Wette. Eisbahnen und Drehungen machen dich schneller, der Sieg bringt 1.500 Punkte.</div>
       <button class="knopf haupt" data-a="${zurueck || 'menu'}">Alles klar!</button>`, '', false);
     S.hilfe = true; speichern();

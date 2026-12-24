@@ -1230,7 +1230,7 @@ const SCHIRME = {
       <li>Je <b>3 Früchte</b> im Korb werden ein Rezept: 3 gleiche oder 3 verschiedene geben viele Punkte.</li>
       <li>Ist der <b>Festtopf</b> voll, drück <b>Festtanz</b>: doppelte Punkte und gute Laune.</li>
       <li>Verpasst du zu viele, sinkt die <b>Stimmung</b>. Bei leerer Stimmung gehen die Gäste heim.</li>
-      <li>PC: <b>A S D</b> oder <b>← ↓ →</b>, <b>Leertaste</b> = Festtanz, <b>Esc</b> = Pause.</li></ul>${zurueck()}</div>`,
+      ${FINGER ? '' : '<li>Mit Tasten: <b>A S D</b> oder die Pfeile für die drei Bahnen, <b>Leertaste</b> für den Festtanz, <b>Esc</b> für Pause.</li>'}</ul>${zurueck()}</div>`,
   laden: () => {
     const z = UPG.map(u => {
       const l = upg(u.id), max = l >= 3, k = u.kosten[l];

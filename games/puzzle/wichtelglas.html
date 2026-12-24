@@ -34,7 +34,10 @@ html, body { margin:0; width:100vw; height:100vh; overflow:hidden; background:#1
 #kreuz button:active { transform:translateY(2px); background:#e05a63; }
 .rund.breit { width:108px; border-radius:26px; gap:4px; font-size:17px; }
 #kreuz button.zeig { background:#ffd25a; color:#1d2a4f; animation:puls .4s infinite alternate; }
-@media (max-height:480px) { #links { flex-direction:row; } }
+@media (max-height:480px) { #links { flex-direction:row; }
+  .panel:has(.regeln) { width:min(800px, 100%); padding:10px 18px 14px; } .panel:has(.regeln) h2 { margin:0 0 6px; } .panel .regeln { grid-template-columns:1fr 1fr; column-gap:34px; }
+  .panel:has(.regeln) .schritt { display:flex; align-items:center; justify-content:center; gap:8px; } .panel:has(.regeln) .schritt svg { width:42px; height:42px; margin:0; } }
+@media (max-height:400px) { .panel:has(.regeln) .schritte { display:none; } }
 #kreuz .leer { visibility:hidden; }
 #pops { position:absolute; inset:0; }
 .popup { position:absolute; transform:translate(-50%,-50%); font-size:22px; font-weight:900; color:#fff; white-space:nowrap; text-shadow:0 2px 0 var(--nacht), 0 0 8px #0008; animation:hoch 1.1s ease-out forwards; }
@@ -59,6 +62,7 @@ h2 { margin:4px 0 8px; font-size:26px; }
 .sterne { color:var(--gold); font-size:30px; letter-spacing:3px; text-shadow:0 2px 0 #a87400; }
 .sterne .leer { color:#b9c6da; text-shadow:none; }
 .info { font-size:14px; font-weight:800; opacity:.85; margin:4px 0; }
+.regeln { font-size:14.5px; font-weight:700; line-height:1.35; text-align:left; margin:6px 0 10px; padding-left:18px; display:grid; gap:5px; }
 .gross { font-size:44px; font-weight:900; color:var(--rot); text-shadow:0 3px 0 #fff; line-height:1.1; }
 .schritte { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin:8px 0; }
 .schritt { background:#fff; border-radius:14px; padding:4px 2px; font-size:12px; font-weight:900; }
@@ -601,7 +605,7 @@ function startSchirm() {
   spiel && (spiel.laeuft = false); $('#hud').classList.remove('an');
   const mz = MUETZEN.map((m, i) => `<div class="mz ${save.geschenke >= m.ab ? '' : 'zu'} ${save.muetze === i ? 'an' : ''}" data-i="${i}" title="${m.n} (ab ${m.ab} Geschenken)" style="background:${m.css}"></div>`).join('');
   const pk = PAKETE.map((p, i) => `<div class="paket"><button class="knopf ${i === 0 ? 'haupt' : ''}" data-p="${i}" ${freiPaket(i) ? '' : 'disabled'}>${freiPaket(i) ? '' : ' '}${i + 1}. ${p.name}<small>${freiPaket(i) ? 'Rekord ' + save.rekord[i].toLocaleString('de-DE') : 'Erst ein Stern davor'}</small></button><div class="sterne" style="font-size:20px">${[0, 1, 2].map(k => k < save.sterne[i] ? '★' : '<span class="leer">★</span>').join('')}</div></div>`).join('');
-  zeigeSchirm(`<div class="logo">Wichtelglas</div><div class="unter">Kipp die Schneekugel – Pim rutscht zu den Geschenken!</div>
+  zeigeSchirm(`<div class="logo">Wichtelglas</div><div class="unter">Kipp die Schneekugel, dann rutscht Pim zu den Geschenken!</div>
     ${pk}
     <div class="reihe"><button class="knopf" id="sogeht">So geht's</button><button class="knopf" id="tonK">Ton: ${save.ton ? 'an' : 'aus'}</button><button class="knopf" id="grafK">${grafikName()}</button></div>
     <div class="info">Pims Mütze (${save.geschenke} Geschenke gesammelt)</div><div class="muetzen">${mz}</div>
@@ -612,10 +616,11 @@ function startSchirm() {
   $('#tonK').onclick = () => { save.ton = !save.ton; speichern(); if (save.ton) { tonStart(); AC && AC.resume(); } else K.setz({ ton: false, musik: false }); startSchirm(); };
   $('#grafK').onclick = () => { naechsteGrafik(); startSchirm(); };
 }
+const FINGER = matchMedia('(pointer:coarse)').matches;
 function sogehts(dann) {
   zeigeSchirm(`<h2>So geht's</h2>
     <div class="schritte"><div class="schritt">${BILD.kipp}Kugel kippen</div><div class="schritt">${BILD.rutsch}Pim rutscht bis zum Halt</div><div class="schritt">${BILD.gift}Alle Geschenke holen</div></div>
-    <div class="info" style="text-align:left">• Wischen, Pfeiltasten/WASD oder das Steuerkreuz kippen die Kugel.<br>• Pim rutscht übers Eis, bis eine Tanne, der Glasrand oder ein Schlitten ihn stoppt. Auf einer <b>Schneewehe</b> bleibt er sofort stehen.<br>• Schlitten rutschen mit – nutze sie als Bremse!<br>• Mit den runden Pfeilen (oder Q/E) drehst du die Kugel, um besser zu sehen.<br>• ↶ nimmt einen Zug zurück, ⟳ stellt das Glas neu auf (die Züge zählen weiter).<br>• Wenig Züge und Tempo geben Extrapunkte. Eine Runde hat 6 Gläser und 4 Minuten.</div>
+    <ul class="regeln"><li>${FINGER ? 'Wisch in eine Richtung oder tipp aufs Steuerkreuz, dann kippt die Kugel.' : 'Pfeiltasten, WASD oder das Steuerkreuz kippen die Kugel.'}</li><li>Pim rutscht, bis eine Tanne, der Glasrand oder ein Schlitten ihn stoppt. Auf einer <b>Schneewehe</b> bleibt er sofort stehen.</li><li>Schlitten rutschen mit. Nutz sie als Bremse!</li><li>${FINGER ? 'Die runden Pfeile drehen' : 'Die runden Pfeile oder Q und E drehen'} die Kugel, damit du besser siehst.</li><li>Du kannst Züge zurücknehmen oder das Glas neu aufstellen. Die Züge zählen dabei weiter.</li><li>Wenig Züge und Tempo geben Extrapunkte. Eine Runde hat 6 Gläser und je nach Paket 4 bis 7 Minuten.</li></ul>
     <button class="knopf haupt" id="los">${dann === null ? 'Alles klar' : 'Los geht\'s'}</button>`);
   $('#los').onclick = () => dann === null ? startSchirm() : starteRunde(dann);
 }

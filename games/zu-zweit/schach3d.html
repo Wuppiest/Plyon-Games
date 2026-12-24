@@ -106,6 +106,10 @@ button { font: inherit; color: inherit; cursor: pointer; border: none; }
 #hilfePunkte { display: flex; gap: 6px; justify-content: center; margin: 0 0 14px; }
 #hilfePunkte i { width: 8px; height: 8px; border-radius: 50%; background: #fff3; }
 #hilfePunkte i.an { background: var(--gold); }
+@media (orientation: landscape) and (max-height: 520px) {
+  #hilfe .fenster { width: min(760px, 100%); display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: 1fr auto auto auto 1fr; column-gap: 24px; padding: 18px; text-align: left; }
+  #hilfeBild { grid-area: 1 / 1 / 6 / 2; width: min(300px, calc(100vh - 84px)); align-self: center; margin: 0; }
+  #hilfe .fenster > :not(#hilfeBild) { grid-column: 2; } #hilfe h2 { align-self: end; } #hilfePunkte { justify-content: flex-start; } #hilfe .reihe .knopf { flex: 1 1 100px; padding-inline: 8px; } }
 
 /* Zugliste */
 #liste { display: grid; grid-template-columns: 36px 1fr 1fr; gap: 4px 8px; text-align: left; font-variant-numeric: tabular-nums;

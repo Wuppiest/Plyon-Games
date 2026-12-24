@@ -182,6 +182,7 @@ h3{font-size:18px;font-weight:900;margin:18px 0 8px}
 <div id="toasts"></div>
 <script>
 'use strict';
+const FINGER=matchMedia('(pointer:coarse)').matches;
 // ===== Hilfsfunktionen =====
 const cv=document.getElementById('c'),ov=document.getElementById('ov'),ctx=ov.getContext('2d');
 const $=id=>document.getElementById(id);
@@ -1015,11 +1016,11 @@ const SCR={
   card('<g class="an-down"><path d="M35 0 44 9 35 22 26 9Z" fill="#3fd2ff" stroke="#1c2246" stroke-width="2"/><path d="M75 -20 84 -11 75 2 66 -11Z" fill="#ff6fd8" stroke="#1c2246" stroke-width="2"/></g>','Kristalle sammeln','Mit Kristallen baust du in der Werft Upgrades, neue Schiffe und Farben. Pinke Kristalle zählen 5-fach.')+
   card('<g transform="translate(40 30)">'+cloud+'</g><g class="an-dodge" transform="translate(0 10)">'+bal+'</g>','Gewitterwolken meiden','Wolken mit Gesicht und Felsen kosten ein Herz. Es gibt immer eine Lücke – oft zeigen Kristalle den Weg.')+
   card('<rect class="an-blink" x="18" y="0" width="26" height="90" fill="#ffd23f" opacity=".6"/><g class="an-blink"><circle cx="90" cy="45" r="12" fill="#ffd23f" stroke="#1c2246" stroke-width="2"/><text x="90" y="52" font-size="18" font-weight="900" text-anchor="middle" fill="#1c2246">!</text></g>','Auf Warnungen achten','Blinkt es gelb, kommt gleich ein Blitz, eine Möwe oder eine Sternschnuppe. Dann schnell weg da!')+
-  card('<circle class="an-pulse" cx="55" cy="45" r="30" fill="rgba(190,240,255,.5)" stroke="#5bc8f5" stroke-width="3"/><g transform="translate(0 4)">'+bal+'</g><text x="92" y="24" font-size="20" text-anchor="middle"></text>','Turbo & Schild','Tippe  (oder Leertaste): kurz superschnell und unverwundbar. Das Blasenschild aus der Werft fängt einen Treffer ab.')+
+  card('<circle class="an-pulse" cx="55" cy="45" r="30" fill="rgba(190,240,255,.5)" stroke="#5bc8f5" stroke-width="3"/><g transform="translate(0 4)">'+bal+'</g><text x="92" y="24" font-size="20" text-anchor="middle"></text>','Turbo & Schild',(FINGER?'Tippe ':'Drück die Leertaste')+': kurz superschnell und unverwundbar. Das Blasenschild aus der Werft fängt einen Treffer ab.')+
   card('<circle cx="30" cy="45" r="20" fill="none" stroke="#ffb800" stroke-width="6"/><circle cx="78" cy="45" r="20" fill="none" stroke="#ffb800" stroke-width="6"/>','Ringe, Turbo und knapp vorbei','Alle Ringe einer Reihe bringen 10 Kristalle extra. Mit Turbo rammst du Wolken und Möwen weg. Fliegst du knapp an ihnen vorbei, lädt der Turbo schneller.')+
   card('<rect x="24" y="26" width="14" height="38" rx="4" fill="#e8412c"/><path d="M20 26 31 10 42 26Z" fill="#ffd23f"/><circle cx="78" cy="45" r="19" fill="#2a8fd8" stroke="#fff" stroke-width="4"/>','Blasen einsammeln','Feuerwerk schießt den Weg frei, der Sog holt alle Kristalle, der Schild fängt einen Treffer ab.')+
   card('<text x="55" y="56" font-size="28" text-anchor="middle" fill="#ffb800" stroke="#1c2246" stroke-width="1">★★★</text>','Sterne & Welten','Pro Level gibt es bis zu 3 Sterne. Mit Sternen und einem besiegten Sturm öffnest du die nächste Welt.')+
-  '<p class="sub"> Am PC: Pfeiltasten oder WASD zum Fliegen, Leertaste = Turbo, Esc = Pause. Mit der Maus: klicken und ziehen.</p>'+
+  (FINGER?'':'<p class="sub">Fliegen mit Pfeiltasten, WASD oder gedrückter Maus. Leertaste ist Turbo, Esc macht Pause.</p>')+
   '</div></div>';
  },
  pause(){

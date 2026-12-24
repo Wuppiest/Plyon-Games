@@ -1185,7 +1185,7 @@ function renderBase() {
         }, max || S.money < cost)));
     });
   } else if (baseTab === 'items') {
-    body.appendChild(el('p', 'muted', 'Gegenstände benutzt du unten rechts (Tasten 1–4). Du kannst von jedem höchstens ' + ITEM_MAX + ' tragen.'));
+    body.appendChild(el('p', 'muted', 'Gegenstände benutzt du unten rechts' + (isTouch() ? '' : ' oder mit den Tasten 1 bis 4') + '. Du kannst von jedem höchstens ' + ITEM_MAX + ' tragen.'));
     ITEMS.forEach(it => {
       const n = S.items[it.id] || 0;
       body.appendChild(row(it.ic, it.name + ' (' + n + '/' + ITEM_MAX + ')', it.desc,
@@ -1248,7 +1248,7 @@ const HOW = [
       ${tileSvg(130, 60, '#ff6a24')}<rect x="130" y="60" width="40" height="40" rx="5" fill="#ffd24a" style="animation:hGlow 1s infinite"/>
       ${tileSvg(220, 60, '#9a6a43')}<rect x="223" y="64" width="34" height="32" rx="12" fill="#8a8785"/>
       <text x="60" y="130" font-size="14" fill="#fff" text-anchor="middle" font-weight="800">Gas</text><text x="150" y="130" font-size="14" fill="#fff" text-anchor="middle" font-weight="800">Glut</text><text x="240" y="130" font-size="14" fill="#fff" text-anchor="middle" font-weight="800">Fels</text>` },
-  { t: 'Dein Ziel', txt: 'Finde die 5 Relikte der Erbauer – sie leuchten im Dunkeln. Mit allen fünf öffnest du das Tor zum Herz der Tiefe! Tasten: Pfeile/WASD, Leertaste = Basis, 1–4 = Gegenstände, Esc = Pause.',
+  { t: 'Dein Ziel', txt: 'Finde die 5 Relikte der Erbauer, sie leuchten im Dunkeln. Mit allen fünf öffnest du das Tor zum Herz der Tiefe!' + (matchMedia('(pointer:coarse)').matches ? '' : ' Du steuerst mit den Pfeiltasten oder WASD, die Leertaste ruft die Basis, 1 bis 4 benutzt Gegenstände, Esc macht Pause.'),
     svg: () => `<text x="150" y="80" font-size="34" text-anchor="middle" letter-spacing="6"></text><g style="animation:hBob 1.5s infinite"><text x="150" y="150" font-size="52" text-anchor="middle"></text></g>` },
 ];
 let howPage = 0;
