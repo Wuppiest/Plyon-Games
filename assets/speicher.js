@@ -68,3 +68,53 @@
   }, opt);
   addEventListener('click', e => { if (e.isTrusted && selbst?.ziel === e.target && performance.now() < selbst.bis) { e.preventDefault(); e.stopImmediatePropagation(); selbst = null; } }, true);
 })();
+
+// Finger oder Maus? Knöpfe auf dem Bildschirm sollen erst kommen, wenn wirklich ein Finger drückt, und am PC nicht stören.
+// Es zählt, womit zuletzt gespielt wurde: Berührung schaltet auf Finger, Maus und Tastatur schalten zurück, auch mitten im Spiel.
+// Die Seite merkt sich das schon beim Druck auf "Spielen" (plyon.finger, assets/app.js), damit es ab dem ersten Bild stimmt.
+// (pointer:coarse), (pointer:fine) und (hover) in matchMedia und CSS, maxTouchPoints und ontouchstart richten sich danach.
+// Fürs Spiel: plyonFinger() sagt den Stand, das Ereignis "plyon:finger" meldet jeden Wechsel (detail = true bei Finger),
+// am html steht die Klasse mit-finger oder mit-maus.
+(() => {
+  const frag = window.matchMedia.bind(window), wurzel = document.documentElement, ZEIGER = /\((any-)?(pointer|hover)\s*:\s*(\w+)\)/g, hoerer = new Set();
+  let finger = frag('(pointer:coarse)').matches, letzter = -1e4, weg = 0;
+  try { const v = sessionStorage.getItem('plyon.finger'); if (v !== null) finger = v === '1'; } catch { /* gesperrt */ }
+  const um = q => q.replace(ZEIGER, (_, any, art, wert) => (finger ? ['coarse', 'none'] : ['fine', 'hover']).includes(wert) ? '(min-width:0px)' : '(max-width:0px)');
+
+  window.matchMedia = q => {
+    q = String(q); if (q.search(ZEIGER) < 0) return frag(q);
+    const m = new EventTarget(), alt = new Map(), stand = () => frag(um(q)).matches; let war = stand();
+    Object.defineProperties(m, { matches: { get: stand }, media: { value: q } }); m.onchange = null;
+    const melde = () => { const jetzt = stand(); if (jetzt === war) return; war = jetzt; const e = Object.assign(new Event('change'), { matches: jetzt, media: q }); m.dispatchEvent(e); m.onchange?.(e); };
+    m.addListener = f => m.addEventListener('change', f); m.removeListener = f => m.removeEventListener('change', f);
+    // Nur wer zuhört, wird gemerkt: Manche Spiele fragen in jedem Bild neu
+    const an = m.addEventListener.bind(m); m.addEventListener = (...a) => { if (!alt.size) { alt.set(melde); hoerer.add(melde); addEventListener('resize', melde); } an(...a); };
+    return m;
+  };
+
+  // CSS: dieselben Abfragen in den Regeln der Seite umschreiben, das Original bleibt gemerkt
+  const original = new WeakMap(), regeln = liste => { for (const r of liste) { if (r.media) { const o = original.get(r) ?? r.media.mediaText; if (o.search(ZEIGER) >= 0) { original.set(r, o); const n = um(o); if (r.media.mediaText !== n) r.media.mediaText = n; } } if (r.cssRules) regeln(r.cssRules); } };
+  const css = () => { for (const b of document.styleSheets) try { regeln(b.cssRules); } catch { /* fremde Datei */ } };
+  new MutationObserver(l => { if (l.some(m => [...m.addedNodes].some(n => n.nodeName === 'STYLE' || n.nodeName === 'LINK' || n.parentNode?.nodeName === 'STYLE'))) css(); }).observe(wurzel, { childList: true, subtree: true });
+  addEventListener('load', css, true); addEventListener('DOMContentLoaded', css);
+
+  // Viele Spiele fragen beim Start auch so nach Touch
+  const punkte = navigator.maxTouchPoints, start = Object.getOwnPropertyDescriptor(window, 'ontouchstart');
+  try { Object.defineProperty(navigator, 'maxTouchPoints', { get: () => finger ? Math.max(1, punkte) : 0, configurable: true }); } catch { /* dann eben nicht */ }
+  const stelle = () => {
+    wurzel.classList.toggle('mit-finger', finger); wurzel.classList.toggle('mit-maus', !finger);
+    if (start?.configurable) { if (finger) Object.defineProperty(window, 'ontouchstart', start); else delete window.ontouchstart; }
+  };
+  const setz = v => {
+    if (v) letzter = performance.now(); weg = 0; if (v === finger) return;
+    finger = v; try { sessionStorage.setItem('plyon.finger', v ? '1' : '0'); } catch { /* gesperrt */ }
+    stelle(); css(); for (const f of [...hoerer]) f(); dispatchEvent(new CustomEvent('plyon:finger', { detail: v }));
+  };
+  window.plyonFinger = () => finger; stelle();
+  addEventListener('pointerdown', e => { if (e.isTrusted) setz(e.pointerType !== 'mouse'); }, true);
+  addEventListener('pointermove', e => { // erst eine echte Bewegung zählt, kein Zittern neben dem Finger
+    if (!finger || !e.isTrusted || e.pointerType !== 'mouse' || performance.now() - letzter < 800) return;
+    weg += Math.abs(e.movementX) + Math.abs(e.movementY); if (weg > 40) setz(false);
+  }, true);
+  addEventListener('keydown', e => { if (e.isTrusted && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName ?? '')) setz(false); }, true);
+})();

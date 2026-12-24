@@ -70,6 +70,18 @@ test('findet Spiele, Kategorien, Titel und Cover', () => {
   assert.equal(warnings.length, 5);
 });
 
+// So viel Browser, wie speicher.js zum Laden braucht
+const browser = (mehr, pfad = 'games/a.html', window = {}) => {
+  const klassen = new Set();
+  window.matchMedia ??= q => ({ matches: /coarse|min-width:0px/.test(q) });
+  return {
+    window, URL, navigator: { maxTouchPoints: 0 }, performance, klassen,
+    document: { baseURI: `https://x.de/${pfad}`, styleSheets: [], documentElement: { classList: { toggle: (k, an) => an ? klassen.add(k) : klassen.delete(k) } } },
+    MutationObserver: class { observe() {} }, CustomEvent: class { constructor(type, o) { this.type = type; this.detail = o.detail; } },
+    addEventListener() {}, dispatchEvent() {}, ...mehr,
+  };
+};
+
 test('speicher.js: jedes Spiel hat seinen eigenen Speicher', () => {
   const tag = '<script src="../../assets/speicher.js"></script>';
   assert.equal(insert('<!doctype html><html><head><title>x</title></head>', tag), `<!doctype html><html><head>\n${tag}<title>x</title></head>`);
@@ -82,7 +94,7 @@ test('speicher.js: jedes Spiel hat seinen eigenen Speicher', () => {
     for (const [n, f] of Object.entries({ getItem: k => Object.hasOwn(s, k) ? s[k] : null, setItem: (k, v) => { s[k] = String(v); }, removeItem: k => { delete s[k]; } })) Object.defineProperty(s, n, { value: f });
     return s;
   };
-  const topf = echt(), spiel = pfad => { const window = { localStorage: topf, sessionStorage: echt() }; vm.runInNewContext(code, { window, document: { baseURI: `https://x.de/Plyon-Games/games/${pfad}` }, URL, addEventListener() {} }); return window.localStorage; };
+  const topf = echt(), spiel = pfad => { const window = { localStorage: topf, sessionStorage: echt() }; vm.runInNewContext(code, browser({}, `Plyon-Games/games/${pfad}`, window)); return window.localStorage; };
   topf.setItem('save', 'fremd'); topf.setItem('rekord', '7'); topf.setItem('plyon.favs', '[]');
   const a = spiel('arcade/a.html'), b = spiel('puzzle/b/index.html');
   assert.equal(a.getItem('save'), null);
@@ -97,7 +109,7 @@ test('speicher.js: jedes Spiel hat seinen eigenen Speicher', () => {
 
 test('speicher.js: ein kurzer Tipp mit dem zweiten Finger wird zum Klick', () => {
   const code = readFileSync(new URL('../assets/speicher.js', import.meta.url), 'utf8'), hoert = {};
-  vm.runInNewContext(code, { window: {}, document: { baseURI: 'https://x.de/games/a.html' }, URL, performance, setTimeout: f => f(), MouseEvent: class { constructor(type) { this.type = type; } }, addEventListener: (t, f) => { hoert[t] = f; } });
+  vm.runInNewContext(code, browser({ setTimeout: f => f(), MouseEvent: class { constructor(type) { this.type = type; } }, addEventListener: (t, f) => { hoert[t] = f; } }));
   let klicks = 0;
   const target = { tagName: 'BUTTON', isConnected: true, dispatchEvent: () => klicks++ };
   const tipp = ({ finger = 2, ms = 80, weg = 0, selbst = false }) => {
@@ -115,7 +127,7 @@ test('speicher.js: ein kurzer Tipp mit dem zweiten Finger wird zum Klick', () =>
 
 test('speicher.js: merkt sich die letzten Fehler für "Problem melden"', () => {
   const code = readFileSync(new URL('../assets/speicher.js', import.meta.url), 'utf8'), hoert = {}, window = {};
-  vm.runInNewContext(code, { window, document: { baseURI: 'https://x.de/games/a.html' }, URL, addEventListener: (t, f) => { hoert[t] = f; } });
+  vm.runInNewContext(code, browser({ addEventListener: (t, f) => { hoert[t] = f; } }, undefined, window));
   const wirf = message => hoert.error({ message, filename: 'https://x.de/games/a.html?v=1', lineno: 3, colno: 7 });
   wirf('kaputt'); wirf('kaputt');
   hoert.error({ target: { tagName: 'IMG', src: 'https://x.de/weg.png' } });
@@ -124,4 +136,20 @@ test('speicher.js: merkt sich die letzten Fehler für "Problem melden"', () => {
   for (let i = 0; i < 9; i++) wirf(i + 'x'.repeat(400));
   wirf('letzter');
   assert.deepEqual([window.plyonFehler.length <= 5, window.plyonFehler.at(-1), window.plyonFehler[2].length], [true, 'letzter (a.html:3:7)', 250]);
+});
+
+test('speicher.js: Finger schaltet Touch-Knöpfe ein, Maus und Tastatur schalten sie aus', () => {
+  const code = readFileSync(new URL('../assets/speicher.js', import.meta.url), 'utf8'), hoert = {}, gemeldet = [];
+  const merk = { 'plyon.finger': '0' }; // die Seite hat "Spielen" mit der Maus gesehen
+  const b = browser({ addEventListener: (t, f) => { hoert[t] = f; }, dispatchEvent: e => gemeldet.push(e.detail), sessionStorage: { getItem: k => merk[k] ?? null, setItem: (k, v) => { merk[k] = v; } } });
+  vm.runInNewContext(code, b);
+  const stand = () => [b.window.plyonFinger(), [...b.klassen].join(), b.navigator.maxTouchPoints, merk['plyon.finger']];
+  const maus = [false, 'mit-maus', 0, '0'], finger = [true, 'mit-finger', 1, '1'];
+  assert.deepEqual(stand(), maus);
+  hoert.pointerdown({ isTrusted: false, pointerType: 'touch' }); assert.deepEqual(stand(), maus); // vom Spiel nachgemacht
+  hoert.pointerdown({ isTrusted: true, pointerType: 'touch' }); assert.deepEqual(stand(), finger);
+  hoert.pointermove({ isTrusted: true, pointerType: 'mouse', movementX: 90, movementY: 0 }); assert.deepEqual(stand(), finger); // gleich nach dem Tippen
+  hoert.keydown({ isTrusted: true, target: { tagName: 'INPUT' } }); assert.deepEqual(stand(), finger); // Bildschirmtastatur
+  hoert.keydown({ isTrusted: true, target: { tagName: 'BODY' } }); assert.deepEqual(stand(), maus);
+  assert.deepEqual(gemeldet, [true, false]);
 });

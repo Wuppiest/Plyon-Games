@@ -108,6 +108,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 #bFilm{--rc:#fff;--w:74px;right:calc(var(--r) + 4px);bottom:calc(var(--u) + 26px)}#bFilm u{width:56%;height:56%;border-radius:50%;background:#e5382a;transition:border-radius .15s,width .15s,height .15s}#bFilm.an{background:rgb(10 16 14/.86);--rc:#ff5a45}#bFilm.an::before{background:conic-gradient(#ff5a45 calc(var(--p,0)*1turn),rgb(255 255 255/.24) 0)}#bFilm.an u{border-radius:22%;width:36%;height:36%}#bFilm.leer u{background:#7c8a86}
 #bLampe{--w:60px;right:calc(var(--r) + 92px);bottom:calc(var(--u) + 26px)}#bDucken{--w:60px;right:calc(var(--r) + 164px);bottom:calc(var(--u) + 26px);font-size:28px}#bRennen{--w:60px;right:calc(var(--r) + 236px);bottom:calc(var(--u) + 26px)}#bDucken::before{display:none}
 #faecher{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--u) + 26px);display:flex;gap:7px}.fach{position:relative;width:54px;height:54px;border-radius:10px;background:var(--glas);color:#fff;font-size:23px;display:grid;place-items:center;padding:0;touch-action:none}.fach b{position:absolute;right:-4px;top:-5px;min-width:22px;height:22px;border-radius:11px;background:#fff;color:#14201d;font-size:13.500px;font-weight:740;display:grid;place-items:center;padding:0 5px}.fach.an{background:rgb(240 247 242/.95);color:#14281e}
+body:not(.touch) .rk{--w:46px;font-size:21px;pointer-events:none}body:not(.touch) :is(#bRennen,#bDucken){display:none}body:not(.touch) #bFilm{--w:46px;right:calc(var(--r) + 8px)}body:not(.touch) #bLampe{--w:46px;right:calc(var(--r) + 68px)}
 .touch kbd{display:none}.touch #stick.an,.touch.neuling #stick{display:block}
 .touch #bFilm{--w:86px;right:calc(var(--r) + 4px);bottom:calc(var(--u) + 12px)}.touch #bLampe{--w:62px;right:calc(var(--r) + 100px);bottom:calc(var(--u) + 6px)}.touch #bRennen{--w:62px;right:calc(var(--r) + 84px);bottom:calc(var(--u) + 80px)}.touch #bDucken{--w:62px;right:calc(var(--r) + 8px);bottom:calc(var(--u) + 110px)}
 .touch #faecher{left:auto;transform:none;right:calc(var(--r) + 4px);bottom:calc(var(--u) + 186px)}.touch #hint{bottom:calc(var(--u) + 254px)}
@@ -3073,7 +3074,8 @@ const TITEL = {
   try { await Promise.race([Promise.all([document.fonts.load('40px Kritzel', 'Äö'), document.fonts.load('700 40px "Plyon Sans"')]), new Promise(o => setTimeout(o, 3000))]); } catch (e) { /* dann eben eine andere Schrift */ }
   laden(); S.on = SP.einst.ton;
   if (!Gfx.init(cv)) { UI.vorhang(null); UI.zeig('fehler', '<div class="blatt schmal"><h2 style="margin-bottom:10px">Kein 3D möglich</h2><p>Dein Browser kann hier kein 3D anzeigen, und das braucht Tiefschicht. Probier es mit einem aktuellen Safari, Chrome, Firefox oder Edge.</p></div>'); return; }
-  UI.touchAn(Spiel.IN.touch); Gfx.qualitaet(SP.einst.grafik); Spiel.initEingabe(cv);
+  UI.touchAn(Spiel.IN.touch);
+  addEventListener('plyon:finger', e => { Spiel.IN.touch = e.detail; UI.touchAn(e.detail); }); Gfx.qualitaet(SP.einst.grafik); Spiel.initEingabe(cv);
   const anpassen = () => { Gfx.groesse(); if (Spiel.IN.jid < 0) UI.stick(false); UI.neuMalen(); }; addEventListener('resize', anpassen); addEventListener('orientationchange', () => setTimeout(anpassen, 200));
   document.addEventListener('visibilitychange', () => { if (document.hidden) { UI.pause(); S.pause(true); speichern(); } else if (Spiel.G.modus !== 'pause') S.pause(false); });
   addEventListener('message', e => {

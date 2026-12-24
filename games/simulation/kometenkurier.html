@@ -83,6 +83,7 @@ p{margin:0}
 #bTurbo em{position:absolute;left:0;right:0;bottom:0;background:#9fb0c6;height:0}
 #meldung{position:absolute;left:50%;top:calc(92px + var(--so));transform:translateX(-50%);color:#fff;font-weight:750;font-size:17px;line-height:1.3;text-align:center;width:max-content;max-width:min(88vw,460px);background:rgba(9,17,36,.78);border-radius:11px;padding:8px 15px;opacity:0;transition:opacity .2s}#meldung.an{opacity:1}#meldung.gut{background:#1c7a48}#meldung.warn{background:var(--rot)}
 #hinweis{position:absolute;left:50%;top:calc(92px + var(--so));transform:translateX(-50%);width:min(88vw,430px);background:var(--papier);border-radius:13px;padding:11px 16px;font-weight:650;line-height:1.36;transition:opacity .5s}#hinweis.weg{opacity:0}
+html.mit-maus #bBremse{display:none}html.mit-maus #bTurbo{pointer-events:none;right:calc(14px + var(--sr));width:66px;height:66px;font-size:12px}html.mit-maus #bTurbo .g{width:30px;height:30px}
 @media (pointer:coarse){.taste{display:none}}
 
 /* Fenster */
@@ -214,7 +215,7 @@ const HINTS = {
   '3-1': 'Wurmlöcher: Flieg hinein, und du kommst beim anderen Wurmloch mit derselben Farbe wieder heraus.',
   '4-0': 'Eilpakete haben eine Uhr. Lieferst du nicht rechtzeitig, fliegt das Paket zurück an seinen Platz.',
 };
-const FINGER = typeof matchMedia === 'function' && matchMedia('(pointer:coarse)').matches;
+let FINGER = plyonFinger(); addEventListener('plyon:finger', e => { FINGER = e.detail; });
 function tipp(k) { const h = HINTS[k]; return Array.isArray(h) ? h[FINGER ? 0 : 1] : h || ''; }
 
 // ---------- Wer wartet auf Post? Je System drei Leute, einer pro Paketfarbe ----------
@@ -1551,7 +1552,7 @@ $('bGo').onclick = los; tu('bInMap', () => toMap(cur.endless ? undefined : cur.s
 
 /* ---- Anzeige im Flug ---- */
 const alt = {}, setz = (id, t) => { if (alt[id] !== t) { alt[id] = t; $(id).innerHTML = t; } }, klasse = (id, k) => { if (alt['.' + id] !== k) { alt['.' + id] = k; $(id).className = k; } };
-$('bTurbo').lastElementChild.textContent = FINGER ? 'Turbo' : 'Umschalt'; $('bBremse').lastElementChild.textContent = FINGER ? 'Bremse' : 'Leertaste';
+const beschriften = () => { $('bTurbo').lastElementChild.textContent = FINGER ? 'Turbo' : 'Umschalt'; }; beschriften(); addEventListener('plyon:finger', beschriften);
 function hud() {
   const s = G.ship, S = G.S, f = s.fuel / S.fuel, end = G.mode === 'endless'; $('tank').firstElementChild.style.width = (f * 100).toFixed(1) + '%'; const p = Math.ceil(f * 100); if (alt.p !== p) { alt.p = p; $('tank').lastElementChild.textContent = p ? 'Tank ' + p + ' %' : 'Tank leer'; } klasse('tank', f < .2 ? 'wenig' : '');
   setz('herzen', Array.from({ length: S.hull }, (_, i) => `<i class="g-herz${i < s.hull ? '' : ' aus'}"></i>`).join(''));

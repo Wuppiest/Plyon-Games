@@ -162,6 +162,11 @@ function start(game, net) {
   if (net) online.attach(frame);
   fit();
 }
+// Finger oder Maus? Das Spiel fragt beim Start danach und zeigt Touch-Knöpfe nur bei Fingern (assets/speicher.js)
+const merkeFinger = an => { try { sessionStorage.setItem('plyon.finger', an ? '1' : '0'); } catch { /* gesperrt */ } };
+addEventListener('pointerdown', e => { if (e.isTrusted) merkeFinger(e.pointerType !== 'mouse'); }, true);
+addEventListener('keydown', e => { if (e.isTrusted && !/^(INPUT|TEXTAREA)$/.test(e.target.tagName)) merkeFinger(false); }, true);
+
 // Das Spiel bekommt seine Einstellungen, sobald es da ist, und noch einmal, wenn es sich selbst bereit meldet
 function tell(frame, game) { if (game.options) frame.contentWindow?.postMessage({ type: 'plyon:settings', settings: options.get(game) }, '*'); }
 addEventListener('message', e => {

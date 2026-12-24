@@ -4981,6 +4981,8 @@ function setupInput(canvas, ui) {
   hold('bJump', () => { INPUT.jump = true; }, () => {});
   hold('bRun', () => { INPUT.sprintTouch = !INPUT.sprintTouch; document.getElementById('bRun').classList.toggle('lock', INPUT.sprintTouch); });
 }
+addEventListener('plyon:finger', (e) => { if (e.detail) setTouch(); else { INPUT.touch = false; document.body.classList.remove('touch'); } });
+if (plyonFinger()) setTouch();
 function setTouch() { if (!INPUT.touch) { INPUT.touch = true; document.body.classList.add('touch'); } }
 function mouseSlashDir() {
   let x = 0, y = 0; for (const h of INPUT.mouseHist) { x += h.x; y += h.y; }

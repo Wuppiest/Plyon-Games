@@ -1,5 +1,5 @@
-// Stick und Knöpfe auf dem Bildschirm für Spiele, die nur Tasten kennen. Erscheint auf Geräten mit Touch,
-// sonst bei der ersten Berührung. Die Knöpfe drücken echte Tasten, am Spiel selbst muss sich nichts ändern.
+// Stick und Knöpfe auf dem Bildschirm für Spiele, die nur Tasten kennen. Erscheint, sobald ein Finger
+// drückt, und verschwindet bei Maus und Tastatur wieder (assets/speicher.js). Die Knöpfe drücken echte Tasten, am Spiel selbst muss sich nichts ändern.
 //   <script src="../../assets/touch.js"></script>
 //   const T = Touch({
 //     stick: () => laeuft,             // Stick zeigen? Drückt W A S D. true, false oder Funktion
@@ -73,9 +73,11 @@ window.Touch = o => {
     }
   };
   const ende = () => { los(); liste.forEach(l => l.auf()); for (const c of [...unten]) taste(c, false); };
-  const start = () => { if (T.an) return; T.an = true; document.head.append(css); document.body.append(box); document.body.classList.add('touch-an'); T.neu(); setInterval(T.neu, 100); };
+  let da = false;
+  const start = () => { if (T.an) return; T.an = true; if (!da) { da = true; document.head.append(css); document.body.append(box); setInterval(T.neu, 100); } document.body.classList.add('touch-an'); T.neu(); dispatchEvent(new Event('resize')); };
+  const stopp = () => { if (!T.an) return; ende(); T.an = false; document.body.classList.remove('touch-an'); dispatchEvent(new Event('resize')); };
   addEventListener('blur', ende); document.addEventListener('visibilitychange', () => { if (document.hidden) ende(); });
-  if (matchMedia('(pointer:coarse)').matches) start();
-  else addEventListener('pointerdown', function f(e) { if (e.pointerType === 'touch') { removeEventListener('pointerdown', f, true); start(); } }, true);
+  if (plyonFinger()) start();
+  addEventListener('plyon:finger', e => e.detail ? start() : stopp());
   return T;
 };

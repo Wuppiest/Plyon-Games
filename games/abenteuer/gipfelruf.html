@@ -1628,7 +1628,7 @@ function ladeLauf(s) {
 
 // ================= Bedienung, Menüs, Kamera, Hauptschleife =================
 const $ = id => document.getElementById(id);
-const IST_TOUCH = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
+let IST_TOUCH = plyonFinger();
 let toastT = 0, hinweisT = 0, menuWinkel = 0;
 
 function toast(t) { const e = $('toast'); e.textContent = t; e.style.opacity = 1; toastT = 2.6; }
@@ -1939,7 +1939,8 @@ function istNachtUhr(h) { return h >= 20.5 || h < 5.5; }
 
 // ---------- HUD ----------
 document.querySelectorAll('[data-ik]').forEach(i => { i.outerHTML = IK(i.dataset.ik); });
-if (IST_TOUCH) document.body.classList.add('finger');
+document.body.classList.toggle('finger', IST_TOUCH);
+addEventListener('plyon:finger', e => { IST_TOUCH = e.detail; document.body.classList.toggle('finger', IST_TOUCH); if (SP.laeuft && !SP.foto) $('touch').classList.toggle('hide', !IST_TOUCH); if (IST_TOUCH && document.pointerLockElement) document.exitPointerLock(); });
 function laden(t) { $('laden').classList.toggle('hide', !t); if (t) $('laden').lastElementChild.textContent = t; }
 let hudT = 0; const _alt = {};
 function setz(id, h) { if (_alt[id] !== h) { _alt[id] = h; $(id).innerHTML = h; } }

@@ -4376,6 +4376,7 @@ const TOUCH = (() => {
   window.addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch' || e.pointerType === 'pen') setTouchMode(true); }, true);
   window.addEventListener('keydown', (e) => { if (!e.repeat && document.body.classList.contains('touchmode') && !e.metaKey) setTouchMode(false); }, true);
   if (IS_TOUCH) setTouchMode(true);
+  addEventListener('plyon:finger', (e) => setTouchMode(e.detail));
   layer.addEventListener('contextmenu', (e) => e.preventDefault());
 
   let lastPlaying = null;

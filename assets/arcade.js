@@ -102,6 +102,7 @@ h1{font:500 clamp(36px,12.5vmin,66px)/1 Pixel,sans-serif;color:var(--a);text-sha
   };
   const loslassen = k => { taste.delete(k); };
 
+  addEventListener('plyon:finger', () => groesse());
   function groesse() {
     const padH = pad.children.length && matchMedia('(pointer:coarse)').matches && innerHeight > innerWidth ? 88 : 0, bw = innerWidth - 20, bh = innerHeight - 46 - 34 - padH - (o.wahlHoehe ? o.wahlHoehe + 14 : 0);
     if (A.lauf === 'menu' || !A.W) { let [w, h] = [o.w, o.h]; if (o.flaeche) { const [a, b] = o.form || [.62, 1.5], v = A.mitte(bw / bh, a, b); w = Math.round(Math.sqrt(o.flaeche * v) / 2) * 2; h = Math.round(w / v / 2) * 2; } if (w !== A.W || h !== A.H) { A.W = cv.width = w; A.H = cv.height = h; o.masse?.(); } }

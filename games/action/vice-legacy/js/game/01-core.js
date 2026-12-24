@@ -71,8 +71,9 @@ const CFG = {
   CRIMES: { shots: 0.5, assault: 0.6, kill: 1.0, kill_cop: 1.6, carjack: 1.0, steal_police: 2.0, hit_ped: 1.0, hit_police: 0.6, explosion: 1.0, shoot_cop: 1.2, steal_military: 3.0 },
 };
 const Settings = (() => { const d = { autoRes: true, quality: 'medium', sound: true, volume: 0.7, sens: 1.2, invertY: false, touch: IS_TOUCH };
-  try { return Object.assign(d, JSON.parse(localStorage.getItem('vl4_settings') || '{}')); } catch (e) { return d; } })();
+  try { return Object.assign(d, JSON.parse(localStorage.getItem('vl4_settings') || '{}'), { touch: plyonFinger() }); } catch (e) { return d; } })();
 if (!CFG.QUALITY[Settings.quality]) Settings.quality = 'medium';
+addEventListener('plyon:finger', (e) => { Settings.touch = e.detail; $('touch').classList.toggle('on', e.detail && GS.state !== STATES.MENU); });
 function saveSettings() { try { localStorage.setItem('vl4_settings', JSON.stringify(Settings)); } catch (e) { /* privat */ } }
 const Q = () => CFG.QUALITY[Settings.quality];
 // Admin-/Debug-Schalter

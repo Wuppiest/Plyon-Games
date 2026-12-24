@@ -2197,7 +2197,7 @@ function updateHUD(dt) {
 const touchLayer = $('touch');
 const PT = { joy: null, cam: null, mouse: null };
 function setTouchMode(on) { document.body.classList.toggle('touch', on); }
-setTouchMode(window.matchMedia && matchMedia('(pointer: coarse)').matches);
+setTouchMode(plyonFinger()); addEventListener('plyon:finger', e => setTouchMode(e.detail));
 touchLayer.addEventListener('pointerdown', e => {
   Snd.unlock();
   if (e.pointerType === 'mouse') {

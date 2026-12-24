@@ -112,6 +112,7 @@ button.zeile:active{background:#dbe3e6}@media(hover:hover){button.zeile:hover{ba
 #btnDash{width:98px;height:98px;right:calc(var(--r) + 6px);bottom:calc(var(--u) + 10px)}#btnDash .ik{font-size:36px}#btnDash.leer .mi{color:#9fb3bd}
 #btnNova{width:82px;height:82px;right:calc(var(--r) + 92px);bottom:calc(var(--u) + 92px)}#btnNova:not(.full) .mi{color:#9fb3bd}#btnNova.full .mi{background:#d98a00}#btnNova.full{animation:novaPuls .7s infinite alternate}@keyframes novaPuls{to{transform:scale(1.07)}}
 #hurt{position:absolute;inset:0;box-shadow:inset 0 0 110px rgb(255 30 40/.85);opacity:0;transition:opacity .35s}#hurt.on{opacity:1;transition:none}
+/* PC: nur noch kleine Anzeigen, was geladen ist */html.mit-maus .abtn{pointer-events:none}html.mit-maus #btnDash{width:58px;height:58px;bottom:calc(var(--u) + 30px)}html.mit-maus #btnNova{width:58px;height:58px;right:calc(var(--r) + 84px);bottom:calc(var(--u) + 30px)}html.mit-maus .abtn .mi{inset:4px}html.mit-maus .abtn .ik{font-size:24px}html.mit-maus .abtn small{position:absolute;top:calc(100% + 8px);left:50%;translate:-50% 0;white-space:nowrap;color:#fff;background:rgb(12 25 32/.72);border-radius:5px;padding:3px 7px}
 @media (orientation:portrait) and (max-width:700px){#hint{bottom:calc(var(--u) + 210px)}#bossBar{left:calc(var(--l) + 58px);right:var(--r);top:calc(var(--o) + 58px);width:auto;transform:none}#banner{top:23%}.farbgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.zeile{padding:10px}.zeile .bi.gross{width:60px;height:60px}}
 @media (orientation:landscape) and (max-height:480px){#hint{bottom:auto;top:calc(var(--o) + 64px);font-size:15px}#banner{top:16%}#btnDash{width:88px;height:88px}#btnNova{width:76px;height:76px;right:calc(var(--r) + 98px);bottom:calc(var(--u) + 26px)}.panel{width:min(720px,100%)}.perks{grid-template-columns:repeat(3,minmax(0,1fr))}.perks button{flex-direction:column;align-items:flex-start;gap:6px;min-height:0;position:relative}.perks small{position:absolute;right:12px;top:16px}.screen.unten{justify-content:center}#perkRow{max-height:48vh}#scrTitle .mbtn.klein{min-height:40px}}
 </style>
@@ -2087,7 +2088,7 @@ function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save));
 
 const UI = (() => {
   const $ = s => document.querySelector(s), scr = $('#screens'), hudEl = $('#hud');
-  let touch = matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
+  let touch = plyonFinger();
   let cur = null, prevState = null, pausedPerk = null, mode = 'normal', hangTab = 'drohnen';
   let newBadges = [], toastT = 0, hintT = 0, lastRun = null, settingsBack = 'title';
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -2439,7 +2440,8 @@ const UI = (() => {
     else if (Input.fromKeys) { Input.jx = Input.jy = 0; Input.fromKeys = false; }
     if (keys.q) G.camYaw += dt * 2; if (keys.e) G.camYaw -= dt * 2;
   }
-  if (!touch) { $('#kDash').textContent = 'Leertaste'; $('#kNova').textContent = 'F'; }
+  const beschriften = () => { $('#kDash').textContent = touch ? 'Dash' : 'Leertaste'; $('#kNova').textContent = touch ? 'Nova' : 'F'; }; beschriften();
+  addEventListener('plyon:finger', e => { touch = e.detail; if (!touch) { joyEnd(); $('#joyHint').classList.add('hidden'); } else if (document.pointerLockElement) { wasLocked = false; document.exitPointerLock(); } beschriften(); });
   document.querySelectorAll('[data-ik]').forEach(e => e.innerHTML = IK(e.dataset.ik));
 
   return {

@@ -183,14 +183,14 @@
   window.cancelAnimationFrame = i => queue.delete(i);
 
   // Tasten auf dem Bildschirm für Spiele, die eine Tastatur wollen: data-pad="ArrowLeft ArrowRight | Space=Sprung"
-  // Vor dem Strich links, danach rechts. Ohne Text gibt es bei Pfeiltasten einen Pfeil. Nur auf Geräten ohne Maus.
-  if (me.dataset.pad && matchMedia('(pointer:coarse)').matches) addEventListener('DOMContentLoaded', () => {
+  // Vor dem Strich links, danach rechts. Ohne Text gibt es bei Pfeiltasten einen Pfeil. Nur zu sehen, wenn mit dem Finger gespielt wird.
+  if (me.dataset.pad) addEventListener('DOMContentLoaded', () => {
     const css = document.createElement('style'), pad = document.createElement('div');
-    css.textContent = `.pad{position:fixed;inset:auto 0 0;z-index:40;display:flex;justify-content:space-between;align-items:flex-end;padding:10px max(12px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));pointer-events:none}
+    css.textContent = `html.mit-maus .pad{display:none}.pad{position:fixed;inset:auto 0 0;z-index:40;display:flex;justify-content:space-between;align-items:flex-end;padding:10px max(12px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));pointer-events:none}
 .pad>div{display:grid;grid-auto-flow:column;gap:10px;align-items:end}.pad>.kreuz{grid-template:"a o b" "l u r"/62px 62px 62px;gap:6px}
 .pad button{pointer-events:auto;min-width:66px;height:62px;padding:0 12px;border:0;font:700 17px Pixel,sans-serif;color:#f3e9d2;background:rgba(34,45,85,.88);box-shadow:inset 0 4px #4f63a3,inset 0 -4px #161d3a,0 0 0 4px #05070f;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .pad .kreuz button{min-width:0;width:62px;padding:0}.pad button.an{background:#e8b84e;color:#2a1c08;box-shadow:inset 0 -4px #b7842f,0 0 0 4px #05070f}.pad svg{width:26px;height:26px;display:block;margin:auto;fill:currentColor}
-@media(orientation:portrait){html body{justify-content:flex-start!important;padding-top:8px!important}}`;
+@media(orientation:portrait){html.mit-finger body{justify-content:flex-start!important;padding-top:8px!important}}`;
     pad.className = 'pad';
     const TURN = { ArrowUp: 0, ArrowRight: 90, ArrowDown: 180, ArrowLeft: 270 }, AREA = { ArrowUp: 'o', ArrowRight: 'r', ArrowDown: 'u', ArrowLeft: 'l' };
     for (const part of me.dataset.pad.split('|')) {

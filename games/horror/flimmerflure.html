@@ -105,6 +105,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulat
 .rk b{position:absolute;right:-3px;top:-3px;min-width:24px;height:24px;border-radius:12px;background:#fff;color:#1d1808;font-size:15px;font-weight:740;display:grid;place-items:center;padding:0 6px}.rk.leer b{background:#aab6bb}
 .rk kbd{position:absolute;left:50%;top:calc(100% + 5px);transform:translateX(-50%);font:620 13.500px/1.2 "Plyon Sans",system-ui,sans-serif;background:rgb(12 11 8/.72);color:#fff;border-radius:5px;padding:2px 7px;white-space:nowrap}
 #bRennen{right:calc(var(--r) + 4px);bottom:calc(var(--u) + 26px);--w:60px;font-size:27px}#bLampe{right:calc(var(--r) + 80px);bottom:calc(var(--u) + 26px);--w:60px}#bMurmel{right:calc(var(--r) + 156px);bottom:calc(var(--u) + 26px);--w:60px}#bMurmel::before{display:none}
+body:not(.touch) .rk{--w:46px;font-size:21px;pointer-events:none}body:not(.touch) #bRennen{display:none}body:not(.touch) #bLampe{right:calc(var(--r) + 8px)}body:not(.touch) #bMurmel{right:calc(var(--r) + 68px)}
 .touch kbd{display:none}.touch #stick.an,.touch.neuling #stick{display:block}
 .touch #bRennen{--w:80px;font-size:34px;right:calc(var(--r) + 6px);bottom:calc(var(--u) + 14px)}.touch #bLampe{--w:66px;right:calc(var(--r) + 98px);bottom:calc(var(--u) + 8px)}.touch #bMurmel{--w:66px;right:calc(var(--r) + 14px);bottom:calc(var(--u) + 108px)}
 .touch #hint{bottom:calc(var(--u) + 190px)}
@@ -2028,7 +2029,8 @@ const UI = (() => {
   // Handschrift und Schrift stecken auch in den Bildern an den Wänden, darum erst laden
   try { await Promise.race([Promise.all([document.fonts.load('40px Ida', 'Äö'), document.fonts.load('700 40px "Plyon Sans"')]), new Promise(o => setTimeout(o, 3000))]); } catch (e) { /* dann eben eine andere Schrift */ }
   if (!Gfx.init(cv)) { UI.vorhang(null); UI.zeig('fehler', '<div class="blatt schmal"><h2 style="margin-bottom:10px">Kein 3D möglich</h2><p>Dein Browser kann hier kein 3D anzeigen, und das braucht Flimmerflure. Probier es mit einem aktuellen Safari, Chrome, Firefox oder Edge.</p></div>'); return; }
-  UI.touchAn(Game.inp.touch); Gfx.handSeite(Game.inp.touch ? -1 : 1); Gfx.qualitaet(save.grafik); Ton.setAn(save.ton); Game.initEingabe(cv);
+  UI.touchAn(Game.inp.touch); Gfx.handSeite(Game.inp.touch ? -1 : 1);
+  addEventListener('plyon:finger', e => { Game.inp.touch = e.detail; UI.touchAn(e.detail); Gfx.handSeite(e.detail ? -1 : 1); }); Gfx.qualitaet(save.grafik); Ton.setAn(save.ton); Game.initEingabe(cv);
   const anpassen = () => { Gfx.groesse(); if (Game.inp.jid < 0) UI.stick(false); }; addEventListener('resize', anpassen); addEventListener('orientationchange', () => setTimeout(anpassen, 200));
   document.addEventListener('visibilitychange', () => { if (document.hidden) { UI.pause(); Ton.pause(true); speichern(); } else Ton.pause(false); });
   addEventListener('message', e => { const d = e.data; if (d && d.type === 'plyon:panic') { if (d.on) UI.pause(); Ton.panik(!!d.on); } });

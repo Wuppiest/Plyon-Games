@@ -2926,6 +2926,7 @@ window.__climbup = { hasGround, P, WORLD, AREAS, flag, stats, step, keys, CFG, g
     renderer.setSize(window.innerWidth, window.innerHeight);
   }
   if (isTouch) enableTouch();
+  addEventListener('plyon:finger', (e) => { if (e.detail) enableTouch(); else { resetStick(); lookId = null; TOUCH.enabled = false; document.body.classList.remove('touch'); } });
   window.addEventListener('touchstart', enableTouch, { passive: true, capture: true });
   document.addEventListener('gesturestart', (e) => e.preventDefault()); // no pinch zoom on iOS
 

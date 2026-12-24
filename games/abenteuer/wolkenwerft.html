@@ -342,7 +342,7 @@ const IK = (() => { const L = p => '<path d="' + p + '" fill="none" stroke="curr
 // ---------- Grunddaten: Welten, Werft, Designs, Abzeichen und Spielstand ----------
 const V0 = 20;              // Grundtempo des Schiffs ohne Motor-Upgrade
 const SPEICHER = 'save';    // einziger localStorage-Schlüssel
-const IST_TOUCH = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
+let IST_TOUCH = plyonFinger(); addEventListener('plyon:finger', e => { IST_TOUCH = e.detail; });
 
 // Die fünf Himmelsregionen. need = so viele Sterne braucht man insgesamt zum Freischalten.
 const REG = [
@@ -2212,6 +2212,7 @@ const UI = (() => {
   const stick = { id: null, ox: 0, oy: 0, x: 0, y: 0 }, look = { id: null, lx: 0, ly: 0 };
   let lookZuletzt = 0, keys = {}, knopf = { hoch: 0, runter: 0 }, lockWar = false;
   function setTouch(v) { if (touchModus === v) return; touchModus = v; if (Game.G.modus === 'spiel' && !Game.G.pause) hudZeigen(true); }
+  addEventListener('plyon:finger', e => { setTouch(e.detail); if (e.detail && document.pointerLockElement) { lockWar = false; document.exitPointerLock(); } });
   function stickZeigen() {
     const el = $('stick'), k = $('knauf');
     if (stick.id === null) {

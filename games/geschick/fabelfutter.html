@@ -304,7 +304,7 @@ const RX = 22, RZ = 16, RH = 7.5;     // Labor: halbe Breite, halbe Tiefe, Höhe
 const GRAV = 22;
 const CAN_PRICE = 6;                // Grundlohn pro abgegebener Dose
 const GATE_X = 8, GATE_W = 5, GATE_H = 4.4;  // Rolltor für den Laster (Vorderwand)
-const isTouch = matchMedia('(pointer: coarse)').matches || ('ontouchstart' in window && !matchMedia('(pointer: fine)').matches);
+let isTouch = plyonFinger();
 
 /* ---------- Renderer / Szene ---------- */
 const canvas = document.getElementById('c');
@@ -2980,7 +2980,7 @@ document.querySelectorAll('.bets button').forEach((b) => b.addEventListener('cli
   slotBet = +b.dataset.bet;
   document.querySelectorAll('.bets button').forEach((x) => x.classList.toggle('an', x === b));
 }));
-document.body.classList.toggle('finger', isTouch);
+document.body.classList.toggle('finger', isTouch); addEventListener('plyon:finger', e => { isTouch = e.detail; document.body.classList.toggle('finger', isTouch); if (gameState === 'play') ui.touch.classList.toggle('hidden', !isTouch); if (isTouch) unlockPointer(); });
 optAn(); resize();
 toMenu();
 requestAnimationFrame(loop);

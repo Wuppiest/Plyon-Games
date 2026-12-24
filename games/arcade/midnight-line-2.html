@@ -2212,9 +2212,9 @@ function fenster(){
   if(cpUI.open)return[CKX,CKY,CKW,CKH];
   return inv.open?[INV_X,INV_Y,252,340]:null;
 }
-let sichtAlt='';
+let sichtAlt='';const VOLL={...V}; // so sieht es ohne Finger aus
 function sicht(){
-  if(!T.an)return;
+  if(!T.an){if(sichtAlt){canvas.style.transform=sichtAlt='';Object.assign(V,VOLL);}return;}
   const b=innerWidth,h=innerHeight,hoch=h>b,f=fenster(),bw=f&&!hoch?b-224:b,bh=hoch?h-230:h;
   const[x,y,w,l]=f||[W/2-215,H/2-215,430,430],passt=Math.min(b/W,bh/H);
   const z=f?Math.min(2,bw/(w+16),bh/(l+16)):Math.max(passt,Math.min(1.1,b/w,bh/l));

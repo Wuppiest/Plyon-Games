@@ -12,6 +12,8 @@
 //   const E = S.eingabe({ stick: true, ziehen: true, wisch(r) {…}, tasten: { a: { name: 'Sprung', code: ['Space'], gross: true } } })
 //   wischWeiter: 90 heißt, beim selben Wisch kommt dieselbe Richtung erst nach 90 px noch mal (sonst 26)
 //   ganz: 'a' macht den ganzen Bildschirm zur Taste a (Finger oder Maus halten), versteckt: true lässt den Knopf dafür weg
+//   Knöpfe sieht man nur beim Spielen mit dem Finger. immer: true lässt sie auch bei der Maus da (zum Anklicken), mit lade oder
+//   stand: true werden sie dort zum kleinen Schild mit Taste
 //   E.x, E.y (Stick, Pfeile, WASD), E.unten('a'), E.tipp('a') (einmal je Druck), E.zug (Finger: x, y, dx, dy oder null)
 // Der Schriftzug kommt aus <name>-schrift.webp neben der Spieldatei.
 (() => {
@@ -47,7 +49,8 @@
   const lies = () => { try { return JSON.parse(localStorage.getItem('oberflaeche')) ?? {}; } catch { return {}; } };
 
   window.Spiel = o => {
-    const K = o.klang, W = o.welt, finger = matchMedia('(pointer:coarse)').matches, wurzel = document.documentElement;
+    const K = o.klang, W = o.welt, wurzel = document.documentElement;
+    let finger = plyonFinger(); addEventListener('plyon:finger', e => { finger = e.detail; });
     const wahl = { ton: true, musik: true, grafik: 'auto', ...lies() }, sichern = () => { try { localStorage.setItem('oberflaeche', JSON.stringify(wahl)); } catch { /* gesperrt */ } };
     const anwenden = () => { K?.setz({ ton: wahl.ton, musik: wahl.musik }); W?.wahl(wahl.grafik); }; anwenden();
     if (o.farbe) wurzel.style.setProperty('--c', o.farbe); if (o.auf) wurzel.style.setProperty('--on', o.auf);
@@ -60,7 +63,7 @@
     let pausiert = false, laeuft = false, fenster = null, start = null;
 
     const S = {
-      el, svg, box, finger, wahl, live: false,
+      el, svg, box, wahl, live: false, get finger() { return finger; },
       get pausiert() { return pausiert; }, get laeuft() { return laeuft; },
       anzeige(an) { oben.classList.toggle('weg', !an); },
       leute(liste) {
@@ -138,9 +141,9 @@
       /* Eingabe */
       eingabe(e = {}) {
         const taste = new Set(), neu = new Set(), T = Object.entries(e.tasten ?? {}), feld = el('div', { className: 'sp-feld' }), lage = el('div', { className: 'sp-steuer' }, feld), E = { x: 0, y: 0, zug: null, lage, tasten: {} }; const ganz = new Set(); let stick = null, sx = 0, sy = 0, sid = null, zid = null, wx = 0, wy = 0, gewischt = false, zuletzt = ''; const halt = new Map();
-        const ruhe = () => { taste.clear(); neu.clear(); halt.clear(); ganz.clear(); sid = zid = null; sx = sy = 0; E.zug = null; if (stick) { stick.classList.add('ruhig'); stick.firstChild.style.transform = ''; if (!e.stickFest) stick.hidden = !finger; heim(); } for (const k in E.tasten) E.tasten[k].classList.remove('an'); };
+        const ruhe = () => { taste.clear(); neu.clear(); halt.clear(); ganz.clear(); sid = zid = null; sx = sy = 0; E.zug = null; if (stick) { stick.classList.add('ruhig'); stick.firstChild.style.transform = ''; if (!e.stickFest) stick.hidden = false; heim(); } for (const k in E.tasten) E.tasten[k].classList.remove('an'); };
         const heim = () => { if (stick) { stick.style.left = 'calc(var(--l) + 84px)'; stick.style.top = 'auto'; stick.style.bottom = 'calc(var(--u) + 84px)'; stick.style.margin = '0 0 -64px -64px'; } };
-        if (e.stick) { stick = el('div', { className: 'sp-stick ruhig', hidden: !finger }, el('i')); lage.append(stick); heim(); }
+        if (e.stick) { stick = el('div', { className: 'sp-stick ruhig', hidden: false }, el('i')); lage.append(stick); heim(); }
         feld.addEventListener('pointerdown', ev => {
           if (!laeuft || pausiert) return; ev.preventDefault(); try { feld.setPointerCapture(ev.pointerId); } catch { /* weg */ }
           if (e.stick && ev.pointerType !== 'mouse' && sid === null && ev.clientX < innerWidth * (e.stickBreit ?? .62)) { sid = ev.pointerId; sx = sy = 0; Object.assign(stick.style, { left: ev.clientX + 'px', top: ev.clientY + 'px', bottom: 'auto', margin: '' }); stick.dataset.x = ev.clientX; stick.dataset.y = ev.clientY; stick.hidden = false; stick.classList.remove('ruhig'); return; }
@@ -152,11 +155,11 @@
           else if (ev.pointerId === zid && E.zug) { E.zug.dx += ev.clientX - E.zug.x; E.zug.dy += ev.clientY - E.zug.y; E.zug.x = ev.clientX; E.zug.y = ev.clientY; const dx = ev.clientX - wx, dy = ev.clientY - wy; const wr = Math.abs(dx) > Math.abs(dy) ? dx > 0 ? 'rechts' : 'links' : dy > 0 ? 'runter' : 'hoch'; if (e.wisch && Math.hypot(dx, dy) > (gewischt && wr === zuletzt ? e.wischWeiter ?? 26 : 26) && !(gewischt && performance.now() - gewischt < 110)) { gewischt = performance.now(); wx = ev.clientX; wy = ev.clientY; e.wisch(zuletzt = wr); } e.beweg?.(E.zug, ev); }
           else if (ev.pointerType === 'mouse') { E.maus = { x: ev.clientX, y: ev.clientY }; }
         });
-        const los = ev => { if (ganz.delete(ev.pointerId) && !ganz.size) taste.delete('@' + e.ganz); if (ev.pointerId === sid) { sid = null; sx = sy = 0; stick.classList.add('ruhig'); stick.firstChild.style.transform = ''; heim(); stick.hidden = !finger; } if (ev.pointerId === zid) { const z = E.zug; zid = null; E.zug = null; if (z && !gewischt && Math.hypot(z.x - z.x0, z.y - z.y0) < 14 && performance.now() - z.zeit < 400) e.tippen?.(z, ev); e.hoch?.(z, ev); } };
+        const los = ev => { if (ganz.delete(ev.pointerId) && !ganz.size) taste.delete('@' + e.ganz); if (ev.pointerId === sid) { sid = null; sx = sy = 0; stick.classList.add('ruhig'); stick.firstChild.style.transform = ''; heim(); } if (ev.pointerId === zid) { const z = E.zug; zid = null; E.zug = null; if (z && !gewischt && Math.hypot(z.x - z.x0, z.y - z.y0) < 14 && performance.now() - z.zeit < 400) e.tippen?.(z, ev); e.hoch?.(z, ev); } };
         feld.addEventListener('pointerup', los); feld.addEventListener('pointercancel', los);
         const reihe = el('div', { className: 'sp-tasten' }); lage.append(reihe);
         for (const [k, t] of T) {
-          const b = el('button', { className: 'sp-taste' + (t.gross ? ' gross' : ''), type: 'button', ariaLabel: t.name }, ...(t.lade ? [el('span', { className: 'lade' })] : []), ...(t.bild ? [svg(t.bild)] : []), ...(t.bild && !t.text ? [] : [el('span', { textContent: t.name })])); E.tasten[k] = b; b.hidden = !!t.versteckt || !finger && !t.immer; reihe.append(b);
+          const b = el('button', { className: 'sp-taste' + (t.gross ? ' gross' : ''), type: 'button', ariaLabel: t.name }, ...(t.lade ? [el('span', { className: 'lade' })] : []), ...(t.bild ? [svg(t.bild)] : []), ...(t.bild && !t.text ? [] : [el('span', { textContent: t.name })])); E.tasten[k] = b; b.hidden = !!t.versteckt; if (t.immer) b.classList.add(t.lade || t.stand ? 'stand' : 'immer'); if (t.stand || t.lade) b.append(el('kbd', { textContent: t.taste ?? ({ Space: 'Leertaste', ShiftLeft: 'Umschalt' }[t.code?.[0]] ?? '') })); reihe.append(b);
           b.addEventListener('pointerdown', ev => { ev.preventDefault(); try { b.setPointerCapture(ev.pointerId); } catch { /* weg */ } if (!laeuft || pausiert || b.disabled) return; halt.set(ev.pointerId, k); b.classList.add('an'); taste.add('@' + k); neu.add(k); t.tu?.(true); });
           const auf = ev => { if (halt.delete(ev.pointerId)) { b.classList.remove('an'); taste.delete('@' + k); t.tu?.(false); } }; b.addEventListener('pointerup', auf); b.addEventListener('pointercancel', auf); b.addEventListener('contextmenu', ev => ev.preventDefault());
         }

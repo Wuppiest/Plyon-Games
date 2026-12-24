@@ -624,7 +624,7 @@ body.mob #behaviorNotif{bottom:calc(112px + env(safe-area-inset-bottom));max-wid
 <script>
 'use strict';
 // Touch-Steuerung? Einstellung "Steuerung" (auto / touch / desk) – sonst: Finger als Hauptzeiger (nicht bei Touch-Laptops)
-const MOB=(()=>{let c='auto';try{c=JSON.parse(localStorage.getItem('taxinight_settings')||'{}').ctrl||'auto';}catch(e){}
+let MOB=(()=>{let c='auto';try{c=JSON.parse(localStorage.getItem('taxinight_settings')||'{}').ctrl||'auto';}catch(e){}
   if(c==='touch')return true;if(c==='desk')return false;
   const mm=q=>window.matchMedia&&matchMedia(q).matches;
   return mm('(pointer: coarse)')||(navigator.maxTouchPoints>0&&!mm('(pointer: fine)'));})();
@@ -2280,6 +2280,10 @@ holdBtn('tBrake',()=>drive.down=true,()=>drive.down=false);
   st.addEventListener('touchmove',e=>{e.preventDefault();for(const t of e.changedTouches)if(t.identifier===sid)mv(t);},{passive:false});
   ['touchend','touchcancel'].forEach(ev=>st.addEventListener(ev,e=>{for(const t of e.changedTouches)if(t.identifier===sid){sid=null;kn.style.transform='';drive.up=drive.down=drive.left=drive.right=false;}},{passive:false}));}
 if(MOB)document.body.classList.add('mob');
+// Steuerung „auto“: Touch-Knöpfe kommen mit dem Finger und gehen mit Maus und Tastatur
+addEventListener('plyon:finger',e=>{
+  let c='auto';try{c=JSON.parse(localStorage.getItem('taxinight_settings')||'{}').ctrl||'auto';}catch(er){}
+  if(c!=='auto')return;MOB=e.detail;document.body.classList.toggle('mob',MOB);byId('tui').style.display=MOB&&G.running?'block':'none';});
 /* ══ CAR ═════════════════════════════════════════════════════ */
 const car={x:14,z:1.6,yaw:-Math.PI/2,speed:0,lookYaw:0,pitch:0,steer:0,roll:0,vp:0,vr:0,h:null,bump:0,offroad:false,shake:0,gear:1,rpm:850,shiftT:0,shiftUp:false,nod:0,nodV:0,accP:0,thr:0,lastV:0};
 // Tempo in Einheiten/Frame (60fps) · wb = Radstand

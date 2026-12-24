@@ -1706,7 +1706,7 @@ function refreshMenuSub() {
 // ================= MENÜS, HUD, EINGABE, HAUPTSCHLEIFE =================
 const GFX_Q = { niedrig: 0, mittel: 1, hoch: 2 };
 let curScreen = 'menu', prevScreen = 'menu';
-const isTouch = () => G.lastPointer ? G.lastPointer !== 'mouse' : !matchMedia('(pointer:fine)').matches;
+const isTouch = () => plyonFinger(); addEventListener('plyon:finger', e => { G.lastPointer = e.detail ? 'touch' : 'mouse'; document.body.classList.toggle('desk', !e.detail); });
 
 function showScreen(id) {
   document.querySelectorAll('.screen').forEach(s => s.classList.toggle('hidden', s.id !== id));

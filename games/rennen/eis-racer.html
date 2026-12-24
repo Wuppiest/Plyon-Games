@@ -3610,6 +3610,7 @@ function chooseMap(i) {
 updateBest();
 let touchMode = false;
 function setTouch(on) { touchMode = on; document.body.classList.toggle('touch', on); }
+setTouch(plyonFinger()); addEventListener('plyon:finger', (e) => setTouch(e.detail));
 function lock() {
   if (touchMode) return;
   try { const p = canvas.requestPointerLock(); if (p && p.catch) p.catch(() => $('lockMsg').classList.remove('hidden')); }
