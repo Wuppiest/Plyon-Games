@@ -328,6 +328,9 @@ main{max-width:1180px;margin:auto;padding:12px 20px calc(64px + env(safe-area-in
 .konto-row+.konto-row{border-top:2px solid var(--line)}
 .konto-row strong{font-weight:600}
 .konto-code i{background:#070b17;box-shadow:inset 0 0 0 4px var(--line)}
+.konto-code i{font:500 30px/1 Pixel,monospace;color:var(--cream)}.konto-code .on{box-shadow:inset 0 0 0 4px var(--teal)}
+.zu .konto{position:absolute;top:calc(var(--top) + var(--p)*52);left:0;right:0;margin:0 auto 40px}
+.zu #hall{min-height:100dvh}
 .konto-grid button{background:var(--line)}.konto-grid .own{background:var(--teal);color:#08201c;font:500 17px/1 Pixel,monospace}
 .konto-grid img{image-rendering:auto}
 @media (hover:hover){.konto-grid button:hover{filter:brightness(1.18)}.lead-list button:hover{background:#2c3862}}

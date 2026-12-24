@@ -13,13 +13,13 @@ export function token() {
   if (!/^[0-9a-f]{40}$/.test(key)) { key = newId(); write('plyon.key', key); }
   return key;
 }
-export async function call(method, path, body, offline = 'Der Server ist gerade nicht erreichbar. Versuch es später noch mal.') {
+export async function call(method, path, body, offline = 'Der Server ist gerade nicht erreichbar. Versuch es später noch mal.', wait = 10_000) {
   const signed = !path.startsWith('rooms') && session();
   // Beim reinen Ansehen wird kein Schlüssel angelegt
   const auth = signed ? { authorization: 'Bearer ' + signed } : method === 'GET' && !key && !read('plyon.key') ? {} : { authorization: 'Bearer ' + token() };
   let res, data;
   try {
-    res = await fetch(`${API}/api/${path}`, { method, headers: { ...auth, ...(body && { 'content-type': 'application/json' }) }, body: body && JSON.stringify(body), signal: AbortSignal.timeout?.(10000) });
+    res = await fetch(`${API}/api/${path}`, { method, headers: { ...auth, ...(body && { 'content-type': 'application/json' }) }, body: body && JSON.stringify(body), signal: AbortSignal.timeout?.(wait) });
     data = await res.json();
   } catch { throw new Error(offline); }
   if (signed && res.status === 401 && signed === session()) signOut(); // abgelaufen, gesperrt oder woanders abgemeldet

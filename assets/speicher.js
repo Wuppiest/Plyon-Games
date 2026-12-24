@@ -4,10 +4,12 @@
 // Namen mit "plyon." gehören der Seite und bleiben gemeinsam.
 (() => {
   const spiel = decodeURIComponent(new URL(document.baseURI).pathname).replace(/^.*?\/games\//, '').replace(/(\/index)?\.html?$/i, '');
+  // Direkt geöffnet statt über die Seite: Ohne Plyon Account geht es erst zur Anmeldung und danach in dieses Spiel
+  try { if (top === window && location.protocol === 'https:' && !localStorage.getItem('plyon.session')) location.replace(new URL('../#spiel=' + encodeURIComponent(spiel), document.currentScript.src)); } catch { /* Speicher gesperrt */ }
   for (const art of ['localStorage', 'sessionStorage']) {
     let echt;
     try { echt = window[art]; if (!echt) continue; } catch { continue; } // Speicher gesperrt: Das Spiel sieht denselben Fehler wie sonst
-    const vor = `spiel:${spiel}:`, gemeinsam = k => k.startsWith('plyon.') && !/^plyon\.(session|account|key)$/.test(k), // die Anmeldung geht Spiele nichts an
+    const vor = `spiel:${spiel}:`, gemeinsam = k => k.startsWith('plyon.') && !/^plyon\.(session|account|key|code)$/.test(k), // die Anmeldung geht Spiele nichts an
        name = k => gemeinsam(k) ? k : vor + k;
     const alle = () => Object.keys(echt).filter(k => k.startsWith(vor)).map(k => k.slice(vor.length));
     const api = {

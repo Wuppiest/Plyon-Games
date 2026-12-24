@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
+import { createServer as createNet } from 'node:net';
 import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -10,11 +11,36 @@ import { join } from 'node:path';
 const PORT = 8791, BASE = `http://127.0.0.1:${PORT}`, SITE = 'http://seite.test', KEY = 'ein-langes-passwort';
 const user = c => c.repeat(40);
 
+// Nachgebauter Mailserver: nimmt alles an, was sich wie Gmail erwartet anmeldet, und merkt sich die Mails
+function postamt() {
+  const p = { mails: [], pass: 'abcdefghijklmnop' };
+  p.net = createNet(s => {
+    let buf = '', data = false, mail = {};
+    s.on('error', () => {}); s.write('220 test ESMTP\r\n');
+    s.on('data', d => {
+      buf += d;
+      for (;;) {
+        const end = buf.indexOf(data ? '\r\n.\r\n' : '\r\n'); if (end < 0) return;
+        const line = buf.slice(0, end); buf = buf.slice(end + (data ? 5 : 2));
+        if (data) { data = false; mail.raw = line; mail.text = Buffer.from(line.split('base64\r\n\r\n')[1].split('\r\n--teil')[0], 'base64').toString(); mail.code = mail.text.match(/\d{6}/)?.[0]; p.mails.push(mail); mail = {}; s.write('250 ok\r\n'); }
+        else if (/^EHLO/.test(line)) { s.write('250-test\r\n250-SIZE 100\r\n'); setTimeout(() => s.write('250 AUTH PLAIN\r\n'), 5); }
+        else if (/^AUTH PLAIN /.test(line)) s.write(Buffer.from(line.slice(11), 'base64').toString() === `\0plyon@test.de\0${p.pass}` ? '235 ok\r\n' : '535-5.7.8 Username and Password\r\n535 not accepted\r\n');
+        else if (/^RCPT/.test(line)) { mail.to = line.match(/<(.*)>/)[1]; s.write(mail.to.startsWith('kaputt') ? '550 no such user\r\n' : '250 ok\r\n'); }
+        else if (line === 'DATA') { data = true; s.write('354 go\r\n'); }
+        else if (line === 'QUIT') s.end('221 bye\r\n');
+        else s.write('250 ok\r\n');
+      }
+    });
+  }).listen(0, '127.0.0.1');
+  return p;
+}
+
 test('Sterne, Kommentare, Meldungen, Admin, Räume', { timeout: 60_000 }, async t => {
   const list = createServer((_, r) => r.end('[{"id":"arcade/snake","board":{"unit":"Punkte","modes":[["a","A"],["b","B"]]}},{"id":"geschick/climbup","board":{"unit":"Zeit","low":true}},{"id":"puzzle/memory"},{"id":"zu-zweit/duell","online":{"2":"a.html","3":"b.html"}}]')).listen(0);
+  const amt = postamt(); await new Promise(ok => amt.net.on('listening', ok));
   const dev = spawn('npx', ['wrangler', 'dev', '--port', PORT, '--persist-to', mkdtempSync(join(tmpdir(), 'plyon-')), '--show-interactive-dev-session=false',
-    '--var', `SITE:${SITE}`, '--var', `GAMES_URL:http://127.0.0.1:${list.address().port}/`, '--var', `ADMIN_KEY:${KEY}`], { detached: true, stdio: 'ignore', env: { ...process.env, WRANGLER_SEND_METRICS: 'false', CI: '1' } });
-  t.after(() => { try { process.kill(-dev.pid); } catch { /* schon weg */ } list.close(); });
+    '--var', `SITE:${SITE}`, '--var', `GAMES_URL:http://127.0.0.1:${list.address().port}/`, '--var', `ADMIN_KEY:${KEY}`, '--var', 'MAIL_USER:plyon@test.de', '--var', 'MAIL_PASS:abcd efgh ijkl mnop', '--var', `MAIL_HOST:127.0.0.1:${amt.net.address().port}`], { detached: true, stdio: 'ignore', env: { ...process.env, WRANGLER_SEND_METRICS: 'false', CI: '1' } });
+  t.after(() => { try { process.kill(-dev.pid); } catch { /* schon weg */ } list.close(); amt.net.close(); });
   for (let i = 0; ; i++) { try { await fetch(BASE); break; } catch { if (i > 100) throw new Error('Server startet nicht'); await new Promise(r => setTimeout(r, 300)); } }
 
   const call = async (method, path, { as = user('a'), ip = '1.1.1.1', body, origin = SITE } = {}) => {
@@ -172,6 +198,45 @@ test('Sterne, Kommentare, Meldungen, Admin, Räume', { timeout: 60_000 }, async 
   assert.equal((await op('DELETE', `accounts/${tomId + 1}`)).ok, true); assert.equal((await op('GET', `accounts/${tomId + 1}`)).status, 404);
   assert.equal((await call('POST', 'account/logout', { as: konto.a, body: {} })).ok, true); assert.equal((await op('GET', 'accounts')).status, 403);
   konto.a = (await login('neu@x.de', 'ganz neues')).token; assert.ok(konto.a);
+
+  // Codes per E-Mail: erst aus, einschalten geht nur mit Admin-Passwort und wenn die Testmail rausgeht
+  const adm = (method, path, body) => call(method, 'admin/' + path, { as: KEY, body }), last = () => amt.mails.at(-1), post = (path, body, o = {}) => call('POST', 'account/' + path, { as: '', ip: '8.1.1.1', ...o, body });
+  assert.deepEqual([(await adm('GET', 'mail')).on, (await op('GET', 'mail')).status, amt.mails.length], [false, 403, 0]);
+  amt.pass = 'anders'; r = await adm('POST', 'mail', { on: true }); assert.equal(r.status, 502); assert.match(r.error, /App-Passwort/); assert.equal((await adm('GET', 'mail')).on, false);
+  amt.pass = 'abcdefghijklmnop'; r = await adm('POST', 'mail', { on: true }); assert.deepEqual([r.on, r.user, last().to], [true, 'plyon@test.de', 'plyon@test.de']);
+  // Erstellen: Den Account gibt es erst nach dem richtigen Code
+  const lea = { first: 'Lea', last: 'Lang', email: 'lea@x.de', password: 'geheim-lea', nick: 'Lea' };
+  const falsch = c => c === '000000' ? '000001' : '000000', zahl = async () => (await adm('GET', 'accounts')).count, vorher = await zahl();
+  r = await post('register', lea); assert.deepEqual([r.status, r.token, r.email, last().to], [200, undefined, 'lea@x.de', 'lea@x.de']); assert.match(last().code, /^\d{6}$/);
+  assert.equal(JSON.stringify(r).includes(last().code), false); assert.equal(await zahl(), vorher);
+  assert.equal((await post('code', { ticket: r.ticket, code: falsch(last().code) })).status, 400); assert.equal((await post('code', { ticket: 'quatsch', code: last().code })).status, 410);
+  assert.equal((await post('again', { ticket: r.ticket })).status, 429); // nicht sofort noch mal
+  const { ticket } = r; r = await post('code', { ticket, code: ` ${last().code.slice(0, 3)} ${last().code.slice(3)} ` }); assert.equal(r.status, 200); assert.equal(r.account.nick, 'Lea'); konto.l = r.token;
+  assert.equal((await post('code', { ticket, code: last().code })).status, 410); assert.equal(await zahl(), vorher + 1);
+  assert.equal((await adm('GET', 'accounts?q=lea@')).list[0].mail, 1);
+  // Anmelden: falsches Passwort verschickt nichts, nach fünf falschen Codes ist Schluss, auch gleichzeitig
+  let n = amt.mails.length; assert.equal((await post('login', { email: 'lea@x.de', password: 'falsch' })).status, 401); assert.equal(amt.mails.length, n);
+  r = await post('login', { email: 'lea@x.de', password: 'geheim-lea' }); assert.deepEqual([r.token, r.fix], [undefined, false]);
+  const viele = await Promise.all(Array.from({ length: 8 }, () => post('code', { ticket: r.ticket, code: falsch(last().code) }))); assert.deepEqual(viele.map(v => v.status).sort(), [400, 400, 400, 400, 400, 410, 410, 410]);
+  assert.equal((await post('code', { ticket: r.ticket, code: last().code })).status, 410);
+  r = await post('login', { email: 'lea@x.de', password: 'geheim-lea', to: 'fremd@x.de' }); assert.equal(last().to, 'lea@x.de'); // bestätigte Adresse lässt sich so nicht umbiegen
+  await adm('POST', `accounts/${(await adm('GET', 'accounts?q=lea@')).list[0].id}`, { ban: 1 }); assert.equal((await post('code', { ticket: r.ticket, code: last().code })).status, 403);
+  const leaId = (await adm('GET', 'accounts?q=lea@')).list[0].id; await adm('POST', `accounts/${leaId}`, { ban: 0 });
+  r = await post('login', { email: 'lea@x.de', password: 'geheim-lea' }); konto.l = (await post('code', { ticket: r.ticket, code: last().code })).token; assert.ok(konto.l);
+  // Nie bestätigte Adresse: darf man beim Anmelden berichtigen
+  r = await post('login', { email: 'neu@x.de', password: 'ganz neues' }); assert.equal(r.fix, true);
+  assert.equal((await post('login', { email: 'neu@x.de', password: 'ganz neues', to: 'lea@x.de' })).status, 409);
+  r = await post('login', { email: 'neu@x.de', password: 'ganz neues', to: 'mia-neu@x.de' }); assert.equal(last().to, 'mia-neu@x.de');
+  r = await post('code', { ticket: r.ticket, code: last().code }); assert.equal(r.account.email, 'mia-neu@x.de');
+  // E-Mail ändern gilt erst nach dem Code, und nur für den, der angemeldet ist
+  r = await acc({ email: 'lea2@x.de', password: 'geheim-lea' }, konto.l); assert.equal(last().to, 'lea2@x.de'); assert.equal((await call('GET', 'account', { as: konto.l })).email, 'lea@x.de');
+  assert.equal((await post('code', { ticket: r.ticket, code: last().code })).status, 401);
+  assert.equal((await post('code', { ticket: r.ticket, code: last().code }, { as: konto.l })).account.email, 'lea2@x.de');
+  // Geht die Mail nicht raus, bleibt nichts hängen. Zu viele Mails an eine Adresse gehen nicht.
+  assert.equal((await post('register', { ...lea, email: 'kaputt@x.de', nick: 'Kaputt' })).status, 503);
+  for (let i = 0; i < 7; i++) r = await post('register', { ...lea, email: 'flut@x.de', nick: 'Flut' }, { ip: '8.2.2.' + i }); assert.equal(r.status, 429);
+  assert.equal('codes' in (await adm('GET', 'backup')), false);
+  assert.equal((await adm('POST', 'mail', { on: false })).on, false); assert.ok((await post('login', { email: 'lea2@x.de', password: 'geheim-lea' })).token);
 
   // Räume
   assert.equal((await call('POST', 'rooms', { body: { id: 'arcade/snake', n: 2 } })).status, 400);

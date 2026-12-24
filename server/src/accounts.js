@@ -1,5 +1,6 @@
 // Accounts: anlegen, anmelden, ändern, sperren. Gehört zum Store, eine Datenbank für alles.
 // Passwörter liegen nur als Hash da. Auch der Betreiber kann sie nicht lesen, nur neu setzen.
+import { codeMail, ready, send } from './mail.js';
 import { DAY, LINK, MIN, clean, fail, sha, userOf } from './util.js';
 
 export const SCHEMA = `
@@ -7,13 +8,15 @@ export const SCHEMA = `
     at INTEGER, seen INTEGER, op INTEGER DEFAULT 0, ban INTEGER DEFAULT 0, reason TEXT DEFAULT '', mail INTEGER DEFAULT 0);
   CREATE TABLE IF NOT EXISTS sessions (hash TEXT PRIMARY KEY, account INTEGER, until INTEGER) WITHOUT ROWID;
   CREATE INDEX IF NOT EXISTS by_account ON sessions (account);
+  CREATE TABLE IF NOT EXISTS codes (ticket TEXT PRIMARY KEY, kind TEXT, account INTEGER, email TEXT, data TEXT, code TEXT, tries INTEGER, sent INTEGER, until INTEGER) WITHOUT ROWID;
   CREATE TABLE IF NOT EXISTS pics (account INTEGER PRIMARY KEY, data TEXT);
   CREATE INDEX IF NOT EXISTS comments_by_user ON comments (user);
   CREATE INDEX IF NOT EXISTS scores_by_user ON scores (user);`;
 export const COLS = ['id', 'gid', 'first', 'last', 'email', 'nick', 'nickkey', 'pass', 'at', 'seen', 'op', 'ban', 'reason', 'mail']; // für die Sicherung, Bilder sind nicht dabei
 export const BIG = 30_000; // so lang darf eine Anfrage mit Profilbild sein
 
-const STAY = 180 * DAY, EVER = 9e15, RESERVED = /^(admin(istrator)?|operator|moderator|plyon(games)?|system)$/;
+const STAY = 180 * DAY, VALID = 10 * MIN, TRIES = 5, PER_DAY = 400, // ein Code gilt 10 Minuten; Gmail verschickt höchstens 500 Mails am Tag
+   EVER = 9e15, RESERVED = /^(admin(istrator)?|operator|moderator|plyon(games)?|system)$/;
 export const SESSION = /^s[0-9a-f]{64}$/;
 // Einträge von Accounts tragen als user "acc:<id>", die von Gästen den Hash ihres Browsers
 export const userOfAccount = id => 'acc:' + id;
@@ -123,6 +126,51 @@ export class Accounts {
   }
   setNick(id, nick) { this.free('nickkey', nickKey(nick), id); this.sql.exec('UPDATE accounts SET nick = ?, nickkey = ? WHERE id = ?', nick, nickKey(nick), id); }
 
+  /* Bestätigungscodes per E-Mail. Eingeschaltet werden sie unter /admin, wenn eine Testmail ankam. Vorher geht alles ohne. */
+  get codes() { return ready(this.s.env) && this.one("SELECT v FROM meta WHERE k = 'codes'")?.v === '1'; }
+  // Merkt sich, was nach dem richtigen Code passieren soll, und schickt ihn los. Der Browser bekommt nur den Zettel (ticket).
+  async ask(kind, email, who, { account = 0, data = {} } = {}) {
+    const ticket = hex(random(24)), key = await sha(ticket);
+    this.sql.exec('INSERT INTO codes VALUES (?, ?, ?, ?, ?, ?, 0, 0, 0)', key, kind, account, email, JSON.stringify(data), '');
+    try { await this.post(key, ticket, email, kind, who); } catch (e) { this.sql.exec('DELETE FROM codes WHERE ticket = ?', key); throw e; }
+    return { ticket, email };
+  }
+  async post(key, ticket, email, kind, who) {
+    const { s } = this, mark = await sha(s.salt + email);
+    s.limit(`m:${who}`, 20, 60 * MIN); s.limit(`m:${mark}`, 6, 60 * MIN); s.limit('mails', PER_DAY, DAY);
+    let n; do n = crypto.getRandomValues(new Uint32Array(1))[0]; while (n >= 4_294_000_000);
+    const code = String(n % 1e6).padStart(6, '0'), now = Date.now();
+    this.sql.exec('UPDATE codes SET code = ?, tries = 0, sent = ?, until = ? WHERE ticket = ?', await sha(s.salt + ticket + code), now, now + VALID, key);
+    try { await send(s.env, codeMail(email, code, kind)); }
+    catch (e) { console.error('Mail', e.message); fail(503, 'Die E-Mail mit dem Code ging gerade nicht raus. Prüf die Adresse oder versuch es später noch mal.'); }
+  }
+  async confirm(body, me) {
+    const ticket = String(body.ticket ?? '').slice(0, 100), key = await sha(ticket), c = this.one('SELECT * FROM codes WHERE ticket = ?', key);
+    if (!c || c.until <= Date.now() || c.tries >= TRIES) fail(410, 'Dieser Code gilt nicht mehr. Lass dir einen neuen schicken.');
+    this.sql.exec('UPDATE codes SET tries = tries + 1 WHERE ticket = ?', key); // vor dem Vergleichen, sonst gehen gleichzeitige Versuche durch
+    if (await sha(this.s.salt + ticket + String(body.code ?? '').replace(/\D/g, '')) !== c.code) fail(400, c.tries + 1 >= TRIES ? 'Zu oft falsch. Lass dir einen neuen Code schicken.' : 'Der Code stimmt nicht');
+    if (c.kind === 'mail' && me?.id !== c.account) fail(401, 'Du bist nicht mehr angemeldet');
+    if (!this.one('DELETE FROM codes WHERE ticket = ? RETURNING ticket', key)) fail(410, 'Dieser Code gilt nicht mehr. Lass dir einen neuen schicken.');
+    if (c.kind === 'new') return this.open(this.create({ ...JSON.parse(c.data), email: c.email }, 1), body.device);
+    this.free('email', c.email, c.account);
+    if (c.kind === 'login') this.allowed(c.account);
+    this.sql.exec('UPDATE accounts SET email = ?, mail = 1 WHERE id = ?', c.email, c.account);
+    return c.kind === 'mail' ? { account: this.view(c.account) } : this.open(c.account, body.device);
+  }
+  create({ first, last, email, nick, pass }, mail = 0) {
+    this.free('email', email); this.free('nickkey', nickKey(nick)); // während des Rechnens kann jemand schneller gewesen sein
+    let gid;
+    do { const n = String(crypto.getRandomValues(new Uint32Array(1))[0] % 9e7 + 1e7); gid = `${n.slice(0, 4)}-${n.slice(4)}`; } while (this.one('SELECT 1 x FROM accounts WHERE gid = ?', gid));
+    return this.one('INSERT INTO accounts (gid, first, last, email, nick, nickkey, pass, at, seen, mail) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id', gid, first, last, email, nick, nickKey(nick), pass, Date.now(), Date.now(), mail).id;
+  }
+  // Gibt es den Account noch, und ist er nicht gesperrt?
+  allowed(id) {
+    const a = this.one('SELECT ban, reason, mail, email FROM accounts WHERE id = ?', id);
+    if (!a) fail(401, 'E-Mail oder Passwort stimmt nicht');
+    if (a.ban > Date.now()) fail(403, `Dein Account ist ${until(a.ban)} gesperrt.${a.reason ? ` Grund: ${a.reason}` : ''}`);
+    return a;
+  }
+
   async route(method, path, body, token, who) {
     const { s } = this, me = await this.who(token);
     if (method === 'POST' && path === 'check') { // für die einzelnen Schritte beim Anlegen
@@ -136,21 +184,28 @@ export class Accounts {
       this.free('email', email); this.free('nickkey', nickKey(nick));
       s.limit(`n:${who}`, 10, 60 * MIN); s.limit('konten', 500, DAY);
       const pass = await seal(password);
-      this.free('email', email); this.free('nickkey', nickKey(nick)); // während des Rechnens kann jemand schneller gewesen sein
-      let gid;
-      do { const n = String(crypto.getRandomValues(new Uint32Array(1))[0] % 9e7 + 1e7); gid = `${n.slice(0, 4)}-${n.slice(4)}`; } while (this.one('SELECT 1 x FROM accounts WHERE gid = ?', gid));
-      const { id } = this.one('INSERT INTO accounts (gid, first, last, email, nick, nickkey, pass, at, seen) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id', gid, first, last, email, nick, nickKey(nick), pass, Date.now(), Date.now());
-      return this.open(id, body.device);
+      const data = { first, last, nick, pass };
+      return this.codes ? this.ask('new', email, who, { data }) : this.open(this.create({ ...data, email }), body.device);
     }
     if (method === 'POST' && path === 'login') {
       const email = clean(body.email, false).toLowerCase().slice(0, 120);
       s.limit(`l:${who}`, 30, 15 * MIN); s.limit(`l:${who}:${await sha(s.salt + email)}`, 8, 15 * MIN);
       const a = this.one('SELECT id, pass FROM accounts WHERE email = ?', email);
       if (!await fits(body.password, a?.pass) || !a) fail(401, 'E-Mail oder Passwort stimmt nicht');
-      const now = this.one('SELECT ban, reason FROM accounts WHERE id = ?', a.id);
-      if (!now) fail(401, 'E-Mail oder Passwort stimmt nicht');
-      if (now.ban > Date.now()) fail(403, `Dein Account ist ${until(now.ban)} gesperrt.${now.reason ? ` Grund: ${now.reason}` : ''}`);
-      return this.open(a.id, body.device);
+      const now = this.allowed(a.id);
+      if (!this.codes) return this.open(a.id, body.device);
+      // Wurde die Adresse noch nie bestätigt, darf man sie hier berichtigen, sonst käme man nach einem Tippfehler nie wieder rein
+      const to = !now.mail && body.to ? checkEmail(body.to) : now.email;
+      this.free('email', to, a.id);
+      return { ...await this.ask('login', to, who, { account: a.id }), fix: !now.mail };
+    }
+    if (method === 'POST' && path === 'code') { s.limit(`c:${who}`, 60, 10 * MIN); return this.confirm(body, me); }
+    if (method === 'POST' && path === 'again') {
+      const ticket = String(body.ticket ?? '').slice(0, 100), key = await sha(ticket), c = this.one('SELECT * FROM codes WHERE ticket = ?', key);
+      if (!c) fail(410, 'Das ist zu lange her. Fang bitte noch mal von vorne an.');
+      if (Date.now() - c.sent < 30_000) fail(429, 'Gerade erst verschickt. Schau auch im Spam-Ordner nach.');
+      await this.post(key, ticket, c.email, c.kind, who);
+      return { ok: true };
     }
     if (!me) fail(401, 'Du bist nicht mehr angemeldet');
     if (method === 'GET' && !path) return this.view(me.id);
@@ -167,7 +222,7 @@ export class Accounts {
     if (method === 'PUT' && !path) {
       s.limit(`e:${me.id}`, 30, 60 * MIN);
       if ('nick' in body) this.setNick(me.id, checkNick(body.nick, me.op));
-      else if ('email' in body) { const email = checkEmail(body.email); await prove(); this.free('email', email, me.id); this.sql.exec('UPDATE accounts SET email = ?, mail = 0 WHERE id = ?', email, me.id); }
+      else if ('email' in body) { const email = checkEmail(body.email); await prove(); this.free('email', email, me.id); if (this.codes) return this.ask('mail', email, who, { account: me.id }); this.sql.exec('UPDATE accounts SET email = ?, mail = 0 WHERE id = ?', email, me.id); }
       else if ('pass' in body) {
         checkPass(body.pass); await prove();
         const pass = await seal(body.pass), hash = await sha(token);
@@ -190,7 +245,7 @@ export class Accounts {
       if (q) { where.push(`(nickkey LIKE ? ESCAPE '\\' OR email LIKE ? ESCAPE '\\' OR gid LIKE ? ESCAPE '\\' OR first || ' ' || last LIKE ? ESCAPE '\\')`); args.push(...Array(4).fill(`%${q}%`)); }
       if (query.banned) { where.push('ban > ?'); args.push(now); }
       where.push('id < ?'); args.push(Number(query.before) || Number.MAX_SAFE_INTEGER);
-      return { count: this.one('SELECT COUNT(*) n FROM accounts').n, list: this.sql.exec(`SELECT id, gid, first, last, email, nick, at, seen, op, ban > ${now} AS banned FROM accounts WHERE ${where.join(' AND ')} ORDER BY id DESC LIMIT 100`, ...args).toArray() };
+      return { count: this.one('SELECT COUNT(*) n FROM accounts').n, list: this.sql.exec(`SELECT id, gid, first, last, email, nick, at, seen, op, mail, ban > ${now} AS banned FROM accounts WHERE ${where.join(' AND ')} ORDER BY id DESC LIMIT 100`, ...args).toArray() };
     }
     const id = Number(path.match(/^\/(\d{1,15})$/)?.[1]), a = id && this.one('SELECT * FROM accounts WHERE id = ?', id);
     if (!a) fail(404, 'Diesen Account gibt es nicht');

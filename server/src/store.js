@@ -1,5 +1,6 @@
 import { DurableObject } from 'cloudflare:workers';
 import { Accounts, COLS, SESSION, join, userOfAccount } from './accounts.js';
+import { ready, send } from './mail.js';
 import { DAY, LINK, MIN, clean, fail, newCode, sha, userOf } from './util.js';
 
 const PAGE = 30, HIDE_AT = 3; // so viele Meldungen blenden einen Kommentar aus
@@ -172,7 +173,7 @@ export class Store extends DurableObject {
   // Jede Stunde: abgelaufene Zähler weg, damit keine Spuren von Anschlüssen liegen bleiben, und einmal am Tag eine Sicherung
   async alarm() {
     await this.ctx.storage.setAlarm(Date.now() + 60 * MIN); // zuerst, damit ein Fehler die Kette nicht abreißt
-    this.sql.exec('DELETE FROM limits WHERE until <= ?', Date.now()); this.sql.exec('DELETE FROM sessions WHERE until <= ?', Date.now());
+    this.sql.exec('DELETE FROM limits WHERE until <= ?', Date.now()); this.sql.exec('DELETE FROM sessions WHERE until <= ?', Date.now()); this.sql.exec('DELETE FROM codes WHERE until <= ?', Date.now());
     if (this.one("SELECT v FROM meta WHERE k = 'backup'")?.v !== today()) await this.backup();
   }
   dump() { return { at: new Date().toISOString(), ...Object.fromEntries(['accounts', 'ratings', 'comments', 'scores'].map(t => [t, this.sql.exec(`SELECT * FROM ${t}`).toArray()])) }; }
@@ -215,6 +216,20 @@ export class Store extends DurableObject {
     }
     if (method === 'GET' && path === 'scores') return this.sql.exec(`SELECT s.id, s.game, s.mode, COALESCE(a.nick, s.name) AS name, s.pts, s.at FROM scores s ${join('s')} WHERE s.id < ? ORDER BY s.id DESC LIMIT 100`, Number(query.before) || Number.MAX_SAFE_INTEGER).toArray();
     if (method === 'DELETE' && (m = path.match(/^scores\/(\d{1,15})$/))) { this.sql.exec('DELETE FROM scores WHERE id = ?', Number(m[1])); return { ok: true }; }
+    // E-Mail-Codes: einschalten geht nur, wenn eine Testmail an das eigene Konto wirklich rausging
+    if (path === 'mail') {
+      const { env } = this;
+      if (method === 'POST') {
+        if (body.on) {
+          if (!ready(env)) fail(400, 'MAIL_USER und MAIL_PASS fehlen noch bei Cloudflare');
+          const text = 'Das Verschicken klappt. Plyon Games fragt jetzt beim Anmelden und Erstellen nach einem Code.';
+          try { await send(env, { to: env.MAIL_USER.trim(), subject: 'Plyon Games: Testmail', text, html: `<p>${text}</p>` }); }
+          catch (e) { fail(502, e.smtp === 535 || e.smtp === 534 ? 'Google nimmt die Adresse oder das App-Passwort nicht an. Prüf MAIL_USER und MAIL_PASS.' : `Das Verschicken klappt nicht: ${e.message}`); }
+        }
+        this.sql.exec("INSERT OR REPLACE INTO meta VALUES ('codes', ?)", body.on ? '1' : '0');
+      } else if (method !== 'GET') fail(404, 'Nicht gefunden');
+      return { set: ready(env), on: this.accounts.codes, user: env.MAIL_USER?.trim() ?? '' };
+    }
     if (method === 'GET' && path === 'bugs') return this.sql.exec('SELECT * FROM bugs ORDER BY id DESC LIMIT 500').toArray();
     if (method === 'DELETE' && (m = path.match(/^bugs\/(\d{1,15})$/))) { this.sql.exec('DELETE FROM bugs WHERE id = ?', Number(m[1])); return { ok: true }; }
     if (method === 'GET' && path === 'backup') return this.dump();

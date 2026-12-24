@@ -1,5 +1,5 @@
 // Kern der Seite: lädt die Spieleliste, kennt die Adressen, wechselt den Bereich und zeigt das laufende Spiel.
-import { LOCAL, call, write } from './api.js';
+import { LOCAL, call, me, write } from './api.js';
 import { area, sweep, wearArea } from './areas.js';
 import { addTime, areaOf, data, map, options, played, setGames, toggleFav } from './data.js';
 import { createHall } from './hall.js';
@@ -15,6 +15,14 @@ import { report } from './scores.js';
 const $ = id => document.getElementById(id);
 const HOME = { modern: '', arcade: '#arcade' }, NAME = { modern: 'Plyon Games', arcade: 'Plyon Games Arcade' };
 let current = null, starting = false, loaded = null, favsChanged = false, first = true;
+
+/* Ohne Account sieht man nur die Anmeldung (Klasse "zu" am html, setzt schon das kleine Skript im Kopf von index.html) */
+const page = document.documentElement, shut = () => !LOCAL && !me();
+let letIn; const inside = new Promise(ok => { letIn = ok; });
+function gate() {
+  page.classList.toggle('zu', shut());
+  if (shut()) dispatchEvent(new Event('plyon:anmelden')); else letIn();
+}
 
 /* Bereiche */
 const share = { go, onPlay: play, onType: untype, onRated };
@@ -97,6 +105,7 @@ async function playOnline(game, from, code, path) {
 }
 
 async function route(from, name) {
+  if (shut()) return;
   let kind = '', id = '';
   try { [, kind = '', id = ''] = location.hash.match(/^#(spiel|box|freunde|raum|studio)=(.+)/) ?? []; id = decodeURIComponent(id); } catch { /* kaputter Link */ }
   if (kind === 'raum') {
@@ -211,6 +220,13 @@ async function loadAlone(frame, src) {
   } catch (e) { console.error(e); frame.src = src; }
 }
 
+// Bild hinter der Anmeldung: eins der Spiele, jedes Mal ein anderes, nur kein Horror
+function poster() {
+  const g = data.games.filter(g => areaOf(g) === 'modern' && g.wide && g.category !== 'Horror'), one = g[Math.random() * g.length | 0];
+  if (!one) return;
+  wear(one); $('tor').replaceChildren(wide(one));
+}
+
 /* Start */
 history.scrollRestoration = 'manual'; // wohin gescrollt wird, wissen die Bereiche selbst
 for (const a of document.querySelectorAll('.switch a')) a.onclick = e => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); change(a.dataset.area); };
@@ -224,10 +240,13 @@ addEventListener('popstate', () => route());
 addEventListener('keydown', e => { if (e.key === 'Escape' && (view().game || online.open) && !current && !starting) back(); });
 new ResizeObserver(fit).observe($('stage'));
 
-if (!LOCAL) createAccount({ corner: $('konto'), lead: $('leitung') });
+if (!LOCAL) createAccount({ corner: $('konto'), lead: $('leitung'), shut });
 
 wearArea(area());
 view().enter();
+// Abgemeldet, gesperrt oder gelöscht, auch von woanders: Alles, was läuft, hört auf, und die Anmeldung steht wieder da
+addEventListener('plyon:konto', () => { if (!page.classList.contains('zu')) { if (shut()) location.reload(); } else if (!shut()) { if (document.startViewTransition && !calm.matches) document.startViewTransition(gate); else gate(); } });
+gate();
 try {
   const res = await fetch('games.json', { cache: 'no-cache' });
   if (!res.ok) throw new Error(res.status);
@@ -237,6 +256,7 @@ try {
   views.arcade.setup(); views.modern.setup();
   // Die Durchschnitte kommen vom Server. Bis dahin gelten die vom letzten Besuch.
   if (!LOCAL) call('GET', 'totals').then(all => { const old = seen(); write('plyon.totals', all); rate(all); if (seen() !== old) for (const v of Object.values(views)) if (!v.game) v.redraw(); }, e => console.warn(e.message));
+  if (shut()) { page.classList.remove('wait'); poster(); await inside; }
   if (!location.hash && area() === 'arcade') history.replaceState(null, '', HOME.arcade); // zuletzt war man in Arcade
   await route(); first = false;
 } catch (e) {

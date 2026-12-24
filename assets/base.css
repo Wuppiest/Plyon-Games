@@ -48,6 +48,13 @@ button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:tran
 @media (max-width:940px){.switch{max-width:min(288px,100vw - 124px)}}
 .playing>.dot{display:none}
 
+/* Ohne Account steht nur die Anmeldung da (Klasse zu am html). In Plyon Games neben einem Bild aus einem Spiel, in Arcade unter dem Leuchtschild. */
+.tor{display:none}
+.zu :is(#library,.switch,.dot,.konto-x,.cabinet,.bar,#shelves,#hall .foot){display:none}
+.zu .konto{z-index:5;max-height:none}
+.zu .konto-steps{margin-right:0}
+.konto-note.low{margin-top:22px;font-size:14px}
+
 .konto{position:fixed;z-index:15;top:calc(var(--top) + 4px);right:calc(12px + env(safe-area-inset-right));width:min(392px,100vw - 24px);max-height:calc(100dvh - var(--top) - 16px - env(safe-area-inset-bottom));overflow:hidden auto;overscroll-behavior:contain;transform-origin:calc(100% - 20px) 0}
 .konto-stage{position:relative}
 .konto-stage.moving{overflow:hidden}
@@ -72,8 +79,10 @@ button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:tran
 .konto .status{margin:0 0 12px}
 .konto form+.konto-note{margin-top:16px}
 .konto form .konto-note{margin:0 0 14px}
-.konto-code{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:20px 0 4px}
-.konto-code i{height:54px;opacity:.6}
+.konto .konto-code{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:20px 0 14px}
+.konto-code i{display:grid;place-items:center;height:56px;font-style:normal;font-size:26px;line-height:1}
+.konto-code input{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;outline:0;background:none;color:transparent;caret-color:transparent;font-size:16px}
+.konto-code input::selection{background:none}
 .konto-me{display:grid;justify-items:center;padding-top:6px;margin-bottom:10px}
 .konto-pic{padding:0;border:0;background:none}
 .konto-row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:66px;padding:8px 0}

@@ -18,7 +18,8 @@ export function face(a, className = '') {
   return n;
 }
 
-export function createAccount({ corner, lead }) {
+// shut(): Ohne Account geht hier nichts. Dann steht das Pop-up fest auf der Seite, bis man angemeldet ist (app.js, Klasse "zu").
+export function createAccount({ corner, lead, shut }) {
   let panel = null, asked = false, page = null;
 
   function paint() {
@@ -42,7 +43,8 @@ export function createAccount({ corner, lead }) {
       panel.stage = stage;
       panel.onkeydown = e => { e.stopPropagation(); if (e.key === 'Escape') close(); };
       document.body.append(panel);
-      show(me() ? overview : start);
+      const w = !me() && kept(); if (w) draft = w;
+      show(me() ? overview : w ? code : start);
     }
     panel.hidden = false; corner.setAttribute('aria-expanded', 'true');
     if (page === overview) { show(overview); renew(); }
@@ -51,7 +53,7 @@ export function createAccount({ corner, lead }) {
   }
   // Angefangenes bleibt stehen, falls man nur daneben getippt hat
   function close() {
-    if (!panel || panel.hidden) return;
+    if (!panel || panel.hidden || shut()) return;
     const inside = panel.contains(document.activeElement);
     panel.hidden = true; asked = false; corner.setAttribute('aria-expanded', 'false');
     if (inside) corner.focus({ preventScroll: true });
@@ -109,15 +111,15 @@ export function createAccount({ corner, lead }) {
 
   /* Anmelden und erstellen */
   let draft = {};
-  const start = () => [head('Plyon Account'), note('Mit Account kannst du kommentieren und stehst mit deinem Nutzernamen in den Bestenlisten. Spielen geht auch ohne.'),
-    el('div', { className: 'konto-pick' }, el('button', { type: 'button', className: 'btn gold', textContent: 'Bei Plyon anmelden', onclick: () => show(login, 1) }), el('button', { type: 'button', className: 'btn', textContent: 'Plyon Account erstellen', onclick: () => show(name, 1) }))];
+  const start = () => [head(shut() ? 'Willkommen bei Plyon Games' : 'Plyon Account'), note(location.hash.startsWith('#raum=') ? 'Du bist in einen Raum eingeladen. Melde dich an, dann geht es direkt hinein.' : 'Über 100 Spiele, alleine oder mit Freunden. Zum Spielen brauchst du einen Account, er kostet nichts.'),
+    el('div', { className: 'konto-pick' }, el('button', { type: 'button', className: 'btn gold', textContent: 'Bei Plyon anmelden', onclick: () => show(login, 1) }), el('button', { type: 'button', className: 'btn', textContent: 'Plyon Account erstellen', onclick: () => show(name, 1) })), ...(shut() ? [el('p', { className: 'konto-note low' }, el('a', { href: 'datenschutz.html', textContent: 'Datenschutz' }))] : [])];
   const device = () => { try { return JSON.parse(localStorage.getItem('plyon.key')) ?? ''; } catch { return ''; } }; // damit die alten Einträge aus diesem Browser mitkommen
 
   function login() {
     const email = field('E-Mail', { type: 'email', name: 'email', autocomplete: 'username', inputMode: 'email', maxLength: 120, value: draft.email ?? '' }), pass = field('Passwort', { type: 'password', name: 'password', autocomplete: 'current-password', maxLength: 200 });
     return [head('Anmelden', () => show(start, -1)), form([email, pass], 'Weiter', async () => {
-      const r = await call('POST', 'account/login', { email: email.input.value, password: pass.input.value, device: device() });
-      draft = { email: r.account.email, done: r }; show(code, 1);
+      const who = email.input.value.trim(), password = pass.input.value;
+      sent(await call('POST', 'account/login', { email: who, password, device: device() }, undefined, 25_000), 'login', { login: who, password });
     }), note('Passwort vergessen? Dann kann dir der Betreiber ein neues geben.')];
   }
   function name() {
@@ -143,18 +145,55 @@ export function createAccount({ corner, lead }) {
     const more = el('p', { className: 'konto-note' }, 'Wir speichern deine Angaben, damit dein Account funktioniert. Mehr dazu unter ', el('a', { href: 'datenschutz.html', target: '_blank', textContent: 'Datenschutz' }), '.');
     return [steps(4, 5), head('Dein Nutzername', () => show(secret, -1)), note('So sehen dich alle bei Kommentaren, in Bestenlisten und in Räumen.'), form([n], 'Account erstellen', async () => {
       draft.nick = n.input.value.trim();
-      const r = await call('POST', 'account/register', { first: draft.first, last: draft.last, email: draft.email, password: draft.password, nick: draft.nick, device: device() });
-      draft = { email: r.account.email, done: r, fresh: true }; show(code, 1);
+      sent(await call('POST', 'account/register', { first: draft.first, last: draft.last, email: draft.email, password: draft.password, nick: draft.nick, device: device() }, undefined, 25_000), 'new');
     }, [more])];
   }
-  // Der Code per E-Mail kommt später, bis dahin geht es mit "Überspringen" weiter
+  /* Bestätigungscode. Hat der Server das Verschicken noch nicht eingeschaltet, kommt statt des Zettels (ticket) gleich die Anmeldung, dann geht es mit "Überspringen" weiter. */
+  const WAIT = 'plyon.code'; // Wer am Handy zur Mail-App wechselt, soll danach nicht von vorne anfangen müssen, falls der Browser die Seite neu lädt
+  const keep = v => { try { if (v) sessionStorage.setItem(WAIT, JSON.stringify(v)); else sessionStorage.removeItem(WAIT); } catch { /* gesperrt */ } };
+  const kept = () => { try { const v = JSON.parse(sessionStorage.getItem(WAIT)); return v?.until > Date.now() ? v : null; } catch { return null; } };
+  function sent(r, kind, more = {}) {
+    if (r.token) draft = { ...draft, ...more, kind, email: r.account.email, done: r };
+    else { draft = { ...draft, ...more, kind, done: null, email: r.email, ticket: r.ticket, fix: r.fix }; if (kind !== 'mail') keep({ kind, email: r.email, ticket: r.ticket, until: Date.now() + 600_000 }); }
+    show(code, 1);
+  }
+  function finish(done) {
+    const { kind } = draft, away = shut() || (asked && kind === 'login'); draft = {}; keep(null);
+    signIn(done); show(overview, away ? 0 : 1);
+    if (away) close();
+  }
   function code() {
-    const boxes = el('div', { className: 'konto-code', ariaHidden: 'true' }, ...Array.from({ length: 6 }, () => el('i')));
-    return [...(draft.fresh ? [steps(5, 5)] : []), head('Bestätigungscode'), note(`Hier gibst du bald den Code ein, den wir an ${draft.email} schicken. Das ist noch nicht fertig, du kannst den Schritt überspringen.`), boxes,
-      form([], 'Überspringen', () => {
-        const { done, fresh } = draft, back = asked; draft = {}; signIn(done);
-        if (back && !fresh) { show(overview); close(); } else show(overview, 1);
-      })];
+    const { kind, email, done } = draft, before = { new: () => show(draft.nick ? mail : start, -1), login: () => show(login, -1), mail: () => show(newMail, -1) }[kind], cells = Array.from({ length: 6 }, () => el('i', { ariaHidden: 'true' }));
+    const top = [...(kind === 'new' ? [steps(5, 5)] : []), head('Bestätigungscode', done ? undefined : () => { keep(null); before(); })];
+    if (done) return [...top, note(`Hier gibst du bald den Code ein, den wir an ${email} schicken. Das ist noch nicht fertig, du kannst den Schritt überspringen.`), el('div', { className: 'konto-code' }, ...cells), form([], 'Überspringen', () => finish(done))];
+    const input = el('input', { name: 'code', inputMode: 'numeric', autocomplete: 'one-time-code', maxLength: 12, required: true }), box = el('label', { className: 'konto-code' }, el('span', { className: 'sr', textContent: 'Code' }), ...cells, input);
+    box.input = input;
+    const draw = () => { const v = input.value; cells.forEach((c, i) => { c.textContent = v[i] ?? ''; c.className = document.activeElement === input && i === Math.min(v.length, 5) ? 'on' : ''; }); };
+    input.oninput = () => { input.value = input.value.replace(/\D/g, '').slice(0, 6); draw(); if (input.value.length === 6) f.requestSubmit(); };
+    input.onfocus = input.onblur = draw;
+    const f = form([box], 'Bestätigen', async () => {
+      const mine = draft;
+      if (input.value.length < 6) { input.focus(); throw new Error('Der Code hat 6 Ziffern'); }
+      try {
+        const r = await call('POST', 'account/code', { ticket: mine.ticket, code: input.value, device: device() });
+        if (draft !== mine) return;
+        if (kind === 'mail') { draft = {}; keepAccount(r.account); show(overview, 1); } else finish(r);
+      } catch (e) { input.value = ''; draw(); input.focus({ preventScroll: true }); throw e; }
+    });
+    const again = el('button', { type: 'button', className: 'link', textContent: 'Neuen Code schicken', onclick: async () => {
+      const status = f.querySelector('.status'); again.disabled = true; status.textContent = '';
+      try { await call('POST', 'account/again', { ticket: draft.ticket }, undefined, 25_000); status.textContent = 'Ein neuer Code ist unterwegs.'; if (kind !== 'mail') keep({ kind, email, ticket: draft.ticket, until: Date.now() + 600_000 }); } catch (e) { status.textContent = e.message; }
+      again.disabled = false; input.focus({ preventScroll: true });
+    } });
+    return [...top, note(`Wir haben einen Code an ${email} geschickt. Er gilt 10 Minuten. Nichts da? Schau auch im Spam-Ordner nach.`), f,
+      el('div', { className: 'konto-foot' }, again, ...(draft.fix && draft.password ? [el('button', { type: 'button', className: 'link', textContent: 'Adresse falsch?', onclick: () => show(address, 1) })] : []))];
+  }
+  // Tippfehler in einer Adresse, die noch nie bestätigt wurde
+  function address() {
+    const m = field('Richtige E-Mail', { type: 'email', autocomplete: 'email', inputMode: 'email', maxLength: 120 });
+    return [head('E-Mail berichtigen', () => show(code, -1)), note('Der Code geht dann an diese Adresse, und du meldest dich ab jetzt damit an.'), form([m], 'Code schicken', async () => {
+      sent(await call('POST', 'account/login', { email: draft.login, password: draft.password, to: m.input.value, device: device() }, undefined, 25_000), 'login');
+    })];
   }
 
   /* Mein Account */
@@ -176,7 +215,10 @@ export function createAccount({ corner, lead }) {
   const now = () => field('Dein Passwort', { type: 'password', autocomplete: 'current-password', maxLength: 200 });
   function newMail() {
     const m = field('Neue E-Mail', { type: 'email', autocomplete: 'email', inputMode: 'email', maxLength: 120 }), p = now();
-    return [head('E-Mail ändern', back), form([m, p], 'Speichern', () => save({ email: m.input.value, password: p.input.value }))];
+    return [head('E-Mail ändern', back), form([m, p], 'Weiter', async () => {
+      const r = await call('PUT', 'account', { email: m.input.value, password: p.input.value }, undefined, 25_000);
+      if (r.ticket) sent(r, 'mail'); else { keepAccount(r); back(); }
+    })];
   }
   function newPass() {
     const p = now(), a = field('Neues Passwort', { type: 'password', autocomplete: 'new-password', maxLength: 200 }), b = field('Neues Passwort wiederholen', { type: 'password', autocomplete: 'new-password', maxLength: 200 });
