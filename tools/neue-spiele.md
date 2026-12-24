@@ -59,10 +59,10 @@ Fertig heißt: gespielt und getestet (PC, Handy), Cover, Text in `games/infos.tx
 - [x] puzzle/dominokette: Lücken in der Kette füllen, dann anstoßen
 - [x] puzzle/parkhaus: Autos herausschieben, bis die Ausfahrt frei ist
 - [x] puzzle/wasserfarben: Flüssigkeiten umfüllen, bis jedes Glas eine Farbe hat
-- [ ] karten/mau-mau: Gegen drei Tiere mit eigenen Macken
-- [ ] karten/patience: Der Klassiker zum Runterkommen, mit Tagesspiel
-- [ ] karten/pokerautomat: Fünf Karten, behalten oder tauschen
-- [ ] karten/wuerfelwirt: Würfelabend im Wirtshaus mit Glücksbringern
+- [x] karten/mau-mau: Gegen drei Tiere mit eigenen Macken
+- [x] karten/patience: Der Klassiker zum Runterkommen, mit Tagesspiel
+- [x] karten/pokerautomat: Fünf Karten, behalten oder tauschen
+- [x] karten/wuerfelwirt: Würfelabend im Wirtshaus mit Glücksbringern
 - [ ] strategie/kippvier: Vier in einer Reihe, und einmal pro Spiel darf man das Brett drehen
 - [ ] strategie/muehle: Mühle gegen den Müller
 - [ ] strategie/kaestchen: Punkte verbinden, Kästchen schließen

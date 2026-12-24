@@ -146,3 +146,7 @@ zellteilung: Punkte
 dominokette: Punkte
 parkhaus: Punkte
 wasserfarben: Punkte
+mau-mau: Punkte
+patience: Punkte | frei=Freies Spiel, tag=Spiel des Tages
+pokerautomat: Punkte
+wuerfelwirt: Punkte

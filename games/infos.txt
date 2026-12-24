@@ -162,3 +162,7 @@ zellteilung: Lass gleiche Zellen verschmelzen, bis die größte platzt und alle 
 dominokette: Stell Dominosteine auf, führ die Kette zu allen Glocken und stoß sie an.
 parkhaus: Schieb die Autos im engen Parkhaus so hin und her, dass das rote zur Schranke kommt.
 wasserfarben: Füll die Farben um, bis jedes Glas nur noch eine enthält. Aber jeder Guss kostet einen Tropfen.
+mau-mau: Mau-Mau gegen einen Fuchs, der schummelt, einen Bären, der einschläft, und eine kluge Eule.
+patience: Die klassische Patience mit Tipp und Zurück, dazu jeden Tag ein Spiel, das für alle gleich ist.
+pokerautomat: 15 Blätter am Automaten: behalten, tauschen und mit einer Gewinnserie die Hitze hochtreiben.
+wuerfelwirt: Schlag die Gäste im Wirtshaus beim Würfeln und sammle Glücksbringer, die deine Punkte vervielfachen.

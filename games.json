@@ -3118,6 +3118,20 @@
   "added": "2026-12-21"
  },
  {
+  "id": "karten/mau-mau",
+  "title": "Mau-Mau",
+  "category": "Karten",
+  "path": "games/karten/mau-mau.html",
+  "info": "Mau-Mau gegen einen Fuchs, der schummelt, einen Bären, der einschläft, und eine kluge Eule.",
+  "cover": "games/karten/mau-mau.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
+  },
+  "added": "2026-12-24"
+ },
+ {
   "id": "puzzle/memory",
   "title": "Memory",
   "category": "Puzzle",
@@ -3670,6 +3684,30 @@
   "added": "2026-12-24"
  },
  {
+  "id": "karten/patience",
+  "title": "Patience",
+  "category": "Karten",
+  "path": "games/karten/patience.html",
+  "info": "Die klassische Patience mit Tipp und Zurück, dazu jeden Tag ein Spiel, das für alle gleich ist.",
+  "cover": "games/karten/patience.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte",
+   "modes": [
+    [
+     "frei",
+     "Freies Spiel"
+    ],
+    [
+     "tag",
+     "Spiel des Tages"
+    ]
+   ]
+  },
+  "added": "2026-12-24"
+ },
+ {
   "id": "simulation/patience-garden",
   "title": "Patience Garden",
   "category": "Simulation",
@@ -3964,6 +4002,20 @@
   "color": "#b8392f",
   "shade": "#4a1c14",
   "added": "2026-12-21"
+ },
+ {
+  "id": "karten/pokerautomat",
+  "title": "Pokerautomat",
+  "category": "Karten",
+  "path": "games/karten/pokerautomat.html",
+  "info": "15 Blätter am Automaten: behalten, tauschen und mit einer Gewinnserie die Hitze hochtreiben.",
+  "cover": "games/karten/pokerautomat.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
+  },
+  "added": "2026-12-24"
  },
  {
   "id": "zu-zweit/polarmix",
@@ -5914,6 +5966,20 @@
     "std": true
    }
   ]
+ },
+ {
+  "id": "karten/wuerfelwirt",
+  "title": "Würfelwirt",
+  "category": "Karten",
+  "path": "games/karten/wuerfelwirt.html",
+  "info": "Schlag die Gäste im Wirtshaus beim Würfeln und sammle Glücksbringer, die deine Punkte vervielfachen.",
+  "cover": "games/karten/wuerfelwirt.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
+  },
+  "added": "2026-12-24"
  },
  {
   "id": "zu-dritt/wuergranke",
