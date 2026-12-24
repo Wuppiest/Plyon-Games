@@ -22,7 +22,8 @@ const page = document.documentElement, shut = () => !LOCAL && !me();
 let letIn; const inside = new Promise(ok => { letIn = ok; });
 function gate() {
   page.classList.toggle('zu', shut());
-  if (shut()) dispatchEvent(new Event('plyon:anmelden')); else letIn();
+  if (shut()) dispatchEvent(new Event('plyon:anmelden')); else { letIn(); dispatchEvent(new Event('plyon:offen')); }
+  backdrop();
 }
 
 /* Bereiche */
@@ -221,12 +222,17 @@ async function loadAlone(frame, src) {
   } catch (e) { console.error(e); frame.src = src; }
 }
 
-// Bild hinter der Anmeldung: eins der Spiele, jedes Mal ein anderes, nur kein Horror
-function poster() {
-  const g = data.games.filter(g => areaOf(g) === 'modern' && g.wide && g.category !== 'Horror'), one = g[Math.random() * g.length | 0];
-  if (!one) return;
-  wear(one); $('tor').replaceChildren(wide(one));
+// Hinter der Anmeldung laufen Szenen aus den Spielen (tools/bilder/film.cjs), in Arcade aus den Pixelspielen. Bis der Film da ist, bei „Bewegung reduzieren“ und im Stromsparmodus steht dort das erste Bild.
+const high = matchMedia('(orientation:portrait)');
+function backdrop() {
+  if (!shut()) return $('tor').replaceChildren();
+  const src = `assets/anmelden/${area()}-${high.matches ? 'h' : 'q'}`; $('tor').style.backgroundImage = `url(${src}.jpg)`;
+  if (calm.matches) return $('tor').replaceChildren();
+  const v = el('video', { src: src + '.mp4', muted: true, loop: true, playsInline: true, disablePictureInPicture: true, onplaying: () => v.classList.add('on') }); v.setAttribute('muted', '');
+  $('tor').replaceChildren(v); v.play().catch(() => { /* darf nicht von alleine laufen, dann bleibt das Bild */ });
 }
+for (const m of [high, calm]) m.addEventListener('change', () => shut() && backdrop());
+document.addEventListener('visibilitychange', () => { if (!document.hidden) $('tor').firstChild?.play().catch(() => {}); });
 
 /* Start */
 history.scrollRestoration = 'manual'; // wohin gescrollt wird, wissen die Bereiche selbst
@@ -261,7 +267,7 @@ try {
   views.arcade.setup(); views.modern.setup();
   // Die Durchschnitte kommen vom Server. Bis dahin gelten die vom letzten Besuch.
   if (!LOCAL) call('GET', 'totals').then(all => { const old = seen(); write('plyon.totals', all); rate(all); if (seen() !== old) for (const v of Object.values(views)) if (!v.game) v.redraw(); }, e => console.warn(e.message));
-  if (shut()) { page.classList.remove('wait'); poster(); await inside; }
+  if (shut()) { page.classList.remove('wait'); await inside; }
   if (!location.hash && area() === 'arcade') history.replaceState(null, '', HOME.arcade); // zuletzt war man in Arcade
   await route(); first = false;
 } catch (e) {

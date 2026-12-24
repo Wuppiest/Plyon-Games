@@ -133,20 +133,25 @@ export function startScene(cv, isPaused) {
     }
   }
 
-  function frame() {
+  function room() {
     g.drawImage(back, 0, 0);
     for (const [x, y, i] of stars) if ((tick + i * 7) % 46 > 5) p(x, y, 1, 1, i % 4 ? '#7f8db5' : '#f3e9d2');
     for (const [x, y, i] of machines) if (x > -24 && x < W) {
       screen(x, y, i);
       g.globalAlpha = .16 + (tick + i * 3) % 9 / 90; p(x - 3, floor + 4, 28, 3, TEAL); p(x, floor + 7, 22, 2, TEAL); g.globalAlpha = 1;
     }
+  }
+
+  function frame() {
+    // Vor der Anmeldung hängt nur das Leuchtschild da, dahinter läuft der Film (backdrop in app.js)
+    if (document.documentElement.classList.contains('zu')) g.clearRect(0, 0, W, H); else room();
     const f = tick % 74, lit = k => i => !(i === k && (f === 40 || f === 42 || f === 43 || f === 46));
     if (row) { const x = W / 2 - 107; word('PLYON', x, 7, 2, TEAL, '#fff', lit(2)); word('GAMES', x + 72, 7, 2, GOLD, '#fff', lit(9)); word('ARCADE', x + 144, 7, 2, CORAL, '#fff', lit(9)); }
     else { const x = W / 2 - 35; word('PLYON', x, 7, 1, TEAL, '#fff', lit(9)); word('GAMES', x + 41, 7, 1, GOLD, '#fff', lit(9)); word('ARCADE', x, 19, 2, CORAL, '#fff', lit(2)); }
   }
 
   resize();
-  addEventListener('resize', resize);
+  addEventListener('resize', resize); addEventListener('plyon:offen', frame);
   new IntersectionObserver(e => { visible = e.at(-1).isIntersecting; }).observe(cv);
   setInterval(() => { if (visible && !document.hidden && !calm.matches && !isPaused()) { tick++; frame(); } }, 110);
 }

@@ -48,9 +48,15 @@ button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:tran
 @media (max-width:940px){.switch{max-width:min(288px,100vw - 124px)}}
 .playing>.dot{display:none}
 
-/* Ohne Account steht nur die Anmeldung da (Klasse zu am html). In Plyon Games neben einem Bild aus einem Spiel, in Arcade unter dem Leuchtschild. */
+/* Ohne Account steht nur die Anmeldung da (Klasse zu am html). Dahinter laufen dunkel Szenen aus den Spielen (backdrop in app.js), in Arcade hängt darüber das Leuchtschild. */
 .tor{display:none}
-.zu :is(#library,.switch,.dot,.konto-x,.cabinet,.bar,#shelves,#hall .foot){display:none}
+.zu,.zu body{background:#0b1014}
+.zu .tor{display:block;position:fixed;z-index:0;inset:0;overflow:hidden;background:#0b1014 50%/cover}
+.tor::after{content:"";position:absolute;inset:0;background:rgb(6 10 14/.58)}
+.tor video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}
+.tor video.on{opacity:1}
+.tor video::-webkit-media-controls{display:none!important}
+.zu :is(#library,.switch,.dot,.konto-x,.cabinet,.scrim,.bar,#shelves,#hall .foot){display:none}
 .zu .konto{z-index:5;max-height:none}
 .zu .konto-steps{margin-right:0}
 .konto-note.low{margin-top:22px;font-size:14px}

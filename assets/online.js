@@ -62,36 +62,29 @@ export function createOnline({ find, card, color, onGame, onRoom, onStart, onClo
     return f;
   }
 
-  // Erster Schritt: Raum aufmachen oder einen Code eingeben
+  // Erster Schritt: Raum aufmachen
   function setup(g) {
     close(); dialog(g);
-    const mine = root, codeIn = el('input', { id: 'lobby-code', maxLength: 80, autocomplete: 'off', autocapitalize: 'characters', spellcheck: false, placeholder: 'z. B. K7M2QX' });
-    const go = el('button', { className: 'btn small', type: 'submit', textContent: 'Beitreten' }), bad = status();
-    const counts = Object.keys(g.online).map(Number);
+    const mine = root, counts = Object.keys(g.online).map(Number);
     let n = counts[0];
     const pick = el('div', { className: 'lobby-row lobby-pick', role: 'group', ariaLabel: 'Anzahl der Spieler' }, ...counts.map(c => {
       const b = el('button', { type: 'button', className: 'btn', textContent: COUNT[c].replace('z', 'Z'), onclick: () => { n = c; [...pick.children].forEach(x => x.setAttribute('aria-pressed', x === b)); } });
       b.setAttribute('aria-pressed', c === n); return b;
     }));
     const last = read(ROOM), back = last?.game === g.id && Date.now() - last.at < 864e5 && CODE.test(last.code)
-      ? [el('button', { className: 'link', type: 'button', textContent: `Zurück in Raum ${last.code}`, onclick: () => onRoom(last.code) })] : [];
+      ? [el('button', { className: 'link', type: 'button', textContent: 'Zurück in den letzten Raum', onclick: () => onRoom(last.code) })] : [];
     view('Mit Freunden spielen',
       el('p', { textContent: counts.length > 1 ? `${g.title}: Wie viele seid ihr?` : `${g.title} spielt ihr ${COUNT[n]}. Mach einen Raum auf und lad deine Freunde ein.` }),
       ...(counts.length > 1 ? [pick] : []),
       form('Raum aufmachen', async () => { const r = await call('POST', 'rooms', { id: g.id, n }); if (root === mine) onRoom(r.code, name); }),
-      ...back,
-      el('form', { className: 'lobby-join', onsubmit: e => {
-        e.preventDefault();
-        const c = readCode(codeIn.value);
-        if (c) onRoom(c); else bad.textContent = 'Der Code hat 6 Zeichen, zum Beispiel K7M2QX.';
-      } }, el('label', { htmlFor: 'lobby-code', textContent: 'Du hast einen Code?' }), el('div', { className: 'lobby-row' }, codeIn, go), bad));
-    root.querySelector('input').value ? root.querySelector('.gold').focus({ preventScroll: true }) : root.querySelector('.detail-close').focus({ preventScroll: true });
+      ...back);
+    root.querySelector('.gold').focus({ preventScroll: true });
   }
 
   // Über einen Link oder nach dem Aufmachen. as: Name, wenn gerade erst eingegeben
   async function join(c, as) {
     close(); code = c; name = as ?? '';
-    dialog(game); view(`Raum ${c}`, el('p', { textContent: 'Einen Moment …' }));
+    dialog(game); view('Raum', el('p', { textContent: 'Einen Moment …' }));
     const mine = root;
     let info;
     try {
@@ -105,7 +98,7 @@ export function createOnline({ find, card, color, onGame, onRoom, onStart, onClo
     if (info.mine || as) { waiting(); return connect(); }
     if (info.full) return problem('Der Raum ist schon voll.');
     const host = info.players[0];
-    view(host ? `${host} lädt dich ein` : `Raum ${c}`, el('p', { textContent: `${game.title} ${COUNT[seatsN]}, jeder auf seinem Gerät.` }), form('Mitspielen', async () => { waiting(); connect(); }));
+    view(host ? `${host} lädt dich ein` : 'Der Raum ist noch offen', el('p', { textContent: `${game.title} ${COUNT[seatsN]}, jeder auf seinem Gerät.` }), form('Mitspielen', async () => { waiting(); connect(); }));
     root.querySelector('.gold').focus({ preventScroll: true });
   }
   function problem(text) {
@@ -118,7 +111,7 @@ export function createOnline({ find, card, color, onGame, onRoom, onStart, onClo
   function waiting() {
     view('Raum ist offen', el('ul', { className: 'lobby-seats' }), el('div', { className: 'lobby-friends', hidden: true }), el('div', { className: 'lobby-set' }),
       el('button', { className: 'btn gold lobby-start', textContent: 'Spiel starten', hidden: true, onclick: () => send({ t: 'start', settings: chosen() }) }),
-      el('p', { className: 'lobby-note', role: 'status' }), el('p', { className: 'lobby-code', textContent: `Raumcode ${code}` }));
+      el('p', { className: 'lobby-note', role: 'status' }));
     rows = null; refresh(); seats();
     root.querySelector('.detail-close').focus({ preventScroll: true });
   }
