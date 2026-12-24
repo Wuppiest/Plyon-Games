@@ -1273,7 +1273,7 @@
   "title": "Funkenbrecher",
   "category": "Action",
   "path": "games/arcade/funkenbrecher.html",
-  "info": "Schieß dich durch fünf Welten voller Störroboter. Bleib in Bewegung, sammle Verstärkungen und besieg die Bosse.",
+  "info": "Mit deiner Drohne nimmst du es in fünf Arenen mit frechen Störrobotern auf. Nach jeder Welle suchst du dir eine Verstärkung aus, am Ende wartet ein Boss. Dazu gibt es Endlos und jeden Tag einen neuen Tageslauf.",
   "cover": "games/arcade/funkenbrecher.webp",
   "wide": "games/arcade/funkenbrecher-breit.webp",
   "logo": "games/arcade/funkenbrecher-schrift.webp",
@@ -1282,7 +1282,8 @@
    "unit": "Wellen"
   },
   "color": "#159fd0",
-  "shade": "#0c192e",
+  "shade": "#21282f",
+  "top": true,
   "added": "2026-12-21"
  },
  {
