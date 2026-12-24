@@ -15,7 +15,7 @@ eisenbrut: #b8491a #3a1a0c
 erntetakt: #df842a #dda490 oben
 fabelfutter: #cf3f3a #727676 oben
 faltfeld: #d2602c #7a3a1c
-farbflut: #df2468 #d2e1bf oben
+farbflut: #df2468 #b0b696 oben
 flimmerflure: #b59a2a #2f2710
 fly-a-plane: #2c7fc0 #434842 oben
 folianten: #a8521e #2a150a

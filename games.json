@@ -1079,13 +1079,22 @@
   "title": "Farbflut",
   "category": "Geschick",
   "path": "games/geschick/farbflut.html",
-  "info": "Mal die Welt bunt, bevor die Grummel alles wieder wegwischen.",
+  "info": "Die Grummel haben alle Farbe weggewischt. Mal 40 Level wieder bunt, fordere Schmierfink zum Duell oder jag im Farbrausch dem Rekord nach.",
   "cover": "games/geschick/farbflut.webp",
   "wide": "games/geschick/farbflut-breit.webp",
   "logo": "games/geschick/farbflut-schrift.webp",
   "studio": "Phion Studios",
+  "board": {
+   "unit": "Felder",
+   "modes": [
+    [
+     "endlos",
+     "Farbrausch"
+    ]
+   ]
+  },
   "color": "#df2468",
-  "shade": "#d2e1bf",
+  "shade": "#b0b696",
   "top": true,
   "added": "2026-12-21"
  },
