@@ -72,7 +72,7 @@
  "zu-zweit/werbinich": { "t": "Wer|bin ich?", "f": "fredoka", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "u", "a": "#ffffff", "c": "#e0532f", "s": "#16324a", "hm": 0.2, "nc": "#122a40" },
  "puzzle/wichtelglas": { "t": "Wichtel|glas", "f": "mountains-of-christmas", "h": [0.5, 0.5, 1], "q": [0.55, 0.5, 1], "p": "o", "a": "#ffffff", "c": "#c0392f", "hm": 0.34, "n": 0.35, "over": 1 },
  "simulation/wolkeninsel": { "t": "Wolken|insel", "f": "fredoka", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#ffffff", "c": "#2f8fdc", "s": "#1b5fa8", "hm": 0.3, "n": 0.15 },
- "abenteuer/wolkenwerft": { "t": "Wolken|werft", "f": "righteous", "h": [0.5, 0.42, 1], "q": [0.5, 0.48, 1.06], "p": "o", "a": "#8a2a20", "c": "#cf4534", "hm": 0.3, "n": 0.1, "over": 1 },
+ "abenteuer/wolkenwerft": { "t": "Wolken|werft", "f": "righteous", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#ffffff", "c": "#cf4534" },
  "puzzle/wortballon": { "t": "Wort|ballon", "f": "baloo-2", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#ffffff", "c": "#d5303a", "s": "#1b4a86", "hm": 0.3, "nc": "#5aa6e6", "n": 0.35 },
  "zu-dritt/wuergranke": { "t": "Würg|ranke", "f": "grenze-gotisch", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "u", "a": "#c8f08a", "c": "#4f8a2c", "s": "#16240e", "hm": 0.2, "nc": "#0c160a" },
  "zu-zweit/zahnwerk": { "t": "Zahn|werk", "f": "cinzel-decorative", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "u", "a": "#ffd98a", "c": "#b06a22", "hm": 0.3, "n": 0.3, "over": 1, "nc": "#2a180c" },

@@ -4952,13 +4952,22 @@
   "title": "Wolkenwerft",
   "category": "Abenteuer",
   "path": "games/abenteuer/wolkenwerft.html",
-  "info": "Bau dein eigenes Luftschiff und erobere den Himmel. Flieg durch Ringe, liefere Pakete aus und rüste in der Werft auf.",
+  "info": "Bau dein eigenes Luftschiff und erobere den Himmel. 40 Aufträge in fünf Regionen mit Paketen, Ringen und Wolkenschafen, dazu eine Himmelsrallye ohne Ende.",
   "cover": "games/abenteuer/wolkenwerft.webp",
   "wide": "games/abenteuer/wolkenwerft-breit.webp",
   "logo": "games/abenteuer/wolkenwerft-schrift.webp",
   "studio": "Phion Studios",
+  "board": {
+   "unit": "Ringe",
+   "modes": [
+    [
+     "rallye",
+     "Himmelsrallye"
+    ]
+   ]
+  },
   "color": "#cf4534",
-  "shade": "#fdfdfc",
+  "shade": "#616459",
   "top": true,
   "added": "2026-12-21"
  },

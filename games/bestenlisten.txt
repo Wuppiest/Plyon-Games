@@ -85,3 +85,4 @@ blutbasar: Fälle
 murmelwerk: Meter | endlos=Endlosbahn
 farbflut: Felder | endlos=Farbrausch
 lichtgaertner: Punkte | nacht=Nachtwanderung
+wolkenwerft: Ringe | rallye=Himmelsrallye
