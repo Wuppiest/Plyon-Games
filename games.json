@@ -860,22 +860,29 @@
   "title": "Eisenbrut",
   "category": "Multiplayer",
   "path": "games/zu-zweit/eisenbrut.html",
-  "info": "Brüte eiserne Monster aus und lass sie durch die Rostwüste zur gegnerischen Brutmutter marschieren.",
+  "info": "Brüte eiserne Monster aus und lass sie durch die Rostwüste zur anderen Brutmutter marschieren.",
   "cover": "games/zu-zweit/eisenbrut.webp",
   "wide": "games/zu-zweit/eisenbrut-breit.webp",
   "logo": "games/zu-zweit/eisenbrut-schrift.webp",
-  "size": [
-   360,
-   540
-  ],
-  "mp": true,
   "online": {
    "2": "games/zu-zweit/eisenbrut.html"
   },
   "studio": "Phion Studios",
-  "color": "#b9552a",
-  "shade": "#422a18",
-  "top": true,
+  "board": {
+   "unit": "Siege in Folge",
+   "modes": [
+    [
+     "schwer",
+     "Schwere Bots"
+    ],
+    [
+     "mittel",
+     "Mittlere Bots"
+    ]
+   ]
+  },
+  "color": "#b8491a",
+  "shade": "#3a1a0c",
   "added": "2026-12-21",
   "settings": {
    "2": [
@@ -899,7 +906,38 @@
      "std": true
     }
    ]
-  }
+  },
+  "options": [
+   {
+    "key": "bot",
+    "name": "Bot",
+    "values": [
+     "leicht",
+     "mittel",
+     "schwer"
+    ],
+    "std": "mittel"
+   },
+   {
+    "key": "zuege",
+    "name": "Runden",
+    "values": [
+     10,
+     15,
+     20
+    ],
+    "std": 15
+   },
+   {
+    "key": "blut",
+    "name": "Blut",
+    "values": [
+     true,
+     false
+    ],
+    "std": true
+   }
+  ]
  },
  {
   "id": "arcade/erlkoenig",

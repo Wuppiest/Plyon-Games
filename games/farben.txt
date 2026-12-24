@@ -11,7 +11,7 @@ dachsbau: #c8452b #503816
 dinohupf: #c9481c #6a361d
 dummy-massaker: #d99f10 #232428 oben
 eis-racer: #2b8fd0 #343133
-eisenbrut: #b9552a #422a18 oben
+eisenbrut: #b8491a #3a1a0c
 erntetakt: #df842a #dda490 oben
 fabelfutter: #cf3f3a #727676 oben
 faltfeld: #d2602c #7a3a1c
