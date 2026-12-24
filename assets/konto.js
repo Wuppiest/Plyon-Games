@@ -117,20 +117,20 @@ export function createAccount({ corner, lead, shut }) {
 
   function login() {
     const email = field('E-Mail', { type: 'email', name: 'email', autocomplete: 'username', inputMode: 'email', maxLength: 120, value: draft.email ?? '' }), pass = field('Passwort', { type: 'password', name: 'password', autocomplete: 'current-password', maxLength: 200 });
-    return [head('Anmelden', () => show(start, -1)), form([email, pass], 'Weiter', async () => {
+    return [head('Anmelden', () => show(start, -1)), form([email, pass], 'Anmelden', async () => {
       const who = email.input.value.trim(), password = pass.input.value;
       sent(await call('POST', 'account/login', { email: who, password, device: device() }, undefined, 25_000), 'login', { login: who, password });
     }), note('Passwort vergessen? Dann kann dir der Betreiber ein neues geben.')];
   }
   function name() {
     const first = field('Vorname', { name: 'given-name', autocomplete: 'given-name', maxLength: 40, value: draft.first ?? '' }), last = field('Nachname', { name: 'family-name', autocomplete: 'family-name', maxLength: 40, value: draft.last ?? '' });
-    return [steps(1, 5), head('Wie heißt du?', () => show(start, -1)), note('Dein echter Name. Den sieht nur der Betreiber von Plyon, für alle anderen zählt dein Nutzername.'), form([first, last], 'Weiter', () => {
+    return [steps(1, 4), head('Wie heißt du?', () => show(start, -1)), note('Dein echter Name. Den sieht nur der Betreiber von Plyon, für alle anderen zählt dein Nutzername.'), form([first, last], 'Weiter', () => {
       draft = { ...draft, first: first.input.value.trim(), last: last.input.value.trim() }; show(mail, 1);
     })];
   }
   function mail() {
     const email = field('E-Mail', { type: 'email', name: 'email', autocomplete: 'email', inputMode: 'email', maxLength: 120, value: draft.email ?? '' });
-    return [steps(2, 5), head('Deine E-Mail', () => show(name, -1)), note('Damit meldest du dich später an.'), form([email], 'Weiter', async () => {
+    return [steps(2, 4), head('Deine E-Mail', () => show(name, -1)), note('Damit meldest du dich später an.'), form([email], 'Weiter', async () => {
       await call('POST', 'account/check', { email: email.input.value }); draft.email = email.input.value.trim(); show(secret, 1);
     })];
   }
@@ -138,23 +138,24 @@ export function createAccount({ corner, lead, shut }) {
   const owner = () => el('input', { className: 'sr', type: 'email', name: 'email', autocomplete: 'username', value: draft.email ?? me()?.email ?? '', tabIndex: -1, ariaHidden: 'true', readOnly: true }); // für Passwort-Manager
   function secret() {
     const a = field('Passwort', { type: 'password', name: 'new-password', autocomplete: 'new-password', maxLength: 200 }), b = field('Passwort wiederholen', { type: 'password', name: 'repeat', autocomplete: 'new-password', maxLength: 200 });
-    return [steps(3, 5), head('Such dir ein Passwort aus', () => show(mail, -1)), note('Mindestens 8 Zeichen. Nimm keins, das du woanders benutzt.'), form([owner(), a, b], 'Weiter', () => { twice(a, b); draft.password = a.input.value; show(nick, 1); })];
+    return [steps(3, 4), head('Such dir ein Passwort aus', () => show(mail, -1)), note('Mindestens 8 Zeichen. Nimm keins, das du woanders benutzt.'), form([owner(), a, b], 'Weiter', () => { twice(a, b); draft.password = a.input.value; show(nick, 1); })];
   }
   function nick() {
     const n = field('Nutzername', { name: 'nickname', autocomplete: 'off', autocapitalize: 'none', spellcheck: false, maxLength: 20, value: draft.nick ?? '' });
     const more = el('p', { className: 'konto-note' }, 'Wir speichern deine Angaben, damit dein Account funktioniert. Mehr dazu unter ', el('a', { href: 'datenschutz.html', target: '_blank', textContent: 'Datenschutz' }), '.');
-    return [steps(4, 5), head('Dein Nutzername', () => show(secret, -1)), note('So sehen dich alle bei Kommentaren, in Bestenlisten und in Räumen.'), form([n], 'Account erstellen', async () => {
+    return [steps(4, 4), head('Dein Nutzername', () => show(secret, -1)), note('So sehen dich alle bei Kommentaren, in Bestenlisten und in Räumen.'), form([n], 'Account erstellen', async () => {
       draft.nick = n.input.value.trim();
       sent(await call('POST', 'account/register', { first: draft.first, last: draft.last, email: draft.email, password: draft.password, nick: draft.nick, device: device() }, undefined, 25_000), 'new');
     }, [more])];
   }
-  /* Bestätigungscode. Hat der Server das Verschicken noch nicht eingeschaltet, kommt statt des Zettels (ticket) gleich die Anmeldung, dann geht es mit "Überspringen" weiter. */
+  /* Bestätigungscode. Die Seite kommt nur, wenn die Codes unter /admin eingeschaltet sind. Sonst schickt der Server statt des Zettels (ticket) gleich die Anmeldung. */
   const WAIT = 'plyon.code'; // Wer am Handy zur Mail-App wechselt, soll danach nicht von vorne anfangen müssen, falls der Browser die Seite neu lädt
   const keep = v => { try { if (v) sessionStorage.setItem(WAIT, JSON.stringify(v)); else sessionStorage.removeItem(WAIT); } catch { /* gesperrt */ } };
   const kept = () => { try { const v = JSON.parse(sessionStorage.getItem(WAIT)); return v?.until > Date.now() ? v : null; } catch { return null; } };
   function sent(r, kind, more = {}) {
-    if (r.token) draft = { ...draft, ...more, kind, email: r.account.email, done: r };
-    else { draft = { ...draft, ...more, kind, done: null, email: r.email, ticket: r.ticket, fix: r.fix }; if (kind !== 'mail') keep({ kind, email: r.email, ticket: r.ticket, until: Date.now() + 600_000 }); }
+    draft = { ...draft, ...more, kind, email: r.email, ticket: r.ticket, fix: r.fix };
+    if (r.token) return finish(r);
+    if (kind !== 'mail') keep({ kind, email: r.email, ticket: r.ticket, until: Date.now() + 600_000 });
     show(code, 1);
   }
   function finish(done) {
@@ -163,9 +164,8 @@ export function createAccount({ corner, lead, shut }) {
     if (away) close();
   }
   function code() {
-    const { kind, email, done } = draft, before = { new: () => show(draft.nick ? mail : start, -1), login: () => show(login, -1), mail: () => show(newMail, -1) }[kind], cells = Array.from({ length: 6 }, () => el('i', { ariaHidden: 'true' }));
-    const top = [...(kind === 'new' ? [steps(5, 5)] : []), head('Bestätigungscode', done ? undefined : () => { keep(null); before(); })];
-    if (done) return [...top, note(`Hier gibst du bald den Code ein, den wir an ${email} schicken. Das ist noch nicht fertig, du kannst den Schritt überspringen.`), el('div', { className: 'konto-code' }, ...cells), form([], 'Überspringen', () => finish(done))];
+    const { kind, email } = draft, before = { new: () => show(draft.nick ? mail : start, -1), login: () => show(login, -1), mail: () => show(newMail, -1) }[kind], cells = Array.from({ length: 6 }, () => el('i', { ariaHidden: 'true' }));
+    const top = [...(kind === 'new' ? [steps(4, 4)] : []), head('Bestätigungscode', () => { keep(null); before(); })];
     const input = el('input', { name: 'code', inputMode: 'numeric', autocomplete: 'one-time-code', maxLength: 12, required: true }), box = el('label', { className: 'konto-code' }, el('span', { className: 'sr', textContent: 'Code' }), ...cells, input);
     box.input = input;
     const draw = () => { const v = input.value; cells.forEach((c, i) => { c.textContent = v[i] ?? ''; c.className = document.activeElement === input && i === Math.min(v.length, 5) ? 'on' : ''; }); };
@@ -262,7 +262,7 @@ export function createAccount({ corner, lead, shut }) {
     paint();
     const is = me()?.gid;
     if (panel && is !== was && !is) { draft = {}; show(start, panel.hidden ? 0 : -1); } // abgemeldet, auch von woanders
-    else if (panel && (is !== was || page === overview) && !panel.stage.classList.contains('moving') && !draft.done) show(overview);
+    else if (panel && (is !== was || page === overview) && !panel.stage.classList.contains('moving')) show(overview);
     was = is;
   });
   addEventListener('plyon:anmelden', () => { open(); asked = true; });
