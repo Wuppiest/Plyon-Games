@@ -2044,29 +2044,85 @@
   "title": "Kadaverkante",
   "category": "Multiplayer",
   "path": "games/zu-viert/kadaverkante.html",
-  "info": "Vier Banden auf einem Dach, und die Zombies klettern hoch. Plan deine Befehle und schubs alle über die Kante.",
+  "info": "Banden auf einem Hochhausdach, und die Zombies klettern hoch. Schubs sie und die anderen über die Kante.",
   "cover": "games/zu-viert/kadaverkante.webp",
   "wide": "games/zu-viert/kadaverkante-breit.webp",
   "logo": "games/zu-viert/kadaverkante-schrift.webp",
-  "mp": true,
   "online": {
+   "2": "games/zu-viert/kadaverkante.html",
+   "3": "games/zu-viert/kadaverkante.html",
    "4": "games/zu-viert/kadaverkante.html"
   },
   "studio": "Phion Studios",
-  "color": "#6f9a3a",
-  "shade": "#242021",
+  "board": {
+   "unit": "Siege in Folge",
+   "modes": [
+    [
+     "schwer",
+     "Schwere Bots"
+    ],
+    [
+     "mittel",
+     "Mittlere Bots"
+    ]
+   ]
+  },
+  "color": "#b8301e",
+  "shade": "#1c1014",
   "added": "2026-12-21",
   "settings": {
+   "2": [
+    {
+     "key": "runden",
+     "name": "Wellen",
+     "values": [
+      6,
+      8,
+      12
+     ],
+     "std": 8
+    },
+    {
+     "key": "blut",
+     "name": "Blut",
+     "values": [
+      true,
+      false
+     ],
+     "std": true
+    }
+   ],
+   "3": [
+    {
+     "key": "runden",
+     "name": "Wellen",
+     "values": [
+      6,
+      8,
+      12
+     ],
+     "std": 8
+    },
+    {
+     "key": "blut",
+     "name": "Blut",
+     "values": [
+      true,
+      false
+     ],
+     "std": true
+    }
+   ],
    "4": [
     {
      "key": "runden",
-     "name": "Runden",
+     "name": "Wellen",
      "values": [
+      6,
       8,
-      12,
-      16
+      12
      ],
-     "std": 12
+     "std": 8
     },
     {
      "key": "blut",
@@ -2078,7 +2134,48 @@
      "std": true
     }
    ]
-  }
+  },
+  "options": [
+   {
+    "key": "bot",
+    "name": "Bot",
+    "values": [
+     "leicht",
+     "mittel",
+     "schwer"
+    ],
+    "std": "mittel"
+   },
+   {
+    "key": "gegner",
+    "name": "Gegner",
+    "values": [
+     1,
+     2,
+     3
+    ],
+    "std": 3
+   },
+   {
+    "key": "runden",
+    "name": "Wellen",
+    "values": [
+     6,
+     8,
+     12
+    ],
+    "std": 8
+   },
+   {
+    "key": "blut",
+    "name": "Blut",
+    "values": [
+     true,
+     false
+    ],
+    "std": true
+   }
+  ]
  },
  {
   "id": "zu-zweit/kaminkehrer",

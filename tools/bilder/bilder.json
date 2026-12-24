@@ -26,7 +26,7 @@
  "zu-dritt/heuhatz": { "t": "Heu|hatz", "f": "irish-grover", "h": [0.5, 0.42, 1], "q": [0.5, 0.5, 1], "p": "u", "a": "#7d2412", "c": "#c4341f", "hm": 0.34, "n": 0 },
  "horror/hollow-toll": { "t": "Hollow|Toll", "f": "limelight", "h": [0.52, 0.5, 1], "q": [0.4, 0.45, 1.25], "p": "u", "a": "#f0c878", "c": "#a06d2a", "hm": 0.3 },
  "zu-zweit/huetchenjagd": { "t": "Hütchen|jagd", "f": "bagel-fat-one", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#ffffff", "c": "#2f8f46", "n": 0.15, "over": 1, "nc": "#1c5a34" },
- "zu-viert/kadaverkante": { "t": "Kadaver|kante", "f": "rubik-distressed", "h": [0.5, 0.52, 1], "q": [0.32, 0.42, 1.4], "p": "u", "a": "#a8d84e", "c": "#6f9a3a", "fx": "brightness(1.2)" },
+ "zu-viert/kadaverkante": { "t": "Kadaver|kante", "f": "rubik-distressed", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "u", "a": "#ff6a4a", "c": "#b8301e", "s": "#1c1014", "hm": 0.2, "nc": "#120a0c" },
  "zu-zweit/kaminkehrer": { "t": "Kamin|kehrer", "f": "carter-one", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "u", "a": "#fff1d6", "c": "#d9602f", "n": 0.55, "nc": "#6a2412", "hm": 0.27 },
  "arcade/kernschutz": { "t": "Kern|schutz", "f": "audiowide", "h": [0.4986, 0.56, 2.9], "q": [0.455, 0.56, 3.4], "p": "u", "a": "#7ff0ff", "c": "#1fa8c9", "fx": "brightness(1.25)", "n": 0.3 },
  "arcade/kernschutz-2": { "t": "Kern|schutz 2", "f": "audiowide", "h": [0.475, 0.63, 2.9], "q": [0.45, 0.6, 3.4], "p": "u", "a": "#ffd23f", "c": "#d99a1f", "fx": "brightness(1.25)", "n": 0.3 },

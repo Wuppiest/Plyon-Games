@@ -28,7 +28,7 @@ hafenkran: #2a83d6 #47463b oben
 heuhatz: #c4341f #ddd1a8
 hollow-toll: #a06d2a #100904
 huetchenjagd: #2f8f46 #635d4a oben
-kadaverkante: #6f9a3a #242021
+kadaverkante: #b8301e #1c1014
 kaminkehrer: #d9602f #4c2d24
 kernschutz: #1fa8c9 #05040b
 kernschutz-2: #d99a1f #0b0a0a
