@@ -61,7 +61,7 @@
  "rennen/shopping-drifters": { "t": "Shopping|Drifters", "f": "racing-sans-one", "h": [0.45, 0.56, 1.02], "q": [0.55, 0.48, 1.04], "p": "u", "a": "#c81824", "c": "#2f62c8", "n": 0.75 },
  "simulation/shovel-sand": { "t": "Shovel|Sand", "f": "ranchers", "h": [0.5, 0.42, 1], "q": [0.6, 0.52, 1.08], "p": "o", "a": "#8a3418", "c": "#cf7434", "hm": 0.3, "n": 0, "over": 1 },
  "zu-viert/skizzo": { "t": "Skizzo", "f": "grandstander", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "u", "a": "#ffd23f", "c": "#23806e", "s": "#0f3b34", "n": 0 },
- "simulation/sporenstube": { "t": "Sporen|stube", "f": "caprasimo", "h": [0.5, 0.55, 1.02], "q": [0.44, 0.45, 1.12], "p": "u", "a": "#fff0c8", "c": "#2b9c97", "n": 0.75 },
+ "simulation/sporenstube": { "t": "Sporen|stube", "f": "caprasimo", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#fff0c8", "c": "#2b9c97", "n": 0.2, "nc": "#7a1d12" },
  "zu-dritt/strudelstadt": { "t": "Strudel|stadt", "f": "galindo", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#ffffff", "c": "#0f8f98", "n": 0.15, "over": 1, "nc": "#0b5a6e" },
  "arcade/sturmsegler": { "t": "Sturm|segler", "f": "sansita-swashed", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#b02a2a", "c": "#c8383a", "n": 0 },
  "rennen/taxinight": { "t": "Taxi|Night", "f": "righteous", "h": [0.675, 0.42, 1.0], "q": [0.56, 0.55, 1.08], "p": "o", "a": "#ffc81a", "c": "#d9a512", "fx": "brightness(1.25)", "hm": 0.24 },

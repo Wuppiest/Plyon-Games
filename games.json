@@ -4502,13 +4502,23 @@
   "title": "Sporenstube",
   "category": "Simulation",
   "path": "games/simulation/sporenstube.html",
-  "info": "Koch Suppen für die Waldgäste. Im Teich liegt eine gespiegelte zweite Stube mit eigenen Zutaten und Gästen.",
+  "info": "Koch Suppen für die Waldgäste. Im Teich liegt eine zweite Stube, und dort ist alles gespiegelt. 40 Tage durch vier Jahreszeiten, dazu die Lange Nacht, in der immer mehr Gäste kommen.",
   "cover": "games/simulation/sporenstube.webp",
   "wide": "games/simulation/sporenstube-breit.webp",
   "logo": "games/simulation/sporenstube-schrift.webp",
   "studio": "Phion Studios",
+  "board": {
+   "unit": "Gäste",
+   "modes": [
+    [
+     "nacht",
+     "Lange Nacht"
+    ]
+   ]
+  },
   "color": "#2b9c97",
-  "shade": "#675338",
+  "shade": "#2c3b39",
+  "top": true,
   "added": "2026-12-21"
  },
  {

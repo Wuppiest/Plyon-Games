@@ -63,7 +63,7 @@ schrottgarten: #c8602a #4a2a12 oben
 shopping-drifters: #2f62c8 #e8e3d9
 shovel-sand: #cf7434 #e4ccac oben
 skizzo: #23806e #0f3b34
-sporenstube: #2b9c97 #675338
+sporenstube: #2b9c97 #2c3b39 oben
 strudelstadt: #0f8f98 #475d52 oben
 sturmsegler: #c8383a #c5cfd6 oben
 taxinight: #d9a512 #1a191c oben

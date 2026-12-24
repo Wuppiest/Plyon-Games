@@ -88,3 +88,4 @@ lichtgaertner: Punkte | nacht=Nachtwanderung
 wolkenwerft: Ringe | rallye=Himmelsrallye
 riffretter: Müllteile | flut=Müllflut
 schienenbaron: Taler | tag=Tagesinsel
+sporenstube: Gäste | nacht=Lange Nacht
