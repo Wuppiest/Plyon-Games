@@ -1566,7 +1566,7 @@
   "title": "Gipfelruf",
   "category": "Abenteuer",
   "path": "games/abenteuer/gipfelruf.html",
-  "info": "Kletter mit Kiri vom Strand bis zum Gipfel. Teil dir die Kraft gut ein und pack deinen Rucksack klug.",
+  "info": "Kletter mit Kiri vom Strand bis zum Gipfel. Teil dir die Kraft gut ein, pack deinen Rucksack klug und such unterwegs Edelweiß.",
   "cover": "games/abenteuer/gipfelruf.webp",
   "wide": "games/abenteuer/gipfelruf-breit.webp",
   "logo": "games/abenteuer/gipfelruf-schrift.webp",
@@ -1590,7 +1590,7 @@
    ]
   },
   "color": "#2e7fc4",
-  "shade": "#455b61",
+  "shade": "#6a7278",
   "top": true,
   "added": "2026-12-21",
   "options": [

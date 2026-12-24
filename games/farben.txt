@@ -22,7 +22,7 @@ folianten: #a8521e #2a150a
 funkenbrecher: #159fd0 #0c192e
 garbenturm: #c9621c #5a2c10
 gezeitenblatt: #1489b0 #0f4a60
-gipfelruf: #2e7fc4 #455b61 oben
+gipfelruf: #2e7fc4 #6a7278 oben
 glasgarten: #2f8a62 #1c4a34
 hafenkran: #2a83d6 #47463b oben
 heuhatz: #c4341f #ddd1a8
