@@ -27,12 +27,12 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .herz i{width:18px;height:16px;background:#2c3b69;clip-path:polygon(11% 0,39% 0,39% 13%,61% 13%,61% 0,89% 0,89% 13%,100% 13%,100% 50%,89% 50%,89% 63%,78% 63%,78% 75%,66% 75%,66% 88%,57% 88%,57% 100%,43% 100%,43% 88%,34% 88%,34% 75%,22% 75%,22% 63%,11% 63%,11% 50%,0 50%,0 13%,11% 13%)}
 .herz .da{background:#ff5a5f}
 #kopf button{flex:none;width:44px;height:44px;padding:0;display:grid;place-items:center;background:#24305a;box-shadow:inset 0 -4px #151d3b}
-#kopf .luecke{flex:1}
+#kopf .luecke{flex:1}#kopf.voll{gap:clamp(7px,2.2vw,20px)}#kopf.voll b{font-size:18px}#kopf.voll .herz i{width:14px;height:13px}#kopf.voll .herz{gap:2px}
 #feld{position:relative;flex:none;box-shadow:0 0 0 4px var(--ink),0 0 0 8px #2c3b69}
 #feld canvas{display:block;width:100%;height:100%;image-rendering:pixelated}
 #menu{position:fixed;inset:0;z-index:5;overflow:auto;display:grid;place-items:center;padding:16px;background:rgba(11,16,32,.84);touch-action:pan-y}
 #menu>div{width:min(440px,100%);text-align:center}
-h1{font:500 clamp(36px,12.5vmin,66px)/1 Pixel,sans-serif;color:var(--a);text-shadow:4px 4px 0 var(--ink);text-wrap:balance}
+h1{font:500 clamp(26px,min(12.5vmin,calc(150vw/${Math.max(8, ...o.titel.split(' ').map(w => w.length))})),66px)/1 Pixel,sans-serif;color:var(--a);text-shadow:4px 4px 0 var(--ink);text-wrap:balance}
 #text{margin:12px auto 16px;font-size:16px;max-width:400px;text-wrap:pretty}#text b{font-size:20px;color:var(--gold)}
 #modi{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;margin-bottom:12px}
 #modi button{min-height:48px;padding:8px;font:700 15px/1.15 Figtree,sans-serif;background:#24305a;box-shadow:inset 0 -4px #151d3b,0 0 0 3px var(--ink)}
@@ -51,7 +51,7 @@ h1{font:500 clamp(36px,12.5vmin,66px)/1 Pixel,sans-serif;color:var(--a);text-sha
 @media (pointer:coarse){#pad:not(:empty){display:flex}body:has(#pad:not(:empty)){justify-content:space-between;padding-top:6px}#pad .m{color:var(--a)}
 @media (orientation:landscape){#pad{position:fixed;inset:auto 0 0}}}` }));
 
-  const anzeige = o.anzeige || { punkte: 'Punkte', rekord: 'Rekord' }, werte = {}, kopf = el('div', { id: 'kopf' });
+  const anzeige = o.anzeige || { punkte: 'Punkte', rekord: 'Rekord' }, werte = {}, kopf = el('div', { id: 'kopf', className: Object.keys(anzeige).length > 4 ? 'voll' : '' });
   for (const k in anzeige) { const w = el(k === 'leben' ? 'b' : 'b', { className: k === 'leben' ? 'herz' : '' }); werte[k] = w; if (k === 'rekord') w.style.color = 'var(--gold)'; kopf.append(el('div', {}, el('small', { textContent: anzeige[k] }), w)); }
   const knopfTon = el('button', { ariaLabel: 'Ton' }), knopfPause = el('button', { ariaLabel: 'Pause', innerHTML: svg('pause') });
   kopf.append(el('span', { className: 'luecke' }), knopfTon, knopfPause);
@@ -136,7 +136,7 @@ h1{font:500 clamp(36px,12.5vmin,66px)/1 Pixel,sans-serif;color:var(--a);text-sha
     if (ruettel) g.translate((Math.random() - .5) * ruettel * .7 | 0, (Math.random() - .5) * ruettel * .7 | 0);
     g.save(); o.male(g); g.restore();
     for (const p of teile) { g.fillStyle = p.f; const n = p.z > 14 ? 2 : 1; g.fillRect(p.x | 0, p.y | 0, n, n); }
-    for (const p of spruch) { g.globalAlpha = Math.min(1, p.z / 12); A.schrift(p.t, A.mitte(p.x, 20, A.W - 20), Math.max(8, p.y), p.farbe, p.gross); } g.globalAlpha = 1;
+    for (const p of spruch) { g.globalAlpha = Math.min(1, p.z / 12); g.font = `700 ${p.gross}px Figtree,sans-serif`; const b = Math.min(A.W / 2, g.measureText(p.t).width / 2 + 4); A.schrift(p.t, A.mitte(p.x, b, A.W - b), Math.max(8, p.y), p.farbe, p.gross); } g.globalAlpha = 1;
     if (blitz) { g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = .5 * blitz.z / blitz.voll; g.fillStyle = blitz.farbe; g.fillRect(0, 0, A.W, A.H); g.globalAlpha = 1; }
   }
   function bildlauf(jetzt) {

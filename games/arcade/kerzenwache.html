@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<script src="../../assets/speicher.js"></script>
+<meta charset="utf-8">
+<script src="../../assets/icons.js"></script>
+<script src="../../assets/arcade.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kerzenwache</title>
+</head>
+<body>
+<script>
+// Halt die Kerzen am Brennen: Wind abschirmen, neu anzünden, Motten verscheuchen. Wird es ganz dunkel, kommt der Nachtmahr.
+let kerzen, wind, motten, hand, nacht, uhr, glocke, tropfen, dunkel, serie;
+const A = Arcade({
+  name: 'kerzenwache', titel: 'Kerzenwache', farbe: '#ffb84d', flaeche: 80000, form: [.7, 1.5],
+  hilfe: 'Wind bläst die Kerzen aus. Halt deine Hand davor, dann ist die Flamme sicher! Eine Kerze zündest du wieder an, indem du die Hand mit Feuer von einer brennenden dorthin ziehst. {Maus bewegen.|Zieh die Hand mit dem Finger.}',
+  anzeige: { punkte: 'Punkte', nacht: 'Uhrzeit', rekord: 'Rekord' },
+  start() { hand = { x: A.W / 2, y: A.H * .6, feuer: 0 }; nacht = 0; uhr = 0; wind = []; motten = []; dunkel = 0; serie = 0; tropfen = []; const n = 5; kerzen = Array.from({ length: n }, (_, i) => ({ x: A.W * (i + .5) / n, y: A.H * (.56 + (i % 2) * .15 + (i === 2 ? -.06 : 0)), h: 30 + i * 17 % 22, an: true, f: 1, p: i * 2 })); A.zeig('nacht', '20:00'); },
+  schritt() {
+    uhr++; const zx = A.zeiger.da || !A.zeiger.finger && A.zeiger.bewegt > 0 ? A.zeiger.x : hand.x + ((A.rechts ? 1 : 0) - (A.links ? 1 : 0)) * 14, zy = A.zeiger.da || !A.zeiger.finger && A.zeiger.bewegt > 0 ? A.zeiger.y : hand.y + ((A.runter ? 1 : 0) - (A.hoch ? 1 : 0)) * 14; hand.x += A.mitte((zx - hand.x) * .4, -15, 15); hand.y += A.mitte((zy - hand.y) * .4, -15, 15); if (hand.feuer > 0) hand.feuer--;
+    const n = uhr / 900 | 0; if (uhr % 75 === 0) { const m = 20 * 60 + uhr / 7.5; A.zeig('nacht', `${(m / 60 | 0) % 24}:${String((m % 60) / 10 | 0)}0`); } if (n > nacht) { nacht = n; A.klang('level'); A.ton(196, 1.2, 'sine', .16); A.plus(30, A.W / 2, A.H * .3, '#a5ec6a'); A.sag(A.W / 2, A.H * .22, `${(20 + n * 2) % 24} Uhr`, '#ffe9ae', 20, 90); }
+    if (uhr % Math.max(32, 165 - nacht * 14) === 40) { const l = Math.random() < .5, k = A.wahl(kerzen.filter(k => k.an).length ? kerzen.filter(k => k.an) : kerzen), stark = nacht > 2 && Math.random() < .3; wind.push({ x: l ? -30 : A.W + 30, y: k.y - k.h - 8 + A.zahl(-5, 5), v: (l ? 1 : -1) * (1.5 + nacht * .13) * (stark ? 1.5 : 1), stark, t: 0 }); A.rausch(.5, .1, stark ? 1600 : 900); }
+    if (nacht > 0 && uhr % Math.max(210, 460 - nacht * 25) === 200) motten.push({ x: A.wahl([-10, A.W + 10]), y: A.zahl(20, A.H * .4), t: 0, sitzt: 0 });
+    for (const w of wind) { w.t++; w.x += w.v; if (Math.hypot(w.x - hand.x, w.y - hand.y) < 22 && !w.weg) { w.weg = true; serie++; A.plus(5 + Math.min(serie, 10), hand.x, hand.y - 22, '#bfe8ff'); A.funken(w.x, w.y, ['#bfe8ff', '#fff'], 16, 2, 0); A.ton(320, .1, 'triangle', .1, 200); hand.feuer = Math.max(0, hand.feuer - 60); } for (const k of kerzen) if (!w.weg && k.an && Math.abs(w.x - k.x) < 9 && Math.abs(w.y - (k.y - k.h - 8)) < 16) { k.an = false; k.rauch = 60; serie = 0; w.weg = !w.stark; A.klang('treffer', -5); A.sag(k.x, k.y - k.h - 26, 'Aus!', '#a3aecb'); } } wind = wind.filter(w => !w.weg && w.x > -60 && w.x < A.W + 60);
+    for (const m of motten) { m.t++; const k = kerzen.filter(k => k.an).sort((a, b) => Math.hypot(a.x - m.x, a.y - a.h - m.y) - Math.hypot(b.x - m.x, b.y - b.h - m.y))[0]; if (Math.hypot(m.x - hand.x, m.y - hand.y) < 20) { m.weg = true; A.plus(12, m.x, m.y, '#e0d0b8'); A.klang('muenze', 3); A.funken(m.x, m.y, '#e0d0b8', 12, 2); continue; } if (!k) continue; const a = k.x - m.x, b = k.y - k.h - 10 - m.y, d = Math.hypot(a, b) || 1; if (d < 9) { if (++m.sitzt > 100) { k.an = false; k.rauch = 60; m.weg = true; serie = 0; A.klang('treffer', -5); A.sag(k.x, k.y - k.h - 26, 'Motte!', '#ff9bb0'); } } else { m.x += a / d * .95 + Math.sin(m.t / 7) * .8; m.y += b / d * .95 + Math.cos(m.t / 9) * .8; } } motten = motten.filter(m => !m.weg);
+    let an = 0; for (const k of kerzen) { if (k.rauch > 0) k.rauch--; const d = Math.hypot(hand.x - k.x, hand.y - (k.y - k.h - 8)); if (k.an) { an++; k.f += ((d < 20 ? 1.15 : 1) - k.f) * .1; if (d < 20) { if (hand.feuer < 100) A.ton(700, .05, 'sine', .05); hand.feuer = 230; } } else if (d < 17 && hand.feuer > 0) { k.an = true; k.f = .2; A.klang('extra'); A.plus(15, k.x, k.y - k.h - 26, '#ffd166'); A.funken(k.x, k.y - k.h - 8, ['#ffd166', '#ff9a3d'], 18, 2, -.02); } }
+    if (uhr % 60 === 0) A.plus(an); if (!an) { hand.feuer = Math.min(hand.feuer, 200); } dunkel += ((an ? 0 : .012) - (an ? .02 : 0)); dunkel = A.mitte(dunkel, 0, 1); if (!an && uhr % 24 === 0) A.ton(90, .2, 'sawtooth', .08, 60); if (dunkel >= 1) { A.klang('aus'); A.klang('boom'); A.ruettel(18); A.blitz('#ff5a5f', 14); return A.ende('Der Nachtmahr war schneller'); }
+  },
+  male(g) {
+    const W = A.W, H = A.H, an = kerzen.filter(k => k.an).length, hell = an / kerzen.length; g.fillStyle = '#1a1220'; g.fillRect(0, 0, W, H); for (let i = 0; i < W / 34 + 1; i++) { g.fillStyle = i % 2 ? '#2b1d30' : '#271a2c'; g.fillRect(i * 34, 0, 33, H * .74); g.fillStyle = '#362540'; g.fillRect(i * 34 + 15, 20, 3, H * .74); }
+    const fx = W / 2, fy = H * .2; g.fillStyle = '#4a3040'; g.fillRect(fx - 32, fy - 32, 64, 70); g.fillStyle = '#122040'; g.fillRect(fx - 28, fy - 28, 56, 62); A.kreis(fx + 12, fy - 10, 10, '#e8e4c8'); A.kreis(fx + 16, fy - 13, 9, '#122040'); for (let i = 0; i < 6; i++) { g.fillStyle = '#7d92cc'; g.fillRect(fx - 24 + i * 9, fy - 22 + i * 17 % 44, 1, 1); } if (dunkel > 0) { g.globalAlpha = dunkel; g.fillStyle = '#05070f'; A.kreis(fx, fy + 20, 26, '#05070f'); g.fillStyle = '#ff2f3f'; g.fillRect(fx - 12, fy + 8, 8, 5); g.fillRect(fx + 5, fy + 8, 8, 5); for (let i = 0; i < 6; i++) { g.fillStyle = '#fff'; g.fillRect(fx - 14 + i * 5, fy + 24 + i % 2 * 2, 3, 6); } g.globalAlpha = 1; } g.fillStyle = '#5a3a4a'; g.fillRect(fx - 2, fy - 30, 4, 66); g.fillRect(fx - 30, fy + 1, 60, 4);
+    g.fillStyle = '#4a2c1c'; g.fillRect(0, H * .6, W, H); g.fillStyle = '#5c3824'; for (let y = H * .6; y < H; y += 15) g.fillRect(0, y, W, 13); g.fillStyle = '#6e4630'; g.fillRect(0, H * .6, W, 4);
+    for (const k of kerzen) if (k.an) for (const [r, a] of [[64, .07], [44, .09], [26, .13]]) { g.globalAlpha = a; A.kreis(k.x, k.y - k.h - 8, (r + Math.sin(A.t / 5 + k.p) * 2) * k.f, '#ffb84d'); } g.globalAlpha = 1;
+    for (const k of [...kerzen].sort((a, b) => a.y - b.y)) { const y = k.y - k.h; g.fillStyle = '#05070f'; g.fillRect(k.x - 16, k.y - 3, 32, 7); g.fillStyle = '#c9a24a'; g.fillRect(k.x - 15, k.y - 4, 30, 6); g.fillStyle = '#ffe08a'; g.fillRect(k.x - 15, k.y - 4, 30, 2); g.fillStyle = '#05070f'; g.fillRect(k.x - 9, y - 1, 18, k.h); g.fillStyle = '#f3e6cc'; g.fillRect(k.x - 8, y, 16, k.h - 3); g.fillStyle = '#cbb898'; g.fillRect(k.x + 4, y, 4, k.h - 3); g.fillStyle = '#fffaf0'; g.fillRect(k.x - 8, y, 5, 9 + k.p); g.fillRect(k.x + 1, y, 3, 5 + k.p); g.fillStyle = '#2b1d18'; g.fillRect(k.x - 1, y - 5, 2, 5); if (k.an) { const z = Math.sin(A.t / 4 + k.p) * 1.5, w = wind.find(w => Math.abs(w.x - k.x) < 60 && Math.abs(w.y - y) < 20), nei = (w ? Math.sign(w.v) * 6 : 0) + z * .4; const f = k.f; for (const [r, h, c] of [[6, 19, '#ff7a2f'], [5, 14, '#ffb84d'], [3, 8, '#fff3c0']]) for (let i = 0; i < h * f; i += 2) { const b = r * f * Math.sin((1 - i / (h * f)) * 1.9); if (b > .4) { g.fillStyle = c; g.fillRect(k.x - b + nei * i / 16, y - 5 - i, b * 2, 2); } } } else { if (k.rauch > 0) for (let i = 0; i < 6; i++) { g.globalAlpha = k.rauch / 90; g.fillStyle = '#a3aecb'; g.fillRect(k.x + Math.sin(A.t / 9 + i) * 3, y - 10 - i * 6, 3, 3); g.globalAlpha = 1; } if (A.t % 40 < 24) A.ring(k.x, y - 8, 11, '#6a5a7a'); } }
+    if (hell < 1) { g.fillStyle = `rgba(8,4,16,${(1 - hell) * .5})`; g.fillRect(0, 0, W, H); }
+    for (const w of wind) { const s = Math.sign(w.v); g.fillStyle = w.stark ? '#fff' : '#a8d0e8'; for (let i = 0; i < 5; i++) { const l = 14 + i * 5 % 13; g.globalAlpha = .85 - i * .12; for (let k = 0; k < l; k += 2) g.fillRect(w.x - s * (k + i * 5), w.y - 10 + i * 5 + Math.sin((k + A.t * 2) / 7) * 1.5, 2, 1 + (w.stark ? 1 : 0)); } g.globalAlpha = 1; A.ring(w.x, w.y, 5, g.fillStyle); }
+    for (const w of wind) if (w.t < 40 && (w.x < 14 || w.x > W - 14)) A.schrift('!', w.v > 0 ? 9 : W - 9, w.y, '#ff5a5f', 18); for (const m of motten) A.setz(A.t >> 2 & 1 ? B.motte1 : B.motte2, m.x, m.y, 0, 2);
+    A.setz(B.hand, hand.x, hand.y, 0, 2.4); if (hand.feuer > 0) { const q = hand.feuer / 230; g.fillStyle = A.t % 6 < 3 ? '#ffd166' : '#ff9a3d'; g.fillRect(hand.x + 8, hand.y - 22, 4, 8 * q + 2); g.fillStyle = '#7a5030'; g.fillRect(hand.x + 9, hand.y - 13, 2, 9); }
+  },
+});
+const B = { hand: A.bild(['..f.f.f..', '..f.f.f.f', '..f.f.f.f', 'f.fffffff', 'ffffffff.', '.fFfffff.', '..ffffff.', '...bbbb..', '...bbbb..'], { f: '#f0b888', F: '#d08e60', b: '#4a5a9a' }), motte1: A.bild(['s.....s', 'ss.k.ss', '.sskss.', '..sks..', '...k...'], { s: '#d8c8a8', k: '#5a4a3a' }), motte2: A.bild(['.......', '...k...', '.sskss.', 'sssksss', '...k...'], { s: '#d8c8a8', k: '#5a4a3a' }) };
+</script>
+</body>
+</html>

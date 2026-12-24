@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<script src="../../assets/speicher.js"></script>
+<meta charset="utf-8">
+<script src="../../assets/icons.js"></script>
+<script src="../../assets/arcade.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Schattenlauf</title>
+</head>
+<body>
+<script>
+// Ein Vampir ist zu spät dran. Schatten von Säulen, Wolken und Leuten sind sicher, in der Sonne brennt er.
+let ich, dinge, kam, sonne, brand, blut, nacht, tag, tempo, leben;
+const A = Arcade({
+  name: 'schattenlauf', titel: 'Schattenlauf', farbe: '#d9485a', flaeche: 82000, form: [.64, 1.3],
+  hilfe: 'Der Vampir muss nach Hause, aber die Sonne geht auf. Lauf von Schatten zu Schatten! Die Schatten wandern mit der Sonne. Tomatensaft kühlt dich ab. {Pfeiltasten oder Maus halten.|Halt den Finger in die Richtung.}',
+  anzeige: { punkte: 'Punkte', tag: 'Straße', rekord: 'Rekord' },
+  start() { tag = 0; brand = 0; neueStrasse(); },
+  schritt() {
+    sonne += .0042 + tag * .0003; let dx = (A.rechts ? 1 : 0) - (A.links ? 1 : 0), dy = (A.runter ? 1 : 0) - (A.hoch ? 1 : 0); if (A.zeiger.da) { dx = A.zeiger.x - ich.x; dy = A.zeiger.y - (ich.y - kam); if (Math.hypot(dx, dy) < 6) dx = dy = 0; } const l = Math.hypot(dx, dy), v = brand > 60 ? 1.95 : 1.72; ich.lauf = l > 0; if (l) { ich.x += dx / l * v; ich.y += dy / l * v; if (Math.abs(dx) > 2) ich.s = Math.sign(dx); }
+    ich.x = A.mitte(ich.x, 12, A.W - 12); ich.y = Math.min(ich.y, 40); for (const d of dinge) { if (d.art === 'wolke' || d.art === 'mensch') { d.x += d.v; if (d.art === 'mensch' ? d.x < 14 || d.x > A.W - 14 : d.x > A.W + 50) d.art === 'mensch' ? d.v *= -1 : d.x = -50; } if (['saeule', 'baum', 'stand', 'statue'].includes(d.art)) { const a = ich.x - d.x, b = ich.y - d.y, e = Math.hypot(a, b) || 1; if (e < d.r + 6) { ich.x = d.x + a / e * (d.r + 6); ich.y = d.y + b / e * (d.r + 6); } } }
+    kam += (ich.y - A.H * .66 - kam) * .1; const sch = imSchatten(ich.x, ich.y + 5); ich.sch = sch; if (sch) brand = Math.max(0, brand - .75); else { brand += .62 + tag * .035; if (A.t % 5 === 0) A.funken(ich.x + A.zahl(-6, 6), ich.y - kam - 6, ['#d5def2', '#ff9a3d'], 1, .8, -.05); if (A.t % 12 === 0) A.rausch(.07, .05 + brand / 900, 3000); }
+    if (brand >= 100) { ich.tot = true; A.klang('aus'); A.ruettel(10); A.funken(ich.x, ich.y - kam, ['#a3aecb', '#5a6484', '#ff9a3d'], 60, 2.6, -.01); return A.ende(`Zu Asche zerfallen in Straße ${tag}`); }
+    if (-ich.y > (ich.weit || 0) + 20) { ich.weit = -ich.y; A.plus(1); }
+    for (const d of dinge) if ((d.art === 'saft' || d.art === 'fledermaus') && !d.weg && Math.hypot(d.x - ich.x, d.y - ich.y) < 15) { d.weg = true; if (d.art === 'saft') { brand = Math.max(0, brand - 45); A.klang('extra'); A.plus(10, d.x, d.y - kam - 12, '#ff9bb0'); A.sag(d.x, d.y - kam - 26, 'Ahh, Tomate', '#ff9bb0'); } else { A.plus(20, d.x, d.y - kam - 12, '#ffd166'); A.klang('muenze', 5); } A.funken(d.x, d.y - kam, ['#ff5a5f', '#fff'], 14, 2); }
+    dinge = dinge.filter(d => !d.weg); if (ich.y < -nacht) { A.plus(60 + tag * 15 + Math.round((100 - brand) / 2), A.W / 2, A.H * .4, '#a5ec6a'); A.klang('level'); A.blitz('#d9485a', 10); A.sag(A.W / 2, A.H * .3, 'In der Gruft!', '#ff9bb0', 18, 80); neueStrasse(); }
+  },
+  male(g) {
+    const W = A.W, H = A.H, [sx, sy] = richtung(); g.fillStyle = '#e8c88c'; g.fillRect(0, 0, W, H); const k0 = Math.floor(kam / 18); for (let j = 0; j < H / 18 + 2; j++) for (let i = 0; i < W / 26 + 1; i++) { const q = j + k0; g.fillStyle = (i * 5 + q * 3) % 7 === 0 ? '#d8b272' : (i + q) % 2 ? '#e4c284' : '#ecd09a'; g.fillRect(i * 26 - (q % 2 ? 13 : 0), q * 18 - kam, 25, 17); }
+    g.fillStyle = '#4a3a6a'; for (const d of dinge) if (d.lang !== undefined || d.art === 'wolke') { const y = d.y - kam; if (y < -130 || y > H + 130) continue; if (d.art === 'wolke') { for (const [a, b, r] of [[0, 0, 24], [-22, 4, 16], [22, 4, 18]]) scheibe(g, d.x + a, y + b, r * d.g); continue; } const n = d.lang / 3 | 0; for (let i = 0; i <= n; i++) scheibe(g, d.x + sx * i * 3, y + sy * i * 3, d.r * (1 - i / n * .12) + 1); if (d.art === 'baum') scheibe(g, d.x + sx * d.lang, y + sy * d.lang, d.r + 15); if (d.art === 'stand') { g.save(); g.translate(d.x + sx * d.lang * .7, y + sy * d.lang * .7); g.fillRect(-24, -14, 48, 28); g.restore(); } }
+    if (-nacht - kam > -60) { const y = -nacht - kam; g.fillStyle = '#2b2440'; g.fillRect(0, y - 200, W, 200); g.fillStyle = '#3a3258'; for (let j = 0; j < 12; j++) for (let i = 0; i < W / 22 + 1; i++) g.fillRect(i * 22 - (j % 2 ? 11 : 0), y - 12 * (j + 1), 21, 11); g.fillStyle = '#05070f'; g.fillRect(W / 2 - 20, y - 42, 40, 42); A.kreis(W / 2, y - 42, 20, '#05070f'); g.fillStyle = '#ff5a5f'; g.fillRect(W / 2 - 8, y - 40, 4, 3); g.fillRect(W / 2 + 5, y - 40, 4, 3); }
+    const L = [...dinge.filter(d => d.art !== 'wolke'), { art: 'ich', y: ich.y }].sort((a, b) => a.y - b.y); for (const d of L) { const y = d.y - kam; if (y < -60 || y > H + 60) continue;
+      if (d.art === 'ich') { if (ich.tot) continue; if (brand > 40 && !ich.sch) { g.globalAlpha = .5; A.kreis(ich.x, y - 3, 12 + A.t % 6, '#ff9a3d'); g.globalAlpha = 1; } A.setz(ich.sch ? B.ich : A.t % 6 < 3 ? B.heiss : B.ich, ich.x, y - 5 - (ich.lauf && A.t >> 2 & 1), 0, 2, ich.s); }
+      else if (d.art === 'saeule') { A.kreis(d.x, y + 2, d.r + 3, '#b8a48c'); A.kreis(d.x, y, d.r, '#f3ead8'); g.fillStyle = '#f3ead8'; g.fillRect(d.x - d.r, y - 26, d.r * 2, 26); g.fillStyle = '#cbbda4'; for (let i = 0; i < 3; i++) g.fillRect(d.x - d.r + 3 + i * 7, y - 26, 2, 28); g.fillStyle = '#fffaf0'; g.fillRect(d.x - d.r - 3, y - 32, d.r * 2 + 6, 7); g.fillStyle = '#b8a48c'; g.fillRect(d.x - d.r - 3, y - 26, d.r * 2 + 6, 2); }
+      else if (d.art === 'baum') { g.fillStyle = '#7a5030'; g.fillRect(d.x - 3, y - 22, 7, 25); A.kreis(d.x, y - 32, 18, '#3f7a3c'); A.kreis(d.x - 3, y - 35, 14, '#5fa04a'); A.kreis(d.x - 6, y - 39, 6, '#8ac860'); }
+      else if (d.art === 'stand') { g.fillStyle = '#7a5030'; g.fillRect(d.x - 20, y - 14, 40, 16); g.fillStyle = '#9c6a40'; g.fillRect(d.x - 20, y - 14, 40, 4); for (let i = 0; i < 6; i++) { g.fillStyle = i % 2 ? '#fff' : d.f; g.fillRect(d.x - 24 + i * 8, y - 36, 8, 14); } g.fillStyle = '#7a5030'; g.fillRect(d.x - 22, y - 22, 3, 14); g.fillRect(d.x + 19, y - 22, 3, 14); for (let i = 0; i < 4; i++) A.kreis(d.x - 13 + i * 9, y - 15, 3, ['#ff9a3d', '#ff5a5f', '#a5ec6a', '#ffd166'][i]); }
+      else if (d.art === 'statue') { g.fillStyle = '#a89880'; g.fillRect(d.x - 9, y - 8, 18, 11); A.setz(B.statue, d.x, y - 20, 0, 2); } else if (d.art === 'mensch') A.setz(B['m' + d.p], d.x, y - 6 - (A.t >> 3 & 1), 0, 2, Math.sign(d.v)); else A.setz(B[d.art], d.x, y + Math.sin(A.t / 12 + d.x) * 2, 0, 2); }
+    A.setz(B.sonne, A.mitte(W / 2 - sx * W * .42, 18, W - 18), 24, A.t / 90, 2); g.fillStyle = '#05070f'; g.fillRect(10, H - 14, W - 20, 9); g.fillStyle = brand > 70 && A.t % 10 < 5 ? '#fff' : '#ff7a2f'; g.fillRect(11, H - 13, brand / 100 * (W - 22), 7); A.schrift('Hitze', 14, H - 22, '#4a2a2a', 11, 'left'); g.fillStyle = 'rgba(5,7,15,.5)'; g.fillRect(W - 10, 50, 5, H - 90); g.fillStyle = '#d9485a'; const q = A.mitte(-ich.y / nacht, 0, 1); g.fillRect(W - 12, 50 + (H - 98) * (1 - q), 9, 8);
+  },
+});
+const V = { f: '#e8e0f0', k: '#1b1426' };
+const B = {
+  ich: A.bild(['..kkkk...', '.kkkkkk..', '.kffffk..', '.ffrfrf..', '.ffffff..', 'RkwwwwkR.', 'RkkwwkkR.', 'RkkkkkkR.', '.Rk..kR..'], V), heiss: A.bild(['..kkkk...', '.kkkkkk..', '.koooook.', '.oorror..', '.oooooo..', 'RkwwwwkR.', 'RkkwwkkR.', 'RkkkkkkR.', '.Rk..kR..'], V),
+  statue: A.bild(['...ss...', '..ssss..', '..ssss..', '...ss..s', '.ssssss.', 's.ssss..', 's.ssss..', '..ssss..', '..s..s..', '.ss..ss.'], { s: '#d8ccb8' }), saft: A.bild(['...gg..', '..g....', 'wwwwwww', 'wrrrrrw', 'wrRrrrw', '.wrrrw.', '.wwwww.']), fledermaus: A.bild(['k.......k', 'kk.k.k.kk', 'kkkkkkkkk', '.kkykykk.', '..kkkkk..', '...k.k...'], { k: '#4a3a6a' }),
+  sonne: A.bild(['.....y.....', '.y...y...y.', '..y.yyy.y..', '...ywwwy...', '..ywwwwwy..', 'yyywwwwwyyy', '..ywwwwwy..', '...ywwwy...', '..y.yyy.y..', '.y...y...y.', '.....y.....']), m0: A.bild(['.yyyyy.', 'yyyyyyy', '.fkfkf.', '.fffff.', '.bbbbb.', 'fbbbbbf', '.SS.SS.'], { f: '#f0b888' }), m1: A.bild(['..NNN..', '.NNNNN.', '.fkfkf.', '.fffff.', '.ggggg.', 'fgggggf', '.nn.nn.'], { f: '#c98a5a' }),
+};
+function scheibe(g, x, y, r) { for (let j = -r; j <= r; j += 2) { const b = Math.sqrt(r * r - j * j); g.fillRect(x - b | 0, y + j | 0, b * 2 | 0, 2); } }
+// Die Schatten zeigen weg von der Sonne und schwenken langsam hin und her
+const richtung = () => { const a = Math.PI / 2 + Math.sin(sonne) * 1.25; return [Math.cos(a), Math.sin(a) * .8]; };
+function imSchatten(x, y) { const [sx, sy] = richtung(); if (y < -nacht + 4) return true; return dinge.some(d => { if (d.art === 'wolke') return [[0, 0, 24], [-22, 4, 16], [22, 4, 18]].some(([a, b, r]) => Math.hypot(x - d.x - a, y - d.y - b) < r * d.g); if (d.lang === undefined) return false; const a = x - d.x, b = y - d.y, l2 = sx * sx + sy * sy, t = A.mitte((a * sx + b * sy) / l2, 0, d.lang); if (Math.hypot(a - sx * t, b - sy * t) < d.r + 1) return true; if (d.art === 'baum' && Math.hypot(a - sx * d.lang, b - sy * d.lang) < d.r + 15) return true; return d.art === 'stand' && Math.abs(a - sx * d.lang * .7) < 25 && Math.abs(b - sy * d.lang * .7) < 15; }); }
+function neueStrasse() {
+  tag++; A.zeig('tag', tag); nacht = 560 + tag * 110; ich = { x: A.W / 2, y: 0, s: 1, weit: 0, lauf: false }; sonne = A.zahl(-1, 1); dinge = [{ art: 'saeule', x: A.W / 2 - 24, y: -16, r: 11, lang: 60 }, { art: 'baum', x: A.W / 2 + 34, y: -30, r: 5, lang: 40 }]; const eng = 56 + Math.min(34, tag * 4);
+  for (let y = -74; y > -nacht + 30; y -= eng) { const n = Math.random() < Math.max(.25, .8 - tag * .06) ? 2 : 1, x0 = A.zahl(30, A.W - 30); for (let i = 0; i < n; i++) { const x = i ? (x0 + A.W / 2 + A.zahl(-24, 24)) % (A.W - 50) + 25 : x0, art = A.wahl(['saeule', 'saeule', 'baum', 'stand', 'statue', 'mensch']); dinge.push({ art, x, y: y + A.zahl(-12, 12), ...{ saeule: { r: 11, lang: 66 }, baum: { r: 5, lang: 38 }, stand: { r: 16, lang: 30 }, statue: { r: 8, lang: 50 }, mensch: { r: 7, lang: 26, v: A.wahl([-.5, .5]), p: A.ganz(0, 1) } }[art], f: A.wahl(['#ff5a5f', '#2f7fe0', '#4fae6a']) }); } if (Math.random() < .3) dinge.push({ art: 'saft', x: A.zahl(24, A.W - 24), y: y - eng / 2 }); if (Math.random() < .35) dinge.push({ art: 'fledermaus', x: A.zahl(24, A.W - 24), y: y - eng / 2 + 8 }); if (Math.random() < .28) dinge.push({ art: 'wolke', x: A.zahl(0, A.W), y: y - eng / 2, v: A.zahl(.25, .6), g: A.zahl(.8, 1.2) }); }
+  kam = -A.H * .66; if (tag > 1) brand = Math.min(brand, 40);
+}
+</script>
+</body>
+</html>

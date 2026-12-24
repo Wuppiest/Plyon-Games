@@ -92,3 +92,23 @@ schienenbaron: Taler | tag=Tagesinsel
 sporenstube: Gäste | nacht=Lange Nacht
 flimmerflure: Ebenen | endlos=Endlosflur
 tiefschicht: Punkte | tag=Tagesausflug
+gestern-ich: Punkte
+sprungtuch: Punkte
+halbe-halbe: Punkte | halb=Halbe-halbe, teil=Gerecht geteilt
+schaeferhund: Punkte
+mondrettung: Punkte
+kippblock: Punkte | ruhig=Kippelig, wild=Achterbahn
+planetengolf: Punkte | reise=Reise, kunst=Kunstschuss
+seeschlacht: Punkte
+kartenverlies: Punkte | ritter=Ritter, diebin=Diebin, hexe=Hexe
+gepaeckkontrolle: Punkte
+bumerang: Punkte
+ikarus: Punkte
+zwoelf-uhr: Punkte
+perlentaucher: Punkte
+lavalampe: Punkte
+schattenlauf: Punkte
+pollenflug: Punkte
+kerzenwache: Punkte
+flohzirkus: Punkte
+tintenlinie: Punkte

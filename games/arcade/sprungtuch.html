@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<script src="../../assets/speicher.js"></script>
+<meta charset="utf-8">
+<script src="../../assets/icons.js"></script>
+<script src="../../assets/arcade.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sprungtuch</title>
+</head>
+<body>
+<script>
+// Das Haus brennt, unten steht die Feuerwehr mit dem Sprungtuch. Wo jemand auf dem Tuch landet, bestimmt, wie weit er weiterfliegt.
+let tuch, leute, naechste, gerettet, leben, stufe, serie, regen, rauch, wagen;
+const boden = () => A.H - 22, tuchY = () => A.H - 42, HAUS = 62, WAGEN = 60;
+const WER = {
+  frau: { sprung: 1, zug: 1, wert: 10 }, mann: { sprung: 1, zug: 1, wert: 10 }, koch: { sprung: .84, zug: 1.12, wert: 20 }, kind: { sprung: 1.13, zug: .95, wert: 15 }, katze: { sprung: 1.22, zug: 1.1, wert: 40 },
+};
+const A = Arcade({
+  name: 'sprungtuch', titel: 'Sprungtuch', farbe: '#ff9a3d', flaeche: 84000, form: [.72, 1.7],
+  hilfe: 'Fang die Leute mit dem Sprungtuch und feder sie bis in den Krankenwagen. Mitte wirft hoch, der rechte Rand wirft weiter. Lass brennende Balken durch! {Maus oder Pfeiltasten.|Zieh das Tuch mit dem Finger.}',
+  anzeige: { punkte: 'Punkte', gerettet: 'Gerettet', leben: 'Leben', rekord: 'Rekord' },
+  start() { tuch = { x: A.W * .4, b: 46, heiss: 0, druck: 0 }; leute = []; naechste = 40; gerettet = 0; leben = 3; stufe = 1; serie = 0; rauch = []; wagen = 0; A.zeig('leben', 3); A.zeig('gerettet', 0); },
+  schritt() {
+    const alt = tuch.x; if (A.links) tuch.x -= 4.6; if (A.rechts) tuch.x += 4.6; if (A.zeiger.da || !A.zeiger.finger && A.t - A.zeiger.bewegt < 3) tuch.x += A.mitte(A.zeiger.x - tuch.x, -7, 7);
+    if (tuch.heiss > 0) tuch.heiss--; if (tuch.breit > 0) tuch.breit--; tuch.b += ((tuch.heiss > 0 ? 27 : tuch.breit > 0 ? 66 : 46) - tuch.b) * .15; tuch.x = A.mitte(tuch.x, HAUS + tuch.b / 2 - 14, A.W - WAGEN - tuch.b / 2 + 12); tuch.v = tuch.x - alt; tuch.druck *= .86; if (wagen > 0) wagen--;
+    if (--naechste <= 0) { neu(); naechste = Math.max(48, 165 - stufe * 11) * A.zahl(.75, 1.2); }
+    if (A.t % 5 === 0) rauch.push({ x: A.zahl(0, HAUS), y: A.wahl(FENSTER) * A.H - 8, z: 70, r: A.zahl(2, 6) }); for (const r of rauch) { r.y -= .7; r.x += .25; r.z--; } rauch = rauch.filter(r => r.z > 0);
+    const c = tuchY();
+    for (const p of leute) {
+      if (p.warte > 0) { p.warte--; if (!p.warte) { p.vy = -1.5; A.klang('sprung', p.art === 'kind' ? 5 : 0); } continue; }
+      p.vy += .068; p.x += p.vx; const y0 = p.y; p.y += p.vy; p.dreh += p.vx * .05;
+      const d = (p.x - tuch.x) / (tuch.b / 2 + 4);
+      if (p.vy > 0 && y0 <= c && p.y > c && Math.abs(d) < 1) {
+        if (p.art === 'balken') { tuch.heiss = 330; p.weg = true; A.klang('boom'); A.ruettel(8); A.funken(p.x, c, ['#ff9a3d', '#ffd166', '#ff5a5f'], 26, 3); A.sag(p.x, c - 16, 'Tuch brennt!', '#ff9a3d'); serie = 0; continue; }
+        if (p.art === 'eimer') { p.weg = true; tuch.heiss = 0; tuch.breit = 720; A.klang('extra'); A.funken(p.x, c, ['#6fc8ff', '#fff'], 26, 3); A.plus(10, p.x, c - 14, '#6fc8ff'); continue; }
+        const w = WER[p.art], mitte = 1 - Math.abs(d); p.y = c; p.vy = -Math.sqrt(2 * .068 * (A.H - 74) * (.62 + mitte * .3)) * Math.min(1.08, w.sprung); p.vx = p.zug * (.78 + d * .5) * w.zug; p.huepf++; tuch.druck = 7;
+        A.ton(210 + p.huepf * 60, .14, 'triangle', .14, 420 + p.huepf * 90); if (Math.abs(d) < .22) { A.plus(2, p.x, c - 12, '#6fe8d5'); A.funken(p.x, c, ['#fff', '#6fe8d5'], 6, 1.5); }
+      }
+      if (p.vx > 0 && p.x > A.W - WAGEN + 4 && p.y > A.H - 74 && WER[p.art]) {
+        p.weg = true; gerettet++; serie++; const luft = leute.filter(q => !q.weg && !q.warte && WER[q.art]).length, n = WER[p.art].wert + luft * 5 + Math.min(serie, 10); wagen = 20;
+        A.plus(n, A.W - WAGEN / 2, A.H - 84, '#a5ec6a'); A.zeig('gerettet', gerettet); A.klang('muenze', Math.min(serie, 10)); A.funken(A.W - WAGEN / 2, A.H - 66, ['#a5ec6a', '#fff'], 12);
+        if (gerettet % 8 === 0) { stufe++; A.klang('level'); A.sag(A.W / 2, A.H * .35, 'Das Feuer wird größer!', '#ff9a3d', 15, 80); if (stufe % 4 === 0 && leben < 3) { leben++; A.zeig('leben', leben); A.sag(A.W / 2, A.H * .45, 'Ein Leben zurück', '#ff9bb0', 14, 80); } }
+      } else if (p.y > boden()) {
+        p.weg = true; if (!WER[p.art]) { A.funken(p.x, boden(), p.art === 'balken' ? ['#ff9a3d', '#7a5a3c'] : '#6fc8ff', 14, 2); A.rausch(.12, .1, 500); if (p.art === 'balken') A.plus(3, p.x, boden() - 14, '#ffd166'); continue; }
+        leben--; serie = 0; A.zeig('leben', leben); A.klang('treffer', -4); A.klang('boom'); A.ruettel(10); A.funken(p.x, boden(), ['#d5def2', '#7d92cc'], 22, 2.4); A.sag(p.x, boden() - 20, 'Autsch!', '#ff9bb0'); if (!leben) { A.klang('aus'); return A.ende(`${gerettet} gerettet`); }
+      }
+      if (p.x > A.W + 20) p.weg = true;
+    }
+    leute = leute.filter(p => !p.weg);
+  },
+  male(g) {
+    const W = A.W, H = A.H, b = boden(); g.fillStyle = '#1a1230'; g.fillRect(0, 0, W, H); g.fillStyle = '#2b1838'; g.fillRect(0, H * .45, W, H); g.fillStyle = '#45203c'; g.fillRect(0, H * .68, W, H); A.sterne(30);
+    for (let i = 0; i < 9; i++) { const x = HAUS + i * 38 - 8, h = 50 + (i * 37 % 5) * 17; g.fillStyle = '#150e28'; g.fillRect(x, b - h, 34, h); g.fillStyle = '#5a3f52'; for (let j = 0; j < h / 14 - 1; j++) if ((i * 3 + j * 5) % 4 === 0) g.fillRect(x + 6 + j % 2 * 14, b - h + 8 + j * 14, 5, 6); }
+    A.kreis(W * .74, H * .16, 13, '#ffe9b8'); A.kreis(W * .74 + 5, H * .16 - 3, 11, '#1a1230');
+    g.fillStyle = '#241c36'; g.fillRect(0, b, W, 22); g.fillStyle = '#3b3052'; g.fillRect(0, b, W, 3); for (let x = 4; x < W; x += 26) { g.fillStyle = '#5a4d78'; g.fillRect(x, b + 11, 13, 2); }
+    g.fillStyle = '#6b2f38'; g.fillRect(0, 26, HAUS, b - 26); g.fillStyle = '#7d3a42'; for (let y = 30, i = 0; y < b; y += 8, i++) for (let x = i % 2 * 8 - 4; x < HAUS; x += 16) g.fillRect(x, y, 14, 6); g.fillStyle = '#4a1f2c'; g.fillRect(0, 22, HAUS + 4, 6); g.fillStyle = '#93505a'; g.fillRect(0, 20, HAUS + 4, 3);
+    for (const f of FENSTER) for (const x of [8, 36]) { const y = f * H, z = Math.sin(A.t / 5 + x + f * 40); g.fillStyle = '#2b0f18'; g.fillRect(x - 2, y - 14, 22, 26); g.fillStyle = '#ff7a2f'; g.fillRect(x, y - 12, 18, 22); g.fillStyle = '#ffd166'; g.fillRect(x + 3, y - 4 - z * 2, 12, 14 + z * 2); for (let i = 0; i < 3; i++) { const h = 6 + ((A.t >> 2) + i * 5 + x) % 7; g.fillStyle = i % 2 ? '#ffd166' : '#ff9a3d'; g.fillRect(x + 1 + i * 6, y - 12 - h + 4, 5, h); } }
+    for (const r of rauch) { g.globalAlpha = r.z / 200; A.kreis(r.x, r.y, r.r + (70 - r.z) / 12, '#8a7d9c'); } g.globalAlpha = 1;
+    const wx = W - WAGEN + 6, wy = b - 34 + (wagen > 10 ? 2 : 0); g.fillStyle = '#05070f'; g.fillRect(wx - 2, wy - 2, WAGEN, 34); g.fillStyle = '#f3e9d2'; g.fillRect(wx, wy, WAGEN, 28); g.fillStyle = '#ff5a5f'; g.fillRect(wx, wy + 16, WAGEN, 4); g.fillRect(wx + 18, wy + 4, 4, 10); g.fillRect(wx + 15, wy + 7, 10, 4); g.fillStyle = '#6fc8ff'; g.fillRect(wx + 36, wy + 4, 14, 9); g.fillStyle = '#2b3766'; g.fillRect(wx, wy - 8, 34, 7); g.fillStyle = '#4f63a3'; g.fillRect(wx, wy - 8, 34, 3); g.fillStyle = A.t % 24 < 12 ? '#6fc8ff' : '#2f7fe0'; g.fillRect(wx + 40, wy - 6, 9, 6); A.kreis(wx + 12, b - 4, 7, '#05070f'); A.kreis(wx + 12, b - 4, 3, '#7d92cc'); A.kreis(wx + 44, b - 4, 7, '#05070f'); A.kreis(wx + 44, b - 4, 3, '#7d92cc');
+    const c = tuchY(), l = tuch.x - tuch.b / 2, r = tuch.x + tuch.b / 2;
+    A.setz(B.helfer, l - 5, b - 9 - (Math.abs(tuch.v) > .5 && A.t >> 2 & 1), 0, 2); A.setz(B.helfer, r + 5, b - 9 - (Math.abs(tuch.v) > .5 && ~(A.t >> 2) & 1), 0, 2, -1);
+    for (let x = l; x <= r; x += 2) { const q = (x - l) / (r - l), y = c + Math.sin(q * Math.PI) * (3 + tuch.druck); g.fillStyle = tuch.heiss > 0 && (x + A.t) % 14 < 6 ? '#ff9a3d' : Math.abs(q - .5) < .11 ? '#fff' : tuch.breit > 0 ? '#6fc8ff' : '#ff5a5f'; g.fillRect(x, y, 2, 4); }
+    for (const p of leute) { if (p.warte > 0) { A.setz(B[p.art], p.x, p.y + Math.sin(A.t / 3), 0, 2); if (p.warte % 14 < 8) A.schrift('!', p.x + 13, p.y - 16, '#ffd166', 14); continue; } A.setz(B[p.art], p.x, p.y - 8, p.art === 'balken' ? p.dreh * 3 : p.dreh, 2); if (p.art === 'balken') { g.fillStyle = A.t % 6 < 3 ? '#ffd166' : '#ff9a3d'; for (let i = 0; i < 3; i++) g.fillRect(p.x - 7 + i * 6, p.y - 18 - (A.t + i * 3) % 7, 3, 5); } }
+  },
+});
+const FENSTER = [.17, .36, .55];
+const B = {
+  frau: A.bild(['.NNN.', 'NNfNN', 'Nkfk.', '.fff.', 'pppppp', '.ppp.', 'ppppp', '.f.f.'], { f: '#f6cba6' }), mann: A.bild(['.kkk.', 'kfffk', '.kfk.', '.fff.', 'bbbbbb', '.bbb.', '.SSS.', '.S.S.'], { f: '#eab48c', k: '#2b1d18' }),
+  koch: A.bild(['.wwww.', 'wwwwww', '.ffff.', '.kffk.', 'wwwwww', 'wwkwkww', 'wwwwww', '.S..S.'], { f: '#f6cba6' }), kind: A.bild(['.yyy.', 'yfffy', '.kfk.', 'ggggg', '.ggg.', '.B.B.'], { f: '#f6cba6' }), katze: A.bild(['o...o..', 'ooooo.o', 'okoko.o', 'ooooooo', '.oooooo', '.o.o.o.']),
+  balken: A.bild(['NNNNNNNN', 'nNNnNNnN', 'NNNNNNNN']), eimer: A.bild(['.SSSS.', 'S....S', 'bbbbbb', 'sSsssS', '.sssS.', '.sssS.']), helfer: A.bild(['.yyy.', 'yyyyy', '.fkf.', 'RRRRff', 'RRyRff', '.RRR.', '.k.k.'], { f: '#f6cba6' }),
+};
+function neu() {
+  const z = Math.random(), y = A.wahl(FENSTER.slice(0, stufe > 1 ? 3 : 2)) * A.H, art = stufe > 1 && z < .1 + stufe * .012 ? 'balken' : z > .955 && !(tuch.breit > 0) ? 'eimer' : A.wahl(stufe < 2 ? ['frau', 'mann', 'kind'] : ['frau', 'mann', 'kind', 'koch', 'katze']);
+  leute.push({ art, x: 46, y, vx: 1.02 * (A.W - 120) / 200 * A.zahl(.8, 1), vy: 0, zug: (A.W - HAUS - WAGEN) / 175 * A.zahl(.92, 1.08), warte: art === 'balken' ? 34 : 46, huepf: 0, dreh: 0 });
+}
+</script>
+</body>
+</html>

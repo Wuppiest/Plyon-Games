@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<script src="../../assets/speicher.js"></script>
+<meta charset="utf-8">
+<script src="../../assets/icons.js"></script>
+<script src="../../assets/arcade.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pollenflug</title>
+</head>
+<body>
+<script>
+// Ein Tipp, eine Kettenreaktion: Die Blüte platzt auf, ihre Pollen bringen andere Blüten zum Platzen.
+let blueten, kreise, ziel, geschafft, wiese, versuche, phase, t, bienen, extra, gras;
+const FARBEN = [['#ff7a9c', '#ffd0dc'], ['#ffd166', '#fff3c0'], ['#8ab8ff', '#dce9ff'], ['#c08cff', '#ecdcff'], ['#ff9a4c', '#ffdcb8']];
+const A = Arcade({
+  name: 'pollenflug', titel: 'Pollenflug', farbe: '#ffd166', flaeche: 86000, form: [.62, 1.5],
+  hilfe: 'Du hast nur einen Tipp je Wiese. Wo du {klickst|tippst}, fliegen Pollen, und jede Blüte darin platzt auch auf. Bring mit einer einzigen Kettenreaktion genug Blüten zum Platzen!',
+  anzeige: { punkte: 'Punkte', wiese: 'Wiese', ziel: 'Blüten', leben: 'Versuche', rekord: 'Rekord' },
+  start() { wiese = 0; versuche = 3; A.zeig('leben', 3); neueWiese(); },
+  tipp(x, y) { if (phase !== 'warten') return; phase = 'kette'; t = 0; geschafft = 0; platze(x, y, 1, null); A.klang('extra'); },
+  schritt() {
+    t++; for (const b of blueten) { b.x += b.vx; b.y += b.vy; if (b.x < 10 || b.x > A.W - 10) b.vx *= -1; if (b.y < 10 || b.y > A.H - 10) b.vy *= -1; b.x = A.mitte(b.x, 10, A.W - 10); b.y = A.mitte(b.y, 10, A.H - 10); b.d += b.vd; }
+    for (const b of bienen) { b.x += b.v; b.y += Math.sin(A.t / 16 + b.p) * .7; if (b.x < -16) b.x = A.W + 14; if (b.x > A.W + 16) b.x = -14; }
+    for (const k of kreise) { k.z++; k.r = k.z < 34 ? k.g * Math.sin(k.z / 34 * 1.57) : k.z > 105 ? k.g * Math.max(0, 1 - (k.z - 105) / 16) : k.g; for (const b of blueten) if (!b.weg && Math.hypot(b.x - k.x, b.y - k.y) < k.r + 6) { b.weg = true; geschafft++; const n = k.stufe + 1; platze(b.x, b.y, n, b); A.plus(n * 5, b.x, b.y - 8, FARBEN[b.f][0]); A.zeig('ziel', `${geschafft}/${ziel}`); A.ton([523, 587, 659, 784, 880][(geschafft - 1) % 5] * (1 + (geschafft - 1) / 10 | 0 || 1) * .75, .2, 'triangle', .12); if (geschafft === ziel) { A.klang('level'); A.sag(A.W / 2, A.H * .3, 'Ziel geschafft!', '#a5ec6a', 18, 80); } } for (const b of bienen) if (!b.voll && Math.hypot(b.x - k.x, b.y - k.y) < k.r) { b.voll = true; A.plus(40, b.x, b.y - 10, '#ffd166'); A.klang('muenze', 8); A.sag(b.x, b.y - 24, 'Biene satt', '#ffd166'); } }
+    kreise = kreise.filter(k => k.z < 121); blueten = blueten.filter(b => !b.weg);
+    if (phase === 'kette' && !kreise.length && t > 20) { phase = 'ende'; t = 0; if (geschafft >= ziel) { const n = (geschafft - ziel) * 10 + 25; A.plus(n, A.W / 2, A.H * .5, '#a5ec6a'); if (!blueten.length) { A.plus(200, A.W / 2, A.H * .42, '#ffd166'); A.sag(A.W / 2, A.H * .36, 'Alles abgeräumt!', '#ffd166', 18, 90); if (versuche < 3) { versuche++; A.zeig('leben', versuche); } } } else { versuche--; A.zeig('leben', versuche); A.klang('treffer', -5); A.sag(A.W / 2, A.H * .4, `${geschafft} von ${ziel}`, '#ff9bb0', 18, 80); if (!versuche) { A.klang('aus'); return A.ende(`Wiese ${wiese}`); } } }
+    if (phase === 'ende' && t > 75) neueWiese(geschafft < ziel);
+  },
+  male(g) {
+    g.drawImage(gras, 0, 0); for (const k of kreise) { const [f, h] = FARBEN[k.f]; g.globalAlpha = .3; A.kreis(k.x, k.y, k.r, f); g.globalAlpha = 1; for (let i = 0; i < 26; i++) { const a = i * 2.4 + k.z / 50, r = k.r * Math.sqrt(((i * 37) % 26) / 26); g.fillStyle = i % 2 ? h : f; g.fillRect(k.x + Math.cos(a) * r, k.y + Math.sin(a) * r, 2, 2); } A.ring(k.x, k.y, k.r, h); }
+    for (const b of blueten) { g.globalAlpha = .25; A.kreis(b.x + 2, b.y + 4, 7, '#05070f'); g.globalAlpha = 1; const [f, h] = FARBEN[b.f]; for (let i = 0; i < 5; i++) { const a = b.d + i * 1.2566; A.kreis(b.x + Math.cos(a) * 5, b.y + Math.sin(a) * 5, 4, f); g.fillStyle = h; g.fillRect(b.x + Math.cos(a) * 5 - 1, b.y + Math.sin(a) * 5 - 1, 2, 2); } A.kreis(b.x, b.y, 3, b.f === 1 ? '#c98a2a' : '#ffe08a'); if (b.gross) A.ring(b.x, b.y, 12, '#fff'); }
+    for (const b of bienen) A.setz(A.t >> 1 & 1 ? B.biene1 : B.biene2, b.x, b.y, 0, 2, Math.sign(b.v));
+    if (phase === 'warten') { A.schrift(`Bring ${ziel} von ${blueten.length} zum Platzen`, A.W / 2, 18, '#fff', 13); if (!A.zeiger.finger && A.zeiger.bewegt > 0) { A.ring(A.zeiger.x, A.zeiger.y, groesse(), '#fff'); g.globalAlpha = .12; A.kreis(A.zeiger.x, A.zeiger.y, groesse(), '#fff'); g.globalAlpha = 1; } } else if (phase === 'kette') A.schrift(geschafft, A.W / 2, 34, geschafft >= ziel ? '#a5ec6a' : '#fff', 40);
+  },
+});
+const B = { biene1: A.bild(['..ww...', '..ww...', '.ykyky.', 'kykykyk', '.ykyky.']), biene2: A.bild(['.......', '.......', 'wykyky.', 'wwkykyk', '.ykyky.']) };
+const groesse = () => Math.max(24, 34 - wiese * .5);
+function platze(x, y, stufe, b) { kreise.push({ x, y, z: 0, r: 0, g: groesse() * (b?.gross ? 1.7 : 1), stufe, f: b ? b.f : A.ganz(0, 4) }); A.funken(x, y, FARBEN[b ? b.f : 1], 12, 2.4, 0); }
+function neueWiese(gleich) {
+  if (!gleich) wiese++; phase = 'warten'; t = 0; kreise = []; geschafft = 0; const n = Math.min(64, 14 + wiese * 3); ziel = Math.round(n * Math.min(.86, .22 + wiese * .035)); const v = .45 + Math.min(.7, wiese * .035); A.zeig('wiese', wiese); A.zeig('ziel', `0/${ziel}`);
+  blueten = Array.from({ length: n }, (_, i) => { const a = A.zahl(0, 6.283); return { x: A.zahl(14, A.W - 14), y: A.zahl(14, A.H - 14), vx: Math.cos(a) * v, vy: Math.sin(a) * v, d: a, vd: A.zahl(-.04, .04), f: A.ganz(0, 4), gross: wiese > 2 && i < 1 + wiese / 5 }; }); bienen = Array.from({ length: Math.min(4, wiese >> 1) }, () => ({ x: A.zahl(0, A.W), y: A.zahl(40, A.H - 40), v: A.wahl([-.9, .9]), p: A.zahl(0, 6) }));
+  gras = document.createElement('canvas'); gras.width = A.W; gras.height = A.H; const g = gras.getContext('2d'), F = [['#3f8a4a', '#4a9a52', '#357a40'], ['#2f6a5a', '#3a7a66', '#275a4c'], ['#7a8a3a', '#8a9a46', '#6a7a30'], ['#4a4a7a', '#56568a', '#3e3e68']][(wiese - 1 >> 2) % 4]; g.fillStyle = F[0]; g.fillRect(0, 0, A.W, A.H); for (let i = 0; i < A.W * A.H / 40; i++) { g.fillStyle = F[1 + i % 2]; g.fillRect(Math.random() * A.W | 0, Math.random() * A.H | 0, 1 + i % 3, i % 3 ? 1 : 4); }
+}
+</script>
+</body>
+</html>

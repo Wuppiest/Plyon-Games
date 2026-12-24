@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<script src="../../assets/speicher.js"></script>
+<meta charset="utf-8">
+<script src="../../assets/icons.js"></script>
+<script src="../../assets/arcade.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Flohzirkus</title>
+</head>
+<body>
+<script>
+// Flöhe springen, wenn man neben sie tippt, immer weg vom Finger. Alle müssen durch den Reifen und in den Zylinder.
+let floehe, nummer, uhr, ringe, hut, pfosten, drin, leben, warte, voll, applaus, katze;
+const A = Arcade({
+  name: 'flohzirkus', titel: 'Flohzirkus', farbe: '#ff7a9c', flaeche: 82000, form: [.7, 1.6],
+  hilfe: '{Klick|Tipp} neben einen Floh, dann springt er von dir weg. Je näher du bist, desto weiter fliegt er. Bring alle Flöhe in den Zylinder, bevor die Musik aus ist. Mit einem Sprung durch den Reifen gibt es dreifach Punkte!',
+  anzeige: { punkte: 'Punkte', nummer: 'Nummer', drin: 'Flöhe', leben: 'Leben', rekord: 'Rekord' },
+  start() { nummer = 0; leben = 3; applaus = 0; A.zeig('leben', 3); neueNummer(); },
+  tipp(x, y) { if (warte > 0) return; A.funken(x, y, ['#fff', '#ffe9ae'], 7, 1.6, 0); A.ton(200, .05, 'triangle', .12, 120); let n = 0; for (const f of floehe) { if (f.drin || !f.steht) continue; const a = f.x - x, b = f.y - y, d = Math.hypot(a, b) || 1; if (d > 62) continue; const k = 1 - d / 80; f.vx = a / d * (1.2 + k * 3.3) * f.kraft; f.vy = -(2.6 + k * 3.1) * f.kraft; f.steht = false; f.ring = 0; f.s = Math.sign(a) || 1; n++; } if (n) A.klang('sprung', 6 + n * 2); },
+  schritt() {
+    if (applaus > 0) applaus--; if (warte > 0) { if (!--warte) neueNummer(voll ? 0 : 1); return; } for (const r of ringe) { r.t++; r.y = r.y0 + Math.sin(r.t / 50) * r.hub; } if (hut.v) { hut.x += hut.v; if (hut.x < 32 || hut.x > A.W - 32) hut.v *= -1; }
+    if (katze) { katze.x += katze.v; if (katze.x < -40 || katze.x > A.W + 40) { katze.v *= -1; } }
+    const boden = A.H - 34; for (const f of floehe) {
+      if (f.drin) continue; if (f.steht) { f.t++; if (f.platte) { f.x += f.platte.vx || 0; } if (Math.random() < .004) { f.vx = A.zahl(-1, 1); f.vy = -1.8; f.steht = false; } continue; }
+      f.vy += .15; const y0 = f.y, x0 = f.x; f.x += f.vx; f.y += f.vy; f.d += f.vx * .12; if (f.x < 8 || f.x > A.W - 8) { f.vx *= -.8; f.x = A.mitte(f.x, 8, A.W - 8); A.ton(300, .03, 'triangle', .05); }
+      for (const r of ringe) if ((x0 - r.x) * (f.x - r.x) <= 0 && x0 !== f.x) { const d = Math.abs(f.y - r.y); if (d < r.r) { f.ring++; applaus = 60; A.klang('extra'); A.plus(15, r.x, r.y - r.r - 10, '#ffd166'); A.funken(r.x, r.y, ['#ff9a3d', '#ffd166'], 26, 2.6); } else if (d < r.r + 6) { f.vx *= -.6; A.funken(f.x, f.y, '#ff9a3d', 8, 2); A.ton(150, .1, 'sawtooth', .05); } }
+      if (f.vy > 0) { if (Math.abs(f.x - hut.x) < 21 && y0 <= hut.y && f.y > hut.y) { f.drin = true; drin++; A.zeig('drin', `${drin}/${floehe.length}`); const n = 20 * (f.ring ? 3 : 1); A.plus(n, hut.x, hut.y - 18, f.ring ? '#ffd166' : '#a5ec6a'); A.klang('muenze', drin * 2); A.funken(hut.x, hut.y, ['#fff', '#ff7a9c'], 18, 2.6); if (f.ring) A.sag(hut.x, hut.y - 34, 'Durch den Reifen!', '#ffd166', 13); if (drin === floehe.length) { const z = Math.ceil(uhr / 60) * 3; A.plus(z, A.W / 2, A.H * .4, '#ffd166'); A.sag(A.W / 2, A.H * .3, 'Manege frei!', '#a5ec6a', 19, 80); A.klang('level'); applaus = 120; voll = true; warte = 100; if (nummer % 4 === 0 && leben < 3) { leben++; A.zeig('leben', leben); } } continue; }
+        const p = pfosten.find(p => Math.abs(f.x - p.x) < p.b / 2 + 2 && y0 <= p.y && f.y > p.y); if (p) { f.y = p.y; if (p.trampolin) { f.vy = -5.6; A.klang('sprung', 9); } else { f.steht = true; f.t = 0; f.d = 0; f.ring = 0; } } else if (f.y > boden) { f.y = boden; f.steht = true; f.t = 0; f.d = 0; f.ring = 0; } }
+      if (katze && !f.steht && Math.hypot(f.x - katze.x, f.y - (boden - 12)) < 16) { f.vx = A.zahl(-3, 3); f.vy = -4; A.ton(700, .12, 'sawtooth', .04, 400); A.sag(katze.x, boden - 36, 'Miau!', '#fff'); }
+    }
+    if (warte > 0) return; if (--uhr <= 0) { voll = false; warte = 100; leben--; A.zeig('leben', leben); A.klang('treffer', -5); A.sag(A.W / 2, A.H * .35, 'Die Musik ist aus', '#ff9bb0', 17, 80); if (!leben) { A.klang('aus'); return A.ende(`Nummer ${nummer}`); } } else if (uhr % 24 === 0) A.ton([262, 330, 392, 330, 294, 349, 440, 349][uhr / 24 % 8 | 0] * (uhr < 480 ? 1.5 : 1), .09, 'triangle', .045);
+  },
+  male(g) {
+    const W = A.W, H = A.H, b = H - 34; for (let i = 0; i < 12; i++) { g.fillStyle = i % 2 ? '#7d2440' : '#94304c'; const x = i * W / 12; g.fillRect(x, 0, W / 12 + 1, H); } g.fillStyle = '#5b1a30'; g.fillRect(0, H * .52, W, H); for (let r = 0; r < 3; r++) for (let i = 0; i < W / 13 + 1; i++) { const y = H * .56 + r * 15, x = i * 13 + r % 2 * 6, h = applaus && (i * 7 + r + A.t) % 14 < 7 ? -3 : 0; A.kreis(x, y + h, 5, ['#3a1424', '#47182c', '#521d34'][r]); g.fillStyle = ['#c98a5a', '#f0b888', '#8a5a3a'][(i + r) % 3]; g.fillRect(x - 3, y - 2 + h, 6, 4); }
+    g.fillStyle = '#3a1424'; g.fillRect(0, b - 24, W, 26); for (let i = 0; i < W / 20 + 1; i++) { g.fillStyle = i % 2 ? '#ffd166' : '#ff5a5f'; g.fillRect(i * 20, b - 20, 19, 12); } g.fillStyle = '#d8a860'; g.fillRect(0, b, W, 34); g.fillStyle = '#c08e48'; for (let i = 0; i < 34; i++) g.fillRect(i * 43 % W, b + 4 + i * 11 % 28, 5, 1);
+    for (let i = 0; i < 9; i++) { const x = i * W / 8, y = 10 + Math.sin(i / 8 * Math.PI) * 12; A.kreis(x, y, 4, (i + (A.t >> 4)) % 3 ? '#ffd166' : '#fff'); } for (const [x, a] of [[W * .16, .3], [W * .84, -.3]]) { g.globalAlpha = .1; g.fillStyle = '#fff'; for (let y = 0; y < b; y += 3) g.fillRect(x + (hut.x - x) * y / b - 5 - y * .1, y, 10 + y * .2, 3); g.globalAlpha = 1; }
+    for (const p of pfosten) { g.fillStyle = '#2b1420'; g.fillRect(p.x - p.b / 2 - 1, p.y, p.b + 2, 9); g.fillStyle = p.trampolin ? '#6fc8ff' : '#f3e9d2'; g.fillRect(p.x - p.b / 2, p.y + 1, p.b, 5); g.fillStyle = p.trampolin ? '#2f7fe0' : '#c9a24a'; for (let i = 0; i < p.b; i += 8) g.fillRect(p.x - p.b / 2 + i, p.y + 1, 4, 5); g.fillStyle = '#c9a24a'; g.fillRect(p.x - 2, p.y + 7, 4, b - p.y - 7); }
+    const ring = vorn => { for (const r of ringe) for (let i = 0; i < 44; i++) { const a = i / 44 * 6.283; if ((Math.cos(a) > 0) !== vorn) continue; const x = r.x + Math.cos(a) * 6, y = r.y + Math.sin(a) * r.r; g.fillStyle = '#ffd166'; g.fillRect(x - 1, y - 1, 3, 3); if ((i + (A.t >> 1)) % 4 === 0) { g.fillStyle = i % 8 ? '#ff7a2f' : '#ff5a5f'; g.fillRect(x - 1, y - 6, 3, 5); } } }; ring(false);
+    if (katze) A.setz(B.katze, katze.x, b - 10, 0, 3, Math.sign(katze.v)); g.fillStyle = '#05070f'; g.fillRect(hut.x - 28, hut.y + 24, 56, 7); g.fillRect(hut.x - 20, hut.y, 40, 26); g.fillStyle = '#2b2440'; g.fillRect(hut.x - 18, hut.y + 2, 36, 23); g.fillRect(hut.x - 26, hut.y - 2, 52, 5); g.fillStyle = '#ff5a5f'; g.fillRect(hut.x - 18, hut.y + 5, 36, 5); g.fillStyle = '#4a3f66'; g.fillRect(hut.x - 15, hut.y + 11, 4, 13); g.fillStyle = '#05070f'; g.fillRect(hut.x - 18, hut.y - 1, 36, 2);
+    for (const f of floehe) if (!f.drin) { if (f.steht) { g.globalAlpha = .3; g.fillStyle = '#05070f'; g.fillRect(f.x - 6, f.y, 12, 2); g.globalAlpha = 1; } A.setz(f.steht ? B['steh' + f.p] : B['flug' + f.p], f.x, f.y - 7 + (f.steht && (A.t + f.n * 9) % 40 < 6 ? 1 : 0), f.steht ? 0 : f.d, 2, f.s); } ring(true);
+    g.fillStyle = '#05070f'; g.fillRect(12, H - 9, W - 24, 6); g.fillStyle = uhr < 480 ? '#ff5a5f' : '#ffd166'; g.fillRect(13, H - 8, Math.max(0, uhr / hut.zeit) * (W - 26), 4); if (A.zeiger.da) A.ring(A.zeiger.x, A.zeiger.y, 8, '#fff');
+  },
+});
+const FL = [['#c8743a', '#ff5a5f'], ['#8a5ac0', '#ffd166'], ['#4f9a8a', '#fff']], B = { katze: A.bild(['.......k.k', 'k......kkk', 'k.kkkkkykk', '.kkkkkkkkm', '..kkkkkk..', '..k.k.k.k.'], { k: '#3a3040' }) };
+FL.forEach(([n, h], i) => { const F = { n, h, N: '#4a2a1c' }; B['steh' + i] = A.bild(['...hh...', '..hhhh..', '..nnnn..', '.nwkwkn.', 'nnnnnnn.', 'nNnNnNn.', '.N.N..N.'], F); B['flug' + i] = A.bild(['...hh..N', '..hhhhN.', '..nnnnN.', '.nwkwkn.', 'nnnnnnn.', 'NNnNnNn.', 'N.N.....'], F); });
+function neueNummer(gleich) {
+  if (!gleich) nummer++; warte = 0; drin = 0; const W = A.W, H = A.H, b = H - 34, n = Math.min(9, 2 + Math.ceil(nummer * .7)); A.zeig('nummer', nummer); A.zeig('drin', `0/${n}`); hut = { x: W * (nummer % 2 ? .8 : .2), y: b - 30, v: nummer > 4 && nummer % 3 === 0 ? .5 : 0, zeit: 1150 + n * 130 - Math.min(700, nummer * 40) }; uhr = hut.zeit;
+  ringe = Array.from({ length: Math.min(2, 1 + (nummer > 5)) }, (_, i) => { const y = b - 74 - i * 60; return { x: W * (i ? .34 : .54), y, y0: y, r: Math.max(17, 28 - nummer), hub: nummer > 2 ? 16 : 0, t: i * 40 }; }); pfosten = []; if (nummer > 1) pfosten.push({ x: W * (nummer % 2 ? .32 : .68), y: b - 48, b: 54, trampolin: nummer % 3 === 2 }); if (nummer > 3) pfosten.push({ x: W * (nummer % 2 ? .66 : .32), y: b - 100, b: 46 }); katze = nummer > 6 && nummer % 2 ? { x: -30, v: .7 } : null;
+  floehe = Array.from({ length: n }, (_, i) => ({ n: i, x: W * (nummer % 2 ? A.zahl(.08, .4) : A.zahl(.6, .92)), y: b, vx: 0, vy: 0, d: 0, t: 0, steht: true, s: nummer % 2 ? 1 : -1, p: i % 3, kraft: [1, 1.12, .92][i % 3], ring: 0 })); if (nummer > 1) A.sag(W / 2, H * .3, `Nummer ${nummer}`, '#ffe9ae', 17, 60);
+}
+</script>
+</body>
+</html>

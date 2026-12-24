@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<script src="../../assets/speicher.js"></script>
+<meta charset="utf-8">
+<script src="../../assets/icons.js"></script>
+<script src="../../assets/arcade.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Zwölf Uhr</title>
+</head>
+<body>
+<script>
+// Duell zur Mittagszeit: Warte auf das echte Zeichen, zieh und triff. Wer auf die Finte reinfällt, verliert ein Leben.
+let gegner, nr, leben, phase, t, ziel, hand, puls, ich, treffer, spruch, staub, wolken, zeit, best;
+const A = Arcade({
+  name: 'zwoelf-uhr', titel: 'Zwölf Uhr', farbe: '#ff8a4c', flaeche: 80000, form: [.68, 1.6],
+  hilfe: 'Warte, bis der Gegner seine Augen aufreißt und „Zieh!“ erscheint. Dann {klick|tipp} auf ihn, bevor er schießt. Alles andere ist eine Finte! Kopf und Hut geben Extrapunkte.',
+  anzeige: { punkte: 'Punkte', nr: 'Duell', leben: 'Leben', rekord: 'Rekord' },
+  start() { nr = 0; leben = 3; best = 0; A.zeig('leben', 3); staub = []; wolken = [0, 1, 2].map(i => ({ x: i * 110, y: 24 + i * 19 })); neuesDuell(); },
+  tipp(x, y) { schuss(x, y); }, taste(c) { if (c === 'Space') schuss(gegner.x, gegner.y - 18); },
+  schritt() {
+    t++; for (const w of wolken) { w.x += .12; if (w.x > A.W + 50) w.x = -60; } if (A.t % 9 === 0 && staub.length < 26) staub.push({ x: -6, y: A.H * A.zahl(.6, .98), v: A.zahl(1, 2.6) }); for (const s of staub) s.x += s.v; staub = staub.filter(s => s.x < A.W + 8); if (puls > 0) puls--;
+    const G = gegner; if (G.lauf) { G.x += G.lauf; if (G.x < A.W * .24 || G.x > A.W * .76) G.lauf *= -1; }
+    if (phase === 'kommt') { G.y += (G.y1 - G.y) * .08; if (t > 70) { phase = 'warten'; t = 0; ziel = A.zahl(100, 260); G.finte = []; for (let i = 0, z = 50; i < G.finten && z < ziel - 30; i++) { G.finte.push(z); z += A.zahl(40, 75); } } }
+    else if (phase === 'warten') { if (t % 46 === 0) A.ton(70, .08, 'triangle', .2, 50); const f = G.finte.find(z => t >= z && t < z + 26); if (f && t === Math.ceil(f)) { G.trick = A.wahl(['zuck', 'hut', 'wort', 'taube']); A.ton({ zuck: 180, hut: 500, wort: 760, taube: 1200 }[G.trick], .07, 'square', .04); if (G.trick === 'taube') A.funken(G.x + 20, G.y - 44, '#fff', 5, 1.4); } if (!f) G.trick = null; if (t >= ziel) { phase = 'zieh'; t = 0; G.trick = null; A.ton(1046, .14, 'square', .12); A.blitz('#ffe9ae', 5); } }
+    else if (phase === 'zieh') { if (t > G.zeit) { phase = 'aus'; t = 0; A.klang('boom'); A.blitz('#ff5a5f', 12); A.ruettel(16); G.feuer = 10; verlier('Zu langsam!'); } }
+    else if (phase === 'aus') { if (G.feuer > 0) G.feuer--; if (G.tot) { G.dreh = Math.min(1.5, G.dreh + .08); G.y += G.dreh < 1.4 ? .8 : 0; if (G.hut) { G.hut.x += G.hut.vx; G.hut.y += G.hut.vy; G.hut.vy += .16; G.hut.d += .2; } } if (t > (G.tot ? 100 : 90) && leben) neuesDuell(G.tot ? 0 : 1); }
+  },
+  male(g) {
+    const W = A.W, H = A.H, h = H * .56; ['#2f7fc0', '#5aa3d0', '#8fc4d8', '#c9dcc8', '#f0dca4'].forEach((f, i) => { g.fillStyle = f; g.fillRect(0, i * h / 5, W, h / 5 + 1); }); A.kreis(W / 2, 30, 17, '#fff7d8'); A.kreis(W / 2, 30, 13, '#ffe08a');
+    for (const w of wolken) { g.fillStyle = '#f7f3e6'; g.fillRect(w.x, w.y, 44, 6); g.fillRect(w.x + 9, w.y - 5, 22, 6); } for (const [x, b, k] of [[-10, 74, 46], [W * .3, 50, 30], [W * .74, 90, 52]]) { g.fillStyle = '#b8603c'; g.fillRect(x, h - k, b, k); g.fillStyle = '#d07a4e'; g.fillRect(x, h - k, b * .7, 5); g.fillStyle = '#a24f30'; for (let i = 0; i < 4; i++) g.fillRect(x + 6 + i * b / 4, h - k + 10 + i * 5 % 9, 4, k); }
+    g.fillStyle = '#e0a860'; g.fillRect(0, h, W, H); g.fillStyle = '#c98d48'; for (let i = 0; i < 46; i++) g.fillRect(i * 59 % W, h + 6 + i * i * 3 % (H - h), 7 + i % 9, 2);
+    for (const s of [-1, 1]) for (let i = 0; i < 2; i++) { const b = 46 - i * 13, x = s < 0 ? -6 + i * 38 : W + 6 - b - i * 38, k = 104 - i * 38, y = h + 34 - i * 22; g.fillStyle = '#05070f'; g.fillRect(x - 1, y - k - 1, b + 2, k + 2); g.fillStyle = i ? '#7a4a2c' : '#8f5a36'; g.fillRect(x, y - k, b, k); g.fillStyle = i ? '#693d23' : '#7a4a2c'; for (let j = 0; j < k; j += 7) g.fillRect(x, y - k + j, b, 1); g.fillStyle = '#4a2a1a'; g.fillRect(x + b / 2 - 6, y - 26, 12, 26); g.fillStyle = '#ffd98a'; g.fillRect(x + b / 2 - 6, y - k + 26, 12, 11); g.fillStyle = '#c9803e'; g.fillRect(x - 3, y - k - 4, b + 6, 7); if (!i) { g.fillStyle = '#f3e3bc'; g.fillRect(x + 4, y - k + 8, b - 8, 11); A.schrift(s < 0 ? 'BAR' : 'BANK', x + b / 2, y - k + 14, '#5b2f1a', 10); } }
+    A.setz(B.kaktus, W * .3, h + 24, 0, 2); const G = gegner, zittern = phase === 'warten' ? Math.sin(t / 9) * .6 : 0, d = G.trick === 'zuck' ? Math.sin(t) * 2 : 0;
+    g.globalAlpha = .3; for (let i = -24; i < 24; i++) g.fillRect(G.x + i, G.y1 + 32, 1, 4); g.globalAlpha = 1; g.fillStyle = '#05070f';
+    g.save(); g.translate(G.x + d | 0, G.y + 34 | 0); g.rotate(-G.dreh); g.translate(-22, -76); const px = (f, x, y, b, k) => { g.fillStyle = f; g.fillRect(x, y, b, k); };
+    px('#3a2f4a', 11, 54, 9, 22); px('#3a2f4a', 25, 54, 9, 22); px('#241a14', 8, 72, 12, 5); px('#241a14', 25, 72, 12, 5); px(G.jacke, 7, 28, 30, 28); px(G.dunkel, 7, 28, 6, 28); px('#f3e9d2', 18, 29, 8, 24); px(G.tuch, 14, 26, 16, 6); px(G.tuch, 19, 31, 6, 4); px('#5b3420', 6, 51, 32, 5); px('#ffd166', 19, 50, 6, 7);
+    const schiesst = phase === 'zieh' || G.feuer > 0; px(G.jacke, 1, 30, 7, schiesst ? 10 : 20); px(G.haut, 1, schiesst ? 38 : 49, 7, 6); if (schiesst) { px(G.jacke, 36, 32, 14, 7); px(G.haut, 48, 32, 6, 7); px('#5a6070', 52, 28, 13, 5); px('#3a4050', 52, 32, 4, 7); if (G.feuer > 4) { px('#ffd166', 65, 24, 14, 12); px('#fff', 65, 27, 9, 6); } } else { px(G.jacke, 36, 30, 7, 20); px(G.haut, 36, 48 + (G.trick === 'zuck' ? -5 : 0) + zittern, 7, 6); px('#5a6070', 39, 53, 5, 10); }
+    px(G.haut, 13, 9, 18, 18); px(G.bart, 13, 21, 18, 6); if (G.schnauz) px(G.bart, 11, 18, 22, 4); const auf = phase === 'zieh'; px('#fff', 15, auf ? 11 : 13, 5, auf ? 6 : 3); px('#fff', 24, auf ? 11 : 13, 5, auf ? 6 : 3); px(auf ? '#ff2f3f' : '#241a14', 17, auf ? 13 : 13, 2, 3); px(auf ? '#ff2f3f' : '#241a14', 26, auf ? 13 : 13, 2, 3); px('#5b3420', 14, auf ? 8 : 11, 7, 2); px('#5b3420', 23, auf ? 8 : 11, 7, 2); if (G.klappe) { px('#241a14', 23, 11, 8, 7); px('#241a14', 13, 10, 10, 1); }
+    if (!G.hut) { const y = G.trick === 'hut' ? -7 : 0; px(G.hutf, 4, 6 + y, 36, 4); px(G.hutf, 12, -4 + y, 20, 11); px('#241a14', 12, 3 + y, 20, 3); } g.restore();
+    if (G.hut) { g.save(); g.translate(G.hut.x, G.hut.y); g.rotate(G.hut.d); px(G.hutf, -18, 3, 36, 4); px(G.hutf, -10, -7, 20, 11); px('#241a14', -10, 0, 20, 3); g.restore(); } if (G.trick === 'taube') A.setz(B.taube, G.x + 26 + t % 26, G.y - 44 - t % 26, 0, 2);
+    for (const s of staub) { g.fillStyle = '#f0cf94'; g.fillRect(s.x, s.y, 3, 1); } A.setz(B.busch, (A.t * 1.3) % (W + 160) - 40, H - 34 - Math.abs(Math.sin(A.t / 16)) * 9, A.t / 9, 2);
+    const wort = phase === 'zieh' ? 'Zieh!' : G.trick === 'wort' ? A.wahl2 : ''; if (wort) A.schrift(wort, W / 2, H * .2, phase === 'zieh' ? '#ff2f3f' : '#fff', 34); if (phase === 'kommt') { g.fillStyle = 'rgba(5,7,15,.7)'; g.fillRect(0, H * .1, W, 42); A.schrift(G.name, W / 2, H * .1 + 15, '#ffd166', 17); A.schrift(`Zieht in ${(G.zeit / 60).toFixed(2).replace('.', ',')} Sekunden`, W / 2, H * .1 + 33, '#f3e9d2', 11); }
+    if (phase === 'aus' && spruch) A.schrift(spruch, W / 2, H * .2, G.tot ? '#a5ec6a' : '#ff9bb0', 19);
+    const x = A.zeiger.finger ? W * .6 : A.mitte(W * .5 + (A.zeiger.x - W / 2) * .25, 40, W - 20); g.save(); g.translate(x | 0, H + (puls > 0 ? 2 : phase === 'zieh' || phase === 'aus' ? 4 : 22) | 0); px('#05070f', -13, -47, 21, 60); px('#8b97b8', -11, -45, 17, 26); px('#d5def2', -11, -45, 5, 26); px('#5a6484', -7, -52, 9, 9); px('#7a4a2c', -10, -21, 16, 24); px('#d99a6a', -16, -15, 30, 24); px('#f0b888', -16, -15, 30, 5); if (puls > 9) { px('#ffd166', -13, -70, 21, 20); px('#fff', -8, -66, 11, 14); } g.restore();
+  },
+});
+const NAMEN = ['Der zahme Zacharias', 'Lola Langfinger', 'Bleifuß-Bert', 'Die Schwestern Staub', 'Kaktus-Karl', 'Doktor Dynamit', 'Der Bankräuber', 'Schlangen-Susi', 'Einaugen-Emil', 'Der Schatten', 'Sheriff Kaltblut', 'High Noon Harry'];
+const B = { kaktus: A.bild(['...gg....', '...gg....', 'g..gg..g.', 'gg.ggG.gg', 'gg.ggG.gg', '.gggggggg', '..gggG...', '...ggG...', '...ggG...', '...ggG...'], { g: '#4f9a4a', G: '#33703a' }), taube: A.bild(['w...w', 'ww.ww', '.wwwo', '..w..']), busch: A.bild(['..N.NN..', '.N.nN.N.', 'Nn.N.nNN', 'N.NnN..N', 'NnN.N.nN', '.N.nN.N.', '..NN.N..']) };
+function neuesDuell(gleich) {
+  if (!gleich) { nr++; A.zeig('nr', nr); } phase = 'kommt'; t = 0; spruch = ''; puls = 0; A.wahl2 = A.wahl(['Zelt!', 'Zieg!', 'Ziel?', 'Zeit!', 'Zwieback!']); const f = A.wahl([['#6b3f8a', '#4d2b68'], ['#a5402c', '#7d2c1f'], ['#2f6a5a', '#1f4a3e'], ['#3a4a8a', '#283566'], ['#8a6a2c', '#66501f']]), y1 = A.H * .62;
+  gegner = { name: NAMEN[(nr - 1) % 12], x: A.W / 2 + (nr > 3 ? A.zahl(-.2, .2) * A.W : 0), y: y1 + 60, y1, jacke: f[0], dunkel: f[1], tuch: A.wahl(['#ff5a5f', '#ffd166', '#6fc8ff']), haut: A.wahl(['#f0b888', '#c98a5a', '#e0a070']), bart: A.wahl(['#5b3420', '#2b1d18', '#b8602c', '#c9c4bc']), schnauz: Math.random() < .5, klappe: nr % 9 === 0, hutf: A.wahl(['#5b3a24', '#2b2430', '#c9b08a', '#8a3a2a']), zeit: Math.max(20, 62 - nr * 2.6 - Math.max(0, nr - 12) * .4), finten: Math.min(4, nr >> 1), lauf: nr > 5 && nr % 2 ? A.wahl([-.6, .6]) : 0, dreh: 0, feuer: 0 };
+}
+function verlier(s) { spruch = s; leben--; A.zeig('leben', leben); if (!leben) { A.klang('aus'); A.ende(`${nr} ${nr === 1 ? 'Duell' : 'Duelle'}${best ? `, schnellster Schuss ${(best / 60).toFixed(2).replace('.', ',')} s` : ''}`); } }
+function schuss(x, y) {
+  if (phase === 'aus' || phase === 'kommt') return; puls = 13; A.rausch(.25, .3, 2200); A.ton(130, .2, 'sawtooth', .1, 40); A.ruettel(6); if (phase === 'warten') { phase = 'aus'; t = 0; A.funken(x, y, '#e0a860', 14, 2); return verlier(gegner.trick ? 'Das war eine Finte!' : 'Zu früh!'); }
+  const G = gegner, a = x - G.x, b = y - G.y, kopf = Math.abs(a) < 13 && b > -36 && b < -14, hut = Math.abs(a) < 20 && b <= -30 && b > -52, rumpf = Math.abs(a) < 24 && b >= -16 && b < 34; if (!kopf && !hut && !rumpf) { A.funken(x, y, '#e0a860', 14, 2); return A.sag(x, y - 10, 'Daneben', '#fff'); }
+  const v = t; best = best ? Math.min(best, v) : v; phase = 'aus'; t = 0; G.tot = true; G.trick = null; const n = Math.round(30 + (G.zeit - v) * 2 + nr * 3) + (hut ? 40 : kopf ? 20 : 0); spruch = `${(v / 60).toFixed(2).replace('.', ',')} Sekunden!`; A.plus(n, G.x, G.y - 56, '#ffd166'); if (hut) A.sag(G.x, G.y - 74, 'Hut ab!', '#6fe8d5', 14); if (hut || kopf) G.hut = { x: G.x, y: G.y - 42, vx: A.zahl(-2, 2), vy: -4, d: 0 }; A.klang('level'); A.funken(x, y, ['#fff', '#ffd166', G.jacke], 26, 3); if (nr % 6 === 0 && leben < 3) { leben++; A.zeig('leben', leben); }
+}
+</script>
+</body>
+</html>

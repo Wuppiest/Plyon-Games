@@ -406,6 +406,20 @@
   "added": "2026-12-21"
  },
  {
+  "id": "arcade/bumerang",
+  "title": "Bumerang",
+  "category": "Action",
+  "path": "games/arcade/bumerang.html",
+  "info": "Ein Bumerang, viele Biester. Er trifft auf dem Hinweg und auf dem Rückweg, aber bis er da ist, bist du wehrlos.",
+  "cover": "games/arcade/bumerang.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
+  },
+  "added": "2026-12-24"
+ },
+ {
   "id": "puzzle/cipher",
   "title": "Cipher",
   "category": "Puzzle",
@@ -1134,6 +1148,20 @@
   "added": "2026-12-21"
  },
  {
+  "id": "arcade/flohzirkus",
+  "title": "Flohzirkus",
+  "category": "Action",
+  "path": "games/arcade/flohzirkus.html",
+  "info": "Scheuch die Flöhe mit deinem Finger durch brennende Reifen und in den Zylinder, bevor die Musik aus ist.",
+  "cover": "games/arcade/flohzirkus.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
+  },
+  "added": "2026-12-24"
+ },
+ {
   "id": "simulation/fly-a-plane",
   "title": "Fly A Plane – Open World Flugsimulator",
   "category": "Simulation",
@@ -1408,6 +1436,34 @@
     "std": 12
    }
   ]
+ },
+ {
+  "id": "simulation/gepaeckkontrolle",
+  "title": "Gepäckkontrolle",
+  "category": "Simulation",
+  "path": "games/simulation/gepaeckkontrolle.html",
+  "info": "Schau mit dem Röntgengerät in die Koffer und halt an, was verboten ist. Jeden Tag kommt eine Regel dazu.",
+  "cover": "games/simulation/gepaeckkontrolle.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
+  },
+  "added": "2026-12-24"
+ },
+ {
+  "id": "arcade/gestern-ich",
+  "title": "Gestern-Ich",
+  "category": "Action",
+  "path": "games/arcade/gestern-ich.html",
+  "info": "Sammel Kristalle, aber pass auf: Dein Weg von eben läuft jede Runde als Schatten mit, und berühren darfst du ihn nicht.",
+  "cover": "games/arcade/gestern-ich.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
+  },
+  "added": "2026-12-24"
  },
  {
   "id": "zu-zweit/gezeitenblatt",
@@ -1831,6 +1887,30 @@
   ]
  },
  {
+  "id": "geschick/halbe-halbe",
+  "title": "Halbe-halbe",
+  "category": "Geschick",
+  "path": "games/geschick/halbe-halbe.html",
+  "info": "Pizza, Fisch oder Brezel: Teil alles mit einem Schnitt genau in der Mitte. Auch die Kirschen müssen gerecht verteilt sein.",
+  "cover": "games/geschick/halbe-halbe.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte",
+   "modes": [
+    [
+     "halb",
+     "Halbe-halbe"
+    ],
+    [
+     "teil",
+     "Gerecht geteilt"
+    ]
+   ]
+  },
+  "added": "2026-12-24"
+ },
+ {
   "id": "zu-dritt/heuhatz",
   "title": "Heuhatz",
   "category": "Multiplayer",
@@ -2113,6 +2193,20 @@
   ]
  },
  {
+  "id": "arcade/ikarus",
+  "title": "Ikarus",
+  "category": "Action",
+  "path": "games/arcade/ikarus.html",
+  "info": "Flieg durch alte Säulen, aber nicht zu hoch und nicht zu tief: Oben schmilzt dein Wachs, unten zieht dich das Meer runter.",
+  "cover": "games/arcade/ikarus.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
+  },
+  "added": "2026-12-24"
+ },
+ {
   "id": "zu-viert/kadaverkante",
   "title": "Kadaverkante",
   "category": "Multiplayer",
@@ -2353,6 +2447,34 @@
   ]
  },
  {
+  "id": "karten/kartenverlies",
+  "title": "Kartenverlies",
+  "category": "Karten",
+  "path": "games/karten/kartenverlies.html",
+  "info": "Ein Verlies aus neun Karten, und eine davon bist du. Jeder Schritt ist Kampf, Trank, Waffe oder Gold.",
+  "cover": "games/karten/kartenverlies.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte",
+   "modes": [
+    [
+     "ritter",
+     "Ritter"
+    ],
+    [
+     "diebin",
+     "Diebin"
+    ],
+    [
+     "hexe",
+     "Hexe"
+    ]
+   ]
+  },
+  "added": "2026-12-24"
+ },
+ {
   "id": "arcade/kernschutz",
   "title": "Kernschutz",
   "category": "Action",
@@ -2403,6 +2525,44 @@
   "color": "#0f7f9c",
   "shade": "#08161e",
   "top": true,
+  "added": "2026-12-24"
+ },
+ {
+  "id": "arcade/kerzenwache",
+  "title": "Kerzenwache",
+  "category": "Action",
+  "path": "games/arcade/kerzenwache.html",
+  "info": "Schütz fünf Kerzen vor Wind und Motten und zünd sie wieder an. Wird es ganz dunkel, kommt der Nachtmahr.",
+  "cover": "games/arcade/kerzenwache.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
+  },
+  "added": "2026-12-24"
+ },
+ {
+  "id": "puzzle/kippblock",
+  "title": "Kippblock",
+  "category": "Puzzle",
+  "path": "games/puzzle/kippblock.html",
+  "info": "Fallende Blöcke mit einem Haken: Alle paar Steine kippt das ganze Feld zur Seite, und alles rutscht nach unten.",
+  "cover": "games/puzzle/kippblock.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte",
+   "modes": [
+    [
+     "ruhig",
+     "Kippelig"
+    ],
+    [
+     "wild",
+     "Achterbahn"
+    ]
+   ]
+  },
   "added": "2026-12-24"
  },
  {
@@ -2500,6 +2660,20 @@
     "std": 1
    }
   ]
+ },
+ {
+  "id": "arcade/lavalampe",
+  "title": "Lavalampe",
+  "category": "Action",
+  "path": "games/arcade/lavalampe.html",
+  "info": "Heiz die Blasen in der Lavalampe mit dem Finger auf, bring gleiche Farben zusammen und lass sie platzen.",
+  "cover": "games/arcade/lavalampe.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
+  },
+  "added": "2026-12-24"
  },
  {
   "id": "zu-zweit/leuchtturmwacht",
@@ -2744,6 +2918,20 @@
    "unit": "Punkte"
   },
   "added": "2026-12-21"
+ },
+ {
+  "id": "arcade/mondrettung",
+  "title": "Mondrettung",
+  "category": "Action",
+  "path": "games/arcade/mondrettung.html",
+  "info": "Hol Astronauten vom Mond: weich landen, einsteigen lassen und oben wieder andocken, bevor der Treibstoff ausgeht.",
+  "cover": "games/arcade/mondrettung.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
+  },
+  "added": "2026-12-24"
  },
  {
   "id": "zu-zweit/moosmarsch",
@@ -3296,6 +3484,20 @@
   ]
  },
  {
+  "id": "arcade/perlentaucher",
+  "title": "Perlentaucher",
+  "category": "Action",
+  "path": "games/arcade/perlentaucher.html",
+  "info": "Tauch nach Perlen, je tiefer, desto wertvoller. Aber die Luft muss auch noch für den Weg nach oben reichen.",
+  "cover": "games/arcade/perlentaucher.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
+  },
+  "added": "2026-12-24"
+ },
+ {
   "id": "zu-zweit/pilzpost",
   "title": "Pilzpost",
   "category": "Multiplayer",
@@ -3397,6 +3599,30 @@
     "std": 12
    }
   ]
+ },
+ {
+  "id": "puzzle/planetengolf",
+  "title": "Planetengolf",
+  "category": "Puzzle",
+  "path": "games/puzzle/planetengolf.html",
+  "info": "Golf im Weltraum. Planeten ziehen deinen Ball an, also schlag um die Ecke und triff jede Bahn mit einem Schlag.",
+  "cover": "games/puzzle/planetengolf.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte",
+   "modes": [
+    [
+     "reise",
+     "Reise"
+    ],
+    [
+     "kunst",
+     "Kunstschuss"
+    ]
+   ]
+  },
+  "added": "2026-12-24"
  },
  {
   "id": "geschick/plaetzchenwirbel",
@@ -3516,6 +3742,20 @@
     "std": 25
    }
   ]
+ },
+ {
+  "id": "arcade/pollenflug",
+  "title": "Pollenflug",
+  "category": "Action",
+  "path": "games/arcade/pollenflug.html",
+  "info": "Ein einziger Tipp je Wiese: Such den besten Moment und lass eine Blüte nach der anderen aufplatzen.",
+  "cover": "games/arcade/pollenflug.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
+  },
+  "added": "2026-12-24"
  },
  {
   "id": "zu-zweit/porzellanmaske",
@@ -3889,6 +4129,34 @@
   ]
  },
  {
+  "id": "geschick/schaeferhund",
+  "title": "Schäferhund",
+  "category": "Geschick",
+  "path": "games/geschick/schaeferhund.html",
+  "info": "Du bist der Hund. Treib die Herde in den Pferch, umkreis die sturen Schafe und verjag nachts den Wolf.",
+  "cover": "games/geschick/schaeferhund.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
+  },
+  "added": "2026-12-24"
+ },
+ {
+  "id": "arcade/schattenlauf",
+  "title": "Schattenlauf",
+  "category": "Action",
+  "path": "games/arcade/schattenlauf.html",
+  "info": "Ein Vampir ist zu spät dran. Lauf von Schatten zu Schatten nach Hause, während die Sonne weiterwandert.",
+  "cover": "games/arcade/schattenlauf.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
+  },
+  "added": "2026-12-24"
+ },
+ {
   "id": "simulation/schienenbaron",
   "title": "Schienenbaron",
   "category": "Simulation",
@@ -4118,6 +4386,20 @@
   "shade": "#4a2a12",
   "top": true,
   "added": "2026-12-21"
+ },
+ {
+  "id": "strategie/seeschlacht",
+  "title": "Seeschlacht",
+  "category": "Strategie",
+  "path": "games/strategie/seeschlacht.html",
+  "info": "Schiffe versenken gegen immer schlauere Kapitäne. Treffer laden dein Radar und deine Torpedos auf.",
+  "cover": "games/strategie/seeschlacht.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
+  },
+  "added": "2026-12-24"
  },
  {
   "id": "arcade/shiny-diamond",
@@ -4549,6 +4831,20 @@
   "added": "2026-12-21"
  },
  {
+  "id": "arcade/sprungtuch",
+  "title": "Sprungtuch",
+  "category": "Action",
+  "path": "games/arcade/sprungtuch.html",
+  "info": "Das Haus brennt! Fang Leute, Köche und Katzen mit dem Sprungtuch und feder sie bis in den Krankenwagen.",
+  "cover": "games/arcade/sprungtuch.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
+  },
+  "added": "2026-12-24"
+ },
+ {
   "id": "arcade/stack",
   "title": "Stack",
   "category": "Action",
@@ -4798,6 +5094,20 @@
     "std": 3
    }
   ]
+ },
+ {
+  "id": "arcade/tintenlinie",
+  "title": "Tintenlinie",
+  "category": "Action",
+  "path": "games/arcade/tintenlinie.html",
+  "info": "Mal dem Ball mit knapper Tinte einen Weg nach oben. Kurze Linien werfen ihn höher, Kleckse beenden den Flug.",
+  "cover": "games/arcade/tintenlinie.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
+  },
+  "added": "2026-12-24"
  },
  {
   "id": "puzzle/trainswitch",
@@ -5354,5 +5664,19 @@
   "shade": "#1f2a4a",
   "top": true,
   "added": "2026-12-21"
+ },
+ {
+  "id": "arcade/zwoelf-uhr",
+  "title": "Zwölf Uhr",
+  "category": "Action",
+  "path": "games/arcade/zwoelf-uhr.html",
+  "info": "Duell im Wilden Westen: Warte auf das echte Zeichen, fall nicht auf Finten rein und zieh schneller als die ganze Bande.",
+  "cover": "games/arcade/zwoelf-uhr.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
+  },
+  "added": "2026-12-24"
  }
 ]

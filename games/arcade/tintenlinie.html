@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<script src="../../assets/speicher.js"></script>
+<meta charset="utf-8">
+<script src="../../assets/icons.js"></script>
+<script src="../../assets/arcade.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tintenlinie</title>
+</head>
+<body>
+<script>
+// Der Ball fällt. Du malst ihm mit knapper Tinte einen Weg: Jede Linie wirft ihn einmal zurück und verblasst dann.
+let ball, linien, mal, tinte, hoehe, kam, dinge, oben, papier, serie, boden;
+const A = Arcade({
+  name: 'tintenlinie', titel: 'Tintenlinie', farbe: '#6fa8ff', flaeche: 82000, form: [.6, .9], grund: '#f6efdc',
+  hilfe: 'Mal mit {der Maus|dem Finger} Linien unter den Ball, dann springt er wieder hoch. Kurze Linien werfen höher! Tinte ist knapp und füllt sich langsam auf. Sammel Tintenfässer, weich den Klecksen aus und komm so hoch wie möglich.',
+  anzeige: { punkte: 'Punkte', hoehe: 'Höhe', rekord: 'Rekord' },
+  start() { ball = { x: A.W / 2, y: 0, vx: .5, vy: -5, d: 0, spur: [] }; linien = [{ x: A.W / 2 - 40, y: 60, x2: A.W / 2 + 40, y2: 60, z: 999, fest: true }]; mal = null; tinte = 100; hoehe = 0; kam = -A.H * .6; dinge = []; oben = -60; serie = 0; while (oben > -A.H) saee(); },
+  tipp(x, y) { mal = { p: [[x, y + kam]], l: 0 }; }, auf() { fertig(); },
+  schritt() {
+    if (mal && A.zeiger.da) { const [x, y] = mal.p[mal.p.length - 1], a = A.zeiger.x, b = A.zeiger.y + kam, d = Math.hypot(a - x, b - y); if (d > 3) { if (mal.l + d > Math.min(110, tinte)) fertig(); else { mal.l += d; mal.p.push([a, b]); if (A.t % 3 === 0) A.ton(300 + mal.l * 2, .02, 'triangle', .03); } } }
+    if (!mal) tinte = Math.min(100, tinte + .3); ball.vy += .085; ball.vy = Math.min(ball.vy, 5.5); const x0 = ball.x, y0 = ball.y; ball.x += ball.vx; ball.y += ball.vy; ball.d += ball.vx * .1; if (A.t % 2 === 0) { ball.spur.push([ball.x, ball.y]); if (ball.spur.length > 16) ball.spur.shift(); } if (ball.x < 9 || ball.x > A.W - 9) { ball.vx *= -1; ball.x = A.mitte(ball.x, 9, A.W - 9); A.ton(240, .04, 'triangle', .08); }
+    for (const l of linien) { if (l.weg) { l.weg--; continue; } if (!l.fest && --l.z <= 0) { l.weg = 20; continue; } const dx = l.x2 - l.x, dy = l.y2 - l.y, L = Math.hypot(dx, dy) || 1; let nx = -dy / L, ny = dx / L; const s0 = (x0 - l.x) * nx + (y0 - l.y) * ny, s1 = (ball.x - l.x) * nx + (ball.y - l.y) * ny, t = ((ball.x - l.x) * dx + (ball.y - l.y) * dy) / L / L; if (t < -.06 || t > 1.06 || !(s0 * s1 <= 0 || Math.abs(s1) < 6)) continue; if (s0 < 0) { nx = -nx; ny = -ny; } const v = ball.vx * nx + ball.vy * ny; if (v >= 0) continue; const k = l.fest ? 5.2 : A.mitte(7 - L * .025, 4.4, 6.6); ball.vx -= v * nx; ball.vy -= v * ny; ball.vx += nx * k; ball.vy += ny * k; ball.vx = A.mitte(ball.vx, -4, 4); if (ny < -.3) ball.vy = Math.min(ball.vy, -k * .82); ball.x += nx * 3; ball.y += ny * 3; if (!l.fest) l.weg = 22; serie++; A.ton(330 + Math.min(serie, 14) * 30, .13, 'triangle', .16, 560 + serie * 20); A.funken(ball.x, ball.y - kam, ['#2f5fc0', '#6fa8ff'], 10, 1.8); if (L < 34 && !l.fest) A.plus(3, ball.x, ball.y - kam - 12, '#2f5fc0'); }
+    linien = linien.filter(l => l.weg !== 1); const ziel = Math.min(kam, ball.y - A.H * .42); kam += (ziel - kam) * .12; const drift = Math.min(.55, .06 + hoehe / 1600); kam -= drift;
+    const h = Math.max(0, -ball.y / 10 | 0); if (h > hoehe) { A.plus(h - hoehe); hoehe = h; A.zeig('hoehe', h + ' m'); if (h % 100 === 0) { A.sag(A.W / 2, A.H * .25, h + ' Meter!', '#2f5fc0', 18, 70); A.klang('level'); } } while (oben > kam - 60) saee();
+    for (const d of dinge) { d.t++; if (d.art === 'klecks') d.x = d.x0 + Math.sin(d.t / 60 + d.p) * d.w; if (d.weg || Math.hypot(d.x - ball.x, d.y - ball.y) > (d.art === 'klecks' ? d.r + 4 : 15)) continue; d.weg = true; if (d.art === 'fass') { tinte = 100; A.klang('extra'); A.plus(10, d.x, d.y - kam - 10, '#2f5fc0'); A.funken(d.x, d.y - kam, ['#2f5fc0', '#6fa8ff'], 22, 2.4); } else if (d.art === 'stern') { A.plus(25, d.x, d.y - kam - 10, '#c98a2a'); A.klang('muenze', 5); A.funken(d.x, d.y - kam, ['#ffd166', '#c98a2a'], 18, 2.2); } else if (d.art === 'feder') { ball.vy = -9; ball.vx *= .5; A.klang('sprung', 10); A.blitz('#6fa8ff', 6); A.sag(d.x, d.y - kam, 'Aufwind!', '#2f5fc0', 14); } else { d.weg = false; A.funken(ball.x, ball.y - kam, ['#1b1830', '#3a3458'], 60, 3.4); A.klang('boom'); A.klang('aus'); A.ruettel(12); ball.tot = true; return A.ende('In den Klecks geflogen'); } }
+    dinge = dinge.filter(d => !d.weg && d.y < kam + A.H + 60); if (ball.y > kam + A.H + 12) { A.klang('aus'); ball.tot = true; A.ende(`${hoehe} Meter hoch`); }
+  },
+  male(g) {
+    const W = A.W, H = A.H; g.fillStyle = '#f6efdc'; g.fillRect(0, 0, W, H); g.fillStyle = '#d5e0ea'; for (let y = -(kam % 16); y < H + 16; y += 16) g.fillRect(0, y | 0, W, 1); g.fillStyle = '#f0b8b0'; g.fillRect(24, 0, 1, H); for (let i = 0; i < H / 60 + 2; i++) { const y = i * 60 - ((kam % 60) + 60) % 60; A.kreis(10, y, 4, '#cfc4a8'); A.kreis(10, y, 3, '#8a7f66'); }
+    for (let m = Math.ceil(-(kam + H) / 100) * 100; m < -kam; m += 100) if (m > 0) { g.font = '700 11px Figtree,sans-serif'; g.fillStyle = '#b8ac90'; g.textAlign = 'right'; g.fillText(m / 10 + ' m', W - 6, -m - kam - 4); g.fillRect(W - 26, -m - kam, 26, 1); }
+    for (const [x, y, n] of KRITZEL) { const q = ((y - kam * .999) % (H * 2) + H * 2) % (H * 2) - 40; g.globalAlpha = .35; A.setz(B[n], 40 + x * (W - 70), q, 0, 2); g.globalAlpha = 1; }
+    for (const d of dinge) { const y = d.y - kam; if (d.art === 'klecks') { A.kreis(d.x, y, d.r, '#1b1830'); for (let i = 0; i < 7; i++) { const a = i * .9 + d.p, r = d.r + 2 + Math.sin(A.t / 14 + i) * 2; A.kreis(d.x + Math.cos(a) * r, y + Math.sin(a) * r, 2 + i % 2, '#1b1830'); } g.fillStyle = '#fff'; g.fillRect(d.x - 6, y - 4, 4, 5); g.fillRect(d.x + 2, y - 4, 4, 5); g.fillStyle = '#d9485a'; const s = Math.sign(ball.x - d.x); g.fillRect(d.x - 5 + s, y - 2, 2, 2); g.fillRect(d.x + 3 + s, y - 2, 2, 2); } else A.setz(B[d.art], d.x, y + Math.sin(A.t / 14 + d.p) * 2, 0, 2); }
+    for (const l of linien) { g.globalAlpha = l.weg ? l.weg / 22 : l.fest ? 1 : Math.min(1, l.z / 60); const q = l.weg ? Math.sin(l.weg) * 2 : 0; strich(l.x, l.y - kam + q, l.x2, l.y2 - kam + q, '#2f5fc0', 4); g.globalAlpha = 1; } if (mal) for (let i = 1; i < mal.p.length; i++) { g.globalAlpha = .35; strich(mal.p[i - 1][0], mal.p[i - 1][1] - kam, mal.p[i][0], mal.p[i][1] - kam, '#2f5fc0', 2); g.globalAlpha = 1; } if (mal?.p.length > 1) { const a = mal.p[0], b = mal.p[mal.p.length - 1]; strich(a[0], a[1] - kam, b[0], b[1] - kam, '#2f5fc0', 4); A.setz(B.stift, b[0] + 9, b[1] - kam - 12, 0, 2); }
+    ball.spur.forEach(([x, y], i) => { g.globalAlpha = i / 34; A.kreis(x, y - kam, 2 + i / 5, '#ff7a5c'); }); g.globalAlpha = 1; if (!ball.tot) { const y = ball.y - kam; A.kreis(ball.x, y, 8, '#5b1f1a'); A.kreis(ball.x, y, 7, '#ff6a4c'); A.kreis(ball.x - 2, y - 2, 3, '#ffb39c'); g.fillStyle = '#2b1010'; const c = Math.sign(ball.vx); g.fillRect(ball.x + c - 2, y - 1, 2, 3); g.fillRect(ball.x + c + 2, y - 1, 2, 3); if (y < -6) { g.fillStyle = '#ff6a4c'; for (let i = 0; i < 5; i++) g.fillRect(ball.x - i, 3 + i, i * 2 + 1, 1); } }
+    g.fillStyle = '#1b1830'; g.fillRect(34, H - 13, W - 44, 9); g.fillStyle = '#e8dfc8'; g.fillRect(35, H - 12, W - 46, 7); g.fillStyle = tinte < 25 ? '#d9485a' : '#2f5fc0'; g.fillRect(35, H - 12, Math.max(0, tinte - (mal?.l || 0)) / 100 * (W - 46), 7); A.setz(B.fass, 20, H - 12, 0, 1.6);
+  },
+});
+const F = { b: '#2f5fc0', B: '#1f3f8a', k: '#1b1830', y: '#ffc94c', Y: '#c98a2a', s: '#8ab8ff', n: '#e0a860' }, KRITZEL = [[.2, 40, 'haus'], [.75, 170, 'katze'], [.4, 330, 'herz'], [.85, 460, 'haus'], [.12, 580, 'katze'], [.6, 700, 'herz']];
+const B = { fass: A.bild(['..kkkk..', '..k..k..', '.kkkkkk.', 'kbbbbbbk', 'kbsbbbBk', 'kbbbbBBk', '.kkkkkk.'], F), stern: A.bild(['...Y...', '..YyY..', 'YYYyYYY', '.YyyyY.', '..YyY..', '.YyYyY.', 'YY...YY'], F), feder: A.bild(['.....sb', '...ssbb', '..ssbb.', '.ssbb..', '.sbb...', 'kb.....', 'k......'], F), stift: A.bild(['....kk', '...yyk', '..yyy.', '.yyy..', 'nyy...', 'kn....'], F), haus: A.bild(['...b...', '..b.b..', '.b...b.', 'bbbbbbb', 'b.bb..b', 'b.bb..b', 'bbbbbbb'], F), katze: A.bild(['b...b..', 'bbbbb..', 'b.b.b.b', 'bbbbb.b', '.bbbbb.', '.b.b...'], F), herz: A.bild(['.b.b.', 'b.b.b', 'b...b', '.b.b.', '..b..'], F) };
+function strich(x, y, x2, y2, f, d) { const n = Math.max(1, Math.hypot(x2 - x, y2 - y) / 2 | 0); A.g.fillStyle = f; for (let i = 0; i <= n; i++) { const q = i / n, r = d * (.7 + .3 * Math.sin(q * 3.14)); A.g.fillRect(x + (x2 - x) * q - r / 2 | 0, y + (y2 - y) * q - r / 2 | 0, Math.ceil(r), Math.ceil(r)); } }
+function fertig() { if (!mal) return; const a = mal.p[0], b = mal.p[mal.p.length - 1]; if (Math.hypot(a[0] - b[0], a[1] - b[1]) > 10) { tinte = Math.max(0, tinte - mal.l); linien.push({ x: a[0], y: a[1], x2: b[0], y2: b[1], z: 260 }); if (linien.length > 5) linien.find(l => !l.weg).weg = 20; } mal = null; }
+function saee() { oben -= A.zahl(48, 80); const h = -oben / 10, z = Math.random(), x = A.zahl(36, A.W - 26); if (h > 25 && z < Math.min(.45, .14 + h / 700)) dinge.push({ art: 'klecks', x, x0: x, y: oben, r: A.ganz(9, 14), w: h > 60 ? A.zahl(0, 46) : 0, p: A.zahl(0, 6), t: 0 }); else if (z < .72) dinge.push({ art: 'stern', x, y: oben, p: x, t: 0 }); else if (z < .84) dinge.push({ art: 'fass', x, y: oben, p: x, t: 0 }); else if (z < .89) dinge.push({ art: 'feder', x, y: oben, p: x, t: 0 }); }
+</script>
+</body>
+</html>

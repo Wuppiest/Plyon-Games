@@ -1,0 +1,81 @@
+# Neue Spiele bis je 100 pro Bereich
+
+Ziel: 100 in Arcade und 100 in Plyon Games. Jedes Spiel hat eine eigene Idee, keins ist eine Kopie von einem anderen hier.
+Fertig heißt: gespielt und getestet (PC, Handy), Cover, Text in `games/infos.txt`, Bestenliste in `games/bestenlisten.txt`. Dann `[x]`.
+
+## Arcade (Gerüst `assets/arcade.js`)
+
+- [x] arcade/gestern-ich: Kristalle sammeln, jede Runde läuft dein altes Ich noch einmal mit und darf dich nicht berühren
+- [x] arcade/sprungtuch: Feuerwehr fängt Leute aus dem brennenden Haus und federt sie bis zum Krankenwagen
+- [x] geschick/halbe-halbe: Pizza, Käse und Fische mit einem Schnitt genau halbieren
+- [x] geschick/schaeferhund: Herde in den Pferch treiben, nachts kommen Wölfe
+- [x] arcade/mondrettung: Astronauten vom Mond holen und oben andocken, Treibstoff ist knapp
+- [x] puzzle/kippblock: Blöcke stapeln, und alle paar Steine kippt das ganze Feld zur Seite
+- [x] puzzle/planetengolf: Golf im All, Planeten ziehen den Ball an
+- [x] strategie/seeschlacht: Schiffe versenken mit Radar und Torpedo gegen immer bessere Kapitäne
+- [x] karten/kartenverlies: Held auf neun Karten, jeder Schritt ist Kampf, Trank oder Gold
+- [x] simulation/gepaeckkontrolle: Röntgenbild lesen und Verbotenes finden, jeden Tag neue Regeln
+- [x] arcade/bumerang: Ein Wurf, der zurückkommt. Bis dahin bist du wehrlos
+- [x] arcade/ikarus: Mit Wachsflügeln zwischen Sonne und Meer
+- [x] arcade/zwoelf-uhr: Duell im Wilden Westen, achte auf die Augen und nicht auf die Finte
+- [x] arcade/perlentaucher: Tief tauchen, aber die Luft muss für den Rückweg reichen
+- [x] arcade/lavalampe: Blasen heizen und kühlen, gleiche Farben verschmelzen
+- [x] arcade/schattenlauf: Nur im Schatten ist der Vampir sicher, und die Sonne wandert
+- [x] arcade/pollenflug: Ein Tipp, eine Kettenreaktion über die ganze Wiese
+- [x] arcade/kerzenwache: Kerzen vor Windstößen schützen
+- [x] arcade/flohzirkus: Flöhe mit dem Finger scheuchen, bis alle durch den Reifen sind
+- [x] arcade/tintenlinie: Mit knapper Tinte Linien malen, an denen der Ball abprallt
+- [ ] arcade/blitzfaenger: Drachen im Gewitter, Blitze einfangen und in die Stadt leiten
+- [ ] arcade/strudel: Im Wirbel nach innen drehen und die Lücke treffen
+- [ ] arcade/sternenfischer: Mit der Angel Sternschnuppen aus dem Nachthimmel holen
+- [ ] arcade/geisterbahn: Wagen durch die Geisterbahn, Augen zu machen hilft gegen Geister, aber nicht gegen Kurven
+- [ ] arcade/ameisenstrasse: Duftspur legen, der alle Ameisen folgen
+- [ ] arcade/laserputzer: Putzroboter in einer Bank voller Laser
+- [ ] arcade/doppelgaenger: Zwei Figuren, eine Steuerung, zwei verschiedene Räume
+- [ ] arcade/wellenreiter: Die Welle selbst mit dem Finger formen
+- [ ] arcade/tauziehen: Im Takt ziehen, im richtigen Moment nachgeben
+- [ ] geschick/liftboy: Aufzug im Grandhotel, jeder Gast hat es eilig
+- [ ] geschick/tablett: Kellner mit schwankendem Tellerturm
+- [ ] geschick/extrablatt: Zeitungen vom Rad auf die richtigen Veranden werfen
+- [ ] geschick/seiltanz: Balance zwischen zwei Hochhäusern
+- [ ] geschick/schluesseldienst: Schlösser mit Gefühl und Gehör öffnen
+- [ ] geschick/kesseldruck: Dampfkessel, Ventile und Zeiger im grünen Bereich halten
+- [ ] geschick/papierflieger: Falten, werfen, mit Ventilatoren weiterfliegen
+- [ ] geschick/angelnacht: Fische drillen, ohne dass die Schnur reißt
+- [ ] geschick/zugbruecke: Brücke genau so lang ausfahren wie die Lücke
+- [ ] geschick/augenmass: Mitte, Winkel, Menge schätzen
+- [ ] geschick/trommelfeuer: Rhythmus nachspielen und umkehren
+- [ ] puzzle/lichtbrecher: Spiegel und Prismen drehen, bis jeder Kristall leuchtet
+- [ ] puzzle/nachtwache: Im Museum hat sich etwas verändert, seit das Licht aus war
+- [ ] puzzle/goldwaage: Mit wenigen Wägungen den falschen Barren finden
+- [ ] puzzle/pixelbild: Zahlen am Rand, Bild im Raster
+- [ ] puzzle/minenhund: Minensuche mit einem Hund, der laufen muss
+- [ ] puzzle/buchstabensuppe: Wörter aus schwimmenden Buchstaben fischen
+- [ ] puzzle/fuenferwort: Ein Wort, sechs Versuche, jeden Tag ein neues
+- [ ] puzzle/sternbild: Sterne verbinden, ohne dass sich Linien kreuzen
+- [ ] puzzle/farbtresor: Farbcode knacken, bevor der Wächter kommt
+- [ ] puzzle/rasenmaeher: Jeden Halm genau einmal mähen
+- [ ] puzzle/zellteilung: Gleiche Zellen verschmelzen, volle teilen sich
+- [ ] puzzle/dominokette: Lücken in der Kette füllen, dann anstoßen
+- [ ] puzzle/parkhaus: Autos herausschieben, bis die Ausfahrt frei ist
+- [ ] puzzle/wasserfarben: Flüssigkeiten umfüllen, bis jedes Glas eine Farbe hat
+- [ ] karten/mau-mau: Gegen drei Tiere mit eigenen Macken
+- [ ] karten/patience: Der Klassiker zum Runterkommen, mit Tagesspiel
+- [ ] karten/pokerautomat: Fünf Karten, behalten oder tauschen
+- [ ] karten/wuerfelwirt: Würfelabend im Wirtshaus mit Glücksbringern
+- [ ] strategie/kippvier: Vier in einer Reihe, und einmal pro Spiel darf man das Brett drehen
+- [ ] strategie/muehle: Mühle gegen den Müller
+- [ ] strategie/kaestchen: Punkte verbinden, Kästchen schließen
+- [ ] strategie/burgwall: Mauern flicken und Kanonen setzen, dann kommt die Flotte
+- [ ] strategie/pilzkrieg: Pilzkolonien schicken Sporen und übernehmen den Wald
+- [ ] strategie/reversi: Steine umdrehen auf Brettern mit Löchern
+- [ ] simulation/limostand: Wetter, Preis und Rezept, 14 Tage bis zum Sommerfest
+- [ ] simulation/nachtapotheke: Tränke für Monster mischen
+- [ ] simulation/ameisenstaat: Ein Hügel, der weiterwächst
+- [ ] simulation/funkturm: Flugzeuge mit dem Finger auf die Landebahn führen
+- [ ] rennen/gegenverkehr: Nachts auf der Landstraße überholen
+- [ ] rennen/boxenstopp: Reifen, Tanken, los, jede Zehntel zählt
+
+## Plyon Games (3D, `welt.js`, `spiel.js`)
+
+- [ ] 21 Ideen kommen, wenn Arcade voll ist

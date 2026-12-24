@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<script src="../../assets/speicher.js"></script>
+<meta charset="utf-8">
+<script src="../../assets/icons.js"></script>
+<script src="../../assets/arcade.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kartenverlies</title>
+</head>
+<body>
+<script>
+// Neun Karten, eine davon bist du. Jeder Schritt auf eine Nachbarkarte ist Kampf, Trank, Waffe oder Gold. Dann rückt alles nach.
+const KB = 70, KH = 88; let k, held, tiefe, sperre, nachricht;
+const A = Arcade({
+  name: 'kartenverlies', titel: 'Kartenverlies', farbe: '#ffd166', w: 238, h: 330,
+  hilfe: 'Zieh auf eine Karte neben dir. Monster kosten so viel Leben, wie sie stark sind, eine Waffe kämpft zuerst. Truhen brauchen einen Schlüssel, Bomben zählen herunter. {Pfeiltasten oder anklicken.|Tipp die Karte an oder wisch.}',
+  modi: { ritter: ['Ritter', '10 Leben, fängt mit Schwert an'], diebin: ['Diebin', '8 Leben, doppeltes Gold'], hexe: ['Hexe', '7 Leben, Tränke verletzen Nachbarn'] },
+  anzeige: { punkte: 'Punkte', tiefe: 'Tiefe', rekord: 'Rekord' },
+  start(m) { tiefe = 0; sperre = 0; held = { art: 'held', leben: { ritter: 10, diebin: 8, hexe: 7 }[m], waffe: m === 'ritter' ? 4 : 0, schluessel: 0 }; held.max = held.leben; k = Array.from({ length: 9 }, (_, i) => i === 4 ? held : neu()); k.forEach((c, i) => lege(c, i, true)); A.zeig('tiefe', 1); },
+  tipp(x, y) { this.wx = x; this.wy = y; }, auf(x, y) { if (this.wx === undefined) return; const dx = x - this.wx, dy = y - this.wy; this.wx = undefined; if (Math.hypot(dx, dy) > 18) return zug(Math.abs(dx) > Math.abs(dy) ? Math.sign(dx) : 0, Math.abs(dx) > Math.abs(dy) ? 0 : Math.sign(dy)); const c = (x - 8) / 75 | 0, r = (y - 30) / 95 | 0, i = k.indexOf(held); zug(c - i % 3, r - (i / 3 | 0)); },
+  taste(c) { if (c === 'ArrowLeft' || c === 'KeyA') zug(-1, 0); else if (c === 'ArrowRight' || c === 'KeyD') zug(1, 0); else if (c === 'ArrowUp' || c === 'KeyW') zug(0, -1); else if (c === 'ArrowDown' || c === 'KeyS') zug(0, 1); },
+  schritt() { if (sperre > 0) sperre--; for (const c of k) if (c) { c.x += (c.zx - c.x) * .24; c.y += (c.zy - c.y) * .24; c.gross += (1 - c.gross) * .18; if (c.zuck > 0) c.zuck--; } },
+  male(g) {
+    const W = A.W; g.fillStyle = '#1c1420'; g.fillRect(0, 0, W, A.H); for (let y = 0; y < A.H; y += 18) for (let x = (y / 18 % 2) * 16 - 16; x < W; x += 32) { g.fillStyle = (x * 3 + y) % 5 ? '#261c2c' : '#2d2234'; g.fillRect(x, y, 31, 17); }
+    for (const x of [5, W - 9]) { const f = A.t >> 2 & 3; g.fillStyle = '#7a5a3c'; g.fillRect(x, 14, 4, 11); g.fillStyle = '#ff9a3d'; g.fillRect(x - 1, 8 - (f & 1), 6, 7); g.fillStyle = '#ffd166'; g.fillRect(x + 1, 6 + (f >> 1), 2, 6); }
+    A.setz(B.herz, W / 2 - 66, 14, 0, 1.5); A.schrift(`${held.leben}/${held.max}`, W / 2 - 55, 15, '#ff9bb0', 14, 'left'); A.setz(B.schwert, W / 2 - 2, 14, 0, 1.4); A.schrift(held.waffe || '-', W / 2 + 12, 15, '#6fc8ff', 14, 'left'); A.setz(B.schluessel, W / 2 + 48, 14, 0, 1.6); A.schrift(held.schluessel, W / 2 + 60, 15, '#ffd166', 14, 'left');
+    for (const c of [...k].sort((a, b) => (a === held) - (b === held))) if (c) karte(g, c);
+  },
+});
+const MONSTER = [['schleim', 1, 3], ['ratte', 2, 4], ['skelett', 3, 6], ['geist', 4, 7], ['ork', 5, 9], ['drache', 8, 13]];
+const RAHMEN = { held: '#ffd166', monster: '#b52a45', trank: '#d9485a', waffe: '#2f7fe0', gold: '#c2842a', truhe: '#8a5a2c', schluessel: '#d9891f', bombe: '#4a4560', falle: '#6a4a9c', gift: '#3f8f3c' };
+const B = {
+  herz: A.bild(['.rr.rr.', 'rwrrrrr', 'rrrrrrr', '.rrrrr.', '..rrr..', '...r...']), schwert: A.bild(['......ss', '.....sws', '....sws.', 'Y..sws..', '.Ysws...', '..YY....', '.N.Y....', 'N...Y...']), schluessel: A.bild(['.yyy....', 'y...yyyy', 'y...y.y.', '.yyy....']),
+  ritter: A.bild(['...rr.....', '..ssss....', '.sSSSSs...', '.skkkks...', '.sSSSSs..s', '..ssss...w', '.bbbbbb..w', 'bbyybbbb.w', 'bbyybb.ffY', '.bbbb...N.', '.SS.SS....', '.kk.kk....'], { f: '#f6cba6' }), diebin: A.bild(['...GGG....', '..GGGGG...', '.GGfffG...', '.Gfkfkf...', '..fffff...', '.gGGGGg...', 'gGGYGGGg.s', 'f.GGGG..fs', '..GGGG..Y.', '..NNNN....', '..N..N....', '..k..k....'], { f: '#f6cba6', G: '#3f7a4a' }), hexe: A.bild(['....P.....', '...PPP....', '..PPPP....', 'PPPPPPPP..', '..fkfkf..t', '.oofffoo.t', '..ppppp..N', '.ppPyPpp.N', '.f.ppp.ffN', '..ppppp..N', '.ppppppp.N', '..k...k...'], { f: '#f6cba6' }),
+  schleim: A.bild(['...ggg...', '..ggggg..', '.gwgggwg.', '.gkgggkg.', 'ggggggggg', 'gGggkgggG', '.GGGGGGG.']), ratte: A.bild(['.mm......', '.SSSSS...', 'SkSSSSS.m', 'mSSSSSSm.', '.sSSSSS..', '..m..m...']), skelett: A.bild(['..www..', '.wwwww.', '.wkwkw.', '.wwwww.', '..wkw..', '.w.w.w.', 'w.www.w', 'w..w..w', '..w.w..', '..w.w..', '.ww.ww.']), geist: A.bild(['..www..', '.wwwww.', 'wwkwkww', 'wwkwkww', 'wwwwwww', 'wwwkwww', 'wwwwwww', 'wswwwsw', 'w.wsw.w']), ork: A.bild(['.GGGGG.', 'GgggggG', 'grgggrg', '.gggggg', 'gwgggwg', '.kkkkk.', 'nNNNNNn', 'gNNYNNg', 'g.NNN.g', '..N.N..', '.kk.kk.']), drache: A.bild(['y..y......', '.RRR....R.', 'RyRRR..RR.', 'RRRRRR.RRR', 'wRw.RRRRRR', '....RrrRRR', '...RrrrrR.', '...RrrrRRR', '...RR.RR.R', '...y..y...'], { r: '#ffb38a' }),
+  trank: A.bild(['..nn..', '..ss..', '..ss..', '.srrs.', 'srrrrs', 'srwrrs', 'srrrrs', '.ssss.']), gift: A.bild(['..nn..', '..ss..', '..ss..', '.sggs.', 'sgkgks', 'sggggs', 'sgkkgs', '.ssss.']), gold: A.bild(['...yyyy...', '..yywwyy..', '..yyyyyY..', '.yyYYYYyy.', 'yywwyyYyyY', 'yyyyyyYyyY', 'YyyyyYYyYY', '.YYYYYYYY.']), truhe: A.bild(['.NNNNNNNN.', 'NnnnnnnnnN', 'NnnnnnnnnN', 'YYYYyyYYYY', 'NNNNyyNNNN', 'NnnnnnnnnN', 'NnnnnnnnnN', 'NNNNNNNNNN']), bombe: A.bild(['.....oy.', '....N...', '..SSS...', '.SSSSS..', 'SwSSSSS.', 'SSSSSSS.', '.SSSSS..', '..SSS...'], { S: '#3a3f5c' }), falle: A.bild(['s..s..s..s', 's..s..s..s', 'ss.ss.ss.s', 'SSSSSSSSSS', 'kkkkkkkkkk']),
+};
+function karte(g, c) {
+  const b = KB * c.gross, h = KH * c.gross, x = c.x - b / 2 + (c.zuck > 0 ? Math.sin(c.zuck * 2) * 3 : 0), y = c.y - h / 2, f = RAHMEN[c.art]; g.fillStyle = '#05070f'; g.fillRect(x - 1, y + 1, b + 3, h + 3); g.fillStyle = f; g.fillRect(x, y, b, h); g.fillStyle = c === held ? '#3a2f22' : '#ede0c4'; g.fillRect(x + 4, y + 4, b - 8, h - 8); g.fillStyle = c === held ? '#4a3c2a' : '#dccba6'; g.fillRect(x + 4, y + h - 27, b - 8, 23); if (c.gross < .8) return;
+  const n = c.art === 'monster' ? c.wer : c.art === 'held' ? A.modus : c.art === 'waffe' ? 'schwert' : c.art, auf = c === held ? Math.sin(A.t / 14) * 1.4 : c.art === 'monster' ? Math.abs(Math.sin(A.t / 17 + c.x)) * -2 : 0; A.setz(B[n], c.x, c.y - 11 + auf, 0, B[n].width > 8 ? 4 : 4.4);
+  if (c === held) { g.fillStyle = '#05070f'; g.fillRect(x + 9, y + h - 20, b - 18, 9); g.fillStyle = held.leben < 4 && A.t % 20 < 10 ? '#ff9bb0' : '#ff5a5f'; g.fillRect(x + 10, y + h - 19, (b - 20) * Math.max(0, held.leben) / held.max, 7); }
+  else { const t = { monster: c.wert, trank: '+' + c.wert, waffe: c.wert, gold: c.wert, truhe: 'Truhe', schluessel: 'Schlüssel', bombe: c.zeit, falle: c.auf ? 'Zu' : c.wert, gift: '-' + c.wert }[c.art]; g.font = '700 16px Figtree,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = f; if (String(t).length > 5) g.font = '700 12px Figtree,sans-serif'; g.fillText(t, c.x, y + h - 14); if (c.art === 'falle' && c.auf) { g.fillStyle = 'rgba(237,224,196,.7)'; g.fillRect(x + 6, y + 14, b - 12, 34); } }
+}
+function neu() {
+  const z = Math.random(), t = 1 + tiefe / 18; const wert = n => Math.max(1, Math.round(n));
+  if (z < .42) { const m = MONSTER[Math.min(5, A.ganz(Math.max(0, Math.min(2, t - 2 | 0)), Math.min(5, t + .6 | 0)))]; return { art: 'monster', wer: m[0], wert: A.ganz(m[1], m[2]) }; }
+  if (z < .56) return { art: 'waffe', wert: A.ganz(2, 5 + Math.min(6, t)) }; if (z < .68) return { art: 'trank', wert: A.ganz(2, 5 + (t > 3 ? 1 : 0)) }; if (z < .83) return { art: 'gold', wert: wert(A.ganz(2, 5) * (1 + t * .3)) };
+  if (z < .88) return { art: 'schluessel' }; if (z < .92) return { art: 'truhe' }; if (z < .955) return { art: 'bombe', zeit: 5 }; return tiefe < 10 ? { art: 'gold', wert: 4 } : z < .98 ? { art: 'falle', wert: A.ganz(2, 4), auf: false } : { art: 'gift', wert: A.ganz(1, 3) };
+}
+function lege(c, i, sofort) { c.zx = 8 + 75 * (i % 3) + 36; c.zy = 30 + 95 * (i / 3 | 0) + 48; if (sofort || c.x === undefined) { c.x = c.zx; c.y = c.zy; c.gross = .1; } }
+function schaden(c, n) { c.wert -= n; c.zuck = 16; A.sag(c.x, c.y - 20, '-' + n, '#ff9bb0'); if (c.wert <= 0) { const i = k.indexOf(c); A.funken(c.x, c.y, ['#ff5a5f', '#ede0c4'], 22, 2.6); k[i] = { art: 'gold', wert: 2 + (tiefe / 12 | 0) }; lege(k[i], i); } }
+function zug(dx, dy) {
+  if (A.lauf !== 'spiel' || sperre || Math.abs(dx) + Math.abs(dy) !== 1) return; const i = k.indexOf(held), x = i % 3 + dx, y = (i / 3 | 0) + dy; if (x < 0 || y < 0 || x > 2 || y > 2) return A.ton(150, .06); const j = y * 3 + x, c = k[j]; sperre = 9;
+  if (c.art === 'monster') {
+    if (held.waffe) { const n = Math.min(held.waffe, c.wert); held.waffe -= n; c.wert -= n; A.klang('treffer', 3); A.ruettel(4); A.funken(c.x, c.y, ['#fff', '#ff5a5f'], 14, 2.4); if (c.wert > 0) { c.zuck = 16; held.zuck = 12; return tick(); } A.plus(5 + (c.voll ?? n), c.x, c.y, '#a5ec6a'); k[j] = { art: 'gold', wert: 1 + (n >> 1) }; lege(k[j], j); return tick(); }
+    held.leben -= c.wert; A.klang('boom'); A.ruettel(7); A.blitz('#ff5a5f', 5); A.sag(held.x, held.y - 24, '-' + c.wert, '#ff5a5f', 18); if (held.leben <= 0) { held.leben = 0; A.klang('aus'); return A.ende(`In Tiefe ${1 + (tiefe / 10 | 0)} besiegt von: ${{ schleim: 'Schleim', ratte: 'Ratte', skelett: 'Skelett', geist: 'Geist', ork: 'Ork', drache: 'Drache' }[c.wer]}`); } A.plus(c.wert * 2, c.x, c.y);
+  } else if (c.art === 'truhe') {
+    if (!held.schluessel) { A.ton(150, .12); c.zuck = 10; A.sag(c.x, c.y, 'Verschlossen', '#ede0c4'); return; } held.schluessel--; const z = Math.random(), n = 12 + tiefe / 4 | 0; A.klang('level'); A.funken(c.x, c.y, ['#ffd166', '#fff'], 34, 3); if (z < .45) { A.plus(n * 2, c.x, c.y); } else if (z < .75) { held.waffe += 7 + tiefe / 15 | 0; A.sag(c.x, c.y, 'Starke Waffe!', '#6fc8ff', 14); } else { held.max++; held.leben = held.max; A.sag(c.x, c.y, 'Voll geheilt!', '#a5ec6a', 14); } k[j] = { art: 'gold', wert: 4 }; lege(k[j], j); return tick();
+  } else if (c.art === 'waffe') { if (c.wert >= held.waffe) held.waffe = c.wert; else { A.plus(c.wert, c.x, c.y); } A.ton(700, .08, 'square', .06, 1100); A.sag(c.x, c.y - 20, 'Waffe ' + held.waffe, '#6fc8ff'); }
+  else if (c.art === 'trank') { const n = Math.min(c.wert, held.max - held.leben); held.leben += n; A.klang('extra'); A.sag(c.x, c.y - 20, n ? '+' + n : 'Schon gesund', '#a5ec6a', 15); if (A.modus === 'hexe') { const q = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([a, b]) => x + a >= 0 && x + a < 3 && y + b >= 0 && y + b < 3 ? k[(y + b) * 3 + x + a] : null).filter(m => m?.art === 'monster'); q.forEach(m => schaden(m, 3)); } }
+  else if (c.art === 'gold') { A.klang('muenze', Math.min(10, c.wert)); A.plus(c.wert * (A.modus === 'diebin' ? 2 : 1), c.x, c.y); A.funken(c.x, c.y, ['#ffd166', '#fff'], 10, 2); } else if (c.art === 'schluessel') { held.schluessel++; A.klang('muenze', 6); }
+  else if (c.art === 'bombe') { A.plus(5, c.x, c.y); A.sag(c.x, c.y - 18, 'Entschärft', '#a5ec6a'); A.ton(500, .1, 'square', .06, 250); } else if (c.art === 'falle' && !c.auf || c.art === 'gift') { held.leben -= c.wert; A.klang('treffer', -4); A.ruettel(6); A.sag(c.x, c.y - 20, '-' + c.wert, '#ff5a5f', 16); if (held.leben <= 0) { held.leben = 0; A.klang('aus'); return A.ende(c.art === 'gift' ? 'Vergiftet' : 'In die Falle getappt'); } }
+  // Nachrücken: Die Karten hinter dir schieben sich auf deinen alten Platz
+  k[j] = held; lege(held, j); let p = i, bx = i % 3 - dx, by = (i / 3 | 0) - dy; if (bx < 0 || by < 0 || bx > 2 || by > 2) { const s = [[-dy, -dx], [dy, dx]].map(([a, b]) => [i % 3 + a, (i / 3 | 0) + b]).filter(([a, b]) => a >= 0 && b >= 0 && a < 3 && b < 3); if (s.length) { const [a, b] = A.wahl(s); k[p] = k[b * 3 + a]; lege(k[p], p); p = b * 3 + a; bx = 2 * a - i % 3; by = 2 * b - (i / 3 | 0); if (bx >= 0 && by >= 0 && bx < 3 && by < 3) { k[p] = k[by * 3 + bx]; lege(k[p], p); p = by * 3 + bx; } } } else { k[p] = k[by * 3 + bx]; lege(k[p], p); p = by * 3 + bx; const ex = bx - dx, ey = by - dy; if (ex >= 0 && ey >= 0 && ex < 3 && ey < 3) { k[p] = k[ey * 3 + ex]; lege(k[p], p); p = ey * 3 + ex; } }
+  k[p] = neu(); lege(k[p], p); tick();
+}
+function tick() {
+  tiefe++; A.zeig('tiefe', 1 + (tiefe / 10 | 0)); if (tiefe % 10 === 0) { A.sag(119, 160, 'Eine Treppe tiefer', '#ffd166', 16, 70); A.ton(300, .3, 'triangle', .12, 150); A.plus(10); }
+  for (const c of [...k]) { if (c.art === 'falle') c.auf = !c.auf; if (c.art === 'bombe' && --c.zeit <= 0) { const i = k.indexOf(c); A.klang('boom'); A.ruettel(12); A.funken(c.x, c.y, ['#ff9a3d', '#ffd166', '#fff'], 44, 4); for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const x = i % 3 + a, y = (i / 3 | 0) + b; if (x < 0 || y < 0 || x > 2 || y > 2) continue; const o = k[y * 3 + x]; if (o === held) { held.leben -= 6; A.sag(held.x, held.y - 24, '-6', '#ff5a5f', 18); if (held.leben <= 0) { held.leben = 0; A.klang('aus'); return A.ende('Von der Bombe erwischt'); } } else if (o.art === 'monster') schaden(o, 6); } k[i] = { art: 'gold', wert: 3 }; lege(k[i], i); } }
+}
+</script>
+</body>
+</html>

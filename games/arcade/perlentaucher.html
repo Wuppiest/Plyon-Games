@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<script src="../../assets/speicher.js"></script>
+<meta charset="utf-8">
+<script src="../../assets/icons.js"></script>
+<script src="../../assets/arcade.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Perlentaucher</title>
+</head>
+<body>
+<script>
+// Je tiefer, desto wertvoller. Aber die Luft muss auch noch für den Rückweg reichen.
+let ich, kam, luft, tasche, dinge, tiefste, leben, blasen, boot, tauch, pumpe, wand;
+const A = Arcade({
+  name: 'perlentaucher', titel: 'Perlentaucher', farbe: '#6fe8d5', flaeche: 82000, form: [.62, 1.3],
+  hilfe: 'Tauch runter, öffne Muscheln und bring die Perlen hoch zum Boot. Erst dort zählen sie! Je voller dein Netz, desto langsamer bist du. Geht dir die Luft aus, ist alles weg. {Pfeiltasten oder Maus halten.|Halt den Finger in die Richtung.}',
+  anzeige: { punkte: 'Punkte', tief: 'Tiefe', leben: 'Leben', rekord: 'Rekord' },
+  start() { ich = { x: A.W / 2, y: 26, vx: 0, vy: 0, s: 1 }; kam = 0; luft = 100; tasche = []; tiefste = 0; leben = 3; blasen = []; tauch = 0; dinge = []; pumpe = 0; wand = 260; boot = { x: A.W / 2 }; A.zeig('leben', 3); for (let y = 90; y < 700; y += 34) saee(y); },
+  schritt() {
+    let dx = (A.rechts ? 1 : 0) - (A.links ? 1 : 0), dy = (A.runter ? 1 : 0) - (A.hoch ? 1 : 0); if (A.zeiger.da) { dx = A.zeiger.x - ich.x; dy = A.zeiger.y + kam - ich.y; if (Math.hypot(dx, dy) < 7) dx = dy = 0; } const l = Math.hypot(dx, dy), last = gewicht(), v = 2.15 - Math.min(1.05, last * .075);
+    ich.vx += ((l ? dx / l * v : 0) - ich.vx) * .09; ich.vy += ((l ? dy / l * v : -.12) - ich.vy) * .09; ich.x = A.mitte(ich.x + ich.vx, 14, A.W - 14); ich.y = Math.max(24, ich.y + ich.vy); if (Math.abs(ich.vx) > .25) ich.s = Math.sign(ich.vx); if (l && A.t % 26 === 0) A.ton(170, .1, 'triangle', .04, 120);
+    kam += (Math.max(0, ich.y - A.H * .42) - kam) * .12; const m = ich.y / 10 | 0; A.zeig('tief', m + ' m'); if (m > tiefste) { tiefste = m; if (m % 50 === 0 && m) { A.sag(A.W / 2, A.H * .3, `${m} Meter!`, '#6fe8d5', 16, 60); A.klang('extra'); } }
+    while (Math.max(...dinge.map(d => d.y0), 0) < ich.y + A.H) saee(Math.max(...dinge.map(d => d.y0), 90) + 34);
+    if (ich.y < 40) { if (luft < 100) luft = Math.min(100, luft + 2.2); if (tasche.length && Math.abs(ich.x - boot.x) < 60) { const w = tasche.reduce((a, b) => a + b.wert, 0), n = tasche.length, mal = 1 + Math.min(1, n * .1); A.plus(Math.round(w * mal), ich.x, 66, '#a5ec6a'); A.klang('level'); if (n > 4) A.sag(ich.x, 84, `${n} auf einmal!`, '#ffd166', 14, 60); A.funken(ich.x, 26, ['#fff', '#6fe8d5', '#ffd166'], 30, 2.6); tasche = []; tauch++; if (tauch % 4 === 0 && leben < 3) { leben++; A.zeig('leben', leben); } } } else luft -= .04 + ich.y * .000014 + (l ? .009 : 0);
+    if (A.t % 30 === 0 && ich.y > 40) blasen.push({ x: ich.x + ich.s * 6, y: ich.y - 6, r: A.ganz(1, 3) }); for (const b of blasen) { b.y -= .9; b.x += Math.sin(b.y / 9) * .3; } blasen = blasen.filter(b => b.y > 22 && b.y > kam - 10);
+    if (luft < 25 && A.t % (luft < 12 ? 22 : 44) === 0) A.ton(980, .07, 'square', .06); if (luft <= 0) return verloren('Keine Luft mehr!');
+    for (const d of dinge) {
+      if (d.y < kam - 60 || d.y > kam + A.H + 60) continue; d.t++; const a = ich.x - d.x, b = ich.y - d.y, e = Math.hypot(a, b) || 1;
+      if (d.art === 'muschel') { d.auf = Math.sin(d.t / 45 + d.p) > -.25; if (!d.leer && e < 15) { if (d.auf) { d.leer = true; tasche.push(d.perle); A.klang('muenze', d.perle.wert / 6 | 0); A.funken(d.x, d.y - kam, [d.perle.f, '#fff'], 14, 1.8, 0); A.sag(d.x, d.y - kam - 14, d.perle.n, d.perle.f); } else if (!(d.zu > A.t)) { d.zu = A.t + 60; A.sag(d.x, d.y - kam - 12, 'Warte kurz', '#a3aecb', 11); } } }
+      else if (d.art === 'blase') { d.y -= .35; if (d.y < d.y0 - 60) d.y = d.y0 + 20; if (!d.weg && e < 17) { d.weg = true; luft = Math.min(100, luft + 26); A.klang('sprung', 6); A.funken(d.x, d.y - kam, ['#bfe8ff', '#fff'], 18, 2, -.02); A.sag(d.x, d.y - kam, 'Luft!', '#bfe8ff'); } }
+      else if (d.art === 'fisch') { d.x += d.v; if (d.x < 12 || d.x > A.W - 12) d.v *= -1; } else {
+        if (d.art === 'qualle') { d.y = d.y0 + Math.sin(d.t / 40 + d.p) * 26; } else if (d.art === 'hai') { if (e < 105 && !ich.sicher && ich.y > 60) { d.x += a / e * 1.28; d.y += b / e * .8; d.s = Math.sign(a) || 1; d.wut = true; } else { d.wut = false; d.x += d.v; d.s = Math.sign(d.v); if (d.x < -20 || d.x > A.W + 20) d.v *= -1; } } else if (d.art === 'aal') { const w = (d.t + d.p * 60) % 170; d.raus = w > 110 ? Math.sin((w - 110) / 60 * Math.PI) : 0; d.warn = w > 86 && w <= 110; }
+        const hit = d.art === 'aal' ? d.raus > .3 && Math.abs(b) < 9 && (d.links ? ich.x < d.raus * 86 : ich.x > A.W - d.raus * 86) : e < (d.art === 'hai' ? 18 : 14); if (hit && !(ich.sicher > 0)) { ich.sicher = 100; luft -= d.art === 'qualle' ? 20 : 30; A.klang('treffer', -3); A.ruettel(9); A.blitz('#ff5a5f', 6); const w = tasche.pop(); A.sag(ich.x, ich.y - kam - 18, w ? 'Perle verloren!' : 'Aua!', '#ff9bb0'); }
+      }
+    }
+    if (ich.sicher > 0) ich.sicher--; dinge = dinge.filter(d => !d.weg);
+  },
+  male(g) {
+    const W = A.W, H = A.H, F = ['#3f9fd0', '#2f86c0', '#2470ac', '#1c5a96', '#17487e', '#123a68', '#0e2c54', '#0a2040', '#07152e', '#050d20']; for (let y = 0; y < H; y += 12) { const n = (y + kam) / 110; g.fillStyle = F[Math.min(9, n + ((y / 12 | 0) % 2 ? .25 : 0) | 0)]; g.fillRect(0, y, W, 12); }
+    g.globalAlpha = Math.max(0, .16 - kam / 3000); g.fillStyle = '#fff'; for (let i = 0; i < 4; i++) for (let y = 0; y < H * .7; y += 4) { const x = i * W / 3.4 - y * .35 + Math.sin(A.t / 60 + i) * 9; g.fillRect(x, y - kam * .5, 13 + y * .06, 4); } g.globalAlpha = 1;
+    for (let i = 0; i < 24; i++) { const y = (i * 67 - kam * .7) % (H + 40); g.fillStyle = '#5aa0c8'; g.globalAlpha = .4; g.fillRect((i * 97 + A.t * .1) % W, y < 0 ? y + H + 40 : y, 1, 1); } g.globalAlpha = 1;
+    for (const s of [0, 1]) for (let y = -(kam % 16); y < H + 16; y += 8) { const q = Math.round((y + kam) / 8), b = 5 + (Math.sin(q * .9 + s * 3) + Math.sin(q * .37 + s)) * 4 + Math.min(8, kam / 400); if (q * 8 < 70) continue; const x = s ? W - b : 0; g.fillStyle = '#0d1c36'; g.fillRect(x, y, b, 8); g.fillStyle = '#1b3358'; g.fillRect(s ? x : b - 3, y, 3, 8); if (q % 7 === 3) { g.fillStyle = ['#ff7a8a', '#ffb35c', '#c9a8ff'][q % 3]; for (let k = 0; k < 4; k++) g.fillRect(s ? x - 3 - k * 2 : b + k * 2, y - k * 2 + Math.sin(A.t / 20 + q) * 1.2, 2, 6 - k); } }
+    if (kam < 60) { const y = 14 - kam; g.fillStyle = '#ffdca0'; g.fillRect(0, 0, W, y); for (let x = -(A.t / 3) % 14; x < W; x += 14) { g.fillStyle = '#bfe8ff'; g.fillRect(x, y + Math.sin(A.t / 18 + x / 9) * 1.5, 8, 2); } A.setz(B.boot, boot.x, y - 5 + Math.sin(A.t / 24), 0, 3); if (tasche.length && A.t % 30 < 20) A.schrift('Hier abgeben', boot.x, y + 18, '#fff', 11); }
+    for (const d of dinge) { const y = d.y - kam; if (y < -40 || y > H + 40) continue; if (d.art === 'muschel') { A.setz(d.auf ? B.auf : B.zu, d.x, y, 0, 2); if (d.auf && !d.leer) { A.kreis(d.x, y + 1, 3, d.perle.f); g.fillStyle = '#fff'; g.fillRect(d.x - 1, y - 1, 2, 1); if ((A.t + d.p * 20) % 60 < 8) { g.fillRect(d.x + 3, y - 6, 1, 5); g.fillRect(d.x + 1, y - 4, 5, 1); } } } else if (d.art === 'blase') { A.ring(d.x, y, 10, '#bfe8ff'); A.ring(d.x, y, 9, '#8fd0f0'); g.fillStyle = '#fff'; g.fillRect(d.x - 5, y - 5, 3, 3); } else if (d.art === 'fisch') A.setz(B['fisch' + d.p], d.x, y, 0, 1.6, Math.sign(d.v)); else if (d.art === 'qualle') { g.globalAlpha = .85; A.setz(B.qualle, d.x, y, 0, 2 + Math.sin(d.t / 12) * .1); g.globalAlpha = 1; for (let i = 0; i < 4; i++) for (let k = 0; k < 6; k++) { g.fillStyle = '#ffc4e8'; g.fillRect(d.x - 7 + i * 4 + Math.sin(A.t / 12 + k + i) * 1.6, y + 7 + k * 2, 1, 2); } } else if (d.art === 'hai') { A.setz(B.hai, d.x, y, 0, 2.4, d.s || 1); if (d.wut) A.schrift('!', d.x, y - 18, '#ff5a5f', 16); } else if (d.art === 'aal') { const l = d.links ? 1 : -1, x = d.links ? 0 : W; A.kreis(x, y, 13, '#07101f'); if (d.warn) { g.fillStyle = A.t % 10 < 5 ? '#ffd166' : '#ff5a5f'; g.fillRect(x + l * 8 - 1, y - 3, 3, 3); g.fillRect(x + l * 8 - 1, y + 2, 3, 3); } const n = d.raus * 86; for (let i = 0; i < n; i += 2) { g.fillStyle = i % 12 < 6 ? '#8ac04a' : '#5f9a3a'; g.fillRect(x + l * i - 1, y - 5 + Math.sin(i / 9 + A.t / 6) * 2, 3, 10); } if (n > 4) { g.fillStyle = '#a5d860'; g.fillRect(x + l * n - 5, y - 6, 11, 12); g.fillStyle = '#ff5a5f'; g.fillRect(x + l * n - (d.links ? 0 : 3), y - 4, 3, 3); g.fillStyle = '#fff'; g.fillRect(x + l * n - 3, y + 3, 7, 2); } } }
+    if (kam > 320) { const r = Math.max(74, 210 - kam * .09), x = ich.x, y = ich.y - kam; g.fillStyle = `rgba(3,8,20,${Math.min(.8, (kam - 320) / 900)})`; g.beginPath(); g.rect(0, 0, W, H); g.arc(x, y, r, 0, 7, true); g.fill(); }
+    for (const b of blasen) A.ring(b.x, b.y - kam, b.r, '#bfe8ff'); if (!ich.tot && !(ich.sicher > 0 && ich.sicher % 8 < 4)) { const y = ich.y - kam; tasche.slice(-6).forEach((p, i) => A.kreis(ich.x - ich.s * (10 + i % 3 * 4), y + 6 + (i / 3 | 0) * 4, 2, p.f)); A.setz(A.t >> 3 & 1 ? B.ich1 : B.ich2, ich.x, y, ich.vy * .22 * ich.s, 2, ich.s); }
+    g.fillStyle = '#05070f'; g.fillRect(8, H - 14, W - 16, 8); g.fillStyle = luft < 25 ? A.t % 16 < 8 ? '#ff5a5f' : '#ffd166' : '#6fe8d5'; g.fillRect(9, H - 13, Math.max(0, luft / 100) * (W - 18), 6); A.schrift('Luft', 12, H - 21, '#f3e9d2', 11, 'left'); if (tasche.length) A.schrift(`Netz: ${tasche.reduce((a, b) => a + b.wert, 0)}`, W - 12, H - 21, '#ffd166', 12, 'right');
+  },
+});
+const PERLEN = [{ n: 'Weiße Perle', f: '#f3f0ff', wert: 10, last: 1, ab: 0 }, { n: 'Rosa Perle', f: '#ff9bd0', wert: 20, last: 1.2, ab: 300 }, { n: 'Goldperle', f: '#ffd166', wert: 40, last: 1.6, ab: 700 }, { n: 'Schwarze Perle', f: '#8a7ad8', wert: 80, last: 2, ab: 1200 }, { n: 'Mondperle', f: '#6fe8d5', wert: 150, last: 2.4, ab: 1900 }];
+const gewicht = () => tasche.reduce((a, b) => a + b.last, 0);
+const B = {
+  ich1: A.bild(['.......kk..', 'y......kffb', 'yy.rrrrkfbb', '.ffrrrrrff.', 'yy....ff...', 'y.......f..'], { f: '#e8ac7c', k: '#2b1d18' }), ich2: A.bild(['.......kk..', '..y....kffb', '.yyrrrrkfbb', '..frrrrrff.', '.yyf...ff..', '..y........'], { f: '#e8ac7c', k: '#2b1d18' }), boot: A.bild(['.......w.........', '.......ww........', '.......www.......', 'NNNNNNNNNNNNNNNNN', '.nnnnnnnnnnnnnnn.', '..NNNNNNNNNNNNN..']),
+  auf: A.bild(['.pppppp.', 'pPpPpPpp', 'pPpPpPpp', '........', '........', 'PmmmmmmP', '.PPPPPP.']), zu: A.bild(['.pppppp.', 'pPpPpPpp', 'pPpPpPpp', 'PPPPPPPP', 'pPpPpPpP', '.PPPPPP.']), qualle: A.bild(['..mmmm..', '.mwmmmm.', 'mwmmmmmm', 'mmmmmmmm', 'mpmpmpmp'], { m: '#ff9bd0', p: '#e070b0' }), hai: A.bild(['......S........', '.....SS........', 'S..SSSSSSSS....', 'SSSSSSSSSSSSS..', 'SSssSSSSSSkSSS.', 'S..ssssssssswww', '....SS..sss....', '.....S.........'], { S: '#5f7390', s: '#c4d0e0' }),
+  fisch0: A.bild(['o..ooo.', 'ooowook', 'o..ooo.']), fisch1: A.bild(['y.yyy..', 'yyykyyk', 'y.yyy..']), fisch2: A.bild(['b..bb..', 'bbbwbbk', 'b..bb..']),
+};
+function saee(y) {
+  const x = A.zahl(28, A.W - 28), z = Math.random(), t = y; dinge.push({ art: 'fisch', x: A.zahl(20, A.W - 20), y: y + A.zahl(-14, 14), y0: y, v: A.zahl(.25, .7) * A.wahl([-1, 1]), p: A.ganz(0, 2), t: 0 });
+  if (z < .4 || y === 90) { const l = PERLEN.filter(p => p.ab <= t); dinge.push({ art: 'muschel', x, y, y0: y, p: A.zahl(0, 6), t: 0, perle: l[Math.max(0, l.length - 1 - (Math.random() ** 2 * 3 | 0))] }); } else if (z < .47 && t > 200) dinge.push({ art: 'blase', x, y, y0: y, t: 0 });
+  if (Math.random() < Math.min(.34, t / 3600) && t > 160) { const art = A.wahl(['qualle', ...(t > 350 ? ['aal'] : []), ...(t > 600 && !dinge.some(d => d.art === 'hai' && Math.abs(d.y - y) < 260) ? ['hai'] : [])]); dinge.push({ art, x: A.zahl(30, A.W - 30), y, y0: y, t: 0, p: A.zahl(0, 6), v: A.wahl([-.6, .6]), links: Math.random() < .5 }); }
+}
+function verloren(t) { leben--; A.zeig('leben', leben); A.klang('aus'); A.ruettel(10); A.sag(A.W / 2, A.H * .4, t, '#ff9bb0', 17, 90); if (!leben) { ich.tot = true; return A.ende(`Tiefster Punkt: ${tiefste} Meter`); } tasche = []; ich.x = boot.x; ich.y = 26; ich.vx = ich.vy = 0; luft = 100; kam = 0; A.blitz('#05070f', 20); dinge = dinge.filter(d => d.y0 < 1200); for (const d of dinge) if (d.leer && Math.random() < .5) d.leer = false; }
+</script>
+</body>
+</html>

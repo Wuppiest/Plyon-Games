@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<script src="../../assets/speicher.js"></script>
+<meta charset="utf-8">
+<script src="../../assets/icons.js"></script>
+<script src="../../assets/arcade.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Lavalampe</title>
+</head>
+<body>
+<script>
+// Du heizt die Lampe: warme Blasen steigen, kalte sinken. Gleiche Farben verschmelzen, bis sie groß genug sind und platzen.
+let blasen, hitze, naechste, uhr, kette, stufe, voll, glueh, staub;
+const FARBEN = [['#ff5a5f', '#ffb3a8', '#b52a45'], ['#ffd166', '#fff0b8', '#c98a2a'], ['#6fe8d5', '#d0fff6', '#2fa598'], ['#c08cff', '#ead8ff', '#7a4fd0'], ['#7ad05a', '#d0ffb8', '#3f8a3c']];
+const A = Arcade({
+  name: 'lavalampe', titel: 'Lavalampe', farbe: '#ff7a8a', flaeche: 78000, form: [.62, .8],
+  hilfe: 'Halt {die Maus oder den Finger|den Finger} auf eine Blase: Sie wird warm und steigt. Kalte Blasen sinken. Bring gleiche Farben zusammen, dann verschmelzen sie, und große platzen. Läuft die Lampe über, ist Schluss.',
+  anzeige: { punkte: 'Punkte', stufe: 'Stufe', rekord: 'Rekord' },
+  start() { blasen = []; naechste = 60; kette = 0; stufe = 1; voll = 0; uhr = 0; glueh = 0; for (let i = 0; i < 6; i++) neu(A.zahl(A.H * .3, A.H * .8)); A.zeig('stufe', 1); },
+  schritt() {
+    uhr++; if (glueh > 0) glueh--; if (kette && A.t - kette.t > 110) kette = 0; const s = 1 + (uhr / 1500 | 0); if (s > stufe) { stufe = s; A.zeig('stufe', s); A.klang('level'); A.sag(A.W / 2, A.H * .4, s <= 5 ? s === 3 || s === 5 ? 'Eine neue Farbe!' : 'Es wird heißer' : 'Noch heißer', '#ffd166', 15, 70); }
+    if (--naechste <= 0) { neu(A.H - 24); naechste = Math.max(34, 126 - stufe * 9); }
+    if (A.taste.size) { const b = blasen[0]; void b; }
+    for (const b of blasen) {
+      const nah = A.zeiger.da && Math.hypot(A.zeiger.x - b.x, A.zeiger.y - b.y) < b.r + 26; if (nah) { b.warm = Math.min(1, b.warm + .035); const l = A.zeiger.x - b.x; b.vx += A.mitte(l * .004, -.06, .06); if (A.t % 8 === 0) A.ton(140 + b.warm * 260, .08, 'sine', .05); } else b.warm = Math.max(-1, b.warm - .006);
+      b.vy += -b.warm * .035 - .0; b.vx += Math.sin(uhr / 70 + b.p) * .003; b.vx *= .972; b.vy *= .965; b.x += b.vx; b.y += b.vy; b.wob += .08; b.druck *= .9; const w = innen(b.y), m = A.W / 2; if (b.x < m - w + b.r) { b.x = m - w + b.r; b.vx = Math.abs(b.vx) * .6; } if (b.x > m + w - b.r) { b.x = m + w - b.r; b.vx = -Math.abs(b.vx) * .6; } if (b.y > A.H - 22 - b.r) { b.y = A.H - 22 - b.r; b.vy *= -.2; } if (b.y < 22 + b.r) { b.y = 22 + b.r; b.vy = Math.abs(b.vy) * .3; b.warm = Math.min(b.warm, .2); }
+    }
+    for (let i = 0; i < blasen.length; i++) for (let j = i + 1; j < blasen.length; j++) {
+      const a = blasen[i], b = blasen[j]; if (a.weg || b.weg) continue; const x = b.x - a.x, y = b.y - a.y, d = Math.hypot(x, y) || 1, r = a.r + b.r; if (d > r) continue;
+      if (a.f === b.f && a.alt > 0 && b.alt > 0) { const g = a.r >= b.r ? a : b, k = g === a ? b : a; k.weg = true; g.x = (a.x * a.n + b.x * b.n) / (a.n + b.n); g.y = (a.y * a.n + b.y * b.n) / (a.n + b.n); g.n += k.n; g.r = radius(g.n); g.warm = (a.warm + b.warm) / 2; g.druck = 1; g.pflanze = 0; A.ton(240 + g.n * 50, .14, 'sine', .16, 480 + g.n * 60); A.plus(g.n * 2, g.x, g.y); if (g.n >= 5) platzt(g); } else { const u = (r - d) / 2 * .5; a.x -= x / d * u; a.y -= y / d * u; b.x += x / d * u; b.y += y / d * u; const v = (b.vx - a.vx) * x / d + (b.vy - a.vy) * y / d; if (v < 0) { a.vx += v * x / d * .5; a.vy += v * y / d * .5; b.vx -= v * x / d * .5; b.vy -= v * y / d * .5; } }
+    }
+    blasen = blasen.filter(b => !b.weg); for (const b of blasen) b.alt++; const inhalt = blasen.reduce((s, b) => s + b.r * b.r, 0) / (A.W * A.H * .085); voll += (inhalt - voll) * .06; if (voll > .86 && A.t % 30 === 0) A.ton(660, .1, 'square', .05); if (inhalt > 1) { A.klang('aus'); A.klang('boom'); A.ruettel(16); for (const b of blasen) A.funken(b.x, b.y, FARBEN[b.f], 14, 3); blasen = []; return A.ende(`Übergelaufen in Stufe ${stufe}`); }
+  },
+  male(g) {
+    const W = A.W, H = A.H, m = W / 2; g.fillStyle = '#2a1836'; g.fillRect(0, 0, W, H); for (let y = 0; y < H; y += 24) for (let x = (y / 24 % 2) * 14; x < W; x += 28) { g.fillStyle = '#351f44'; A.ring(x, y, 9, '#351f44', 2); g.fillRect(x - 1, y - 1, 3, 3); } g.fillStyle = '#5b3a24'; g.fillRect(0, H - 12, W, 12); g.fillStyle = '#7a5030'; g.fillRect(0, H - 12, W, 3);
+    for (let y = 10; y < H - 14; y += 2) { const w = innen(y) + 5, q = y / H; g.fillStyle = '#05070f'; g.fillRect(m - w - 2, y, w * 2 + 4, 2); g.fillStyle = '#8a6a9c'; g.fillRect(m - w, y, w * 2, 2); g.fillStyle = q > .82 ? '#8a3050' : q > .6 ? '#6e2850' : q > .35 ? '#54224c' : '#401c46'; g.fillRect(m - w + 4, y, w * 2 - 8, 2); }
+    g.fillStyle = '#ffb35c'; g.globalAlpha = .12 + Math.sin(A.t / 20) * .03 + glueh / 100; for (let i = 0; i < 4; i++) g.fillRect(m - innen(H - 30) + i * 7, H - 26 - i * 16, innen(H - 30) * 2 - i * 14, 26 + i * 4); g.globalAlpha = 1;
+    // weiche Blasen: gleiche Farben nah beieinander bekommen eine Brücke
+    for (const a of blasen) for (const b of blasen) if (a !== b && a.f === b.f && a.x < b.x) { const d = Math.hypot(a.x - b.x, a.y - b.y); if (d < a.r + b.r + 16) { const n = Math.min(a.r, b.r) * .5 * (1 - Math.max(0, d - a.r - b.r) / 16); for (let i = 0; i <= 8; i++) A.kreis(a.x + (b.x - a.x) * i / 8, a.y + (b.y - a.y) * i / 8, n, FARBEN[a.f][0]); } }
+    for (const b of blasen) { const [f, h, d] = FARBEN[b.f], r = b.r + Math.sin(b.wob) * .8 + b.druck * 5; A.kreis(b.x, b.y + 1, r, d); A.kreis(b.x, b.y - 1, r - 1, f); A.kreis(b.x - r * .3, b.y - r * .4, r * .28, h); if (b.n > 1) for (let i = 0; i < b.n - 1; i++) { g.fillStyle = d; g.fillRect(b.x - b.n * 2 + 2 + i * 4, b.y + r * .35, 2, 2); } if (b.warm > .1) { g.globalAlpha = Math.min(.8, b.warm); A.ring(b.x, b.y, r + 2, '#ffd166'); g.globalAlpha = 1; } }
+    if (A.zeiger.da) { for (let i = 0; i < 3; i++) A.ring(A.zeiger.x, A.zeiger.y, 14 + (i * 9 + A.t) % 27, i % 2 ? '#ff9a3d' : '#ffd166'); }
+    g.fillStyle = '#05070f'; g.fillRect(m - 58, H - 13, 116, 9); g.fillStyle = '#c9a24a'; for (const y of [0, H - 26]) { const w = innen(y ? H - 24 : 14) + 9; g.fillStyle = '#7d92cc'; g.fillRect(m - w, y, w * 2, 13); g.fillStyle = '#d5def2'; g.fillRect(m - w, y, w * 2, 4); }
+    const w = W - 24; g.fillStyle = '#05070f'; g.fillRect(12, H - 9, w, 7); g.fillStyle = voll > .86 ? A.t % 14 < 7 ? '#ff5a5f' : '#fff' : voll > .6 ? '#ffd166' : '#6fe8d5'; g.fillRect(13, H - 8, Math.min(1, voll) * (w - 2), 5); if (A.t < 200 && uhr < 200) A.schrift('Halten macht warm', m, H * .16, '#ffe9ae', 13);
+  },
+});
+const innen = y => { const q = y / A.H; return A.W * (.3 + .17 * Math.sin(Math.min(1, q * 1.15) * Math.PI * .62)) - 4; }, radius = n => 11 + Math.sqrt(n) * 5.4;
+function neu(y) { const f = A.ganz(0, Math.min(4, 1 + (stufe >= 1) + (stufe >= 3) + (stufe >= 5))), w = innen(y) - 22; blasen.push({ x: A.W / 2 + A.zahl(-w, w), y, vx: 0, vy: -.3, f: Math.min(f, 4), n: 1, r: radius(1), warm: A.zahl(-.2, .9), p: A.zahl(0, 6), wob: 0, druck: .6, alt: -20 }); A.ton(120, .15, 'sine', .08, 200); }
+function platzt(b) { b.weg = true; kette = { n: (kette ? kette.n : 0) + 1, t: A.t }; const n = b.n * 20 * kette.n; A.plus(n, b.x, b.y, '#ffd166'); if (kette.n > 1) A.sag(b.x, b.y - 18, `${kette.n}er Kette!`, '#6fe8d5', 15, 60); A.klang('boom'); A.klang('extra'); A.ruettel(7); glueh = 20; A.funken(b.x, b.y, FARBEN[b.f], 60, 4); for (const q of blasen) if (q !== b) { const x = q.x - b.x, y = q.y - b.y, d = Math.hypot(x, y) || 1; if (d < 110) { q.vx += x / d * (110 - d) / 22; q.vy += y / d * (110 - d) / 22; } } }
+</script>
+</body>
+</html>

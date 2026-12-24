@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<script src="../../assets/speicher.js"></script>
+<meta charset="utf-8">
+<script src="../../assets/icons.js"></script>
+<script src="../../assets/arcade.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bumerang</title>
+</head>
+<body>
+<script>
+// Ein einziger Bumerang. Solange er fliegt, kannst du nur ausweichen. Er kommt immer zurück, und auf dem Rückweg trifft er auch.
+let ich, wurf, feinde, welle, leben, offen, serie, blink, beute, kraft, boden;
+const A = Arcade({
+  name: 'bumerang', titel: 'Bumerang', farbe: '#ffb35c', flaeche: 84000, form: [.64, 1.5],
+  hilfe: '{Laufen mit WASD oder Pfeilen, Klick wirft zur Maus.|Halten und ziehen: laufen. Kurz tippen: werfen, dahin wo du tippst.} Der Bumerang kommt zurück. Fang ihn, dann kannst du wieder werfen. Mehrere Treffer in einem Wurf zählen mehr!',
+  anzeige: { punkte: 'Punkte', welle: 'Welle', leben: 'Leben', rekord: 'Rekord' },
+  start() { ich = { x: A.W / 2, y: A.H * .6, s: 1, vx: 0, vy: 0 }; wurf = null; feinde = []; welle = 0; leben = 4; A.maxLeben = 4; serie = 0; blink = 0; beute = []; kraft = {}; A.zeig('leben', 4); this.d = null; malBoden(); neueWelle(); },
+  tipp(x, y) { if (!A.zeiger.finger) return wirf(x, y); this.d = { x, y, t: A.t }; },
+  auf(x, y) { const d = this.d; this.d = null; if (d && A.zeiger.finger && A.t - d.t < 14 && Math.hypot(x - d.x, y - d.y) < 12) wirf(x, y); },
+  taste(c) { if (c === 'Space') { const f = feinde.filter(q => !q.neu).sort((a, b) => Math.hypot(a.x - ich.x, a.y - ich.y) - Math.hypot(b.x - ich.x, b.y - ich.y))[0]; wirf(f ? f.x : ich.x + ich.s * 60, f ? f.y : ich.y); } },
+  schritt() {
+    if (blink > 0) blink--; for (const n in kraft) if (kraft[n] > 0) kraft[n]--;
+    let dx = (A.rechts ? 1 : 0) - (A.links ? 1 : 0), dy = (A.runter ? 1 : 0) - (A.hoch ? 1 : 0), v = 1.75; if (this.d && A.zeiger.da && A.zeiger.finger) { const a = A.zeiger.x - this.d.x, b = A.zeiger.y - this.d.y, l = Math.hypot(a, b); if (l > 7) { dx = a / l; dy = b / l; if (l > 34) { this.d.x = A.zeiger.x - dx * 34; this.d.y = A.zeiger.y - dy * 34; } } }
+    const l = Math.hypot(dx, dy); if (l > 1) { dx /= l; dy /= l; } ich.vx += (dx * v - ich.vx) * .3; ich.vy += (dy * v - ich.vy) * .3; ich.x = A.mitte(ich.x + ich.vx, 12, A.W - 12); ich.y = A.mitte(ich.y + ich.vy, 14, A.H - 12); if (Math.abs(dx) > .2) ich.s = Math.sign(dx);
+    if (wurf) {
+      const w = wurf; w.t++; w.dreh += .55; if (w.t < w.hin) { w.vx *= .972; w.vy *= .972; } else { const a = ich.x - w.x, b = ich.y - w.y, d = Math.hypot(a, b) || 1, z = Math.min(5.4, 1 + (w.t - w.hin) * .13); w.vx += (a / d * z - w.vx) * .13; w.vy += (b / d * z - w.vy) * .13; if (d < 14) { wurf = null; A.ton(620, .06, 'square', .06, 900); if (w.n > 1) A.sag(ich.x, ich.y - 22, `${w.n} Treffer!`, '#ffd166', 14); if (!w.n) serie = 0; } }
+      if (wurf) { w.x += w.vx; w.y += w.vy; if (w.x < 6 || w.x > A.W - 6) { w.vx *= -.8; w.x = A.mitte(w.x, 6, A.W - 6); } if (w.y < 6 || w.y > A.H - 6) { w.vy *= -.8; w.y = A.mitte(w.y, 6, A.H - 6); } w.spur.push([w.x, w.y]); if (w.spur.length > 9) w.spur.shift(); if (w.t % 7 === 0) A.ton(180 + w.t % 3 * 20, .03, 'triangle', .05); }
+    }
+    for (const f of feinde) {
+      if (f.neu > 0) { f.neu--; continue; } f.t++; const a = ich.x - f.x, b = ich.y - f.y, d = Math.hypot(a, b) || 1; if (f.stoss > 0) { f.stoss--; f.x += f.sx; f.y += f.sy; f.sx *= .9; f.sy *= .9; } else BEWEG[f.art](f, a / d, b / d, d); f.x = A.mitte(f.x, 10, A.W - 10); f.y = A.mitte(f.y, 10, A.H - 10);
+      for (const q of feinde) if (q !== f && !q.neu) { const u = f.x - q.x, w = f.y - q.y, e = Math.hypot(u, w) || 1; if (e < 14) { f.x += u / e * .4; f.y += w / e * .4; } }
+      const r = f.art === 'panzer' ? 15 : 12, g = kraft.gross > 0 ? 8 : 0; if (wurf && Math.hypot(wurf.x - f.x, wurf.y - f.y) < r + 3 + g && !(f.sicher > A.t)) {
+        f.sicher = A.t + 16; if (f.art === 'panzer' && f.vorn && (wurf.vx * f.vorn[0] + wurf.vy * f.vorn[1]) < 0 && f.leben > 0) { A.ton(900, .08, 'square', .05); A.sag(f.x, f.y - 16, 'Klonk', '#d5def2', 11); A.funken(f.x, f.y, '#d5def2', 7, 1.6); if (wurf.t < wurf.hin) wurf.t = wurf.hin; continue; }
+        f.leben--; f.stoss = 10; f.sx = wurf.vx * .7; f.sy = wurf.vy * .7; wurf.n++; A.klang('treffer', wurf.n * 2); if (f.leben <= 0) { f.weg = true; serie++; const n = f.wert * wurf.n; A.plus(n, f.x, f.y - 14, wurf.n > 1 ? '#ffd166' : '#f3e9d2'); A.klang('muenze', Math.min(12, wurf.n * 3)); A.funken(f.x, f.y, FARBE[f.art], 20, 2.6); if (f.art === 'mutter') for (let i = 0; i < 3; i++) feinde.push({ art: 'kaefer', x: f.x + A.zahl(-12, 12), y: f.y + A.zahl(-12, 12), leben: 1, wert: 5, t: 0, neu: 0, sicher: A.t + 20 }); if (Math.random() < .09) beute.push({ x: f.x, y: f.y, art: A.wahl(leben < 4 ? ['herz', 'gross', 'schnell'] : ['gross', 'schnell']), z: 480 }); }
+      }
+      if (!f.weg && d < 14 && !blink) { leben--; A.zeig('leben', leben); blink = 90; serie = 0; A.klang('boom'); A.ruettel(12); A.blitz('#ff5a5f'); f.stoss = 14; f.sx = -a / d * 5; f.sy = -b / d * 5; if (!leben) { ich.tot = true; A.funken(ich.x, ich.y, ['#ffb35c', '#fff'], 40, 3.5); A.klang('aus'); return A.ende(`Welle ${welle}`); } }
+    }
+    feinde = feinde.filter(f => !f.weg); for (const b of beute) { b.z--; if (Math.hypot(b.x - ich.x, b.y - ich.y) < 15) { b.z = 0; A.klang('extra'); if (b.art === 'herz') { leben = Math.min(4, leben + 1); A.zeig('leben', leben); } else kraft[b.art] = 600; A.sag(b.x, b.y - 12, { herz: 'Ein Leben', gross: 'Riesenbumerang', schnell: 'Zwei Würfe weit' }[b.art], '#6fe8d5'); } } beute = beute.filter(b => b.z > 0);
+    if (!feinde.length && --offen <= 0) neueWelle();
+  },
+  male(g) {
+    g.drawImage(boden, 0, 0); for (const b of beute) if (b.z > 100 || b.z % 12 < 7) { A.ring(b.x, b.y, 11 + Math.sin(A.t / 8), '#6fe8d5'); A.setz(B[b.art], b.x, b.y, 0, 1.6); }
+    const L = [...feinde, { ich: true, y: ich.y }].sort((a, b) => a.y - b.y);
+    for (const f of L) { if (f.ich) { if (ich.tot || blink % 8 > 3) continue; g.globalAlpha = .3; A.kreis(ich.x, ich.y + 9, 7, '#05070f'); g.globalAlpha = 1; const h = Math.hypot(ich.vx, ich.vy) > .4 && A.t >> 2 & 1; A.setz(wurf ? B.ohne : B.ich, ich.x, ich.y - h, 0, 2, ich.s); continue; } if (f.neu > 0) { A.ring(f.x, f.y, f.neu / 4, '#ff9a3d', 2); A.kreis(f.x, f.y, 4 + (50 - f.neu) / 12, '#5b3a1f'); continue; } g.globalAlpha = .3; A.kreis(f.x, f.y + 8, f.art === 'panzer' || f.art === 'mutter' ? 10 : 7, '#05070f'); g.globalAlpha = f.art === 'geist' && f.t % 160 > 100 ? .35 : 1; A.setz(B[f.art], f.x, f.y - (f.t >> 3 & 1), 0, 2, ich.x > f.x ? 1 : -1); g.globalAlpha = 1; if (f.lad > 0 && f.lad % 6 < 3) A.ring(f.x, f.y, 14, '#ff5a5f', 2); if (f.vorn) { A.linie(f.x + f.vorn[0] * 13 - f.vorn[1] * 8, f.y + f.vorn[1] * 13 + f.vorn[0] * 8, f.x + f.vorn[0] * 13 + f.vorn[1] * 8, f.y + f.vorn[1] * 13 - f.vorn[0] * 8, '#d5def2', 3); } }
+    if (wurf) { wurf.spur.forEach(([x, y], i) => { g.globalAlpha = i / 18; A.kreis(x, y, kraft.gross > 0 ? 9 : 5, '#ffd166'); }); g.globalAlpha = 1; g.save(); g.translate(wurf.x | 0, wurf.y | 0); g.rotate(wurf.dreh); const m = kraft.gross > 0 ? 3.4 : 2; g.scale(m, m); g.imageSmoothingEnabled = false; g.drawImage(B.bumerang, -4, -4); g.restore(); if (wurf.t > wurf.hin) A.ring(ich.x, ich.y, 14, '#5b7a4a'); }
+    else if (!A.zeiger.finger && A.zeiger.bewegt > 0 && !ich.tot) { const a = A.zeiger.x - ich.x, b = A.zeiger.y - ich.y, d = Math.hypot(a, b) || 1; for (let i = 18; i < Math.min(d, 110); i += 9) { g.fillStyle = '#fff'; g.globalAlpha = .5; g.fillRect(ich.x + a / d * i, ich.y + b / d * i, 2, 2); } g.globalAlpha = 1; }
+  },
+});
+const FARBE = { kaefer: ['#a5402c', '#ff9a3d'], hund: ['#d9891f', '#ffe9b8'], echse: ['#4fae6a', '#a5ec6a'], panzer: ['#8b97b8', '#d5def2'], geist: ['#c9a8ff', '#fff'], mutter: ['#b52a45', '#ff9bb0'] };
+const BEWEG = {
+  kaefer(f, a, b) { const v = .62 + welle * .02; f.x += a * v; f.y += b * v; }, hund(f, a, b, d) { if (f.lad > 0) { if (--f.lad === 0) { f.stoss = 26; f.sx = a * 5.4; f.sy = b * 5.4; f.pause = 60; A.ton(260, .15, 'sawtooth', .05, 90); } } else if (f.pause > 0) f.pause--; else if (d < 95) f.lad = 32; else { f.x += a * .75; f.y += b * .75; } },
+  echse(f, a, b, d) { const w = Math.sin(f.t / 22) * 1.3; f.x += (a * .8 - b * w) * .9; f.y += (b * .8 + a * w) * .9; }, panzer(f, a, b) { f.vorn ??= [a, b]; f.vorn[0] += (a - f.vorn[0]) * .022; f.vorn[1] += (b - f.vorn[1]) * .022; const l = Math.hypot(...f.vorn) || 1; f.vorn = f.vorn.map(v => v / l); f.x += a * .4; f.y += b * .4; }, geist(f, a, b) { const v = f.t % 160 > 100 ? 1.5 : .45; f.x += a * v; f.y += b * v; }, mutter(f, a, b) { f.x += a * .34; f.y += b * .34; },
+};
+const HELD = ['.kkkk..', 'kkkkkk.', '.rrrrr.', '.fkfkf.', '.fffff.', '.bbbbb.', 'fbwbwbf', '.bbbbb.', '.N...N.'], F = { f: '#a8683c', k: '#2b1d18' };
+const B = {
+  ich: A.bild(['.kkkk...y', 'kkkkkk.yy', '.rrrrr.y.', '.fkfkf.yy', '.fffff..y', '.bbbbbff.', 'fbwbwb...', '.bbbbb...', '.N...N...'], F), ohne: A.bild(HELD, F), bumerang: A.bild(['yyyyy...', 'yYYYyy..', 'yy.YYyy.', '......yy', '......Yy', '......yy', '.....yyY', '.....yy.']),
+  kaefer: A.bild(['k.....k', '.kRRRk.', 'RRRkRRR', 'RoRkRoR', 'RRRkRRR', '.RRkRR.', 'k.k.k.k']), hund: A.bild(['Y..Y.....', 'YYYYY...Y', 'YkYkY..Y.', 'YYYYYYYY.', '.wrwYYYY.', '...YYYYY.', '...Y..Y..']), echse: A.bild(['.gg......', 'gkggG....', 'gggggGG..', '..GggggG.', '.g.GG.gGG', '......G.G']), panzer: A.bild(['..SSSS..', '.SssssS.', 'SsSSSSsS', 'SsSkkSsS', 'SsssssssS', 'SSsSSsSS', '.kk..kk.']), geist: A.bild(['..www..', '.wwwww.', 'wwkwkww', 'wwwwwww', 'wpwkwpw', 'wwwwwww', 'w.w.w.w']), mutter: A.bild(['.k.....k.', '..RRRRR..', '.RmRmRmR.', 'RRkRRRkRR', 'RmRRRRRmR', 'RRRmmmRRR', '.RRRRRRR.', 'k.k.k.k.k']),
+  herz: A.bild(['.rr.rr.', 'rwrrrrr', 'rrrrrrr', '.rrrrr.', '..rrr..', '...r...']), gross: A.bild(['yyyyy..', 'yYYYyy.', '....Yyy', '.....yy', '....yyY', '....yy.']), schnell: A.bild(['...yy', '..yy.', '.yyyy', '..yy.', '.yy..', 'yy...']),
+};
+function wirf(x, y) { if (wurf) return; const a = x - ich.x, b = y - ich.y, d = Math.hypot(a, b) || 1, v = 6.4 * (kraft.schnell > 0 ? 1.25 : 1); ich.s = Math.sign(a) || 1; wurf = { x: ich.x, y: ich.y, vx: a / d * v, vy: b / d * v, t: 0, hin: kraft.schnell > 0 ? 40 : 31, dreh: 0, n: 0, spur: [] }; A.ton(420, .12, 'square', .05, 760); }
+function neueWelle() {
+  welle++; A.zeig('welle', welle); offen = 40; const art = ['kaefer', 'kaefer', ...(welle > 1 ? ['hund'] : []), ...(welle > 2 ? ['echse', 'echse'] : []), ...(welle > 4 ? ['panzer'] : []), ...(welle > 5 ? ['geist'] : []), ...(welle > 6 ? ['mutter'] : [])]; const n = Math.min(17, 2 + Math.ceil(welle * 1.25));
+  for (let i = 0; i < n; i++) { let x, y, v = 0; do { x = A.zahl(16, A.W - 16); y = A.zahl(16, A.H - 16); } while (Math.hypot(x - ich.x, y - ich.y) < 88 && v++ < 40); const a = i < 2 && welle > 2 ? art[art.length - 1] : A.wahl(art); feinde.push({ art: a, x, y, leben: a === 'panzer' || a === 'mutter' ? 2 : 1, wert: { kaefer: 5, hund: 10, echse: 10, panzer: 20, geist: 15, mutter: 20 }[a], t: A.ganz(0, 80), neu: 50 + i * 12 }); }
+  if (welle > 1) { A.sag(A.W / 2, A.H * .35, `Welle ${welle}`, '#ffb35c', 18, 70); A.klang('level'); A.plus(welle * 5); }
+}
+function malBoden() { boden = document.createElement('canvas'); boden.width = A.W; boden.height = A.H; const g = boden.getContext('2d'); g.fillStyle = '#8a4a2a'; g.fillRect(0, 0, A.W, A.H); for (let i = 0; i < A.W * A.H / 60; i++) { g.fillStyle = A.wahl(['#96522e', '#7d4226', '#a35c36']); g.fillRect(Math.random() * A.W | 0, Math.random() * A.H | 0, A.ganz(2, 6), 1); } for (let i = 0; i < 9; i++) { const x = A.zahl(10, A.W - 10) | 0, y = A.zahl(10, A.H - 10) | 0; g.fillStyle = '#6b3820'; g.fillRect(x - 1, y + 1, 12, 6); g.fillStyle = '#b87048'; g.fillRect(x, y, 10, 5); g.fillStyle = '#d08e60'; g.fillRect(x + 1, y, 6, 1); } for (let i = 0; i < 12; i++) { const x = A.zahl(4, A.W - 8) | 0, y = A.zahl(4, A.H - 8) | 0; g.fillStyle = '#b8a04a'; for (const [a, h] of [[0, 4], [2, 7], [4, 5]]) g.fillRect(x + a, y - h, 1, h); } g.fillStyle = '#5b2f1a'; g.fillRect(0, 0, A.W, 4); g.fillRect(0, A.H - 4, A.W, 4); g.fillRect(0, 0, 4, A.H); g.fillRect(A.W - 4, 0, 4, A.H); }
+</script>
+</body>
+</html>

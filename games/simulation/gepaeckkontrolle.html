@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<script src="../../assets/speicher.js"></script>
+<meta charset="utf-8">
+<script src="../../assets/icons.js"></script>
+<script src="../../assets/arcade.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gepäckkontrolle</title>
+</head>
+<body>
+<script>
+// Schau durch die Koffer und winke nur durch, was erlaubt ist. Jeden Tag kommt eine Regel dazu.
+let tag, koffer, fertig, leben, regeln, licht, uhr, stand, zeigRegel, serie, geld;
+const A = Arcade({
+  name: 'gepaeckkontrolle', titel: 'Gepäckkontrolle', farbe: '#6fe8d5', w: 256, h: 310, wahlHoehe: 74,
+  hilfe: 'Im Röntgenbild siehst du, was im Koffer steckt. Ist etwas Verbotenes drin, halt ihn an, sonst lass ihn durch. {Pfeil links hält an, Pfeil rechts lässt durch.|Unten sind die beiden Knöpfe.} Jeden Tag kommt eine Regel dazu, also lies das Schild!',
+  anzeige: { punkte: 'Punkte', tag: 'Tag', leben: 'Chancen', rekord: 'Rekord' },
+  start() { tag = 0; leben = 3; serie = 0; A.zeig('leben', 3); neuerTag(); },
+  knopf(i) { if (stand === 'pruefen' && koffer.x > 100) urteil(i === 0); }, taste(c) { if (stand !== 'pruefen' || koffer.x < 100) return; if (c === 'ArrowLeft' || c === 'KeyA') urteil(true); if (c === 'ArrowRight' || c === 'KeyD') urteil(false); },
+  schritt() {
+    licht *= .94; if (zeigRegel > 0) { zeigRegel--; return; }
+    if (stand === 'pruefen') { if (koffer.x < 128) koffer.x = Math.min(128, koffer.x + 4.5 + tag * .2); else if (--uhr <= 0) { A.sag(128, 120, 'Zu langsam!', '#ff9bb0', 16, 60); falsch(); } else if (uhr < 150 && uhr % 50 === 0) A.ton(700, .05); }
+    else { koffer.x += koffer.stop || koffer.falsch && stand > 34 ? 0 : 7; if (koffer.stop) koffer.y += 6; if (--stand === 0) { if (fertig >= ziel()) neuerTag(); else neuerKoffer(); } }
+  },
+  male(g) {
+    const W = 256, H = 310; g.fillStyle = '#23304f'; g.fillRect(0, 0, W, H); for (let i = 0; i < 7; i++) { g.fillStyle = '#1d2944'; g.fillRect(i * 40 - 4, 0, 3, H); }
+    g.fillStyle = '#05070f'; g.fillRect(8, 8, W - 16, 60); g.fillStyle = '#122a26'; g.fillRect(10, 10, W - 20, 56); A.schrift(`Tag ${tag}: Heute verboten`, 17, 21, '#6fe8d5', 12, 'left'); const n = regeln.length, b = Math.min(38, (W - 32) / n); regeln.forEach((r, i) => { const x = 28 + i * b; g.fillStyle = '#1b3f39'; g.fillRect(x - 15, 31, 30, 31); r.bild ? zeichne(g, r.bild, x, 46, .82, '#ff9bb0') : A.schrift(r.kurz, x, 47, '#ff9bb0', 11); });
+    g.fillStyle = '#05070f'; g.fillRect(0, 226, W, 34); g.fillStyle = '#3a4256'; g.fillRect(0, 228, W, 26); g.fillStyle = '#2b3243'; const v = zeigRegel || koffer.x >= 128 && stand === 'pruefen' ? 0 : A.t * 5 % 20; for (let x = -20 + v; x < W; x += 20) g.fillRect(x, 230, 9, 22); for (let x = 10; x < W; x += 34) { A.kreis(x, 266, 6, '#4a5578'); A.kreis(x, 266, 2, '#1d2944'); }
+    const k = koffer; if (!k.stop || k.y < 300) { g.save(); g.beginPath(); g.rect(24, 76, 208, 200); g.clip(); koff(g, k, false); g.restore(); g.save(); g.beginPath(); g.rect(0, 76, 24, 190); g.rect(232, 76, 24, 190); g.clip(); koff(g, k, false); g.restore(); }
+    // Röntgenfenster
+    g.save(); g.beginPath(); g.rect(30, 82, 196, 144); g.clip(); g.fillStyle = '#081a1c'; g.fillRect(30, 82, 196, 144); g.fillStyle = '#0e2a2c'; for (let y = 82 + A.t / 3 % 8; y < 226; y += 8) g.fillRect(30, y, 196, 1); koff(g, k, true); if (stand === 'pruefen') { const y = 82 + (A.t * 1.4 % 144); g.fillStyle = 'rgba(111,232,213,.2)'; g.fillRect(30, y - 10, 196, 10); g.fillStyle = '#6fe8d5'; g.fillRect(30, y, 196, 1); } g.restore();
+    g.strokeStyle = '#05070f'; g.lineWidth = 8; g.strokeRect(28, 80, 200, 148); g.strokeStyle = '#8b97b8'; g.lineWidth = 4; g.strokeRect(28, 80, 200, 148);
+    if (licht > .05) { g.globalAlpha = Math.min(.5, licht); g.fillStyle = koffer.gut ? '#a5ec6a' : '#ff5a5f'; g.fillRect(30, 82, 196, 144); g.globalAlpha = 1; }
+    g.fillStyle = '#05070f'; g.fillRect(12, 282, W - 24, 9); g.fillStyle = uhr < 150 ? '#ff5a5f' : '#ffd166'; g.fillRect(13, 283, Math.max(0, uhr / k.zeit) * (W - 26), 7); A.schrift(`Koffer ${Math.min(fertig + 1, ziel())} von ${ziel()}`, 14, 301, '#a3aecb', 12, 'left'); A.schrift(k.land, W - 14, 301, k.pass, 12, 'right');
+    if (zeigRegel > 0) { g.fillStyle = 'rgba(5,7,15,.86)'; g.fillRect(14, 106, W - 28, 110); A.schrift(`Tag ${tag}`, 128, 128, '#ffd166', 22); A.schrift(tag > REGELN.length ? 'Heute wird es hektisch' : 'Neu verboten:', 128, 152, '#f3e9d2', 13); const r = regeln[regeln.length - 1]; if (tag <= REGELN.length) { if (r.bild) zeichne(g, r.bild, 128, 176, 1.3, '#ff9bb0'); A.schrift(r.name, 128, r.bild ? 203 : 178, '#ff9bb0', 14); } }
+  },
+});
+// Dinge als kleine Umrisse, 16 bis 24 breit
+const DING = {
+  hemd: ['.bb..bb.', 'bbbbbbbb', 'bbbbbbbb', '.bbbbbb.', '.bbbbbb.', '.bbbbbb.', '.bbbbbb.'], buch: ['bbbbbb', 'bwwwwb', 'bbbbbb', 'bbbbbb', 'bbbbbb', 'bwwwwb'], schuh: ['.ooo....', '.oooo...', '.ooooooo', 'oooooooo', 'YYYYYYYY'], kamm: ['oooooooooo', 'oooooooooo', 'o.o.o.o.o.', 'o.o.o.o.o.'], teddy: ['.o....o.', 'oooooooo', '.okooko.', '.oooooo.', '..oyyo..', 'oooooooo', '.oooooo.', '.oo..oo.'], ball: ['..oo..', '.oooo.', 'oowwoo', 'oowwoo', '.oooo.', '..oo..'], handy: ['bbbbb', 'bwwwb', 'bwwwb', 'bwwwb', 'bwwwb', 'bbybb'], brille: ['bbb..bbb', 'b.bbbb.b', 'b.b..b.b', 'bbb..bbb'], apfel: ['...N..', '.oo.oo.', 'ooooooo', 'ooooooo', '.ooooo.', '..o.o..'],
+  messer: ['.......ww', '......www', '.....www.', '....www..', 'N..www...', 'NNNw.....', '.NNN.....', 'NN.NN....', 'N........'], flasche: ['..bb..', '..bb..', '.bbbb.', 'bbbbbb', 'btttTb', 'bttttb', 'bttttb', 'bbbbbb'], schlange: ['.ggg.....', 'gkggg....', '.gg.gg...', '....gg...', '.gggg.ggg', 'ggg..gg.g', 'gggggg..g'], bombe: ['......y', '.....N.', '..www..', '.wwwww.', 'wwwwwww', 'wwwwwww', '.wwwww.', '..www..'], kaese: ['.....yy', '...yyyy', '.yyyyyy', 'yyYyyyy', 'yyyyyYy', 'yyyyyyy'], gold: ['.YYYYYY.', 'YyyyyyyY', 'YyyyyyyY', 'YYYYYYYY'], schere: ['w....w', '.w..w.', '..ww..', '..ww..', '.oooo.', 'o.oo.o', 'oo..oo'], kaktus: ['..gg...', 'g.gg...', 'g.gg.g.', 'gggg.g.', '..gggg.', '..gg...', '.NNNN..', '.NNNN..'],
+};
+const HARMLOS = ['hemd', 'buch', 'schuh', 'kamm', 'teddy', 'ball', 'handy', 'brille', 'apfel'];
+const REGELN = [{ bild: 'messer', name: 'Messer' }, { bild: 'bombe', name: 'Bomben' }, { bild: 'flasche', name: 'Flaschen' }, { bild: 'schlange', name: 'Schlangen' }, { bild: 'kaese', name: 'Stinkekäse' }, { bild: 'schere', name: 'Scheren' }, { bild: 'gold', name: 'Goldbarren' }, { bild: 'handy', name: 'Handys' }, { bild: 'kaktus', name: 'Kakteen' }];
+const LAENDER = [['Aus Nordland', '#6fc8ff'], ['Aus Palmia', '#a5ec6a'], ['Aus Tüftelheim', '#ffd166'], ['Aus Südsee', '#ff9bb0']];
+const BILD = {}, bildVon = (n, f) => BILD[n + (f || '')] ??= A.bild(DING[n], f ? Object.fromEntries([...'wbBoyYgtTNkrs'].map(c => [c, c === 'k' ? '#122a26' : f])) : { b: '#4fa3d8', o: '#e09a4a', w: '#2f5fd0', N: '#c97a3a', y: '#f0b85a', Y: '#d08a30', g: '#5fc070', t: '#6fc8e8', T: '#a8e0f4', k: '#0b2a2c' });
+function zeichne(g, n, x, y, mal, f, dreh = 0) { A.setz(bildVon(n, f), x, y, dreh, mal * 2); }
+function koff(g, k, roent) {
+  const x = k.x, y = k.y, b = k.b, h = k.h; if (!roent) { g.fillStyle = '#05070f'; g.fillRect(x - b / 2 - 1, y - h / 2 - 1, b + 2, h + 2); g.fillStyle = k.farbe; g.fillRect(x - b / 2, y - h / 2, b, h); g.fillStyle = 'rgba(255,255,255,.2)'; g.fillRect(x - b / 2, y - h / 2, b, 5); return; }
+  g.fillStyle = 'rgba(95,190,180,.2)'; g.fillRect(x - b / 2, y - h / 2, b, h); g.strokeStyle = '#4fae9f'; g.lineWidth = 2; g.strokeRect(x - b / 2 + 1, y - h / 2 + 1, b - 2, h - 2); g.strokeRect(x - 14, y - h / 2 - 8, 28, 9); for (const s of [-1, 1]) { g.fillStyle = '#2f7a70'; g.fillRect(x + s * b * .3 - 3, y - h / 2, 6, 9); }
+  for (const d of k.dinge) { g.globalAlpha = .82; zeichne(g, d.n, x + d.x, y + d.y, d.gross, null, d.dreh); g.globalAlpha = 1; if (k.falsch && regeln.some(r => r.bild === d.n) && A.t % 14 < 9) { g.strokeStyle = '#ff5a5f'; g.lineWidth = 2; g.strokeRect(x + d.x - 15, y + d.y - 15, 30, 30); } }
+}
+const ziel = () => 6 + Math.min(8, tag);
+function neuerTag() { tag++; A.zeig('tag', tag); regeln = REGELN.slice(0, tag); fertig = 0; zeigRegel = 130; licht = 0; if (tag > 1) { A.plus(50, 128, 250, '#a5ec6a'); A.klang('level'); if (tag % 3 === 1 && leben < 3) { leben++; A.zeig('leben', leben); } } neuerKoffer(); A.knoepfe([{ t: 'Anhalten', u: 'verboten', art: 'falsch' }, { t: 'Durchlassen', u: 'alles gut', art: 'gut' }], 2); }
+function neuerKoffer() {
+  stand = 'pruefen'; const n = Math.min(8, 3 + (tag * .7 | 0)), b = Math.min(182, 112 + n * 9), h = Math.min(126, 84 + n * 5), boese = Math.random() < .46, verboten = regeln.map(r => r.bild), erlaubt = [...HARMLOS, ...REGELN.map(r => r.bild)].filter(d => !verboten.includes(d)), dinge = []; const [land, pass] = A.wahl(LAENDER);
+  for (let v = 0; dinge.length < n && v < 400; v++) { const d = { n: A.wahl(Math.random() < .3 ? erlaubt : erlaubt.filter(e => HARMLOS.includes(e))), x: A.zahl(-b / 2 + 18, b / 2 - 18), y: A.zahl(-h / 2 + 18, h / 2 - 16), dreh: A.ganz(0, 3) * 1.5708 * (tag > 1) + (tag > 4 ? A.zahl(-.5, .5) : 0), gross: 1 }; const m = v > 250 ? 19 : 26 - Math.min(5, tag * .6); if (dinge.every(q => Math.hypot(q.x - d.x, q.y - d.y) > m)) dinge.push(d); }
+  if (boese) dinge[A.ganz(0, dinge.length - 1)].n = Math.random() < .45 ? verboten[verboten.length - 1] : A.wahl(verboten);
+  const zeit = Math.max(210, 560 - tag * 32); koffer = { x: -110, y: 158, b, h, dinge, boese, farbe: A.wahl(['#b5653a', '#4f63a3', '#b52a45', '#4fae6a', '#7a4fd0', '#c2842a']), zeit, land, pass }; uhr = zeit; A.ton(160, .2, 'triangle', .07, 220);
+}
+function urteil(halt) {
+  if (halt === koffer.boese) { serie++; koffer.gut = true; const n = 10 + Math.round(uhr / koffer.zeit * 10) + Math.min(serie, 10); A.plus(n, 128, 110, '#a5ec6a'); A.klang('muenze', Math.min(serie, 12)); if (halt) { A.sag(128, 136, 'Erwischt!', '#6fe8d5', 15); } if (serie % 10 === 0) A.sag(128, 160, `${serie} richtig in Folge`, '#ffd166', 14, 70); licht = .5; fertig++; koffer.stop = halt; stand = 34; } else falsch();
+}
+function falsch() { serie = 0; leben--; A.zeig('leben', leben); koffer.falsch = true; koffer.gut = false; licht = .6; A.klang('treffer', -5); A.ruettel(10); A.sag(128, 104, koffer.boese ? 'Da war was drin!' : 'Der war sauber', '#ff9bb0', 15, 70); fertig++; koffer.stop = false; stand = 70; if (!leben) { A.klang('aus'); A.ende(`Tag ${tag}`); } }
+</script>
+</body>
+</html>

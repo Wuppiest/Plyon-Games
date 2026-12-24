@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<script src="../../assets/speicher.js"></script>
+<meta charset="utf-8">
+<script src="../../assets/icons.js"></script>
+<script src="../../assets/arcade.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mondrettung</title>
+</head>
+<body>
+<script>
+// Vom Mutterschiff runter zum Mond, Leute einsammeln, wieder hoch und andocken. Alles mit knappem Treibstoff.
+let ich, leute, plaetze, brocken, tag, leben, boden, geholt, mutter, landung, stern;
+const G = .017, SCHUB = .046, SEITE = .03, A = Arcade({
+  name: 'mondrettung', titel: 'Mondrettung', farbe: '#6fc8ff', flaeche: 86000, form: [.62, 1.3], pad: 'ArrowLeft ArrowRight | ArrowUp=Schub',
+  hilfe: 'Lande weich auf den gelben Plätzen, lass die Astronauten einsteigen und dock oben am Mutterschiff wieder an. {Pfeil hoch gibt Schub, links und rechts lenken.|Rechts Schub, links lenken.} Zu schnell aufsetzen, und es knallt.',
+  anzeige: { punkte: 'Punkte', tag: 'Einsatz', leben: 'Schiffe', rekord: 'Rekord' },
+  start() { tag = 0; leben = 3; A.zeig('leben', 3); neuerEinsatz(); },
+  schritt() {
+    mutter.x += mutter.v; if (mutter.x < 46 || mutter.x > A.W - 46) mutter.v *= -1;
+    for (const b of brocken) { b.x += b.v; b.d += b.v * .03; if (b.x < -20) b.x = A.W + 18; if (b.x > A.W + 20) b.x = -18; }
+    if (ich.tot > 0) { if (!--ich.tot) { if (!leben) return; ansSchiff(); } return; }
+    const schub = A.hoch || A.taste.has('Space'); ich.feuer = 0; ich.seite = 0;
+    if (ich.dock) { ich.x = mutter.x; ich.y = 38; ich.tank = Math.min(1, ich.tank + .012); if (ich.warte > 0) ich.warte--; else if (schub || A.runter || A.links || A.rechts) { ich.dock = false; ich.vx = mutter.v; ich.vy = .3; ich.los = 40; A.ton(180, .3, 'sawtooth', .06, 90); } return; }
+    if (ich.los > 0) ich.los--;
+    if (ich.platz) {
+      const p = ich.platz, w = leute.find(l => l.p === p && !l.drin); if (w) { const d = ich.x - w.x; w.x += Math.sign(d) * .7; w.lauf = true; if (Math.abs(d) < 3) { w.drin = true; ich.last++; A.klang('extra'); A.sag(ich.x, ich.y - 20, 'An Bord', '#a5ec6a'); } }
+      if (schub && ich.tank > 0) { ich.vy = -.5; ich.platz = null; ich.los = 12; } else return;
+    }
+    if (ich.tank > 0) { if (schub) { ich.vy -= SCHUB; ich.tank -= .0013; ich.feuer = 1; if (A.t % 5 === 0) A.rausch(.09, .09, 480); } if (A.links) { ich.vx -= SEITE; ich.tank -= .0004; ich.seite = 1; } if (A.rechts) { ich.vx += SEITE; ich.tank -= .0004; ich.seite = -1; } if (ich.tank < .22 && A.t % 40 === 0) A.ton(880, .08, 'square', .05); } else ich.tank = 0;
+    ich.vy += G; ich.vx *= .994; ich.x += ich.vx; ich.y += ich.vy; if (ich.x < 8) { ich.x = 8; ich.vx = .3; } if (ich.x > A.W - 8) { ich.x = A.W - 8; ich.vx = -.3; } if (ich.y < 12) { ich.y = 12; ich.vy = .2; }
+    if (ich.feuer) A.funken(ich.x, ich.y + 9, ['#ffd166', '#ff9a3d'], 1, 1, .06);
+    if (stern && Math.hypot(stern.x - ich.x, stern.y - ich.y) < 15) { ich.tank = Math.min(1, ich.tank + .4); A.klang('extra'); A.plus(15, stern.x, stern.y - 10, '#6fe8d5'); A.sag(stern.x, stern.y + 8, 'Treibstoff', '#6fe8d5'); stern = null; }
+    for (const b of brocken) if (Math.hypot(b.x - ich.x, b.y - ich.y) < b.r + 6) return kaputt('Ein Brocken!');
+    if (!ich.los && Math.abs(ich.x - mutter.x) < 17 && ich.y < 46 && ich.y > 24) {
+      if (Math.hypot(ich.vx - mutter.v, ich.vy) > 1.5) return kaputt('Zu schnell angedockt!'); ich.dock = true; ich.warte = 24; ich.vx = ich.vy = 0; A.ton(330, .1); A.ton(495, .14, 'square', .06, 0, .09);
+      if (ich.last) { const n = ich.last; geholt += n; ich.last = 0; A.plus(50 * n * n + Math.round(ich.tank * 40), mutter.x, 66, '#a5ec6a'); if (n > 1) A.sag(mutter.x, 82, `${n} auf einmal!`, '#ffd166'); A.klang('level'); if (leute.every(l => l.drin)) { A.sag(A.W / 2, A.H * .4, 'Alle gerettet!', '#a5ec6a', 18, 90); A.plus(100); if (tag % 3 === 0 && leben < 3) { leben++; A.zeig('leben', leben); } neuerEinsatz(); } } return;
+    }
+    const p = plaetze.find(p => Math.abs(p.x - ich.x) < p.b / 2 + 3 && ich.y + 9 >= p.y && ich.y < p.y);
+    if (p) { const v = ich.vy; if (v > .85 || Math.abs(ich.vx) > .7) return kaputt(v > .85 ? 'Zu schnell!' : 'Zu schräg!'); ich.y = p.y - 9; ich.vx = ich.vy = 0; ich.platz = p; const sanft = v < .4; A.klang('treffer', 4); if (!p.war) { p.war = true; A.plus(sanft ? 25 : 10, ich.x, p.y - 24, sanft ? '#6fe8d5' : '#ffd166'); if (sanft) A.sag(ich.x, p.y - 38, 'Butterweich', '#6fe8d5'); } A.funken(ich.x, p.y, '#7d92cc', 10, 1.4); return; }
+    if (ich.y + 7 > hoehe(ich.x)) kaputt('Bruchlandung!');
+  },
+  male(g) {
+    const W = A.W, H = A.H; A.sterne(70); A.kreis(W * .8, H * .3, 21, '#2f7fe0'); A.kreis(W * .8 - 4, H * .3 - 4, 15, '#4f9fe8'); g.fillStyle = '#6cc04a'; g.fillRect(W * .8 - 13, H * .3 - 8, 11, 6); g.fillRect(W * .8 + 2, H * .3 + 2, 9, 8); g.fillStyle = '#fff'; g.fillRect(W * .8 - 6, H * .3 - 16, 10, 3); g.fillRect(W * .8 + 4, H * .3 - 6, 10, 2);
+    for (let x = 0; x < W; x += 2) { const y = hoehe(x); g.fillStyle = '#d5def2'; g.fillRect(x, y, 2, 2); g.fillStyle = '#8b97b8'; g.fillRect(x, y + 2, 2, 5); g.fillStyle = '#5b678c'; g.fillRect(x, y + 7, 2, H); } for (let i = 0; i < 16; i++) { const x = i * 47 % W, y = hoehe(x) + 16 + i * 29 % 40; g.fillStyle = '#4a5578'; g.fillRect(x, y, 11, 4); g.fillStyle = '#75819f'; g.fillRect(x + 1, y + 3, 9, 2); }
+    for (const p of plaetze) { g.fillStyle = '#05070f'; g.fillRect(p.x - p.b / 2 - 1, p.y - 1, p.b + 2, 6); g.fillStyle = '#ffd166'; g.fillRect(p.x - p.b / 2, p.y, p.b, 4); g.fillStyle = '#d9891f'; for (let i = 0; i < p.b; i += 8) g.fillRect(p.x - p.b / 2 + i, p.y + 1, 4, 3); if (A.t % 40 < 20) { g.fillStyle = '#ff5a5f'; g.fillRect(p.x - p.b / 2 - 1, p.y - 4, 3, 3); g.fillRect(p.x + p.b / 2 - 2, p.y - 4, 3, 3); } }
+    for (const l of leute) if (!l.drin) { A.setz(B.astro, l.x, l.p.y - 7 - (l.lauf ? A.t >> 2 & 1 : Math.max(0, Math.sin(A.t / 9 + l.x) * 3)), 0, 1.6); if (!l.lauf && A.t % 90 < 40) A.schrift('Hier!', l.x, l.p.y - 24, '#f3e9d2', 11); }
+    for (const b of brocken) { A.kreis(b.x, b.y, b.r, '#5b4a44'); A.kreis(b.x - 1, b.y - 1, b.r - 2, '#8a7268'); g.fillStyle = '#5b4a44'; g.fillRect(b.x + Math.cos(b.d) * b.r * .4 - 1, b.y + Math.sin(b.d) * b.r * .4 - 1, 3, 3); g.fillRect(b.x + Math.cos(b.d + 2.4) * b.r * .55 - 1, b.y + Math.sin(b.d + 2.4) * b.r * .55 - 1, 2, 2); }
+    if (stern) { A.ring(stern.x, stern.y, 10 + Math.sin(A.t / 8) * 2, '#2fb5a8'); A.setz(B.tank, stern.x, stern.y, 0, 2); }
+    A.setz(B.mutter, mutter.x, 20, 0, 2); if (A.t % 30 < 15) { g.fillStyle = '#a5ec6a'; g.fillRect(mutter.x - 13, 27, 3, 2); g.fillRect(mutter.x + 11, 27, 3, 2); }
+    if (!(ich.tot > 0)) { if (ich.feuer) { const h = 6 + A.t % 3 * 3; g.fillStyle = '#ff9a3d'; g.fillRect(ich.x - 3, ich.y + 7, 6, h); g.fillStyle = '#ffd166'; g.fillRect(ich.x - 1, ich.y + 7, 3, h - 3); } if (ich.seite) { g.fillStyle = '#d5def2'; g.fillRect(ich.x + (ich.seite > 0 ? 9 : -14), ich.y - 1, 5, 2); } A.setz(B.schiff, ich.x, ich.y, ich.vx * .12, 2); for (let i = 0; i < ich.last; i++) { g.fillStyle = '#a5ec6a'; g.fillRect(ich.x - 5 + i * 5, ich.y - 14, 3, 3); } }
+    if (!ich.dock && !ich.platz && !(ich.tot > 0) && ich.vy > .85) A.schrift('Zu schnell', ich.x, ich.y - 22, A.t % 16 < 8 ? '#ff5a5f' : '#ffd166', 11);
+    g.fillStyle = '#05070f'; g.fillRect(6, 6, 8, H * .3); const t = ich.tank * (H * .3 - 2); g.fillStyle = ich.tank < .22 ? '#ff5a5f' : '#6fe8d5'; g.fillRect(7, 7 + H * .3 - 2 - t, 6, t); if (ich.dock && ich.warte < 1 && A.t % 60 < 40) A.schrift('Los geht es: Schub oder lenken', W / 2, 62, '#f3e9d2', 12);
+  },
+});
+const B = {
+  schiff: A.bild(['...sss...', '..sbbbs..', '..sbwbs..', '.sssssss.', '.sSsrsSs.', '.sSsssSs.', '..SSSSS..', '.S.....S.', 'SS.....SS']), astro: A.bild(['.www.', 'wbbbw', 'wbbbw', '.www.', 'wwoww', 'wwwww', '.w.w.', '.S.S.']), tank: A.bild(['.tt.', 'tttt', 'twtT', 'tttT', 'tttT', '.TT.']),
+  mutter: A.bild(['........ssssssss........', '......ssbbsbbsbbss......', '..ssssssssssssssssssss..', 'sssSssSssSssSssSssSssSss', '.SSSSSSSSSSSSSSSSSSSSSS.', '...SSSS..SSSSSS..SSSS...']),
+};
+const hoehe = x => { const i = A.mitte(x / A.W * (boden.length - 1), 0, boden.length - 1.001), k = i | 0; return boden[k] + (boden[k + 1] - boden[k]) * (i - k); };
+function ansSchiff() { ich = { x: mutter.x, y: 38, vx: 0, vy: 0, tank: 1, dock: true, warte: 20, last: 0, los: 0 }; }
+function kaputt(t) { leben--; A.zeig('leben', leben); A.klang('boom'); A.ruettel(16); A.blitz('#ff9a3d'); A.funken(ich.x, ich.y, ['#ff9a3d', '#ffd166', '#d5def2', '#ff5a5f'], 50, 4); A.sag(ich.x, ich.y - 22, t, '#ff9bb0', 14, 80); for (const l of leute) if (l.drin && ich.last > 0) { const n = leute.indexOf(l); if (l.runde === tag && !l.fertig) { l.drin = false; l.lauf = false; l.x = l.x0; } } ich.last = 0; ich.tot = 80; if (!leben) { A.klang('aus'); A.ende(`${geholtAlle + geholt} Astronauten gerettet`); } }
+let geholtAlle = 0;
+function neuerEinsatz() {
+  if (tag) geholtAlle += geholt; else geholtAlle = 0; geholt = 0; tag++; A.zeig('tag', tag); const n = 17; boden = Array.from({ length: n }, (_, i) => A.H * (.83 + .06 * Math.sin(i * 1.7 + tag) + .05 * Math.sin(i * .6 + tag * 2)) - (Math.random() < .3 ? 16 : 0));
+  const m = Math.min(3, 1 + Math.ceil(tag / 2)); plaetze = Array.from({ length: m }, (_, i) => { const b = Math.max(26, 46 - tag * 2), x = A.W * (i + .5) / m + A.zahl(-14, 14), y = Math.min(...[-1, 0, 1].map(q => { const k = Math.round(x / A.W * (n - 1)) + q; return boden[A.mitte(k, 0, n - 1)]; })) - 2; for (let k = 0; k < n; k++) if (Math.abs(k / (n - 1) * A.W - x) < b / 2 + A.W / n) boden[k] = y + 3; return { x, y, b }; });
+  leute = plaetze.flatMap(p => Array.from({ length: tag > 3 && Math.random() < .5 ? 2 : 1 }, (_, i) => { const x = p.x + (i ? -1 : 1) * (p.b / 2 - 5); return { p, x, x0: x, runde: tag }; }));
+  brocken = Array.from({ length: Math.min(7, Math.max(0, tag - 1)) }, (_, i) => ({ x: A.zahl(0, A.W), y: A.H * (.24 + .42 * i / Math.min(7, tag)), r: A.ganz(6, 10), v: A.wahl([-1, 1]) * A.zahl(.3, .5 + tag * .05), d: 0 })); stern = tag > 1 ? { x: A.zahl(30, A.W - 30), y: A.zahl(A.H * .35, A.H * .6) } : null;
+  if (!mutter || tag === 1) mutter = { x: A.W / 2, v: .3 }; mutter.v = Math.sign(mutter.v) * Math.min(.8, .2 + tag * .06); if (tag === 1) ansSchiff(); else { ich.dock = true; ich.warte = 40; A.sag(A.W / 2, A.H * .5, 'Einsatz ' + tag, '#f3e9d2', 16, 80); }
+}
+</script>
+</body>
+</html>

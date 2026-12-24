@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<script src="../../assets/speicher.js"></script>
+<meta charset="utf-8">
+<script src="../../assets/icons.js"></script>
+<script src="../../assets/arcade.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Seeschlacht</title>
+</head>
+<body>
+<script>
+// Schiffe versenken: fünf Kapitäne, jeder klüger als der letzte. Treffer laden Radar und Torpedo auf.
+const N = 8, FLOTTE = [4, 3, 3, 2, 2], X = 14, Z = 26; let ich, er, dran, warte, kampf, energie, wahl, radar, plan, ansicht, geschoss, zeiger;
+const KAPITAEN = ['Matrose Bö', 'Bootsmann Kiel', 'Leutnant Welle', 'Kapitän Sturm', 'Admiral Hai'];
+const A = Arcade({
+  name: 'seeschlacht', titel: 'Seeschlacht', farbe: '#6fc8ff', w: 236, h: 372, wahlHoehe: 62,
+  hilfe: 'Finde und versenk alle fünf Schiffe, bevor deine untergehen. Nach einem Treffer darfst du noch mal. Treffer laden Energie: Das Radar zählt Schiffsteile in neun Feldern, der Torpedo trifft eine ganze Reihe.',
+  anzeige: { punkte: 'Punkte', kampf: 'Gegner', rekord: 'Rekord' },
+  start() { kampf = 0; energie = 1; neuerKampf(); },
+  knopf(i) { if (dran !== 'ich' || warte > 0 || geschoss) return; const k = [0, 3, 4][i]; if (energie < k) { A.ton(150, .12); A.sag(118, 220, `Dafür brauchst du ${k} Energie`, '#ff9bb0'); return; } wahl = i; A.ton(520, .05); knoepfe(); },
+  tipp(x, y) { if (dran !== 'ich' || warte > 0 || geschoss) return; const c = (x - X) / Z | 0, r = (y - 24) / Z | 0; if (x < X || y < 24 || c < 0 || c >= N || r < 0 || r >= N) return; zeiger = [c, r]; feuer(c, r); },
+  taste(c) { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[c]; if (d) { zeiger = zeiger ? [(zeiger[0] + d[0] + N) % N, (zeiger[1] + d[1] + N) % N] : [3, 3]; A.ton(400, .02, 'square', .03); } else if (c === 'Space' && zeiger && dran === 'ich' && !(warte > 0) && !geschoss) feuer(...zeiger); },
+  schritt() {
+    if (radar) radar.t++; if (geschoss) { if (++geschoss.t >= 26) { const f = geschoss; geschoss = null; f.fertig(); } return; } if (warte > 0) { if (--warte === 0 && dran === 'er') zugEr(); else if (warte === 0 && dran === 'neu') neuerKampf(); }
+  },
+  male(g) {
+    const W = A.W; g.fillStyle = '#0f1c3f'; g.fillRect(0, 0, W, A.H); A.schrift(KAPITAEN[(kampf - 1) % 5], X, 11, '#ff9bb0', 13, 'left'); for (let i = 0; i < 6; i++) { g.fillStyle = i < energie ? '#6fe8d5' : '#24305a'; g.fillRect(W - 20 - i * 9, 6, 7, 10); }
+    tafel(X, 24, Z, er, false); if (zeiger && dran === 'ich') { const [c, r] = zeiger; g.strokeStyle = '#ffd166'; g.lineWidth = 2; if (wahl === 1) { const a = Math.max(0, c - 1), b = Math.max(0, r - 1); g.strokeRect(X + a * Z + 1, 24 + b * Z + 1, (Math.min(N, c + 2) - a) * Z - 3, (Math.min(N, r + 2) - b) * Z - 3); } else if (wahl === 2) g.strokeRect(X + 1, 24 + r * Z + 1, N * Z - 3, Z - 3); else g.strokeRect(X + c * Z + 1, 24 + r * Z + 1, Z - 3, Z - 3); }
+    if (radar) { const x = X + radar.a * Z, y = 24 + radar.b * Z, b = radar.w * Z, h = radar.h * Z; g.fillStyle = 'rgba(111,232,213,.16)'; g.fillRect(x, y, b - 1, h - 1); g.fillStyle = '#6fe8d5'; if (radar.t < 60) g.fillRect(x, y + radar.t % 30 / 30 * h, b - 1, 2); for (const [u, v] of [[0, 0], [b - 7, 0], [0, h - 3], [b - 7, h - 3]]) g.fillRect(x + u, y + v, 6, 2); A.schrift(radar.n, x + b / 2, y + h / 2, '#6fe8d5', 26); }
+    const z = 15, x0 = X, y0 = 246; A.schrift('Deine Flotte', x0, 237, '#a5ec6a', 12, 'left'); tafel(x0, y0, z, ich, true);
+    const tx = x0 + N * z + 10; er.schiffe.forEach((s, i) => { for (let k = 0; k < s.l; k++) { g.fillStyle = s.weg ? '#b52a45' : '#4f63a3'; g.fillRect(tx + k * 12, y0 + 16 + i * 15, 10, 8); } if (s.weg) A.linie(tx - 1, y0 + 20 + i * 15, tx + s.l * 12, y0 + 20 + i * 15, '#ff5a5f', 2); }); A.schrift('Noch zu finden', tx, y0 + 5, '#a3aecb', 11, 'left'); A.schrift(dran === 'ich' ? wahl === 1 ? 'Wo scannen?' : wahl === 2 ? 'Welche Reihe?' : 'Du zielst' : dran === 'er' ? 'Gegner zielt' : '', tx, y0 + 104, dran === 'ich' ? '#ffd166' : '#ff9bb0', 12, 'left');
+    if (geschoss) { const k = geschoss.t / 26, f = geschoss, x = f.x0 + (f.x - f.x0) * k, y = f.y0 + (f.y - f.y0) * k - (f.flach ? 0 : Math.sin(k * Math.PI) * 46); for (let i = 1; i < 6; i++) { const q = Math.max(0, k - i * .03); g.fillStyle = i < 3 ? '#ffd166' : '#a3aecb'; g.fillRect(f.x0 + (f.x - f.x0) * q - 1, f.y0 + (f.y - f.y0) * q - (f.flach ? 0 : Math.sin(q * Math.PI) * 46) - 1, 2, 2); } A.kreis(x, y, 4, '#05070f'); A.kreis(x, y, 3, '#ff9a3d'); }
+  },
+});
+function tafel(x, y, z, s, meins) {
+  const g = A.g; g.fillStyle = '#05070f'; g.fillRect(x - 3, y - 3, N * z + 5, N * z + 5);
+  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) { const a = x + c * z, b = y + r * z, w = Math.sin(A.t / 28 + c * 1.3 + r * .8); g.fillStyle = (c + r) % 2 ? '#1f5aa6' : '#2263b4'; g.fillRect(a, b, z - 1, z - 1); if (w > .5) { g.fillStyle = '#3f86d6'; g.fillRect(a + z * .2, b + z * .4, z * .35, 1); g.fillRect(a + z * .5, b + z * .4 - 1, z * .25, 1); } }
+  for (const q of s.schiffe) if (meins || q.weg || A.lauf === 'aus') { const l = q.l * z - 5, b = z - 6, u = x + q.x * z + 2, v = y + q.y * z + 2, w = q.quer ? l : b, h = q.quer ? b : l; g.fillStyle = '#05070f'; g.fillRect(u, v, w + 1, h + 1); g.fillStyle = q.weg ? '#5b4a55' : '#8b97b8'; g.fillRect(u, v, w, h); g.fillStyle = q.weg ? '#7a6570' : '#d5def2'; if (q.quer) g.fillRect(u + 2, v + 1, w - 4, 2); else g.fillRect(u + 1, v + 2, 2, h - 4); for (let k = 0; k < q.l; k++) { g.fillStyle = q.weg ? '#3a2b35' : '#4a5578'; const e = z * .3 | 0; g.fillRect(x + (q.x + (q.quer ? k : 0)) * z + (z - e) / 2, y + (q.y + (q.quer ? 0 : k)) * z + (z - e) / 2, e, e); } }
+  s.schuss.forEach((t, i) => { if (!t) return; const a = x + i % N * z + z / 2 - .5, b = y + (i / N | 0) * z + z / 2 - .5; if (t === 1) { A.ring(a, b, z * .22, '#bfe8ff'); g.fillStyle = '#bfe8ff'; g.fillRect(a - 1, b - 1, 2, 2); } else { const f = (A.t + i * 5) % 18; A.kreis(a, b, z * .3, '#b52a45'); A.kreis(a, b - 1, z * .2, '#ff9a3d'); g.fillStyle = '#ffd166'; g.fillRect(a - 1, b - 2 - f / 5, 3, 4); } });
+}
+function flotte() { const f = Array(N * N).fill(-1), s = []; FLOTTE.forEach((l, i) => { for (;;) { const quer = Math.random() < .5, x = A.ganz(0, N - (quer ? l : 1)), y = A.ganz(0, N - (quer ? 1 : l)), z = Array.from({ length: l }, (_, k) => [x + (quer ? k : 0), y + (quer ? 0 : k)]); if (z.some(([a, b]) => [-1, 0, 1].some(u => [-1, 0, 1].some(v => f[(b + v) * N + a + u] >= 0 && a + u >= 0 && a + u < N)))) continue; z.forEach(([a, b]) => { f[b * N + a] = i; }); s.push({ l, x, y, quer, heil: l }); break; } }); return { f, schiffe: s, schuss: Array(N * N).fill(0) }; }
+function knoepfe() { A.knoepfe([['Schuss', 'frei', 0], ['Radar', '3 Energie', 3], ['Torpedo', '4 Energie', 4]].map(([t, u, k], i) => ({ t, u, art: i === wahl ? 'gut' : energie < k ? 'aus' : '' })), 3); }
+function neuerKampf() { kampf++; A.zeig('kampf', `${kampf}`); ich = flotte(); er = flotte(); dran = 'ich'; warte = 0; wahl = 0; radar = null; geschoss = null; plan = []; knoepfe(); if (kampf > 1) A.sag(118, 120, KAPITAEN[(kampf - 1) % 5], '#ffd166', 18, 90); }
+function treffe(s, c, r, meins) {
+  const i = r * N + c, n = s.f[i], x = meins ? X + c * 15 + 7 : X + c * Z + 13, y = meins ? 246 + r * 15 + 7 : 24 + r * Z + 13; if (s.schuss[i]) return null;
+  if (n < 0) { s.schuss[i] = 1; A.funken(x, y, ['#bfe8ff', '#fff'], 14, 1.6); A.rausch(.2, .12, 1400); return 'wasser'; }
+  s.schuss[i] = 2; const q = s.schiffe[n]; q.heil--; A.klang('boom'); A.ruettel(5); A.funken(x, y, ['#ff9a3d', '#ffd166', '#ff5a5f'], 22, 2.4); if (q.heil) return 'treffer';
+  q.weg = true; A.ruettel(10); A.sag(118, meins ? 300 : 120, 'Versenkt!', meins ? '#ff9bb0' : '#a5ec6a', 18, 70); for (let v = -1; v <= 1; v++) for (let k = -1; k <= q.l; k++) { const a = q.x + (q.quer ? k : v), b = q.y + (q.quer ? v : k); if (a >= 0 && b >= 0 && a < N && b < N && !s.schuss[b * N + a]) s.schuss[b * N + a] = 1; } return 'weg';
+}
+function feuer(c, r) {
+  if (wahl === 1) { energie -= 3; const a = Math.max(0, c - 1), b = Math.max(0, r - 1), w = Math.min(N, c + 2) - a, h = Math.min(N, r + 2) - b; let n = 0; for (let j = b; j < b + h; j++) for (let i = a; i < a + w; i++) if (er.f[j * N + i] >= 0 && er.schuss[j * N + i] !== 2) n++; radar = { a, b, w, h, n, t: 0 }; wahl = 0; knoepfe(); A.ton(1200, .3, 'sine', .12); A.ton(1200, .3, 'sine', .06, 0, .3); return; }
+  if (wahl === 2) { energie -= 4; wahl = 0; knoepfe(); A.ton(120, .5, 'sawtooth', .06, 300); let n = 0; geschoss = { t: 0, flach: true, x0: X, y0: 24 + r * Z + 13, x: X + N * Z, y: 24 + r * Z + 13, fertig() { for (let i = 0; i < N; i++) if (er.f[r * N + i] >= 0 && er.schuss[r * N + i] !== 2) { n++; const t = treffe(er, i, r, false); punkteFuer(t, i, r); } if (!n) A.sag(118, 24 + r * Z, 'Nichts getroffen', '#bfe8ff'); for (let i = 0; i < N; i++) er.schuss[r * N + i] ||= 1; weiter(n > 0); } }; return; }
+  if (er.schuss[r * N + c]) { A.ton(150, .1); return; } A.klang('schuss'); geschoss = { t: 0, x0: 90, y0: 250, x: X + c * Z + 13, y: 24 + r * Z + 13, fertig() { const t = treffe(er, c, r, false); punkteFuer(t, c, r); weiter(t !== 'wasser'); } };
+}
+function punkteFuer(t, c, r) { if (t === 'wasser' || !t) return; energie = Math.min(6, energie + 1); A.plus(t === 'weg' ? 40 : 15, X + c * Z + 13, 24 + r * Z, '#ffd166'); knoepfe(); }
+function weiter(nochmal) {
+  if (er.schiffe.every(s => s.weg)) { const heil = ich.schiffe.filter(s => !s.weg).length; A.plus(100 * kampf + heil * 30, 118, 90, '#a5ec6a'); A.sag(118, 140, `${KAPITAEN[(kampf - 1) % 5]} gibt auf!`, '#a5ec6a', 17, 110); A.klang('level'); A.blitz('#6fc8ff'); dran = 'neu'; warte = 130; return; }
+  if (nochmal) { warte = 6; dran = 'ich'; } else { dran = 'er'; warte = 34; radar = null; }
+}
+// Der Gegner: verfolgt Treffer, sucht im Schachbrett und schätzt ab Stufe 3 aus, wo noch etwas hinpasst
+function zugEr() {
+  const s = ich, k = Math.min(5, kampf), offen = []; for (let i = 0; i < N * N; i++) if (!s.schuss[i]) offen.push(i); let wohin;
+  const treffer = s.schuss.map((t, i) => t === 2 && !s.schiffe[s.f[i]].weg ? i : -1).filter(i => i >= 0);
+  if (treffer.length && Math.random() < .55 + k * .12) { const nach = []; for (const i of treffer) for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const c = i % N + a, r = (i / N | 0) + b; if (c < 0 || r < 0 || c >= N || r >= N || s.schuss[r * N + c]) continue; const gegen = treffer.includes((r - 2 * b) * N + c - 2 * a) && c - 2 * a >= 0 && c - 2 * a < N; nach.push(r * N + c); if (gegen) nach.push(r * N + c, r * N + c, r * N + c, r * N + c, r * N + c, r * N + c); } if (nach.length) wohin = A.wahl(nach); }
+  if (wohin === undefined && k >= 3) { const w = Array(N * N).fill(0); for (const q of s.schiffe) if (!q.weg) for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) for (const quer of [0, 1]) { const z = Array.from({ length: q.l }, (_, i) => [x + (quer ? i : 0), y + (quer ? 0 : i)]); if (z.every(([a, b]) => a < N && b < N && s.schuss[b * N + a] !== 1)) z.forEach(([a, b]) => { w[b * N + a]++; }); } const m = Math.max(...offen.map(i => w[i])); wohin = A.wahl(offen.filter(i => w[i] >= m * (k > 4 ? .95 : .7))); }
+  if (wohin === undefined) { const c = k > 1 ? offen.filter(i => (i % N + (i / N | 0)) % 2) : offen; wohin = A.wahl(c.length ? c : offen); }
+  const c = wohin % N, r = wohin / N | 0; A.klang('schuss', -4); geschoss = { t: 0, x0: 118, y0: 60, x: X + c * 15 + 7, y: 246 + r * 15 + 7, fertig() { const t = treffe(ich, c, r, true); if (ich.schiffe.every(q => q.weg)) { A.klang('aus'); A.ruettel(16); return A.ende(`${KAPITAEN[(kampf - 1) % 5]} hat gewonnen`); } if (t === 'wasser') { dran = 'ich'; warte = 6; } else warte = 40; } };
+}
+</script>
+</body>
+</html>

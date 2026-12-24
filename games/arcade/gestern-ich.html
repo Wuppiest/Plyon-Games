@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<script src="../../assets/speicher.js"></script>
+<meta charset="utf-8">
+<script src="../../assets/icons.js"></script>
+<script src="../../assets/arcade.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gestern-Ich</title>
+</head>
+<body>
+<script>
+// Jede Runde läuft dein letzter Weg als Schatten mit, hin und wieder zurück. Wer trödelt, macht sich selbst das Leben schwer.
+let ich, geister, kristalle, weg, runde, leben, tuer, frost, zeit, uhr, blink, lauf;
+const TEMPO = 1.5, TUEREN = 4, tor = i => [{ x: A.W / 2, y: A.H - 14 }, { x: A.W / 2, y: 14 }, { x: 14, y: A.H / 2 }, { x: A.W - 14, y: A.H / 2 }][i % TUEREN];
+const saeulen = () => [[.27, .3], [.73, .3], [.27, .7], [.73, .7]].map(([x, y]) => ({ x: x * A.W, y: y * A.H, r: 13 }));
+const A = Arcade({
+  name: 'gestern-ich', titel: 'Gestern-Ich', farbe: '#c9a8ff', flaeche: 78000, form: [.64, 1.4],
+  hilfe: 'Sammel alle Kristalle und lauf durch das offene Tor. Danach läuft dein alter Weg als Schatten mit. Berühr ihn nicht! {Pfeiltasten oder Maus halten.|Halt den Finger dahin, wo du hin willst.}',
+  anzeige: { punkte: 'Punkte', runde: 'Runde', leben: 'Leben', rekord: 'Rekord' },
+  start() { geister = []; runde = 0; leben = 3; tuer = 0; blink = 0; A.zeig('leben', 3); neueRunde(); },
+  schritt() {
+    zeit++; if (blink > 0) blink--; if (frost > 0) frost--; else uhr++;
+    let dx = (A.rechts ? 1 : 0) - (A.links ? 1 : 0), dy = (A.runter ? 1 : 0) - (A.hoch ? 1 : 0);
+    if (A.zeiger.da) { dx = A.zeiger.x - ich.x; dy = A.zeiger.y - ich.y; if (Math.hypot(dx, dy) < 4) dx = dy = 0; }
+    const l = Math.hypot(dx, dy); lauf = l > 0; if (l) { ich.x += dx / l * TEMPO; ich.y += dy / l * TEMPO; if (Math.abs(dx) > 1 || !dy) ich.s = Math.sign(dx) || ich.s; }
+    ich.x = A.mitte(ich.x, 14, A.W - 14); ich.y = A.mitte(ich.y, 14, A.H - 14);
+    for (const s of saeulen()) { const a = ich.x - s.x, b = ich.y - s.y, d = Math.hypot(a, b) || 1; if (d < s.r + 7) { ich.x = s.x + a / d * (s.r + 7); ich.y = s.y + b / d * (s.r + 7); } }
+    weg.push([ich.x, ich.y, ich.s]);
+    for (const q of geister) {
+      const [x, y] = wo(q, uhr), d = Math.hypot(x - ich.x, y - ich.y); if (q.zart && (d > 30 || zeit > 100)) q.zart = false;
+      if (q.zart || blink || frost > 0) continue;
+      if (d < 10) { leben--; A.zeig('leben', leben); A.klang('boom'); A.ruettel(12); A.blitz('#b48cff'); A.funken(x, y, ['#b48cff', '#e2d2ff', '#7a4fd0'], 34, 3); geister.splice(geister.indexOf(q), 1); blink = 110; if (!leben) { ich.weg = true; A.klang('aus'); return A.ende(`Runde ${runde}, erwischt von dir selbst`); } A.sag(ich.x, ich.y - 14, 'Das warst du!', '#e2d2ff'); break; }
+      if (d < 17 && !(q.knapp > uhr)) { q.knapp = uhr + 90; A.plus(5, ich.x, ich.y - 16, '#6fe8d5'); A.ton(980, .05, 'square', .04); }
+    }
+    for (const k of kristalle) if (!k.weg && Math.hypot(k.x - ich.x, k.y - ich.y) < 14) {
+      k.weg = true; const n = kristalle.filter(q => q.weg && !q.eis).length; A.funken(k.x, k.y, k.eis ? ['#6fc8ff', '#fff'] : ['#ffd166', '#fff', '#c9a8ff'], 16, 2.4);
+      if (k.eis) { frost = 210; A.klang('extra'); A.sag(k.x, k.y - 10, 'Zeit steht still', '#6fc8ff'); } else { A.klang('muenze', n * 2); A.plus(10 + runde * 2, k.x, k.y - 8); if (fertig()) { A.klang('extra'); A.sag(ziel().x, A.mitte(ziel().y, 34, A.H - 30), 'Tor offen', '#a5ec6a'); } }
+    }
+    if (fertig() && Math.hypot(ziel().x - ich.x, ziel().y - ich.y) < 15) {
+      const schnell = Math.max(0, 30 - (zeit / 60 | 0)) * 2; A.plus(schnell + 10, A.W / 2, A.H * .4, '#a5ec6a'); A.klang('level'); A.blitz('#c9a8ff', 8);
+      geister.push({ weg }); if (geister.length > 11) geister.shift(); tuer++; if (runde % 5 === 0 && leben < 3) { leben++; A.zeig('leben', leben); A.sag(A.W / 2, A.H * .55, 'Ein Leben zurück', '#ff9bb0', 14, 80); } neueRunde();
+    }
+  },
+  male(g) {
+    const W = A.W, H = A.H; g.fillStyle = '#1b1636'; g.fillRect(0, 0, W, H);
+    for (let y = 0; y < H; y += 20) for (let x = 0; x < W; x += 20) { const n = (x * 7 + y * 13) / 20 % 5; g.fillStyle = (x + y) / 20 % 2 ? '#241d47' : '#211a42'; g.fillRect(x, y, 19, 19); if (n === 2) { g.fillStyle = '#2d2457'; g.fillRect(x + 4, y + 5, 7, 1); g.fillRect(x + 10, y + 6, 1, 5); } }
+    A.ring(W / 2, H / 2, 34, '#352a66', 2); A.ring(W / 2, H / 2, 27, '#352a66', 1); for (let i = 0; i < 12; i++) { const a = i / 12 * 6.283; g.fillStyle = '#4a3b8a'; g.fillRect(W / 2 + Math.cos(a) * 30 - 1, H / 2 + Math.sin(a) * 30 - 1, 3, 3); }
+    const z = uhr / 180; A.linie(W / 2, H / 2, W / 2 + Math.cos(z) * 24, H / 2 + Math.sin(z) * 24, '#4a3b8a', 2); A.linie(W / 2, H / 2, W / 2 + Math.cos(z / 12) * 15, H / 2 + Math.sin(z / 12) * 15, '#4a3b8a', 2);
+    g.fillStyle = '#3a2f70'; g.fillRect(0, 0, W, 6); g.fillRect(0, H - 6, W, 6); g.fillRect(0, 0, 6, H); g.fillRect(W - 6, 0, 6, H);
+    for (let i = 0; i < TUEREN; i++) { const t = tor(i), auf = i === (tuer + 1) % TUEREN, f = auf ? fertig() ? A.t % 20 < 10 ? '#a5ec6a' : '#d8ffb8' : '#ff9a3d' : '#4a3b8a', q = i > 1; const bx = q ? 6 : 34, by = q ? 34 : 6, x = i === 2 ? 0 : i === 3 ? W - 6 : t.x - 17, y = i === 0 ? H - 6 : i === 1 ? 0 : t.y - 17; g.fillStyle = f; g.fillRect(x, y, bx, by); if (auf && fertig()) { g.globalAlpha = .18; g.fillRect(t.x - 17, t.y - 14, 34, 28); g.globalAlpha = 1; } }
+    for (const s of saeulen()) { A.kreis(s.x + 2, s.y + 4, s.r, '#120e27'); A.kreis(s.x, s.y, s.r, '#5a4a9c'); A.kreis(s.x - 1, s.y - 3, s.r - 3, '#7a69c4'); A.kreis(s.x - 2, s.y - 4, s.r - 7, '#9c8ce0'); }
+    for (const q of geister) { for (let i = 8; i < 56; i += 8) { const [x, y] = wo(q, uhr + i); g.globalAlpha = .5 - i / 130; g.fillStyle = frost > 0 ? '#6fc8ff' : '#b48cff'; g.fillRect(x - 1, y + 5, 2, 2); } g.globalAlpha = 1; }
+    for (const k of kristalle) if (!k.weg) { g.globalAlpha = .25; A.kreis(k.x, k.y + 9, 5, '#05070f'); g.globalAlpha = 1; A.setz(k.eis ? B.eis : B.kristall, k.x, k.y + Math.sin((A.t + k.x) / 11) * 2, 0, 2); }
+    for (const q of geister) { const [x, y, s] = wo(q, uhr); g.globalAlpha = q.zart ? .25 : frost > 0 ? .55 : .8; A.setz(frost > 0 ? B.frost : B.geist, x, y - 4 + (uhr >> 3 & 1), 0, 2, s || 1); } g.globalAlpha = 1;
+    if (!ich.weg && !(blink && blink % 8 < 4)) { g.globalAlpha = .35; A.kreis(ich.x, ich.y + 7, 6, '#05070f'); g.globalAlpha = 1; A.setz(B.ich, ich.x, ich.y - 4 - (lauf && A.t >> 3 & 1), 0, 2, ich.s || 1); }
+    if (frost > 0) { g.fillStyle = '#6fc8ff'; g.fillRect(12, H - 12, frost / 210 * (W - 24), 3); }
+    if (zeit < 80 && runde === 2) A.schrift('Dein alter Weg läuft mit!', W / 2, H * .38, '#e2d2ff', 14);
+  },
+});
+const T = { h: '#5b3a2a', f: '#f6cba6', j: '#ffd166', J: '#d9891f', d: '#2b3766' }, KOERPER = ['.hhhhh.', 'hhhhhhh', 'hhffff.', '.fkfkf.', '.fffff.', '.jjjjj.', 'fjjjjjf', '.JJJJJ.', '.d...d.'];
+const B = {
+  ich: A.bild(KOERPER, T), geist: A.bild(KOERPER, { h: '#4a2f8a', f: '#c9a8ff', j: '#8f63e0', J: '#6a42b8', d: '#33206a', k: '#ffffff' }), frost: A.bild(KOERPER, { h: '#2f6fae', f: '#c4ebff', j: '#6fc8ff', J: '#3f93d6', d: '#234c7a', k: '#ffffff' }),
+  kristall: A.bild(['..y..', '.ywy.', 'ywyyY', 'yyyYY', '.yYY.', '..Y..']), eis: A.bild(['..b..', '.bwb.', 'bwbbB', 'bbbBB', '.bBB.', '..B..']),
+};
+const wo = (q, t) => { const n = q.weg.length, k = t % (2 * n); return q.weg[k < n ? k : 2 * n - 1 - k]; };
+const ziel = () => tor(tuer + 1), fertig = () => kristalle.every(k => k.weg || k.eis);
+function neueRunde() {
+  runde++; A.zeig('runde', runde); zeit = 0; uhr = 0; frost = 0; lauf = false; const t = tor(tuer); ich = { x: t.x, y: t.y, s: 1 }; weg = []; kristalle = [];
+  for (const q of geister) q.zart = Math.hypot(wo(q, 0)[0] - t.x, wo(q, 0)[1] - t.y) < 40;
+  const n = Math.min(3 + (runde >> 1), 7), eis = runde > 2 && runde % 3 === 0;
+  for (let i = 0, v = 0; i < n + eis && v < 400; v++) { const k = { x: A.zahl(28, A.W - 28), y: A.zahl(30, A.H - 30), eis: i === n }; if (Math.hypot(k.x - t.x, k.y - t.y) < 60 || saeulen().some(s => Math.hypot(s.x - k.x, s.y - k.y) < 28) || kristalle.some(q => Math.hypot(q.x - k.x, q.y - k.y) < 34)) continue; kristalle.push(k); i++; }
+}
+</script>
+</body>
+</html>

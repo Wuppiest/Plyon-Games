@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<script src="../../assets/speicher.js"></script>
+<meta charset="utf-8">
+<script src="../../assets/icons.js"></script>
+<script src="../../assets/arcade.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Halbe-halbe</title>
+</head>
+<body>
+<script>
+// Ein Schnitt, zwei gleiche Teile. Gezählt werden echte Bildpunkte links und rechts der Schnittlinie.
+let ding, nr, leben, uhr, zeit, serie, schnitt, zug, ergebnis, teil;
+const A = Arcade({
+  name: 'halbe-halbe', titel: 'Halbe-halbe', farbe: '#ffd166', flaeche: 72000, form: [.68, 1.3],
+  hilfe: 'Zieh mit {der Maus|dem Finger} einen Schnitt quer über das Ding, sodass beide Teile gleich groß sind. Kirschen müssen auch gerecht verteilt sein!',
+  modi: { halb: ['Halbe-halbe', 'Immer genau die Mitte'], teil: ['Gerecht geteilt', 'Mal ein Drittel, mal ein Viertel'] },
+  anzeige: { punkte: 'Punkte', nr: 'Schnitt', leben: 'Leben', rekord: 'Rekord' },
+  start() { nr = 0; leben = 3; serie = 0; A.zeig('leben', 3); naechstes(); },
+  tipp(x, y) { if (!schnitt) zug = { x, y, x2: x, y2: y }; },
+  auf() { if (zug && !schnitt) { if (Math.hypot(zug.x2 - zug.x, zug.y2 - zug.y) > 24) schneide(); else zug = null; } },
+  schritt() {
+    if (zug && A.zeiger.da) { zug.x2 = A.zeiger.x; zug.y2 = A.zeiger.y; }
+    ding.y += (A.H * .5 - ding.y) * .14;
+    if (schnitt) { if (++schnitt.t > (schnitt.gut ? 95 : 125)) { if (!leben) return; naechstes(); } return; }
+    if (--uhr <= 0) { zug = null; schnitt = { t: 0, gut: false, spaet: true }; fehler('Zu langsam!'); } else if (uhr < 180 && uhr % 60 === 0) A.ton(660, .06);
+  },
+  male(g) {
+    const W = A.W, H = A.H; g.fillStyle = '#5a3a26'; g.fillRect(0, 0, W, H); for (let i = 0; i * 26 < W + 26; i++) { g.fillStyle = i % 2 ? '#633f29' : '#5e3c27'; g.fillRect(i * 26, 0, 25, H); g.fillStyle = '#4c301f'; g.fillRect(i * 26 + 25, 0, 1, H); for (let j = 0; j < 5; j++) g.fillRect(i * 26 + 6 + j * 3 % 9, (i * 71 + j * 83) % H, 1, 22); }
+    const cx = W / 2, cy = H * .5; A.kreis(cx + 2, cy + 6, ding.R + 24, '#3b2416'); A.kreis(cx, cy, ding.R + 23, '#c9cfe0'); A.kreis(cx, cy - 1, ding.R + 21, '#eef1f8'); A.ring(cx, cy, ding.R + 13, '#d5dbea', 2);
+    if (schnitt && !schnitt.spaet) { const k = Math.min(1, schnitt.t / 14) * 9; for (const s of [0, 1]) g.drawImage(schnitt.bild[s], cx - 90 + schnitt.nx * k * (s ? 1 : -1) | 0, ding.y - 90 + schnitt.ny * k * (s ? 1 : -1) | 0); }
+    else g.drawImage(ding.bild, cx - 90 | 0, ding.y - 90 | 0);
+    const oben = 20; g.fillStyle = 'rgba(5,7,15,.62)'; g.fillRect(0, 0, W, 38); A.schrift(teil === .5 ? 'Genau die Hälfte' : `${teil === .25 ? 'Ein Viertel' : 'Ein Drittel'} abschneiden`, W / 2, oben - 6, '#ffe9b8', 14); g.fillStyle = '#2b1a10'; g.fillRect(20, 28, W - 40, 5); g.fillStyle = uhr < 180 ? '#ff5a5f' : '#ffd166'; g.fillRect(20, 28, Math.max(0, uhr / zeit) * (W - 40), 5);
+    if (zug && !schnitt) { const l = Math.hypot(zug.x2 - zug.x, zug.y2 - zug.y) || 1, dx = (zug.x2 - zug.x) / l, dy = (zug.y2 - zug.y) / l; for (let i = -300; i < 300; i += 7) { g.fillStyle = '#fff'; g.globalAlpha = .35; g.fillRect(zug.x + dx * i, zug.y + dy * i, 2, 2); } g.globalAlpha = 1; A.linie(zug.x, zug.y, zug.x2, zug.y2, '#05070f', 4); A.linie(zug.x, zug.y, zug.x2, zug.y2, '#ffffff', 2); A.setz(B.messer, zug.x2, zug.y2 - 6, Math.atan2(dy, dx) + 1.57, 2); }
+    if (schnitt?.t > 10 && !schnitt.spaet) { const [a, b] = schnitt.zahl, f = schnitt.gut ? '#a5ec6a' : '#ff9bb0'; const y = H - 50; g.fillStyle = 'rgba(5,7,15,.72)'; g.fillRect(0, y - 6, W, 56); A.schrift(`${a.toFixed(1).replace('.', ',')} %`, W * .27, y + 14, f, 22); A.schrift(`${b.toFixed(1).replace('.', ',')} %`, W * .73, y + 14, f, 22); A.schrift(schnitt.text, W / 2, y + 37, '#f3e9d2', 13); }
+  },
+});
+const B = { messer: A.bild(['.ss.', '.ss.', '.sS.', '.sS.', '.sS.', '.NN.', '.NN.', '.NN.']) };
+// Formen: r(Winkel) gibt den Rand (0 bis 1), oder innen(x, y); farbe(x, y, tiefe) malt Punkt für Punkt
+const rausch = (x, y) => { const z = Math.sin(x * 12.9 + y * 78.2) * 43758.5; return z - Math.floor(z); };
+const DINGE = [
+  { n: 'Pizza', r: () => .96, farbe: (x, y, t) => t < .1 ? '#c9853f' : t < .15 ? '#a5402c' : ((x * 9.1 % 1 + 1) % 1 - .5) ** 2 + ((y * 9.1 / 3 % 1 + 1) % 1 - .5) ** 2 < .03 ? '#d8402f' : rausch(x * 30 | 0, y * 30 | 0) > .93 ? '#5aa04a' : '#f2c14e' },
+  { n: 'Käse', innen: (x, y) => y < .55 && y > -.55 + Math.max(0, -x * .5) && y > x * .3 - .62 && Math.abs(x) < .95 && y > -(x + .95) * 1.1 + .3, farbe: (x, y) => [[-.3, .2, .14], [.4, -.1, .18], [.1, .35, .1], [.7, .3, .1], [-.6, .38, .08]].some(([a, b, r]) => Math.hypot(x - a, y - b) < r) ? '#d99a2b' : y > .46 ? '#e0a833' : '#ffd45c' },
+  { n: 'Fisch', innen: (x, y) => (x + .12) ** 2 / .58 + y * y / .2 < 1 || x > .5 && x < .95 && Math.abs(y) < (x - .42) * 1.05, farbe: (x, y) => Math.hypot(x + .6, y + .1) < .06 ? '#0b1020' : Math.hypot(x + .6, y + .1) < .1 ? '#fff' : x > .52 ? '#2f7fe0' : y > .2 ? '#c4ebff' : (Math.sin(x * 22) + Math.sin(y * 26)) > 1.1 ? '#4f9fe8' : '#6fc8ff' },
+  { n: 'Stern', r: w => .52 + .42 * Math.max(0, 1 - Math.abs((w * 5 / 6.2832 % 1 + 1) % 1 - .5) * 2.4 + .1), farbe: (x, y, t) => t < .08 ? '#d9891f' : rausch(x * 24 | 0, y * 24 | 0) > .94 ? A.wahl(['#ff5a5f', '#6fc8ff', '#a5ec6a']) : '#ffe08a' },
+  { n: 'Ei', r: w => .74 + .14 * Math.sin(w * 2 + 1) + .1 * Math.sin(w * 3 + 2), farbe: (x, y, t) => Math.hypot(x + .1, y) < .32 ? Math.hypot(x + .2, y + .12) < .08 ? '#fff3c4' : '#ffb52e' : t < .05 ? '#dcd2c0' : '#fffaf0' },
+  { n: 'Melone', innen: (x, y) => y > -.3 && Math.hypot(x, y + .3) < .95, farbe: (x, y) => { const d = Math.hypot(x, y + .3); return d > .88 ? '#3f8f3c' : d > .8 ? '#bfe88a' : rausch(x * 14 | 0, y * 10 | 0) > .86 ? '#3a1420' : '#ff5a68'; } },
+  { n: 'Brezel', innen: (x, y) => { const k = (a, b, r, d) => Math.abs(Math.hypot(x - a, y - b) - r) < d; return k(-.38, -.12, .4, .15) || k(.38, -.12, .4, .15) || k(0, .1, .62, .14) && y > .1; }, farbe: (x, y) => rausch(x * 22 | 0, y * 22 | 0) > .9 ? '#fff7e6' : (x + y) * 5 % 1 > .7 ? '#b8692a' : '#9c521d' },
+  { n: 'Keks', r: w => .9 - (w > 5 && w < 5.9 ? .34 * Math.abs(Math.sin((w - 5) * 7)) + .2 : 0), farbe: (x, y, t) => rausch(x * 9 | 0, y * 9 | 0) > .8 ? '#5b3420' : t < .07 ? '#a86a34' : '#d6974e' },
+  { n: 'Blatt', innen: (x, y) => { const q = x * .8 + y * .6, p = y * .8 - x * .6; return Math.abs(p) < .52 * Math.sin((q + .95) / 1.9 * Math.PI) ** .8 && Math.abs(q) < .95; }, farbe: (x, y) => { const q = x * .8 + y * .6, p = y * .8 - x * .6; return Math.abs(p) < .03 || Math.abs((q - Math.abs(p)) * 5 % 1) < .16 ? '#2f7a3c' : '#6cc04a'; } },
+  { n: 'Wolke', innen: (x, y) => y < .4 && [[-.5, .1, .38], [0, -.14, .5], [.48, .08, .4]].some(([a, b, r]) => Math.hypot(x - a, y - b) < r) || y < .4 && y > 0 && Math.abs(x) < .7, farbe: (x, y) => y > .25 ? '#e79bc8' : y > 0 ? '#f3b6da' : '#ffd6ee' },
+];
+let kirschen = [];
+function naechstes() {
+  nr++; A.zeig('nr', nr); schnitt = zug = null; teil = A.modus === 'teil' ? A.wahl([1 / 3, .25, .5, 1 / 3]) : .5; zeit = uhr = Math.max(240, 720 - nr * 22);
+  let d; do d = A.wahl(DINGE); while (d === ding?.d); const dreh = nr < 3 ? 0 : A.zahl(0, 6.283), R = Math.min(A.W * .5 - 26, 84), F = document.createElement('canvas'); F.width = F.height = 180; const g = F.getContext('2d'), maske = new Uint8Array(180 * 180); let n = 0;
+  const verzerrt = nr > 5 ? A.zahl(.72, 1) : 1, c = Math.cos(dreh), s = Math.sin(dreh), orte = [];
+  for (let j = 0; j < 180; j += 2) for (let i = 0; i < 180; i += 2) { const a = (i - 89) / R, b = (j - 89) / R, x = (a * c + b * s) / verzerrt, y = b * c - a * s, l = Math.hypot(x, y), rand = d.r ? d.r((Math.atan2(y, x) + 6.2832) % 6.2832) : 0; if (d.r ? l < rand : d.innen(x, y)) { g.fillStyle = d.farbe(x, y, d.r ? rand - l : 1); g.fillRect(i, j, 2, 2); maske[j * 180 + i] = 1; n++; orte.push([i, j]); } }
+  kirschen = []; if (teil === .5 && nr > 3 && nr % 3 === 1) for (let v = 0; kirschen.length < (nr > 12 ? 6 : 4) && v < 300; v++) { const [x, y] = A.wahl(orte); if (kirschen.every(k => Math.hypot(k[0] - x, k[1] - y) > 24)) { kirschen.push([x, y]); g.fillStyle = '#7a1226'; g.fillRect(x - 5, y - 3, 12, 10); g.fillStyle = '#e8263f'; g.fillRect(x - 5, y - 5, 10, 10); g.fillStyle = '#ffb3bd'; g.fillRect(x - 3, y - 3, 3, 3); g.fillStyle = '#4fae6a'; g.fillRect(x, y - 10, 2, 5); } }
+  ding = { d, bild: F, maske, n, R, y: -100 }; A.ton(220, .1, 'triangle', .1, 440);
+}
+function fehler(t) { serie = 0; leben--; A.zeig('leben', leben); A.klang('treffer', -5); A.ruettel(9); A.sag(A.W / 2, A.H * .28, t, '#ff9bb0', 18, 60); if (!leben) { A.klang('aus'); A.ende(`${nr} Schnitte`); } }
+function schneide() {
+  const cx = A.W / 2 - 90, cy = ding.y - 90, l = Math.hypot(zug.x2 - zug.x, zug.y2 - zug.y), nx = -(zug.y2 - zug.y) / l, ny = (zug.x2 - zug.x) / l, wo = (i, j) => (i + cx - zug.x) * nx + (j + cy - zug.y) * ny > 0 ? 1 : 0, n = [0, 0], bild = [0, 1].map(() => { const f = document.createElement('canvas'); f.width = f.height = 180; return f; }), q = ding.bild.getContext('2d').getImageData(0, 0, 180, 180), t = bild.map(f => f.getContext('2d').createImageData(180, 180));
+  for (let j = 0; j < 180; j++) for (let i = 0; i < 180; i++) { const k = j * 180 + i, s = wo(i, j); if (ding.maske[k]) n[s]++; if (q.data[k * 4 + 3]) for (let a = 0; a < 4; a++) t[s].data[k * 4 + a] = q.data[k * 4 + a]; }
+  if (!n[0] || !n[1]) { zug = null; A.sag(A.W / 2, A.H * .3, 'Daneben', '#d5def2', 14); return; }
+  bild.forEach((f, i) => f.getContext('2d').putImageData(t[i], 0, 0)); const a = n[0] / ding.n * 100, weg = Math.abs(Math.min(a, 100 - a) - teil * 100), k = [0, 0]; kirschen.forEach(([x, y]) => k[wo(x, y)]++);
+  const gerecht = k[0] === k[1], grenze = Math.max(4, 10 - nr * .22); schnitt = { t: 0, nx, ny, bild, zahl: [a, 100 - a], gut: weg <= grenze && gerecht }; A.rausch(.14, .22, 5000); A.ton(1400, .09, 'square', .04, 300);
+  if (!gerecht) { schnitt.text = `Kirschen: ${k[0]} zu ${k[1]}`; fehler('Unfair!'); } else if (!schnitt.gut) { schnitt.text = `Erlaubt waren ${grenze.toFixed(0)} % daneben`; fehler('Schief!'); }
+  else { serie = weg < 2 ? serie + 1 : 0; const p = Math.round(100 - weg * 9 + uhr / zeit * 20) + Math.min(serie, 8) * 10; schnitt.text = weg < .5 ? 'Perfekt geteilt!' : weg < 2 ? 'Fast perfekt' : 'Geht durch'; A.plus(Math.max(10, p), A.W / 2, A.H * .25, '#a5ec6a'); A.klang(weg < 2 ? 'extra' : 'muenze', serie); A.funken(A.W / 2, A.H / 2, ['#ffd166', '#fff'], weg < .5 ? 50 : 16, 3); if (weg < .5) A.blitz('#ffd166'); if (nr % 10 === 0 && leben < 3) { leben++; A.zeig('leben', leben); } }
+}
+</script>
+</body>
+</html>

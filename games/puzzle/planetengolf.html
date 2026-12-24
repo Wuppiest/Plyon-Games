@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<script src="../../assets/speicher.js"></script>
+<meta charset="utf-8">
+<script src="../../assets/icons.js"></script>
+<script src="../../assets/arcade.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Planetengolf</title>
+</head>
+<body>
+<script>
+// Golf im Weltraum: Planeten ziehen den Ball an, schwarze Löcher schlucken ihn, Portale schicken ihn weiter.
+let ball, loch, planeten, bahn, schlaege, zug, spur, extra, portal, drin, vorschau, baelle, alt;
+const ART = { klein: ['#8a7268', '#b89a8a', '#5b4a44'], blau: ['#2f7fe0', '#6fc8ff', '#1d4f9c'], gruen: ['#4fae6a', '#a5ec6a', '#2c6d44'], rot: ['#d9485a', '#ff9bb0', '#8a2540'], gas: ['#d99a4a', '#ffd9a0', '#9c6224'], lila: ['#7a4fd0', '#c9a8ff', '#4a2f8a'] };
+const A = Arcade({
+  name: 'planetengolf', titel: 'Planetengolf', farbe: '#b48cff', flaeche: 88000, form: [.62, 1.5],
+  hilfe: 'Zieh irgendwo zurück und lass los, wie bei einer Schleuder. Planeten ziehen deinen Ball an, also schlag um die Ecke! Du hast einen Vorrat an Bällen. Wer mit einem Schlag trifft, bekommt zwei dazu.',
+  modi: { reise: ['Reise', 'Jede Bahn wird schwerer'], kunst: ['Kunstschuss', 'Nur ein Ball je Bahn'] },
+  anzeige: { punkte: 'Punkte', bahn: 'Bahn', baelle: 'Bälle', rekord: 'Rekord' },
+  start(m) { bahn = 0; baelle = m === 'kunst' ? 1 : 6; alt = []; neueBahn(); },
+  tipp(x, y) { if (!ball.fliegt && !drin) zug = { x, y, a: x, b: y }; },
+  auf() { if (!zug || ball.fliegt) return; const [dx, dy, k] = wucht(); zug = null; if (k < .08) return; ball.fliegt = true; ball.vx = dx * k * 4.6; ball.vy = dy * k * 4.6; ball.zeit = 0; ball.w = 999; spur = []; schlaege++; baelle--; A.zeig('baelle', baelle); A.ton(260 + k * 300, .12, 'square', .08, 700 + k * 500); A.funken(ball.x, ball.y, ['#fff', '#c9a8ff'], 12, 1 + k * 2, 0); },
+  schritt() {
+    if (zug && A.zeiger.da) { zug.a = A.zeiger.x; zug.b = A.zeiger.y; } loch.w += .02; for (const p of planeten) if (p.um) { p.w += p.v; p.x = p.um.x + Math.cos(p.w) * p.weit; p.y = p.um.y + Math.sin(p.w) * p.weit; }
+    if (drin) { drin--; ball.x += (loch.x - ball.x) * .15; ball.y += (loch.y - ball.y) * .15; if (!drin) neueBahn(); return; }
+    if (!ball.fliegt) return;
+    for (let i = 0; i < 2; i++) {
+      flug(ball, .5); ball.zeit += .5;
+      for (const e of extra) if (!e.weg && Math.hypot(e.x - ball.x, e.y - ball.y) < 12) { e.weg = true; const n = extra.filter(q => q.weg).length; A.plus(25 * n, e.x, e.y - 10); A.klang('muenze', n * 3); A.funken(e.x, e.y, ['#ffd166', '#fff'], 14, 2, 0); }
+      const d = Math.hypot(loch.x - ball.x, loch.y - ball.y); if (d < 11 && Math.hypot(ball.vx, ball.vy) < 5.4) return rein();
+      if (portal && !(ball.port > ball.zeit)) for (const [a, b] of [[0, 1], [1, 0]]) if (Math.hypot(portal[a].x - ball.x, portal[a].y - ball.y) < 10) { ball.x = portal[b].x; ball.y = portal[b].y; ball.port = ball.zeit + 40; A.ton(300, .25, 'sine', .15, 1200); A.funken(ball.x, ball.y, ['#6fe8d5', '#fff'], 20, 2, 0); break; }
+      for (const p of planeten) if (Math.hypot(p.x - ball.x, p.y - ball.y) < (p.loch ? 8 : p.r + 3)) { if (p.loch) return vorbei('Verschluckt!', '#b48cff'); const a = (ball.x - p.x) / (p.r + 3), b = (ball.y - p.y) / (p.r + 3), v = ball.vx * a + ball.vy * b; ball.x = p.x + a * (p.r + 3.2); ball.y = p.y + b * (p.r + 3.2); if (v < 0) { ball.vx = (ball.vx - 1.62 * v * a) * .82; ball.vy = (ball.vy - 1.62 * v * b) * .82; } A.ton(190, .06, 'triangle', .16, 120); A.funken(ball.x, ball.y, ART[p.art][1], 7, 1.4, 0); if (Math.hypot(ball.vx, ball.vy) < .55) return vorbei('Gelandet', '#d5def2'); }
+      if (ball.x < -50 || ball.x > A.W + 50 || ball.y < -50 || ball.y > A.H + 50) return vorbei('Im Weltall verloren', '#a3aecb'); if (ball.zeit > 900) return vorbei('Zeit um', '#a3aecb');
+    }
+    if (A.t % 2 === 0) { spur.push([ball.x, ball.y]); if (spur.length > 300) spur.shift(); }
+  },
+  male(g) {
+    A.sterne(90); const W = A.W, H = A.H;
+    for (const p of planeten) { if (p.um) A.ring(p.um.x, p.um.y, p.weit, '#1d2850'); if (!p.loch) for (const q of [1.9, 2.7]) { g.globalAlpha = .5; A.ring(p.x, p.y, p.r * q, '#1f2a55'); g.globalAlpha = 1; } }
+    for (const s of alt) { g.globalAlpha = .3; g.fillStyle = '#7d92cc'; for (let i = 0; i < s.length; i += 3) g.fillRect(s[i][0], s[i][1], 1, 1); } g.globalAlpha = 1;
+    for (const p of planeten) if (p.loch) { for (let i = 0; i < 34; i++) { const a = i * .74 + A.t / 26, r = 6 + (i * 1.1 + 40 - A.t / 7 % 40) % 24; g.fillStyle = ['#7a4fd0', '#b48cff', '#4a2f8a'][i % 3]; g.fillRect(p.x + Math.cos(a) * r, p.y + Math.sin(a) * r, 2, 2); } A.kreis(p.x, p.y, 9, '#000'); A.ring(p.x, p.y, 9, '#e2d2ff'); } else {
+      const [f, h, d] = ART[p.art]; A.kreis(p.x, p.y, p.r, d); A.kreis(p.x - 1, p.y - 1, p.r - 2, f); for (let i = 0; i < p.r / 3; i++) { const a = i * 2.4 + p.r, r = p.r * .55 * ((i * 7 % 5) / 5 + .25); A.kreis(p.x + Math.cos(a) * r, p.y + Math.sin(a) * r, Math.max(1, p.r / 7 - i % 2), i % 2 ? h : d); } if (p.art === 'gas') { g.fillStyle = h; for (const q of [-.35, .1, .45]) { const b = Math.sqrt(1 - q * q) * p.r - 3; g.fillRect(p.x - b, p.y + q * p.r, b * 2, 2); } for (let i = -p.r * 1.55; i < p.r * 1.55; i++) { const y = Math.sqrt(1 - (i / p.r / 1.55) ** 2) * p.r * .34; g.fillStyle = '#ffe9b8'; g.fillRect(p.x + i, p.y + y, 1, 2); if (Math.abs(i) > p.r) g.fillRect(p.x + i, p.y - y, 1, 1); } } A.kreis(p.x - p.r * .42, p.y - p.r * .42, Math.max(1, p.r / 6), '#fff'); }
+    if (portal) portal.forEach((p, i) => { for (let k = 0; k < 3; k++) A.ring(p.x, p.y, 4 + (k * 3 + A.t / 8) % 9, i ? '#ff9a3d' : '#6fe8d5'); });
+    for (const e of extra) if (!e.weg) A.setz(B.stern, e.x, e.y + Math.sin((A.t + e.x) / 12) * 1.5, 0, 1.6);
+    A.kreis(loch.x, loch.y, 11, '#0b1020'); A.ring(loch.x, loch.y, 11, '#a5ec6a', 2); A.ring(loch.x, loch.y, 14 + Math.sin(loch.w * 3) * 2, '#4fae6a'); A.linie(loch.x, loch.y, loch.x, loch.y - 25, '#f3e9d2', 2); g.fillStyle = '#ff5a5f'; for (let i = 0; i < 12; i++) g.fillRect(loch.x + 1 + i, loch.y - 25 + Math.sin(A.t / 9 + i / 3) * 1.2 + i * .3, 1, 9 - i * .6);
+    spur.forEach((s, i) => { if (i % 2) return; g.globalAlpha = i / spur.length * .8; g.fillStyle = '#c9a8ff'; g.fillRect(s[0] - 1, s[1] - 1, 2, 2); }); g.globalAlpha = 1;
+    if (zug && !ball.fliegt) { const [dx, dy, k] = wucht(); if (k >= .08) { const q = { ...ball, vx: dx * k * 4.6, vy: dy * k * 4.6 }; for (let i = 0; i < 62; i++) { flug(q, 1); if (planeten.some(p => Math.hypot(p.x - q.x, p.y - q.y) < p.r + 2)) break; if (i % 4 === 0) { g.globalAlpha = 1 - i / 70; g.fillStyle = '#fff'; g.fillRect(q.x - 1, q.y - 1, 2, 2); } } g.globalAlpha = 1; A.linie(ball.x, ball.y, ball.x - dx * k * 34, ball.y - dy * k * 34, ['#a5ec6a', '#ffd166', '#ff5a5f'][Math.min(2, k * 3 | 0)], 3); } }
+    if (!drin || drin > 24) { A.kreis(ball.x, ball.y, 4, '#7d92cc'); A.kreis(ball.x, ball.y, 3, '#fff'); if (!ball.fliegt && !zug) A.ring(ball.x, ball.y, 8 + A.t / 10 % 5, '#7d92cc'); }
+    A.schrift(`${A.modus === 'kunst' ? 'Nur ein Versuch' : schlaege ? `Schlag ${schlaege + (ball.fliegt ? 0 : 1)}` : 'Zieh und lass los'}`, W / 2, H - 14, '#a3aecb', 12);
+  },
+});
+const B = { stern: A.bild(['...y...', '...y...', '.yywyy.', '..ywy..', '..yyy..', '.yY.Yy.']) };
+const wucht = () => { const dx = zug.x - zug.a, dy = zug.y - zug.b, l = Math.hypot(dx, dy) || 1; return [dx / l, dy / l, Math.min(1, l / 95)]; };
+function flug(b, dt) { for (const p of planeten) { const dx = p.x - b.x, dy = p.y - b.y, d2 = Math.max(120, dx * dx + dy * dy), d = Math.sqrt(d2), k = p.m / d2; b.vx += dx / d * k * dt; b.vy += dy / d * k * dt; } b.x += b.vx * dt; b.y += b.vy * dt; }
+function rein() { const ass = schlaege === 1; drin = 60; ball.fliegt = false; const n = Math.max(20, 120 - schlaege * 20) + bahn * 5; A.plus(n, loch.x, loch.y - 32, '#a5ec6a'); if (ass) { A.sag(A.W / 2, A.H * .4, 'Mit einem Schlag!', '#ffd166', 18, 70); A.blitz('#b48cff'); if (A.modus !== 'kunst') { baelle = Math.min(12, baelle + 2); } } baelle++; A.zeig('baelle', baelle); A.klang('level'); A.funken(loch.x, loch.y, ['#a5ec6a', '#fff', '#ffd166'], 44, 3, 0); }
+function vorbei(t, f) { A.funken(ball.x, ball.y, [f, '#fff'], 18, 2, 0); A.sag(A.mitte(ball.x, 60, A.W - 60), A.mitte(ball.y - 12, 20, A.H - 30), t, f, 13, 60); A.klang('treffer', -4); alt.push(spur); if (alt.length > 3) alt.shift(); spur = []; Object.assign(ball, { x: ball.x0, y: ball.y0, vx: 0, vy: 0, fliegt: false, port: 0 }); for (const e of extra) e.weg = false; if (baelle <= 0) { A.klang('aus'); A.ende(`Bahn ${bahn}`); } }
+function neueBahn() {
+  bahn++; A.zeig('bahn', bahn); schlaege = 0; drin = 0; zug = null; spur = []; alt = []; A.zeig('baelle', baelle); const W = A.W, H = A.H, hoch = H > W;
+  const zahl = Math.min(6, 1 + (bahn * .7 | 0)), art = Object.keys(ART);
+  for (let v = 0; v < 60; v++) {
+    ball = { x: hoch ? A.zahl(30, W - 30) : 30, y: hoch ? H - 44 : A.zahl(40, H - 44), vx: 0, vy: 0 }; ball.x0 = ball.x; ball.y0 = ball.y; loch = { x: hoch ? A.zahl(30, W - 30) : W - 36, y: hoch ? 48 : A.zahl(48, H - 44), w: 0 }; planeten = []; portal = null;
+    for (let i = 0, n = 0; i < zahl && n < 200; n++) { const l = bahn > 5 && i === 1 && bahn % 3 === 0, r = l ? 9 : A.ganz(12, 27), p = { x: A.zahl(r + 16, W - r - 16), y: A.zahl(r + 40, H - r - 60), r, art: A.wahl(art), m: (l ? 95 : r * 2.5), loch: l }; if (planeten.some(q => Math.hypot(q.x - p.x, q.y - p.y) < q.r + r + 26) || Math.hypot(p.x - ball.x, p.y - ball.y) < r + 42 || Math.hypot(p.x - loch.x, p.y - loch.y) < r + (l ? 60 : 30)) continue; planeten.push(p); i++; if (bahn > 3 && r > 20 && bahn % 2 === 0 && i === 1) planeten.push({ um: p, weit: r + 17, w: 0, v: .018, x: p.x + r + 17, y: p.y, r: 6, art: 'klein', m: 8 }); }
+    if (bahn > 6 && bahn % 4 === 0) portal = [{ x: A.zahl(30, W - 30), y: H * .68 }, { x: A.zahl(30, W - 30), y: H * .28 }].map(q => planeten.some(p => Math.hypot(p.x - q.x, p.y - q.y) < p.r + 18) ? null : q); if (portal?.includes(null)) portal = null;
+    if (loesbar()) break;
+  }
+  extra = []; for (let i = 0, n = 0; i < Math.min(3, 1 + (bahn >> 2)) && n < 200; n++) { const e = { x: A.zahl(24, W - 24), y: A.zahl(70, H - 80) }; if (planeten.some(p => Math.hypot(p.x - e.x, p.y - e.y) < p.r + 16) || extra.some(q => Math.hypot(q.x - e.x, q.y - e.y) < 40)) continue; extra.push(e); i++; }
+  if (bahn > 1) A.sag(W / 2, H * .5, 'Bahn ' + bahn, '#f3e9d2', 16, 50);
+}
+// Probiert Schüsse durch, damit jede Bahn mit einem Schlag zu schaffen ist
+function loesbar(gib) { for (let k = 1; k > .3; k -= .14) for (let i = 0; i < 72; i++) { const a = i / 72 * 6.2832, q = { x: ball.x, y: ball.y, vx: Math.cos(a) * k * 4.6, vy: Math.sin(a) * k * 4.6 }; for (let t = 0; t < 300; t++) { flug(q, 1); if (planeten.some(p => Math.hypot(p.x - q.x, p.y - q.y) < p.r + 3) || q.x < -40 || q.x > A.W + 40 || q.y < -40 || q.y > A.H + 40) break; if (Math.hypot(loch.x - q.x, loch.y - q.y) < 8 && Math.hypot(q.vx, q.vy) < 5) return gib ? [a, k] : true; } } return false; }
+</script>
+</body>
+</html>
