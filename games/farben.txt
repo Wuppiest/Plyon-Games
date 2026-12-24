@@ -13,7 +13,7 @@ dummy-massaker: #d99f10 #232428 oben
 eis-racer: #2b8fd0 #343133
 eisenbrut: #b8491a #3a1a0c
 erntetakt: #df842a #dda490 oben
-fabelfutter: #cf3f3a #727676 oben
+fabelfutter: #cf3f3a #5f5b52 oben
 faltfeld: #d2602c #7a3a1c
 farbflut: #df2468 #b0b696 oben
 flimmerflure: #b59a2a #2f2710

@@ -42,3 +42,4 @@ horror/blutbasar: blut=Blut: ja*, nein; schreck=Schreckmomente: ja*, nein
 horror/tiefschicht: schwierigkeit=Schwierigkeit: leicht, normal*, schwer; frist=Tage pro Ziel: 3*, 5, 7
 puzzle/wortballon: schwierigkeit=Schwierigkeit: leicht, normal*, schwer; fehler=Sandsäcke: 5, 8*, 12; zeitjagd=Sekunden bei der Zeitjagd: 60, 120*, 180; hilfen=Hilfen: ja*, nein
 zu-viert/skizzo: bot=Bot: leicht, mittel*, schwer; gegner=Gegner: 1, 2, 3*; runden=Runden: 1, 2, 3*, 5; zeit=Sekunden zum Malen: 40, 60, 80*, 120; thema=Wörter: Alle*, Tiere, Essen, Schule, Zuhause, Natur, Sport, Technik, Fantasie; stufe=Schwierigkeit: Leicht, Normal*, Schwer
+geschick/fabelfutter: blut=Blut: ja*, nein

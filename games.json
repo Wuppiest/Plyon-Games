@@ -977,7 +977,7 @@
   "title": "Fabelfutter",
   "category": "Geschick",
   "path": "games/geschick/fabelfutter.html",
-  "info": "Schwarzer Humor in der Fabelwesen-Fabrik: oben rein, Dosen raus. Gib genug Dosen ab, bevor der Tag um ist.",
+  "info": "Schwarzer Humor in der Fabelwesen-Fabrik: oben rein, Dosen raus. Kauf dir von deinen Talern Waffen, Häcksler und größere Laster und erfüll jeden Tag den Wunsch vom Chef.",
   "cover": "games/geschick/fabelfutter.webp",
   "wide": "games/geschick/fabelfutter-breit.webp",
   "logo": "games/geschick/fabelfutter-schrift.webp",
@@ -986,9 +986,20 @@
    "unit": "Dosen"
   },
   "color": "#cf3f3a",
-  "shade": "#727676",
+  "shade": "#5f5b52",
   "top": true,
-  "added": "2026-12-21"
+  "added": "2026-12-21",
+  "options": [
+   {
+    "key": "blut",
+    "name": "Blut",
+    "values": [
+     true,
+     false
+    ],
+    "std": true
+   }
+  ]
  },
  {
   "id": "zu-zweit/faltfeld",

@@ -11,7 +11,7 @@
  "rennen/eis-racer": { "t": "Eis-|Racer", "f": "racing-sans-one", "h": [0.5, 0.45, 1], "q": [0.48, 0.5, 1.05], "p": "u", "a": "#ffffff", "c": "#2b8fd0" },
  "zu-zweit/eisenbrut": { "t": "Eisen|brut", "f": "grenze-gotisch", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "u", "a": "#ffe2b0", "c": "#b8491a", "s": "#3a1a0c", "hm": 0.2, "nc": "#2c1409" },
  "geschick/erntetakt": { "t": "Ernte|takt", "f": "ranchers", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#5b2a0c", "c": "#df842a", "hm": 0.22, "n": 0.2, "over": 1 },
- "geschick/fabelfutter": { "t": "Fabel|futter", "f": "bungee", "h": [0.6, 0.5, 1.5], "q": [0.56, 0.62, 1.35], "p": "o", "a": "#ffd23f", "c": "#cf3f3a" },
+ "geschick/fabelfutter": { "t": "Fabel|futter", "f": "bungee", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#ffd23f", "c": "#cf3f3a" },
  "zu-zweit/faltfeld": { "t": "Falt|feld", "f": "baloo-2", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "u", "a": "#ffffff", "c": "#d2602c", "s": "#7a3a1c", "hm": 0.22, "nc": "#6b3418" },
  "geschick/farbflut": { "t": "Farb|flut", "f": "rubik-wet-paint", "h": [0.5, 0.4, 1.05], "q": [0.45, 0.5, 1.12], "p": "o", "a": "#cf0f5c", "c": "#df2468", "hm": 0.3, "n": 0.6, "over": 1 },
  "horror/flimmerflure": { "t": "Flimmer|flure", "f": "special-elite", "h": [0.5, 0.5, 1], "q": [0.45, 0.5, 1.05], "p": "u", "a": "#ffe98a", "c": "#b59a2a" },
