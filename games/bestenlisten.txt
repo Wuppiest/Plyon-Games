@@ -120,3 +120,19 @@ ameisenstrasse: Punkte
 laserputzer: Punkte
 doppelgaenger: Punkte
 wellenreiter: Punkte
+tauziehen: Punkte
+liftboy: Punkte
+tablett: Punkte
+seiltanz: Punkte
+schluesseldienst: Punkte
+kesseldruck: Punkte
+papierflieger: Punkte | segler=Segler, pfeil=Pfeil
+angelnacht: Punkte
+zugbruecke: Punkte
+augenmass: Punkte
+trommelfeuer: Punkte
+lichtbrecher: Punkte
+nachtwache: Punkte
+goldwaage: Punkte
+pixelbild: Punkte | klein=Klein, gross=Groß
+minenhund: Punkte

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<script src="../../assets/speicher.js"></script>
+<meta charset="utf-8">
+<script src="../../assets/icons.js"></script>
+<script src="../../assets/arcade.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Liftboy</title>
+</head>
+<body>
+<script>
+// Aufzug im Grandhotel. Etage antippen, Türen auf, alle rein. Wer zu lange wartet, geht zur Konkurrenz.
+let lift, gaeste, etagen, leben, uhr, naechst, befoerdert, E, fusz, raus, blasen;
+const A = Arcade({
+  name: 'liftboy', titel: 'Liftboy', farbe: '#ffd166', flaeche: 86000, form: [.6, 1.1],
+  hilfe: '{Klick|Tipp} auf eine Etage, dann fährt der Aufzug hin. In den Aufzug passen vier Gäste. Die Zahl über dem Kopf zeigt, wohin sie wollen. Bring viele auf einmal, das gibt Trinkgeld. Drei verärgerte Gäste, und du bist gefeuert. {Pfeiltasten gehen auch.|}',
+  anzeige: { punkte: 'Punkte', gast: 'Gäste', leben: 'Ruf', rekord: 'Rekord' },
+  start() { E = 5; lift = { p: 0, ziel: 0, tuer: 0, an: [], v: 0 }; gaeste = []; leben = 3; uhr = 0; naechst = 40; befoerdert = 0; raus = []; A.zeig('leben', 3); A.zeig('gast', 0); },
+  tipp(x, y) { const e = E - 1 - Math.floor((y - oben()) / hoehe()); if (e >= 0 && e < E) fahr(e); }, taste(c) { if (c === 'ArrowUp' || c === 'KeyW') fahr(Math.min(E - 1, lift.ziel + 1)); if (c === 'ArrowDown' || c === 'KeyS') fahr(Math.max(0, lift.ziel - 1)); },
+  schritt() {
+    uhr++; const L = lift, soll = Math.min(9, 5 + (befoerdert / 14 | 0)); if (soll > E && L.tuer === 0 && L.p === L.ziel) { E = soll; A.klang('level'); A.sag(A.W / 2, A.H * .4, 'Eine neue Etage!', '#ffd166', 17, 80); }
+    if (--naechst < 0 && gaeste.length < 16) { const v = Math.random() < .55 ? 0 : A.ganz(0, E - 1); let z = v; while (z === v) z = v ? Math.random() < .5 ? 0 : A.ganz(0, E - 1) : A.ganz(1, E - 1); const vip = befoerdert > 8 && Math.random() < .12; gaeste.push({ v, z, x: -14, g: 1, art: A.ganz(0, 3), vip, p: 0 }); naechst = Math.max(52, 175 - uhr / 75); }
+    if (L.p !== L.ziel) { if (L.tuer > 0) L.tuer -= .14; else { L.tuer = 0; const d = L.ziel - L.p, w = Math.sign(d) * Math.min(.055, .012 + Math.abs(d) * .05); L.v += (w - L.v) * .16; if (Math.abs(d) < .012) { L.p = L.ziel; L.v = 0; A.ton(880, .12, 'triangle', .12); A.ton(660, .2, 'triangle', .1, 0, .11); } else L.p += L.v; if (A.t % 10 === 0) A.ton(90 + Math.abs(L.v) * 900, .05, 'triangle', .04); } }
+    else if (L.tuer < 1) L.tuer = Math.min(1, L.tuer + .12); else {
+      const aus = L.an.filter(q => q.z === L.p); if (aus.length) { L.an = L.an.filter(q => q.z !== L.p); let n = 0; for (const q of aus) { n += Math.round((q.vip ? 20 : 8) + q.g * 8); raus.push({ ...q, x: liftX() + 12, e: L.p, z: 60 }); befoerdert++; } n = Math.round(n * (1 + (aus.length - 1) * .4)); A.plus(n, liftX() + 30, yVon(L.p) - 26, '#a5ec6a'); A.klang('muenze', aus.length * 2); if (aus.length > 2) A.sag(liftX() + 30, yVon(L.p) - 42, `${aus.length} auf einmal!`, '#ffd166'); A.zeig('gast', befoerdert); if (befoerdert % 25 < aus.length && leben < 3) { leben++; A.zeig('leben', leben); } }
+      const w = gaeste.filter(q => q.v === L.p && !q.weg && q.da); for (const q of w) if (L.an.length < 4) { L.an.push(q); gaeste.splice(gaeste.indexOf(q), 1); A.ton(420 + L.an.length * 60, .06, 'triangle', .1); }
+    }
+    for (const q of gaeste) { const r = gaeste.filter(k => k.v === q.v && !k.weg).indexOf(q), zx = q.weg ? -30 : liftX() - 24 - r * 14; q.p += .2; if (Math.abs(zx - q.x) > 1) { q.x += Math.sign(zx - q.x) * 1.1; q.geht = true; } else { q.geht = false; q.da = true; } if (q.x > liftX() - 60) q.da = true; if (q.weg) continue; q.g -= (q.vip ? .00125 : .0007) * (1 + uhr / 22000); if (q.g <= 0) { q.weg = true; leben--; A.zeig('leben', leben); A.klang('treffer', -5); A.sag(Math.max(50, q.x), yVon(q.v) - 32, 'Unerhört!', '#ff9bb0', 14, 60); if (!leben) { A.klang('aus'); return A.ende(`${befoerdert} Gäste gefahren`); } } } gaeste = gaeste.filter(q => !(q.weg && q.x < -20)); for (const q of L.an) q.g = Math.max(.02, q.g - .00025);
+    for (const q of raus) { q.x += 1.2; q.z--; q.p += .2; } raus = raus.filter(q => q.z > 0 && q.x < A.W + 20);
+  },
+  male(g) {
+    const W = A.W, H = A.H, h = hoehe(), lx = liftX(), b = 58; g.fillStyle = '#141a36'; g.fillRect(0, 0, W, H); A.sterne(20); g.fillStyle = '#05070f'; g.fillRect(0, oben() - 6, W, H);
+    for (let e = 0; e < E; e++) { const y = yVon(e), F = [['#6a2a3a', '#7a3444'], ['#2a4a6a', '#34567a'], ['#3a5a3a', '#466a46'], ['#5a4a7a', '#68588a'], ['#7a5a2a', '#8a6834']][e % 5]; g.fillStyle = F[0]; g.fillRect(0, y - h + 4, W, h - 4); g.fillStyle = F[1]; for (let x = 0; x < W; x += 16) g.fillRect(x, y - h + 4, 8, h - 4); g.fillStyle = '#c9a24a'; g.fillRect(0, y - h + 4, W, 2); g.fillStyle = '#e8d8b8'; g.fillRect(0, y - 4, W, 4); g.fillStyle = '#8a6a4a'; g.fillRect(0, y, W, 4);
+      if (e) { for (const x of [lx + b / 2 + 14, lx + b / 2 + 44]) if (x < W - 18) { g.fillStyle = '#05070f'; g.fillRect(x - 1, y - 31, 20, 27); g.fillStyle = '#a8703c'; g.fillRect(x, y - 30, 18, 26); g.fillStyle = '#c08a50'; g.fillRect(x + 3, y - 27, 12, 9); g.fillRect(x + 3, y - 15, 12, 8); A.kreis(x + 14, y - 16, 1.5, '#ffd166'); } } else { const x = lx + b / 2 + 16; g.fillStyle = '#7a4a2c'; g.fillRect(x, y - 20, 50, 16); g.fillStyle = '#c9a24a'; g.fillRect(x - 3, y - 23, 56, 4); A.setz(B.portier, x + 24, y - 30, 0, 2); } g.fillStyle = '#ffd98a'; A.kreis(16, y - h + 12, 4, '#ffe9ae'); g.fillStyle = '#05070f'; g.fillRect(W - 19, y - h + 9, 15, 14); A.schrift(e || 'E', W - 11, y - h + 17, '#ffd166', 12); }
+    g.fillStyle = '#05070f'; g.fillRect(lx - b / 2 - 2, oben(), b + 4, H); g.fillStyle = '#1b2238'; g.fillRect(lx - b / 2, oben(), b, H); g.fillStyle = '#2c3658'; for (let y = oben(); y < H; y += 10) { g.fillRect(lx - b / 2 + 3, y, 4, 5); g.fillRect(lx + b / 2 - 7, y, 4, 5); }
+    const ly = yVon(lift.p), k = h - 8; A.linie(lx - 6, oben(), lx - 6, ly - k, '#7d92cc'); A.linie(lx + 6, oben(), lx + 6, ly - k, '#7d92cc'); g.fillStyle = '#c9a24a'; g.fillRect(lx - b / 2 + 2, ly - k - 2, b - 4, k + 4); g.fillStyle = '#5a2a34'; g.fillRect(lx - b / 2 + 4, ly - k, b - 8, k - 1); g.fillStyle = '#8a4450'; g.fillRect(lx - b / 2 + 4, ly - k, b - 8, 4); A.kreis(lx, ly - k + 5, 3, '#fff3c0'); lift.an.forEach((q, i) => gast(q, lx - 18 + i * 12, ly - 2, 1)); const t = (1 - Math.max(0, lift.tuer)) * (b / 2 - 4); g.globalAlpha = .82; g.fillStyle = '#e8c86a'; g.fillRect(lx - b / 2 + 4, ly - k, t, k - 1); g.fillRect(lx + b / 2 - 4 - t, ly - k, t, k - 1); g.fillStyle = '#b8923a'; for (let i = 4; i < t; i += 6) { g.fillRect(lx - b / 2 + 4 + i, ly - k, 1, k); g.fillRect(lx + b / 2 - 4 - i, ly - k, 1, k); } g.globalAlpha = 1; if (lift.tuer < .5) lift.an.forEach((q, i) => A.schrift(q.z || 'E', lx - 18 + i * 12, ly - k / 2, '#05070f', 13));
+    if (lift.ziel !== lift.p) { const y = yVon(lift.ziel); g.fillStyle = A.t % 20 < 12 ? '#a5ec6a' : '#4fae6a'; for (let i = 0; i < 6; i++) g.fillRect(lx - i, (lift.ziel > lift.p ? y - 24 + i * 2 : y - 12 - i * 2), i * 2 + 1, 2); } for (const q of [...gaeste].reverse()) gast(q, q.x, yVon(q.v) - 3, q.weg ? -1 : 1); for (const q of raus) gast(q, q.x, yVon(q.e) - 3, 1, true);
+    g.fillStyle = '#b52a45'; g.fillRect(0, 0, W, oben() - 6); g.fillStyle = '#7d1c30'; g.fillRect(0, oben() - 10, W, 4); for (let x = 5; x < W; x += 12) A.kreis(x, 5, 2, (x / 12 + (A.t >> 4) | 0) % 3 ? '#ffd166' : '#fff'); A.schrift('Grandhotel Phion', W / 2, 18, '#ffe9ae', 15);
+  },
+});
+const F = { f: '#f0b888' }, B = { portier: A.bild(['.rrrr.', 'rrrrrr', '.fkfk.', '.ffff.', '.rrrr.', 'rryyrr'], F), g0: A.bild(['.NNNN.', 'NNNNNN', '.fkfk.', '.ffff.', 'BBBBBB', 'fBwwBf', '.BBBB.', '.BBBB.', '.kk.kk'], F), g1: A.bild(['.yyyy.', 'yyyyyy', 'yfkfky', 'yffffy', '.mmmm.', 'fmmmmf', '.mmmm.', 'mmmmmm', '.f..f.'], F), g2: A.bild(['.kkkk.', '.kkkk.', 'kkkkkk', '.fkfk.', '.fffk.', 'kkkkkk', 'fkwrkf', '.kkkk.', '.kk.kk'], { ...F, k: '#2b2440' }), g3: A.bild(['.ssss.', 'ssssss', '.fkfk.', '.ffff.', '.GGGG.', 'fGGGGf', '.GGGG.', '.NNNN.', '.kk.kk'], { f: '#c98a5a' }) };
+const oben = () => 34, hoehe = () => (A.H - 34 - 6) / E, yVon = p => A.H - 6 - p * hoehe(), liftX = () => A.W * .56;
+function gast(q, x, y, s, still) { const g = A.g; A.setz(B['g' + q.art], x, y - 8 - (q.geht || still ? Math.abs(Math.sin(q.p)) * 2 : 0), 0, 2, s); if (q.vip) A.setz(KRONE, x, y - 20, 0, 2); if (still || q.weg) return; const by = y - (q.vip ? 31 : 27), f = q.g > .55 ? '#fff' : q.g > .28 ? '#ffd166' : A.t % 12 < 6 ? '#ff5a5f' : '#ff9bb0'; g.fillStyle = '#05070f'; g.fillRect(x - 7, by - 7, 13, 13); g.fillStyle = f; g.fillRect(x - 6, by - 6, 11, 11); g.fillStyle = '#05070f'; g.font = '800 11px Figtree,sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(q.z || 'E', x - .5, by + .5); }
+const KRONE = A.bild(['y.y.y', 'yyyyy', 'yryry']);
+function fahr(e) { if (e === lift.ziel) return; lift.ziel = e; A.ton(520, .05, 'square', .06); }
+</script>
+</body>
+</html>

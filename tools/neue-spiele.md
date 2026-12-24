@@ -33,23 +33,23 @@ Fertig heißt: gespielt und getestet (PC, Handy), Cover, Text in `games/infos.tx
 - [x] arcade/laserputzer: Putzroboter in einer Bank voller Laser
 - [x] arcade/doppelgaenger: Zwei Figuren, eine Steuerung, zwei verschiedene Räume
 - [x] arcade/wellenreiter: Die Welle selbst mit dem Finger formen
-- [ ] arcade/tauziehen: Im Takt ziehen, im richtigen Moment nachgeben
-- [ ] geschick/liftboy: Aufzug im Grandhotel, jeder Gast hat es eilig
-- [ ] geschick/tablett: Kellner mit schwankendem Tellerturm
+- [x] arcade/tauziehen: Im Takt ziehen, im richtigen Moment nachgeben
+- [x] geschick/liftboy: Aufzug im Grandhotel, jeder Gast hat es eilig
+- [x] geschick/tablett: Kellner mit schwankendem Tellerturm
 - [ ] geschick/extrablatt: Zeitungen vom Rad auf die richtigen Veranden werfen
-- [ ] geschick/seiltanz: Balance zwischen zwei Hochhäusern
-- [ ] geschick/schluesseldienst: Schlösser mit Gefühl und Gehör öffnen
-- [ ] geschick/kesseldruck: Dampfkessel, Ventile und Zeiger im grünen Bereich halten
-- [ ] geschick/papierflieger: Falten, werfen, mit Ventilatoren weiterfliegen
-- [ ] geschick/angelnacht: Fische drillen, ohne dass die Schnur reißt
-- [ ] geschick/zugbruecke: Brücke genau so lang ausfahren wie die Lücke
-- [ ] geschick/augenmass: Mitte, Winkel, Menge schätzen
-- [ ] geschick/trommelfeuer: Rhythmus nachspielen und umkehren
-- [ ] puzzle/lichtbrecher: Spiegel und Prismen drehen, bis jeder Kristall leuchtet
-- [ ] puzzle/nachtwache: Im Museum hat sich etwas verändert, seit das Licht aus war
-- [ ] puzzle/goldwaage: Mit wenigen Wägungen den falschen Barren finden
-- [ ] puzzle/pixelbild: Zahlen am Rand, Bild im Raster
-- [ ] puzzle/minenhund: Minensuche mit einem Hund, der laufen muss
+- [x] geschick/seiltanz: Balance zwischen zwei Hochhäusern
+- [x] geschick/schluesseldienst: Schlösser mit Gefühl und Gehör öffnen
+- [x] geschick/kesseldruck: Dampfkessel, Ventile und Zeiger im grünen Bereich halten
+- [x] geschick/papierflieger: Falten, werfen, mit Ventilatoren weiterfliegen
+- [x] geschick/angelnacht: Fische drillen, ohne dass die Schnur reißt
+- [x] geschick/zugbruecke: Brücke genau so lang ausfahren wie die Lücke
+- [x] geschick/augenmass: Mitte, Winkel, Menge schätzen
+- [x] geschick/trommelfeuer: Rhythmus nachspielen und umkehren
+- [x] puzzle/lichtbrecher: Spiegel und Prismen drehen, bis jeder Kristall leuchtet
+- [x] puzzle/nachtwache: Im Museum hat sich etwas verändert, seit das Licht aus war
+- [x] puzzle/goldwaage: Mit wenigen Wägungen den falschen Barren finden
+- [x] puzzle/pixelbild: Zahlen am Rand, Bild im Raster
+- [x] puzzle/minenhund: Minensuche mit einem Hund, der laufen muss
 - [ ] puzzle/buchstabensuppe: Wörter aus schwimmenden Buchstaben fischen
 - [ ] puzzle/fuenferwort: Ein Wort, sechs Versuche, jeden Tag ein neues
 - [ ] puzzle/sternbild: Sterne verbinden, ohne dass sich Linien kreuzen

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<script src="../../assets/speicher.js"></script>
+<meta charset="utf-8">
+<script src="../../assets/icons.js"></script>
+<script src="../../assets/arcade.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kesseldruck</title>
+</head>
+<body>
+<script>
+// Dampfkessel im Schiffsbauch: Zeiger im grünen Bereich halten. Heiße Kessel ablassen, undichte nachpumpen.
+let K, leben, uhr, dampf, wert, schicht, ereignis;
+const A = Arcade({
+  name: 'kesseldruck', titel: 'Kesseldruck', farbe: '#ff7a4c', flaeche: 82000, form: [.62, 1.6],
+  hilfe: 'Halt alle Zeiger im grünen Bereich. Halt {die Maustaste|den Finger} auf einen Kessel: Rote lassen Dampf ab, blaue pumpen nach. Klemmt ein Ventil, tipp es schnell dreimal an. {Tasten 1 bis 6 gehen auch.|Du kannst nur an einem Kessel gleichzeitig arbeiten.}',
+  anzeige: { punkte: 'Punkte', schicht: 'Schicht', mal: 'Bonus', leben: 'Kessel', rekord: 'Rekord' },
+  start() { K = []; leben = 3; uhr = 0; dampf = []; wert = 1; schicht = 1; for (let i = 0; i < 2; i++) neuK(); A.zeig('leben', 3); A.zeig('schicht', 1); A.zeig('mal', 'x1'); },
+  tipp(x, y) { const k = K.find((k, i) => drin(i, x, y)); if (k?.klemmt) loesen(k); }, taste(c) { const n = /Digit([1-6])/.exec(c); const k = n && K[n[1] - 1]; if (k?.klemmt) loesen(k); },
+  schritt() {
+    uhr++; const s = 1 + (uhr / 1500 | 0); if (s > schicht) { schicht = s; A.zeig('schicht', s); A.klang('level'); A.plus(50); if (K.length < 6 && s < 6) { neuK(); A.sag(A.W / 2, A.H / 2, 'Noch ein Kessel!', '#ffd166', 18, 80); } else A.sag(A.W / 2, A.H / 2, 'Volle Fahrt!', '#ffd166', 18, 80); if (s % 3 === 0 && leben < 3) { leben++; A.zeig('leben', leben); } }
+    let gut = 0; K.forEach((k, i) => {
+      if (k.kaputt > 0) { k.kaputt--; k.p = 50; return; } const hand = (A.zeiger.da && drin(i, A.zeiger.x, A.zeiger.y) || A.taste.has('Digit' + (i + 1))) && !k.klemmt, v = (.075 + schicht * .009) * k.v; k.p += k.heiss ? v : -v; k.hand = hand; if (hand) { k.p += k.heiss ? -.62 : .62; if (A.t % 5 === 0) { if (k.heiss) { A.rausch(.09, .07, 4200); const [x, y, b] = platz(i); dampf.push({ x: x + b * .34, y: y - 14, vx: A.zahl(.3, 1.2), vy: -1.4, z: 40, r: 4 }); } else A.ton(140 + k.p, .05, 'triangle', .1); } }
+      if (k.p < 32 || k.p > 68) { k.warn = true; if (A.t % 40 === i * 6) A.ton(k.p > 68 ? 700 : 340, .05, 'square', .04); } else { k.warn = false; gut++; } if (k.p > 74 && A.t % 8 === 0) { const [x, y, b] = platz(i); dampf.push({ x: x + A.zahl(-b * .4, b * .4), y: y - 20, vx: A.zahl(-1, 1), vy: -1.8, z: 30, r: 3 }); }
+      if (k.p >= 100 || k.p <= 0) { const h = k.p >= 100, [x, y] = platz(i); k.kaputt = 170; k.klemmt = 0; k.p = 50; leben--; A.zeig('leben', leben); A.klang('boom'); A.ruettel(18); A.blitz(h ? '#ff7a2f' : '#6fc8ff', 10); A.funken(x, y, h ? ['#ff7a2f', '#ffd166', '#fff'] : ['#6fc8ff', '#fff'], 60, 4); A.sag(x, y - 40, h ? 'Geplatzt!' : 'Ausgegangen!', '#ff9bb0', 16, 70); if (!leben) { A.klang('aus'); A.ende(`${schicht}. Schicht`); } }
+    }); if (A.lauf !== 'spiel') return;
+    if (uhr % 210 === 0) { const k = A.wahl(K); if (!k.kaputt && Math.random() < .6) { k.heiss = !k.heiss; k.v = A.zahl(.8, 1.3 + schicht * .05); A.ton(k.heiss ? 500 : 260, .15, 'triangle', .1); } } if (schicht > 1 && uhr % Math.max(260, 560 - schicht * 30) === 0) { const k = A.wahl(K.filter(k => !k.kaputt && !k.klemmt)); if (k) { k.klemmt = 3; A.ton(180, .2, 'sawtooth', .07); } }
+    const alle = gut === K.length; wert = alle ? Math.min(5, wert + .0033) : Math.max(1, wert - .02); A.zeig('mal', 'x' + Math.floor(wert)); if (uhr % 30 === 0) A.plus(gut * Math.floor(wert)); for (const d of dampf) { d.x += d.vx; d.y += d.vy; d.vx *= .97; d.vy *= .98; d.r += .16; d.z--; } dampf = dampf.filter(d => d.z > 0);
+  },
+  male(g) {
+    const W = A.W, H = A.H; g.fillStyle = '#2a2230'; g.fillRect(0, 0, W, H); for (let y = 0; y < H; y += 18) for (let x = (y / 18 % 2) * 18; x < W + 36; x += 36) { g.fillStyle = '#342a3a'; g.fillRect(x - 18, y, 34, 16); } for (const x of [W * .12, W * .5, W * .88]) { g.fillStyle = '#05070f'; g.fillRect(x - 6, 0, 12, H); g.fillStyle = '#8a5a34'; g.fillRect(x - 5, 0, 10, H); g.fillStyle = '#b87c48'; g.fillRect(x - 3, 0, 3, H); for (let y = 20; y < H; y += 60) { g.fillStyle = '#6a4224'; g.fillRect(x - 7, y, 14, 6); } }
+    K.forEach((k, i) => { const [x, y, b, h] = platz(i), wk = k.p > 76 && !k.kaputt ? Math.sin(A.t * 1.6 + i) * (k.p - 70) / 12 : 0, l = x - b / 2 + wk, o = y - h / 2; const f = k.kaputt ? ['#4a4450', '#5a5462', '#38323e'] : k.heiss ? ['#b8482c', '#d8643c', '#8a3020'] : ['#2f6a94', '#4688b4', '#204c6e']; g.fillStyle = '#05070f'; g.fillRect(l - 2, o + 4, b + 4, h - 4); g.fillRect(l + 4, o - 2, b - 8, 10); g.fillStyle = f[0]; g.fillRect(l, o + 6, b, h - 10); g.fillRect(l + 6, o, b - 12, 8); g.fillStyle = f[1]; g.fillRect(l + 4, o + 6, 7, h - 12); g.fillStyle = f[2]; g.fillRect(l + b - 9, o + 6, 9, h - 10); g.fillStyle = '#c9a24a'; g.fillRect(l, o + 12, b, 4); g.fillRect(l, o + h - 14, b, 4); for (let q = 5; q < b; q += 10) { g.fillStyle = '#ffe08a'; g.fillRect(l + q, o + 13, 2, 2); g.fillRect(l + q, o + h - 13, 2, 2); }
+      const r = Math.min(b * .34, h * .29), cy = y - 2, cx = x + wk; A.kreis(cx, cy, r + 3, '#05070f'); A.kreis(cx, cy, r + 2, '#c9a24a'); A.kreis(cx, cy, r, '#f3e9d2'); for (let q = 0; q <= 100; q += 2) { const a = -2.2 + q * .044; A.kreis(cx + Math.sin(a) * (r - 4), cy - Math.cos(a) * (r - 4), 2, q < 14 || q > 86 ? '#d9485a' : q < 32 || q > 68 ? '#ffb84d' : '#4fae6a'); } if (!k.kaputt) { const a = -2.2 + k.p * .044; A.linie(cx, cy, cx + Math.sin(a) * (r - 6), cy - Math.cos(a) * (r - 6), '#0b1020', 3); } A.kreis(cx, cy, 3, '#b52a45');
+      if (k.kaputt) { A.schrift('Reparatur', cx, cy + r + 9, '#a3aecb', 11); g.fillStyle = '#05070f'; g.fillRect(l + 8, o + h - 9, b - 16, 4); g.fillStyle = '#a5ec6a'; g.fillRect(l + 8, o + h - 9, (b - 16) * (1 - k.kaputt / 170), 4); } else if (k.klemmt) { if (A.t % 16 < 11) A.schrift(`Klemmt! ${k.klemmt}x`, cx, cy + r + 9, '#fff', 12); A.setz(B.schluessel, cx + b * .32, o + 8, Math.sin(A.t / 5) * .4, 2); } else A.schrift(k.heiss ? 'Ablassen' : 'Pumpen', cx, cy + r + 9, k.warn ? A.t % 14 < 7 ? '#fff' : '#ffd166' : '#ffffffaa', 11); const vx = l + b - 8, vy = o + 2; g.save(); g.translate(vx, vy); g.rotate(k.hand ? A.t / 4 : .3); g.fillStyle = k.heiss ? '#ff5a5f' : '#6fc8ff'; g.fillRect(-8, -2, 16, 4); g.fillRect(-2, -8, 4, 16); g.restore(); A.kreis(vx, vy, 3, '#ffd166'); if (k.hand) A.ring(cx, cy, r + 6 + A.t % 8 / 2, '#fff', 2); if (k.warn && !k.kaputt && A.t % 20 < 10) { g.fillStyle = '#ff5a5f'; g.fillRect(l - 2, o - 4, b + 4, 2); g.fillRect(l - 2, o + h - 2, b + 4, 2); } });
+    for (const d of dampf) { g.globalAlpha = Math.min(.6, d.z / 40); A.kreis(d.x, d.y, d.r, '#e8ecf6'); } g.globalAlpha = 1;
+  },
+});
+const B = { schluessel: A.bild(['ss..ss', 'ss..ss', '.ssss.', '..ss..', '..ss..', '..ss..', '..SS..']) };
+const platz = i => { const n = K.length, s = A.W > A.H ? Math.min(3, n < 5 ? 2 : 3) : n < 3 ? 1 : 2, z = Math.ceil(n / s), b = A.W / s, h = A.H / z, l = (i / s | 0) === z - 1 && n % s ? n % s : s; return [(i % s + .5) * A.W / l, ((i / s | 0) + .5) * h, Math.min(b - 16, 150), Math.min(h - 22, 150)]; };
+const drin = (i, x, y) => { const [a, b, w, h] = platz(i); return Math.abs(x - a) < w / 2 + 6 && Math.abs(y - b) < h / 2 + 8; };
+function neuK() { K.push({ p: 50, v: A.zahl(.8, 1.2), heiss: K.length % 2 === 0, klemmt: 0, kaputt: 0 }); }
+function loesen(k) { k.klemmt--; A.ton(300 + (3 - k.klemmt) * 120, .06, 'square', .08); A.ruettel(3); if (!k.klemmt) { A.klang('extra'); A.plus(10); } }
+</script>
+</body>
+</html>

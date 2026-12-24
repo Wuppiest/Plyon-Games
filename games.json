@@ -81,6 +81,20 @@
   "added": "2026-12-24"
  },
  {
+  "id": "geschick/angelnacht",
+  "title": "Angelnacht",
+  "category": "Geschick",
+  "path": "games/geschick/angelnacht.html",
+  "info": "Eine Nacht am See: auswerfen, anhauen, drillen. Weit draußen wartet der Laternenwels.",
+  "cover": "games/geschick/angelnacht.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
+  },
+  "added": "2026-12-24"
+ },
+ {
   "id": "arcade/apple-worm",
   "title": "Apple Worm",
   "category": "Action",
@@ -107,6 +121,20 @@
    ]
   },
   "added": "2026-12-21"
+ },
+ {
+  "id": "geschick/augenmass",
+  "title": "Augenmaß",
+  "category": "Geschick",
+  "path": "games/geschick/augenmass.html",
+  "info": "Schätz Mitte, Winkel, Mengen und Größen, ganz ohne Lineal. Jeder Fehler kostet dich Sehkraft.",
+  "cover": "games/geschick/augenmass.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
+  },
+  "added": "2026-12-24"
  },
  {
   "id": "arcade/ball-catcher",
@@ -1840,6 +1868,20 @@
   ]
  },
  {
+  "id": "puzzle/goldwaage",
+  "title": "Goldwaage",
+  "category": "Puzzle",
+  "path": "games/puzzle/goldwaage.html",
+  "info": "Ein Goldbarren ist gefälscht. Finde ihn mit der Waage, aber du darfst nur wenige Male wiegen.",
+  "cover": "games/puzzle/goldwaage.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
+  },
+  "added": "2026-12-24"
+ },
+ {
   "id": "zu-zweit/hafenkran",
   "title": "Hafenkran",
   "category": "Multiplayer",
@@ -2598,6 +2640,20 @@
   "added": "2026-12-24"
  },
  {
+  "id": "geschick/kesseldruck",
+  "title": "Kesseldruck",
+  "category": "Geschick",
+  "path": "games/geschick/kesseldruck.html",
+  "info": "Lass Dampf ab, pump nach und lös klemmende Ventile. Alle Zeiger müssen im grünen Bereich bleiben.",
+  "cover": "games/geschick/kesseldruck.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
+  },
+  "added": "2026-12-24"
+ },
+ {
   "id": "puzzle/kippblock",
   "title": "Kippblock",
   "category": "Puzzle",
@@ -2906,6 +2962,20 @@
   ]
  },
  {
+  "id": "puzzle/lichtbrecher",
+  "title": "Lichtbrecher",
+  "category": "Puzzle",
+  "path": "games/puzzle/lichtbrecher.html",
+  "info": "Dreh Spiegel und Prismen, bis jeder Kristall in seiner Farbe leuchtet.",
+  "cover": "games/puzzle/lichtbrecher.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
+  },
+  "added": "2026-12-24"
+ },
+ {
   "id": "abenteuer/lichtgaertner",
   "title": "Lichtgärtner",
   "category": "Abenteuer",
@@ -2928,6 +2998,20 @@
   "shade": "#494f30",
   "top": true,
   "added": "2026-12-21"
+ },
+ {
+  "id": "geschick/liftboy",
+  "title": "Liftboy",
+  "category": "Geschick",
+  "path": "games/geschick/liftboy.html",
+  "info": "Du fährst den Aufzug im Grandhotel. Bring alle Gäste auf ihre Etage, bevor sie die Geduld verlieren.",
+  "cover": "games/geschick/liftboy.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
+  },
+  "added": "2026-12-24"
  },
  {
   "id": "geschick/manegenwurf",
@@ -2974,6 +3058,20 @@
   "arcade": true,
   "studio": "Phion Studios",
   "added": "2026-12-21"
+ },
+ {
+  "id": "puzzle/minenhund",
+  "title": "Minenhund",
+  "category": "Puzzle",
+  "path": "games/puzzle/minenhund.html",
+  "info": "Minensuche zu Fuß: Dein Hund erschnüffelt, wie viele Minen um ihn herum liegen, und muss heil zum Napf.",
+  "cover": "games/puzzle/minenhund.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
+  },
+  "added": "2026-12-24"
  },
  {
   "id": "arcade/mirror",
@@ -3130,6 +3228,20 @@
   "color": "#a8702f",
   "shade": "#312012",
   "added": "2026-12-21"
+ },
+ {
+  "id": "puzzle/nachtwache",
+  "title": "Nachtwache",
+  "category": "Puzzle",
+  "path": "games/puzzle/nachtwache.html",
+  "info": "Im Museum geht kurz das Licht aus, und danach ist etwas anders. Findest du es?",
+  "cover": "games/puzzle/nachtwache.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
+  },
+  "added": "2026-12-24"
  },
  {
   "id": "zu-zweit/nachtzug-13",
@@ -3440,6 +3552,30 @@
   "added": "2026-12-21"
  },
  {
+  "id": "geschick/papierflieger",
+  "title": "Papierflieger",
+  "category": "Geschick",
+  "path": "games/geschick/papierflieger.html",
+  "info": "Wirf deinen Papierflieger quer durch die Schule und segel mit Ventilatoren immer weiter.",
+  "cover": "games/geschick/papierflieger.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte",
+   "modes": [
+    [
+     "segler",
+     "Segler"
+    ],
+    [
+     "pfeil",
+     "Pfeil"
+    ]
+   ]
+  },
+  "added": "2026-12-24"
+ },
+ {
   "id": "simulation/patience-garden",
   "title": "Patience Garden",
   "category": "Simulation",
@@ -3669,6 +3805,30 @@
     "std": 12
    }
   ]
+ },
+ {
+  "id": "puzzle/pixelbild",
+  "title": "Pixelbild",
+  "category": "Puzzle",
+  "path": "games/puzzle/pixelbild.html",
+  "info": "Zahlen am Rand verraten, welche Felder du ausmalen musst. Am Ende kommt ein Bild zum Vorschein.",
+  "cover": "games/puzzle/pixelbild.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte",
+   "modes": [
+    [
+     "klein",
+     "Klein"
+    ],
+    [
+     "gross",
+     "Groß"
+    ]
+   ]
+  },
+  "added": "2026-12-24"
  },
  {
   "id": "puzzle/planetengolf",
@@ -4251,6 +4411,20 @@
   "added": "2026-12-21"
  },
  {
+  "id": "geschick/schluesseldienst",
+  "title": "Schlüsseldienst",
+  "category": "Geschick",
+  "path": "games/geschick/schluesseldienst.html",
+  "info": "Öffne Schlösser mit Gefühl und gutem Gehör. Wer am falschen Punkt zu fest dreht, zerbricht den Dietrich.",
+  "cover": "games/geschick/schluesseldienst.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
+  },
+  "added": "2026-12-24"
+ },
+ {
   "id": "zu-viert/schneewalze",
   "title": "Schneewalze",
   "category": "Multiplayer",
@@ -4464,6 +4638,20 @@
   "path": "games/strategie/seeschlacht.html",
   "info": "Schiffe versenken gegen immer schlauere Kapitäne. Treffer laden dein Radar und deine Torpedos auf.",
   "cover": "games/strategie/seeschlacht.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
+  },
+  "added": "2026-12-24"
+ },
+ {
+  "id": "geschick/seiltanz",
+  "title": "Seiltanz",
+  "category": "Geschick",
+  "path": "games/geschick/seiltanz.html",
+  "info": "Balancier auf dem Drahtseil von Dach zu Dach. Wind und dicke Tauben wollen dich herunterholen.",
+  "cover": "games/geschick/seiltanz.png",
   "arcade": true,
   "studio": "Phion Studios",
   "board": {
@@ -5103,6 +5291,34 @@
   "added": "2026-12-21"
  },
  {
+  "id": "geschick/tablett",
+  "title": "Tablett",
+  "category": "Geschick",
+  "path": "games/geschick/tablett.html",
+  "info": "Fang Teller, Torten und Suppen, stapel sie auf deinem Tablett und bring den Wackelturm heil zum Tisch.",
+  "cover": "games/geschick/tablett.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
+  },
+  "added": "2026-12-24"
+ },
+ {
+  "id": "arcade/tauziehen",
+  "title": "Tauziehen",
+  "category": "Action",
+  "path": "games/arcade/tauziehen.html",
+  "info": "Zieh im Takt, halt fest, wenn es rot wird, und lass bei Blau los. So landen Oma, Bär und Drache im Schlamm.",
+  "cover": "games/arcade/tauziehen.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
+  },
+  "added": "2026-12-24"
+ },
+ {
   "id": "rennen/taxinight",
   "title": "TaxiNight",
   "category": "Rennen",
@@ -5230,6 +5446,20 @@
    ]
   },
   "added": "2026-12-21"
+ },
+ {
+  "id": "geschick/trommelfeuer",
+  "title": "Trommelfeuer",
+  "category": "Geschick",
+  "path": "games/geschick/trommelfeuer.html",
+  "info": "Hör dir den Takt am Lagerfeuer an und trommel ihn nach, manchmal auch rückwärts.",
+  "cover": "games/geschick/trommelfeuer.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
+  },
+  "added": "2026-12-24"
  },
  {
   "id": "action/vice-legacy",
@@ -5776,6 +6006,20 @@
   "shade": "#1f2a4a",
   "top": true,
   "added": "2026-12-21"
+ },
+ {
+  "id": "geschick/zugbruecke",
+  "title": "Zugbrücke",
+  "category": "Geschick",
+  "path": "games/geschick/zugbruecke.html",
+  "info": "Lass die Brücke genau so lang wachsen, dass der Ritter zum nächsten Turm kommt. Der Drache ist dicht hinter dir.",
+  "cover": "games/geschick/zugbruecke.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
+  },
+  "added": "2026-12-24"
  },
  {
   "id": "arcade/zwoelf-uhr",
