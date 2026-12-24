@@ -3,7 +3,7 @@
 # "oben": Der Schriftzug steht oben auf dem Cover, das Multiplayer-Schild kommt dann nach unten. Ohne Zeile wählt die Seite selbst eine Farbe.
 ambossgrund: #d9601f #403130 oben
 bibergraben: #4fa83c #494f27 oben
-blutbasar: #b3241f #080b0c
+blutbasar: #b3241f #462e24
 brandungsritt: #137fa8 #80ccd4 oben
 climbup: #2f7fb8 #413a25 oben
 dachgebot: #d2591f #3a1a10

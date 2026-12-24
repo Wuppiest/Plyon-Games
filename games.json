@@ -264,13 +264,16 @@
   "title": "Blutbasar",
   "category": "Horror",
   "path": "games/horror/blutbasar.html",
-  "info": "Auf dem Monstermarkt geht ein Mörder um. Such Spuren, befrag die Händler und klag den Richtigen an.",
+  "info": "Auf dem Monstermarkt geht ein Mörder um. Leuchte die Tatorte ab, befrag die Händler und klag den Richtigen an, bevor die Sonne aufgeht.",
   "cover": "games/horror/blutbasar.webp",
   "wide": "games/horror/blutbasar-breit.webp",
   "logo": "games/horror/blutbasar-schrift.webp",
   "studio": "Phion Studios",
+  "board": {
+   "unit": "Fälle"
+  },
   "color": "#b3241f",
-  "shade": "#080b0c",
+  "shade": "#462e24",
   "added": "2026-12-21",
   "options": [
    {

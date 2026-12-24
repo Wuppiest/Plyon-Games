@@ -1,7 +1,7 @@
 {
  "zu-zweit/ambossgrund": { "t": "Amboss|grund", "f": "skranji", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#ffb648", "c": "#d9601f", "n": 0.3, "over": 1, "nc": "#1e1014" },
  "zu-zweit/bibergraben": { "t": "Biber|graben", "f": "chewy", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#fff6cf", "c": "#4fa83c", "n": 0.35, "over": 1, "nc": "#14522f" },
- "horror/blutbasar": { "t": "Blut|basar", "f": "new-rocker", "h": [0.55, 0.62, 1.45], "q": [0.47, 0.46, 1.75], "p": "u", "a": "#ff6a55", "b": "#ff7a66", "c": "#b3241f", "fx": "brightness(1.5)", "n": 0.7, "over": 1, "sk": 0.8 },
+ "horror/blutbasar": { "t": "Blut|basar", "f": "new-rocker", "h": [0.5, 0.42, 1.12], "q": [0.5, 0.5, 1], "p": "u", "a": "#ff6a55", "b": "#ff7a66", "c": "#b3241f", "n": 0.55 },
  "zu-viert/brandungsritt": { "t": "Brandungs|ritt", "f": "shrikhand", "h": [0.5, 0.56, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#0d4a73", "c": "#137fa8", "n": 0 },
  "geschick/climbup": { "t": "ClimbUP", "f": "bowlby-one", "h": [0.55, 0.5, 1], "q": [0.55, 0.45, 1.05], "p": "o", "a": "#16283a", "b": "#ffd23a", "c": "#2f7fb8", "n": 0 },
  "zu-viert/dachgebot": { "t": "Dach|gebot", "f": "ranchers", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "u", "a": "#ffd9a0", "c": "#d2591f", "s": "#3a1a10", "hm": 0.2, "nc": "#2a1610" },
