@@ -233,6 +233,14 @@ html:has(.treff){overflow:hidden}
 .treff-tabs{flex:none;display:flex}
 .treff-tabs button{min-height:44px;padding:0 14px;border:0;background:none}
 [data-tab=chat]>.treff-info,[data-tab=info]>.treff-chat{display:none!important}
+.treff-play{flex:none;display:flex;align-items:center;gap:12px;min-height:58px;padding:8px 16px}
+.treff-play p{flex:1;min-width:0;line-height:1.3;overflow-wrap:anywhere}.treff-play strong{display:block}
+.treff-play>.btn:only-child{flex:1}
+.typing .treff-play:not([data-key=pick]){display:none}
+.picks>:is(.treff-log,.treff-write){display:none}
+.treff-pick.treff-games{flex:1;min-height:0;display:flex;flex-direction:column;margin:0;padding:2px 16px 0}
+.treff-games input{flex:none}.treff-pick.treff-games ul{flex:1;max-height:none;min-height:0;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+.treff-games small{flex:none}
 .treff-chat{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column}
 .treff-log{flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain;padding:12px 16px 14px}
 .treff-log>h3{margin:18px 0 12px;font:600 14px/1.3 inherit;text-align:center}
@@ -282,7 +290,8 @@ html:has(.treff){overflow:hidden}
   .treff-main>section,.treff-none{padding:14px 32px 0;max-width:1080px}
   .treff-main>section:last-child{padding-bottom:32px}
   .treff-with{padding:0 24px 8px}.treff-with .konto-back{display:none}
-  .treff-log,.treff-write{padding-left:24px;padding-right:24px}
+  .treff-log,.treff-write,.treff-play,.treff-pick.treff-games{padding-left:24px;padding-right:24px}
+  .treff-play>.btn:only-child{flex:none}
   .treff.one .treff-main>.treff-info{padding-left:32px;padding-right:32px}
 }
 @media (min-width:1180px){

@@ -59,8 +59,12 @@ const treff = createTreff({
   },
   onList() { if (history.state?.steps > 1) return history.back(); history.replaceState(history.state, '', '#soziales'); route(); },
   onClose() { const n = history.state?.steps; if (n) return history.go(-n); history.replaceState(null, '', home()); route(); },
-  art: bild, tint: g => { if (area() === 'modern') wear(g); },
+  art: bild, tint: g => { if (area() === 'modern') wear(g); }, onJoin: enterRoom,
+  // Raum aufmachen und den Freund gleich einladen. Zurück führt wieder in den Chat.
+  async onTogether(g, gid) { const code = await online.together(g, gid); if (treff.on && location.hash === '#soziales=' + gid) enterRoom(code); },
 });
+// Eingeladen oder gerade aufgemacht: gleich hinein, der Name steht ja fest
+function enterRoom(code) { if (starting || online.code === code) return; history.pushState({ in: true }, '', '#raum=' + code); route(null, me()?.nick); }
 const openTreff = gid => { const hash = gid ? '#soziales=' + gid : '#soziales', on = treff.on; if (on && location.hash === hash) return; history[on ? 'replaceState' : 'pushState'](on ? history.state : { in: true, steps: 1 }, '', hash); route(); };
 
 /* Neue Sterne gleich überall zeigen, ohne umzusortieren */
@@ -273,8 +277,7 @@ new ResizeObserver(fit).observe($('stage'));
 
 if (!LOCAL) {
   createAccount({ corner: $('konto'), shut });
-  // Eingeladen: gleich hinein, der Name steht ja fest
-  createSocial({ button: $('soziales'), room: () => online.code, onOpen: openTreff, sees: treff.sees, onJoin: code => { if (starting || online.code === code) return; history.pushState({ in: true }, '', '#raum=' + code); route(null, me()?.nick); } });
+  createSocial({ button: $('soziales'), room: () => online.code, onOpen: openTreff, sees: treff.sees, onJoin: enterRoom });
 }
 
 wearArea(area());

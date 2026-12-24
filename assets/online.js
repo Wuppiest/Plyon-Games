@@ -19,7 +19,7 @@ function el(tag, props = {}, ...kids) {
 
 // find(id): Spiel, card(game): Modul oder Bild, color(game). onGame(game): das Fenster gehört jetzt zu diesem Spiel, onRoom(code): Adresse setzen, onStart(game, modul, code, datei): Spiel öffnen, onClose(): zurück
 export function createOnline({ find, card, color, onGame, onRoom, onStart, onClose }) {
-  let root = null, panel, cart = null, game = null, code = '', name = '';
+  let root = null, panel, cart = null, game = null, code = '', name = '', wish = null; // wish: { code, gid }, wen der Host gleich einlädt
   let ws = null, tries = 0, timer = 0, beat = 0, pong = true, opened = false;
   let seatsN = 2, room = null, round = 0, ver = 0, over = false, outbox = [], frame = null, ready = false, note = null, rows = null;
   // Live-Nachrichten: was noch nicht bestätigt ist, was ankam, bevor das Spiel bereit war, bis wohin wir alles haben
@@ -81,6 +81,12 @@ export function createOnline({ find, card, color, onGame, onRoom, onStart, onClo
     root.querySelector('.gold').focus({ preventScroll: true });
   }
 
+  // Aus dem Chat: Raum zu zweit, der Freund wird eingeladen, sobald man selbst drin sitzt. Gibt den Code zurück.
+  async function together(g, gid) {
+    const r = await call('POST', 'rooms', { id: g.id, n: 2 });
+    wish = { code: r.code, gid }; return r.code;
+  }
+
   // Über einen Link oder nach dem Aufmachen. as: Name, wenn gerade erst eingegeben
   async function join(c, as) {
     close(); code = c; name = as ?? '';
@@ -132,6 +138,7 @@ export function createOnline({ find, card, color, onGame, onRoom, onStart, onClo
       li.dataset.gid = f.gid; return li;
     }))] : [el('p', { className: 'konto-note', textContent: loaded() ? 'Du hast noch keine Freunde auf Plyon. Füg sie mit ihrer Plyon ID hinzu, dann kannst du sie hier einladen.' : 'Einen Moment …' })]),
       ...(loaded() ? [el('button', { type: 'button', className: all.length ? 'link' : 'btn gold', textContent: all.length ? 'Noch jemanden hinzufügen' : 'Freund hinzufügen', onclick: () => openSocial('asks') })] : []), status);
+    if (wish?.code === code && ws?.readyState === 1) { const { gid } = wish; wish = null; invite(gid, code).catch(e => { status.textContent = e.message; }); }
     if (held) box.querySelector(`[data-gid="${held}"] button`)?.focus({ preventScroll: true });
   }
   addEventListener('plyon:freunde', guests);
@@ -321,5 +328,5 @@ export function createOnline({ find, card, color, onGame, onRoom, onStart, onClo
     stop(); hideLobby(); quiet();
     code = ''; room = frame = note = null; round = ver = tries = 0; ready = over = opened = false; outbox = [];
   }
-  return { setup, join, close, attach, hideLobby, get code() { return code; }, get open() { return !!root || !!code; }, get playing() { return opened; } };
+  return { setup, together, join, close, attach, hideLobby, get code() { return code; }, get open() { return !!root || !!code; }, get playing() { return opened; } };
 }

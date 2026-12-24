@@ -388,3 +388,4 @@ main{max-width:1180px;margin:auto;padding:12px 20px calc(64px + env(safe-area-in
 @media (hover:hover){:is(.treff-me,.treff-list,.treff-rows,.treff-pick li) button:not([aria-current],[aria-pressed=true]):hover{background:#1b2444}.treff-pic:hover .treff-art{filter:brightness(1.12)}}
 @media (min-width:760px){.treff::after{background:var(--panel)}.treff-side{--under:var(--panel)}}
 @media (min-width:1180px){.treff-info:not(.own){border-left:4px solid var(--line)}}
+.treff-play strong{font:500 20px/1.3 Pixel,monospace}.treff-play .btn{margin:4px}

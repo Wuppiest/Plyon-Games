@@ -3,7 +3,7 @@
 import { me } from './api.js';
 import { area } from './areas.js';
 import { data, fold, isFav, lastPlayed } from './data.js';
-import { drop, friendOf, friends, loaded, messages, profile, refresh, reportMessage, saveProfile, seen, unsend, write } from './freunde.js';
+import { drop, friendOf, friends, loaded, messages, profile, refresh, reportMessage, saveProfile, seen, uninvite, unsend, write } from './freunde.js';
 import { face } from './konto.js';
 import { calm, el } from './parts.js';
 import { show as points } from './scores.js';
@@ -14,9 +14,9 @@ const day = t => new Date(t).setHours(0, 0, 0, 0), clock = t => new Date(t).toLo
 const dayName = t => { const n = Math.round((day(Date.now()) - day(t)) / 864e5); return n < 1 ? 'Heute' : n === 1 ? 'Gestern' : new Date(t).toLocaleDateString('de', { weekday: 'long', day: 'numeric', month: 'long' }); };
 const game = id => data.byId.get(id);
 
-// go(hash, ersetzen): Adresse aufrufen, onList(): zurück zur Liste, onClose(): Seite verlassen, art(game): Bild zum Spiel, tint(game): Die Seite nimmt seine Farbe an
-export function createTreff({ go, onList, onClose, art, tint }) {
-  let root = null, who = '', list, count, main, mine, log, tab = 'chat', msgs = [], older = false, busy = false, turn = 0, timer = 0, head = null, info = null, before = null;
+// go(hash, ersetzen): Adresse aufrufen, onList(): zurück zur Liste, onClose(): Seite verlassen, art(game): Bild zum Spiel, tint(game): Die Seite nimmt seine Farbe an, onTogether(game, gid): Raum aufmachen und einladen, onJoin(code): in den Raum gehen
+export function createTreff({ go, onList, onClose, art, tint, onTogether, onJoin }) {
+  let root = null, who = '', list, count, main, mine, log, tab = 'chat', msgs = [], older = false, busy = false, turn = 0, timer = 0, head = null, info = null, bar = null, pick = null, before = null;
   const drafts = new Map();
 
   const button = (textContent, onclick, className = 'btn small') => el('button', { type: 'button', textContent, onclick, className });
@@ -31,7 +31,7 @@ export function createTreff({ go, onList, onClose, art, tint }) {
     root = el('div', { className: 'treff', role: 'dialog', ariaModal: 'true', ariaLabel: 'Soziales' }, el('div', { className: 'treff-side' },
       el('div', { className: 'treff-head' }, el('button', { type: 'button', className: 'konto-back', ariaLabel: 'Zurück', onclick: onClose }), el('h2', { textContent: 'Soziales', tabIndex: -1 }), Object.assign(button('Hinzufügen', () => openSocial('asks')), { ariaLabel: 'Freund hinzufügen' })),
       mine, el('nav', { className: 'treff-nav', ariaLabel: 'Freunde' }, count, list)), main);
-    root.onkeydown = e => { if (e.key === 'Escape') { e.stopPropagation(); if (who && !TWO.matches) onList(); else onClose(); } };
+    root.onkeydown = e => { if (e.key === 'Escape') { e.stopPropagation(); if (pick) choose(); else if (who && !TWO.matches) onList(); else onClose(); } };
     document.body.append(root); size();
     if (!calm.matches) root.animate({ opacity: [0, 1] }, { duration: 160, easing: area() === 'arcade' ? 'steps(4)' : 'ease-out' });
     clearInterval(timer); timer = setInterval(refresh, 45_000); refresh();
@@ -77,7 +77,7 @@ export function createTreff({ go, onList, onClose, art, tint }) {
 
   /* Ein Freund: Chat und Profil, auf breiten Bildschirmen nebeneinander */
   function person(f) {
-    msgs = []; older = false; log = el('div', { className: 'treff-log', role: 'log', tabIndex: 0, ariaLabel: `Chat mit ${f.nick}` }, note('Einen Moment …'));
+    msgs = []; older = false; pick = null; bar = el('div', { className: 'treff-play' }); log = el('div', { className: 'treff-log', role: 'log', tabIndex: 0, ariaLabel: `Chat mit ${f.nick}` }, note('Einen Moment …'));
     head = el('div', { className: 'treff-with' }); info = el('section', { className: 'treff-info', ariaLabel: `Profil von ${f.nick}` }, note('Einen Moment …'));
     const text = el('textarea', { id: 'treff-text', rows: 1, maxLength: 500, placeholder: `Nachricht an ${f.nick}`, ariaLabel: `Nachricht an ${f.nick}`, enterKeyHint: 'send', value: drafts.get(f.gid) ?? '' });
     const send = el('button', { className: 'btn gold', textContent: 'Senden' }), status = el('p', { className: 'status', role: 'status' });
@@ -91,8 +91,8 @@ export function createTreff({ go, onList, onClose, art, tint }) {
     text.oninput = fit;
     text.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); form.requestSubmit(); } };
     send.onpointerdown = e => e.preventDefault(); // Tastatur bleibt offen
-    main.replaceChildren(head, el('section', { className: 'treff-chat', ariaLabel: 'Chat' }, log, form), info);
-    heading(f); fit(); pull(); loadInfo(f.gid);
+    main.replaceChildren(head, el('section', { className: 'treff-chat', ariaLabel: 'Chat' }, bar, log, form), info);
+    heading(f); offer(f); fit(); pull(); loadInfo(f.gid);
     if (matchMedia('(hover:hover) and (pointer:fine)').matches) text.focus({ preventScroll: true });
   }
   function heading(f) {
@@ -101,6 +101,33 @@ export function createTreff({ go, onList, onClose, art, tint }) {
     head.className = `treff-with ${f.on ? 'on' : 'off'}`;
     head.replaceChildren(el('button', { type: 'button', className: 'konto-back', ariaLabel: 'Zur Liste', onclick: onList }), friendFace(f), el('div', {}, el('h2', { textContent: f.nick }), el('small', { textContent: g ? `spielt ${g.title}` : f.on ? 'online' : 'offline' })), el('div', { className: 'treff-tabs' }, pick('chat', 'Chat'), pick('info', 'Profil')));
     if (kept) head.querySelector(`[data-tab="${kept}"]`)?.focus({ preventScroll: true });
+  }
+  /* Zusammen spielen: Leiste über dem Chat. Hat der Freund schon eingeladen, steht dort seine Einladung. */
+  function offer(f) {
+    const i = !pick && friends().invites.find(x => x.gid === f.gid), key = i ? i.code : pick ? 'pick' : 'open';
+    if (bar.dataset.key === key) return;
+    const held = bar.contains(document.activeElement); bar.dataset.key = key;
+    bar.replaceChildren(...(i ? [el('p', {}, el('strong', { textContent: game(i.game)?.title ?? 'Ein Spiel' }), `${f.nick} wartet auf dich`), button('Beitreten', () => { uninvite(i.code).catch(e => console.warn(e.message)); onJoin(i.code); }, 'btn small gold')]
+      : pick ? [el('p', {}, el('strong', { textContent: 'Was wollt ihr spielen?' })), button('Abbrechen', choose)] : [button('Zusammen spielen', choose)]));
+    if (held) bar.querySelector('button').focus({ preventScroll: true });
+  }
+  // Auf und zu: Spiele, die zu zweit online gehen. Vorne steht, was der Freund gerade spielt, dann Favoriten und zuletzt Gespieltes.
+  function choose() {
+    const f = friendOf(who); if (!f) return;
+    const chat = bar.parentNode;
+    if (pick) { pick.remove(); pick = null; chat.classList.remove('picks'); offer(f); bottom(); return; }
+    const find = el('input', { type: 'search', placeholder: 'Spiel suchen', ariaLabel: 'Spiel suchen', autocomplete: 'off' }), hits = el('ul'), said = el('p', { className: 'status', role: 'status' }), t = turn;
+    const last = g => { const n = data.recent.indexOf(g.id); return n < 0 ? 99 : n; }, all = data.games.filter(g => g.online?.[2]).sort((a, b) => (b.id === f.play) - (a.id === f.play) || isFav(b) - isFav(a) || last(a) - last(b) || a.title.localeCompare(b.title, 'de'));
+    const list = () => {
+      const q = fold(find.value.trim()), found = all.filter(g => fold(g.title).includes(q));
+      hits.replaceChildren(...(found.length ? found.map(g => el('li', {}, el('button', { type: 'button', onclick: async () => {
+        hits.inert = true; said.textContent = ''; said.classList.add('good'); said.textContent = 'Raum wird aufgemacht …';
+        try { await onTogether(g, f.gid); } catch (e) { if (t !== turn) return; hits.inert = false; said.classList.remove('good'); said.textContent = e.message; }
+      } }, picture(g, 'small'), el('strong', { textContent: g.title }), ...(g.id === f.play ? [el('small', { textContent: `spielt ${f.nick} gerade` })] : [])))) : [el('li', {}, note('Dieses Spiel geht nicht online zu zweit.'))]));
+    };
+    find.oninput = list; list();
+    pick = el('div', { className: 'treff-pick treff-games' }, find, said, hits); chat.classList.add('picks'); bar.after(pick); offer(f);
+    if (matchMedia('(hover:hover) and (pointer:fine)').matches) find.focus({ preventScroll: true });
   }
   const chatSeen = () => !!root && !!who && who !== 'ich' && !document.hidden && (tab === 'chat' || WIDE.matches);
   function look() { if (chatSeen() && msgs.length) seen(who); }
@@ -218,13 +245,14 @@ export function createTreff({ go, onList, onClose, art, tint }) {
     if (!f) { if (loaded()) lost(); return; }
     if (!head) return start(); // kam über einen Link, bevor die Freunde da waren
     const g = f.play && game(f.play); if (g) tint(g);
+    offer(f);
     const old = head.dataset.play ?? ''; heading(f);
     if (old !== (f.play ?? '')) { head.dataset.play = f.play ?? ''; loadInfo(who); }
     if ((f.chat?.id ?? 0) > (msgs.at(-1)?.id ?? 0)) pull(); else look();
   }
   function lost() { who = ''; start(); onList(); } // kein Freund (mehr)
   function start() {
-    turn++; head = info = log = null; msgs = []; shown = null; main.dataset.tab = ''; main.scrollTop = 0; root.scrollTop = 0; root.classList.toggle('one', !!who); side();
+    turn++; head = info = log = bar = pick = null; msgs = []; shown = null; main.dataset.tab = ''; main.scrollTop = 0; root.scrollTop = 0; root.classList.toggle('one', !!who); side();
     if (!who) return now();
     if (who === 'ich') { info = el('section', { className: 'treff-info own' }, note('Einen Moment …')); main.replaceChildren(el('div', { className: 'treff-with own' }, el('button', { type: 'button', className: 'konto-back', ariaLabel: 'Zur Liste', onclick: onList }), el('div', {}, el('h2', { textContent: 'Dein Profil' }))), info); return void loadInfo('ich'); }
     const f = friendOf(who);
@@ -239,7 +267,7 @@ export function createTreff({ go, onList, onClose, art, tint }) {
   }
   function close() {
     if (!root) return;
-    clearInterval(timer); turn++; root.remove(); root = head = info = log = null; who = ''; msgs = [];
+    clearInterval(timer); turn++; root.remove(); root = head = info = log = bar = pick = null; who = ''; msgs = [];
     if (before?.isConnected) before.focus({ preventScroll: true });
   }
   addEventListener('plyon:freunde', paint);
