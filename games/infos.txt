@@ -152,3 +152,13 @@ nachtwache: Im Museum geht kurz das Licht aus, und danach ist etwas anders. Find
 goldwaage: Ein Goldbarren ist gefälscht. Finde ihn mit der Waage, aber du darfst nur wenige Male wiegen.
 pixelbild: Zahlen am Rand verraten, welche Felder du ausmalen musst. Am Ende kommt ein Bild zum Vorschein.
 minenhund: Minensuche zu Fuß: Dein Hund erschnüffelt, wie viele Minen um ihn herum liegen, und muss heil zum Napf.
+extrablatt: Wirf vom Rad aus die Zeitung auf die richtigen Fußmatten und weich Autos, Tonnen und Hunden aus.
+buchstabensuppe: Fisch die Buchstaben in der richtigen Reihenfolge aus der Suppe. Später fehlen auf dem Zettel welche.
+fuenferwort: Finde das Wort mit fünf Buchstaben in sechs Versuchen. Jeden Tag gibt es ein neues, oder du spielst endlos.
+sternbild: Zieh die Sterne auseinander, bis sich keine Linie mehr kreuzt und das Sternbild erscheint.
+farbtresor: Knack den Farbcode, bevor der Wächter von seiner Runde zurückkommt.
+rasenmaeher: Mäh jede Wiese in einem einzigen Zug, ohne über gemähten Rasen zu fahren.
+zellteilung: Lass gleiche Zellen verschmelzen, bis die größte platzt und alle Nachbarn wachsen lässt. Vorsicht vor Viren!
+dominokette: Stell Dominosteine auf, führ die Kette zu allen Glocken und stoß sie an.
+parkhaus: Schieb die Autos im engen Parkhaus so hin und her, dass das rote zur Schranke kommt.
+wasserfarben: Füll die Farben um, bis jedes Glas nur noch eine enthält. Aber jeder Guss kostet einen Tropfen.

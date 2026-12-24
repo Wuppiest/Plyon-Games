@@ -462,6 +462,20 @@
   "added": "2026-12-21"
  },
  {
+  "id": "puzzle/buchstabensuppe",
+  "title": "Buchstabensuppe",
+  "category": "Puzzle",
+  "path": "games/puzzle/buchstabensuppe.html",
+  "info": "Fisch die Buchstaben in der richtigen Reihenfolge aus der Suppe. Später fehlen auf dem Zettel welche.",
+  "cover": "games/puzzle/buchstabensuppe.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
+  },
+  "added": "2026-12-24"
+ },
+ {
   "id": "arcade/bumerang",
   "title": "Bumerang",
   "category": "Action",
@@ -816,6 +830,20 @@
   ]
  },
  {
+  "id": "puzzle/dominokette",
+  "title": "Dominokette",
+  "category": "Puzzle",
+  "path": "games/puzzle/dominokette.html",
+  "info": "Stell Dominosteine auf, führ die Kette zu allen Glocken und stoß sie an.",
+  "cover": "games/puzzle/dominokette.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
+  },
+  "added": "2026-12-24"
+ },
+ {
   "id": "arcade/doppelgaenger",
   "title": "Doppelgänger",
   "category": "Action",
@@ -1057,6 +1085,20 @@
   "added": "2026-12-21"
  },
  {
+  "id": "geschick/extrablatt",
+  "title": "Extrablatt",
+  "category": "Geschick",
+  "path": "games/geschick/extrablatt.html",
+  "info": "Wirf vom Rad aus die Zeitung auf die richtigen Fußmatten und weich Autos, Tonnen und Hunden aus.",
+  "cover": "games/geschick/extrablatt.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
+  },
+  "added": "2026-12-24"
+ },
+ {
   "id": "geschick/fabelfutter",
   "title": "Fabelfutter",
   "category": "Geschick",
@@ -1192,6 +1234,20 @@
   "shade": "#b0b696",
   "top": true,
   "added": "2026-12-21"
+ },
+ {
+  "id": "puzzle/farbtresor",
+  "title": "Farbtresor",
+  "category": "Puzzle",
+  "path": "games/puzzle/farbtresor.html",
+  "info": "Knack den Farbcode, bevor der Wächter von seiner Runde zurückkommt.",
+  "cover": "games/puzzle/farbtresor.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
+  },
+  "added": "2026-12-24"
  },
  {
   "id": "horror/flimmerflure",
@@ -1386,6 +1442,30 @@
   "arcade": true,
   "studio": "Phion Studios",
   "added": "2026-12-21"
+ },
+ {
+  "id": "puzzle/fuenferwort",
+  "title": "Fünferwort",
+  "category": "Puzzle",
+  "path": "games/puzzle/fuenferwort.html",
+  "info": "Finde das Wort mit fünf Buchstaben in sechs Versuchen. Jeden Tag gibt es ein neues, oder du spielst endlos.",
+  "cover": "games/puzzle/fuenferwort.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte",
+   "modes": [
+    [
+     "tag",
+     "Wort des Tages"
+    ],
+    [
+     "endlos",
+     "Endlos"
+    ]
+   ]
+  },
+  "added": "2026-12-24"
  },
  {
   "id": "arcade/funkenbrecher",
@@ -3576,6 +3656,20 @@
   "added": "2026-12-24"
  },
  {
+  "id": "puzzle/parkhaus",
+  "title": "Parkhaus",
+  "category": "Puzzle",
+  "path": "games/puzzle/parkhaus.html",
+  "info": "Schieb die Autos im engen Parkhaus so hin und her, dass das rote zur Schranke kommt.",
+  "cover": "games/puzzle/parkhaus.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
+  },
+  "added": "2026-12-24"
+ },
+ {
   "id": "simulation/patience-garden",
   "title": "Patience Garden",
   "category": "Simulation",
@@ -4106,6 +4200,20 @@
    "unit": "Punkte"
   },
   "added": "2026-12-21"
+ },
+ {
+  "id": "puzzle/rasenmaeher",
+  "title": "Rasenmäher",
+  "category": "Puzzle",
+  "path": "games/puzzle/rasenmaeher.html",
+  "info": "Mäh jede Wiese in einem einzigen Zug, ohne über gemähten Rasen zu fahren.",
+  "cover": "games/puzzle/rasenmaeher.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
+  },
+  "added": "2026-12-24"
  },
  {
   "id": "karten/ride-the-bus",
@@ -5131,6 +5239,20 @@
   "added": "2026-12-21"
  },
  {
+  "id": "puzzle/sternbild",
+  "title": "Sternbild",
+  "category": "Puzzle",
+  "path": "games/puzzle/sternbild.html",
+  "info": "Zieh die Sterne auseinander, bis sich keine Linie mehr kreuzt und das Sternbild erscheint.",
+  "cover": "games/puzzle/sternbild.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
+  },
+  "added": "2026-12-24"
+ },
+ {
   "id": "arcade/sternenfischer",
   "title": "Sternenfischer",
   "category": "Action",
@@ -5537,6 +5659,20 @@
   "shade": "#4a2c04",
   "top": true,
   "added": "2026-12-21"
+ },
+ {
+  "id": "puzzle/wasserfarben",
+  "title": "Wasserfarben",
+  "category": "Puzzle",
+  "path": "games/puzzle/wasserfarben.html",
+  "info": "Füll die Farben um, bis jedes Glas nur noch eine enthält. Aber jeder Guss kostet einen Tropfen.",
+  "cover": "games/puzzle/wasserfarben.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
+  },
+  "added": "2026-12-24"
  },
  {
   "id": "arcade/wellenreiter",
@@ -5982,6 +6118,20 @@
     "std": 3
    }
   ]
+ },
+ {
+  "id": "puzzle/zellteilung",
+  "title": "Zellteilung",
+  "category": "Puzzle",
+  "path": "games/puzzle/zellteilung.html",
+  "info": "Lass gleiche Zellen verschmelzen, bis die größte platzt und alle Nachbarn wachsen lässt. Vorsicht vor Viren!",
+  "cover": "games/puzzle/zellteilung.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
+  },
+  "added": "2026-12-24"
  },
  {
   "id": "puzzle/zimmerpirsch",

@@ -36,7 +36,7 @@ Fertig heißt: gespielt und getestet (PC, Handy), Cover, Text in `games/infos.tx
 - [x] arcade/tauziehen: Im Takt ziehen, im richtigen Moment nachgeben
 - [x] geschick/liftboy: Aufzug im Grandhotel, jeder Gast hat es eilig
 - [x] geschick/tablett: Kellner mit schwankendem Tellerturm
-- [ ] geschick/extrablatt: Zeitungen vom Rad auf die richtigen Veranden werfen
+- [x] geschick/extrablatt: Zeitungen vom Rad auf die richtigen Veranden werfen
 - [x] geschick/seiltanz: Balance zwischen zwei Hochhäusern
 - [x] geschick/schluesseldienst: Schlösser mit Gefühl und Gehör öffnen
 - [x] geschick/kesseldruck: Dampfkessel, Ventile und Zeiger im grünen Bereich halten
@@ -50,15 +50,15 @@ Fertig heißt: gespielt und getestet (PC, Handy), Cover, Text in `games/infos.tx
 - [x] puzzle/goldwaage: Mit wenigen Wägungen den falschen Barren finden
 - [x] puzzle/pixelbild: Zahlen am Rand, Bild im Raster
 - [x] puzzle/minenhund: Minensuche mit einem Hund, der laufen muss
-- [ ] puzzle/buchstabensuppe: Wörter aus schwimmenden Buchstaben fischen
-- [ ] puzzle/fuenferwort: Ein Wort, sechs Versuche, jeden Tag ein neues
-- [ ] puzzle/sternbild: Sterne verbinden, ohne dass sich Linien kreuzen
-- [ ] puzzle/farbtresor: Farbcode knacken, bevor der Wächter kommt
-- [ ] puzzle/rasenmaeher: Jeden Halm genau einmal mähen
-- [ ] puzzle/zellteilung: Gleiche Zellen verschmelzen, volle teilen sich
-- [ ] puzzle/dominokette: Lücken in der Kette füllen, dann anstoßen
-- [ ] puzzle/parkhaus: Autos herausschieben, bis die Ausfahrt frei ist
-- [ ] puzzle/wasserfarben: Flüssigkeiten umfüllen, bis jedes Glas eine Farbe hat
+- [x] puzzle/buchstabensuppe: Wörter aus schwimmenden Buchstaben fischen
+- [x] puzzle/fuenferwort: Ein Wort, sechs Versuche, jeden Tag ein neues
+- [x] puzzle/sternbild: Sterne verbinden, ohne dass sich Linien kreuzen
+- [x] puzzle/farbtresor: Farbcode knacken, bevor der Wächter kommt
+- [x] puzzle/rasenmaeher: Jeden Halm genau einmal mähen
+- [x] puzzle/zellteilung: Gleiche Zellen verschmelzen, volle teilen sich
+- [x] puzzle/dominokette: Lücken in der Kette füllen, dann anstoßen
+- [x] puzzle/parkhaus: Autos herausschieben, bis die Ausfahrt frei ist
+- [x] puzzle/wasserfarben: Flüssigkeiten umfüllen, bis jedes Glas eine Farbe hat
 - [ ] karten/mau-mau: Gegen drei Tiere mit eigenen Macken
 - [ ] karten/patience: Der Klassiker zum Runterkommen, mit Tagesspiel
 - [ ] karten/pokerautomat: Fünf Karten, behalten oder tauschen

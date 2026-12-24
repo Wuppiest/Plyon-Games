@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<script src="../../assets/speicher.js"></script>
+<meta charset="utf-8">
+<script src="../../assets/icons.js"></script>
+<script src="../../assets/arcade.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sternbild</title>
+</head>
+<body>
+<script>
+// Verknotete Sternbilder entwirren: Sterne ziehen, bis sich keine Linie mehr kreuzt.
+let sterne, linien, nr, zeit, max, zieh, warte, name, kreuz, zuege, himmel, blick;
+const A = Arcade({
+  name: 'sternbild', titel: 'Sternbild', farbe: '#9ad0ff', flaeche: 82000, form: [.62, 1.6],
+  hilfe: 'Die Sternbilder sind völlig verknotet! Zieh die Sterne {mit der Maus|mit dem Finger} auseinander, bis sich keine Linien mehr kreuzen. Rote Linien kreuzen noch, goldene sind frei. Sei fertig, bevor der Morgen kommt.',
+  anzeige: { punkte: 'Punkte', nr: 'Bild', kreuz: 'Kreuzungen', rekord: 'Rekord' },
+  start() { nr = 0; zeit = max = 5400; himmel = Array.from({ length: 90 }, () => [A.zahl(0, 1), A.zahl(0, 1), A.zahl(0, 6), Math.random() < .2 ? 2 : 1]); neu(); },
+  tipp(x, y) { if (warte) return; const s = sterne.slice().sort((a, b) => Math.hypot(a.x - x, a.y - y) - Math.hypot(b.x - x, b.y - y))[0]; if (Math.hypot(s.x - x, s.y - y) < 30) { zieh = { s, dx: s.x - x, dy: s.y - y }; A.ton(500, .05, 'sine', .14); } }, auf() { if (zieh) { zieh = null; zuege++; pruefe(true); } }, taste() {},
+  schritt() {
+    if (blick) { blick.t++; if (blick.t > 60) blick = null; } else if (Math.random() < .004) blick = { x: A.zahl(0, A.W), y: A.zahl(0, A.H * .4), t: 0 }; if (warte > 0) { for (const s of sterne) { s.x += (s.zx - s.x) * .06; s.y += (s.zy - s.y) * .06; } if (!--warte) neu(); return; }
+    zeit--; if (zeit < 600 && zeit % 60 === 0) A.ton(700, .05, 'square', .05); if (zeit <= 0) { zieh = null; A.klang('aus'); return A.ende(`Der Morgen kam bei Bild ${nr}`); } if (zieh) { if (!A.zeiger.da) A.spiel.auf(); else { zieh.s.x = A.mitte(A.zeiger.x + zieh.dx, 14, A.W - 14); zieh.s.y = A.mitte(A.zeiger.y + zieh.dy, 16, A.H - 24); if (A.t % 3 === 0) pruefe(false); } }
+  },
+  male(g) {
+    const W = A.W, H = A.H, q = 1 - zeit / max, F = [[8, 12, 40], [16, 20, 62], [30, 30, 84], [50, 42, 104]], M = [[70, 90, 160], [150, 120, 170], [230, 150, 150], [255, 200, 140]], k = Math.max(0, (q - .6) / .4); for (let i = 0; i < 12; i++) { const p = i / 11 * 3, a = Math.min(2, p | 0), r = p - a, f = c => { const n = F[a][c] + (F[a + 1][c] - F[a][c]) * r, m = M[a][c] + (M[a + 1][c] - M[a][c]) * r; return n + (m - n) * k | 0; }; g.fillStyle = `rgb(${f(0)},${f(1)},${f(2)})`; g.fillRect(0, i * H / 12, W, H / 12 + 1); }
+    for (const [x, y, p, r] of himmel) { g.globalAlpha = Math.max(.1, (.35 + Math.sin(A.t / 40 + p) * .25) * (1 - k * .8)); g.fillStyle = '#fff'; g.fillRect(x * W, y * H, r, r); } g.globalAlpha = 1; if (blick) A.linie(blick.x + blick.t * 3, blick.y + blick.t * 1.4, blick.x + blick.t * 3 - 18, blick.y + blick.t * 1.4 - 8, `rgba(255,255,255,${1 - blick.t / 60})`, 2); g.fillStyle = '#0a0c20'; for (let x = 0; x < W; x += 3) { const h = 14 + Math.sin(x / 31) * 7 + (x * 7 % 9); g.fillRect(x, H - h, 3, h); } A.setz(B.eule, W * .8, H - 26, 0, 2);
+    linien.forEach(([a, b], i) => { const p = sterne[a], s = sterne[b], f = warte ? '#ffe9ae' : kreuz[i] ? '#ff5a6f' : '#ffd166'; g.globalAlpha = .22; A.linie(p.x, p.y, s.x, s.y, f, 5); g.globalAlpha = 1; A.linie(p.x, p.y, s.x, s.y, f, warte ? 2 : 1.4); }); sterne.forEach((s, i) => { const an = zieh?.s === s, frei = !linien.some(([a, b], j) => (a === i || b === i) && kreuz[j]), r = (an ? 9 : 7) + Math.sin(A.t / 14 + i) * .7; g.globalAlpha = .2; A.kreis(s.x, s.y, r * 2, frei ? '#ffe9ae' : '#9ad0ff'); g.globalAlpha = 1; const c = frei ? '#fff6d8' : '#d8ecff'; for (let j = -r; j <= r; j++) { const b = Math.max(1, (r - Math.abs(j)) * (r - Math.abs(j)) / r * .9); g.fillStyle = c; g.fillRect(s.x - b, s.y + j, b * 2, 1); } A.kreis(s.x, s.y, r * .42, '#fff'); if (an) A.ring(s.x, s.y, 17, '#fff'); });
+    if (warte) A.schrift(name, W / 2, 26, '#ffe9ae', W < 260 ? 16 : 20); g.fillStyle = '#05070f'; g.fillRect(10, H - 9, W - 20, 6); g.fillStyle = zeit < 600 ? '#ff5a5f' : '#9ad0ff'; g.fillRect(11, H - 8, zeit / max * (W - 22), 4);
+  },
+});
+const B = { eule: A.bild(['N....N', 'NNNNNN', 'NyNNyN', 'NNooNN', 'NnNnNN', '.NNNN.', '..oo..']) };
+const WER = ['Igel', 'Wal', 'Drache', 'Kellner', 'Pudel', 'Rabe', 'Kater', 'Riese', 'Fuchs', 'Käfer', 'Pirat', 'Hirsch'], WIE = ['müde', 'kleine', 'schiefe', 'tanzende', 'hungrige', 'freche', 'halbe', 'schlaue', 'verlorene', 'singende', 'dicke', 'eilige'];
+const seite = (a, b, c) => (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x), schnitt = (P, [a, b], [c, d]) => { if (a === c || a === d || b === c || b === d) return false; const p = P[a], q = P[b], r = P[c], s = P[d]; return seite(p, q, r) * seite(p, q, s) < 0 && seite(r, s, p) * seite(r, s, q) < 0; };
+function pruefe(los) { let n = 0; const alt = kreuz; kreuz = linien.map(() => false); for (let i = 0; i < linien.length; i++) for (let j = i + 1; j < linien.length; j++) if (schnitt(sterne, linien[i], linien[j])) { kreuz[i] = kreuz[j] = true; n++; } A.zeig('kreuz', n); if (alt && kreuz.filter(k => k).length < alt.filter(k => k).length) A.ton(620 + (linien.length - n) * 12, .05, 'sine', .1); if (los && !n && !warte) { zieh = null; warte = 170; const b = 30 + nr * 12 + Math.max(0, sterne.length * 3 - zuege) * 2; A.plus(b, A.W / 2, A.H * .5, '#a5ec6a'); A.klang('level'); for (const s of sterne) A.funken(s.x, s.y, ['#ffe9ae', '#fff'], 8, 1.8, 0); zeit = Math.min(max, zeit + 900 + sterne.length * 90); } }
+function neu() {
+  nr++; warte = 0; zieh = null; zuege = 0; kreuz = null; A.zeig('nr', nr); name = `Der ${A.wahl(WIE)} ${A.wahl(WER)}`; const W = A.W, H = A.H, n = Math.min(16, 4 + nr), P = []; for (let v = 0; P.length < n && v < 4000; v++) { const p = { x: A.zahl(26, W - 26), y: A.zahl(48, H - 48) }; if (P.every(q => Math.hypot(q.x - p.x, q.y - p.y) > Math.sqrt(W * H / n) * .55 * (1 - v / 5000))) P.push(p); }
+  // Kürzeste Paare zuerst verbinden, nie über Kreuz und nie durch einen anderen Stern: So ist immer eine Lösung da
+  const paare = []; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) paare.push([i, j]); const lang = ([a, b]) => Math.hypot(P[a].x - P[b].x, P[a].y - P[b].y); paare.sort((a, b) => lang(a) - lang(b)); linien = []; const grad = P.map(() => 0), voll = Math.min(3 * n - 7, Math.round(n * Math.min(2.1, 1.25 + nr * .06))); for (const q of paare) { if (linien.length >= voll) break; if (grad[q[0]] > 4 || grad[q[1]] > 4 || linien.some(l => schnitt(P, q, l))) continue; const l = lang(q); if (P.some((p, i) => i !== q[0] && i !== q[1] && Math.abs(seite(P[q[0]], P[q[1]], p)) / l < 9 && Math.hypot(p.x - P[q[0]].x, p.y - P[q[0]].y) < l && Math.hypot(p.x - P[q[1]].x, p.y - P[q[1]].y) < l)) continue; linien.push(q); grad[q[0]]++; grad[q[1]]++; }
+  // Zwei Kreuzungen müssen es zum Start mindestens sein, sonst neu mischen
+  for (let v = 0; v < 60; v++) { const O = P.map((_, i) => i).sort(() => Math.random() - .5); sterne = P.map((p, i) => { const w = O[i] / n * 6.283; return { x: W / 2 + Math.cos(w) * (W / 2 - 30), y: H / 2 + Math.sin(w) * (H / 2 - 46), zx: p.x, zy: p.y }; }); pruefe(false); if (kreuz.filter(k => k).length >= Math.min(4, nr + 1)) break; }
+}
+</script>
+</body>
+</html>

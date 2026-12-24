@@ -136,3 +136,13 @@ nachtwache: Punkte
 goldwaage: Punkte
 pixelbild: Punkte | klein=Klein, gross=Groß
 minenhund: Punkte
+extrablatt: Punkte
+buchstabensuppe: Punkte
+fuenferwort: Punkte | tag=Wort des Tages, endlos=Endlos
+sternbild: Punkte
+farbtresor: Punkte
+rasenmaeher: Punkte
+zellteilung: Punkte
+dominokette: Punkte
+parkhaus: Punkte
+wasserfarben: Punkte

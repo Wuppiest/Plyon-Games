@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<script src="../../assets/speicher.js"></script>
+<meta charset="utf-8">
+<script src="../../assets/icons.js"></script>
+<script src="../../assets/arcade.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Farbtresor</title>
+</head>
+<body>
+<script>
+// Farbcode knacken, bevor der Wächter auf seiner Runde zurück ist.
+let code, reihen, tipp, n, farbzahl, nr, weg, tempo, phase, t, tuer, licht, max;
+const A = Arcade({
+  name: 'farbtresor', titel: 'Farbtresor', farbe: '#ff9a3d', flaeche: 84000, form: [.62, 1.35],
+  hilfe: 'Welche Farben hat der Code, und in welcher Reihenfolge? Füll die Reihe mit Farben und drück „Prüfen“. Ein grünes Licht heißt: Farbe und Platz stimmen. Weiß: Die Farbe kommt vor, sitzt aber woanders. Oben läuft der Wächter, sei fertig, bevor er da ist!',
+  anzeige: { punkte: 'Punkte', nr: 'Tresor', rest: 'Versuche', rekord: 'Rekord' },
+  start() { nr = 0; neu(); },
+  tipp(x, y) { if (phase !== 'tippen') return; const M = mass(); for (let i = 0; i < farbzahl; i++) { const [a, b] = M.farbe(i); if (Math.hypot(a - x, b - y) < M.fr + 5) return lege(i); } if (y > M.ky && x > A.W / 2) return pruefen(); if (y > M.ky) return zurueck(); for (let i = 0; i < n; i++) { const [a, b] = M.loch(Math.min(reihen.length, M.sicht - 1), i); if (Math.abs(a - x) < 14 && Math.abs(b - y) < 14 && tipp[i] !== undefined) { tipp[i] = undefined; A.ton(240, .05, 'triangle', .1); return; } } }, taste(c) { const m = /Digit([1-8])/.exec(c); if (m && +m[1] <= farbzahl) lege(m[1] - 1); if (c === 'Enter' || c === 'Space') pruefen(); if (c === 'Backspace' || c === 'ArrowLeft') zurueck(); },
+  schritt() {
+    t++; if (phase === 'tippen') { weg += tempo; if (weg > .75 && t % 40 === 0) A.ton(110, .08, 'triangle', .16); else if (t % 64 === 0) A.ton(90, .05, 'triangle', .07); if (weg >= 1) return erwischt('Der Wächter ist da!'); } else if (phase === 'zeig') { const r = reihen[reihen.length - 1]; if (t % 12 === 0 && t / 12 <= r.g + r.w) A.ton(t / 12 <= r.g ? 700 : 460, .07, 'triangle', .14); if (t > 20 + (r.g + r.w) * 12) { if (r.g === n) { phase = 'auf'; t = 0; A.klang('level'); const b = 40 + nr * 15 + Math.round((1 - weg) * 60) + (max - reihen.length) * 8; A.plus(b, A.W / 2, A.H * .42, '#a5ec6a'); A.sag(A.W / 2, A.H * .32, 'Klack! Offen!', '#ffd166', 20, 90); A.funken(A.W / 2, A.H * .45, ['#ffd166', '#fff3c0', '#c98a2a'], 70, 4); } else if (reihen.length >= max) erwischt('Der Alarm geht los!'); else { phase = 'tippen'; t = 0; } } } else if (phase === 'auf') { tuer = Math.min(1, tuer + .02); if (t > 150) neu(); } else if (phase === 'aus') { licht = t % 20 < 10 ? 1 : 0; if (t % 20 === 1) A.ton(t % 40 < 20 ? 740 : 560, .16, 'square', .08); if (t > 130) A.ende(`Tresor ${nr}`); }
+  },
+  male(g) {
+    const W = A.W, H = A.H, M = mass(); g.fillStyle = '#1c2038'; g.fillRect(0, 0, W, H); for (let y = 0; y < H; y += 14) for (let x = y / 14 % 2 * 14 - 14; x < W; x += 28) { g.fillStyle = '#20253f'; g.fillRect(x, y, 27, 13); }
+    // Flur mit Wächter
+    g.fillStyle = '#05070f'; g.fillRect(0, 0, W, 46); g.fillStyle = '#3a3050'; g.fillRect(0, 2, W, 34); for (let x = 12; x < W; x += 44) { g.fillStyle = '#4a3e64'; g.fillRect(x, 6, 22, 30); g.fillStyle = '#c9a24a'; g.fillRect(x + 6, 10, 10, 9); g.fillStyle = ['#6fa8ff', '#ff9bb0', '#7ad05a'][x % 3]; g.fillRect(x + 7, 11, 8, 7); } g.fillStyle = '#7a3a4a'; g.fillRect(0, 36, W, 8); g.fillStyle = '#c9a24a'; g.fillRect(0, 36, W, 1); const wx = 14 + weg * (W - 44); g.globalAlpha = .28; for (let i = 0; i < 60; i += 2) { g.fillStyle = '#ffe9ae'; g.fillRect(wx + 12 + i, 21 - i * .18, 2, 6 + i * .3); } g.globalAlpha = 1; A.setz(A.t % 20 < 10 ? B.wache1 : B.wache2, wx, 23, 0, 2); g.fillStyle = '#05070f'; g.fillRect(W - 20, 4, 18, 32); g.fillStyle = weg > .75 && A.t % 20 < 10 ? '#ff5a5f' : '#a5ec6a'; g.fillRect(W - 14, 8, 6, 6);
+    const x0 = 8, y0 = 52, b = W - 16, h = M.ry - y0 - 6; if (tuer > 0) { g.fillStyle = '#05070f'; g.fillRect(x0, y0, b, h); g.fillStyle = '#2a2030'; g.fillRect(x0 + 4, y0 + 4, b - 8, h - 8); for (let i = 0; i < 26; i++) { const x = x0 + 18 + i % 7 * (b - 40) / 6, y = y0 + h - 12 - (i / 7 | 0) * 14; g.fillStyle = '#c98a2a'; g.fillRect(x - 10, y - 4, 22, 11); g.fillStyle = '#ffd166'; g.fillRect(x - 10, y - 4, 20, 9); g.fillStyle = '#fff3c0'; g.fillRect(x - 8, y - 3, 14, 2); } } g.save(); g.translate(x0, 0); g.scale(1 - tuer * .86, 1); g.translate(-x0, 0);
+    g.fillStyle = '#05070f'; g.fillRect(x0, y0, b, h); g.fillStyle = '#5a6a94'; g.fillRect(x0 + 2, y0 + 2, b - 4, h - 4); g.fillStyle = '#7d92cc'; g.fillRect(x0 + 2, y0 + 2, b - 4, 3); g.fillRect(x0 + 2, y0 + 2, 3, h - 4); g.fillStyle = '#3c4a70'; g.fillRect(x0 + 10, y0 + 9, b - 20, h - 18); g.fillStyle = '#2a3454'; g.fillRect(x0 + 12, y0 + 11, b - 24, h - 22); for (const [a, c] of [[6, 6], [b - 7, 6], [6, h - 7], [b - 7, h - 7]]) A.kreis(x0 + a, y0 + c, 2.5, '#d5def2');
+    const ab = Math.max(0, reihen.length + (phase === 'tippen' ? 1 : 0) - M.sicht); for (let j = 0; j < M.sicht; j++) { const r = reihen[j + ab], jetzt = phase === 'tippen' && j + ab === reihen.length; if (jetzt) { const y = M.loch(j, 0)[1]; g.fillStyle = '#3c4a70'; g.fillRect(x0 + 13, y - M.zh / 2 + 1, b - 26, M.zh - 2); } if (j + ab >= max) continue; for (let i = 0; i < n; i++) { const [x, y] = M.loch(j, i), f = r ? r.f[i] : jetzt ? tipp[i] : undefined; A.kreis(x, y, M.r + 2, '#05070f'); if (f === undefined) A.kreis(x, y, M.r - 2, jetzt && i === frei() && A.t % 40 < 24 ? '#7d92cc' : '#1b2238'); else kugel(g, x, y, M.r, f); } if (r) { const an = j + ab === reihen.length - 1 && phase === 'zeig' ? t / 12 | 0 : 9; for (let i = 0; i < n; i++) { const x = M.px + i % 3 * 10, y = M.loch(j, 0)[1] - (n > 3 ? 5 : 0) + (i / 3 | 0) * 10; A.kreis(x, y, 4, '#05070f'); A.kreis(x, y, 3, i < r.g + r.w && i < an ? i < r.g ? '#5af07a' : '#fff' : '#3c4a70'); } } } g.restore();
+    if (phase === 'aus' && licht) { g.fillStyle = 'rgba(255,40,50,.25)'; g.fillRect(0, 0, W, H); } if (phase === 'aus') { code.forEach((f, i) => kugel(g, W / 2 + (i - (n - 1) / 2) * 30, H * .45, 11, f)); }
+    for (let i = 0; i < farbzahl; i++) { const [x, y] = M.farbe(i); A.kreis(x, y + 1, M.fr + 3, '#05070f'); kugel(g, x, y, M.fr, i); if (!A.zeiger.finger) A.schrift(i + 1, x, y, '#05070f', 11); } for (const [x, t1, an, f] of [[4, 'Zurück', tipp.some(f => f !== undefined), ['#5a6ca8', '#3e4d80']], [W / 2 + 2, 'Prüfen', frei() < 0, ['#4fae5a', '#38863f']]]) { g.fillStyle = '#05070f'; g.fillRect(x, M.ky, W / 2 - 6, A.H - M.ky - 4); g.fillStyle = an ? f[1] : '#232a44'; g.fillRect(x + 1, M.ky + 1, W / 2 - 8, A.H - M.ky - 6); g.fillStyle = an ? f[0] : '#2c3454'; g.fillRect(x + 1, M.ky + 1, W / 2 - 8, A.H - M.ky - 10); A.schrift(t1, x + W / 4 - 3, (M.ky + A.H) / 2 - 3, an ? '#fff' : '#6a7494', 14); }
+  },
+});
+const F = [['#ff5a5f', '#ffb0b0', '#b52a45'], ['#5a9aff', '#bcd8ff', '#3058b0'], ['#ffd166', '#fff3c0', '#c98a2a'], ['#4fc86a', '#bdf4c8', '#2f8a48'], ['#c07aff', '#e8d0ff', '#7a42c0'], ['#ff9a3d', '#ffd8b0', '#c05e14'], ['#f3f6ff', '#fff', '#a8b4d0'], ['#4fe0d8', '#c8fcf8', '#2a9a94']];
+const B = { wache1: A.bild(['.BBBB.', 'BByyBB', '.fkfk.', '.fNNf.', 'BBBBff', 'BByBB.', '.BBBB.', '.kk.kk'], { f: '#f0b888' }), wache2: A.bild(['.BBBB.', 'BByyBB', '.fkfk.', '.fNNf.', 'BBBBff', 'BByBB.', '.BBBB.', '..kkk.'], { f: '#f0b888' }) };
+function kugel(g, x, y, r, i) { A.kreis(x, y, r, F[i][2]); A.kreis(x, y - 1, r - 1, F[i][0]); A.kreis(x - r * .3, y - r * .35, r * .3, F[i][1]); }
+const frei = () => { for (let i = 0; i < n; i++) if (tipp[i] === undefined) return i; return -1; };
+function mass() { const W = A.W, H = A.H, ky = H - 38, fr = Math.min(13, (W - 20) / farbzahl / 2 - 4), ry = ky - fr * 2 - 16, h = ry - 58 - 26, sicht = Math.min(max, Math.max(5, Math.floor(h / 24))), zh = h / sicht, bb = W - 16 - 26 - 40, ab = Math.min(38, bb / n), r = Math.min(11, zh / 2 - 2, ab / 2 - 2), lx = 21 + (bb - ab * n) / 2; return { ky, fr, ry, sicht, zh, r, px: W - 50, loch: (j, i) => [lx + (i + .5) * ab, 65 + (j + .5) * zh], farbe: i => [W / 2 + (i - (farbzahl - 1) / 2) * Math.min(38, (W - 14) / farbzahl), ry + fr + 5] }; }
+function lege(i) { if (phase !== 'tippen') return; const k = frei(); if (k < 0) return; tipp[k] = i; A.ton(400 + i * 50, .06, 'triangle', .14); }
+function zurueck() { if (phase !== 'tippen') return; for (let i = n - 1; i >= 0; i--) if (tipp[i] !== undefined) { tipp[i] = undefined; A.ton(240, .05, 'triangle', .1); return; } }
+function pruefen() { if (phase !== 'tippen') return; if (frei() >= 0) return A.ton(140, .1, 'square', .07); let g = 0, w = 0; const c = {}, d = {}; for (let i = 0; i < n; i++) if (tipp[i] === code[i]) g++; else { c[code[i]] = (c[code[i]] || 0) + 1; d[tipp[i]] = (d[tipp[i]] || 0) + 1; } for (const k in d) w += Math.min(d[k], c[k] || 0); reihen.push({ f: tipp.slice(), g, w }); tipp = []; phase = 'zeig'; t = 0; A.zeig('rest', max - reihen.length); A.rausch(.1, .1, 1500); }
+function erwischt(s) { phase = 'aus'; t = 0; A.klang('boom'); A.ruettel(12); A.sag(A.W / 2, A.H * .34, s, '#ff9bb0', 18, 110); }
+function neu() { nr++; n = nr < 3 ? 3 : nr < 8 ? 4 : 5; farbzahl = Math.min(8, 5 + (nr > 1) + (nr > 5) + (nr > 9)); max = n === 3 ? 7 : n === 4 ? 9 : 11; code = Array.from({ length: n }, () => A.ganz(0, farbzahl - 1)); reihen = []; tipp = []; phase = 'tippen'; t = 0; tuer = 0; licht = 0; weg = 0; tempo = 1 / (60 * Math.max(70, 60 + n * 30 - nr * 3)); A.zeig('nr', nr); A.zeig('rest', max); }
+</script>
+</body>
+</html>
