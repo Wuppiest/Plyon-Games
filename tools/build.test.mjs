@@ -105,6 +105,8 @@ test('speicher.js: jedes Spiel hat seinen eigenen Speicher', () => {
   a.clear();
   assert.deepEqual([a.getItem('save'), a.getItem('rekord'), b.save, 'nix' in b], [null, null, 'B', false]);
   assert.equal(a.getItem('plyon.favs'), '[]');
+  topf.setItem('plyon.session', 'geheim'); a.removeItem('plyon.session');
+  assert.deepEqual([a.getItem('plyon.session'), topf.getItem('plyon.session')], [null, 'geheim']); // die Anmeldung geht Spiele nichts an
 });
 
 test('speicher.js: ein kurzer Tipp mit dem zweiten Finger wird zum Klick', () => {

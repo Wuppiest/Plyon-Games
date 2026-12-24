@@ -303,3 +303,40 @@ main{max-width:1180px;margin:auto;padding:12px 20px calc(64px + env(safe-area-in
 .problem textarea:focus{outline:0;border-color:var(--teal)}
 .problem p:not(.status){padding:0;font-size:14px;color:#b3bddd}
 .problem .status:empty{display:none}
+
+/* Plyon Account und Verwaltung. Der Kreis ist aus groben Pixeln. */
+.face,.konto-grid button{clip-path:polygon(30% 0,70% 0,70% 6%,84% 6%,84% 16%,94% 16%,94% 30%,100% 30%,100% 70%,94% 70%,94% 84%,84% 84%,84% 94%,70% 94%,70% 100%,30% 100%,30% 94%,16% 94%,16% 84%,6% 84%,6% 70%,0 70%,0 30%,6% 30%,6% 16%,16% 16%,16% 6%,30% 6%)}
+.face{background:var(--cream);color:#10131f;font:500 24px/1 Pixel,monospace}
+.face.big{font-size:52px}
+.dot{filter:drop-shadow(4px 0 var(--ink)) drop-shadow(-4px 0 var(--ink)) drop-shadow(0 4px var(--ink)) drop-shadow(0 -4px var(--ink))}
+.dot.lead{background:var(--teal);color:#08201c}
+.konto,.lead-in{background:var(--panel)}
+.konto{box-shadow:0 0 0 4px var(--line),0 0 0 8px var(--ink),0 20px 40px rgb(0 0 0/.6);right:calc(18px + env(safe-area-inset-right));top:calc(var(--top) + 12px);width:min(392px,100vw - 36px);max-height:calc(100dvh - var(--top) - 28px - env(safe-area-inset-bottom))}
+.konto h2,.leading h2{font:500 28px/1.1 Pixel,monospace;color:var(--cream)}
+.leading h3{font:500 22px/1.2 Pixel,monospace}
+.konto-note,.konto-row span,.lead-count,.lead-one dt,.leading small{color:var(--mute)}
+.konto-steps i{height:8px;background:#0a1022}.konto-steps .on{background:var(--teal)}
+.konto label>span:first-child,.lead-ban label{font:500 20px/1.2 Pixel,monospace}
+.konto-in input,.lead-find input,.lead-ban :is(input,select){padding:0 12px;background:#070b17;border:4px solid var(--line);border-radius:0}
+.konto-in input{height:52px}
+.konto-in input:focus,.leading :is(input,select):focus{outline:0;border-color:var(--teal)}
+.leading input::placeholder{color:var(--mute);opacity:1}
+.konto-eye{color:var(--teal);font-weight:600}
+.konto-page .btn.gold,.konto-pick .btn{min-height:52px;font-size:22px;color:var(--cream)}.konto-page .btn.gold{color:#2a1c08}
+.konto-pick{gap:20px;padding:0 4px 4px}.konto form>.btn{width:calc(100% - 8px);margin:8px 4px 4px}
+.konto-row .btn{font-size:16px;padding:0 10px}
+.konto-row+.konto-row{border-top:2px solid var(--line)}
+.konto-row strong{font-weight:600}
+.konto-code i{background:#070b17;box-shadow:inset 0 0 0 4px var(--line)}
+.konto-grid button{background:var(--line)}.konto-grid .own{background:var(--teal);color:#08201c;font:500 17px/1 Pixel,monospace}
+.konto-grid img{image-rendering:auto}
+@media (hover:hover){.konto-grid button:hover{filter:brightness(1.18)}.lead-list button:hover{background:#2c3862}}
+.lead-in{box-shadow:4px 0 var(--line),8px 0 var(--ink)}
+.lead-find{gap:16px;padding-right:4px}.lead-find .btn[aria-pressed=true]{--c:var(--teal);--lo:#2f9c8b;color:#08201c}
+.lead-list li:nth-child(odd) button,.lead-items li:nth-child(odd){background:#202a4d}
+.lead-list strong{font:500 20px/1.3 Pixel,monospace}
+.lead-tag{background:var(--teal);color:#08201c;font-weight:700}.lead-tag.bad{background:#d8453f;color:#fff}
+.lead-one dl>*{border-bottom:2px solid var(--line)}
+.lead-one>.link{padding:0}.lead-one section>.btn{margin-left:4px}.lead-acts{gap:18px;padding:0 4px}
+.guest{margin-top:12px;color:var(--mute)}.guest .btn{margin:14px 0 0 4px;color:var(--cream)}
+@media (max-width:380px){.switch{font-size:16px}}

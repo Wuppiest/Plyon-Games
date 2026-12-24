@@ -21,8 +21,13 @@ test('Sterne, Kommentare, Meldungen, Admin, Räume', { timeout: 60_000 }, async 
     const r = await fetch(`${BASE}/api/${path}`, { method, headers: { origin, 'cf-connecting-ip': ip, ...(as && { authorization: `Bearer ${as}` }), ...(body && { 'content-type': 'application/json' }) }, body: body && JSON.stringify(body) });
     return { status: r.status, cors: r.headers.get('access-control-allow-origin'), ...(await r.json().then(j => Array.isArray(j) ? { list: j } : j)) };
   };
+  // Accounts: u steht für den Browser, konto[u] ist die Anmeldung
+  const konto = {}, neu = async (u, nick, ip = '7.7.7.' + u.charCodeAt(0), mehr = {}) => {
+    const x = await call('POST', 'account/register', { as: '', ip, body: { first: 'Mia', last: 'Muster', email: nick + '@x.de', password: 'geheim-' + u, nick, device: user(u), ...mehr } });
+    if (x.token) konto[u] = x.token; return x;
+  };
   const rate = (stars, o) => call('PUT', 'rating', { ...o, body: { id: 'arcade/snake', stars } });
-  const write = (text, o) => call('POST', 'comments', { ...o, body: { id: 'arcade/snake', name: 'Mia', text } });
+  const write = (text, o) => call('POST', 'comments', { as: konto.a, ...o, body: { id: 'arcade/snake', text } });
 
   let r = await call('GET', 'game?id=arcade%2Fsnake', { as: '' });
   assert.deepEqual([r.status, r.cors, r.count, r.comments], [200, SITE, 0, []]);
@@ -37,15 +42,26 @@ test('Sterne, Kommentare, Meldungen, Admin, Räume', { timeout: 60_000 }, async 
   assert.equal((await rate(5, { origin: 'https://boese.test' })).status, 403);
   assert.equal((await call('GET', 'game?id=arcade%2Fsnake', { origin: 'https://boese.test' })).cors, null);
 
+  // Schreiben geht nur mit Account. Was vorher vom selben Browser kam, wandert mit.
+  assert.equal((await write('Hallo', { as: user('a') })).status, 401);
+  r = await neu('a', 'Mia');
+  assert.equal(r.status, 200); assert.match(r.token, /^s[0-9a-f]{64}$/); assert.match(r.account.gid, /^\d{4}-\d{4}$/);
+  assert.deepEqual({ ...r.account, gid: 0, at: 0 }, { gid: 0, first: 'Mia', last: 'Muster', email: 'mia@x.de', nick: 'Mia', op: false, at: 0, pic: '' });
+  assert.equal((await call('GET', 'game?id=arcade%2Fsnake', { as: konto.a })).stars, 4);
+  assert.deepEqual([(await call('GET', 'game?id=arcade%2Fsnake')).stars, (await call('GET', 'game?id=arcade%2Fsnake')).count], [0, 2]);
+  for (const [m, st] of [[{ email: 'MIA@x.de ', nick: 'Neu' }, 409], [{ nick: 'mIA', email: 'n@x.de' }, 409], [{ nick: 'ab' }, 400], [{ nick: 'mit leer' }, 400], [{ nick: 'Admin', email: 'n@x.de' }, 409], [{ email: 'quatsch' }, 400], [{ password: 'kurz' }, 400], [{ first: '' }, 400], [{ last: '<b>' }, 400]])
+    assert.equal((await neu('z', 'Zoe', '7.7.7.1', m)).status, st, JSON.stringify(m));
+  assert.deepEqual([(await call('POST', 'account/check', { body: { email: 'mia@x.de' } })).status, (await call('POST', 'account/check', { body: { nick: 'frei' } })).status], [409, 200]);
+  await neu('b', 'Tom');
+
   r = await write('  <b>Toll</b>\u202e\n\n\n\nweiter  ');
   assert.equal(r.comments[0].text, '<b>Toll</b>\n\nweiter');
-  assert.equal(r.comments[0].mine, true);
+  assert.deepEqual([r.comments[0].mine, r.comments[0].name], [true, 'Mia']);
   assert.equal('user' in r.comments[0], false);
   const id = r.comments[0].id;
   assert.equal((await write('<b>Toll</b>\n\nweiter')).status, 409);
   for (const x of ['', 'x'.repeat(301), 'schau auf www.spam.de', 5]) assert.equal((await write(x)).status, 400);
-  assert.equal((await call('POST', 'comments', { body: { id: 'arcade/snake', name: '', text: 'a' } })).status, 400);
-  assert.equal((await call('DELETE', `comments/${id}`, { as: user('b') })).status, 404);
+  assert.equal((await call('DELETE', `comments/${id}`, { as: konto.b })).status, 404);
 
   // Drei Meldungen vom selben Anschluss zählen einmal
   for (const c of 'bcd') await call('POST', `comments/${id}/report`, { as: user(c), ip: '2.2.2.2' });
@@ -60,7 +76,7 @@ test('Sterne, Kommentare, Meldungen, Admin, Räume', { timeout: 60_000 }, async 
   await call('POST', `admin/comments/${id}`, { as: KEY, origin: BASE });
   assert.equal(await seen(), 1);
   r = await call('GET', 'admin/backup', { as: KEY });
-  assert.deepEqual([r.ratings.length, r.comments.length], [2, 1]);
+  assert.deepEqual([r.ratings.length, r.comments.length, r.accounts.length], [2, 1, 2]); assert.match(r.accounts[0].pass, /^p3\$/);
   assert.deepEqual((await call('GET', 'totals', { as: '' }))['arcade/snake'], [3, 2]);
 
   // Problem melden: landet nur in der Verwaltung, ohne Kennung
@@ -78,36 +94,84 @@ test('Sterne, Kommentare, Meldungen, Admin, Räume', { timeout: 60_000 }, async 
   assert.equal(r.status, 200); assert.equal((await bug('zu viel')).status, 429);
 
   // Bestenlisten: nur das beste Ergebnis zählt, bei Zeiten das kleinste
-  const score = (n, o = {}) => call('POST', 'scores', { ...o, body: { id: 'arcade/snake', mode: 'a', name: 'Mia', score: n, ...o.body } });
+  const score = (n, o = {}) => call('POST', 'scores', { as: konto.a, ...o, body: { id: 'arcade/snake', mode: 'a', score: n, ...o.body } });
+  assert.equal((await score(50, { as: user('a') })).status, 401);
   r = await score(50); assert.deepEqual([r.status, r.top, r.me], [200, [{ name: 'Mia', score: 50, mine: true }], { score: 50, rank: 1 }]);
-  r = await score(80, { as: user('b'), body: { name: 'Tom' } }); assert.deepEqual([r.top.map(s => s.name), r.top[0].mine, r.top[1].mine, r.me.rank], [['Tom', 'Mia'], true, false, 1]);
+  r = await score(80, { as: konto.b }); assert.deepEqual([r.top.map(s => s.name), r.top[0].mine, r.top[1].mine, r.me.rank], [['Tom', 'Mia'], true, false, 1]);
   r = await score(20); assert.deepEqual(r.me, { score: 50, rank: 2 });
-  r = await score(80, { body: { name: 'Mia 2' } }); assert.deepEqual([r.top.map(s => s.name), r.me], [['Tom', 'Mia 2'], { score: 80, rank: 2 }]); // gleich viel: wer zuerst da war
-  for (let i = 0; i < 11; i++) r = await score(100 + i, { as: String(i % 10).repeat(39) + 'abcdefghijk'[i], ip: '3.3.3.3' });
+  assert.equal((await call('PUT', 'account', { as: konto.a, body: { nick: 'Mia_2' } })).nick, 'Mia_2');
+  r = await score(80); assert.deepEqual([r.top.map(s => s.name), r.me], [['Tom', 'Mia_2'], { score: 80, rank: 2 }]); // gleich viel: wer zuerst da war
+  for (let i = 0; i < 11; i++) { const u = 'cdefghijklm'[i]; assert.equal((await neu(u, 'Spieler' + u)).status, 200); r = await score(100 + i, { as: konto[u], ip: '3.3.3.3' }); }
   assert.deepEqual([r.top.length, r.top[0].score], [10, 110]);
-  r = await call('GET', 'scores?id=arcade%2Fsnake&mode=a'); assert.deepEqual([r.top.length, r.me], [10, { score: 80, rank: 13 }]);
+  r = await call('GET', 'scores?id=arcade%2Fsnake&mode=a', { as: konto.a }); assert.deepEqual([r.top.length, r.me], [10, { score: 80, rank: 13 }]);
   assert.equal((await call('GET', 'scores?id=arcade%2Fsnake&mode=b', { as: '' })).top.length, 0);
-  for (const b of [{ score: 0 }, { score: 1.5 }, { score: '9' }, { score: 2e9 }, { mode: 'x' }, { mode: null }, { mode: ['a'] }, { name: '' }, { name: 'www.spam.de' }, { id: 'puzzle/memory' }]) assert.equal((await score(5, { body: b })).status, 400, JSON.stringify(b));
+  for (const b of [{ score: 0 }, { score: 1.5 }, { score: '9' }, { score: 2e9 }, { mode: 'x' }, { mode: null }, { mode: ['a'] }, { id: 'puzzle/memory' }]) assert.equal((await score(5, { body: b })).status, 400, JSON.stringify(b));
   assert.equal((await score(5, { as: '' })).status, 401);
-  const time = (n, u) => call('POST', 'scores', { as: user(u), body: { id: 'geschick/climbup', name: u, score: n } });
+  const time = (n, u) => call('POST', 'scores', { as: konto[u], body: { id: 'geschick/climbup', score: n } });
   await time(9000, 'a'); await time(7000, 'b'); r = await time(8000, 'a'); assert.deepEqual([r.top.map(s => s.score), r.me], [[7000, 8000], { score: 8000, rank: 2 }]);
-  r = await call('DELETE', 'scores?id=geschick%2Fclimbup'); assert.deepEqual([r.top.length, r.me], [1, null]);
+  r = await call('DELETE', 'scores?id=geschick%2Fclimbup', { as: konto.a }); assert.deepEqual([r.top.length, r.me], [1, null]);
 
   // Sicherung: Gelöschtes lässt sich zurückholen, Neues bleibt
   r = await call('POST', 'admin/backups', { as: KEY, origin: BASE });
-  assert.deepEqual([r.list.length, r.list[0].info], [1, '1 Kommentare, 2 Bewertungen, 14 Punktzahlen']);
+  assert.deepEqual([r.list.length, r.list[0].info], [1, '1 Kommentare, 2 Bewertungen, 14 Punktzahlen, 13 Accounts']);
   const day = r.list[0].day;
   assert.equal((await call('GET', 'admin/backups', { as: 'falsch' })).status, 401);
   assert.equal((await call('GET', 'admin/backups/2020-01-01', { as: KEY })).status, 404);
   assert.equal((await call('GET', `admin/backups/${day}`, { as: KEY })).scores.length, 14);
-  assert.equal((await call('DELETE', `comments/${id}`)).comments.length, 0);
-  r = await call('GET', 'admin/scores', { as: KEY }); await call('DELETE', `admin/scores/${r.list.find(s => s.name === 'Tom').id}`, { as: KEY, origin: BASE });
-  await rate(1); await score(500); assert.equal((await call('GET', 'scores?id=arcade%2Fsnake&mode=a', { as: user('b') })).me, null);
+  assert.equal((await call('DELETE', `comments/${id}`, { as: konto.a })).comments.length, 0);
+  r = await call('GET', 'admin/scores', { as: KEY }); await call('DELETE', `admin/scores/${r.list.find(s => s.name === 'Tom' && s.game === 'arcade/snake').id}`, { as: KEY, origin: BASE });
+  await rate(1, { as: konto.a }); await score(500); assert.equal((await call('GET', 'scores?id=arcade%2Fsnake&mode=a', { as: konto.b })).me, null);
   assert.equal((await call('POST', `admin/backups/${day}`, { as: KEY, origin: BASE })).ok, true);
   r = await call('GET', 'game?id=arcade%2Fsnake'); assert.deepEqual([r.comments[0].text, r.average, r.count], ['<b>Toll</b>\n\nweiter', 1.5, 2]);
-  assert.equal((await call('GET', 'scores?id=arcade%2Fsnake&mode=a', { as: user('b') })).me.score, 80);
-  assert.equal((await call('GET', 'scores?id=arcade%2Fsnake&mode=a')).me.score, 500);
-  assert.equal((await call('DELETE', `comments/${id}`)).comments.length, 0);
+  assert.equal((await call('GET', 'scores?id=arcade%2Fsnake&mode=a', { as: konto.b })).me.score, 80);
+  assert.equal((await call('GET', 'scores?id=arcade%2Fsnake&mode=a', { as: konto.a })).me.score, 500);
+  assert.equal((await call('DELETE', `comments/${id}`, { as: konto.a })).comments.length, 0);
+
+  // Anmelden, ändern, abmelden
+  const login = (email, password, o = {}) => call('POST', 'account/login', { as: '', ip: '6.6.6.6', ...o, body: { email, password } }), acc = (body, as = konto.a) => call('PUT', 'account', { as, body });
+  assert.deepEqual([(await login('mia@x.de', 'falsch')).status, (await login('niemand@x.de', 'geheim-a')).status, (await login(5, null)).status], [401, 401, 401]);
+  r = await login(' Mia@X.de', 'geheim-a'); assert.equal(r.status, 200); const zweit = r.token;
+  assert.equal((await acc({ email: 'neu@x.de', password: 'falsch' })).status, 403);
+  assert.equal((await acc({ email: 'tom@x.de', password: 'geheim-a' })).status, 409);
+  assert.equal((await acc({ email: 'neu@x.de', password: 'geheim-a' })).email, 'neu@x.de');
+  assert.equal((await acc({ nick: 'tom' })).status, 409); assert.equal((await acc({ nick: 'mia_2' })).nick, 'mia_2');
+  assert.equal((await acc({ pass: 'kurz', password: 'geheim-a' })).status, 400);
+  assert.equal((await acc({ pass: 'ganz neues', password: 'geheim-a' })).status, 200);
+  assert.deepEqual([(await call('GET', 'account', { as: zweit })).status, (await call('GET', 'account', { as: konto.a })).status], [401, 200]); // andere Geräte sind raus
+  assert.deepEqual([(await login('neu@x.de', 'geheim-a')).status, (await login('neu@x.de', 'ganz neues')).status], [401, 200]);
+  const pic = 'data:image/webp;base64,' + 'A'.repeat(20_000);
+  assert.equal((await acc({ pic })).pic, pic); assert.equal((await acc({ pic: 'data:image/svg+xml;base64,AAAA' })).status, 400); assert.equal((await acc({ pic: pic + 'A'.repeat(12_000) })).status, 413); assert.equal((await acc({ pic: '' })).pic, ''); await acc({ pic });
+  assert.equal((await call('POST', 'comments', { as: konto.a, body: { id: 'arcade/snake', text: 'x'.repeat(5000) } })).status, 413);
+  for (let i = 0; i < 8; i++) r = await login('tom@x.de', 'falsch', { ip: '6.6.6.7' });
+  assert.equal(r.status, 401); assert.equal((await login('tom@x.de', 'geheim-b', { ip: '6.6.6.7' })).status, 429);
+
+  // Operator: nur wer dazu gemacht wurde, und das geht nur mit dem Admin-Passwort
+  const op = (method, path, body, as = konto.a) => call(method, 'admin/' + path, { as, body });
+  assert.equal((await op('GET', 'accounts')).status, 403); assert.equal((await op('GET', 'accounts', null, '')).status, 401);
+  r = await op('GET', 'accounts?q=mia_2', null, KEY); assert.deepEqual([r.count, r.list.length, 'pass' in r.list[0]], [13, 1, false]); const miaId = r.list[0].id;
+  assert.equal((await op('POST', `accounts/${miaId}`, { op: true }, KEY)).op, 1);
+  assert.equal((await call('GET', 'account', { as: konto.a })).op, true);
+  for (const [q, n] of [['', 13], ['tom@', 1], ['mia muster', 13], ['%', 0], ['spieler', 11]]) assert.equal((await op('GET', 'accounts?q=' + encodeURIComponent(q))).list.length, n, q);
+  const tomId = (await op('GET', 'accounts?q=tom')).list[0].id;
+  r = await op('GET', `accounts/${tomId}`); assert.deepEqual([r.first, r.last, r.email, r.scores.length, r.ban, 'pass' in r, 'nickkey' in r], ['Mia', 'Muster', 'tom@x.de', 2, 0, false, false]);
+  for (const p of ['backup', 'backups', 'bugs']) assert.equal((await op('GET', p)).status, 403, p); // da stehen Passwort-Hashes drin
+  assert.equal((await op('POST', `accounts/${tomId}`, { op: true })).status, 400);
+  assert.equal((await op('POST', `accounts/${miaId}`, { ban: 1 })).status, 403);
+  assert.equal((await op('POST', `accounts/${tomId}`, { ban: 0.5 })).status, 400);
+  await write('Tom war da', { as: konto.b, ip: '5.5.5.5' }); assert.equal(await seen(), 1);
+  assert.equal((await op('POST', `accounts/${tomId}`, { ban: -1, reason: 'Beleidigungen' })).ban, -1);
+  assert.equal(await seen(), 0); assert.equal((await call('GET', 'scores?id=arcade%2Fsnake&mode=a')).top.some(s => s.name === 'Tom'), false);
+  assert.equal((await write('noch mal', { as: konto.b, ip: '5.5.5.5' })).status, 401);
+  r = await login('tom@x.de', 'geheim-b'); assert.equal(r.status, 403); assert.match(r.error, /für immer gesperrt.*Beleidigungen/);
+  await op('POST', `accounts/${tomId}`, { ban: 0 }); assert.equal(await seen(), 1);
+  const { password } = await op('POST', `accounts/${tomId}`, { newpass: true }); assert.match(password, /^[a-z2-9]{4}-[a-z2-9]{4}-[a-z2-9]{4}$/);
+  assert.equal((await login('tom@x.de', 'geheim-b')).status, 401); r = await login('tom@x.de', password); assert.equal(r.status, 200); konto.b = r.token;
+  assert.equal((await call('POST', 'account/delete', { as: konto.b, body: { password: 'falsch' } })).status, 403);
+  assert.equal((await call('POST', 'account/delete', { as: konto.b, body: { password } })).ok, true);
+  assert.deepEqual([await seen(), (await login('tom@x.de', password)).status, (await op('GET', 'accounts')).count], [0, 401, 12]);
+  assert.equal((await op('DELETE', `accounts/${tomId + 1}`)).ok, true); assert.equal((await op('GET', `accounts/${tomId + 1}`)).status, 404);
+  assert.equal((await call('POST', 'account/logout', { as: konto.a, body: {} })).ok, true); assert.equal((await op('GET', 'accounts')).status, 403);
+  konto.a = (await login('neu@x.de', 'ganz neues')).token; assert.ok(konto.a);
 
   // Räume
   assert.equal((await call('POST', 'rooms', { body: { id: 'arcade/snake', n: 2 } })).status, 400);

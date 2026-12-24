@@ -1,15 +1,10 @@
 import { DurableObject } from 'cloudflare:workers';
+import { Accounts, COLS, SESSION, join, userOfAccount } from './accounts.js';
 import { DAY, LINK, MIN, clean, fail, newCode, sha, userOf } from './util.js';
 
 const PAGE = 30, HIDE_AT = 3; // so viele Meldungen blenden einen Kommentar aus
 const today = () => new Date().toISOString().slice(0, 10);
 const average = t => t?.n ? Math.round(t.sum / t.n * 10) / 10 : 0;
-function nick(v) {
-  const name = clean(v, false).replace(/\s+/g, ' ');
-  if (!name || [...name].length > 20) fail(400, 'Bitte einen Spitznamen mit höchstens 20 Zeichen');
-  if (LINK.test(name)) fail(400, 'Links sind hier nicht erlaubt');
-  return name;
-}
 
 export class Store extends DurableObject {
   constructor(ctx, env) {
@@ -26,6 +21,7 @@ export class Store extends DurableObject {
       CREATE TABLE IF NOT EXISTS bugs (id INTEGER PRIMARY KEY AUTOINCREMENT, game TEXT, text TEXT, info TEXT, at INTEGER);
       CREATE TABLE IF NOT EXISTS limits (key TEXT PRIMARY KEY, n INTEGER, until INTEGER) WITHOUT ROWID;
       CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT) WITHOUT ROWID;`);
+    this.accounts = new Accounts(this);
     this.sql.exec("INSERT OR IGNORE INTO meta VALUES ('salt', ?)", crypto.randomUUID() + crypto.randomUUID());
     this.salt = this.one("SELECT v FROM meta WHERE k = 'salt'").v;
     ctx.waitUntil(ctx.storage.getAlarm().then(a => a ?? ctx.storage.setAlarm(Date.now() + MIN)));
@@ -39,14 +35,17 @@ export class Store extends DurableObject {
 
   async route({ method, path, query, body, token, ip }) {
     const who = (await sha(this.salt + ip)).slice(0, 32);
-    if (path.startsWith('admin/')) return this.admin(method, path.slice(6), token, who, query);
-    const user = await userOf(token);
+    if (path.startsWith('admin/')) return this.admin(method, path.slice(6), token, who, query, body);
+    if (path === 'account' || path.startsWith('account/')) return this.accounts.route(method, path.slice(8), body, token, who);
+    // Angemeldet zählt der Account, sonst der zufällige Schlüssel im Browser
+    const me = await this.accounts.who(token), user = me ? userOfAccount(me.id) : await userOf(token);
     let m;
     if (method === 'GET' && path === 'game') { await this.known(query.id); return this.game(query.id, user, Number(query.before) || 0); }
     if (method === 'GET' && path === 'totals') return Object.fromEntries(this.sql.exec('SELECT game, sum, n FROM totals WHERE n > 0').toArray().map(t => [t.game, [average(t), t.n]]));
     if (method === 'GET' && path === 'scores') { const low = await this.board(query.id, query.mode ?? ''); return this.scores(query.id, query.mode ?? '', low, user); }
     if (method === 'GET') fail(404, 'Nicht gefunden');
-    if (!user) fail(401, 'Kein Schlüssel');
+    if (!user) fail(401, SESSION.test(token) ? 'Du bist nicht mehr angemeldet' : 'Kein Schlüssel');
+    const signed = () => me ?? fail(401, 'Melde dich dafür mit deinem Plyon Account an');
 
     if (method === 'PUT' && path === 'rating') {
       const s = body.stars;
@@ -70,7 +69,7 @@ export class Store extends DurableObject {
       }
     }
     if (method === 'POST' && path === 'comments') {
-      const name = nick(body.name), text = clean(body.text, true);
+      const name = signed().nick, text = clean(body.text, true);
       if (!text || [...text].length > 300) fail(400, 'Bitte 1 bis 300 Zeichen schreiben');
       if (LINK.test(text)) fail(400, 'Links sind hier nicht erlaubt');
       await this.known(body.id);
@@ -92,9 +91,9 @@ export class Store extends DurableObject {
       this.sql.exec('INSERT INTO bugs (game, text, info, at) VALUES (?, ?, ?, ?)', body.id, text, info, Date.now());
       return { ok: true };
     }
-    // Bestenlisten: je Spiel, Modus und Browser zählt nur das beste Ergebnis. Punkte kommen vom Spiel im Browser, prüfen kann der Server sie nicht.
+    // Bestenlisten: je Spiel, Modus und Account zählt nur das beste Ergebnis. Punkte kommen vom Spiel im Browser, prüfen kann der Server sie nicht.
     if (method === 'POST' && path === 'scores') {
-      const { id, score } = body, mode = body.mode ?? '', name = nick(body.name), low = await this.board(id, mode);
+      const { id, score } = body, mode = body.mode ?? '', name = signed().nick, low = await this.board(id, mode);
       if (!Number.isInteger(score) || score < 1 || score > 1e9) fail(400, 'Diese Punktzahl geht nicht');
       this.limit(`s:${who}`, 60, 10 * MIN);
       this.limit('punkte', 8000, DAY);
@@ -129,7 +128,7 @@ export class Store extends DurableObject {
 
   game(id, user, before) {
     const t = this.one('SELECT sum, n FROM totals WHERE game = ?', id), mine = user && this.one('SELECT stars FROM ratings WHERE game = ? AND user = ?', id, user);
-    const rows = this.sql.exec(`SELECT id, name, text, at, user = ? AS mine FROM comments WHERE game = ? AND id < ? AND (hidden = 0 OR user = ?) ORDER BY id DESC LIMIT ${PAGE + 1}`,
+    const rows = this.sql.exec(`SELECT c.id, COALESCE(a.nick, c.name) AS name, c.text, c.at, c.user = ? AS mine FROM comments c ${join('c')} WHERE c.game = ? AND c.id < ? AND (c.hidden = 0 OR c.user = ?) AND COALESCE(a.ban, 0) <= ${Date.now()} ORDER BY c.id DESC LIMIT ${PAGE + 1}`,
       user || '-', id, before || Number.MAX_SAFE_INTEGER, user || '-').toArray();
     return { stars: mine?.stars ?? 0, average: average(t), count: t?.n ?? 0,
       comments: rows.slice(0, PAGE).map(c => ({ ...c, mine: !!c.mine })), more: rows.length > PAGE };
@@ -142,10 +141,11 @@ export class Store extends DurableObject {
   }
   // Die ersten zehn und der eigene Platz
   scores(id, mode, low, user) {
-    const top = this.sql.exec('SELECT name, pts, user = ? AS mine FROM scores WHERE game = ? AND mode = ? ORDER BY pts DESC, at LIMIT 10', user || '-', id, mode).toArray();
+    const free = `COALESCE(a.ban, 0) <= ${Date.now()}`; // Gesperrte zählen so lange nicht mit
+    const top = this.sql.exec(`SELECT COALESCE(a.nick, s.name) AS name, s.pts, s.user = ? AS mine FROM scores s ${join('s')} WHERE s.game = ? AND s.mode = ? AND ${free} ORDER BY s.pts DESC, s.at LIMIT 10`, user || '-', id, mode).toArray();
     const me = user && this.one('SELECT pts, at FROM scores WHERE game = ? AND mode = ? AND user = ?', id, mode, user), value = p => low ? -p : p;
     return { top: top.map(s => ({ name: s.name, score: value(s.pts), mine: !!s.mine })), me: me ? { score: value(me.pts),
-      rank: 1 + this.one('SELECT COUNT(*) n FROM scores WHERE game = ? AND mode = ? AND (pts > ? OR (pts = ? AND at < ?))', id, mode, me.pts, me.pts, me.at).n } : null };
+      rank: 1 + this.one(`SELECT COUNT(*) n FROM scores s ${join('s')} WHERE s.game = ? AND s.mode = ? AND ${free} AND (s.pts > ? OR (s.pts = ? AND s.at < ?))`, id, mode, me.pts, me.pts, me.at).n } : null };
   }
   remove(id) { this.sql.exec('DELETE FROM reports WHERE comment = ?', id); this.sql.exec('DELETE FROM comments WHERE id = ?', id); }
 
@@ -172,38 +172,48 @@ export class Store extends DurableObject {
   // Jede Stunde: abgelaufene Zähler weg, damit keine Spuren von Anschlüssen liegen bleiben, und einmal am Tag eine Sicherung
   async alarm() {
     await this.ctx.storage.setAlarm(Date.now() + 60 * MIN); // zuerst, damit ein Fehler die Kette nicht abreißt
-    this.sql.exec('DELETE FROM limits WHERE until <= ?', Date.now());
+    this.sql.exec('DELETE FROM limits WHERE until <= ?', Date.now()); this.sql.exec('DELETE FROM sessions WHERE until <= ?', Date.now());
     if (this.one("SELECT v FROM meta WHERE k = 'backup'")?.v !== today()) await this.backup();
   }
-  dump() { return { at: new Date().toISOString(), ...Object.fromEntries(['ratings', 'comments', 'scores'].map(t => [t, this.sql.exec(`SELECT * FROM ${t}`).toArray()])) }; }
+  dump() { return { at: new Date().toISOString(), ...Object.fromEntries(['accounts', 'ratings', 'comments', 'scores'].map(t => [t, this.sql.exec(`SELECT * FROM ${t}`).toArray()])) }; }
   get safe() { return this.env.BACKUP.get(this.env.BACKUP.idFromName('main'), { locationHint: 'weur' }); }
   async backup() {
     const d = this.dump();
-    await this.safe.save(today(), JSON.stringify(d), `${d.comments.length} Kommentare, ${d.ratings.length} Bewertungen, ${d.scores.length} Punktzahlen`);
+    await this.safe.save(today(), JSON.stringify(d), `${d.comments.length} Kommentare, ${d.ratings.length} Bewertungen, ${d.scores.length} Punktzahlen, ${d.accounts.length} Accounts`);
     this.sql.exec("INSERT OR REPLACE INTO meta VALUES ('backup', ?)", today());
   }
   // Holt zurück, was seit der Sicherung fehlt. Was es noch gibt, bleibt wie es ist.
   restore(d) {
     this.ctx.storage.transactionSync(() => {
-      for (const [t, cols] of Object.entries({ ratings: ['game', 'user', 'stars', 'at'], comments: ['id', 'game', 'user', 'name', 'text', 'at', 'hidden', 'checked'], scores: ['game', 'mode', 'user', 'name', 'pts', 'at'] }))
+      for (const [t, cols] of Object.entries({ accounts: COLS, ratings: ['game', 'user', 'stars', 'at'], comments: ['id', 'game', 'user', 'name', 'text', 'at', 'hidden', 'checked'], scores: ['game', 'mode', 'user', 'name', 'pts', 'at'] }))
         for (const row of d[t] ?? []) this.sql.exec(`INSERT OR IGNORE INTO ${t} (${cols}) VALUES (${cols.map(() => '?')})`, ...cols.map(c => row[c]));
       this.sql.exec('DELETE FROM totals'); this.sql.exec('INSERT INTO totals SELECT game, SUM(stars), COUNT(*) FROM ratings GROUP BY game');
     });
   }
 
-  async admin(method, path, key, who, query) {
+  async admin(method, path, key, who, query, body) {
+    // Operatoren kommen mit ihrem Account an Accounts, Kommentare und Bestenlisten, alles andere braucht das Admin-Passwort
+    if (SESSION.test(key)) {
+      if (!(await this.accounts.who(key))?.op) fail(403, 'Das dürfen nur Operatoren');
+      if (!/^(accounts|comments|scores)(\/|$)/.test(path)) fail(403, 'Dafür brauchst du das Admin-Passwort');
+      return this.manage(method, path, query, body, false);
+    }
     const real = this.env.ADMIN_KEY ?? '';
     if (real.length < 12) fail(503, 'Das Admin-Passwort fehlt noch oder ist kürzer als 12 Zeichen');
     const bad = this.one('SELECT n FROM limits WHERE key = ? AND until > ?', `a:${who}`, Date.now());
     if (bad?.n >= 10) fail(429, 'Zu viele Versuche. In einer Stunde geht es wieder.');
     if (await sha(this.salt + key) !== await sha(this.salt + real)) { this.limit(`a:${who}`, 10, 60 * MIN); fail(401, 'Falsches Passwort'); }
+    return this.manage(method, path, query, body, true);
+  }
+  async manage(method, path, query, body, full) {
     let m;
+    if (path === 'accounts' || path.startsWith('accounts/')) return this.accounts.manage(method, path.slice(8), body, query, full);
     if (method === 'GET' && path === 'comments') {
       const where = query.reported ? 'WHERE EXISTS (SELECT 1 FROM reports r WHERE r.comment = c.id)' : 'WHERE c.id < ?';
-      return this.sql.exec(`SELECT c.id, c.game, c.name, c.text, c.at, c.hidden, (SELECT COUNT(*) FROM reports r WHERE r.comment = c.id) AS reports FROM comments c ${where} ORDER BY c.id DESC LIMIT 100`,
+      return this.sql.exec(`SELECT c.id, c.game, COALESCE(a.nick, c.name) AS name, c.text, c.at, c.hidden, (SELECT COUNT(*) FROM reports r WHERE r.comment = c.id) AS reports FROM comments c ${join('c')} ${where} ORDER BY c.id DESC LIMIT 100`,
         ...(query.reported ? [] : [Number(query.before) || Number.MAX_SAFE_INTEGER])).toArray();
     }
-    if (method === 'GET' && path === 'scores') return this.sql.exec('SELECT id, game, mode, name, pts, at FROM scores WHERE id < ? ORDER BY id DESC LIMIT 100', Number(query.before) || Number.MAX_SAFE_INTEGER).toArray();
+    if (method === 'GET' && path === 'scores') return this.sql.exec(`SELECT s.id, s.game, s.mode, COALESCE(a.nick, s.name) AS name, s.pts, s.at FROM scores s ${join('s')} WHERE s.id < ? ORDER BY s.id DESC LIMIT 100`, Number(query.before) || Number.MAX_SAFE_INTEGER).toArray();
     if (method === 'DELETE' && (m = path.match(/^scores\/(\d{1,15})$/))) { this.sql.exec('DELETE FROM scores WHERE id = ?', Number(m[1])); return { ok: true }; }
     if (method === 'GET' && path === 'bugs') return this.sql.exec('SELECT * FROM bugs ORDER BY id DESC LIMIT 500').toArray();
     if (method === 'DELETE' && (m = path.match(/^bugs\/(\d{1,15})$/))) { this.sql.exec('DELETE FROM bugs WHERE id = ?', Number(m[1])); return { ok: true }; }

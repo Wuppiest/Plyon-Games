@@ -1,8 +1,8 @@
 // Sterne und Kommentare: über den Plyon-Server, ohne Adresse in config.js nur in diesem Browser.
 // Antwort immer: { stars, average, count, comments: [{ id, name, text, at, mine }], more }
-import { LOCAL, call as ask, getName, newId, read, setName, write } from './api.js';
+import { LOCAL, askLogin, call as ask, me, newId, read, write } from './api.js';
 
-export { LOCAL, getName };
+export { LOCAL, askLogin, me };
 const call = (method, path, body) => ask(method, path, body, 'Bewertungen sind gerade nicht erreichbar. Versuch es später noch mal.');
 
 /* Nur im Browser */
@@ -19,11 +19,9 @@ function change(game, fn) {
 /* Über den Server */
 export async function getReview(game, before = 0) { return LOCAL ? shape(all()[game]) : call('GET', `game?id=${encodeURIComponent(game)}&before=${before}`); }
 export async function setStars(game, stars) { return LOCAL ? change(game, r => { r.stars = stars; }) : call('PUT', 'rating', { id: game, stars }); }
-export async function addComment(game, text, name) {
+export async function addComment(game, text) {
   if (LOCAL) return change(game, r => { r.comments = [{ id: newId(), text, at: Date.now() }, ...r.comments]; });
-  const r = await call('POST', 'comments', { id: game, text, name });
-  setName(name);
-  return r;
+  return call('POST', 'comments', { id: game, text });
 }
 export async function removeComment(game, id) { return LOCAL ? change(game, r => { r.comments = r.comments.filter(c => c.id !== id); }) : call('DELETE', `comments/${id}`); }
 export async function reportComment(id) { return call('POST', `comments/${id}/report`, {}); }

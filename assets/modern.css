@@ -347,3 +347,39 @@ svg.icon{display:block;width:22px;height:22px;flex:none;fill:none;stroke:current
   .player-bar .btn:not(.icon) span{display:none}
 }
 @media (prefers-reduced-motion:reduce){*,:root{transition:none!important}}
+
+/* Plyon Account und Verwaltung */
+.face{border-radius:50%;background:var(--soft);color:var(--ink);font-weight:680;font-size:17px;font-stretch:110%}
+.face.big{font-size:40px}
+.lead-list .face{background:#fff}
+.dot{border-radius:50%;box-shadow:0 0 0 2px #fff,0 1px 5px 1px rgb(8 24 30/.35)}
+.dot .face{background:#fff}
+.dot.lead{background:var(--ink);color:#fff;border-radius:9px;box-shadow:none}
+@media (min-width:941px){.op .areas{padding-left:calc(62px + env(safe-area-inset-left))}.page-bar{padding-right:max(var(--r),76px)}}
+.konto{border-radius:14px;background:var(--page);box-shadow:0 0 0 1px rgb(8 24 30/.08),0 2px 6px rgb(8 24 30/.18),0 24px 48px -12px rgb(8 24 30/.45)}
+.konto .btn:not(.gold){background:color-mix(in oklab,var(--soft),var(--ink) 4%)}
+.konto-note,.konto-row span,.lead-count,.lead-one dt,.leading small,.konto-eye{color:var(--mute)}
+.konto-note{line-height:1.45}
+.konto-steps i{border-radius:2px;background:color-mix(in oklab,var(--soft),var(--ink) 8%);transition:background .3s}
+.konto-steps .on{background:var(--c)}
+.konto label>span:first-child,.lead-ban label{font-weight:600}
+.konto-in input,.lead-find input,.lead-ban :is(input,select){padding:0 14px;border:0;border-radius:8px;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.konto-in input:focus,.leading :is(input,select):focus{outline:2px solid var(--shade);outline-offset:-1px}
+.leading input::placeholder{color:var(--mute);opacity:1}
+.konto-eye{font-weight:600}
+.konto-code i{border-radius:8px;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.konto-row+.konto-row{border-top:1px solid var(--line)}
+.konto-row strong{font-weight:600}
+.konto-grid button{border-radius:50%;background:var(--soft)}
+.konto-grid .own{font-weight:600;background:var(--ink);color:#fff}
+@media (hover:hover){.konto-grid button:hover{box-shadow:0 0 0 3px var(--c)}.lead-list button:hover{background:color-mix(in oklab,var(--soft),var(--ink) 6%)}}
+.lead-in{background:var(--page);box-shadow:0 0 40px rgb(8 24 30/.4)}
+.lead-find .btn[aria-pressed=true]{background:var(--ink);color:#fff}
+.lead-list button{border-radius:8px}
+.lead-list li:nth-child(odd) button,.lead-items li:nth-child(odd){background:var(--soft);border-radius:8px}
+.lead-list strong{font-weight:640}
+.lead-tag{border-radius:5px;background:var(--ink);color:#fff;font-weight:600}.lead-tag.bad{background:#b3271e}
+.lead-one dl>*{border-bottom:1px solid var(--line)}
+.guest{margin-top:14px}.guest .btn{margin-top:10px}
+@media (min-width:941px){.op .switch{font-size:13.5px}}
+@media (max-width:380px){.switch{font-size:14px}}

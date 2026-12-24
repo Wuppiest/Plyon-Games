@@ -1,7 +1,8 @@
-// Plyon-Server: Sterne, Kommentare, Bestenlisten und Räume zum Online-Spielen. Läuft als Cloudflare Worker im kostenlosen Plan.
+// Plyon-Server: Accounts, Sterne, Kommentare, Bestenlisten und Räume zum Online-Spielen. Läuft als Cloudflare Worker im kostenlosen Plan.
 import { Store } from './store.js';
 import { Room } from './room.js';
 import { Backup } from './backup.js';
+import { BIG } from './accounts.js';
 import { CODE } from './util.js';
 import ADMIN from './admin.js';
 export { Backup, Room, Store };
@@ -39,9 +40,10 @@ export default {
     }
     let body = {};
     if (req.method === 'PUT' || req.method === 'POST') {
-      if (Number(req.headers.get('content-length')) > MAX_BODY) return send(413, { error: 'Zu lang' });
+      const max = url.pathname === '/api/account' ? BIG : MAX_BODY; // Profilbild
+      if (Number(req.headers.get('content-length')) > max) return send(413, { error: 'Zu lang' });
       const text = await req.text();
-      if (text.length > MAX_BODY) return send(413, { error: 'Zu lang' });
+      if (text.length > max) return send(413, { error: 'Zu lang' });
       try { body = JSON.parse(text || '{}'); } catch { return send(400, { error: 'Kein gültiges JSON' }); }
       if (!body || typeof body !== 'object') return send(400, { error: 'Kein gültiges JSON' });
     }

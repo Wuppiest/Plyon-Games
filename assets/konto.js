@@ -1,0 +1,228 @@
+// Plyon Account: Kreis oben rechts mit Pop-up (Anmelden, Account erstellen, Angaben ändern). Schritt für Schritt, jede Seite schiebt sich weiter.
+// Oben links bekommt ein Operator den Knopf zur Verwaltung (leitung.js). Wer angemeldet ist, weiß api.js.
+import { call, keepAccount, me, signIn, signOut } from './api.js';
+import { area } from './areas.js';
+import { openLead } from './leitung.js';
+import { calm, el } from './parts.js';
+
+const FIGURES = 'gipfelruf lichtgaertner kernschutz farbflut ofenmaus plaetzchenwirbel bibergraben dachsbau wuergranke pilzpost porzellanmaske schollensprung werbinich funkenbrecher kadaverkante'.split(' ');
+const PERSON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.500" r="4"/><path d="M4.500 20.500c.8-4 3.700-6 7.500-6s6.700 2 7.500 6"/></svg>';
+const LIMIT = 28_000; // so lang darf ein Bild als Text sein, der Server nimmt 30000
+
+// Profilbild, sonst der erste Buchstabe. a: { nick, pic }
+export function face(a, className = '') {
+  const n = el('span', { className: `face ${className}` });
+  if (a?.pic) n.append(el('img', { src: a.pic, alt: '', draggable: false }));
+  else if (a) n.textContent = [...a.nick][0].toUpperCase();
+  else n.innerHTML = PERSON;
+  return n;
+}
+
+export function createAccount({ corner, lead }) {
+  let panel = null, asked = false, page = null;
+
+  function paint() {
+    const a = me();
+    corner.hidden = false; corner.replaceChildren(face(a));
+    corner.setAttribute('aria-label', a ? `Dein Account: ${a.nick}` : 'Anmelden oder Account erstellen'); corner.title = a ? a.nick : 'Anmelden';
+    lead.hidden = !a?.op; document.documentElement.classList.toggle('op', !!a?.op);
+  }
+  // Der Stand vom Server gilt: Name oder Rechte können sich woanders geändert haben
+  async function renew() {
+    if (!me()) return;
+    try { const a = await call('GET', 'account'); if (JSON.stringify(a) !== JSON.stringify(me())) keepAccount(a); } catch (e) { console.warn(e.message); }
+  }
+
+  /* Pop-up */
+  function open() {
+    if (panel?.isConnected && !panel.hidden) return;
+    if (!panel) {
+      const stage = el('div', { className: 'konto-stage' });
+      panel = el('div', { className: 'konto', role: 'dialog', ariaLabel: 'Plyon Account', tabIndex: -1 }, el('button', { type: 'button', className: 'konto-x', ariaLabel: 'Schließen', textContent: '×', onclick: () => close() }), stage);
+      panel.stage = stage;
+      panel.onkeydown = e => { e.stopPropagation(); if (e.key === 'Escape') close(); };
+      document.body.append(panel);
+      show(me() ? overview : start);
+    }
+    panel.hidden = false; corner.setAttribute('aria-expanded', 'true');
+    if (page === overview) { show(overview); renew(); }
+    if (!calm.matches) panel.animate({ opacity: [0, 1], transform: ['scale(.92)', 'none'] }, { duration: 170, easing: area() === 'arcade' ? 'steps(4)' : 'cubic-bezier(.2,.8,.2,1)' });
+    (panel.querySelector('.konto-page:not([inert]) input:not([disabled])') ?? panel.querySelector('.konto-x')).focus({ preventScroll: true });
+  }
+  // Angefangenes bleibt stehen, falls man nur daneben getippt hat
+  function close() {
+    if (!panel || panel.hidden) return;
+    const inside = panel.contains(document.activeElement);
+    panel.hidden = true; asked = false; corner.setAttribute('aria-expanded', 'false');
+    if (inside) corner.focus({ preventScroll: true });
+  }
+  addEventListener('pointerdown', e => { if (panel && !panel.hidden && !panel.contains(e.target) && !corner.contains(e.target)) close(); }, true);
+  corner.onclick = () => panel && !panel.hidden ? close() : open();
+  lead.onclick = () => { close(); openLead(lead); };
+
+  // Nächste Seite: build() liefert den Inhalt, dir 1 schiebt weiter, -1 zurück
+  function show(build, dir = 0) {
+    page = build;
+    const { stage } = panel, old = stage.querySelector('.konto-page:not([inert])'), next = el('div', { className: 'konto-page' }, ...build());
+    const from = stage.offsetHeight;
+    for (const n of stage.querySelectorAll('.konto-page[inert]')) n.remove();
+    stage.append(next); panel.scrollTop = 0;
+    if (!old) return;
+    if (!dir || calm.matches || panel.hidden || !next.animate) old.remove();
+    else {
+      old.inert = true;
+      const how = { duration: 300, easing: area() === 'arcade' ? 'steps(8)' : 'cubic-bezier(.4,0,.15,1)', fill: 'both' };
+      stage.classList.add('moving');
+      stage.animate({ height: [from + 'px', next.offsetHeight + 'px'] }, { ...how, fill: 'none' });
+      old.animate({ transform: ['none', `translateX(${-100 * dir}%)`] }, how);
+      const run = next.animate({ transform: [`translateX(${100 * dir}%)`, 'none'] }, { ...how, fill: 'none' });
+      run.onfinish = run.oncancel = () => { old.remove(); if (!stage.querySelector('.konto-page[inert]')) stage.classList.remove('moving'); };
+    }
+    if (dir) (next.querySelector('input:not([disabled],[type=file],.sr)') ?? next.querySelector('h2') ?? panel).focus({ preventScroll: true });
+  }
+
+  const head = (text, back) => el('div', { className: 'konto-head' }, ...(back ? [el('button', { type: 'button', className: 'konto-back', ariaLabel: 'Zurück', onclick: back }, '')] : []), el('h2', { tabIndex: -1, textContent: text }));
+  const note = text => el('p', { className: 'konto-note', textContent: text });
+  function field(label, props) {
+    const input = el('input', { required: true, ...props }), kids = [input];
+    if (props.type === 'password') {
+      const eye = el('button', { type: 'button', className: 'konto-eye', textContent: 'Zeigen', onclick: () => { const on = input.type === 'password'; input.type = on ? 'text' : 'password'; eye.textContent = on ? 'Verbergen' : 'Zeigen'; input.focus(); } });
+      kids.push(eye);
+    }
+    const box = el('label', {}, el('span', { textContent: label }), el('span', { className: 'konto-in' }, ...kids));
+    box.input = input; return box;
+  }
+  // Seite mit Formular: job() darf warten und bei einem Fehler werfen, der steht dann unter den Feldern
+  function form(fields, label, job, below = []) {
+    const status = el('p', { className: 'status', role: 'alert' }), btn = el('button', { className: 'btn gold', type: 'submit', textContent: label });
+    return el('form', { noValidate: true, onsubmit: async e => {
+      e.preventDefault();
+      if (btn.disabled) return;
+      const empty = fields.find(f => f.input && !f.input.value.trim());
+      if (empty) { status.textContent = `Bitte ausfüllen: ${empty.firstChild.textContent}`; return empty.input.focus(); }
+      btn.disabled = true; status.textContent = '';
+      try { await job(); } catch (x) { status.textContent = x.message; }
+      btn.disabled = false;
+    } }, ...fields, status, ...below, btn);
+  }
+  const steps = (n, of) => el('div', { className: 'konto-steps', role: 'img', ariaLabel: `Schritt ${n} von ${of}` }, ...Array.from({ length: of }, (_, i) => el('i', { className: i < n ? 'on' : '' })));
+
+  /* Anmelden und erstellen */
+  let draft = {};
+  const start = () => [head('Plyon Account'), note('Mit Account kannst du kommentieren und stehst mit deinem Nutzernamen in den Bestenlisten. Spielen geht auch ohne.'),
+    el('div', { className: 'konto-pick' }, el('button', { type: 'button', className: 'btn gold', textContent: 'Bei Plyon anmelden', onclick: () => show(login, 1) }), el('button', { type: 'button', className: 'btn', textContent: 'Plyon Account erstellen', onclick: () => show(name, 1) }))];
+  const device = () => { try { return JSON.parse(localStorage.getItem('plyon.key')) ?? ''; } catch { return ''; } }; // damit die alten Einträge aus diesem Browser mitkommen
+
+  function login() {
+    const email = field('E-Mail', { type: 'email', name: 'email', autocomplete: 'username', inputMode: 'email', maxLength: 120, value: draft.email ?? '' }), pass = field('Passwort', { type: 'password', name: 'password', autocomplete: 'current-password', maxLength: 200 });
+    return [head('Anmelden', () => show(start, -1)), form([email, pass], 'Weiter', async () => {
+      const r = await call('POST', 'account/login', { email: email.input.value, password: pass.input.value, device: device() });
+      draft = { email: r.account.email, done: r }; show(code, 1);
+    }), note('Passwort vergessen? Dann kann dir der Betreiber ein neues geben.')];
+  }
+  function name() {
+    const first = field('Vorname', { name: 'given-name', autocomplete: 'given-name', maxLength: 40, value: draft.first ?? '' }), last = field('Nachname', { name: 'family-name', autocomplete: 'family-name', maxLength: 40, value: draft.last ?? '' });
+    return [steps(1, 5), head('Wie heißt du?', () => show(start, -1)), note('Dein echter Name. Den sieht nur der Betreiber von Plyon, für alle anderen zählt dein Nutzername.'), form([first, last], 'Weiter', () => {
+      draft = { ...draft, first: first.input.value.trim(), last: last.input.value.trim() }; show(mail, 1);
+    })];
+  }
+  function mail() {
+    const email = field('E-Mail', { type: 'email', name: 'email', autocomplete: 'email', inputMode: 'email', maxLength: 120, value: draft.email ?? '' });
+    return [steps(2, 5), head('Deine E-Mail', () => show(name, -1)), note('Damit meldest du dich später an.'), form([email], 'Weiter', async () => {
+      await call('POST', 'account/check', { email: email.input.value }); draft.email = email.input.value.trim(); show(secret, 1);
+    })];
+  }
+  const twice = (a, b) => { if ([...a.input.value].length < 8) { a.input.focus(); throw new Error('Das Passwort braucht mindestens 8 Zeichen'); } if (a.input.value !== b.input.value) { b.input.focus(); throw new Error('Die beiden Passwörter sind nicht gleich'); } };
+  const owner = () => el('input', { className: 'sr', type: 'email', name: 'email', autocomplete: 'username', value: draft.email ?? me()?.email ?? '', tabIndex: -1, ariaHidden: 'true', readOnly: true }); // für Passwort-Manager
+  function secret() {
+    const a = field('Passwort', { type: 'password', name: 'new-password', autocomplete: 'new-password', maxLength: 200 }), b = field('Passwort wiederholen', { type: 'password', name: 'repeat', autocomplete: 'new-password', maxLength: 200 });
+    return [steps(3, 5), head('Such dir ein Passwort aus', () => show(mail, -1)), note('Mindestens 8 Zeichen. Nimm keins, das du woanders benutzt.'), form([owner(), a, b], 'Weiter', () => { twice(a, b); draft.password = a.input.value; show(nick, 1); })];
+  }
+  function nick() {
+    const n = field('Nutzername', { name: 'nickname', autocomplete: 'off', autocapitalize: 'none', spellcheck: false, maxLength: 20, value: draft.nick ?? '' });
+    const more = el('p', { className: 'konto-note' }, 'Wir speichern deine Angaben, damit dein Account funktioniert. Mehr dazu unter ', el('a', { href: 'datenschutz.html', target: '_blank', textContent: 'Datenschutz' }), '.');
+    return [steps(4, 5), head('Dein Nutzername', () => show(secret, -1)), note('So sehen dich alle bei Kommentaren, in Bestenlisten und in Räumen.'), form([n], 'Account erstellen', async () => {
+      draft.nick = n.input.value.trim();
+      const r = await call('POST', 'account/register', { first: draft.first, last: draft.last, email: draft.email, password: draft.password, nick: draft.nick, device: device() });
+      draft = { email: r.account.email, done: r, fresh: true }; show(code, 1);
+    }, [more])];
+  }
+  // Der Code per E-Mail kommt später, bis dahin geht es mit "Überspringen" weiter
+  function code() {
+    const boxes = el('div', { className: 'konto-code', ariaHidden: 'true' }, ...Array.from({ length: 6 }, () => el('i')));
+    return [...(draft.fresh ? [steps(5, 5)] : []), head('Bestätigungscode'), note(`Hier gibst du bald den Code ein, den wir an ${draft.email} schicken. Das ist noch nicht fertig, du kannst den Schritt überspringen.`), boxes,
+      form([], 'Überspringen', () => {
+        const { done, fresh } = draft, back = asked; draft = {}; signIn(done);
+        if (back && !fresh) { show(overview); close(); } else show(overview, 1);
+      })];
+  }
+
+  /* Mein Account */
+  function overview() {
+    const a = me();
+    if (!a) return start();
+    const row = (label, value, btn, go) => el('div', { className: 'konto-row' }, el('div', {}, el('span', { textContent: label }), el('strong', { textContent: value })), el('button', { type: 'button', className: 'btn small', textContent: btn, onclick: go }));
+    const copy = async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText(a.gid); b.textContent = 'Kopiert'; } catch { b.textContent = 'Geht nicht'; } setTimeout(() => { b.textContent = 'ID kopieren'; }, 1600); };
+    return [el('div', { className: 'konto-me' }, el('button', { type: 'button', className: 'konto-pic', ariaLabel: 'Profilbild ändern', onclick: () => show(picture, 1) }, face(a, 'big')), el('button', { type: 'button', className: 'link', textContent: 'Profilbild ändern', onclick: () => show(picture, 1) })),
+      row('Nutzername', a.nick, 'Nutzername ändern', () => show(newNick, 1)), row('E-Mail', a.email, 'E-Mail ändern', () => show(newMail, 1)), row('Passwort', '••••••••', 'Passwort ändern', () => show(newPass, 1)), row('Games ID', a.gid, 'ID kopieren', copy),
+      el('div', { className: 'konto-foot' }, el('button', { type: 'button', className: 'link', textContent: 'Abmelden', onclick: async () => { try { await call('POST', 'account/logout', {}); } catch (e) { console.warn(e.message); } signOut(); } }),
+        ...(a.op ? [] : [el('button', { type: 'button', className: 'link', textContent: 'Account löschen', onclick: () => show(remove, 1) })]))];
+  }
+  const back = () => show(overview, -1), save = async body => { keepAccount(await call('PUT', 'account', body)); back(); };
+  function newNick() {
+    const n = field('Neuer Nutzername', { autocomplete: 'off', autocapitalize: 'none', spellcheck: false, maxLength: 20, value: me().nick });
+    return [head('Nutzername ändern', back), note('Bei deinen alten Kommentaren und Rekorden steht dann auch der neue.'), form([n], 'Speichern', () => save({ nick: n.input.value.trim() }))];
+  }
+  const now = () => field('Dein Passwort', { type: 'password', autocomplete: 'current-password', maxLength: 200 });
+  function newMail() {
+    const m = field('Neue E-Mail', { type: 'email', autocomplete: 'email', inputMode: 'email', maxLength: 120 }), p = now();
+    return [head('E-Mail ändern', back), form([m, p], 'Speichern', () => save({ email: m.input.value, password: p.input.value }))];
+  }
+  function newPass() {
+    const p = now(), a = field('Neues Passwort', { type: 'password', autocomplete: 'new-password', maxLength: 200 }), b = field('Neues Passwort wiederholen', { type: 'password', autocomplete: 'new-password', maxLength: 200 });
+    return [head('Passwort ändern', back), note('Mindestens 8 Zeichen. Auf anderen Geräten musst du dich danach neu anmelden.'), form([owner(), p, a, b], 'Speichern', () => { twice(a, b); return save({ password: p.input.value, pass: a.input.value }); })];
+  }
+  function remove() {
+    const p = now();
+    return [head('Account löschen', back), note('Damit verschwinden auch deine Kommentare, Sterne und Rekorde. Das lässt sich nicht zurückholen.'), form([p], 'Endgültig löschen', async () => { await call('POST', 'account/delete', { password: p.input.value }); signOut(); })];
+  }
+
+  /* Profilbild: eine Figur aus den Spielen oder ein eigenes Bild, quadratisch und klein gerechnet */
+  function picture() {
+    const status = el('p', { className: 'status', role: 'alert' }), file = el('input', { type: 'file', accept: 'image/*', className: 'sr', tabIndex: -1 });
+    const take = async src => {
+      if (grid.inert) return;
+      grid.inert = true; status.textContent = '';
+      try { await save({ pic: await shrink(src) }); } catch (e) { status.textContent = e.message; }
+      grid.inert = false;
+    };
+    file.onchange = () => { const f = file.files[0]; file.value = ''; if (f) { const url = URL.createObjectURL(f); take(url).finally(() => URL.revokeObjectURL(url)); } };
+    const grid = el('div', { className: 'konto-grid' }, el('button', { type: 'button', className: 'own', onclick: () => file.click() }, el('span', { textContent: 'Eigenes Bild' })),
+      ...FIGURES.map((f, i) => el('button', { type: 'button', ariaLabel: `Figur ${i + 1}`, onclick: () => take(`assets/profil/${f}.webp`) }, el('img', { src: `assets/profil/${f}.webp`, alt: '', draggable: false }))));
+    return [head('Profilbild ändern', back), grid, file, status, ...(me().pic ? [el('button', { type: 'button', className: 'link', textContent: 'Bild entfernen', onclick: async () => { try { await save({ pic: '' }); } catch (e) { status.textContent = e.message; } } })] : [])];
+  }
+  async function shrink(src) {
+    const img = new Image(); img.src = src;
+    try { await img.decode(); } catch { throw new Error('Dieses Bild lässt sich nicht öffnen. Nimm ein anderes.'); }
+    const side = Math.min(img.naturalWidth, img.naturalHeight);
+    if (!side) throw new Error('Dieses Bild lässt sich nicht öffnen. Nimm ein anderes.');
+    for (const size of [224, 176, 128]) {
+      const cv = el('canvas', { width: size, height: size }), g = cv.getContext('2d');
+      g.fillStyle = '#fff'; g.fillRect(0, 0, size, size); g.imageSmoothingQuality = 'high';
+      g.drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, 0, 0, size, size);
+      for (const q of [.86, .74, .6]) { const out = cv.toDataURL('image/jpeg', q); if (out.length < LIMIT) return out; }
+    }
+    throw new Error('Dieses Bild ist zu groß. Nimm ein anderes.');
+  }
+
+  let was = me()?.gid;
+  addEventListener('plyon:konto', () => {
+    paint();
+    const is = me()?.gid;
+    if (panel && is !== was && !is) { draft = {}; show(start, panel.hidden ? 0 : -1); } // abgemeldet, auch von woanders
+    else if (panel && (is !== was || page === overview) && !panel.stage.classList.contains('moving') && !draft.done) show(overview);
+    was = is;
+  });
+  addEventListener('plyon:anmelden', () => { open(); asked = true; });
+  paint(); renew();
+}

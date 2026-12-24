@@ -4,6 +4,7 @@ import { area, sweep, wearArea } from './areas.js';
 import { addTime, areaOf, data, map, options, played, setGames, toggleFav } from './data.js';
 import { createHall } from './hall.js';
 import { insert } from './insert.js';
+import { createAccount } from './konto.js';
 import { launch } from './launch.js';
 import { createLibrary, wear, wide } from './library.js';
 import { createOnline, readCode } from './online.js';
@@ -222,6 +223,8 @@ addEventListener('hashchange', () => route());
 addEventListener('popstate', () => route());
 addEventListener('keydown', e => { if (e.key === 'Escape' && (view().game || online.open) && !current && !starting) back(); });
 new ResizeObserver(fit).observe($('stage'));
+
+if (!LOCAL) createAccount({ corner: $('konto'), lead: $('leitung') });
 
 wearArea(area());
 view().enter();

@@ -1,7 +1,7 @@
 // Mit Freunden spielen: Raum aufmachen, Link teilen, Host stellt ein und startet, Züge zwischen Spiel und Server hin- und herreichen.
 // Das Spiel spricht per postMessage (plyon:mp:ready/start/move/update/end/resign/error), der Server schickt immer den ganzen Stand.
 // Live-Spiele wie Skizzo schicken stattdessen kleine Nachrichten (plyon:mp:send/save, zurück msg/lead/sync), ein Browser leitet (host).
-import { call, getName, read, setName, socket, token, write } from './api.js';
+import { call, getName, me, read, setName, socket, token, write } from './api.js';
 
 const ROOM = 'plyon.room'; // letzter Raum, zum Zurückkommen
 const OWN = 'plyon.eigen'; // was jeder nur für sich einstellt, z. B. { ansicht: '2D' } (Schach schreibt es auch selbst)
@@ -40,6 +40,8 @@ export function createOnline({ find, card, color, onGame, onRoom, onStart, onClo
   }
   const status = (text = '') => el('p', { className: 'status', role: 'status', textContent: text });
   function nameField() {
+    const nick = me()?.nick; // angemeldet steht der Name fest
+    if (nick) return [el('input', { type: 'hidden', value: nick }), el('p', { className: 'lobby-note', textContent: `Du spielst als ${nick}.` })];
     const input = el('input', { id: 'lobby-name', maxLength: 20, value: name || getName(), autocomplete: 'nickname', placeholder: 'Nicht dein echter Name', enterKeyHint: 'done' });
     return [input, el('label', { htmlFor: 'lobby-name', textContent: 'Dein Spitzname' })];
   }

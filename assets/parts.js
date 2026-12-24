@@ -1,5 +1,5 @@
 // Bausteine für beide Bereiche: Sterne und Kommentare, Einstellungen, Angaben zum Spiel.
-import { LOCAL, addComment, getName, getReview, removeComment, reportComment, setStars } from './reviews.js';
+import { LOCAL, addComment, askLogin, getReview, me, removeComment, reportComment, setStars } from './reviews.js';
 import { isFav, options } from './data.js';
 
 export const calm = matchMedia('(prefers-reduced-motion: reduce)');
@@ -26,7 +26,6 @@ export function reviews(g, { star, hop, onRated }) {
   const row = el('div', { className: 'rate', role: 'group', ariaLabel: 'Deine Bewertung' });
   const verdict = el('span', { className: 'verdict' }), average = el('p', { className: 'average' }), status = el('p', { className: 'status', role: 'status' });
   const list = el('ul', { className: 'comments' }), more = el('button', { type: 'button', className: 'btn small', textContent: 'Ältere zeigen', hidden: true });
-  const name = el('input', { id: 'nick', maxLength: 20, value: getName(), autocomplete: 'nickname', placeholder: 'Nicht dein echter Name' });
   const text = el('textarea', { id: 'comment', maxLength: 300, rows: 2, placeholder: 'Wie findest du das Spiel?' });
   const send = el('button', { className: 'btn small', textContent: LOCAL ? 'Speichern' : 'Abschicken', type: 'submit', disabled: true });
   let busy = false;
@@ -36,7 +35,7 @@ export function reviews(g, { star, hop, onRated }) {
     try { const r = await job(); if (r) paint(r); done?.(); } catch (e) { console.error(e); status.textContent = e.message; }
     busy = false; check();
   };
-  const check = () => { send.disabled = busy || !text.value.trim() || !LOCAL && !name.value.trim(); };
+  const check = () => { send.disabled = busy || !text.value.trim(); };
   const btns = [1, 2, 3, 4, 5].map(n => {
     const b = el('button', { type: 'button', innerHTML: star, ariaLabel: n === 1 ? '1 Stern' : `${n} Sterne` });
     b.onclick = () => {
@@ -65,16 +64,22 @@ export function reviews(g, { star, hop, onRated }) {
     list.append(...r.comments.map(entry));
     more.hidden = !r.more; more.onclick = () => run(async () => { paint(await getReview(g.id, r.comments.at(-1).id), true); });
   }
-  text.oninput = name.oninput = check;
+  text.oninput = check;
   const form = el('form', { onsubmit: e => {
     e.preventDefault();
-    if (!send.disabled) run(() => addComment(g.id, text.value.trim(), name.value.trim()), () => { text.value = ''; });
-  } }, ...(LOCAL ? [] : [el('label', { htmlFor: 'nick', textContent: 'Spitzname' }), name]), el('label', { htmlFor: 'comment', textContent: 'Kommentar' }), text, send);
-  light(0); run(() => getReview(g.id));
+    if (!send.disabled) run(() => addComment(g.id, text.value.trim()), () => { text.value = ''; });
+  } }, el('label', { htmlFor: 'comment', textContent: 'Kommentar' }), text, send), as = el('p', { className: 'local' });
+  // Kommentieren geht mit Plyon Account, der Nutzername steht dann von alleine dabei
+  const guest = el('div', { className: 'guest' }, el('p', { textContent: 'Zum Kommentieren brauchst du einen Plyon Account.' }), el('button', { type: 'button', className: 'btn small', textContent: 'Anmelden oder Account erstellen', onclick: askLogin }));
+  const who = () => { const a = me(); form.hidden = !LOCAL && !a; guest.hidden = LOCAL || !!a; as.hidden = !a; as.textContent = a ? `Du schreibst als ${a.nick}.` : ''; };
+  form.prepend(as); who(); light(0); run(() => getReview(g.id));
+  const onAccount = () => { if (!root.isConnected) return removeEventListener('plyon:konto', onAccount); who(); run(() => getReview(g.id)); };
+  addEventListener('plyon:konto', onAccount);
   const note = el('p', { className: 'local' }, LOCAL ? 'Sterne und Kommentare siehst bisher nur du, auf diesem Gerät.' : 'Kommentare sehen alle. Schreib nichts Privates rein. ');
   if (!LOCAL) note.append(el('a', { href: 'datenschutz.html', textContent: 'Datenschutz' }));
-  return el('section', { className: 'reviews' }, ...(LOCAL ? [] : [el('h3', { textContent: 'Bewertungen' }), average]),
-    el('h3', { textContent: 'Deine Bewertung' }), el('div', { className: 'rate-row' }, row, verdict), form, status, note, list, more);
+  const root = el('section', { className: 'reviews' }, ...(LOCAL ? [] : [el('h3', { textContent: 'Bewertungen' }), average]),
+    el('h3', { textContent: 'Deine Bewertung' }), el('div', { className: 'rate-row' }, row, verdict), form, guest, status, note, list, more);
+  return root;
 }
 
 // Einstellungen für das Spiel alleine (games/optionen.txt), merkt sich dieses Gerät
