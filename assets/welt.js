@@ -8,7 +8,7 @@
 window.Welt = (() => {
   const T = window.THREE, TAU = Math.PI * 2;
   const klemm = (v, a, b) => v < a ? a : v > b ? b : v, misch = (a, b, k) => a + (b - a) * k, sanft = (k, dt) => 1 - Math.exp(-k * dt);
-  const lin = c => new T.Color(c).convertSRGBToLinear(), uhr = { value: 0 };
+  const lin = c => window.Glanz ? new T.Color(c) : new T.Color(c).convertSRGBToLinear(), uhr = { value: 0 };
   const zufall = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 
   /* Material: rau, metall, flach, bunt (Farben der Form), leucht, durch (0 bis 1), kante (heller Rand), wind (Blätter wiegen sich) */
@@ -83,7 +83,7 @@ window.Welt = (() => {
     for (let i = 0; i < p.count; i++) p.setY(i, hoehe(p.getX(i), p.getZ(i)));
     if (flach) g = g.toNonIndexed(); g.computeVertexNormals();
     const q = g.attributes.position, n = g.attributes.normal, F = new Float32Array(q.count * 3), c = new T.Color();
-    for (let i = 0; i < q.count; i++) { const f = farbe(q.getX(i), q.getY(i), q.getZ(i), 1 - n.getY(i)); Array.isArray(f) ? c.setRGB(...f) : c.set(f); c.convertSRGBToLinear(); F.set([c.r, c.g, c.b], i * 3); }
+    for (let i = 0; i < q.count; i++) { const f = farbe(q.getX(i), q.getY(i), q.getZ(i), 1 - n.getY(i)); if (Array.isArray(f)) c.setRGB(...f).convertSRGBToLinear(); else c.copy(lin(f)); F.set([c.r, c.g, c.b], i * 3); }
     g.setAttribute('color', new T.BufferAttribute(F, 3)); return g;
   }
 

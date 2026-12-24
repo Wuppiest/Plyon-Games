@@ -35,7 +35,7 @@
  "zu-zweit/laternenfest": { "t": "Laternen|fest", "f": "lily-script-one", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#ffe27a", "c": "#b8433a", "n": 0 },
  "zu-zweit/leuchtturmwacht": { "t": "Leuchtturm|wacht", "f": "alfa-slab-one", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#ffe9a8", "c": "#2478b8", "over": 1, "n": 0 },
  "zu-dritt/lianenflug": { "t": "Lianen|flug", "f": "galindo", "h": [0.5, 0.42, 1], "q": [0.5, 0.5, 1], "p": "u", "a": "#fff6c8", "c": "#3a8f4a", "hm": 0.3, "n": 0.35, "nc": "#0f3d2a" },
- "abenteuer/lichtgaertner": { "t": "Licht|gärtner", "f": "grandstander", "h": [0.5, 0.5, 1.02], "q": [0.42, 0.5, 1.35], "p": "o", "a": "#ffe98a", "c": "#3f74c0" },
+ "abenteuer/lichtgaertner": { "t": "Licht|gärtner", "f": "grandstander", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#ffe98a", "c": "#c98a12", "n": 0.2 },
  "geschick/manegenwurf": {"t": "Manegen|wurf", "f": "ultra", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#fff1cf", "c": "#c62f35", "n": 0.7, "nc": "#8a1a24", "s": "#7d1820"},
  "zu-zweit/moosmarsch": { "t": "Moos|marsch", "f": "irish-grover", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "u", "a": "#fff6d8", "c": "#3f8f45", "s": "#1d3a24", "hm": 0.2, "nc": "#16301d" },
  "geschick/murmelwerk": { "t": "Murmel|werk", "f": "coiny", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#fff1d2", "c": "#b8651c", "s": "#5c2a0a", "hm": 0.3 },

@@ -37,7 +37,7 @@ kronenfeste: #2f6fd6 #17407f oben
 laternenfest: #b8433a #343c48 oben
 leuchtturmwacht: #2478b8 #39404f oben
 lianenflug: #3a8f4a #2f3817
-lichtgaertner: #3f74c0 #2a3a4e oben
+lichtgaertner: #c98a12 #494f30 oben
 manegenwurf: #c62f35 #7d1820 oben
 moosmarsch: #3f8f45 #1d3a24
 murmelwerk: #b8651c #5c2a0a oben

@@ -2627,13 +2627,22 @@
   "title": "Lichtgärtner",
   "category": "Abenteuer",
   "path": "games/abenteuer/lichtgaertner.html",
-  "info": "Bring das Licht zurück in den Wald. Sammle goldene Lichtsamen, pflanz sie ins Beet und öffne das Tor.",
+  "info": "Der Wald liegt im Dunkeln. Sammle Lichtsamen, pflanz sie ein und sieh zu, wie Brücken wachsen und alles wieder bunt wird. 24 Level und eine Nachtwanderung, die jedes Mal anders ist.",
   "cover": "games/abenteuer/lichtgaertner.webp",
   "wide": "games/abenteuer/lichtgaertner-breit.webp",
   "logo": "games/abenteuer/lichtgaertner-schrift.webp",
   "studio": "Phion Studios",
-  "color": "#3f74c0",
-  "shade": "#2a3a4e",
+  "board": {
+   "unit": "Punkte",
+   "modes": [
+    [
+     "nacht",
+     "Nachtwanderung"
+    ]
+   ]
+  },
+  "color": "#c98a12",
+  "shade": "#494f30",
   "top": true,
   "added": "2026-12-21"
  },
