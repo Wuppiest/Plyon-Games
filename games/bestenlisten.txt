@@ -25,6 +25,7 @@ kadaverkante: Siege in Folge | schwer=Schwere Bots, mittel=Mittlere Bots
 schollensprung: Siege in Folge | schwer=Schwere Bots, mittel=Mittlere Bots
 faltfeld: Siege in Folge | schwer=Schwere Bots, mittel=Mittlere Bots
 eisenbrut: Siege in Folge | schwer=Schwere Bots, mittel=Mittlere Bots
+porzellanmaske: Siege in Folge | schwer=Schwere Bots, mittel=Mittlere Bots
 moosmarsch: Siege in Folge | schwer=Schwere Bots, mittel=Mittlere Bots
 werbinich: Siege in Folge | schwer=Schwere Bots, mittel=Mittlere Bots
 gezeitenblatt: Siege in Folge | schwer=Schwere Bots, mittel=Mittlere Bots

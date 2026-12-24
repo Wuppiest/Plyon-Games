@@ -48,7 +48,7 @@
  "zu-zweit/pilzpost": { "t": "Pilz|post", "f": "chewy", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#fff3d0", "c": "#d0342c", "n": 0.35, "nc": "#33561f", "hm": 0.3 },
  "geschick/plaetzchenwirbel": { "t": "Plätzchen|wirbel", "f": "mountains-of-christmas", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "u", "a": "#ffe9c4", "c": "#b8392f", "s": "#4a1c14", "hm": 0.24, "nc": "#2c120c" },
  "zu-zweit/polarmix": { "t": "Polar|mix", "f": "paytone-one", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "u", "a": "#ffffff", "c": "#1c84c6", "s": "#0c3f68", "hm": 0.2, "nc": "#0c3f68" },
- "zu-zweit/porzellanmaske": { "t": "Porzellan|maske", "f": "abril-fatface", "h": [0.5, 0.4, 1.12], "q": [0.38, 0.42, 1.3], "p": "u", "a": "#f0e2d0", "c": "#8f2f2a", "fx": "brightness(1.35)", "n": 0.8 },
+ "zu-zweit/porzellanmaske": { "t": "Porzellan|maske", "f": "abril-fatface", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "u", "a": "#fff4e0", "c": "#a82428", "s": "#2a0c0c", "hm": 0.2, "nc": "#1c0a08" },
  "arcade/quakflut": {"t": "Quak|flut", "f": "chango", "h": [0.52, 0.42, 1.12], "q": [0.5, 0.5, 1], "p": "o", "a": "#0d4a35", "c": "#2f9f72", "hm": 0.3, "n": 0.2, "over": 1},
  "abenteuer/riffretter": { "t": "Riff|retter", "f": "titan-one", "h": [0.55, 0.46, 1.02], "q": [0.45, 0.52, 1.12], "p": "o", "a": "#fff6c8", "c": "#1c8fae", "hm": 0.3, "n": 0.6 },
  "rennen/rodelstern": { "t": "Rodel|stern", "f": "kaushan-script", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#ffffff", "c": "#cf5a2f", "s": "#123a6a", "hm": 0.3 },

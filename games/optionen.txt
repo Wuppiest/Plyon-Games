@@ -21,6 +21,7 @@ zu-zweit/kaminkehrer: bot=Bot: leicht, mittel*, schwer; gegner=Gegner: 1*, 2, 3;
 zu-zweit/laternenfest: bot=Bot: leicht, mittel*, schwer; gegner=Gegner: 1*, 2, 3
 zu-zweit/leuchtturmwacht: bot=Bot: leicht, mittel*, schwer; ziel=Punkte zum Sieg: 6, 10*, 14
 zu-zweit/eisenbrut: bot=Bot: leicht, mittel*, schwer; zuege=Runden: 10, 15*, 20; blut=Blut: ja*, nein
+zu-zweit/porzellanmaske: bot=Bot: leicht, mittel*, schwer; ziel=Figuren zum Sieg: 2, 3*, 4; blut=Blut: ja*, nein
 zu-zweit/moosmarsch: bot=Bot: leicht, mittel*, schwer; ziel=Tau zum Sieg: 6, 8*, 10, 12; runden=Runden: 12, 16, 20*, 24
 gegen-den-Bot/nachtzug-13: bot=Bot: leicht, mittel*, schwer; runden=Runden: 1, 3*, 5, 7; leben=Leben: 2, 3, 4*, 5, 7, 9; blut=Blut: ja*, nein
 zu-zweit/pilzpost: bot=Bot: leicht, mittel*, schwer; gegner=Gegner: 1*, 2, 3; ziel=Punkte zum Sieg: 8, 12*, 16

@@ -3445,20 +3445,42 @@
   "title": "Porzellanmaske",
   "category": "Multiplayer",
   "path": "games/zu-zweit/porzellanmaske.html",
-  "info": "Über dem Brett hängen Puppen an morschen Fäden. Lass sie auf die Figuren deines Gegners fallen.",
+  "info": "Über der Bühne hängen Puppen an reißenden Fäden. Schubs die Figuren deines Gegners darunter.",
   "cover": "games/zu-zweit/porzellanmaske.webp",
   "wide": "games/zu-zweit/porzellanmaske-breit.webp",
   "logo": "games/zu-zweit/porzellanmaske-schrift.webp",
-  "mp": true,
   "online": {
    "2": "games/zu-zweit/porzellanmaske.html"
   },
   "studio": "Phion Studios",
-  "color": "#8f2f2a",
-  "shade": "#120c09",
+  "board": {
+   "unit": "Siege in Folge",
+   "modes": [
+    [
+     "schwer",
+     "Schwere Bots"
+    ],
+    [
+     "mittel",
+     "Mittlere Bots"
+    ]
+   ]
+  },
+  "color": "#a82428",
+  "shade": "#2a0c0c",
   "added": "2026-12-21",
   "settings": {
    "2": [
+    {
+     "key": "ziel",
+     "name": "Figuren zum Sieg",
+     "values": [
+      2,
+      3,
+      4
+     ],
+     "std": 3
+    },
     {
      "key": "blut",
      "name": "Blut",
@@ -3469,7 +3491,38 @@
      "std": true
     }
    ]
-  }
+  },
+  "options": [
+   {
+    "key": "bot",
+    "name": "Bot",
+    "values": [
+     "leicht",
+     "mittel",
+     "schwer"
+    ],
+    "std": "mittel"
+   },
+   {
+    "key": "ziel",
+    "name": "Figuren zum Sieg",
+    "values": [
+     2,
+     3,
+     4
+    ],
+    "std": 3
+   },
+   {
+    "key": "blut",
+    "name": "Blut",
+    "values": [
+     true,
+     false
+    ],
+    "std": true
+   }
+  ]
  },
  {
   "id": "arcade/quakflut",

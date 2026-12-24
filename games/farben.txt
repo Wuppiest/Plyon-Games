@@ -50,7 +50,7 @@ perlenspiegel: #157f95 #244a53 oben
 pilzpost: #d0342c #505538 oben
 plaetzchenwirbel: #b8392f #4a1c14
 polarmix: #1c84c6 #0c3f68
-porzellanmaske: #8f2f2a #120c09
+porzellanmaske: #a82428 #2a0c0c
 quakflut: #2f9f72 #adbf97 oben
 riffretter: #1c8fae #645a3e oben
 rodelstern: #cf5a2f #123a6a oben

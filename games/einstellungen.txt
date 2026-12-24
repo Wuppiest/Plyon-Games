@@ -29,7 +29,7 @@ polarmix: ziel=Punkte zum Sieg: 15, 25*, 40
 glasgarten: garten=Gewächshaus: klein*, groß
 schollensprung: feld=Eisfeld: klein*, groß
 faltfeld: ziel=Figuren zum Sieg: 2, 3*, 4; gummi=Radiergummis: ja*, nein
-porzellanmaske: blut=Blut: ja*, nein
+porzellanmaske: ziel=Figuren zum Sieg: 2, 3*, 4; blut=Blut: ja*, nein
 sandschlund: runden=Runden: 8, 12*, 16
 schach3d: @ansicht=Ansicht: 3D*, 2D
 schneewalze: runden=Runden: 1, 3*, 5, 7
