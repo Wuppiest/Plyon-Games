@@ -2362,7 +2362,7 @@
   "title": "Kometenkurier",
   "category": "Simulation",
   "path": "games/simulation/kometenkurier.html",
-  "info": "Pakete, Planeten, Schwerkraft. Bring die Lieferung mit wenig Sprit durchs All.",
+  "info": "Hol Pakete ab, kurve um Planeten und liefere pünktlich. Fünf Sternsysteme, 60 Flüge und ein Dauerflug.",
   "cover": "games/simulation/kometenkurier.webp",
   "wide": "games/simulation/kometenkurier-breit.webp",
   "logo": "games/simulation/kometenkurier-schrift.webp",
@@ -2370,9 +2370,8 @@
   "board": {
    "unit": "Pakete"
   },
-  "color": "#d9792e",
-  "shade": "#0e1524",
-  "top": true,
+  "color": "#d9762b",
+  "shade": "#0c1a3d",
   "added": "2026-12-21"
  },
  {
