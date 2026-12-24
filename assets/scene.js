@@ -68,7 +68,10 @@ export function startScene(cv, isPaused) {
 
   function resize() {
     const wpx = document.documentElement.clientWidth, phone = wpx <= 700 || innerHeight <= 480, unit = phone ? 3 : 4;
-    const w = Math.ceil(wpx / unit);
+    const w = Math.ceil(wpx / unit / 2) * 2; // gerade, dann hat das Bild eine echte Mitte
+    // Was übersteht, verteilt sich auf beide Seiten: Schild, Automat und Umschalter stehen genau untereinander
+    const left = Math.round((wpx - w * unit) / 2 * devicePixelRatio) / devicePixelRatio + 'px';
+    cv.style.left = left; document.documentElement.style.setProperty('--wall', left);
     if (w === W && phone === small) return;
     W = w; small = phone; wide = W >= 150; row = W >= 236; // row: der ganze Name passt nebeneinander aufs Schild
     H = (phone ? CAB_LOW : CAB_H) + 5 + (row ? 27 : 43);
@@ -138,8 +141,8 @@ export function startScene(cv, isPaused) {
       g.globalAlpha = .16 + (tick + i * 3) % 9 / 90; p(x - 3, floor + 4, 28, 3, TEAL); p(x, floor + 7, 22, 2, TEAL); g.globalAlpha = 1;
     }
     const f = tick % 74, lit = k => i => !(i === k && (f === 40 || f === 42 || f === 43 || f === 46));
-    if (row) { const x = Math.round(W / 2 - 107); word('PLYON', x, 7, 2, TEAL, '#fff', lit(2)); word('GAMES', x + 72, 7, 2, GOLD, '#fff', lit(9)); word('ARCADE', x + 144, 7, 2, CORAL, '#fff', lit(9)); }
-    else { const x = Math.round(W / 2 - 32); word('PLYON', x, 7, 1, TEAL, '#fff', lit(9)); word('GAMES', x + 36, 7, 1, GOLD, '#fff', lit(9)); word('ARCADE', W / 2 - 35 | 0, 19, 2, CORAL, '#fff', lit(2)); }
+    if (row) { const x = W / 2 - 107; word('PLYON', x, 7, 2, TEAL, '#fff', lit(2)); word('GAMES', x + 72, 7, 2, GOLD, '#fff', lit(9)); word('ARCADE', x + 144, 7, 2, CORAL, '#fff', lit(9)); }
+    else { const x = W / 2 - 35; word('PLYON', x, 7, 1, TEAL, '#fff', lit(9)); word('GAMES', x + 41, 7, 1, GOLD, '#fff', lit(9)); word('ARCADE', x, 19, 2, CORAL, '#fff', lit(2)); }
   }
 
   resize();
