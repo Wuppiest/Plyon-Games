@@ -62,6 +62,7 @@ gipfelruf: Zeit | wanderer=Wanderer, bergsteiger=Bergsteiger, bergprofi=Bergprof
 kernschutz: Punkte
 kernschutz-2: Punkte
 kometenkurier: Pakete
+kronenfeste: Wellen | welle=Belagerung
 nebelwaechter: Wellen | w0=Wiesental, w1=Nebelmoor, w2=Frostgipfel, w3=Sternenküste
 ofenmaus: Punkte
 plaetzchenwirbel: Punkte
