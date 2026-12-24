@@ -307,7 +307,7 @@ main{max-width:1180px;margin:auto;padding:12px 20px calc(64px + env(safe-area-in
 .dot{filter:drop-shadow(4px 0 var(--ink)) drop-shadow(-4px 0 var(--ink)) drop-shadow(0 4px var(--ink)) drop-shadow(0 -4px var(--ink))}
 .dot.soc{background:var(--teal);color:#08201c}
 :root{--da:#5fe08f}
-.dot-n,.soz-tabs b{background:#d8453f;color:#fff;border-radius:0}
+.dot-n,.soz-tabs b,.soz-n{background:#d8453f;color:#fff;border-radius:0}
 .konto.soz{right:auto;left:calc(18px + env(safe-area-inset-left))}
 .soz-tabs{border-bottom:4px solid var(--line)}.soz-tabs [aria-selected=true]::after{height:4px;bottom:-4px;background:var(--teal)}
 .soz-tabs button{font:500 22px/1.2 Pixel,monospace;color:var(--mute)}.soz-tabs [aria-selected=true]{color:var(--cream)}
@@ -315,7 +315,7 @@ main{max-width:1180px;margin:auto;padding:12px 20px calc(64px + env(safe-area-in
 .soz-body h3,.lobby-friends h3{font:500 22px/1.2 Pixel,monospace;color:var(--cream)}
 .soz-list li+li{border-top:2px solid var(--line)}.soz-list strong{font:500 20px/1.3 Pixel,monospace;color:var(--cream)}
 .soz-list .on small::before{border-radius:0}
-.soz-list small,.soz-count,.soz-more span,.soz-mine,.soz-here{color:var(--mute)}.soz-mine strong{color:var(--cream)}
+.soz-list small,.soz-count,.soz-mine,.soz-here{color:var(--mute)}.soz-mine strong{color:var(--cream)}
 .soz-line{gap:16px;padding-right:4px}.soz-line input{padding:0 12px;background:#070b17;border:4px solid var(--line);border-radius:0}.soz-line input:focus{outline:0;border-color:var(--teal)}
 .soz-line input::placeholder{color:var(--mute);opacity:1}
 .soz-two{gap:18px;padding:4px}.soz-list>li>.btn{margin:4px}
@@ -356,3 +356,35 @@ main{max-width:1180px;margin:auto;padding:12px 20px calc(64px + env(safe-area-in
 .lead-one>.link{padding:0}.lead-one section>.btn{margin-left:4px}.lead-acts{gap:18px;padding:0 4px}
 .guest{margin-top:12px;color:var(--mute)}.guest .btn{margin:14px 0 0 4px;color:var(--cream)}
 @media (max-width:380px){.switch{font-size:16px}}
+
+/* Soziales, die große Seite */
+.treff{--under:var(--night);background:var(--night);color:var(--cream)}
+.treff h2{font:500 28px/1.1 Pixel,monospace}.treff h3{font:500 22px/1.2 Pixel,monospace}
+.treff .treff-with h2{font-size:24px}
+.treff small,.treff-note,.treff-more,.treff-log>h3{color:var(--mute)}
+.treff-side strong,.treff-rows strong,.treff-pic strong,.treff-card strong,.treff-pick strong{font:500 20px/1.3 Pixel,monospace;color:var(--cream)}
+.treff .new small{color:var(--cream)}.treff .plays small{color:var(--teal)}
+.treff-head{gap:10px}.treff-head .btn{margin-right:4px}
+/* Die gestufte Ecke am Bild schneidet alles ab, der Punkt steht hier vor dem Text */
+.treff :is(.treff-list .on,.treff-with.on) .face::after{display:none}
+.treff-list .on small::before,.treff-with.on small::before{content:"";display:inline-block;width:8px;height:8px;margin-right:7px;background:var(--da);vertical-align:1px}
+:is(.treff-me,.treff-list) button[aria-current]{background:#202a4d;box-shadow:inset 4px 0 var(--teal)}
+.treff-art{background:#070b17}.treff-art>*{image-rendering:pixelated}
+.treff-pic .treff-art{box-shadow:0 0 0 4px var(--line)}.treff-pic{padding:4px}
+.treff-rows li+li{border-top:2px solid var(--line);padding-top:4px}
+.treff-rank{font:500 18px/1.2 Pixel,monospace;color:var(--gold)}
+.treff-acts{gap:18px;padding:4px}
+.treff-with{border-bottom:4px solid var(--line)}
+.treff-tabs button{font:500 20px/1.2 Pixel,monospace;color:var(--mute)}.treff-tabs [aria-pressed=true]{color:var(--cream);box-shadow:inset 0 -4px var(--teal)}
+.treff-msg{background:#202a4d;color:var(--cream)}
+.treff-log .mine .treff-msg{background:#1c4a52;color:#eafffb}
+.treff-write{border-top:4px solid var(--line)}.treff-write>div{gap:16px;padding:4px 4px 4px 0}
+.treff :is(textarea,.treff-pick input){background:#070b17;border:4px solid var(--line);border-radius:0;padding-top:8px;padding-bottom:8px}
+.treff :is(textarea,.treff-pick input):focus{outline:0;border-color:var(--teal)}
+.treff :is(textarea,input)::placeholder{color:var(--mute);opacity:1}
+.treff-form label{font:500 20px/1.2 Pixel,monospace}.treff-form .treff-check{font:inherit}.treff-check input{accent-color:var(--teal)}
+.treff-form .btn{margin:0 4px}.treff .link{padding:0}
+.treff-pick [aria-pressed=true]{background:var(--teal)}.treff-pick [aria-pressed=true] strong{color:#08201c}
+@media (hover:hover){:is(.treff-me,.treff-list,.treff-rows,.treff-pick li) button:not([aria-current],[aria-pressed=true]):hover{background:#1b2444}.treff-pic:hover .treff-art{filter:brightness(1.12)}}
+@media (min-width:760px){.treff::after{background:var(--panel)}.treff-side{--under:var(--panel)}}
+@media (min-width:1180px){.treff-info:not(.own){border-left:4px solid var(--line)}}

@@ -134,6 +134,7 @@ button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:tran
 .lead-items li>div{min-width:0}
 .lead-items p{overflow-wrap:anywhere;white-space:pre-line}
 .lead-items .link{flex:none}
+.lead-items .lead-tag{flex:none}
 .lead-all>.btn{margin-top:14px}
 
 /* Soziales (soziales.js): Pop-up oben links mit zwei Reitern, unten immer derselbe Knopf. Listen auch im Warteraum. */
@@ -156,9 +157,11 @@ button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:tran
 .soz-list .off .face{opacity:.55}
 .soz-list .on small::before{content:"";display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%;background:var(--da);vertical-align:1px}
 .soz-list .soz-who{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0;border:0;background:none}
-.soz-more{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding-left:50px;font-size:14px}
 .soz-list .link{padding:0;font-size:14px}
 .soz-two{display:flex;gap:10px}
+.soz-list .new small,.treff-list .new small{font-weight:700}
+.soz-who small,.treff-side small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.soz-n{flex:none;min-width:22px;height:22px;padding:0 6px;border-radius:11px;font:700 13px/22px Figtree,system-ui,sans-serif;text-align:center}
 .soz-count{margin-bottom:4px;font-size:14px}
 .soz-none{display:grid;justify-items:start;gap:16px;padding:8px 0}
 .konto.soz form{margin-top:4px}.konto.soz label{margin-bottom:8px}
@@ -174,6 +177,118 @@ button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:tran
 .lobby-friends h3{margin:22px 0 4px}.lobby-friends .konto-note{margin-bottom:14px}
 .lobby-friends .btn.small{min-width:104px}
 .soz-here{font-size:14px}
+.soz-note.msg{flex-wrap:nowrap;border:0;text-align:left;width:min(420px,100vw - 24px)}
+.soz-note.msg p{flex:1 1 0}.soz-note.msg :is(strong,p span){display:block}.soz-note.msg p span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.soz-note.pass{pointer-events:none}
 @media (max-height:480px) and (orientation:landscape){.dot{position:absolute}.soz-body{min-height:120px}}
 @media (max-width:350px){.konto-page{padding:18px 16px 20px}.konto-grid{gap:8px}}
 .lobby-pick+form>.lobby-note{margin:18px 0 14px}.lobby form>.lobby-note:first-of-type{margin:18px 0 14px}
+
+/* Soziales, die große Seite (treff.js): links Freunde, rechts was gerade gespielt wird oder ein Freund mit Chat und Profil. Am Handy untereinander. */
+html:has(.treff){overflow:hidden}
+.treff{position:fixed;inset:0;z-index:8;height:100dvh;overflow:hidden auto;overscroll-behavior:contain;display:flex;flex-direction:column;padding:calc(8px + env(safe-area-inset-top)) env(safe-area-inset-right) calc(20px + env(safe-area-inset-bottom)) env(safe-area-inset-left)}
+.treff :is(ul,ol){list-style:none;margin:0;padding:0}
+.treff h2:focus,.treff-main:focus,.treff-log:focus{outline:0}
+.treff-side{display:contents}
+.treff-head{display:flex;align-items:center;gap:6px;min-height:56px;padding:0 16px}
+.treff-head h2{flex:1}
+.treff .konto-back{width:44px;margin:0 -4px 0 -12px}.treff .konto-back::before{left:19px}
+.treff-me{order:1;padding:4px 10px 0}
+.treff-main{order:2;flex:none;min-width:0}
+.treff-nav{order:3;padding:24px 10px 0}
+.treff-nav h3{padding:0 10px 4px}
+.treff-me button,.treff-list button{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:8px 10px;border:0;background:none;text-align:left}
+.treff-side button>span:not(.face){flex:1;min-width:0}
+.treff-side :is(strong,small),.treff-rows :is(strong,small),.treff-id small{display:block;line-height:1.35}
+.treff-side strong,.treff-rows strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.treff small{font-size:14px}
+.treff-list .off .face{opacity:.55}
+.treff-list .face,.treff-with>.face{overflow:visible;position:relative}
+.treff-list .face img,.treff-with>.face img{border-radius:inherit}
+.treff-list .on .face::after,.treff-with.on>.face::after{content:"";position:absolute;right:-2px;bottom:-2px;width:13px;height:13px;border-radius:50%;background:var(--da);box-shadow:0 0 0 3px var(--under)}
+.treff-note{padding:8px 0}
+.treff-main>section,.treff-none{padding:16px 20px 0}
+.treff-none{display:grid;justify-items:start;gap:14px;max-width:46ch}
+.treff-now ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:22px;margin-top:14px}
+.treff-art{display:block;overflow:hidden;aspect-ratio:16/9}
+.treff-art>*{display:block;width:100%;height:100%;object-fit:cover}
+.treff-art.small{flex:none;width:84px}
+.treff-pic{display:block;width:100%;padding:0;border:0;background:none;text-align:left}
+.treff-pic strong{display:block;margin-top:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.treff-card>div:first-of-type{display:flex;align-items:center;gap:12px;margin:12px 0}
+.treff-card p{min-width:0;line-height:1.3;overflow-wrap:anywhere}.treff-card p strong{display:block}
+.treff-acts{display:flex;flex-wrap:wrap;gap:12px}
+.treff-rows{display:grid;gap:4px;margin-top:8px}
+.treff-rows button{display:flex;align-items:center;gap:14px;width:100%;padding:6px 0;border:0;background:none;text-align:left}
+.treff-rows button>span:not(.treff-art){flex:1;min-width:0}
+.treff-rank{flex:none;white-space:nowrap}
+/* Ein Freund ist offen: am Handy nur er, die Liste kommt mit dem Pfeil zurück */
+.treff.one{overflow:hidden;padding-bottom:0}
+.treff.one .treff-main{flex:1;min-height:0;display:flex;flex-direction:column}
+.treff.one .treff-main>section{padding:0}
+.treff-with{flex:none;display:flex;align-items:center;gap:12px;min-height:60px;padding:0 16px 8px}
+.treff-with>div:nth-of-type(1){flex:1;min-width:0}
+.treff-with h2{font-size:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.treff-with small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.treff-tabs{flex:none;display:flex}
+.treff-tabs button{min-height:44px;padding:0 14px;border:0;background:none}
+[data-tab=chat]>.treff-info,[data-tab=info]>.treff-chat{display:none!important}
+.treff-chat{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column}
+.treff-log{flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain;padding:12px 16px 14px}
+.treff-log>h3{margin:18px 0 12px;font:600 14px/1.3 inherit;text-align:center}
+.treff-log>.btn{display:block;margin:4px auto 12px}
+.treff-log li{display:flex;flex-direction:column;align-items:flex-start;margin-top:3px}
+.treff-log li.first{margin-top:12px}.treff-log ol>li:first-child{margin-top:0}
+.treff-log .mine{align-items:flex-end}
+.treff-msg{max-width:min(78%,56ch);padding:9px 14px;border:0;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.4;user-select:text;-webkit-user-select:text}
+.treff-log li.open{margin-bottom:10px}
+.treff-more{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;padding:0 4px;font-size:14px}
+.treff-log .mine .treff-more{justify-content:flex-end}
+.treff-more .link{padding:0;font-size:14px}.treff-more small{flex:1 1 100%}.treff-more small:empty{display:none}
+.treff-write{flex:none;padding:10px 16px calc(12px + env(safe-area-inset-bottom))}
+.typing .treff-write{padding-bottom:10px}
+.treff-write>div{display:flex;align-items:flex-end;gap:12px}
+.treff textarea{display:block;width:100%;resize:none;padding:11px 14px;font-size:16px;line-height:1.4}
+.treff-write textarea{flex:1;min-width:0}
+.treff-write .btn{flex:none;min-height:46px}
+.treff-write .status{margin:0 0 8px}
+.treff-info{flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain}
+.treff.one .treff-main>.treff-info{padding:12px 20px calc(28px + env(safe-area-inset-bottom))}
+.treff-info>section{margin-top:28px}
+.treff-info section>.treff-pic{margin-top:10px}
+.treff-id{display:flex;align-items:center;gap:18px}
+.treff-id>div{min-width:0}.treff-id h2{overflow-wrap:anywhere;margin-bottom:4px}
+.treff-about{margin-top:16px;max-width:54ch;overflow-wrap:anywhere}
+.treff-favs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 14px;margin-top:10px!important}
+.treff-favs:empty{display:none}
+.treff-leave{margin-top:24px}
+.treff-info.own{max-width:640px}
+.treff-form{margin-top:22px}.treff-form label{display:block}.treff-form textarea{margin:8px 0 12px}
+.treff-form .treff-check{display:flex;align-items:center;gap:12px;min-height:48px;margin-top:14px;cursor:pointer}
+.treff-check input{flex:none;width:24px;height:24px;margin:0}
+.treff-info.own .treff-acts{margin-top:14px}
+.treff-pick{margin-top:14px}.treff-pick input{width:100%;height:46px;padding:0 14px;font-size:16px}
+.treff-pick ul{max-height:340px;margin-top:10px;overflow:hidden auto;overscroll-behavior:contain}
+.treff-pick li button{display:flex;align-items:center;gap:14px;width:100%;padding:6px 10px 6px 6px;border:0;background:none;text-align:left}
+.treff-pick li strong{flex:1;min-width:0}
+@media (max-width:759.9px){.treff.one .treff-side>*{display:none}}
+@media (min-width:760px){
+  .treff{display:grid;grid-template:minmax(0,1fr)/320px minmax(0,1fr);overflow:hidden;padding-bottom:0}
+  .treff::after{content:"";position:absolute;z-index:-1;inset:0 auto 0 0;width:calc(320px + env(safe-area-inset-left))}
+  .treff-side{display:flex;flex-direction:column;min-height:0}
+  .treff-nav{flex:1;min-height:0;overflow:hidden auto;overscroll-behavior:contain;padding-top:14px;padding-bottom:20px}
+  .treff-main{min-height:0;overflow:hidden auto}
+  .treff.one .treff-main{overflow:hidden}
+  .treff-main>section,.treff-none{padding:14px 32px 0;max-width:1080px}
+  .treff-main>section:last-child{padding-bottom:32px}
+  .treff-with{padding:0 24px 8px}.treff-with .konto-back{display:none}
+  .treff-log,.treff-write{padding-left:24px;padding-right:24px}
+  .treff.one .treff-main>.treff-info{padding-left:32px;padding-right:32px}
+}
+@media (min-width:1180px){
+  .treff.one .treff-main{display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) 340px}
+  .treff-with{grid-column:1/-1}.treff-tabs{display:none}
+  .treff.one .treff-main>.treff-chat{display:flex!important}.treff.one .treff-main>.treff-info{display:block!important;padding:20px 28px 28px}
+  .treff-info.own{grid-column:1/-1}
+}
+@media (max-height:480px) and (orientation:landscape){.treff-with,.treff-head{min-height:46px}.treff-with{padding-bottom:4px}}

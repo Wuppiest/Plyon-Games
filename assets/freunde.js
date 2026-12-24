@@ -1,11 +1,12 @@
 // Freunde: hält die Verbindung zum Server, kennt den Stand und schickt Anfragen und Einladungen. Oberfläche in soziales.js und im Warteraum (online.js).
-// Solange die Seite offen ist, steht man bei seinen Freunden als online da. Jede Änderung meldet das Ereignis plyon:freunde.
+// Dazu Chat, Profile und was man gerade spielt (Oberfläche in treff.js). Solange die Seite offen ist, steht man bei seinen Freunden als online da.
+// Jede Änderung meldet das Ereignis plyon:freunde, eine neue oder gelöschte Nachricht vorher plyon:nachricht ({ gid, m } oder { gone }).
 import { LOCAL, call, me, read, socket, token } from './api.js';
 import { API } from './config.js';
 
 const NONE = { friends: [], asks: [], asked: [], invites: [], invited: [] };
-let state = NONE, known = false, ws = null, who = '', tries = 0, timer = 0, beat = 0, pong = true;
-export const friends = () => state; // { friends: [{ gid, nick, pic, on }], asks: an mich, asked: von mir, invites: [{ gid, nick, pic, code, game, at }], invited: [{ gid, code }] }
+let state = NONE, known = false, ws = null, who = '', tries = 0, timer = 0, beat = 0, pong = true, game = '';
+export const friends = () => state; // { friends: [{ gid, nick, pic, on, play: Spiel oder '', was: [zuletzt gespielt, wann], chat: letzte Nachricht { id, mine, text, at }, unread }], asks: an mich, asked: von mir, invites: [{ gid, nick, pic, code, game, at }], invited: [{ gid, code }] }
 export const loaded = () => known;
 export const picOf = f => f.pic ? `${API}/api/pic/${f.gid}?v=${encodeURIComponent(f.pic)}` : '';
 
@@ -15,19 +16,39 @@ export const ask = gid => run('POST', '', { gid });
 export const accept = gid => run('POST', '/accept', { gid });
 export const drop = gid => run('DELETE', `/${gid}`); // Freund entfernen, Anfrage ablehnen oder zurückziehen
 export const invite = (gid, code) => run('POST', '/invite', { gid, code, key: token() }); // Räume laufen über den Schlüssel des Browsers
+const told = detail => dispatchEvent(new CustomEvent('plyon:nachricht', { detail })), changed = () => dispatchEvent(new Event('plyon:freunde'));
+const say = m => { if (ws?.readyState === 1) ws.send(JSON.stringify(m)); };
+export const friendOf = gid => state.friends.find(f => f.gid === gid);
+// Was gerade läuft, sehen die Freunde. '' = nichts
+export function play(id) { if (game === id) return; game = id; say({ t: 'play', game }); }
+export const messages = (gid, before = '') => call('GET', `friends/chat?gid=${gid}&before=${before}`);
+export const write = async (gid, text) => { const m = await call('POST', 'friends/chat', { gid, text }); heard(gid, m); };
+export const unsend = id => call('DELETE', `friends/chat/${id}`);
+export const reportMessage = id => call('POST', `friends/chat/${id}/report`, {});
+export const profile = (gid = '') => call('GET', `friends/profile?gid=${gid}`);
+export const saveProfile = p => call('PUT', 'friends/profile', p);
+export function seen(gid) { const f = friendOf(gid); if (!f?.unread || !f.chat) return; f.unread = 0; say({ t: 'read', gid, id: f.chat.id }); changed(); }
+// Kommt die eigene Nachricht über die Verbindung und als Antwort, zählt sie nur einmal
+function heard(gid, m) {
+  const f = friendOf(gid); if (!f || f.chat?.id >= m.id) return;
+  f.chat = m; if (!m.mine) f.unread++;
+  told({ gid, m }); changed();
+}
 export const uninvite = code => run('POST', '/uninvite', { code });
 
 function connect() {
   clearTimeout(timer);
   const mine = ws = socket('friends/ws');
   pong = true;
-  mine.onopen = () => mine.send(JSON.stringify({ t: 'hi', token: read('plyon.session') }));
+  mine.onopen = () => mine.send(JSON.stringify({ t: 'hi', token: read('plyon.session'), play: game }));
   mine.onmessage = e => {
     if (mine !== ws) return;
     pong = true;
     if (e.data === 'pong') return;
     const m = JSON.parse(e.data);
-    if (m.t === 'state') { tries = 0; keep(m); }
+    if (m.t === 'state') { tries = 0; if (m.gone) told({ gone: m.gone }); keep(m); }
+    else if (m.t === 'msg') heard(m.gid, m.m);
+    else if (m.t === 'play' || m.t === 'read') { const { t, gid, ...news } = m, f = friendOf(gid); if (f) { Object.assign(f, news); changed(); } }
     else if (m.t === 'out') call('GET', 'account').catch(() => {}); // abgemeldet oder gesperrt: Dann räumt api.js auf
   };
   mine.onclose = () => { if (mine === ws) again(); };

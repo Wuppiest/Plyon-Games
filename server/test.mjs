@@ -252,7 +252,7 @@ test('Sterne, Kommentare, Meldungen, Admin, Räume', { timeout: 60_000 }, async 
   r = await fr(F.u.t, '', { gid: F.v.gid.replace('-', ' ') }); assert.deepEqual([r.asked, r.friends], [[{ gid: F.v.gid, nick: 'Veit' }], []]);
   await veit.until(m => m.asks[0]?.nick === 'Ute'); assert.equal((await fr(F.u.t, '', { gid: F.v.gid })).status, 409); assert.equal((await fr(F.u.t, '/accept', { gid: F.v.gid })).status, 404);
   assert.equal(/email|Test|first|last/.test(JSON.stringify(await sicht(F.v.t))), false); // echte Namen und Adressen gehen niemanden etwas an
-  r = await fr(F.v.t, '/accept', { gid: F.u.gid }); assert.deepEqual(r.friends, [{ gid: F.u.gid, nick: 'Ute', pic: '', on: true }]); await ute.until(m => m.friends[0]?.on && !m.asked.length);
+  r = await fr(F.v.t, '/accept', { gid: F.u.gid }); assert.deepEqual(r.friends, [{ gid: F.u.gid, nick: 'Ute', pic: '', on: true, play: '', was: null, chat: null, unread: 0 }]); await ute.until(m => m.friends[0]?.on && !m.asked.length);
   await call('PUT', 'account', { as: F.v.t, body: { pic: 'data:image/png;base64,' + 'QUJDREVGR0hJSktM'.repeat(20) } }); const teil = (await ute.until(m => m.friends[0].pic)).friends[0].pic;
   const bild = v => fetch(`${BASE}/api/pic/${F.v.gid}?v=${encodeURIComponent(v)}`); assert.deepEqual([(await bild(teil)).status, (await bild(teil)).headers.get('content-type'), (await bild('')).status, (await bild('falsch')).status], [200, 'image/png', 404, 404]);
   // Beide fragen einander: gleich Freunde. Ablehnen und zurückziehen gehen über dieselbe Adresse
@@ -267,6 +267,42 @@ test('Sterne, Kommentare, Meldungen, Admin, Räume', { timeout: 60_000 }, async 
   let da = await veit.until(m => m.invites[0]); assert.deepEqual([da.invites[0].nick, da.invites[0].code, da.invites[0].game], ['Ute', raum, 'zu-zweit/duell']);
   await fr(F.w.t, '/uninvite', { code: raum }); assert.equal((await sicht(F.v.t)).invites.length, 1); // Fremde können keine Einladung löschen
   await fr(F.v.t, '/uninvite', { code: raum }); await ute.until(m => !m.invited.length); platz.close();
+  // Was Freunde gerade spielen
+  const sag = (p, m) => p.ws.send(JSON.stringify(m));
+  sag(veit, { t: 'play', game: 'gibt/es-nicht' }); sag(veit, { t: 'play', game: 'arcade/snake' });
+  let kam = await ute.until(m => m.t === 'play' && m.play); assert.deepEqual([kam.gid, kam.play, kam.was[0]], [F.v.gid, 'arcade/snake', 'arcade/snake']);
+  assert.equal((await sicht(F.u.t)).friends[0].play, 'arcade/snake');
+  sag(veit, { t: 'play', game: '' }); kam = await ute.until(m => m.t === 'play' && !m.play); assert.equal(kam.was[0], 'arcade/snake');
+  // Profil: nur unter Freunden, ohne echten Namen
+  const pro = (as, gid = '') => call('GET', 'friends/profile?gid=' + gid, { as }), setz = (as, body) => call('PUT', 'friends/profile', { as, body });
+  r = await setz(F.v.t, { about: '  Ich mag   Schlangen ', favs: ['arcade/snake', 'arcade/snake'] }); assert.deepEqual([r.about, r.favs, r.hide], ['Ich mag Schlangen', ['arcade/snake'], false]);
+  assert.deepEqual([(await setz(F.v.t, { about: 'x'.repeat(161) })).status, (await setz(F.v.t, { about: 'www.boese.de' })).status, (await setz(F.v.t, { favs: ['gibt/es-nicht'] })).status, (await setz(F.v.t, { favs: Array(5).fill('arcade/snake') })).status], [400, 400, 404, 400]);
+  r = await pro(F.u.t, F.v.gid); assert.deepEqual([r.nick, r.about, r.last[0][0], 'hide' in r], ['Veit', 'Ich mag Schlangen', 'arcade/snake', false]); assert.equal(/email|freunde\.de|Test|first/.test(JSON.stringify(r)), false);
+  assert.equal((await pro(F.w.t, F.v.gid)).status, 403); assert.equal((await pro('')).status, 401);
+  // Verstecken: letzte Spiele weg, neue kommen nicht mehr an
+  assert.equal((await setz(F.v.t, { hide: true })).hide, true); await ute.until(m => m.t === 'state' && m.friends[0].was === null);
+  sag(veit, { t: 'play', game: 'arcade/snake' }); await new Promise(k => setTimeout(k, 200)); r = (await sicht(F.u.t)).friends[0]; assert.deepEqual([r.on, r.play, r.was], [true, '', null]);
+  assert.equal((await setz(F.v.t, { about: 'Neu' })).hide, true); await setz(F.v.t, { hide: false }); sag(veit, { t: 'play', game: 'arcade/snake' }); await ute.until(m => m.t === 'play' && m.play === 'arcade/snake'); sag(veit, { t: 'play', game: '' });
+  // Chat: nur unter Freunden, kommt sofort an, zählt Ungelesenes
+  const schreib = (as, gid, text) => fr(as, '/chat', { gid, text }), chat = (as, gid, before = '') => call('GET', `friends/chat?gid=${gid}&before=${before}`, { as });
+  assert.deepEqual([(await schreib(F.w.t, F.v.gid, 'Hallo')).status, (await chat(F.w.t, F.v.gid)).status, (await schreib(F.u.t, F.v.gid, '  ')).status, (await schreib(F.u.t, F.v.gid, 'x'.repeat(501))).status, (await schreib(F.u.t, F.v.gid, 'https://x.de')).status], [403, 403, 400, 400, 400]);
+  const eins = await schreib(F.u.t, F.v.gid, 'Hallo Veit\nSpielst du mit?'); assert.deepEqual([eins.mine, eins.text], [true, 'Hallo Veit\nSpielst du mit?']);
+  kam = await veit.until(m => m.t === 'msg'); assert.deepEqual([kam.gid, kam.m.mine, kam.m.id], [F.u.gid, false, eins.id]);
+  r = (await sicht(F.v.t)).friends[0]; assert.deepEqual([r.unread, r.chat.text, r.chat.mine], [1, 'Hallo Veit Spielst du mit?', false]); assert.equal((await sicht(F.u.t)).friends[0].unread, 0);
+  sag(veit, { t: 'read', gid: F.u.gid, id: 999999 }); kam = await veit.until(m => m.t === 'read'); assert.equal(kam.unread, 0);
+  const zwei = await schreib(F.v.t, F.u.gid, 'Du Doofkopf'); assert.equal((await sicht(F.v.t)).friends[0].unread, 0); assert.equal((await sicht(F.u.t)).friends[0].unread, 1);
+  r = await chat(F.u.t, F.v.gid); assert.deepEqual([r.list.map(m => m.id), r.more], [[eins.id, zwei.id], false]); assert.deepEqual((await chat(F.u.t, F.v.gid, zwei.id)).list.map(m => m.id), [eins.id]);
+  // Melden bringt die Nachricht in die Verwaltung, sonst sieht sie dort niemand
+  assert.equal((await adm('GET', 'chats')).list.length, 0); assert.equal((await fr(F.v.t, `/chat/${zwei.id}/report`, {})).status, 400); assert.equal((await fr(F.w.t, `/chat/${zwei.id}/report`, {})).status, 404);
+  for (let i = 0; i < 2; i++) assert.equal((await fr(F.u.t, `/chat/${zwei.id}/report`, {})).ok, true);
+  r = (await adm('GET', 'chats')).list; assert.deepEqual([r.length, r[0].nick, r[0].giver, r[0].text, r[0].before.map(b => [b.nick, b.text])], [1, 'Veit', 'Ute', 'Du Doofkopf', [['Ute', 'Hallo Veit\nSpielst du mit?']]]);
+  assert.equal((await fr(F.u.t, `/chat/${zwei.id}`, 0, 'DELETE')).status, 403); assert.equal((await fr(F.v.t, `/chat/${zwei.id}`, 0, 'DELETE')).ok, true); await ute.until(m => m.gone === zwei.id && m.friends[0].unread === 0);
+  assert.equal((await adm('GET', 'chats')).list.length, 1); await adm('DELETE', 'chats/' + r[0].id); assert.equal((await adm('GET', 'chats')).list.length, 0);
+  for (let i = 0; i < 40; i++) r = await schreib(F.u.t, F.v.gid, 'Nummer ' + i); assert.equal(r.status, 429);
+  r = await chat(F.v.t, F.u.gid); assert.deepEqual([r.list.length, r.more], [40, false]); r = await adm('GET', 'backup'); assert.equal('chat' in r, false); assert.deepEqual(r.profiles.find(p => p.about).about, 'Neu');
+  // Freund weg: Chat weg
+  await fr(F.v.t, '/' + F.u.gid, 0, 'DELETE'); assert.equal((await chat(F.v.t, F.u.gid)).status, 403); await fr(F.v.t, '', { gid: F.u.gid }); await fr(F.u.t, '/accept', { gid: F.v.gid }); assert.equal((await chat(F.v.t, F.u.gid)).list.length, 0);
+  await ute.until(m => m.t === 'state' && m.friends[0]?.on && !m.friends[0].chat);
   // Verbindung weg: offline. Sicherung nimmt Freunde mit. Account weg: Freund weg
   veit.ws.close(); await ute.until(m => m.friends[0].on === false); assert.equal((await adm('GET', 'backup')).friends.length, 1);
   await call('POST', 'account/delete', { as: F.v.t, body: { password: 'geheim-v' } }); await ute.until(m => !m.friends.length); ute.ws.close();

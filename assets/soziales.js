@@ -1,22 +1,31 @@
-// Soziales: Knopf oben links mit Pop-up. Reiter "Freunde" (wer ist online, Einladungen) und "Anfragen" (offene und neue). Dazu die Meldung, wenn dich jemand in einen Raum einlädt.
+// Soziales: Knopf oben links mit Pop-up. Reiter "Freunde" (wer ist online, Einladungen) und "Anfragen" (offene und neue). Unten geht es zur großen Seite (treff.js).
+// Dazu die Meldung, wenn dich jemand in einen Raum einlädt oder dir schreibt.
 import { me } from './api.js';
 import { area } from './areas.js';
 import { data } from './data.js';
-import { accept, ask, drop, friends, loaded, picOf, refresh, uninvite } from './freunde.js';
+import { accept, ask, drop as unfriend, friendOf, friends, loaded, picOf, refresh, uninvite } from './freunde.js';
 import { face } from './konto.js';
 import { calm, el } from './parts.js';
 
 export const openSocial = tab => dispatchEvent(new CustomEvent('plyon:soziales', { detail: tab }));
-export const friendFace = f => face({ nick: f.nick, pic: picOf(f) });
+export const friendFace = (f, className) => face({ nick: f.nick, pic: picOf(f) }, className);
+const titleOf = id => data.byId.get(id)?.title ?? 'ein Spiel';
+// Eine Zeile zum Freund: Neues zuerst, dann was er spielt, sonst die letzte Nachricht
+export function lineOf(f) {
+  if (f.unread && f.chat) return f.chat.text;
+  if (f.play) return `spielt ${titleOf(f.play)}`;
+  if (f.chat) return `${f.chat.mine ? 'Du: ' : ''}${f.chat.text}`;
+  return f.on ? 'online' : 'offline';
+}
 
-// onJoin(code): in den Raum gehen, room(): Raum, in dem man gerade ist
-export function createSocial({ button, onJoin, room }) {
-  let panel = null, tab = 'friends', body, tabs, open = '', timer = 0, note = null;
+// onJoin(code): in den Raum gehen, room(): Raum, in dem man gerade ist, onOpen(gid): große Seite, bei gid gleich mit dem Chat, sees(gid): Ist dieser Chat gerade zu sehen?
+export function createSocial({ button, onJoin, room, onOpen, sees }) {
+  let panel = null, tab = 'friends', body, tabs, timer = 0, note = null, gone = 0;
   const badge = el('span', { className: 'dot-n', hidden: true }), seen = new Set();
   button.append(badge);
 
   function paint() {
-    const { asks, invites } = friends(), n = asks.length + invites.length;
+    const { asks, invites } = friends(), n = asks.length + invites.length + friends().friends.filter(f => f.unread).length;
     button.hidden = !me(); badge.hidden = !n; badge.textContent = n > 9 ? '9+' : n;
     button.setAttribute('aria-label', n ? `Soziales, ${n} neu` : 'Soziales');
     if (!me()) close();
@@ -33,12 +42,12 @@ export function createSocial({ button, onJoin, room }) {
       row.onkeydown = e => { if (/^Arrow(Left|Right)$/.test(e.key)) { turn(tab === 'friends' ? 'asks' : 'friends'); tabs[tab].focus(); } };
       for (const t of Object.values(tabs)) t.setAttribute('aria-controls', 'soz-body');
       panel = el('div', { className: 'konto soz', role: 'dialog', ariaLabel: 'Soziales', tabIndex: -1, hidden: true }, row, el('button', { type: 'button', className: 'konto-x', ariaLabel: 'Schließen', textContent: '×', onclick: () => close() }), body,
-        el('div', { className: 'soz-foot' }, el('button', { type: 'button', className: 'btn', textContent: 'Soziales öffnen' }))); // Die große Seite dahinter kommt später
+        el('div', { className: 'soz-foot' }, el('button', { type: 'button', className: 'btn', textContent: 'Soziales öffnen', onclick: () => { close(); onOpen(''); } })));
       panel.onkeydown = e => { e.stopPropagation(); if (e.key === 'Escape') close(); };
       document.body.append(panel);
     }
     const fresh = panel.hidden;
-    panel.hidden = false; button.setAttribute('aria-expanded', 'true'); open = '';
+    panel.hidden = false; button.setAttribute('aria-expanded', 'true');
     turn(name ?? 'friends'); refresh(); clearInterval(timer); timer = setInterval(refresh, 45_000);
     if (!fresh) return;
     if (!calm.matches) panel.animate({ opacity: [0, 1], transform: ['scale(.92)', 'none'] }, { duration: 170, easing: area() === 'arcade' ? 'steps(4)' : 'cubic-bezier(.2,.8,.2,1)' });
@@ -89,13 +98,11 @@ export function createSocial({ button, onJoin, room }) {
         : [el('div', { className: 'soz-none' }, el('p', { textContent: 'Hier stehen deine Freunde. Füg den ersten mit seiner Plyon ID hinzu.' }), el('button', { type: 'button', className: 'btn gold', textContent: 'Freund hinzufügen', onclick: () => { turn('asks'); body.querySelector('input').focus({ preventScroll: true }); } }))]),
     ];
   }
-  // Antippen klappt auf, was man mit dem Freund machen kann
+  // Antippen öffnet den Chat
   function friend(f) {
-    const li = person(f, f.on ? 'online' : 'offline'), is = open === f.gid;
-    const b = el('button', { type: 'button', className: 'soz-who', onclick: () => { open = is ? '' : f.gid; draw(); body.querySelector('.soz-who[aria-expanded=true]')?.focus({ preventScroll: true }); } }, ...li.childNodes);
-    b.setAttribute('aria-expanded', is); li.append(b);
-    if (is) li.append(el('div', { className: 'soz-more' }, el('span', { textContent: `Plyon ID ${f.gid}` }), act('Freund entfernen', async () => { await drop(f.gid); open = ''; }, 'link')));
-    return li;
+    const li = person(f, lineOf(f)), b = el('button', { type: 'button', className: 'soz-who', title: `Mit ${f.nick} schreiben`, onclick: () => { close(); onOpen(f.gid); } }, ...li.childNodes);
+    if (f.unread) { li.classList.add('new'); b.append(el('b', { className: 'soz-n', textContent: f.unread, ariaLabel: `${f.unread} neu` })); }
+    li.append(b); return li;
   }
   function newAsk() {
     const input = el('input', { id: 'soz-id', inputMode: 'numeric', autocomplete: 'off', maxLength: 9, placeholder: '1234-5678' }), btn = el('button', { className: 'btn gold', type: 'submit', textContent: 'Anfragen', disabled: true });
@@ -116,16 +123,16 @@ export function createSocial({ button, onJoin, room }) {
   function pending(s, form, status) {
     const id = me()?.gid ?? '', copy = el('button', { type: 'button', className: 'link', textContent: 'Kopieren', onclick: async () => { try { await navigator.clipboard.writeText(id); copy.textContent = 'Kopiert'; } catch { copy.textContent = 'Geht nicht'; } setTimeout(() => { copy.textContent = 'Kopieren'; }, 1600); } });
     return [form, status, el('p', { className: 'soz-mine' }, 'Deine Plyon ID: ', el('strong', { textContent: id }), copy),
-      el('h3', { textContent: 'An dich' }), s.asks.length ? el('ul', { className: 'soz-list' }, ...s.asks.map(f => person(f, 'möchte dein Freund sein', pair(act('Annehmen', () => accept(f.gid), 'btn small gold'), act('Ablehnen', () => drop(f.gid)))))) : el('p', { className: 'konto-note', textContent: 'Keine offenen Anfragen.' }),
-      ...(s.asked.length ? [el('h3', { textContent: 'Von dir' }), el('ul', { className: 'soz-list' }, ...s.asked.map(f => person(f, 'hat noch nicht geantwortet', act('Zurückziehen', () => drop(f.gid), 'link'))))] : [])];
+      el('h3', { textContent: 'An dich' }), s.asks.length ? el('ul', { className: 'soz-list' }, ...s.asks.map(f => person(f, 'möchte dein Freund sein', pair(act('Annehmen', () => accept(f.gid), 'btn small gold'), act('Ablehnen', () => unfriend(f.gid)))))) : el('p', { className: 'konto-note', textContent: 'Keine offenen Anfragen.' }),
+      ...(s.asked.length ? [el('h3', { textContent: 'Von dir' }), el('ul', { className: 'soz-list' }, ...s.asked.map(f => person(f, 'hat noch nicht geantwortet', act('Zurückziehen', () => unfriend(f.gid), 'link'))))] : [])];
   }
 
   /* Einladung: erscheint überall, auch über einem laufenden Spiel */
   function join(i) { close(); hush(); uninvite(i.code).catch(e => console.warn(e.message)); onJoin(i.code); }
-  function hush() { note?.remove(); note = null; }
+  function hush() { clearTimeout(gone); note?.remove(); note = null; }
   function knock() {
     const { invites } = friends(), now = invites.map(i => i.code + i.at);
-    if (note && !now.includes(note.dataset.id)) hush(); // abgesagt oder schon gestartet
+    if (note?.dataset.id && !now.includes(note.dataset.id)) hush(); // abgesagt oder schon gestartet
     const i = invites.find(x => !seen.has(x.code + x.at));
     if (!i) return;
     seen.add(i.code + i.at);
@@ -133,10 +140,21 @@ export function createSocial({ button, onJoin, room }) {
     hush();
     note = el('div', { className: 'soz-note', role: 'alert' }, friendFace(i), el('p', {}, el('strong', { textContent: i.nick }), ` lädt dich ein: ${data.byId.get(i.game)?.title ?? 'ein Spiel'}`), el('div', { className: 'soz-two' },
       el('button', { type: 'button', className: 'btn small gold', textContent: 'Beitreten', onclick: () => join(i) }), el('button', { type: 'button', className: 'btn small', textContent: 'Später', onclick: hush })));
-    note.dataset.id = i.code + i.at;
+    note.dataset.id = i.code + i.at; drop();
+  }
+  function drop() {
     (document.fullscreenElement ?? document.body).append(note);
     if (!calm.matches) note.animate({ opacity: [0, 1], transform: ['translate(-50%,-16px)', 'translate(-50%,0)'] }, { duration: 220, easing: area() === 'arcade' ? 'steps(5)' : 'cubic-bezier(.2,.8,.2,1)' });
   }
+  // Neue Nachricht: kurz zeigen. Im Spiel lässt sie jeden Klick durch, sonst öffnet sie den Chat. Eine Einladung geht vor.
+  addEventListener('plyon:nachricht', ({ detail: { gid, m } }) => {
+    const f = friendOf(gid);
+    if (!m || m.mine || !f || note?.dataset.id || sees(gid)) return;
+    const play = document.body.classList.contains('playing'), text = [...m.text.replace(/\n/g, ' ')], words = el('p', { role: 'status' }, el('strong', { textContent: f.nick }), el('span', { textContent: text.length > 90 ? text.slice(0, 88).join('') + ' …' : text.join('') }));
+    hush();
+    note = play ? el('div', { className: 'soz-note msg pass' }, friendFace(f), words) : el('button', { type: 'button', className: 'soz-note msg', onclick: () => { hush(); close(); onOpen(gid); } }, friendFace(f), words);
+    drop(); gone = setTimeout(hush, 5000);
+  });
   document.addEventListener('fullscreenchange', () => { if (note) (document.fullscreenElement ?? document.body).append(note); });
   addEventListener('plyon:freunde', paint);
   addEventListener('plyon:konto', paint);

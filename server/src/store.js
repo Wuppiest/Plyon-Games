@@ -2,6 +2,7 @@ import { DurableObject } from 'cloudflare:workers';
 import { Accounts, COLS, SESSION, join, userOfAccount } from './accounts.js';
 import { Friends } from './friends.js';
 import { ready, send } from './mail.js';
+import { PROFILE } from './social.js';
 import { DAY, LINK, MIN, clean, fail, newCode, sha, userOf } from './util.js';
 
 const PAGE = 30, HIDE_AT = 3; // so viele Meldungen blenden einen Kommentar aus
@@ -53,7 +54,7 @@ export class Store extends DurableObject {
     // Angemeldet zählt der Account, sonst der zufällige Schlüssel im Browser
     const me = await this.accounts.who(token), user = me ? userOfAccount(me.id) : await userOf(token);
     let m;
-    if (method === 'GET' && path === 'friends') return this.friends.route(method, '', body, me ?? fail(401, 'Du bist nicht mehr angemeldet'));
+    if (method === 'GET' && /^friends(\/|$)/.test(path)) return this.friends.route(method, path.slice(8), body, me ?? fail(401, 'Du bist nicht mehr angemeldet'), query);
     if (method === 'GET' && path === 'game') { await this.known(query.id); return this.game(query.id, user, Number(query.before) || 0); }
     if (method === 'GET' && path === 'totals') return Object.fromEntries(this.sql.exec('SELECT game, sum, n FROM totals WHERE n > 0').toArray().map(t => [t.game, [average(t), t.n]]));
     if (method === 'GET' && path === 'scores') { const low = await this.board(query.id, query.mode ?? ''); return this.scores(query.id, query.mode ?? '', low, user); }
@@ -61,7 +62,7 @@ export class Store extends DurableObject {
     if (!user) fail(401, SESSION.test(token) ? 'Du bist nicht mehr angemeldet' : 'Kein Schlüssel');
     const signed = () => me ?? fail(401, 'Melde dich dafür mit deinem Plyon Account an');
 
-    if (path === 'friends' || path.startsWith('friends/')) return this.friends.route(method, path.slice(8), body, signed());
+    if (path === 'friends' || path.startsWith('friends/')) return this.friends.route(method, path.slice(8), body, signed(), query);
     if (method === 'PUT' && path === 'rating') {
       const s = body.stars;
       if (!Number.isInteger(s) || s < 1 || s > 5) fail(400, 'Bitte 1 bis 5 Sterne');
@@ -190,7 +191,7 @@ export class Store extends DurableObject {
     this.sql.exec('DELETE FROM limits WHERE until <= ?', Date.now()); this.sql.exec('DELETE FROM sessions WHERE until <= ?', Date.now()); this.sql.exec('DELETE FROM codes WHERE until <= ?', Date.now()); this.friends.tidy();
     if (this.one("SELECT v FROM meta WHERE k = 'backup'")?.v !== today()) await this.backup();
   }
-  dump() { return { at: new Date().toISOString(), ...Object.fromEntries(['accounts', 'friends', 'ratings', 'comments', 'scores'].map(t => [t, this.sql.exec(`SELECT * FROM ${t}`).toArray()])) }; }
+  dump() { return { at: new Date().toISOString(), ...Object.fromEntries(['accounts', 'friends', 'ratings', 'comments', 'scores'].map(t => [t, this.sql.exec(`SELECT * FROM ${t}`).toArray()])), profiles: this.sql.exec(`SELECT ${PROFILE} FROM profiles`).toArray() }; }
   get safe() { return this.env.BACKUP.get(this.env.BACKUP.idFromName('main'), { locationHint: 'weur' }); }
   async backup() {
     const d = this.dump();
@@ -200,7 +201,7 @@ export class Store extends DurableObject {
   // Holt zurück, was seit der Sicherung fehlt. Was es noch gibt, bleibt wie es ist.
   restore(d) {
     this.ctx.storage.transactionSync(() => {
-      for (const [t, cols] of Object.entries({ accounts: COLS, friends: ['a', 'b', 'ok', 'at'], ratings: ['game', 'user', 'stars', 'at'], comments: ['id', 'game', 'user', 'name', 'text', 'at', 'hidden', 'checked'], scores: ['game', 'mode', 'user', 'name', 'pts', 'at'] }))
+      for (const [t, cols] of Object.entries({ accounts: COLS, friends: ['a', 'b', 'ok', 'at'], profiles: PROFILE, ratings: ['game', 'user', 'stars', 'at'], comments: ['id', 'game', 'user', 'name', 'text', 'at', 'hidden', 'checked'], scores: ['game', 'mode', 'user', 'name', 'pts', 'at'] }))
         for (const row of d[t] ?? []) this.sql.exec(`INSERT OR IGNORE INTO ${t} (${cols}) VALUES (${cols.map(() => '?')})`, ...cols.map(c => row[c]));
       this.sql.exec('DELETE FROM totals'); this.sql.exec('INSERT INTO totals SELECT game, SUM(stars), COUNT(*) FROM ratings GROUP BY game');
     });
@@ -210,7 +211,7 @@ export class Store extends DurableObject {
     // Operatoren kommen mit ihrem Account an Accounts, Kommentare und Bestenlisten, alles andere braucht das Admin-Passwort
     if (SESSION.test(key)) {
       if (!(await this.accounts.who(key))?.op) fail(403, 'Das dürfen nur Operatoren');
-      if (!/^(accounts|comments|scores)(\/|$)/.test(path)) fail(403, 'Dafür brauchst du das Admin-Passwort');
+      if (!/^(accounts|comments|scores|chats)(\/|$)/.test(path)) fail(403, 'Dafür brauchst du das Admin-Passwort');
       return this.manage(method, path, query, body, false);
     }
     const real = this.env.ADMIN_KEY ?? '';
@@ -228,6 +229,8 @@ export class Store extends DurableObject {
       return this.sql.exec(`SELECT c.id, c.game, COALESCE(a.nick, c.name) AS name, c.text, c.at, c.hidden, (SELECT COUNT(*) FROM reports r WHERE r.comment = c.id) AS reports FROM comments c ${join('c')} ${where} ORDER BY c.id DESC LIMIT 100`,
         ...(query.reported ? [] : [Number(query.before) || Number.MAX_SAFE_INTEGER])).toArray();
     }
+    if (method === 'GET' && path === 'chats') return this.friends.social.reports();
+    if (method === 'DELETE' && (m = path.match(/^chats\/(\d{1,15})$/))) { this.friends.social.done(Number(m[1])); return { ok: true }; }
     if (method === 'GET' && path === 'scores') return this.sql.exec(`SELECT s.id, s.game, s.mode, COALESCE(a.nick, s.name) AS name, s.pts, s.at FROM scores s ${join('s')} WHERE s.id < ? ORDER BY s.id DESC LIMIT 100`, Number(query.before) || Number.MAX_SAFE_INTEGER).toArray();
     if (method === 'DELETE' && (m = path.match(/^scores\/(\d{1,15})$/))) { this.sql.exec('DELETE FROM scores WHERE id = ?', Number(m[1])); return { ok: true }; }
     // E-Mail-Codes: einschalten geht nur, wenn eine Testmail an das eigene Konto wirklich rausging

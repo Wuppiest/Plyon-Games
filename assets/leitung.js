@@ -15,8 +15,9 @@ export function openLead(from) {
   const list = el('ul', { className: 'lead-list' }), info = el('div', { className: 'lead-one', hidden: true }), count = el('p', { className: 'lead-count', role: 'status' });
   const search = el('input', { type: 'search', placeholder: 'Name, E-Mail oder ID', ariaLabel: 'Accounts durchsuchen', maxLength: 60, autocomplete: 'off', enterKeyHint: 'search' });
   const banned = el('button', { type: 'button', className: 'btn small', textContent: 'Gesperrte', onclick: () => { banned.setAttribute('aria-pressed', banned.getAttribute('aria-pressed') !== 'true'); load(); } }); banned.setAttribute('aria-pressed', 'false');
+  const told = el('button', { type: 'button', className: 'btn small', textContent: 'Gemeldete Nachrichten', onclick: () => chats() });
   const more = el('button', { type: 'button', className: 'btn small', textContent: 'Mehr zeigen', hidden: true, onclick: () => load(last) });
-  const all = el('div', { className: 'lead-all' }, el('div', { className: 'lead-find' }, search, banned), count, list, more);
+  const all = el('div', { className: 'lead-all' }, el('div', { className: 'lead-find' }, search, banned), el('div', { className: 'lead-acts' }, told), count, list, more);
   const sheet = el('div', { className: 'lead-in', tabIndex: -1 }, el('div', { className: 'lead-head' }, el('h2', { id: 'lead-title', textContent: 'Accounts', tabIndex: -1 }), el('button', { type: 'button', className: 'konto-x', ariaLabel: 'Schließen', textContent: '×', onclick: close })), all, info);
   root = el('div', { className: 'leading', role: 'dialog', ariaModal: 'true' }, el('div', { className: 'lead-bg', onclick: close }), sheet); root.setAttribute('aria-labelledby', 'lead-title');
   let last = 0, turn = 0, timer = 0;
@@ -42,6 +43,19 @@ export function openLead(from) {
       list.append(...r.list.map(a => el('li', {}, el('button', { type: 'button', onclick: () => show(a.id) }, face(a), el('span', {}, el('strong', { textContent: a.nick }), el('small', { textContent: `${a.first} ${a.last}` }), el('small', { textContent: a.email })), ...tags(a)))));
       last = r.list.at(-1)?.id ?? 0; more.hidden = r.list.length < 100;
       count.textContent = !r.list.length && !start ? 'Kein Account passt dazu.' : `${r.count} ${r.count === 1 ? 'Account' : 'Accounts'} insgesamt`;
+    } catch (e) { if (mine === turn) count.textContent = e.message; }
+  }
+
+  // Aus dem Chat gemeldet: die Nachricht und die zehn davor. Mehr aus Chats ist hier nicht zu sehen.
+  async function chats(said = '') {
+    const mine = ++turn;
+    try {
+      const l = await call('GET', 'admin/chats'); if (mine !== turn) return;
+      const status = el('p', { className: 'status good', role: 'status', textContent: said || (l.length ? '' : 'Keine gemeldeten Nachrichten.') });
+      info.replaceChildren(el('button', { type: 'button', className: 'link', textContent: 'Zurück zur Liste', onclick: home }), el('h3', { textContent: 'Gemeldete Nachrichten' }), status, ...l.map(r => el('section', { className: 'lead-chat' },
+        el('small', { textContent: `${r.giver} hat ${r.nick} gemeldet, ${when(r.at)}` }), el('ul', { className: 'lead-items' }, ...[...r.before, { nick: r.nick, text: r.text, bad: true }].map(m => el('li', {}, el('div', {}, el('small', { textContent: m.nick }), el('p', { textContent: m.text })), ...(m.bad ? [el('b', { className: 'lead-tag bad', textContent: 'Gemeldet' })] : [])))),
+        el('div', { className: 'lead-acts' }, el('button', { type: 'button', className: 'btn small', textContent: `${r.nick} ansehen`, onclick: () => show(r.account) }), el('button', { type: 'button', className: 'btn small', textContent: 'Erledigt', onclick: async e => { e.currentTarget.disabled = true; try { await call('DELETE', `admin/chats/${r.id}`); chats('Erledigt.'); } catch (x) { status.classList.remove('good'); status.textContent = x.message; } } })))));
+      all.hidden = true; info.hidden = false; sheet.scrollTop = 0; hold();
     } catch (e) { if (mine === turn) count.textContent = e.message; }
   }
 

@@ -2,6 +2,7 @@
 import { LOCAL, call, me, write } from './api.js';
 import { area, sweep, wearArea } from './areas.js';
 import { addTime, areaOf, data, map, options, played, setGames, toggleFav } from './data.js';
+import { play as nowPlaying } from './freunde.js';
 import { createHall } from './hall.js';
 import { insert } from './insert.js';
 import { createAccount } from './konto.js';
@@ -12,6 +13,7 @@ import { PIXEL_STAR, STAR, calm, el, paintFav, touch } from './parts.js';
 import { askProblem } from './problem.js';
 import { report } from './scores.js';
 import { createSocial } from './soziales.js';
+import { createTreff } from './treff.js';
 
 const $ = id => document.getElementById(id);
 const HOME = { modern: '', arcade: '#arcade' }, NAME = { modern: 'Plyon Games', arcade: 'Plyon Games Arcade' };
@@ -47,13 +49,27 @@ async function change(name, words = '') {
   changing = false;
 }
 
+/* Soziales. steps: so viele Schritte ist die Seite im Verlauf vom letzten Ort weg */
+const bild = g => g.wide ? el('img', { src: encodeURI(g.wide), alt: '', loading: 'lazy', decoding: 'async' }) : g.cover && !g.arcade ? el('img', { src: encodeURI(g.cover), alt: '', loading: 'lazy' }) : views.arcade.cover(g);
+const treff = createTreff({
+  go(hash, swap) {
+    if (!hash.startsWith('#soziales')) return go(hash);
+    if (swap) history.replaceState(history.state, '', hash); else history.pushState({ in: true, steps: (history.state?.steps ?? 0) + 1 }, '', hash);
+    route();
+  },
+  onList() { if (history.state?.steps > 1) return history.back(); history.replaceState(history.state, '', '#soziales'); route(); },
+  onClose() { const n = history.state?.steps; if (n) return history.go(-n); history.replaceState(null, '', home()); route(); },
+  art: bild, tint: g => { if (area() === 'modern') wear(g); },
+});
+const openTreff = gid => { const hash = gid ? '#soziales=' + gid : '#soziales', on = treff.on; if (on && location.hash === hash) return; history[on ? 'replaceState' : 'pushState'](on ? history.state : { in: true, steps: 1 }, '', hash); route(); };
+
 /* Neue Sterne gleich überall zeigen, ohne umzusortieren */
 function onRated(g, rated) {
   if (String(g.rated ?? '') === String(rated ?? '')) return;
   g.rated = rated; views[areaOf(g)].rated(g);
 }
 
-/* Box, Spiel und Raum haben eigene Adressen (#box=<id>, #spiel=<id>, #freunde=<id>, #raum=<code>, #studio=<name>, #arcade): lassen sich teilen, Zurück im Browser geht einen Schritt zurück */
+/* Box, Spiel und Raum haben eigene Adressen (#box=<id>, #spiel=<id>, #freunde=<id>, #raum=<code>, #studio=<name>, #soziales, #soziales=<Plyon ID>, #arcade): lassen sich teilen, Zurück im Browser geht einen Schritt zurück */
 function go(hash, from) { history.pushState({ in: true }, '', hash || location.pathname + location.search); return route(from); }
 function back() {
   if (history.state?.in) return history.back();
@@ -108,6 +124,14 @@ async function playOnline(game, from, code, path) {
 
 async function route(from, name) {
   if (shut()) return;
+  const social = !LOCAL && location.hash.match(/^#soziales(?:=(ich|\d{4}-\d{4}))?$/);
+  if (social) {
+    if (current) start(null);
+    if (online.open) online.close();
+    view().covered = true; document.title = 'Soziales | Plyon Games';
+    return treff.open(social[1] ?? '');
+  }
+  treff.close();
   let kind = '', id = '';
   try { [, kind = '', id = ''] = location.hash.match(/^#(spiel|box|freunde|raum|studio)=(.+)/) ?? []; id = decodeURIComponent(id); } catch { /* kaputter Link */ }
   if (kind === 'raum') {
@@ -155,7 +179,7 @@ document.addEventListener('visibilitychange', () => { if (current) clock(!docume
 addEventListener('pagehide', () => { if (current) clock(false); });
 function start(game, net) {
   if (current) clock(false);
-  current = game;
+  current = game; nowPlaying(game?.id ?? ''); // sehen die Freunde
   $('player').hidden = !game;
   document.body.classList.toggle('playing', !!game);
   if (!game) {
@@ -250,7 +274,7 @@ new ResizeObserver(fit).observe($('stage'));
 if (!LOCAL) {
   createAccount({ corner: $('konto'), shut });
   // Eingeladen: gleich hinein, der Name steht ja fest
-  createSocial({ button: $('soziales'), room: () => online.code, onJoin: code => { if (starting || online.code === code) return; history.pushState({ in: true }, '', '#raum=' + code); route(null, me()?.nick); } });
+  createSocial({ button: $('soziales'), room: () => online.code, onOpen: openTreff, sees: treff.sees, onJoin: code => { if (starting || online.code === code) return; history.pushState({ in: true }, '', '#raum=' + code); route(null, me()?.nick); } });
 }
 
 wearArea(area());
