@@ -11,8 +11,8 @@ ball-catcher: Jahrmarkt bei Nacht: Fang die Bälle mit dem Korb, lass die Bomben
 bubble-pop: Lass Blasen platzen, bevor sie oben ankommen. Bomben räumen alles ab, aber tipp bloß nicht auf die Quallen.
 erlkoenig: „Wer reitet so spät durch Nacht und Wind?“ Spring und duck dich durch den dunklen Wald und bring das Kind sicher heim.
 funkenbrecher: Schieß dich durch fünf Welten voller Störroboter. Bleib in Bewegung, sammle Verstärkungen und besieg die Bosse.
-kernschutz: Verteidige den Kern gegen Wellen von Drohnen. Er schießt von selbst, du zielst.
-kernschutz-2: Der Kern hält 100 Treffer aus. Ziel gut, rüste auf und schau, wie weit du kommst.
+kernschutz: Eine Sonnenblume spuckt Kerne auf Käfer. Du zielst, sammelst Fähigkeiten und legst dich alle fünf Wellen mit einem Boss an.
+kernschutz-2: 26 Maschinen und vier Bosse wollen den Reaktor. Ziel gut, bau dir aus 21 Fähigkeiten deine Abwehr und schau, wie weit du kommst.
 midnight-line-2: Fahr nachts mit der U-Bahn von Station zu Station: Vorräte suchen, handeln, Generator laden und Waggons anhängen.
 mirror: Ein Knopf, zwei Seiten: Spring auf die andere Bahn, bevor dich eine Mauer trifft. Wer erst im letzten Moment springt, bekommt mehr.
 orbit: Zieh die Erde um die Sonne, sammel Sternenstaub und weich Kometen aus. Die Zeitlupe hilft dir durch enge Lücken.

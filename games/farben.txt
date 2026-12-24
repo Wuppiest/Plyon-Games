@@ -30,8 +30,8 @@ hollow-toll: #a06d2a #100904
 huetchenjagd: #2f8f46 #635d4a oben
 kadaverkante: #b8301e #1c1014
 kaminkehrer: #d9602f #4c2d24
-kernschutz: #1fa8c9 #05040b
-kernschutz-2: #d99a1f #0b0a0a
+kernschutz: #c87a08 #3a5a14 oben
+kernschutz-2: #0f7f9c #08161e oben
 kometenkurier: #d9792e #0e1524 oben
 kronenfeste: #c8962a #445e35
 laternenfest: #b8433a #343c48 oben

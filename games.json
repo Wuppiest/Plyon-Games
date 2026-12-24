@@ -2322,7 +2322,7 @@
   "title": "Kernschutz",
   "category": "Action",
   "path": "games/arcade/kernschutz.html",
-  "info": "Verteidige den Kern gegen Wellen von Drohnen. Er schießt von selbst, du zielst.",
+  "info": "Eine Sonnenblume spuckt Kerne auf Käfer. Du zielst, sammelst Fähigkeiten und legst dich alle fünf Wellen mit einem Boss an.",
   "cover": "games/arcade/kernschutz.webp",
   "wide": "games/arcade/kernschutz-breit.webp",
   "logo": "games/arcade/kernschutz-schrift.webp",
@@ -2330,8 +2330,9 @@
   "board": {
    "unit": "Punkte"
   },
-  "color": "#1fa8c9",
-  "shade": "#05040b",
+  "color": "#c87a08",
+  "shade": "#3a5a14",
+  "top": true,
   "added": "2026-12-21"
  },
  {
@@ -2339,7 +2340,7 @@
   "title": "Kernschutz 2",
   "category": "Action",
   "path": "games/arcade/kernschutz-2.html",
-  "info": "Der Kern hält 100 Treffer aus. Ziel gut, rüste auf und schau, wie weit du kommst.",
+  "info": "26 Maschinen und vier Bosse wollen den Reaktor. Ziel gut, bau dir aus 21 Fähigkeiten deine Abwehr und schau, wie weit du kommst.",
   "cover": "games/arcade/kernschutz-2.webp",
   "wide": "games/arcade/kernschutz-2-breit.webp",
   "logo": "games/arcade/kernschutz-2-schrift.webp",
@@ -2347,8 +2348,9 @@
   "board": {
    "unit": "Punkte"
   },
-  "color": "#d99a1f",
-  "shade": "#0b0a0a",
+  "color": "#0f7f9c",
+  "shade": "#08161e",
+  "top": true,
   "added": "2026-12-21"
  },
  {
