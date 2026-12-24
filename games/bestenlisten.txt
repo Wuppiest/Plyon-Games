@@ -90,3 +90,4 @@ riffretter: Müllteile | flut=Müllflut
 schienenbaron: Taler | tag=Tagesinsel
 sporenstube: Gäste | nacht=Lange Nacht
 flimmerflure: Ebenen | endlos=Endlosflur
+tiefschicht: Punkte | tag=Tagesausflug

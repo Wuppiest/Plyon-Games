@@ -68,7 +68,7 @@ strudelstadt: #0f8f98 #475d52 oben
 sturmsegler: #c8383a #c5cfd6 oben
 taxinight: #d9a512 #1a191c oben
 tiefgrund: #b0642f #5c2d15
-tiefschicht: #5c8f62 #141611
+tiefschicht: #5c8f62 #24241b
 vice-legacy: #e0506a #443030 oben
 wabenpuck: #d99a12 #4a2c04 oben
 werbinich: #e0532f #16324a

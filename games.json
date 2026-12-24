@@ -4742,13 +4742,22 @@
   "title": "Tiefschicht",
   "category": "Horror",
   "path": "games/horror/tiefschicht.html",
-  "info": "Film in den U-Bahn-Schächten das Unheimliche und komm lebend wieder raus. Jedes Wesen hat seine eigenen Regeln.",
+  "info": "Fahr nachts in die alten U-Bahn-Tunnel, film die Wesen dort und lade dein Video hoch. Jedes hat eigene Regeln, und der letzte Zug wartet nicht.",
   "cover": "games/horror/tiefschicht.webp",
   "wide": "games/horror/tiefschicht-breit.webp",
   "logo": "games/horror/tiefschicht-schrift.webp",
   "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte",
+   "modes": [
+    [
+     "tag",
+     "Tagesausflug"
+    ]
+   ]
+  },
   "color": "#5c8f62",
-  "shade": "#141611",
+  "shade": "#24241b",
   "added": "2026-12-21",
   "options": [
    {
