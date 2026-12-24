@@ -76,7 +76,7 @@ glasgarten:brett('zu-dritt/glasgarten',3,3,()=>{const b=['0011','1114','2224','2
  kernschutz:kern('arcade/kernschutz',1.35,"kopf.rotation.x=-.25;Z.B=[[1.35,2.2],[1.33,2.8]].map(([a,d])=>({x:Math.cos(a)*d*40,y:Math.sin(a)*d*40,vx:Math.cos(a),vy:Math.sin(a)}))",
   [[['koenig',-.6,-4.2,1.1],['marie',-1.7,1.1,1.5],['wespe',1.75,.2,1.7],['hirsch',2.3,-2.2,1.2],['muecke',-2,-1.2,1.6],['muecke',-2.5,-.4,1.6],['raupe',-3,-2.6,1.3]],[['koenig',-3.6,-3.4,1.1],['marie',-2,1,1.5],['wespe',2,.5,1.7],['hirsch',3.4,-1.6,1.3],['muecke',-2.9,-.5,1.6],['raupe',4.8,-3.6,1.4],['marie',1.6,-3.2,1.4]]],
   [[.35,2.1,4.3],[0,1.05,0]],[[.4,2.2,5.4],[0,.8,0]]),
- 'kernschutz-2':kern('arcade/kernschutz-2',-.3,"Z.L.blade=0;Z.strahl=1.4",
+ 'kernschutz-3':kern('arcade/kernschutz-3',-.3,"Z.L.blade=0;Z.strahl=1.4",
   [[['titan',1.1,-3.4,1.1],['drohne',-.75,1.7,1.2],['pfeil',1.5,.6,1.5],['kamikaze',2.6,-.8,1.5],['kaefer',-2.6,-1.2,1.2],['schuetze',3.2,-4.2,1.5]],[['titan',-.6,-4,1.2],['drohne',-2.6,.6,1.4],['pfeil',2,1.2,1.7],['kamikaze',3.6,-1.1,1.7],['belagerer',5.4,-3.6,1.3],['kaefer',-3.2,-.6,1.2],['schuetze',0,-4.6,1.5]]],
   [[-1.6,2,3.6],[.15,.95,0]],[[-1.4,1.9,4.2],[.3,.9,0]]),
  werbinich:brett('zu-zweit/werbinich',2,2,()=>{ICH.remove();for(const e of ZELLE)e.sch.visible=false;window.mo=(i,m,zu=0)=>{ziehEin(ZELLE[i],[...m,ZELLE[i].ist[3]]);ZELLE[i].zu=ZELLE[i].soll=zu;ZELLE[i].sch.visible=false}},

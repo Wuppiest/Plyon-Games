@@ -9,6 +9,7 @@ Statische Seite ohne Framework und ohne Abhängigkeiten.
 - Beschreibung in der Box und auf der Spielseite: eine Zeile `<name>: Text` in `games/infos.txt` (oder `<meta name="plyon:info" content="…">` im Spiel). Bei neuen Spielen eine kurze ergänzen.
 - Studio (steht auf der Box, auf der Spielseite und ist suchbar): `games/studios.txt`. Spiele aus den eigenen Repos dort bei BSK eintragen, alles andere ist automatisch Phion Studios.
 - Bestenliste: `games/bestenlisten.txt` (Aufbau steht im Kopf). Das Spiel meldet am Ende `plyon:score`, `assets/arcade.js` macht das von alleine, sonst eine Zeile `parent.postMessage` ins Spielende. `assets/scores.js` zeigt Hinweis und Liste, der Server prüft nur, ob es Spiel und Modus gibt.
+- `arcade/kernschutz-2` bleibt mit Absicht die alte 2D-Fassung (Insider), nicht verbessern oder ersetzen. Die neue Fassung mit `kern.js` ist `kernschutz-3`.
 - Reihe „Neu“ kommt aus der Git-Geschichte (Datum, an dem die Datei dazukam), „Beliebt“ und Sterne auf den Boxen aus `api/totals`.
 - `games.json` wird von `tools/build.mjs` erzeugt und beim Veröffentlichen immer neu gebaut. Nach neuen Spielen lokal bauen und mit einchecken.
 - Bilder für Plyon Games: `node tools/bilder/bau.cjs <name>` baut aus zwei Aufnahmen Cover, breites Bild und Schriftzug (`<name>.webp`, `-breit.webp`, `-schrift.webp`) und die Farben. Anleitung im Kopf der Datei, Einträge in `tools/bilder/bilder.json`. Aufnahmen aus Spielen mit `welt.js` macht `tools/bilder/foto.cjs`. Ohne Bilder steht der Titel auf einer Farbe, das reicht für den Anfang.

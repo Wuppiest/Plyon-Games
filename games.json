@@ -2375,7 +2375,7 @@
   "title": "Kernschutz 2",
   "category": "Action",
   "path": "games/arcade/kernschutz-2.html",
-  "info": "26 Maschinen und vier Bosse wollen den Reaktor. Ziel gut, bau dir aus 21 Fähigkeiten deine Abwehr und schau, wie weit du kommst.",
+  "info": "Der Kern hält 100 Treffer aus. Ziel gut, rüste auf und schau, wie weit du kommst.",
   "cover": "games/arcade/kernschutz-2.webp",
   "wide": "games/arcade/kernschutz-2-breit.webp",
   "logo": "games/arcade/kernschutz-2-schrift.webp",
@@ -2383,10 +2383,27 @@
   "board": {
    "unit": "Punkte"
   },
+  "color": "#d99a1f",
+  "shade": "#0b0a0a",
+  "added": "2026-12-21"
+ },
+ {
+  "id": "arcade/kernschutz-3",
+  "title": "Kernschutz 3",
+  "category": "Action",
+  "path": "games/arcade/kernschutz-3.html",
+  "info": "26 Maschinen und vier Bosse wollen den Reaktor. Ziel gut, bau dir aus 21 Fähigkeiten deine Abwehr und schau, wie weit du kommst.",
+  "cover": "games/arcade/kernschutz-3.webp",
+  "wide": "games/arcade/kernschutz-3-breit.webp",
+  "logo": "games/arcade/kernschutz-3-schrift.webp",
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
+  },
   "color": "#0f7f9c",
   "shade": "#08161e",
   "top": true,
-  "added": "2026-12-21"
+  "added": "2026-12-24"
  },
  {
   "id": "simulation/kometenkurier",

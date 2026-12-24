@@ -61,6 +61,7 @@ funkenbrecher: Wellen
 gipfelruf: Zeit | wanderer=Wanderer, bergsteiger=Bergsteiger, bergprofi=Bergprofi
 kernschutz: Punkte
 kernschutz-2: Punkte
+kernschutz-3: Punkte
 kometenkurier: Pakete
 kronenfeste: Wellen | welle=Belagerung
 nebelwaechter: Wellen | w0=Wiesental, w1=Nebelmoor, w2=Frostgipfel, w3=Sternenküste
