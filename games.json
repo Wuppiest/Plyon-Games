@@ -3866,13 +3866,22 @@
   "title": "Schienenbaron",
   "category": "Simulation",
   "path": "games/simulation/schienenbaron.html",
-  "info": "Leg Schienen, kauf Loks und bring Waren und Fahrgäste über die Inseln, bis dir alles gehört.",
+  "info": "Leg Schienen, kauf Loks und bring Waren und Fahrgäste über sechs Inseln. Dazu gibt es jeden Tag eine neue Insel für die Bestenliste.",
   "cover": "games/simulation/schienenbaron.webp",
   "wide": "games/simulation/schienenbaron-breit.webp",
   "logo": "games/simulation/schienenbaron-schrift.webp",
   "studio": "Phion Studios",
+  "board": {
+   "unit": "Taler",
+   "modes": [
+    [
+     "tag",
+     "Tagesinsel"
+    ]
+   ]
+  },
   "color": "#d0432c",
-  "shade": "#385d4a",
+  "shade": "#4a513a",
   "top": true,
   "added": "2026-12-21"
  },
