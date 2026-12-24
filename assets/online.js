@@ -2,6 +2,7 @@
 // Das Spiel spricht per postMessage (plyon:mp:ready/start/move/update/end/resign/error), der Server schickt immer den ganzen Stand.
 // Live-Spiele wie Skizzo schicken stattdessen kleine Nachrichten (plyon:mp:send/save, zurück msg/lead/sync), ein Browser leitet (host).
 import { call, getName, me, read, setName, socket, token, write } from './api.js';
+import { lift, lower, rise } from './bewegung.js';
 import { friends, invite, loaded, refresh, uninvite } from './freunde.js';
 import { friendFace, openSocial } from './soziales.js';
 
@@ -26,7 +27,7 @@ export function createOnline({ find, card, color, onGame, onRoom, onStart, onClo
   let live = false, queue = [], inbox = [], got = null, count = 0, pulse = 0, lead = 0, heard = 0, behind = false;
 
   /* Fenster */
-  function dialog(g) {
+  function dialog(g, on = !!root) { // on: Das Fenster war schon offen, dann wechselt nur der Inhalt
     root?.remove();
     game = g; cart = null;
     panel = el('div', { className: 'lobby-in' });
@@ -35,10 +36,13 @@ export function createOnline({ find, card, color, onGame, onRoom, onStart, onClo
     root.setAttribute('aria-labelledby', 'lobby-title');
     if (g) { root.style.setProperty('--cat', color(g)); onGame(g); }
     document.body.append(root);
+    if (!on) lift(root, panel);
   }
   function view(title, ...kids) {
     if (game && !cart) { cart = card(game); cart.inert = true; }
+    const next = !!panel.firstChild;
     panel.replaceChildren(...(cart ? [el('div', { className: 'lobby-card' }, cart)] : []), el('h2', { id: 'lobby-title', textContent: title }), ...kids);
+    if (next) rise(panel.querySelectorAll(':scope > :not(.lobby-card)'), { x: 44, y: 0, ms: 280, gap: 30 });
   }
   const status = (text = '') => el('p', { className: 'status', role: 'status', textContent: text });
   function nameField() {
@@ -64,7 +68,7 @@ export function createOnline({ find, card, color, onGame, onRoom, onStart, onClo
 
   // Erster Schritt: Raum aufmachen
   function setup(g) {
-    close(); dialog(g);
+    const on = !!root; close(true); dialog(g, on);
     const mine = root, counts = Object.keys(g.online).map(Number);
     let n = counts[0];
     const pick = el('div', { className: 'lobby-row lobby-pick', role: 'group', ariaLabel: 'Anzahl der Spieler' }, ...counts.map(c => {
@@ -89,8 +93,8 @@ export function createOnline({ find, card, color, onGame, onRoom, onStart, onClo
 
   // Über einen Link oder nach dem Aufmachen. as: Name, wenn gerade erst eingegeben
   async function join(c, as) {
-    close(); code = c; name = as ?? '';
-    dialog(game); view('Raum', el('p', { textContent: 'Einen Moment …' }));
+    const on = !!root; close(true); code = c; name = as ?? '';
+    dialog(game, on); view('Raum', el('p', { textContent: 'Einen Moment …' }));
     const mine = root;
     let info;
     try {
@@ -323,8 +327,10 @@ export function createOnline({ find, card, color, onGame, onRoom, onStart, onClo
 
   // Fenster weg, sobald das Modul in der Konsole steckt
   function hideLobby() { root?.remove(); root = panel = cart = rows = null; }
-  function close() {
+  // now: ohne Übergang, weil gleich das nächste Fenster kommt
+  function close(now) {
     if (room?.status === 'wait') { recall(); send({ t: 'leave' }); } // Platz wieder frei
+    if (root && !now) { lower(root, panel); root = null; }
     stop(); hideLobby(); quiet();
     code = ''; room = frame = note = null; round = ver = tries = 0; ready = over = opened = false; outbox = [];
   }

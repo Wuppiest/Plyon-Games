@@ -1,11 +1,11 @@
 // Soziales: Knopf oben links mit Pop-up. Reiter "Freunde" (wer ist online, Einladungen) und "Anfragen" (offene und neue). Unten geht es zur großen Seite (treff.js).
 // Dazu die Meldung, wenn dich jemand in einen Raum einlädt oder dir schreibt.
 import { me } from './api.js';
-import { area } from './areas.js';
+import { ghost, move, out, popIn, popOut } from './bewegung.js';
 import { data } from './data.js';
 import { accept, ask, drop as unfriend, friendOf, friends, loaded, picOf, refresh, uninvite } from './freunde.js';
 import { face } from './konto.js';
-import { calm, el } from './parts.js';
+import { el } from './parts.js';
 
 export const openSocial = tab => dispatchEvent(new CustomEvent('plyon:soziales', { detail: tab }));
 export const friendFace = (f, className) => face({ nick: f.nick, pic: picOf(f) }, className);
@@ -18,7 +18,7 @@ export function lineOf(f) {
   return f.on ? 'online' : 'offline';
 }
 
-// onJoin(code): in den Raum gehen, room(): Raum, in dem man gerade ist, onOpen(gid): große Seite, bei gid gleich mit dem Chat, sees(gid): Ist dieser Chat gerade zu sehen?
+// onJoin(code): in den Raum gehen, room(): Raum, in dem man gerade ist, onOpen(gid, stelle): große Seite, bei gid gleich mit dem Chat, sie wächst aus der Stelle heraus, sees(gid): Ist dieser Chat gerade zu sehen?
 export function createSocial({ button, onJoin, room, onOpen, sees }) {
   let panel = null, tab = 'friends', body, tabs, timer = 0, note = null, gone = 0;
   const badge = el('span', { className: 'dot-n', hidden: true }), seen = new Set();
@@ -42,7 +42,7 @@ export function createSocial({ button, onJoin, room, onOpen, sees }) {
       row.onkeydown = e => { if (/^Arrow(Left|Right)$/.test(e.key)) { turn(tab === 'friends' ? 'asks' : 'friends'); tabs[tab].focus(); } };
       for (const t of Object.values(tabs)) t.setAttribute('aria-controls', 'soz-body');
       panel = el('div', { className: 'konto soz', role: 'dialog', ariaLabel: 'Soziales', tabIndex: -1, hidden: true }, row, el('button', { type: 'button', className: 'konto-x', ariaLabel: 'Schließen', textContent: '×', onclick: () => close() }), body,
-        el('div', { className: 'soz-foot' }, el('button', { type: 'button', className: 'btn', textContent: 'Soziales öffnen', onclick: () => { close(); onOpen(''); } })));
+        el('div', { className: 'soz-foot' }, el('button', { type: 'button', className: 'btn', textContent: 'Soziales öffnen', onclick: () => leap('') })));
       panel.onkeydown = e => { e.stopPropagation(); if (e.key === 'Escape') close(); };
       document.body.append(panel);
     }
@@ -50,12 +50,15 @@ export function createSocial({ button, onJoin, room, onOpen, sees }) {
     panel.hidden = false; button.setAttribute('aria-expanded', 'true');
     turn(name ?? 'friends'); refresh(); clearInterval(timer); timer = setInterval(refresh, 45_000);
     if (!fresh) return;
-    if (!calm.matches) panel.animate({ opacity: [0, 1], transform: ['scale(.92)', 'none'] }, { duration: 170, easing: area() === 'arcade' ? 'steps(4)' : 'cubic-bezier(.2,.8,.2,1)' });
+    popIn(panel);
     (name === 'asks' && matchMedia('(hover: hover)').matches ? body.querySelector('input') : tabs[tab])?.focus({ preventScroll: true });
   }
-  function close() {
+  // Aus dem Pop-up wird die große Seite
+  function leap(gid) { const spot = panel.getBoundingClientRect(); close(true); onOpen(gid, spot); }
+  function close(leap) {
     if (!panel || panel.hidden) return;
     const inside = panel.contains(document.activeElement);
+    if (leap === true) ghost(panel, { opacity: [1, 0] }, 200); else popOut(panel);
     panel.hidden = true; clearInterval(timer); button.setAttribute('aria-expanded', 'false');
     if (inside) button.focus({ preventScroll: true });
   }
@@ -64,11 +67,12 @@ export function createSocial({ button, onJoin, room, onOpen, sees }) {
   addEventListener('plyon:soziales', e => show(e.detail));
 
   function turn(name) {
-    const dir = name === tab ? 0 : name === 'asks' ? 1 : -1;
+    const dir = name === tab ? 0 : name === 'asks' ? 1 : -1, high = panel.offsetHeight;
     tab = name; body.replaceChildren(); body.scrollTop = 0;
     for (const [k, t] of Object.entries(tabs)) { t.setAttribute('aria-selected', k === tab); t.tabIndex = k === tab ? 0 : -1; }
     body.setAttribute('aria-labelledby', `soz-${tab}`); draw();
-    if (dir && !calm.matches) body.animate({ opacity: [0, 1], transform: [`translateX(${dir * 18}px)`, 'none'] }, { duration: 180, easing: area() === 'arcade' ? 'steps(4)' : 'cubic-bezier(.2,.8,.2,1)' });
+    if (!dir || !high) return;
+    move(body, { opacity: [0, 1], transform: [`translateX(${dir * 60}px)`, 'none'] }, 260); move(panel, { height: [high + 'px', panel.offsetHeight + 'px'] }, 260);
   }
   // Knopf, der auf den Server wartet. Fehler stehen unten im Reiter.
   const act = (label, job, className = 'btn small') => el('button', { type: 'button', className, textContent: label, onclick: async e => {
@@ -100,7 +104,7 @@ export function createSocial({ button, onJoin, room, onOpen, sees }) {
   }
   // Antippen öffnet den Chat
   function friend(f) {
-    const li = person(f, lineOf(f)), b = el('button', { type: 'button', className: 'soz-who', title: `Mit ${f.nick} schreiben`, onclick: () => { close(); onOpen(f.gid); } }, ...li.childNodes);
+    const li = person(f, lineOf(f)), b = el('button', { type: 'button', className: 'soz-who', title: `Mit ${f.nick} schreiben`, onclick: () => leap(f.gid) }, ...li.childNodes);
     if (f.unread) { li.classList.add('new'); b.append(el('b', { className: 'soz-n', textContent: f.unread, ariaLabel: `${f.unread} neu` })); }
     li.append(b); return li;
   }
@@ -129,7 +133,7 @@ export function createSocial({ button, onJoin, room, onOpen, sees }) {
 
   /* Einladung: erscheint überall, auch über einem laufenden Spiel */
   function join(i) { close(); hush(); uninvite(i.code).catch(e => console.warn(e.message)); onJoin(i.code); }
-  function hush() { clearTimeout(gone); note?.remove(); note = null; }
+  function hush() { clearTimeout(gone); if (note) out(note, { opacity: [1, 0], transform: ['translate(-50%,0)', 'translate(-50%,-24px)'] }, 160); note = null; }
   function knock() {
     const { invites } = friends(), now = invites.map(i => i.code + i.at);
     if (note?.dataset.id && !now.includes(note.dataset.id)) hush(); // abgesagt oder schon gestartet
@@ -144,7 +148,7 @@ export function createSocial({ button, onJoin, room, onOpen, sees }) {
   }
   function drop() {
     (document.fullscreenElement ?? document.body).append(note);
-    if (!calm.matches) note.animate({ opacity: [0, 1], transform: ['translate(-50%,-16px)', 'translate(-50%,0)'] }, { duration: 220, easing: area() === 'arcade' ? 'steps(5)' : 'cubic-bezier(.2,.8,.2,1)' });
+    move(note, { opacity: [0, 1], transform: ['translate(-50%,-40px)', 'translate(-50%,0)'] }, 300);
   }
   // Neue Nachricht: kurz zeigen. Im Spiel lässt sie jeden Klick durch, sonst öffnet sie den Chat. Eine Einladung geht vor.
   addEventListener('plyon:nachricht', ({ detail: { gid, m } }) => {
@@ -152,7 +156,7 @@ export function createSocial({ button, onJoin, room, onOpen, sees }) {
     if (!m || m.mine || !f || note?.dataset.id || sees(gid)) return;
     const play = document.body.classList.contains('playing'), text = [...m.text.replace(/\n/g, ' ')], words = el('p', { role: 'status' }, el('strong', { textContent: f.nick }), el('span', { textContent: text.length > 90 ? text.slice(0, 88).join('') + ' …' : text.join('') }));
     hush();
-    note = play ? el('div', { className: 'soz-note msg pass' }, friendFace(f), words) : el('button', { type: 'button', className: 'soz-note msg', onclick: () => { hush(); close(); onOpen(gid); } }, friendFace(f), words);
+    note = play ? el('div', { className: 'soz-note msg pass' }, friendFace(f), words) : el('button', { type: 'button', className: 'soz-note msg', onclick: e => { const spot = e.currentTarget.getBoundingClientRect(); hush(); close(); onOpen(gid, spot); } }, friendFace(f), words);
     drop(); gone = setTimeout(hush, 5000);
   });
   document.addEventListener('fullscreenchange', () => { if (note) (document.fullscreenElement ?? document.body).append(note); });

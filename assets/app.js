@@ -1,6 +1,7 @@
 // Kern der Seite: lädt die Spieleliste, kennt die Adressen, wechselt den Bereich und zeigt das laufende Spiel.
 import { LOCAL, call, me, write } from './api.js';
 import { area, sweep, wearArea } from './areas.js';
+import { rest, spotOf } from './bewegung.js';
 import { addTime, areaOf, data, map, options, played, setGames, toggleFav } from './data.js';
 import { play as nowPlaying } from './freunde.js';
 import { createHall } from './hall.js';
@@ -65,7 +66,8 @@ const treff = createTreff({
 });
 // Eingeladen oder gerade aufgemacht: gleich hinein, der Name steht ja fest
 function enterRoom(code) { if (starting || online.code === code) return; history.pushState({ in: true }, '', '#raum=' + code); route(null, me()?.nick); }
-const openTreff = gid => { const hash = gid ? '#soziales=' + gid : '#soziales', on = treff.on; if (on && location.hash === hash) return; history[on ? 'replaceState' : 'pushState'](on ? history.state : { in: true, steps: 1 }, '', hash); route(); };
+let spot = null; // von hier aus geht Soziales auf
+const openTreff = (gid, from) => { spot = from ?? null; const hash = gid ? '#soziales=' + gid : '#soziales', on = treff.on; if (on && location.hash === hash) return; history[on ? 'replaceState' : 'pushState'](on ? history.state : { in: true, steps: 1 }, '', hash); route(); };
 
 /* Neue Sterne gleich überall zeigen, ohne umzusortieren */
 function onRated(g, rated) {
@@ -126,16 +128,30 @@ async function playOnline(game, from, code, path) {
   starting = false;
 }
 
+// Zurück aus dem Spiel: Das Bild vom Spiel schrumpft auf seinen Platz auf der Seite. Wo der Browser das nicht kann, ist es sofort weg.
+let leaving = null;
+function leave() {
+  if (leaving) return leaving;
+  if (!document.startViewTransition || calm.matches || rest.on || document.hidden) return start(null);
+  const frame = $('player'), to = area() === 'modern' ? document.querySelector('.page-pic .wide') : null;
+  frame.style.viewTransitionName = 'bild';
+  const run = document.startViewTransition(() => { frame.style.viewTransitionName = ''; start(null); if (to) to.style.viewTransitionName = 'bild'; });
+  run.ready.catch(() => {});
+  run.finished.catch(() => {}).finally(() => { if (to) to.style.viewTransitionName = ''; });
+  return leaving = run.updateCallbackDone.catch(e => { console.error(e); start(null); }).finally(() => { leaving = null; });
+}
+
 async function route(from, name) {
   if (shut()) return;
   const social = !LOCAL && location.hash.match(/^#soziales(?:=(ich|\d{4}-\d{4}))?$/);
   if (social) {
+    const under = online.open && !current; // der Warteraum geht gerade darüber weg
     if (current) start(null);
     if (online.open) online.close();
     view().covered = true; document.title = 'Soziales | Plyon Games';
-    return treff.open(social[1] ?? '');
+    return treff.open(social[1] ?? '', under ? false : spot ?? (first ? null : spotOf($('soziales'))));
   }
-  treff.close();
+  spot = null; treff.close(/^#(raum|freunde)=/.test(location.hash) ? 'unten' : /^#(spiel|box|studio)=/.test(location.hash) ? 'weiter' : spotOf($('soziales')));
   let kind = '', id = '';
   try { [, kind = '', id = ''] = location.hash.match(/^#(spiel|box|freunde|raum|studio)=(.+)/) ?? []; id = decodeURIComponent(id); } catch { /* kaputter Link */ }
   if (kind === 'raum') {
@@ -146,7 +162,7 @@ async function route(from, name) {
     return online.join(readCode(id) || 'XXXXXX', name);
   }
   const target = data.byId.get(id) ?? null, game = kind === 'spiel' ? target : null, studio = kind === 'studio' && data.games.some(g => g.studio === id) ? id : '';
-  if (online.open) { if (current) start(null); online.close(); }
+  if (online.open) { if (current) await leave(); online.close(); }
   enter(target ? areaOf(target) : studio ? area() : location.hash === HOME.arcade ? 'arcade' : 'modern');
   const v = view();
   if (kind === 'freunde' && target?.online) {
@@ -166,7 +182,7 @@ async function route(from, name) {
   else if (v.game && v.game !== game) closing = v.close(!!game);
   v.covered = !!game;
   title(target);
-  if (game !== current) start(game);
+  if (game !== current) { if (game || closing) start(game); else await leave(); }
   if (game) { if (area() === 'modern') wear(game); return; }
   if (v.game) { if (!(from instanceof Element) && !first) v.focus(); return; } // über einen Link gekommen: noch nichts markieren
   await closing;
@@ -271,7 +287,7 @@ $('player-fav').onclick = () => { toggleFav(current); paintFav($('player-fav'), 
 if (document.fullscreenEnabled) $('full').onclick = () => document.fullscreenElement ? document.exitFullscreen() : $('stage').requestFullscreen().then(() => $('stage').firstChild?.focus(), () => {});
 else $('full').hidden = true;
 addEventListener('hashchange', () => route());
-addEventListener('popstate', () => route());
+addEventListener('popstate', e => { rest.on = !!e.hasUAVisualTransition; route(); setTimeout(() => { rest.on = false; }, 60); });
 addEventListener('keydown', e => { if (e.key === 'Escape' && (view().game || online.open) && !current && !starting) back(); });
 new ResizeObserver(fit).observe($('stage'));
 

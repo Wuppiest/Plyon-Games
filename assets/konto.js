@@ -2,6 +2,7 @@
 // Ein Operator hat darin auch den Knopf zur Verwaltung (leitung.js). Wer angemeldet ist, weiß api.js.
 import { call, keepAccount, me, signIn, signOut } from './api.js';
 import { area } from './areas.js';
+import { popIn, popOut } from './bewegung.js';
 import { openLead } from './leitung.js';
 import { calm, el } from './parts.js';
 
@@ -47,14 +48,14 @@ export function createAccount({ corner, shut }) {
     }
     panel.hidden = false; corner.setAttribute('aria-expanded', 'true');
     if (page === overview) { show(overview); renew(); }
-    if (!calm.matches) panel.animate({ opacity: [0, 1], transform: ['scale(.92)', 'none'] }, { duration: 170, easing: area() === 'arcade' ? 'steps(4)' : 'cubic-bezier(.2,.8,.2,1)' });
+    popIn(panel);
     (panel.querySelector('.konto-page:not([inert]) input:not([disabled])') ?? panel.querySelector('.konto-x')).focus({ preventScroll: true });
   }
   // Angefangenes bleibt stehen, falls man nur daneben getippt hat
   function close() {
     if (!panel || panel.hidden || shut()) return;
     const inside = panel.contains(document.activeElement);
-    panel.hidden = true; asked = false; corner.setAttribute('aria-expanded', 'false');
+    popOut(panel); panel.hidden = true; asked = false; corner.setAttribute('aria-expanded', 'false');
     if (inside) corner.focus({ preventScroll: true });
   }
   addEventListener('pointerdown', e => { if (panel && !panel.hidden && !panel.contains(e.target) && !corner.contains(e.target)) close(); }, true);

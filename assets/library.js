@@ -1,5 +1,6 @@
 // Bereich Plyon Games: Bibliothek mit Liste links, großem Bild, Reihen und allen Covern. Jedes Spiel hat eine eigene Seite.
 import { LOCAL } from './api.js';
+import { rise } from './bewegung.js';
 import { count, data, duration, fold, fresh, inArea, isFav, lastPlayed, loved, matches, score, timeOf, toggleFav } from './data.js';
 import { STAR, calm, el, paintFav, players, reviews, settings, stars, touch } from './parts.js';
 import { hasBoard, section } from './scores.js';
@@ -188,13 +189,14 @@ export function createLibrary({ go, onPlay, onOther, onType, onRated, onHome }) 
   }, { passive: true });
   field.oninput = () => { onType(); if (open) onHome(true); side(); grid(); if (field.value) scrollTo(0, 0); };
   field.onkeydown = e => { if (e.key === 'Enter' && field.value.trim()) { e.preventDefault(); $('grid').querySelector('a')?.click(); } else if (e.key === 'Escape' && field.value) { e.stopPropagation(); field.value = ''; field.oninput(); } };
-  $('order').onchange = () => { order = $('order').value; grid(); };
+  $('order').onchange = () => { order = $('order').value; grid(); deal(); };
+  const deal = () => rise($('grid').children, { y: 26, ms: 320, gap: 18, most: 24 }); // Cover werden neu ausgelegt
 
   return {
     redraw,
     setup() {
       games = inArea('modern');
-      $('tabs').replaceChildren(...['', ...cats()].map(c => { const b = el('button', { textContent: c || 'Alle', onclick: () => { category = c; grid(); b.scrollIntoView({ block: 'nearest', inline: 'center' }); } }); b.dataset.cat = c; return b; }));
+      $('tabs').replaceChildren(...['', ...cats()].map(c => { const b = el('button', { textContent: c || 'Alle', onclick: () => { category = c; grid(); deal(); b.scrollIntoView({ block: 'nearest', inline: 'center' }); } }); b.dataset.cat = c; return b; }));
       field.placeholder = `${games.length} Spiele durchsuchen`;
       if (games.length) feature(other(null)); else $('feature').hidden = true;
       side(); rows(); grid();
@@ -214,6 +216,7 @@ export function createLibrary({ go, onPlay, onOther, onType, onRated, onHome }) 
         $('overview').hidden = true; $('main').append(sheet);
         wear(g); side(); scrollTo(0, 0);
         $('list').querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest' });
+        rise(sheet.querySelectorAll('.page-bar,.page-main>:not(.sr),aside>*,.strip'), { y: 40, ms: 420, gap: 55, delay: 120 });
         if (from) sheet.querySelector('.play').focus({ preventScroll: true });
         return pic.firstChild;
       });

@@ -1,9 +1,9 @@
 // Verwaltung für Operatoren: alle Accounts mit ihren Angaben, sperren, neues Passwort, löschen. Prüfen tut der Server, hier wird nur gezeigt.
 import { call, me } from './api.js';
-import { area } from './areas.js';
+import { move, out, rise } from './bewegung.js';
 import { data } from './data.js';
 import { face } from './konto.js';
-import { calm, el } from './parts.js';
+import { el } from './parts.js';
 
 const when = t => t ? new Date(t).toLocaleString('de', { dateStyle: 'medium', timeStyle: 'short' }) : 'nie';
 const title = id => data.byId.get(id)?.title ?? id;
@@ -25,12 +25,13 @@ export function openLead(from) {
   others.forEach(n => { n.inert = true; });
   document.body.append(root);
   root.onkeydown = e => { e.stopPropagation(); if (e.key === 'Escape') { if (info.hidden) close(); else home(); } };
-  if (!calm.matches) sheet.animate({ transform: ['translateX(-100%)', 'none'] }, { duration: 260, easing: area() === 'arcade' ? 'steps(8)' : 'cubic-bezier(.2,.8,.2,1)' });
+  move(sheet, { transform: ['translateX(-104%)', 'none'] }, 380); move(root.firstChild, { opacity: [0, 1] }, 260);
   root.querySelector('h2').focus({ preventScroll: true });
   search.oninput = () => { clearTimeout(timer); timer = setTimeout(load, 250); };
 
-  function close() { clearTimeout(timer); turn++; root.remove(); root = null; others.forEach(n => { n.inert = false; }); from.focus({ preventScroll: true }); }
-  function home() { info.hidden = true; all.hidden = false; sheet.scrollTop = 0; hold(); load(); }
+  function close() { clearTimeout(timer); turn++; move(sheet, { transform: ['none', 'translateX(-104%)'] }, 260, { leaving: true, fill: 'forwards' }); move(root.firstChild, { opacity: [1, 0] }, 260, { fill: 'forwards' }); out(root, { opacity: [1, 1] }, 260); root = null; others.forEach(n => { n.inert = false; }); from.focus({ preventScroll: true }); }
+  function home() { info.hidden = true; all.hidden = false; sheet.scrollTop = 0; hold(); load(); slide(all, -1); }
+  const slide = (part, dir) => move(part, [{ opacity: 0, transform: `translateX(${dir * 60}px)` }], 280); // tiefer hinein von rechts, zurück von links
   const hold = () => sheet.focus({ preventScroll: true }); // der gedrückte Knopf ist nach dem Neuzeichnen weg, Escape soll weiter gehen
   const tags = a => [...(a.op ? [el('b', { className: 'lead-tag', textContent: 'Operator' })] : []), ...(a.banned || a.ban ? [el('b', { className: 'lead-tag bad', textContent: 'Gesperrt' })] : [])];
 
@@ -39,8 +40,9 @@ export function openLead(from) {
     try {
       const r = await call('GET', `admin/accounts?q=${encodeURIComponent(search.value.trim())}&before=${start || ''}${banned.getAttribute('aria-pressed') === 'true' ? '&banned=1' : ''}`);
       if (mine !== turn) return;
-      if (!start) list.replaceChildren();
+      const first = !start && !list.firstChild; if (!start) list.replaceChildren();
       list.append(...r.list.map(a => el('li', {}, el('button', { type: 'button', onclick: () => show(a.id) }, face(a), el('span', {}, el('strong', { textContent: a.nick }), el('small', { textContent: `${a.first} ${a.last}` }), el('small', { textContent: a.email })), ...tags(a)))));
+      if (first) rise(list.children, { x: -24, y: 0, gap: 30 });
       last = r.list.at(-1)?.id ?? 0; more.hidden = r.list.length < 100;
       count.textContent = !r.list.length && !start ? 'Kein Account passt dazu.' : `${r.count} ${r.count === 1 ? 'Account' : 'Accounts'} insgesamt`;
     } catch (e) { if (mine === turn) count.textContent = e.message; }
@@ -55,14 +57,14 @@ export function openLead(from) {
       info.replaceChildren(el('button', { type: 'button', className: 'link', textContent: 'Zurück zur Liste', onclick: home }), el('h3', { textContent: 'Gemeldete Nachrichten' }), status, ...l.map(r => el('section', { className: 'lead-chat' },
         el('small', { textContent: `${r.giver} hat ${r.nick} gemeldet, ${when(r.at)}` }), el('ul', { className: 'lead-items' }, ...[...r.before, { nick: r.nick, text: r.text, bad: true }].map(m => el('li', {}, el('div', {}, el('small', { textContent: m.nick }), el('p', { textContent: m.text })), ...(m.bad ? [el('b', { className: 'lead-tag bad', textContent: 'Gemeldet' })] : [])))),
         el('div', { className: 'lead-acts' }, el('button', { type: 'button', className: 'btn small', textContent: `${r.nick} ansehen`, onclick: () => show(r.account) }), el('button', { type: 'button', className: 'btn small', textContent: 'Erledigt', onclick: async e => { e.currentTarget.disabled = true; try { await call('DELETE', `admin/chats/${r.id}`); chats('Erledigt.'); } catch (x) { status.classList.remove('good'); status.textContent = x.message; } } })))));
-      all.hidden = true; info.hidden = false; sheet.scrollTop = 0; hold();
+      if (info.hidden) slide(info, 1); all.hidden = true; info.hidden = false; sheet.scrollTop = 0; hold();
     } catch (e) { if (mine === turn) count.textContent = e.message; }
   }
 
   // Ein Account mit allem, was gespeichert ist
   async function show(id) {
     const mine = ++turn;
-    try { const a = await call('GET', `admin/accounts/${id}`); if (mine === turn) { all.hidden = true; info.hidden = false; draw(a); sheet.scrollTop = 0; hold(); } } catch (e) { if (mine === turn) count.textContent = e.message; }
+    try { const a = await call('GET', `admin/accounts/${id}`); if (mine === turn) { slide(info, 1); all.hidden = true; info.hidden = false; draw(a); sheet.scrollTop = 0; hold(); } } catch (e) { if (mine === turn) count.textContent = e.message; }
   }
   function draw(a, said = '') {
     const status = el('p', { className: 'status good', role: 'status', textContent: said }), locked = !!a.op;

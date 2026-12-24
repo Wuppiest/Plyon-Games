@@ -2,10 +2,11 @@
 // Verbindung und Stand stehen in freunde.js, das kleine Pop-up oben links in soziales.js.
 import { me } from './api.js';
 import { area } from './areas.js';
+import { ghost, grow, move, out, rise, shrink } from './bewegung.js';
 import { data, fold, isFav, lastPlayed } from './data.js';
 import { drop, friendOf, friends, loaded, messages, profile, refresh, reportMessage, saveProfile, seen, uninvite, unsend, write } from './freunde.js';
 import { face } from './konto.js';
-import { calm, el } from './parts.js';
+import { el } from './parts.js';
 import { show as points } from './scores.js';
 import { friendFace, lineOf, openSocial } from './soziales.js';
 
@@ -33,7 +34,6 @@ export function createTreff({ go, onList, onClose, art, tint, onTogether, onJoin
       mine, el('nav', { className: 'treff-nav', ariaLabel: 'Freunde' }, count, list)), main);
     root.onkeydown = e => { if (e.key === 'Escape') { e.stopPropagation(); if (pick) choose(); else if (who && !TWO.matches) onList(); else onClose(); } };
     document.body.append(root); size();
-    if (!calm.matches) root.animate({ opacity: [0, 1] }, { duration: 160, easing: area() === 'arcade' ? 'steps(4)' : 'ease-out' });
     clearInterval(timer); timer = setInterval(refresh, 45_000); refresh();
   }
   // Die Tastatur am Handy schiebt sonst das Schreibfeld aus dem Bild
@@ -96,7 +96,7 @@ export function createTreff({ go, onList, onClose, art, tint, onTogether, onJoin
     if (matchMedia('(hover:hover) and (pointer:fine)').matches) text.focus({ preventScroll: true });
   }
   function heading(f) {
-    const g = f.play && game(f.play), kept = document.activeElement?.dataset?.tab, pick = (k, t) => { const b = button(t, () => { tab = k; main.dataset.tab = k; heading(friendOf(who)); if (k === 'chat') bottom(); look(); }, ''); b.dataset.tab = k; b.setAttribute('aria-pressed', tab === k); return b; };
+    const g = f.play && game(f.play), kept = document.activeElement?.dataset?.tab, pick = (k, t) => { const b = button(t, () => { if (tab !== k) move(k === 'chat' ? info.previousSibling : info, [{ opacity: 0, transform: `translateX(${k === 'chat' ? -60 : 60}px)` }], 260); tab = k; main.dataset.tab = k; heading(friendOf(who)); if (k === 'chat') bottom(); look(); }, ''); b.dataset.tab = k; b.setAttribute('aria-pressed', tab === k); return b; };
     main.dataset.tab = tab;
     head.className = `treff-with ${f.on ? 'on' : 'off'}`;
     head.replaceChildren(el('button', { type: 'button', className: 'konto-back', ariaLabel: 'Zur Liste', onclick: onList }), friendFace(f), el('div', {}, el('h2', { textContent: f.nick }), el('small', { textContent: g ? `spielt ${g.title}` : f.on ? 'online' : 'offline' })), el('div', { className: 'treff-tabs' }, pick('chat', 'Chat'), pick('info', 'Profil')));
@@ -115,7 +115,7 @@ export function createTreff({ go, onList, onClose, art, tint, onTogether, onJoin
   function choose() {
     const f = friendOf(who); if (!f) return;
     const chat = bar.parentNode;
-    if (pick) { pick.remove(); pick = null; chat.classList.remove('picks'); offer(f); bottom(); return; }
+    if (pick) { pick.remove(); pick = null; chat.classList.remove('picks'); offer(f); bottom(); rise([bar, log, chat.lastChild], { y: -24, ms: 260, gap: 0 }); return; }
     const find = el('input', { type: 'search', placeholder: 'Spiel suchen', ariaLabel: 'Spiel suchen', autocomplete: 'off' }), hits = el('ul'), said = el('p', { className: 'status', role: 'status' }), t = turn;
     const last = g => { const n = data.recent.indexOf(g.id); return n < 0 ? 99 : n; }, all = data.games.filter(g => g.online?.[2]).sort((a, b) => (b.id === f.play) - (a.id === f.play) || isFav(b) - isFav(a) || last(a) - last(b) || a.title.localeCompare(b.title, 'de'));
     const list = () => {
@@ -126,7 +126,7 @@ export function createTreff({ go, onList, onClose, art, tint, onTogether, onJoin
       } }, picture(g, 'small'), el('strong', { textContent: g.title }), ...(g.id === f.play ? [el('small', { textContent: `spielt ${f.nick} gerade` })] : [])))) : [el('li', {}, note('Dieses Spiel geht nicht online zu zweit.'))]));
     };
     find.oninput = list; list();
-    pick = el('div', { className: 'treff-pick treff-games' }, find, said, hits); chat.classList.add('picks'); bar.after(pick); offer(f);
+    pick = el('div', { className: 'treff-pick treff-games' }, find, said, hits); chat.classList.add('picks'); bar.after(pick); offer(f); rise([bar, find, ...hits.children], { y: 24, gap: 28 });
     if (matchMedia('(hover:hover) and (pointer:fine)').matches) find.focus({ preventScroll: true });
   }
   const chatSeen = () => !!root && !!who && who !== 'ich' && !document.hidden && (tab === 'chat' || WIDE.matches);
@@ -140,7 +140,8 @@ export function createTreff({ go, onList, onClose, art, tint, onTogether, onJoin
       const high = log.scrollHeight - log.scrollTop;
       if (more) { msgs = [...r.list, ...msgs]; older = r.more; }
       else { const start = r.list[0]?.id ?? 0, old = msgs.filter(m => m.id < start); if (!msgs.length || !old.length || msgs.at(-1).id < start) { msgs = r.list; older = r.more; } else msgs = [...old, ...r.list]; }
-      draw(); if (more) log.scrollTop = log.scrollHeight - high; else bottom();
+      const first = !log.querySelector('ol,.btn'); draw(); if (first) move(log, { opacity: [0, 1] }, 260);
+      if (more) log.scrollTop = log.scrollHeight - high; else bottom();
       look();
     } catch (e) { if (t === turn && !msgs.length) log.replaceChildren(note(e.message)); }
   }
@@ -176,6 +177,7 @@ export function createTreff({ go, onList, onClose, art, tint, onTogether, onJoin
     if (gid !== who || !msgs.length && friendOf(gid).unread > 1 || msgs.some(x => x.id === m.id)) return;
     const near = log.scrollHeight - log.scrollTop - log.clientHeight < 160;
     msgs.push(m); draw(); if (near || m.mine) bottom();
+    move(log.querySelector('ol:last-child>li:last-child'), [{ opacity: 0, transform: `translate(${m.mine ? 30 : -30}px,14px) scale(.9)` }], 260);
   });
 
   /* Profil */
@@ -185,7 +187,7 @@ export function createTreff({ go, onList, onClose, art, tint, onTogether, onJoin
   }
   let shown = null;
   function paintInfo(p) {
-    shown = p;
+    const first = !shown; shown = p;
     const own = who === 'ich', f = own ? { ...me(), on: true } : friendOf(who); if (!f) return;
     const g = !own && f.play && game(f.play), last = p.last.filter(([id]) => game(id) && !(g && id === f.play)), best = p.best.filter(b => game(b.game)?.board), favs = p.favs.map(game).filter(Boolean);
     const part = (name, ...kids) => el('section', {}, el('h3', { textContent: name }), ...kids);
@@ -197,6 +199,7 @@ export function createTreff({ go, onList, onClose, art, tint, onTogether, onJoin
       ...(last.length ? [part('Zuletzt gespielt', el('ul', { className: 'treff-rows' }, ...last.map(([id, at]) => gameRow(game(id), lastPlayed([0, at])))))] : []),
       ...(best.length ? [part('Beste Plätze', el('ul', { className: 'treff-rows' }, ...best.map(b => gameRow(game(b.game), points2(b), el('b', { className: 'treff-rank', textContent: `Platz ${b.rank}` })))))] : []),
       ...(own ? [] : [leave(f)]));
+    if (first) rise(info.children);
   }
   const tile = g => el('li', {}, el('button', { type: 'button', className: 'treff-pic', onclick: () => toGame(g) }, picture(g), el('strong', { textContent: g.title })));
   function leave(f) {
@@ -259,15 +262,24 @@ export function createTreff({ go, onList, onClose, art, tint, onTogether, onJoin
     if (!f) { main.replaceChildren(note('Einen Moment …')); if (loaded()) lost(); return; }
     person(f); head.dataset.play = f.play ?? ''; const g = f.play && game(f.play); if (g) tint(g);
   }
-  function open(gid) {
+  // spot: Von dieser Stelle aus wächst die Seite, false: sie steht sofort da
+  function open(gid, spot) {
     const fresh = !root; if (fresh) build(); else if (gid === who) return;
+    const push = !fresh && !TWO.matches && !gid !== !who, on = { easing: area() === 'arcade' ? 'steps(8)' : 'cubic-bezier(.3,.7,.1,1)' }; // am Handy schiebt sich der Chat über die Liste
+    const edge = area() === 'arcade' ? '-4px 0 #2b3766' : '-10px 0 34px rgb(8 24 30/.28)', top = { boxShadow: [edge, edge] };
+    if (push) ghost(root, { transform: ['none', `translateX(${gid ? -30 : 100}%)`], ...(gid ? {} : top) }, 360, { under: !!gid, ...on });
     who = gid; tab = 'chat'; start();
+    if (push) move(root, { transform: [`translateX(${gid ? 100 : -30}%)`, 'none'], ...(gid ? top : {}) }, 360, on);
+    else if (!fresh) move(main, [{ opacity: 0, transform: 'translateX(40px)' }], 280);
+    else if (spot !== false) { grow(root, spot); rise([...root.firstChild.children, main], { y: 34, ms: 420, gap: 60, delay: spot ? 90 : 0 }); }
     if (fresh && !who) root.querySelector('.treff-head h2').focus({ preventScroll: true });
     else if (!fresh && !main.contains(document.activeElement) && !root.querySelector('.treff-side').contains(document.activeElement)) main.focus({ preventScroll: true });
   }
-  function close() {
+  // spot: Dorthin schrumpft die Seite. "weiter": Es geht zu einem Spiel. "unten": Etwas anderes legt sich darüber.
+  function close(spot) {
     if (!root) return;
-    clearInterval(timer); turn++; root.remove(); root = head = info = log = bar = pick = null; who = ''; msgs = [];
+    if (spot === 'weiter') out(root, { opacity: [1, 0], transform: ['none', 'scale(1.06)'] }, 240); else if (spot === 'unten') out(root, { opacity: [1, 1] }, 420); else shrink(root, spot);
+    clearInterval(timer); turn++; root = head = info = log = bar = pick = null; who = ''; msgs = [];
     if (before?.isConnected) before.focus({ preventScroll: true });
   }
   addEventListener('plyon:freunde', paint);
