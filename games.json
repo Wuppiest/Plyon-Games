@@ -2783,17 +2783,22 @@
   "title": "Murmelwerk",
   "category": "Geschick",
   "path": "games/geschick/murmelwerk.html",
-  "info": "Roll, spring und sammle dich mit deiner Murmel durch fünf Welten.",
+  "info": "Roll deine Glasmurmel über vierzig Holzbahnen, von der Werkbank bis über die Wolken. Mit Umbauten, Geistermurmel und Endlosbahn.",
   "cover": "games/geschick/murmelwerk.webp",
   "wide": "games/geschick/murmelwerk-breit.webp",
   "logo": "games/geschick/murmelwerk-schrift.webp",
-  "size": [
-   360,
-   540
-  ],
   "studio": "Phion Studios",
-  "color": "#cf8a2c",
-  "shade": "#2d2322",
+  "board": {
+   "unit": "Meter",
+   "modes": [
+    [
+     "endlos",
+     "Endlosbahn"
+    ]
+   ]
+  },
+  "color": "#b8651c",
+  "shade": "#5c2a0a",
   "top": true,
   "added": "2026-12-21"
  },
