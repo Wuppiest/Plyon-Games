@@ -1,7 +1,9 @@
-// Mit Freunden spielen: Raum aufmachen, Link teilen, Host stellt ein und startet, Züge zwischen Spiel und Server hin- und herreichen.
+// Mit Freunden spielen: Raum aufmachen, Freunde einladen, Host stellt ein und startet, Züge zwischen Spiel und Server hin- und herreichen.
 // Das Spiel spricht per postMessage (plyon:mp:ready/start/move/update/end/resign/error), der Server schickt immer den ganzen Stand.
 // Live-Spiele wie Skizzo schicken stattdessen kleine Nachrichten (plyon:mp:send/save, zurück msg/lead/sync), ein Browser leitet (host).
 import { call, getName, me, read, setName, socket, token, write } from './api.js';
+import { friends, invite, loaded, refresh, uninvite } from './freunde.js';
+import { friendFace, openSocial } from './soziales.js';
 
 const ROOM = 'plyon.room'; // letzter Raum, zum Zurückkommen
 const OWN = 'plyon.eigen'; // was jeder nur für sich einstellt, z. B. { ansicht: '2D' } (Schach schreibt es auch selbst)
@@ -74,7 +76,7 @@ export function createOnline({ find, card, color, onGame, onRoom, onStart, onClo
     const last = read(ROOM), back = last?.game === g.id && Date.now() - last.at < 864e5 && CODE.test(last.code)
       ? [el('button', { className: 'link', type: 'button', textContent: `Zurück in Raum ${last.code}`, onclick: () => onRoom(last.code) })] : [];
     view('Mit Freunden spielen',
-      el('p', { textContent: counts.length > 1 ? `${g.title}: Wie viele seid ihr?` : `${g.title} spielt ihr ${COUNT[n]}. Mach einen Raum auf und schick den Link herum.` }),
+      el('p', { textContent: counts.length > 1 ? `${g.title}: Wie viele seid ihr?` : `${g.title} spielt ihr ${COUNT[n]}. Mach einen Raum auf und lad deine Freunde ein.` }),
       ...(counts.length > 1 ? [pick] : []),
       form('Raum aufmachen', async () => { const r = await call('POST', 'rooms', { id: g.id, n }); if (root === mine) onRoom(r.code, name); }),
       ...back,
@@ -112,32 +114,41 @@ export function createOnline({ find, card, color, onGame, onRoom, onStart, onClo
     view('Das klappt nicht', el('p', { textContent: text }), el('button', { className: 'btn', textContent: 'Zurück', onclick: onClose }));
   }
 
-  // Warteraum mit Code und Teilen
+  // Warteraum: Der Host lädt Freunde ein, stellt ein und startet
   function waiting() {
-    const url = `${location.origin}${location.pathname}#raum=${code}`, share = { title: 'Plyon Games', text: `Spiel mit mir ${game.title} (${COUNT[seatsN]})! Raum ${code}`, url };
-    const done = status(); done.classList.add('good');
-    const copy = async () => {
-      try { await navigator.clipboard.writeText(url); done.textContent = 'Link kopiert. Jetzt nur noch verschicken.'; }
-      catch { done.textContent = url; }
-    };
-    const canShare = !!navigator.share && (!navigator.canShare || navigator.canShare(share));
-    view('Raum ist offen', el('p', { className: 'lobby-code', textContent: code, ariaLabel: `Code ${[...code].join(' ')}` }),
-      el('div', { className: 'lobby-row' },
-        ...(canShare ? [el('button', { className: 'btn gold', textContent: 'Teilen', onclick: () => navigator.share(share).catch(e => e.name === 'AbortError' || copy()) })] : []),
-        el('button', { className: canShare ? 'btn' : 'btn gold', textContent: 'Link kopieren', onclick: copy })),
-      done, el('ul', { className: 'lobby-seats' }), el('div', { className: 'lobby-set' }),
+    view('Raum ist offen', el('ul', { className: 'lobby-seats' }), el('div', { className: 'lobby-friends', hidden: true }), el('div', { className: 'lobby-set' }),
       el('button', { className: 'btn gold lobby-start', textContent: 'Spiel starten', hidden: true, onclick: () => send({ t: 'start', settings: chosen() }) }),
-      el('p', { className: 'lobby-note', role: 'status' }));
-    rows = null; seats();
-    root.querySelector('.gold').focus({ preventScroll: true });
+      el('p', { className: 'lobby-note', role: 'status' }), el('p', { className: 'lobby-code', textContent: `Raumcode ${code}` }));
+    rows = null; refresh(); seats();
+    root.querySelector('.detail-close').focus({ preventScroll: true });
   }
+  // Freunde zum Einladen, nur beim Host und solange ein Platz frei ist
+  function guests() {
+    const box = panel?.querySelector('.lobby-friends');
+    if (!box) return;
+    box.hidden = !room || room.status !== 'wait' || room.seat !== room.host || room.players.every(Boolean);
+    if (box.hidden) return box.replaceChildren();
+    const s = friends(), here = new Set(room.players.map(p => p?.name)), all = [...s.friends].sort((a, b) => b.on - a.on), held = document.activeElement?.closest?.('.lobby-friends li')?.dataset.gid;
+    const status = box.querySelector('.status') ?? el('p', { className: 'status', role: 'status' });
+    box.replaceChildren(el('h3', { textContent: 'Freunde einladen' }), ...(all.length ? [el('ul', { className: 'soz-list' }, ...all.map(f => {
+      const asked = s.invited.some(i => i.gid === f.gid && i.code === code), b = el('button', { type: 'button', className: asked ? 'btn small' : 'btn small gold', textContent: asked ? 'Eingeladen' : 'Einladen', disabled: asked, onclick: async () => {
+        b.disabled = true; status.textContent = '';
+        try { await invite(f.gid, code); } catch (e) { b.disabled = false; status.textContent = e.message; }
+      } });
+      const li = el('li', { className: f.on ? 'on' : 'off' }, friendFace(f), el('div', {}, el('strong', { textContent: f.nick }), el('small', { textContent: f.on ? 'online' : 'offline' })), here.has(f.nick) ? el('span', { className: 'soz-here', textContent: 'ist im Raum' }) : b);
+      li.dataset.gid = f.gid; return li;
+    }))] : [el('p', { className: 'konto-note', textContent: loaded() ? 'Du hast noch keine Freunde auf Plyon. Füg sie mit ihrer Plyon ID hinzu, dann kannst du sie hier einladen.' : 'Einen Moment …' })]),
+      ...(loaded() ? [el('button', { type: 'button', className: all.length ? 'link' : 'btn gold', textContent: all.length ? 'Noch jemanden hinzufügen' : 'Freund hinzufügen', onclick: () => openSocial('asks') })] : []), status);
+    if (held) box.querySelector(`[data-gid="${held}"] button`)?.focus({ preventScroll: true });
+  }
+  addEventListener('plyon:freunde', guests);
   function seats() {
     const ul = panel?.querySelector('.lobby-seats');
     if (!ul) return;
     const list = room?.players ?? Array(seatsN).fill(null);
     ul.replaceChildren(...list.map((p, i) => el('li', { className: p?.on ? 'on' : '' }, el('strong', { textContent: p ? p.name + (i === room.seat ? ' (du)' : '') : 'Freier Platz' }), p ? (p.on ? 'ist da' : 'kommt gleich zurück') + (i === room.host ? ', Host' : '') : 'wartet')));
     const go = panel.querySelector('.lobby-start'), host = !!room && room.seat === room.host, all = list.every(p => p?.on), free = list.filter(p => !p).length;
-    go.hidden = !host; go.disabled = !all; options(host);
+    go.hidden = !host; go.disabled = !all; options(host); guests();
     const away = list.filter(p => p && !p.on).map(p => p.name).join(' und ');
     panel.querySelector('.lobby-note').textContent = !room ? 'Verbinde …' : free ? `Noch ${free === 1 ? 'ein Platz' : `${free} Plätze`} frei.` : away ? `${away} ist gerade weg.`
       : host ? 'Alle da! Du kannst starten.' : `Alle da! ${room.players[room.host]?.name ?? 'Der Host'} startet das Spiel.`;
@@ -220,6 +231,7 @@ export function createOnline({ find, card, color, onGame, onRoom, onStart, onClo
     write(ROOM, { code, game: r.game, at: Date.now() });
     if (r.status === 'wait') return seats();
     if (first) {
+      if (r.round === 1) recall();
       round = r.round; outbox = []; frame = null; ready = false;
       quiet(); lead = r.lead; got = r.log;
       const c = root ? cart : null; seats();
@@ -306,10 +318,13 @@ export function createOnline({ find, card, color, onGame, onRoom, onStart, onClo
     say(away.length ? `${away.join(' und ')} ist gerade weg. Der Spielstand bleibt.` : '');
   }
 
+  // Gestartet oder zugemacht: Offene Einladungen gelten nicht mehr
+  function recall() { if (friends().invited.some(i => i.code === code)) uninvite(code).catch(e => console.warn(e.message)); }
+
   // Fenster weg, sobald das Modul in der Konsole steckt
   function hideLobby() { root?.remove(); root = panel = cart = rows = null; }
   function close() {
-    if (room?.status === 'wait') send({ t: 'leave' }); // Platz wieder frei
+    if (room?.status === 'wait') { recall(); send({ t: 'leave' }); } // Platz wieder frei
     stop(); hideLobby(); quiet();
     code = ''; room = frame = note = null; round = ver = tries = 0; ready = over = opened = false; outbox = [];
   }

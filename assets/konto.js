@@ -1,5 +1,5 @@
 // Plyon Account: Kreis oben rechts mit Pop-up (Anmelden, Account erstellen, Angaben ändern). Schritt für Schritt, jede Seite schiebt sich weiter.
-// Oben links bekommt ein Operator den Knopf zur Verwaltung (leitung.js). Wer angemeldet ist, weiß api.js.
+// Ein Operator hat darin auch den Knopf zur Verwaltung (leitung.js). Wer angemeldet ist, weiß api.js.
 import { call, keepAccount, me, signIn, signOut } from './api.js';
 import { area } from './areas.js';
 import { openLead } from './leitung.js';
@@ -19,14 +19,13 @@ export function face(a, className = '') {
 }
 
 // shut(): Ohne Account geht hier nichts. Dann steht das Pop-up fest auf der Seite, bis man angemeldet ist (app.js, Klasse "zu").
-export function createAccount({ corner, lead, shut }) {
+export function createAccount({ corner, shut }) {
   let panel = null, asked = false, page = null;
 
   function paint() {
     const a = me();
     corner.hidden = false; corner.replaceChildren(face(a));
     corner.setAttribute('aria-label', a ? `Dein Account: ${a.nick}` : 'Anmelden oder Account erstellen'); corner.title = a ? a.nick : 'Anmelden';
-    lead.hidden = !a?.op; document.documentElement.classList.toggle('op', !!a?.op);
   }
   // Der Stand vom Server gilt: Name oder Rechte können sich woanders geändert haben
   async function renew() {
@@ -60,7 +59,6 @@ export function createAccount({ corner, lead, shut }) {
   }
   addEventListener('pointerdown', e => { if (panel && !panel.hidden && !panel.contains(e.target) && !corner.contains(e.target)) close(); }, true);
   corner.onclick = () => panel && !panel.hidden ? close() : open();
-  lead.onclick = () => { close(); openLead(lead); };
 
   // Nächste Seite: build() liefert den Inhalt, dir 1 schiebt weiter, -1 zurück
   function show(build, dir = 0) {
@@ -203,7 +201,8 @@ export function createAccount({ corner, lead, shut }) {
     const row = (label, value, btn, go) => el('div', { className: 'konto-row' }, el('div', {}, el('span', { textContent: label }), el('strong', { textContent: value })), el('button', { type: 'button', className: 'btn small', textContent: btn, onclick: go }));
     const copy = async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText(a.gid); b.textContent = 'Kopiert'; } catch { b.textContent = 'Geht nicht'; } setTimeout(() => { b.textContent = 'ID kopieren'; }, 1600); };
     return [el('div', { className: 'konto-me' }, el('button', { type: 'button', className: 'konto-pic', ariaLabel: 'Profilbild ändern', onclick: () => show(picture, 1) }, face(a, 'big')), el('button', { type: 'button', className: 'link', textContent: 'Profilbild ändern', onclick: () => show(picture, 1) })),
-      row('Nutzername', a.nick, 'Nutzername ändern', () => show(newNick, 1)), row('E-Mail', a.email, 'E-Mail ändern', () => show(newMail, 1)), row('Passwort', '••••••••', 'Passwort ändern', () => show(newPass, 1)), row('Games ID', a.gid, 'ID kopieren', copy),
+      row('Nutzername', a.nick, 'Nutzername ändern', () => show(newNick, 1)), row('E-Mail', a.email, 'E-Mail ändern', () => show(newMail, 1)), row('Passwort', '••••••••', 'Passwort ändern', () => show(newPass, 1)), row('Plyon ID', a.gid, 'ID kopieren', copy),
+      ...(a.op ? [el('button', { type: 'button', className: 'btn konto-lead', textContent: 'Verwaltung öffnen', onclick: () => { close(); openLead(corner); } })] : []),
       el('div', { className: 'konto-foot' }, el('button', { type: 'button', className: 'link', textContent: 'Abmelden', onclick: async () => { try { await call('POST', 'account/logout', {}); } catch (e) { console.warn(e.message); } signOut(); } }),
         ...(a.op ? [] : [el('button', { type: 'button', className: 'link', textContent: 'Account löschen', onclick: () => show(remove, 1) })]))];
   }

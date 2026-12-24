@@ -34,7 +34,7 @@ export class Room extends DurableObject {
   async info(token) {
     if (!this.r) return null;
     const user = await userOf(token), { code, game, n, seats } = this.r;
-    return { code, game, n, players: seats.filter(Boolean).map(s => s.name), mine: !!user && seats.some(s => s?.user === user), full: seats.every(Boolean) };
+    return { code, game, n, players: seats.filter(Boolean).map(s => s.name), mine: !!user && seats.some(s => s?.user === user), full: seats.every(Boolean), host: !!user && seats[this.hostSeat()]?.user === user };
   }
   /* Live-Nachrichten: { i, from, to ('all' oder Platz), data, at }. heard: wann zuletzt etwas von einem Platz kam, seen: seine letzte Nummer */
   newLog() { this.log = { id: Math.random().toString(36).slice(2), n: 0, size: 0, list: [], seen: {}, heard: {} }; }

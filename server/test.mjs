@@ -238,6 +238,39 @@ test('Sterne, Kommentare, Meldungen, Admin, Räume', { timeout: 60_000 }, async 
   assert.equal('codes' in (await adm('GET', 'backup')), false);
   assert.equal((await adm('POST', 'mail', { on: false })).on, false); assert.ok((await post('login', { email: 'lea2@x.de', password: 'geheim-lea' })).token);
 
+  // Freunde: Anfrage über die Plyon ID, annehmen, online, einladen
+  const fr = (as, path = '', body, method = 'POST') => call(method, 'friends' + path, { as, ...(method === 'POST' && { body }) }), sicht = as => call('GET', 'friends', { as });
+  const F = {}; for (const [k, nick] of [['u', 'Ute'], ['v', 'Veit'], ['w', 'Wim']]) { const x = await call('POST', 'account/register', { as: '', ip: '8.3.3.' + k.charCodeAt(0), body: { first: nick, last: 'Test', email: `${k}@freunde.de`, password: 'geheim-' + k, nick } }); F[k] = { t: x.token, gid: x.account.gid }; }
+  const offen = as => new Promise((ok, no) => {
+    const ws = new WebSocket(`${BASE.replace('http', 'ws')}/api/friends/ws`, { headers: { origin: SITE } }), p = { ws, all: [] };
+    p.until = async f => { for (let i = 0; i < 100; i++) { const m = p.all.at(-1); if (m && f(m)) return m; await new Promise(r => setTimeout(r, 30)); } assert.fail('kam nicht an: ' + f + ' ' + JSON.stringify(p.all.at(-1))); };
+    ws.onopen = () => { ws.send(JSON.stringify({ t: 'hi', token: as })); ok(p); }; ws.onmessage = e => p.all.push(JSON.parse(e.data)); ws.onerror = no;
+  });
+  assert.equal((await sicht('')).status, 401); assert.equal((await fr(F.u.t, '', { gid: 'quatsch' })).status, 400); assert.equal((await fr(F.u.t, '', { gid: F.u.gid })).status, 400);
+  const ute = await offen(F.u.t), veit = await offen(F.v.t); await ute.until(m => m.t === 'state' && !m.friends.length); await veit.until(m => m.t === 'state');
+  await (await offen('s' + '0'.repeat(64))).until(m => m.t === 'out');
+  r = await fr(F.u.t, '', { gid: F.v.gid.replace('-', ' ') }); assert.deepEqual([r.asked, r.friends], [[{ gid: F.v.gid, nick: 'Veit' }], []]);
+  await veit.until(m => m.asks[0]?.nick === 'Ute'); assert.equal((await fr(F.u.t, '', { gid: F.v.gid })).status, 409); assert.equal((await fr(F.u.t, '/accept', { gid: F.v.gid })).status, 404);
+  assert.equal(/email|Test|first|last/.test(JSON.stringify(await sicht(F.v.t))), false); // echte Namen und Adressen gehen niemanden etwas an
+  r = await fr(F.v.t, '/accept', { gid: F.u.gid }); assert.deepEqual(r.friends, [{ gid: F.u.gid, nick: 'Ute', pic: '', on: true }]); await ute.until(m => m.friends[0]?.on && !m.asked.length);
+  await call('PUT', 'account', { as: F.v.t, body: { pic: 'data:image/png;base64,' + 'QUJDREVGR0hJSktM'.repeat(20) } }); const teil = (await ute.until(m => m.friends[0].pic)).friends[0].pic;
+  const bild = v => fetch(`${BASE}/api/pic/${F.v.gid}?v=${encodeURIComponent(v)}`); assert.deepEqual([(await bild(teil)).status, (await bild(teil)).headers.get('content-type'), (await bild('')).status, (await bild('falsch')).status], [200, 'image/png', 404, 404]);
+  // Beide fragen einander: gleich Freunde. Ablehnen und zurückziehen gehen über dieselbe Adresse
+  await fr(F.w.t, '', { gid: F.u.gid }); r = await fr(F.u.t, '', { gid: F.w.gid }); assert.deepEqual(r.friends.map(f => [f.nick, f.on]), [['Veit', true], ['Wim', false]]);
+  r = await fr(F.u.t, '/' + F.w.gid, 0, 'DELETE'); assert.equal(r.friends.length, 1); assert.equal((await sicht(F.w.t)).friends.length, 0);
+  // Einladen darf nur der Host, und nur Freunde
+  const raum = (await call('POST', 'rooms', { body: { id: 'zu-zweit/duell', n: 2 } })).code, lade = (as, gid, key, code = raum) => fr(as, '/invite', { gid, code, key });
+  assert.equal((await lade(F.u.t, F.v.gid, user('a'))).status, 403); // noch sitzt niemand im Raum
+  const platz = new WebSocket(`${BASE.replace('http', 'ws')}/api/rooms/${raum}/ws`, { headers: { origin: SITE } }); await new Promise(ok => { platz.onmessage = ok; platz.onopen = () => platz.send(JSON.stringify({ t: 'join', key: user('a'), name: 'Ute' })); });
+  assert.deepEqual([(await lade(F.u.t, F.v.gid, user('b'))).status, (await lade(F.u.t, F.w.gid, user('a'))).status, (await lade(F.u.t, F.v.gid, user('a'), 'BBBBBB')).status], [403, 403, 404]);
+  r = await lade(F.u.t, F.v.gid, user('a')); assert.deepEqual(r.invited, [{ gid: F.v.gid, code: raum }]);
+  let da = await veit.until(m => m.invites[0]); assert.deepEqual([da.invites[0].nick, da.invites[0].code, da.invites[0].game], ['Ute', raum, 'zu-zweit/duell']);
+  await fr(F.w.t, '/uninvite', { code: raum }); assert.equal((await sicht(F.v.t)).invites.length, 1); // Fremde können keine Einladung löschen
+  await fr(F.v.t, '/uninvite', { code: raum }); await ute.until(m => !m.invited.length); platz.close();
+  // Verbindung weg: offline. Sicherung nimmt Freunde mit. Account weg: Freund weg
+  veit.ws.close(); await ute.until(m => m.friends[0].on === false); assert.equal((await adm('GET', 'backup')).friends.length, 1);
+  await call('POST', 'account/delete', { as: F.v.t, body: { password: 'geheim-v' } }); await ute.until(m => !m.friends.length); ute.ws.close();
+
   // Räume
   assert.equal((await call('POST', 'rooms', { body: { id: 'arcade/snake', n: 2 } })).status, 400);
   const { code } = await call('POST', 'rooms', { body: { id: 'zu-zweit/duell', n: 2 } });

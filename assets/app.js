@@ -11,6 +11,7 @@ import { createOnline, readCode } from './online.js';
 import { PIXEL_STAR, STAR, calm, el, paintFav, touch } from './parts.js';
 import { askProblem } from './problem.js';
 import { report } from './scores.js';
+import { createSocial } from './soziales.js';
 
 const $ = id => document.getElementById(id);
 const HOME = { modern: '', arcade: '#arcade' }, NAME = { modern: 'Plyon Games', arcade: 'Plyon Games Arcade' };
@@ -240,7 +241,11 @@ addEventListener('popstate', () => route());
 addEventListener('keydown', e => { if (e.key === 'Escape' && (view().game || online.open) && !current && !starting) back(); });
 new ResizeObserver(fit).observe($('stage'));
 
-if (!LOCAL) createAccount({ corner: $('konto'), lead: $('leitung'), shut });
+if (!LOCAL) {
+  createAccount({ corner: $('konto'), shut });
+  // Eingeladen: gleich hinein, der Name steht ja fest
+  createSocial({ button: $('soziales'), room: () => online.code, onJoin: code => { if (starting || online.code === code) return; history.pushState({ in: true }, '', '#raum=' + code); route(null, me()?.nick); } });
+}
 
 wearArea(area());
 view().enter();

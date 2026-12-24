@@ -26,6 +26,15 @@ export default {
 
     // Schreiben darf nur unsere Seite (oder die Admin-Seite auf diesem Server)
     if (req.method !== 'GET' && origin !== env.SITE && origin !== url.origin) return send(403, { error: 'Falsche Seite' });
+    if (url.pathname === '/api/friends/ws') {
+      if (origin !== env.SITE) return send(403, { error: 'Falsche Seite' });
+      return req.headers.get('upgrade') === 'websocket' ? env.STORE.get(env.STORE.idFromName('main'), { locationHint: 'weur' }).fetch(req) : send(426, { error: 'Nur als WebSocket' });
+    }
+    const pic = url.pathname.match(/^\/api\/pic\/(\d{4}-\d{4})$/)?.[1];
+    if (pic && req.method === 'GET') {
+      const [, type, data] = (await env.STORE.get(env.STORE.idFromName('main'), { locationHint: 'weur' }).pic(pic, url.searchParams.get('v') ?? '')).match(/^data:(image\/(?:webp|jpeg|png));base64,(.+)$/) ?? [];
+      return data ? new Response(Uint8Array.from(atob(data), c => c.charCodeAt(0)), { headers: { 'content-type': type, 'x-content-type-options': 'nosniff', 'cache-control': 'public, max-age=604800', 'cross-origin-resource-policy': 'cross-origin' } }) : send(404, { error: 'Kein Bild' });
+    }
     // Räume: api/rooms/<code> zeigt, wer da ist, api/rooms/<code>/ws ist die Verbindung zur Partie
     const [, code, live] = url.pathname.match(/^\/api\/rooms\/([^/]+)(\/ws)?$/) ?? [];
     if (code && req.method === 'GET') {

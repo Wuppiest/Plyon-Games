@@ -1,5 +1,6 @@
 import { DurableObject } from 'cloudflare:workers';
 import { Accounts, COLS, SESSION, join, userOfAccount } from './accounts.js';
+import { Friends } from './friends.js';
 import { ready, send } from './mail.js';
 import { DAY, LINK, MIN, clean, fail, newCode, sha, userOf } from './util.js';
 
@@ -22,12 +23,23 @@ export class Store extends DurableObject {
       CREATE TABLE IF NOT EXISTS bugs (id INTEGER PRIMARY KEY AUTOINCREMENT, game TEXT, text TEXT, info TEXT, at INTEGER);
       CREATE TABLE IF NOT EXISTS limits (key TEXT PRIMARY KEY, n INTEGER, until INTEGER) WITHOUT ROWID;
       CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT) WITHOUT ROWID;`);
-    this.accounts = new Accounts(this);
+    this.accounts = new Accounts(this); this.friends = new Friends(this);
     this.sql.exec("INSERT OR IGNORE INTO meta VALUES ('salt', ?)", crypto.randomUUID() + crypto.randomUUID());
     this.salt = this.one("SELECT v FROM meta WHERE k = 'salt'").v;
     ctx.waitUntil(ctx.storage.getAlarm().then(a => a ?? ctx.storage.setAlarm(Date.now() + MIN)));
   }
   one(q, ...a) { return this.sql.exec(q, ...a).toArray()[0]; }
+
+  // Verbindung für Freunde: eine je offener Seite, sie schläft, solange nichts passiert
+  async fetch(req) {
+    try { this.limit(`w:${(await sha(this.salt + (req.headers.get('cf-connecting-ip') ?? 'lokal'))).slice(0, 32)}`, 200, 10 * MIN); } catch { return new Response(null, { status: 429 }); }
+    return this.friends.accept();
+  }
+  webSocketMessage(ws, raw) { return this.friends.message(ws, raw); }
+  webSocketClose(ws) { try { ws.close(1000); } catch { /* schon zu */ } this.friends.gone(ws); }
+  webSocketError(ws) { this.friends.gone(ws); }
+  // Profilbild für Freundeslisten, eigene Adresse, damit der Browser es sich merken kann. part: siehe friends.js
+  pic(gid, part) { return this.one('SELECT data FROM pics p JOIN accounts a ON a.id = p.account WHERE a.gid = ? AND substr(data, length(data) / 2, 24) = ?', gid, part)?.data ?? ''; }
 
   async handle(r) {
     try { return [200, await this.route(r)]; }
@@ -41,6 +53,7 @@ export class Store extends DurableObject {
     // Angemeldet zählt der Account, sonst der zufällige Schlüssel im Browser
     const me = await this.accounts.who(token), user = me ? userOfAccount(me.id) : await userOf(token);
     let m;
+    if (method === 'GET' && path === 'friends') return this.friends.route(method, '', body, me ?? fail(401, 'Du bist nicht mehr angemeldet'));
     if (method === 'GET' && path === 'game') { await this.known(query.id); return this.game(query.id, user, Number(query.before) || 0); }
     if (method === 'GET' && path === 'totals') return Object.fromEntries(this.sql.exec('SELECT game, sum, n FROM totals WHERE n > 0').toArray().map(t => [t.game, [average(t), t.n]]));
     if (method === 'GET' && path === 'scores') { const low = await this.board(query.id, query.mode ?? ''); return this.scores(query.id, query.mode ?? '', low, user); }
@@ -48,6 +61,7 @@ export class Store extends DurableObject {
     if (!user) fail(401, SESSION.test(token) ? 'Du bist nicht mehr angemeldet' : 'Kein Schlüssel');
     const signed = () => me ?? fail(401, 'Melde dich dafür mit deinem Plyon Account an');
 
+    if (path === 'friends' || path.startsWith('friends/')) return this.friends.route(method, path.slice(8), body, signed());
     if (method === 'PUT' && path === 'rating') {
       const s = body.stars;
       if (!Number.isInteger(s) || s < 1 || s > 5) fail(400, 'Bitte 1 bis 5 Sterne');
@@ -173,10 +187,10 @@ export class Store extends DurableObject {
   // Jede Stunde: abgelaufene Zähler weg, damit keine Spuren von Anschlüssen liegen bleiben, und einmal am Tag eine Sicherung
   async alarm() {
     await this.ctx.storage.setAlarm(Date.now() + 60 * MIN); // zuerst, damit ein Fehler die Kette nicht abreißt
-    this.sql.exec('DELETE FROM limits WHERE until <= ?', Date.now()); this.sql.exec('DELETE FROM sessions WHERE until <= ?', Date.now()); this.sql.exec('DELETE FROM codes WHERE until <= ?', Date.now());
+    this.sql.exec('DELETE FROM limits WHERE until <= ?', Date.now()); this.sql.exec('DELETE FROM sessions WHERE until <= ?', Date.now()); this.sql.exec('DELETE FROM codes WHERE until <= ?', Date.now()); this.friends.tidy();
     if (this.one("SELECT v FROM meta WHERE k = 'backup'")?.v !== today()) await this.backup();
   }
-  dump() { return { at: new Date().toISOString(), ...Object.fromEntries(['accounts', 'ratings', 'comments', 'scores'].map(t => [t, this.sql.exec(`SELECT * FROM ${t}`).toArray()])) }; }
+  dump() { return { at: new Date().toISOString(), ...Object.fromEntries(['accounts', 'friends', 'ratings', 'comments', 'scores'].map(t => [t, this.sql.exec(`SELECT * FROM ${t}`).toArray()])) }; }
   get safe() { return this.env.BACKUP.get(this.env.BACKUP.idFromName('main'), { locationHint: 'weur' }); }
   async backup() {
     const d = this.dump();
@@ -186,7 +200,7 @@ export class Store extends DurableObject {
   // Holt zurück, was seit der Sicherung fehlt. Was es noch gibt, bleibt wie es ist.
   restore(d) {
     this.ctx.storage.transactionSync(() => {
-      for (const [t, cols] of Object.entries({ accounts: COLS, ratings: ['game', 'user', 'stars', 'at'], comments: ['id', 'game', 'user', 'name', 'text', 'at', 'hidden', 'checked'], scores: ['game', 'mode', 'user', 'name', 'pts', 'at'] }))
+      for (const [t, cols] of Object.entries({ accounts: COLS, friends: ['a', 'b', 'ok', 'at'], ratings: ['game', 'user', 'stars', 'at'], comments: ['id', 'game', 'user', 'name', 'text', 'at', 'hidden', 'checked'], scores: ['game', 'mode', 'user', 'name', 'pts', 'at'] }))
         for (const row of d[t] ?? []) this.sql.exec(`INSERT OR IGNORE INTO ${t} (${cols}) VALUES (${cols.map(() => '?')})`, ...cols.map(c => row[c]));
       this.sql.exec('DELETE FROM totals'); this.sql.exec('INSERT INTO totals SELECT game, SUM(stars), COUNT(*) FROM ratings GROUP BY game');
     });

@@ -113,6 +113,7 @@ export class Accounts {
   // Account weg, mit allem, was dazugehört
   drop(id) {
     const user = userOfAccount(id);
+    const friends = this.s.friends.drop(id);
     this.s.ctx.storage.transactionSync(() => {
       this.unrate(user);
       this.sql.exec('DELETE FROM reports WHERE comment IN (SELECT id FROM comments WHERE user = ?)', user);
@@ -120,6 +121,7 @@ export class Accounts {
       for (const t of ['sessions', 'pics']) this.sql.exec(`DELETE FROM ${t} WHERE account = ?`, id);
       this.sql.exec('DELETE FROM accounts WHERE id = ?', id);
     });
+    this.s.friends.push(friends);
   }
   free(field, value, but = 0) {
     if (this.one(`SELECT 1 x FROM accounts WHERE ${field} = ? AND id <> ?`, value, but)) fail(409, field === 'email' ? 'Mit dieser E-Mail-Adresse gibt es schon einen Account' : 'Diesen Nutzernamen gibt es schon');
@@ -228,11 +230,13 @@ export class Accounts {
         const pass = await seal(body.pass), hash = await sha(token);
         this.sql.exec('UPDATE accounts SET pass = ? WHERE id = ?', pass, me.id);
         this.sql.exec('DELETE FROM sessions WHERE account = ? AND hash <> ?', me.id, hash); // andere Geräte müssen sich neu anmelden
+        s.friends.out(me.id);
       } else if (body.pic === '') this.sql.exec('DELETE FROM pics WHERE account = ?', me.id);
       else if ('pic' in body) {
         if (typeof body.pic !== 'string' || body.pic.length > BIG - 100 || !/^data:image\/(webp|jpeg|png);base64,[A-Za-z0-9+/]+=*$/.test(body.pic)) fail(400, 'Dieses Bild geht nicht');
         this.sql.exec('INSERT OR REPLACE INTO pics VALUES (?, ?)', me.id, body.pic);
       } else fail(400, 'Nichts zu ändern');
+      if ('nick' in body || 'pic' in body) s.friends.push([me.id, ...s.friends.circle(me.id)]);
       return this.view(me.id);
     }
     fail(404, 'Nicht gefunden');
@@ -258,7 +262,7 @@ export class Accounts {
     if (a.op && !full) fail(403, 'Das ist ein Operator-Account');
     if (method === 'DELETE') { this.drop(id); return { ok: true }; }
     if (method !== 'POST') fail(404, 'Nicht gefunden');
-    const out = () => this.sql.exec('DELETE FROM sessions WHERE account = ?', id);
+    const out = () => { this.sql.exec('DELETE FROM sessions WHERE account = ?', id); this.s.friends.out(id); };
     if ('ban' in body) { // Tage, -1 für immer, 0 wieder frei
       if (!Number.isInteger(body.ban) || body.ban < -1 || body.ban > 3650) fail(400, 'Diese Dauer geht nicht');
       this.sql.exec('UPDATE accounts SET ban = ?, reason = ? WHERE id = ?', body.ban < 0 ? EVER : body.ban ? now + body.ban * DAY : 0, body.ban ? [...clean(body.reason, false)].slice(0, 200).join('') : '', id);

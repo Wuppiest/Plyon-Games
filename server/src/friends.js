@@ -1,0 +1,141 @@
+// Freunde: Anfragen über die Plyon ID, wer gerade online ist, Einladungen in Räume. Gehört zum Store, eine Datenbank für alles.
+// Jede offene Seite hält eine Verbindung. Der Server schickt darüber immer den ganzen Stand, sobald sich für jemanden etwas ändert.
+import { CODE, DAY, MIN, fail } from './util.js';
+
+const FRESH = 100_000; // so alt darf das letzte Lebenszeichen sein, Seiten im Hintergrund melden sich nur jede Minute
+const VALID = 15 * MIN, MOST = 200, OPEN = 30;
+const GID = /^\d{4}-\d{4}$/;
+
+export class Friends {
+  constructor(store) {
+    this.s = store; this.sql = store.sql; this.ctx = store.ctx; this.speed = new Map();
+    // a hat b gefragt, ok = 1: angenommen. Jedes Paar steht nur einmal da.
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS friends (a INTEGER, b INTEGER, ok INTEGER DEFAULT 0, at INTEGER, PRIMARY KEY (a, b)) WITHOUT ROWID;
+      CREATE INDEX IF NOT EXISTS friends_b ON friends (b);
+      CREATE TABLE IF NOT EXISTS invites (room TEXT, guest INTEGER, giver INTEGER, game TEXT, at INTEGER, PRIMARY KEY (room, guest)) WITHOUT ROWID;`);
+    this.ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong')); // weckt den Server nicht auf
+  }
+  one(...a) { return this.s.one(...a); }
+  pair(x, y) { return this.one('SELECT a, b, ok FROM friends WHERE (a = ? AND b = ?) OR (a = ? AND b = ?)', x, y, y, x); }
+  circle(id) { return this.sql.exec('SELECT CASE WHEN a = ? THEN b ELSE a END AS id FROM friends WHERE ok = 1 AND (a = ? OR b = ?)', id, id, id).toArray().map(r => r.id); }
+
+  /* Verbindungen. except: geht gerade zu */
+  present(except) {
+    const on = new Set(), now = Date.now();
+    for (const ws of this.ctx.getWebSockets()) {
+      const { id, at } = ws.deserializeAttachment() ?? {};
+      if (id && ws !== except && ws.readyState === 1 && now - Math.max(at, this.ctx.getWebSocketAutoResponseTimestamp(ws)?.getTime() ?? 0) < FRESH) on.add(id);
+    }
+    return on;
+  }
+  push(ids, except) {
+    const want = new Set(ids), on = this.present(except), texts = new Map();
+    for (const ws of this.ctx.getWebSockets()) {
+      const { id } = ws.deserializeAttachment() ?? {};
+      if (!want.has(id) || ws === except) continue;
+      if (!texts.has(id)) texts.set(id, JSON.stringify({ t: 'state', ...this.state(id, on) }));
+      try { ws.send(texts.get(id)); } catch { /* schon zu */ }
+    }
+  }
+  state(id, on = this.present()) {
+    // pic ist nur ein Stück aus dem Bild. Wer es kennt, bekommt das ganze (api/pic), Raten geht nicht.
+    const who = r => ({ gid: r.gid, nick: r.nick, pic: r.pic ?? '' }), cols = 'a.id, a.gid, a.nick, (SELECT substr(data, length(data) / 2, 24) FROM pics WHERE account = a.id) AS pic';
+    const list = this.sql.exec(`SELECT ${cols}, f.a AS asker, f.ok, f.at FROM friends f JOIN accounts a ON a.id = CASE WHEN f.a = ? THEN f.b ELSE f.a END WHERE f.a = ? OR f.b = ? ORDER BY a.nickkey`, id, id, id).toArray();
+    const inv = (mine, other) => this.sql.exec(`SELECT ${cols}, i.room, i.game, i.at FROM invites i JOIN accounts a ON a.id = i.${other} WHERE i.${mine} = ? AND i.at > ? ORDER BY i.at DESC`, id, Date.now() - VALID).toArray();
+    return {
+      friends: list.filter(r => r.ok).map(r => ({ ...who(r), on: on.has(r.id) })),
+      asks: list.filter(r => !r.ok && r.asker !== id).map(who), asked: list.filter(r => !r.ok && r.asker === id).map(r => ({ gid: r.gid, nick: r.nick })),
+      invites: inv('guest', 'giver').map(r => ({ ...who(r), code: r.room, game: r.game, at: r.at })), invited: inv('giver', 'guest').map(r => ({ gid: r.gid, code: r.room })),
+    };
+  }
+  accept() {
+    const { 0: client, 1: server } = new WebSocketPair();
+    this.ctx.acceptWebSocket(server); server.serializeAttachment({ at: Date.now() });
+    return new Response(null, { status: 101, webSocket: client });
+  }
+  async message(ws, raw) {
+    const now = Date.now(), sp = this.speed.get(ws);
+    if (!sp || now - sp.at > 10_000) this.speed.set(ws, { at: now, n: 1 }); else if (++sp.n > 20) return this.shut(ws);
+    let m; try { m = JSON.parse(String(raw).slice(0, 500)); } catch { return; }
+    if (m?.t === 'hi') {
+      const a = await this.s.accounts.who(String(m.token));
+      if (!a) return this.shut(ws);
+      const before = this.present(ws).has(a.id);
+      ws.serializeAttachment({ id: a.id, at: now });
+      this.push(before ? [a.id] : [a.id, ...this.circle(a.id)]);
+    } else if (m?.t === 'state') {
+      const { id } = ws.deserializeAttachment() ?? {};
+      if (id) try { ws.send(JSON.stringify({ t: 'state', ...this.state(id) })); } catch { /* schon zu */ }
+    }
+  }
+  shut(ws) { try { ws.send('{"t":"out"}'); ws.close(4001, 'bye'); } catch { /* schon zu */ } }
+  gone(ws) {
+    this.speed.delete(ws);
+    const { id } = ws.deserializeAttachment() ?? {};
+    if (id && !this.present(ws).has(id)) this.push(this.circle(id), ws);
+  }
+  // Gesperrt oder überall abgemeldet: Die offenen Seiten merken es sofort
+  out(id) { for (const ws of this.ctx.getWebSockets()) if (ws.deserializeAttachment()?.id === id) this.shut(ws); }
+  drop(id) {
+    const old = this.sql.exec('SELECT a, b FROM friends WHERE a = ? OR b = ?', id, id).toArray().flatMap(r => [r.a, r.b]).filter(x => x !== id);
+    this.sql.exec('DELETE FROM friends WHERE a = ? OR b = ?', id, id); this.sql.exec('DELETE FROM invites WHERE guest = ? OR giver = ?', id, id);
+    this.out(id); return old;
+  }
+  // Jede Stunde: alte Einladungen weg und Verbindungen, die sich nie angemeldet haben
+  tidy() {
+    this.sql.exec('DELETE FROM invites WHERE at <= ?', Date.now() - VALID);
+    for (const ws of this.ctx.getWebSockets()) { const a = ws.deserializeAttachment(); if (!a?.id && Date.now() - (a?.at ?? 0) > MIN) this.shut(ws); }
+  }
+
+  async route(method, path, body, me) {
+    const { s } = this, tell = other => { this.push([me.id, other]); return this.state(me.id); };
+    if (method === 'GET' && !path) return this.state(me.id);
+    if (method === 'POST' && path === 'uninvite') { // Gast sagt ab, oder der Host startet oder macht den Raum zu
+      const rows = this.sql.exec('DELETE FROM invites WHERE room = ? AND (guest = ? OR giver = ?) RETURNING guest, giver', String(body.code), me.id, me.id).toArray();
+      if (rows.length) this.push(rows.flatMap(r => [r.guest, r.giver]));
+      return this.state(me.id);
+    }
+    const digits = String((method === 'DELETE' ? path : body.gid) ?? '').replace(/\D/g, ''), gid = `${digits.slice(0, 4)}-${digits.slice(4)}`;
+    if (method === 'POST' && !path) s.limit(`fa:${me.id}`, 40, 60 * MIN); // sonst könnte man alle IDs durchprobieren
+    if (!GID.test(gid)) fail(400, 'Eine Plyon ID hat 8 Ziffern, zum Beispiel 1234-5678');
+    const other = this.one('SELECT id, nick, ban FROM accounts WHERE gid = ?', gid);
+    if (!other) fail(404, 'Diese Plyon ID gibt es nicht');
+    const p = this.pair(me.id, other.id), yes = () => this.sql.exec('UPDATE friends SET ok = 1, at = ? WHERE a = ? AND b = ?', Date.now(), p.a, p.b);
+    if (method === 'DELETE') { // Freund entfernen, Anfrage ablehnen oder zurückziehen
+      this.sql.exec('DELETE FROM friends WHERE (a = ? AND b = ?) OR (a = ? AND b = ?)', me.id, other.id, other.id, me.id);
+      this.sql.exec('DELETE FROM invites WHERE (guest = ? AND giver = ?) OR (guest = ? AND giver = ?)', me.id, other.id, other.id, me.id);
+      return tell(other.id);
+    }
+    if (method !== 'POST') fail(404, 'Nicht gefunden');
+    if (!path) {
+      if (other.id === me.id) fail(400, 'Das ist deine eigene Plyon ID');
+      if (p?.ok) fail(409, `${other.nick} ist schon dein Freund`);
+      if (p?.a === me.id) fail(409, `Du hast ${other.nick} schon gefragt`);
+      const n = (q, id) => this.one(`SELECT COUNT(*) n FROM friends WHERE ${q}`, ...Array(q.split('?').length - 1).fill(id)).n;
+      if (n('ok = 1 AND (a = ? OR b = ?)', me.id) >= MOST || n('ok = 0 AND a = ?', me.id) >= OPEN) fail(409, 'Mehr Freunde oder offene Anfragen gehen gerade nicht');
+      if (p) yes(); // beide haben gefragt
+      else {
+        if (n('ok = 0 AND b = ?', other.id) >= 100) fail(409, `${other.nick} hat gerade zu viele offene Anfragen`);
+        s.limit(`fb:${me.id}:${other.id}`, 3, DAY); // wer ablehnt, soll nicht dauernd wieder gefragt werden
+        this.sql.exec('INSERT INTO friends VALUES (?, ?, 0, ?)', me.id, other.id, Date.now());
+      }
+      return tell(other.id);
+    }
+    if (path === 'accept') {
+      if (!p || p.ok || p.a === me.id) fail(404, 'Diese Anfrage gibt es nicht mehr');
+      yes(); return tell(other.id);
+    }
+    if (path === 'invite') {
+      if (!p?.ok) fail(403, 'Einladen kannst du nur Freunde');
+      if (!CODE.test(body.code)) fail(404, 'Diesen Raum gibt es nicht mehr');
+      s.limit(`fi:${me.id}`, 60, 10 * MIN);
+      const room = await s.env.ROOM.get(s.env.ROOM.idFromName(body.code), { locationHint: 'weur' }).info(body.key);
+      if (!room) fail(404, 'Diesen Raum gibt es nicht mehr');
+      if (!room.host) fail(403, 'Einladen kann nur der Host');
+      if (room.full) fail(409, 'Der Raum ist schon voll');
+      this.sql.exec('INSERT OR REPLACE INTO invites VALUES (?, ?, ?, ?, ?)', body.code, other.id, me.id, room.game, Date.now());
+      return tell(other.id);
+    }
+    fail(404, 'Nicht gefunden');
+  }
+}
