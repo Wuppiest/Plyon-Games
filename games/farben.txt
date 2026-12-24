@@ -52,7 +52,7 @@ plaetzchenwirbel: #b8392f #4a1c14
 polarmix: #1c84c6 #0c3f68
 porzellanmaske: #a82428 #2a0c0c
 quakflut: #2f9f72 #adbf97 oben
-riffretter: #1c8fae #645a3e oben
+riffretter: #e2502f #504638 oben
 rodelstern: #cf5a2f #123a6a oben
 sandschlund: #c4622a #4f240e
 schach3d: #2f7a5c #4a4743 oben

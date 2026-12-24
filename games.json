@@ -3614,13 +3614,22 @@
   "title": "Riffretter",
   "category": "Abenteuer",
   "path": "games/abenteuer/riffretter.html",
-  "info": "Tauch durchs Riff, räum es auf und nutz dein Sonar, bevor der Akku leer ist.",
+  "info": "Steuere ein kleines U-Boot mit Pinguin an Bord. Rette Babyfische, räum Müll weg und finde Kristalle: 30 Tauchgänge in fünf Meeresgebieten, dazu die Müllflut, die nie aufhört.",
   "cover": "games/abenteuer/riffretter.webp",
   "wide": "games/abenteuer/riffretter-breit.webp",
   "logo": "games/abenteuer/riffretter-schrift.webp",
   "studio": "Phion Studios",
-  "color": "#1c8fae",
-  "shade": "#645a3e",
+  "board": {
+   "unit": "Müllteile",
+   "modes": [
+    [
+     "flut",
+     "Müllflut"
+    ]
+   ]
+  },
+  "color": "#e2502f",
+  "shade": "#504638",
   "top": true,
   "added": "2026-12-21"
  },
