@@ -4572,13 +4572,13 @@
   "title": "Tiefgrund",
   "category": "Abenteuer",
   "path": "games/abenteuer/tiefgrund.html",
-  "info": "Grab dich mit deinem Bohrer bis zum Herz der Tiefe. Tank und Panzer im Blick behalten und rechtzeitig zurück zur Basis.",
+  "info": "Grab dich mit deinem Bohrer bis zum Herz der Tiefe. Hol Erze und Schatztruhen, erfüll Aufträge und pass auf lockere Felsbrocken auf.",
   "cover": "games/abenteuer/tiefgrund.webp",
   "wide": "games/abenteuer/tiefgrund-breit.webp",
   "logo": "games/abenteuer/tiefgrund-schrift.webp",
   "studio": "Phion Studios",
   "color": "#b0642f",
-  "shade": "#493f25",
+  "shade": "#5c2d15",
   "added": "2026-12-21"
  },
  {

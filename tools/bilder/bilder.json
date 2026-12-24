@@ -65,7 +65,7 @@
  "zu-dritt/strudelstadt": { "t": "Strudel|stadt", "f": "galindo", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#ffffff", "c": "#0f8f98", "n": 0.15, "over": 1, "nc": "#0b5a6e" },
  "arcade/sturmsegler": { "t": "Sturm|segler", "f": "sansita-swashed", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#b02a2a", "c": "#c8383a", "n": 0 },
  "rennen/taxinight": { "t": "Taxi|Night", "f": "righteous", "h": [0.675, 0.42, 1.0], "q": [0.56, 0.55, 1.08], "p": "o", "a": "#ffc81a", "c": "#d9a512", "fx": "brightness(1.25)", "hm": 0.24 },
- "abenteuer/tiefgrund": { "t": "Tief|grund", "f": "paytone-one", "h": [0.5, 0.5, 1], "q": [0.3, 0.42, 1.6], "p": "u", "a": "#ffe2ae", "c": "#b0642f", "flip": 1, "n": 0.3 },
+ "abenteuer/tiefgrund": { "t": "Tief|grund", "f": "paytone-one", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "u", "a": "#ffe2ae", "c": "#b0642f", "n": 0.2 },
  "horror/tiefschicht": { "t": "Tief|schicht", "f": "league-gothic", "h": [0.5, 0.52, 1.15], "q": [0.42, 0.46, 1.15], "p": "u", "a": "#d9ecd2", "c": "#5c8f62", "fx": "brightness(1.4)", "hm": 0.3 },
  "action/vice-legacy": { "t": "Vice|Legacy", "f": "kaushan-script", "h": [0.5, 0.42, 1], "q": [0.45, 0.5, 1.02], "p": "o", "a": "#ffffff", "c": "#e0506a", "n": 0.2, "over": 1 },
  "geschick/wabenpuck": { "t": "Waben|puck", "f": "bungee", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#fff3c4", "c": "#d99a12", "s": "#4a2c04", "n": 0.4, "nc": "#2f5a18" },
