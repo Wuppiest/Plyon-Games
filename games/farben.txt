@@ -65,7 +65,7 @@ shovel-sand: #cf7434 #e4ccac oben
 skizzo: #e8603c #fbfbf8
 sporenstube: #2b9c97 #675338
 strudelstadt: #0f8f98 #475d52 oben
-sturmsegler: #c8383a #cddcef oben
+sturmsegler: #c8383a #c5cfd6 oben
 taxinight: #d9a512 #1a191c oben
 tiefgrund: #b0642f #493f25
 tiefschicht: #5c8f62 #141611

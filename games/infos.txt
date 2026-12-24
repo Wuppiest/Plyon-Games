@@ -23,7 +23,7 @@ shiny-diamond: Dreh mit einem Tipp die Schwerkraft um und flieg durch die Lücke
 snake: Der Klassiker mit Extras: vier Spielarten, vom alten Feld mit Rand über Labyrinthe bis zum Duell gegen eine zweite Schlange.
 sonar: Ein U-Boot im Dunkeln. Dein Ping zeigt kurz die Wände, aber er weckt auch die Seemonster. Finde den Ausgang, bevor die Luft ausgeht.
 stack: Leg Block auf Block, von der Stadt bis ins Weltall. Perfekte Treffer in Folge machen den Turm wieder breiter.
-sturmsegler: Segle durch Wolkenwelten, sammle Kristalle und weich Möwen, Felsen und Gewittern aus. Am Ende wartet der Sturm.
+sturmsegler: Segle durch fünf Himmelswelten, flieg durch Ringe, ramm Wolken mit dem Turbo und bau dein Luftschiff aus. Am Ende wartet der Sturm.
 void: Raumschiff gegen Weltraumwesen: Ziel mit Maus oder Finger, sammel Sterne und besieg alle fünf Wellen einen Boss.
 ambossgrund: Zwei Schmieden, eine Mine mitten in der Lava. Leg die Gleise so, dass die Loren mit dem Erz zu dir rollen.
 bibergraben: Leite das Wasser von der Quelle in deinen Teich. Grab Gräben und versperr dem anderen Biber mit Dämmen den Weg.

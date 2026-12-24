@@ -4522,7 +4522,7 @@
   "title": "Sturmsegler",
   "category": "Action",
   "path": "games/arcade/sturmsegler.html",
-  "info": "Segle durch Wolkenwelten, sammle Kristalle und weich Möwen, Felsen und Gewittern aus. Am Ende wartet der Sturm.",
+  "info": "Segle durch fünf Himmelswelten, flieg durch Ringe, ramm Wolken mit dem Turbo und bau dein Luftschiff aus. Am Ende wartet der Sturm.",
   "cover": "games/arcade/sturmsegler.webp",
   "wide": "games/arcade/sturmsegler-breit.webp",
   "logo": "games/arcade/sturmsegler-schrift.webp",
@@ -4531,7 +4531,7 @@
    "unit": "Meter"
   },
   "color": "#c8383a",
-  "shade": "#cddcef",
+  "shade": "#c5cfd6",
   "top": true,
   "added": "2026-12-21"
  },
