@@ -1114,13 +1114,23 @@
   "title": "Flimmerflure",
   "category": "Horror",
   "path": "games/horror/flimmerflure.html",
-  "info": "Gelbe Flure ohne Ende, und etwas ist mit dir hier drin. Sammle die Lichtsplitter und versteck dich im Dunkeln.",
+  "info": "Gelbe Flure ohne Ende, und etwas ist mit dir hier drin. Sammle Lichtsplitter, lenk es mit Murmeln ab und finde in 20 Leveln den Ausgang.",
   "cover": "games/horror/flimmerflure.webp",
   "wide": "games/horror/flimmerflure-breit.webp",
   "logo": "games/horror/flimmerflure-schrift.webp",
   "studio": "Phion Studios",
-  "color": "#b59a2a",
-  "shade": "#2f2710",
+  "board": {
+   "unit": "Ebenen",
+   "modes": [
+    [
+     "endlos",
+     "Endlosflur"
+    ]
+   ]
+  },
+  "color": "#b8922a",
+  "shade": "#251b05",
+  "top": true,
   "added": "2026-12-21"
  },
  {

@@ -16,7 +16,7 @@ erntetakt: #df842a #dda490 oben
 fabelfutter: #cf3f3a #5f5b52 oben
 faltfeld: #d2602c #7a3a1c
 farbflut: #df2468 #b0b696 oben
-flimmerflure: #b59a2a #2f2710
+flimmerflure: #b8922a #251b05 oben
 fly-a-plane: #2c7fc0 #434842 oben
 folianten: #a8521e #2a150a
 funkenbrecher: #159fd0 #21282f oben
