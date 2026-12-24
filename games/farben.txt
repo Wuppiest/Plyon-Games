@@ -75,7 +75,7 @@ werbinich: #e0532f #16324a
 wichtelglas: #c0392f #402f23 oben
 wolkeninsel: #2f8fdc #1b5fa8 oben
 wolkenwerft: #cf4534 #fdfdfc oben
-wortballon: #e0803a #c6daf5
+wortballon: #d5303a #1b4a86 oben
 wuergranke: #4f8a2c #16240e
 zahnwerk: #b06a22 #544226
 zimmerpirsch: #2f8f5a #1f2a4a oben

@@ -4955,14 +4955,10 @@
   "title": "Wortballon",
   "category": "Puzzle",
   "path": "games/puzzle/wortballon.html",
-  "info": "Rate das Wort und halte deinen Ballon in der Luft. Jeder falsche Buchstabe lässt ihn sinken.",
+  "info": "Rate das Wort und flieg im Heißluftballon von Insel zu Insel. Jeder falsche Buchstabe kostet einen Sandsack.",
   "cover": "games/puzzle/wortballon.webp",
   "wide": "games/puzzle/wortballon-breit.webp",
   "logo": "games/puzzle/wortballon-schrift.webp",
-  "size": [
-   360,
-   560
-  ],
   "studio": "Phion Studios",
   "board": {
    "unit": "Wörter",
@@ -4977,8 +4973,9 @@
     ]
    ]
   },
-  "color": "#e0803a",
-  "shade": "#c6daf5",
+  "color": "#d5303a",
+  "shade": "#1b4a86",
+  "top": true,
   "added": "2026-12-21",
   "options": [
    {
@@ -4993,7 +4990,7 @@
    },
    {
     "key": "fehler",
-    "name": "Fehler bis zum Platzen",
+    "name": "Sandsäcke",
     "values": [
      5,
      8,
