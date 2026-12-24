@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<script src="../../assets/speicher.js"></script>
+<meta charset="utf-8">
+<script src="../../assets/icons.js"></script>
+<script src="../../assets/arcade.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Blitzfänger</title>
+</head>
+<body>
+<script>
+// Mit dem Drachen Blitze einfangen und den Strom in dunkle Stadtviertel bringen. Zu viel Ladung verbrennt den Drachen.
+let D, wolken, blitze, viertel, leben, uhr, regen, welle, schwanz;
+const A = Arcade({
+  name: 'blitzfaenger', titel: 'Blitzfänger', farbe: '#ffe066', flaeche: 82000, form: [.62, 1.5],
+  hilfe: 'Flieg den Drachen unter eine geladene Wolke und fang den Blitz. Dann bring den Strom zu einem dunklen Viertel: Flieg an seine Antenne. Höchstens vier Blitze passen in den Drachen! {Maus bewegen oder Pfeiltasten.|Zieh den Drachen mit dem Finger.}',
+  anzeige: { punkte: 'Punkte', ladung: 'Ladung', leben: 'Leben', rekord: 'Rekord' },
+  start() { const n = A.W > 300 ? 5 : 4; D = { x: A.W / 2, y: A.H * .45, vx: 0, vy: 0, q: 0, weh: 0 }; wolken = []; blitze = []; leben = 3; uhr = 0; schwanz = Array.from({ length: 12 }, () => [D.x, D.y]); regen = Array.from({ length: 50 }, () => [A.zahl(0, A.W), A.zahl(0, A.H), A.zahl(5, 8)]); viertel = Array.from({ length: n }, (_, i) => ({ x: (i + .5) * A.W / n, saft: 90 - i * 13 % 40, h: [54, 40, 62, 46, 57][i], aus: 0 })); A.zeig('leben', 3); A.zeig('ladung', '0/4'); for (let i = 0; i < 2; i++) neueWolke(A.zahl(40, A.W - 40)); },
+  schritt() {
+    uhr++; const maus = A.zeiger.da || !A.zeiger.finger && A.zeiger.bewegt > 0; let zx = D.x + ((A.rechts ? 1 : 0) - (A.links ? 1 : 0)) * 40, zy = D.y + ((A.runter ? 1 : 0) - (A.hoch ? 1 : 0)) * 40; if (maus && !A.taste.size) { zx = A.zeiger.x; zy = A.zeiger.y - (A.zeiger.finger ? 22 : 0); } D.vx += A.mitte((zx - D.x) * .03, -.5, .5); D.vy += A.mitte((zy - D.y) * .03, -.5, .5); D.vx *= .86; D.vy *= .86; D.x = A.mitte(D.x + D.vx + Math.sin(uhr / 40) * .15, 12, A.W - 12); D.y = A.mitte(D.y + D.vy, 46, A.H - 44); if (D.weh > 0) D.weh--;
+    schwanz.unshift([D.x, D.y + 12]); schwanz.length = 12; for (let i = 1; i < 12; i++) { schwanz[i][1] += i * .13; schwanz[i][0] += Math.sin(uhr / 9 + i) * .5; } for (const r of regen) { r[1] += r[2]; r[0] -= 1; if (r[1] > A.H) { r[1] = -8; r[0] = A.zahl(0, A.W + 30); } }
+    if (uhr % Math.max(95, 210 - uhr / 90) < 1 && wolken.length < Math.min(6, 3 + uhr / 2400)) neueWolke(A.wahl([-34, A.W + 34]));
+    for (const w of wolken) {
+      if (w.lad <= 0) { w.x += w.v; if (w.warte-- < 0 && w.x > 26 && w.x < A.W - 26) { w.lad = 1; w.gross = uhr > 2400 && Math.random() < .25; } if (w.x < -44 || w.x > A.W + 44) w.v *= -1; }
+      else { w.x += w.v * .25; w.lad++; const voll = Math.max(62, 105 - uhr / 150); if (w.lad % 14 === 0) A.ton(90 + w.lad * 3, .05, 'square', .03); if (w.lad >= voll) { schlag(w); w.lad = 0; w.warte = A.zahl(60, 170); } }
+    }
+    for (const b of blitze) b.z--; blitze = blitze.filter(b => b.z > 0);
+    for (const v of viertel) { v.saft -= .032 + uhr * .0000042; const ay = A.H - 14 - v.h - 18; if (D.q > 0 && Math.hypot(D.x - v.x, D.y + 6 - ay) < 25 && v.saft < 88) { D.q--; A.zeig('ladung', D.q + '/4'); const n = Math.round(10 + (100 - Math.max(0, v.saft)) * .35); v.saft = Math.min(100, v.saft + 45); A.plus(n, v.x, ay - 16, '#ffe066'); A.klang('extra'); blitze.push({ p: zacken(D.x, D.y, v.x, ay), z: 14, d: 1 }); A.funken(v.x, ay, ['#ffe066', '#fff'], 20, 2.4); } if (v.saft <= 0) { v.saft = 55; v.aus = 90; verlier(v.x, ay, 'Stromausfall!'); if (!leben) return; } if (v.aus > 0) v.aus--; else if (v.saft < 22 && uhr % 50 === 0) A.ton(520, .06, 'square', .04); }
+    if (uhr % 1800 === 0) { A.klang('level'); A.sag(A.W / 2, A.H * .4, 'Das Gewitter wird stärker', '#ffe066', 14, 80); A.plus(50); }
+  },
+  male(g) {
+    const W = A.W, H = A.H, hell = blitze.some(b => b.z > 12), F = hell ? ['#5a6aa0', '#6878ac', '#7a8ab8', '#8c9ac4'] : ['#141a36', '#1a2244', '#222c54', '#2c3866']; F.forEach((f, i) => { g.fillStyle = f; g.fillRect(0, i * H / 4, W, H / 4 + 1); });
+    for (let i = 0; i < 3; i++) { g.fillStyle = ['#10152c', '#161d3a', '#1d2648'][i]; for (let x = -30; x < W + 30; x += 22) { const q = Math.sin(x * .07 + i * 2 + A.t / 500) * 9; A.kreis(x, 4 + q + (2 - i) * 11, 20, g.fillStyle); } } g.fillStyle = '#0f1530'; for (let i = 0; i < W / 13 + 1; i++) { const h = 48 + (i * 37 % 46); g.fillRect(i * 13, H - h, 12, h); }
+    g.fillStyle = '#4a5a90'; for (const r of regen) { g.fillRect(r[0], r[1], 1, 5); }
+    for (const v of viertel) { const an = v.saft > 0 && !(v.aus > 0), y = H - 14, b = Math.min(48, W / viertel.length - 8); if (an) { g.globalAlpha = .1 + v.saft / 900; A.kreis(v.x, y - v.h / 2, 34, '#ffe066'); g.globalAlpha = 1; } for (const [dx, bb, hh] of [[-b / 2, b * .36, v.h * .7], [b * .18, b * .32, v.h * .55], [-b * .16, b * .38, v.h]]) { g.fillStyle = '#05070f'; g.fillRect(v.x + dx - 1, y - hh - 1, bb + 2, hh + 2); g.fillStyle = '#33406e'; g.fillRect(v.x + dx, y - hh, bb, hh); g.fillStyle = '#42518a'; g.fillRect(v.x + dx, y - hh, 3, hh); for (let j = 0; j < hh / 8 - 1; j++) for (let i = 0; i < bb / 6 - 1; i++) { const q = (i * 7 + j * 5 + dx * 3 | 0) % 11; g.fillStyle = an && ((q + 11) % 11) * 9 < v.saft && !(v.saft < 22 && A.t % 20 < 6) ? '#ffe066' : '#1a2244'; g.fillRect(v.x + dx + 3 + i * 6, y - hh + 4 + j * 8, 3, 4); } } const ay = y - v.h; g.fillStyle = '#9aa8d8'; g.fillRect(v.x, ay - 18, 2, 18); g.fillRect(v.x - 5, ay - 12, 12, 1); g.fillRect(v.x - 3, ay - 16, 8, 1); A.kreis(v.x + 1, ay - 19, 3, D.q && v.saft < 88 && A.t % 16 < 8 ? '#fff' : v.saft < 30 ? '#ff5a5f' : '#ffe066'); g.fillStyle = '#05070f'; g.fillRect(v.x - 19, H - 10, 38, 6); g.fillStyle = v.saft < 25 ? '#ff5a5f' : v.saft < 50 ? '#ff9a3d' : '#a5ec6a'; g.fillRect(v.x - 18, H - 9, Math.max(0, v.saft) * .36, 4); }
+    for (const w of wolken) { const l = w.lad > 0, z = l ? Math.sin(A.t * .9) * Math.min(1.5, w.lad / 40) : 0, f = l ? w.gross ? ['#8a6ad8', '#b8a0ff'] : ['#6a7ab8', '#a8b8f0'] : ['#3a4672', '#54628f']; if (l) { g.globalAlpha = .06 + w.lad / 900; g.fillStyle = '#ffe066'; g.fillRect(w.x - 22, w.y + 8, 44, H); g.globalAlpha = 1; } for (const [a, b, r] of [[-18, 4, 11], [18, 4, 11], [-6, -3, 14], [9, -1, 12]]) A.kreis(w.x + a + z, w.y + b, r, f[0]); for (const [a, b, r] of [[-7, -6, 9], [9, -4, 7], [-19, 1, 6]]) A.kreis(w.x + a + z, w.y + b, r, f[1]); if (l) { g.fillStyle = '#05070f'; g.fillRect(w.x - 7 + z, w.y - 2, 3, 4); g.fillRect(w.x + 5 + z, w.y - 2, 3, 4); g.fillRect(w.x - 4 + z, w.y + 5, 9, 2); if (A.t % 6 < 3) A.funken(w.x + A.zahl(-18, 18), w.y + 12, '#ffe066', 1, .8); } }
+    for (const b of blitze) { const f = b.z > 9 ? '#fff' : '#ffe066'; for (let i = 1; i < b.p.length; i++) A.linie(b.p[i - 1][0], b.p[i - 1][1], b.p[i][0], b.p[i][1], f, b.d + (b.z > 9 ? 2 : 0)); }
+    if (!(D.weh > 0 && D.weh % 8 < 4)) { const sy = H - 14; for (let i = 0; i <= 40; i++) { const q = i / 40; g.fillStyle = '#c8d0f0'; g.globalAlpha = .5; g.fillRect(D.x + (W / 2 - D.x) * q, D.y + (sy - D.y) * q + Math.sin(q * 3.14) * 14, 1, 1); g.globalAlpha = 1; } schwanz.forEach(([x, y], i) => { if (i % 3 === 2) { g.fillStyle = ['#ff5a5f', '#6fe8d5', '#ffe066', '#ff9bb0'][i / 3 | 0]; g.fillRect(x - 4, y - 1, 3, 3); g.fillRect(x + 1, y - 1, 3, 3); } else { g.fillStyle = '#f3e9d2'; g.fillRect(x, y, 1, 2); } }); if (D.q) { g.globalAlpha = .12 + D.q * .06; A.kreis(D.x, D.y, 17 + D.q * 2 + A.t % 4, D.q === 4 ? '#ff5a5f' : '#ffe066'); g.globalAlpha = 1; } A.setz(B.drache, D.x, D.y, A.mitte(D.vx * .12, -.6, .6), 2); for (let i = 0; i < D.q; i++) { const a = A.t / 14 + i * 6.283 / D.q; A.kreis(D.x + Math.cos(a) * 19, D.y + Math.sin(a) * 19, 2, i % 2 ? '#fff' : '#ffe066'); } }
+  },
+});
+const B = { drache: A.bild(['......r......', '.....rry.....', '....rrryy....', '...rrrryyy...', '..rrkrrykyy..', '.rrrrrryyyyy.', 'wwwwwwwwwwwww', '.bbbbbbggggg.', '..bbbbkkggg..', '...bbbbggg...', '....bbbgg....', '.....bbg.....', '......b......']) };
+const zacken = (x, y, x2, y2) => { const p = [[x, y]], n = Math.max(3, Math.hypot(x2 - x, y2 - y) / 13 | 0); for (let i = 1; i < n; i++) p.push([x + (x2 - x) * i / n + A.zahl(-8, 8), y + (y2 - y) * i / n + A.zahl(-3, 3)]); p.push([x2, y2]); return p; };
+function neueWolke(x) { wolken.push({ x, y: A.zahl(20, 40), v: (x < A.W / 2 ? 1 : -1) * A.zahl(.3, .8), lad: 0, warte: A.zahl(30, 110) }); }
+function verlier(x, y, t) { leben--; A.zeig('leben', leben); A.ruettel(12); A.klang('boom'); A.sag(x, y - 30, t, '#ff9bb0', 14, 60); if (!leben) { A.klang('aus'); A.ende('Die Stadt ist dunkel'); } }
+function schlag(w) {
+  A.rausch(.6, .3, 1100); A.ton(90, .4, 'sawtooth', .08, 30); A.ruettel(6); const n = w.gross ? 2 : 1;
+  if (Math.abs(D.x - w.x) < 27 && D.y > w.y + 6 && !D.weh) { blitze.push({ p: zacken(w.x, w.y + 12, D.x, D.y - 10), z: 18, d: n }); D.q += n; A.funken(D.x, D.y, ['#fff', '#ffe066'], 24, 3); if (D.q > 4) { D.q = 0; D.weh = 130; A.zeig('ladung', '0/4'); A.funken(D.x, D.y, ['#ff5a5f', '#ff9a3d', '#ffe066'], 50, 4); return verlier(D.x, D.y, 'Überladen!'); } A.zeig('ladung', D.q + '/4'); A.plus(5 * n, D.x, D.y - 22, '#fff'); A.klang('muenze', D.q * 2); if (D.q === 4) A.sag(D.x, D.y - 36, 'Voll geladen!', '#ff9bb0'); return; }
+  const v = viertel.reduce((a, b) => Math.abs(b.x - w.x) < Math.abs(a.x - w.x) ? b : a), y = A.H - 32 - v.h; blitze.push({ p: zacken(w.x, w.y + 12, v.x, y), z: 18, d: n }); v.saft -= 24 * n; A.funken(v.x, y, ['#ff9a3d', '#fff'], 26, 3); A.sag(v.x, y - 12, 'Einschlag!', '#ff9bb0');
+}
+</script>
+</body>
+</html>

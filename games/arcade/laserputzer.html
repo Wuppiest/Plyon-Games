@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<script src="../../assets/speicher.js"></script>
+<meta charset="utf-8">
+<script src="../../assets/icons.js"></script>
+<script src="../../assets/arcade.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Laserputzer</title>
+</head>
+<body>
+<script>
+// Ein Putzroboter in der Bank, nachts um drei. Alles soll glänzen, aber die Alarmanlage läuft.
+let R, dreck, laser, rest, voll, nr, leben, bild, sachen, warte, spalten, zeilen, gang;
+const T = 13;
+const A = Arcade({
+  name: 'laserputzer', titel: 'Laserputzer', farbe: '#6fe8d5', flaeche: 82000, form: [.62, 1.5],
+  hilfe: 'Putz die ganze Bank! Rote Strahlen lösen Alarm aus, blinkende gehen gleich an. Je weniger Treffer, desto mehr Trinkgeld. Eine Batterie macht dich kurz schnell. {Pfeiltasten oder Maus halten.|Halt den Finger in die Richtung.}',
+  anzeige: { punkte: 'Punkte', nr: 'Raum', sauber: 'Sauber', leben: 'Leben', rekord: 'Rekord' },
+  start() { nr = 0; leben = 3; A.zeig('leben', 3); neuerRaum(); },
+  schritt() {
+    if (warte > 0) { if (!--warte) neuerRaum(); return; } if (R.weh > 0) R.weh--; if (R.flott > 0) R.flott--; let dx = (A.rechts ? 1 : 0) - (A.links ? 1 : 0), dy = (A.runter ? 1 : 0) - (A.hoch ? 1 : 0); if (A.zeiger.da) { dx = A.zeiger.x - R.x; dy = A.zeiger.y - R.y; if (Math.hypot(dx, dy) < 5) dx = dy = 0; } const l = Math.hypot(dx, dy), v = R.flott ? 2.7 : 1.85; if (l) { R.vx += (dx / l * v - R.vx) * .2; R.vy += (dy / l * v - R.vy) * .2; } else { R.vx *= .8; R.vy *= .8; } R.x = A.mitte(R.x + R.vx, 15, A.W - 15); R.y = A.mitte(R.y + R.vy, 15, A.H - 15);
+    for (const s of sachen) if (s.art === 'saeule') { const a = R.x - s.x, b = R.y - s.y, d = Math.hypot(a, b) || 1; if (d < 22) { R.x = s.x + a / d * 22; R.y = s.y + b / d * 22; } } else if (!s.weg && Math.hypot(R.x - s.x, R.y - s.y) < 17) { s.weg = true; if (s.art === 'batterie') { R.flott = 260; A.klang('extra'); A.sag(s.x, s.y - 14, 'Turbo!', '#6fe8d5'); } else { A.plus(20, s.x, s.y - 12, '#ffd166'); A.klang('muenze', 4); } A.funken(s.x, s.y, '#fff', 14, 2); }
+    let n = 0; for (let j = Math.max(0, (R.y - 17) / T | 0); j <= Math.min(zeilen - 1, (R.y + 17) / T | 0); j++) for (let i = Math.max(0, (R.x - 17) / T | 0); i <= Math.min(spalten - 1, (R.x + 17) / T | 0); i++) if (dreck[j * spalten + i] && Math.hypot((i + .5) * T - R.x, (j + .5) * T - R.y) < 16) { dreck[j * spalten + i] = 0; rest--; n++; if (Math.random() < .5) A.funken((i + .5) * T, (j + .5) * T, ['#bfe8ff', '#fff'], 2, .9, -.02); } if (n) { A.plus(n); if (A.t % 6 === 0) A.ton(500 + (1 - rest / voll) * 500, .03, 'triangle', .04); A.zeig('sauber', Math.floor((1 - rest / voll) * 100) + '%'); }
+    for (const q of laser) { q.t++; if (q.art === 'blink') { const p = q.t % q.takt; q.an = p < q.takt * .5; q.warn = p > q.takt - 40; } else { q.an = true; if (q.art === 'wander') { q.p += q.v; if (q.p < 26 || q.p > (q.quer ? A.H : A.W) - 26) q.v *= -1; } else q.a += q.v; } if (q.an && !R.weh && trifft(q)) { leben--; A.zeig('leben', leben); R.weh = 130; A.klang('boom'); A.ruettel(12); A.blitz('#ff2f3f', 14); A.ton(880, .3, 'square', .08, 440); A.ton(880, .3, 'square', .08, 440, .35); A.sag(R.x, R.y - 18, 'Alarm!', '#ff9bb0', 15); R.heil = false; if (!leben) { A.klang('aus'); return A.ende(`Raum ${nr}, ${Math.floor((1 - rest / voll) * 100)} % sauber`); } } }
+    if (rest <= voll * .02) { rest = 0; dreck.fill(0); warte = 100; const n = 40 + nr * 10 + (R.heil ? 40 : 0); A.plus(n, A.W / 2, A.H * .5, '#a5ec6a'); A.sag(A.W / 2, A.H * .4, R.heil ? 'Blitzblank, kein Alarm!' : 'Blitzblank!', '#a5ec6a', 17, 80); A.klang('level'); A.zeig('sauber', '100%'); for (let i = 0; i < 9; i++) A.funken(A.zahl(20, A.W - 20), A.zahl(20, A.H - 20), ['#fff', '#6fe8d5'], 10, 2, 0); if (nr % 4 === 0 && leben < 3) { leben++; A.zeig('leben', leben); } }
+  },
+  male(g) {
+    const W = A.W, H = A.H; g.drawImage(bild, 0, 0); for (let j = 0; j < zeilen; j++) for (let i = 0; i < spalten; i++) if (dreck[j * spalten + i]) { const x = i * T, y = j * T, q = (i * 7 + j * 13) % 5; g.fillStyle = 'rgba(62,44,30,.62)'; g.fillRect(x, y, T, T); g.fillStyle = q < 2 ? '#6a4c30' : '#4a3422'; g.fillRect(x + q * 2, y + (q * 5) % 9, 4, 2); g.fillRect(x + 7 - q, y + 8 - q, 2, 2); } else if ((i * 11 + j * 17 + (A.t >> 3)) % 97 === 0) { g.fillStyle = '#fff'; g.fillRect(i * T + 6, j * T + 3, 1, 7); g.fillRect(i * T + 3, j * T + 6, 7, 1); }
+    for (const s of sachen) if (s.art === 'saeule') { g.globalAlpha = .3; A.kreis(s.x + 3, s.y + 5, 13, '#05070f'); g.globalAlpha = 1; A.kreis(s.x, s.y, 13, '#5a4a2a'); A.kreis(s.x, s.y, 12, '#d8b85a'); A.kreis(s.x, s.y, 9, '#f3e9d2'); A.kreis(s.x - 2, s.y - 3, 4, '#fff'); } else if (!s.weg) A.setz(B[s.art], s.x, s.y + Math.sin(A.t / 12 + s.x) * 1.5, 0, 2);
+    for (const q of laser) { const [x, y, x2, y2] = strecke(q); if (q.an) { g.globalAlpha = .28; A.linie(x, y, x2, y2, '#ff2f3f', 7); g.globalAlpha = 1; A.linie(x, y, x2, y2, '#ff2f3f', 3); A.linie(x, y, x2, y2, '#ffd0d4', 1); } else if (q.warn && A.t % 8 < 4) A.linie(x, y, x2, y2, '#ff9bb0', 1); for (const [a, b] of q.art === 'dreh' ? [[x, y]] : [[x, y], [x2, y2]]) { g.fillStyle = '#05070f'; g.fillRect(a - 6, b - 6, 12, 12); g.fillStyle = '#5a6484'; g.fillRect(a - 5, b - 5, 10, 10); A.kreis(a, b, 3, q.an ? '#ff5a5f' : q.warn ? '#ffd166' : '#3a4460'); } }
+    if (!(R.weh > 0 && R.weh % 8 < 4)) { const x = R.x, y = R.y; g.globalAlpha = .3; A.kreis(x + 2, y + 5, 12, '#05070f'); g.globalAlpha = 1; for (let i = 0; i < 6; i++) { const a = A.t / 5 + i * 1.05; g.fillStyle = '#6fc8ff'; g.fillRect(x + Math.cos(a) * 13 - 1, y + Math.sin(a) * 13 - 1, 4, 4); } A.kreis(x, y, 12, '#05070f'); A.kreis(x, y, 11, R.flott ? '#ffd166' : '#d5def2'); A.kreis(x, y - 1, 9, '#fff'); g.fillStyle = '#1b2440'; g.fillRect(x - 7, y - 5, 14, 8); const a = A.mitte(R.vx, -1.5, 1.5), b = A.mitte(R.vy, -1, 1); g.fillStyle = '#6fe8d5'; if (A.t % 150 < 6) { g.fillRect(x - 5 + a, y - 1, 3, 1); g.fillRect(x + 2 + a, y - 1, 3, 1); } else { g.fillRect(x - 5 + a, y - 3 + b, 3, 4); g.fillRect(x + 2 + a, y - 3 + b, 3, 4); } g.fillStyle = '#ff5a5f'; g.fillRect(x - 1, y - 14 - (A.t >> 3 & 1), 2, 3); }
+  },
+});
+const B = { batterie: A.bild(['...ww...', '.gggggg.', '.gggggg.', '.ggwwgg.', '.gwwwgg.', '.ggwwwg.', '.ggwwgg.', '.GGGGGG.']), gold: A.bild(['..yyyyyy..', '.yywwyyyy.', 'yyyyyyyyyy', 'YYYYYYYYYY', 'YYYYYYYYYY']) };
+const strecke = q => q.art === 'dreh' ? [q.x, q.y, q.x + Math.cos(q.a) * q.l, q.y + Math.sin(q.a) * q.l] : q.quer ? [6, q.p, A.W - 6, q.p] : [q.p, 6, q.p, A.H - 6];
+function trifft(q) { const [x, y, x2, y2] = strecke(q), a = x2 - x, b = y2 - y, t = A.mitte(((R.x - x) * a + (R.y - y) * b) / (a * a + b * b), 0, 1); return Math.hypot(R.x - x - a * t, R.y - y - b * t) < 11; }
+function neuerRaum() {
+  nr++; warte = 0; A.zeig('nr', nr); A.zeig('sauber', '0%'); spalten = Math.ceil(A.W / T); zeilen = Math.ceil(A.H / T); dreck = new Uint8Array(spalten * zeilen).fill(1); for (let i = 0; i < spalten; i++) for (let j = 0; j < zeilen; j++) if (!i || !j || i >= spalten - 1 || j >= zeilen - 1) dreck[j * spalten + i] = 0; R = { x: A.W / 2, y: A.H - 24, vx: 0, vy: 0, weh: 60, flott: 0, heil: true }; const W = A.W, H = A.H;
+  sachen = []; const frei = (r) => { for (let i = 0; i < 50; i++) { const x = A.zahl(36, W - 36), y = A.zahl(36, H - 70); if (sachen.every(s => Math.hypot(s.x - x, s.y - y) > r)) return { x, y }; } return { x: W / 2, y: H / 3 }; }; for (let i = 0; i < Math.min(4, nr >> 1); i++) sachen.push({ art: 'saeule', ...frei(60) }); for (let i = 0; i < 3; i++) sachen.push({ art: 'gold', ...frei(34) }); sachen.push({ art: 'batterie', ...frei(34) });
+  for (const s of sachen) if (s.art === 'saeule') for (let i = 0; i < spalten; i++) for (let j = 0; j < zeilen; j++) if (Math.hypot((i + .5) * T - s.x, (j + .5) * T - s.y) < 15) dreck[j * spalten + i] = 0; voll = rest = dreck.reduce((a, b) => a + b, 0);
+  laser = []; const n = Math.min(7, 1 + nr); for (let i = 0; i < n; i++) { const quer = i % 2 === 0, L = quer ? H : W, art = i < 2 && nr < 3 ? 'blink' : A.wahl(nr > 3 && laser.filter(q => q.art === 'dreh').length < 2 ? ['blink', 'wander', 'dreh'] : ['blink', 'wander']); laser.push({ art, quer, t: i * 47, takt: Math.max(130, 230 - nr * 8), p: L * A.zahl(.18, .74), v: A.wahl([-1, 1]) * Math.min(1.1, .35 + nr * .05), x: W * A.zahl(.25, .75), y: H * A.zahl(.2, .6), a: A.zahl(0, 6), l: Math.min(W, H) * .42 }); if (art === 'dreh') laser[i].v = A.wahl([-1, 1]) * Math.min(.017, .008 + nr * .0006); }
+  bild = document.createElement('canvas'); bild.width = W; bild.height = H; const g = bild.getContext('2d'), F = [['#e8dcc0', '#d8c8a4'], ['#c8d8e8', '#a8bcd4'], ['#e0c8c8', '#ccacac'], ['#cce0c8', '#acc8a8']][(nr - 1) % 4]; for (let j = 0; j < zeilen / 2; j++) for (let i = 0; i < spalten / 2; i++) { g.fillStyle = F[(i + j) % 2]; g.fillRect(i * T * 2, j * T * 2, T * 2, T * 2); g.fillStyle = '#ffffff55'; g.fillRect(i * T * 2, j * T * 2, T * 2, 1); } g.fillStyle = '#2b3558'; g.fillRect(0, 0, W, 6); g.fillRect(0, 0, 6, H); g.fillRect(W - 6, 0, 6, H); g.fillRect(0, H - 6, W, 6); g.fillStyle = '#d8b85a'; g.fillRect(6, 6, W - 12, 2); g.fillRect(6, H - 8, W - 12, 2); g.fillRect(6, 6, 2, H - 12); g.fillRect(W - 8, 6, 2, H - 12); if (nr > 1) A.sag(W / 2, H * .4, ['Schalterhalle', 'Büro', 'Goldkeller', 'Tresorraum'][(nr - 1) % 4], '#6fe8d5', 17, 70);
+}
+</script>
+</body>
+</html>

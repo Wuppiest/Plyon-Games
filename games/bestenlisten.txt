@@ -112,3 +112,11 @@ pollenflug: Punkte
 kerzenwache: Punkte
 flohzirkus: Punkte
 tintenlinie: Punkte
+blitzfaenger: Punkte
+strudel: Punkte
+sternenfischer: Punkte
+geisterbahn: Punkte
+ameisenstrasse: Punkte
+laserputzer: Punkte
+doppelgaenger: Punkte
+wellenreiter: Punkte

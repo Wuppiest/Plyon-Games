@@ -25,14 +25,14 @@ Fertig heißt: gespielt und getestet (PC, Handy), Cover, Text in `games/infos.tx
 - [x] arcade/kerzenwache: Kerzen vor Windstößen schützen
 - [x] arcade/flohzirkus: Flöhe mit dem Finger scheuchen, bis alle durch den Reifen sind
 - [x] arcade/tintenlinie: Mit knapper Tinte Linien malen, an denen der Ball abprallt
-- [ ] arcade/blitzfaenger: Drachen im Gewitter, Blitze einfangen und in die Stadt leiten
-- [ ] arcade/strudel: Im Wirbel nach innen drehen und die Lücke treffen
-- [ ] arcade/sternenfischer: Mit der Angel Sternschnuppen aus dem Nachthimmel holen
-- [ ] arcade/geisterbahn: Wagen durch die Geisterbahn, Augen zu machen hilft gegen Geister, aber nicht gegen Kurven
-- [ ] arcade/ameisenstrasse: Duftspur legen, der alle Ameisen folgen
-- [ ] arcade/laserputzer: Putzroboter in einer Bank voller Laser
-- [ ] arcade/doppelgaenger: Zwei Figuren, eine Steuerung, zwei verschiedene Räume
-- [ ] arcade/wellenreiter: Die Welle selbst mit dem Finger formen
+- [x] arcade/blitzfaenger: Drachen im Gewitter, Blitze einfangen und in die Stadt leiten
+- [x] arcade/strudel: Im Wirbel nach innen drehen und die Lücke treffen
+- [x] arcade/sternenfischer: Mit der Angel Sternschnuppen aus dem Nachthimmel holen
+- [x] arcade/geisterbahn: Wagen durch die Geisterbahn, Augen zu machen hilft gegen Geister, aber nicht gegen Kurven
+- [x] arcade/ameisenstrasse: Duftspur legen, der alle Ameisen folgen
+- [x] arcade/laserputzer: Putzroboter in einer Bank voller Laser
+- [x] arcade/doppelgaenger: Zwei Figuren, eine Steuerung, zwei verschiedene Räume
+- [x] arcade/wellenreiter: Die Welle selbst mit dem Finger formen
 - [ ] arcade/tauziehen: Im Takt ziehen, im richtigen Moment nachgeben
 - [ ] geschick/liftboy: Aufzug im Grandhotel, jeder Gast hat es eilig
 - [ ] geschick/tablett: Kellner mit schwankendem Tellerturm

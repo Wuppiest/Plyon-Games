@@ -67,6 +67,20 @@
   ]
  },
  {
+  "id": "arcade/ameisenstrasse",
+  "title": "Ameisenstraße",
+  "category": "Action",
+  "path": "games/arcade/ameisenstrasse.html",
+  "info": "Zieh eine Duftspur zum Futter, und dein Ameisenvolk läuft los. Vorsicht vor Spinne und Turnschuh!",
+  "cover": "games/arcade/ameisenstrasse.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
+  },
+  "added": "2026-12-24"
+ },
+ {
   "id": "arcade/apple-worm",
   "title": "Apple Worm",
   "category": "Action",
@@ -258,6 +272,20 @@
     }
    ]
   }
+ },
+ {
+  "id": "arcade/blitzfaenger",
+  "title": "Blitzfänger",
+  "category": "Action",
+  "path": "games/arcade/blitzfaenger.html",
+  "info": "Lenk deinen Drachen in die Blitze und bring den Strom in dunkle Stadtviertel, bevor dort die Lichter ausgehen.",
+  "cover": "games/arcade/blitzfaenger.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
+  },
+  "added": "2026-12-24"
  },
  {
   "id": "horror/blutbasar",
@@ -758,6 +786,20 @@
     "std": 3
    }
   ]
+ },
+ {
+  "id": "arcade/doppelgaenger",
+  "title": "Doppelgänger",
+  "category": "Action",
+  "path": "games/arcade/doppelgaenger.html",
+  "info": "Zwei Figuren, zwei Räume, eine Steuerung. Bring beide mit denselben Schritten gleichzeitig ans Ziel.",
+  "cover": "games/arcade/doppelgaenger.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
+  },
+  "added": "2026-12-24"
  },
  {
   "id": "action/dummy-massaker",
@@ -1436,6 +1478,20 @@
     "std": 12
    }
   ]
+ },
+ {
+  "id": "arcade/geisterbahn",
+  "title": "Geisterbahn",
+  "category": "Action",
+  "path": "games/arcade/geisterbahn.html",
+  "info": "Leg dich in die Kurven und mach die Augen zu, wenn ein Geist kommt. Nur leider sieht man dann die Kurven nicht.",
+  "cover": "games/arcade/geisterbahn.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
+  },
+  "added": "2026-12-24"
  },
  {
   "id": "simulation/gepaeckkontrolle",
@@ -2605,6 +2661,20 @@
   "shade": "#17407f",
   "top": true,
   "added": "2026-12-21"
+ },
+ {
+  "id": "arcade/laserputzer",
+  "title": "Laserputzer",
+  "category": "Action",
+  "path": "games/arcade/laserputzer.html",
+  "info": "Ein Putzroboter allein in der Bank: Mach jeden Raum blitzblank, ohne in die Laser zu geraten.",
+  "cover": "games/arcade/laserputzer.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
+  },
+  "added": "2026-12-24"
  },
  {
   "id": "zu-zweit/laternenfest",
@@ -4873,6 +4943,34 @@
   "added": "2026-12-21"
  },
  {
+  "id": "arcade/sternenfischer",
+  "title": "Sternenfischer",
+  "category": "Action",
+  "path": "games/arcade/sternenfischer.html",
+  "info": "Wirf deine Angel in den Nachthimmel und hol Sterne, Planeten und Ufos herunter, am besten mehrere auf einmal.",
+  "cover": "games/arcade/sternenfischer.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
+  },
+  "added": "2026-12-24"
+ },
+ {
+  "id": "arcade/strudel",
+  "title": "Strudel",
+  "category": "Action",
+  "path": "games/arcade/strudel.html",
+  "info": "Ein Papierboot im Strudel: Spring durch die Lücken im Treibgut immer weiter nach innen, der Krake ist dicht hinter dir.",
+  "cover": "games/arcade/strudel.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
+  },
+  "added": "2026-12-24"
+ },
+ {
   "id": "zu-dritt/strudelstadt",
   "title": "Strudelstadt",
   "category": "Multiplayer",
@@ -5209,6 +5307,20 @@
   "shade": "#4a2c04",
   "top": true,
   "added": "2026-12-21"
+ },
+ {
+  "id": "arcade/wellenreiter",
+  "title": "Wellenreiter",
+  "category": "Action",
+  "path": "games/arcade/wellenreiter.html",
+  "info": "Du bist das Meer: Form die Wellen und trag den Surfer über Felsen und unter Blitzwolken hindurch.",
+  "cover": "games/arcade/wellenreiter.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
+  },
+  "added": "2026-12-24"
  },
  {
   "id": "zu-zweit/werbinich",
