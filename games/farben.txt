@@ -73,7 +73,7 @@ vice-legacy: #e0506a #443030 oben
 wabenpuck: #d99a12 #4a2c04 oben
 werbinich: #e0532f #16324a
 wichtelglas: #c0392f #402f23 oben
-wolkeninsel: #4a9fd0 #e9f0e7 oben
+wolkeninsel: #2f8fdc #1b5fa8 oben
 wolkenwerft: #cf4534 #fdfdfc oben
 wortballon: #e0803a #c6daf5
 wuergranke: #4f8a2c #16240e
