@@ -156,3 +156,9 @@ kaestchen: Punkte
 burgwall: Punkte
 pilzkrieg: Punkte
 reversi: Punkte
+limostand: Punkte
+nachtapotheke: Punkte
+ameisenstaat: Punkte
+funkturm: Punkte
+gegenverkehr: Punkte
+boxenstopp: Punkte

@@ -69,12 +69,12 @@ Fertig heißt: gespielt und getestet (PC, Handy), Cover, Text in `games/infos.tx
 - [x] strategie/burgwall: Mauern flicken und Kanonen setzen, dann kommt die Flotte
 - [x] strategie/pilzkrieg: Pilzkolonien schicken Sporen und übernehmen den Wald
 - [x] strategie/reversi: Steine umdrehen auf Brettern mit Löchern
-- [ ] simulation/limostand: Wetter, Preis und Rezept, 14 Tage bis zum Sommerfest
-- [ ] simulation/nachtapotheke: Tränke für Monster mischen
-- [ ] simulation/ameisenstaat: Ein Hügel, der weiterwächst
-- [ ] simulation/funkturm: Flugzeuge mit dem Finger auf die Landebahn führen
-- [ ] rennen/gegenverkehr: Nachts auf der Landstraße überholen
-- [ ] rennen/boxenstopp: Reifen, Tanken, los, jede Zehntel zählt
+- [x] simulation/limostand: Wetter, Preis und Rezept, 14 Tage bis zum Sommerfest
+- [x] simulation/nachtapotheke: Tränke für Monster mischen
+- [x] simulation/ameisenstaat: Ein Hügel, der weiterwächst
+- [x] simulation/funkturm: Flugzeuge mit dem Finger auf die Landebahn führen
+- [x] rennen/gegenverkehr: Nachts auf der Landstraße überholen
+- [x] rennen/boxenstopp: Reifen, Tanken, los, jede Zehntel zählt
 
 ## Plyon Games (3D, `welt.js`, `spiel.js`)
 

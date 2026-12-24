@@ -67,6 +67,20 @@
   ]
  },
  {
+  "id": "simulation/ameisenstaat",
+  "title": "Ameisenstaat",
+  "category": "Simulation",
+  "path": "games/simulation/ameisenstaat.html",
+  "info": "Grab Gänge, bau Kammern und bring dein Ameisenvolk über den Winter.",
+  "cover": "games/simulation/ameisenstaat.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
+  },
+  "added": "2026-12-24"
+ },
+ {
   "id": "arcade/ameisenstrasse",
   "title": "Ameisenstraße",
   "category": "Action",
@@ -352,6 +366,20 @@
     "std": true
    }
   ]
+ },
+ {
+  "id": "rennen/boxenstopp",
+  "title": "Boxenstopp",
+  "category": "Rennen",
+  "path": "games/rennen/boxenstopp.html",
+  "info": "Räder wechseln, tanken, los! In der Box zählt jede Zehntelsekunde.",
+  "cover": "games/rennen/boxenstopp.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
+  },
+  "added": "2026-12-24"
  },
  {
   "id": "zu-viert/brandungsritt",
@@ -1500,6 +1528,20 @@
   "added": "2026-12-21"
  },
  {
+  "id": "simulation/funkturm",
+  "title": "Funkturm",
+  "category": "Simulation",
+  "path": "games/simulation/funkturm.html",
+  "info": "Zeichne den Fliegern ihren Weg zur Landebahn, bevor sie sich in die Quere kommen.",
+  "cover": "games/simulation/funkturm.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
+  },
+  "added": "2026-12-24"
+ },
+ {
   "id": "zu-dritt/garbenturm",
   "title": "Garbenturm",
   "category": "Multiplayer",
@@ -1600,6 +1642,20 @@
     "std": 12
    }
   ]
+ },
+ {
+  "id": "rennen/gegenverkehr",
+  "title": "Gegenverkehr",
+  "category": "Rennen",
+  "path": "games/rennen/gegenverkehr.html",
+  "info": "Nachts auf der Landstraße: ausscheren, überholen und rechtzeitig zurück.",
+  "cover": "games/rennen/gegenverkehr.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
+  },
+  "added": "2026-12-24"
  },
  {
   "id": "arcade/geisterbahn",
@@ -3136,6 +3192,20 @@
   "added": "2026-12-24"
  },
  {
+  "id": "simulation/limostand",
+  "title": "Limostand",
+  "category": "Simulation",
+  "path": "games/simulation/limostand.html",
+  "info": "Wetter lesen, Limo mischen, Preis finden: 14 Tage bis zum Sommerfest.",
+  "cover": "games/simulation/limostand.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
+  },
+  "added": "2026-12-24"
+ },
+ {
   "id": "geschick/manegenwurf",
   "title": "Manegenwurf",
   "category": "Geschick",
@@ -3364,6 +3434,20 @@
   "shade": "#5c2a0a",
   "top": true,
   "added": "2026-12-21"
+ },
+ {
+  "id": "simulation/nachtapotheke",
+  "title": "Nachtapotheke",
+  "category": "Simulation",
+  "path": "games/simulation/nachtapotheke.html",
+  "info": "Nachts kommen kranke Monster. Merk dir die Rezepte und rühr den richtigen Trank.",
+  "cover": "games/simulation/nachtapotheke.png",
+  "arcade": true,
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte"
+  },
+  "added": "2026-12-24"
  },
  {
   "id": "horror/nachtlandung",
