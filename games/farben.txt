@@ -3,7 +3,7 @@
 # "oben": Der Schriftzug steht oben auf dem Cover, das Multiplayer-Schild kommt dann nach unten. Ohne Zeile wählt die Seite selbst eine Farbe.
 ambossgrund: #d9601f #403130 oben
 bibergraben: #4fa83c #494f27 oben
-blutbasar: #b3241f #462e24
+blutbasar: #b3241f #462e24 oben
 brandungsritt: #137fa8 #80ccd4 oben
 climbup: #2f7fb8 #413a25 oben
 dachgebot: #d2591f #3a1a10
@@ -62,7 +62,7 @@ schollensprung: #d9643c #274a80
 schrottgarten: #c8602a #4a2a12 oben
 shopping-drifters: #2f62c8 #e8e3d9
 shovel-sand: #cf7434 #e4ccac oben
-skizzo: #e8603c #fbfbf8
+skizzo: #23806e #0f3b34
 sporenstube: #2b9c97 #675338
 strudelstadt: #0f8f98 #475d52 oben
 sturmsegler: #c8383a #c5cfd6 oben

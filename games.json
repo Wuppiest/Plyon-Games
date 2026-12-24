@@ -274,6 +274,7 @@
   },
   "color": "#b3241f",
   "shade": "#462e24",
+  "top": true,
   "added": "2026-12-21",
   "options": [
    {
@@ -4101,7 +4102,7 @@
   "title": "Skizzo",
   "category": "Multiplayer",
   "path": "games/zu-viert/skizzo.html",
-  "info": "Einer malt, die anderen raten. Aber Vorsicht, die Tinte ist begrenzt.",
+  "info": "Einer malt, die anderen raten, und die Tinte ist knapp. Am Ende hängen alle Bilder in eurer Galerie.",
   "cover": "games/zu-viert/skizzo.webp",
   "wide": "games/zu-viert/skizzo-breit.webp",
   "logo": "games/zu-viert/skizzo-schrift.webp",
@@ -4112,8 +4113,8 @@
   },
   "mp": true,
   "studio": "Phion Studios",
-  "color": "#e8603c",
-  "shade": "#fbfbf8",
+  "color": "#23806e",
+  "shade": "#0f3b34",
   "added": "2026-12-21",
   "settings": {
    "2": [
@@ -4302,7 +4303,77 @@
      "std": 2
     }
    ]
-  }
+  },
+  "options": [
+   {
+    "key": "bot",
+    "name": "Bot",
+    "values": [
+     "leicht",
+     "mittel",
+     "schwer"
+    ],
+    "std": "mittel"
+   },
+   {
+    "key": "gegner",
+    "name": "Gegner",
+    "values": [
+     1,
+     2,
+     3
+    ],
+    "std": 3
+   },
+   {
+    "key": "runden",
+    "name": "Runden",
+    "values": [
+     1,
+     2,
+     3,
+     5
+    ],
+    "std": 3
+   },
+   {
+    "key": "zeit",
+    "name": "Sekunden zum Malen",
+    "values": [
+     40,
+     60,
+     80,
+     120
+    ],
+    "std": 80
+   },
+   {
+    "key": "thema",
+    "name": "Wörter",
+    "values": [
+     "Alle",
+     "Tiere",
+     "Essen",
+     "Schule",
+     "Zuhause",
+     "Natur",
+     "Sport",
+     "Technik",
+     "Fantasie"
+    ],
+    "std": "Alle"
+   },
+   {
+    "key": "stufe",
+    "name": "Schwierigkeit",
+    "values": [
+     "Leicht",
+     "Normal",
+     "Schwer"
+    ],
+    "std": "Normal"
+   }
+  ]
  },
  {
   "id": "geschick/smithy",
