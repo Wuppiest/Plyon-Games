@@ -26,10 +26,10 @@ jobs:
       # Eigene Version je Veröffentlichung, sonst mischt der Browser-Cache alte und neue Dateien
       - run: |
           v="?v=${GITHUB_SHA::8}"
-          sed -i -E "s#(assets/(base\.css|modern\.css|style\.css|app\.js|icons\.js))\"#\1$v\"#" index.html
+          sed -i -E "s#(assets/(base\.css|modern\.css|style\.css|app\.js|auftakt\.js|icons\.js))\"#\1$v\"#" index.html
           sed -i -E "s#(assets/(retro\.css|retro\.js|icons\.js|arcade\.js|speicher\.js|spiel\.css|spiel\.js|welt\.js|klang\.js|figuren\.js|party\.js|tisch\.js|kern\.js|glanz\.js))\"#\1$v\"#" $(find games -name '*.html')
           sed -i -E "s#^(import .* from '\./[a-z]+\.js)'#\1$v'#" assets/*.js
-          test "$(grep -c "$v" index.html)" = 5
+          test "$(grep -c "$v" index.html)" = 6
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

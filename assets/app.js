@@ -313,7 +313,7 @@ if (!LOCAL) {
 wearArea(area());
 view().enter();
 // Abgemeldet, gesperrt oder gelöscht, auch von woanders: Alles, was läuft, hört auf, und die Anmeldung steht wieder da
-addEventListener('plyon:konto', () => { if (!page.classList.contains('zu')) { if (shut()) location.reload(); } else if (!shut()) { if (document.startViewTransition && !calm.matches) document.startViewTransition(gate); else gate(); } });
+addEventListener('plyon:konto', () => { if (!page.classList.contains('zu')) { if (shut()) { try { sessionStorage.setItem('plyon.still', '1'); } catch { /* gesperrt */ } location.reload(); } } else if (!shut()) { if (document.startViewTransition && !calm.matches) document.startViewTransition(gate); else gate(); } });
 gate();
 const today = loadDaily();
 try {
@@ -326,7 +326,7 @@ try {
   views.arcade.setup(); views.modern.setup();
   // Die Durchschnitte kommen vom Server. Bis dahin gelten die vom letzten Besuch.
   if (!LOCAL) call('GET', 'totals').then(all => { const old = seen(); write('plyon.totals', all); rate(all); if (seen() !== old) for (const v of Object.values(views)) if (!v.game) v.redraw(); }, e => console.warn(e.message));
-  if (shut()) { page.classList.remove('wait'); await inside; }
+  if (shut()) { page.classList.remove('wait'); page.classList.add('da'); await inside; }
   if (!location.hash && area() === 'arcade') history.replaceState(null, '', HOME.arcade); // zuletzt war man in Arcade
   await route(); first = false;
 } catch (e) {
@@ -334,4 +334,4 @@ try {
   view().fail('Spieleliste fehlt', 'games.json konnte nicht geladen werden. Prüf deine Verbindung und lad die Seite neu.',
     el('button', { className: 'btn', textContent: 'Neu laden', onclick: () => location.reload() }));
 }
-document.documentElement.classList.remove('wait');
+page.classList.remove('wait'); page.classList.add('da'); // der Auftakt darf aufhören (auftakt.js)
