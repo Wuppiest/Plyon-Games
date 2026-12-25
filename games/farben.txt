@@ -3,6 +3,7 @@
 # "oben": Der Schriftzug steht oben auf dem Cover, das Multiplayer-Schild kommt dann nach unten. Ohne Zeile wählt die Seite selbst eine Farbe.
 ambossgrund: #d9601f #403130 oben
 bibergraben: #4fa83c #494f27 oben
+bildhauer: #4a8f6a #2a5a40 oben
 blutbasar: #b3241f #462e24 oben
 brandungsritt: #137fa8 #80ccd4 oben
 climbup: #2f7fb8 #413a25 oben
@@ -28,6 +29,7 @@ hafenkran: #2a83d6 #47463b oben
 heuhatz: #c4341f #ddd1a8
 hollow-toll: #a06d2a #100904
 huetchenjagd: #2f8f46 #635d4a oben
+igelgolf: #4f9a34 #5a2a10 oben
 kadaverkante: #b8301e #1c1014
 kaminkehrer: #d9602f #4c2d24
 kernschutz: #c87a08 #3a5a14 oben
@@ -39,6 +41,7 @@ laternenfest: #b8433a #343c48 oben
 leuchtturmwacht: #2478b8 #39404f oben
 lianenflug: #3a8f4a #2f3817
 lichtgaertner: #c98a12 #494f30 oben
+loeschzug: #d2342a #7a1410 oben
 manegenwurf: #c62f35 #7d1820 oben
 moosmarsch: #3f8f45 #1d3a24
 murmelwerk: #b8651c #5c2a0a oben
@@ -49,6 +52,7 @@ nussflitzer: #c4571b #513f1f oben
 ofenmaus: #c8553a #5a2413 oben
 perlenspiegel: #157f95 #244a53 oben
 pilzpost: #d0342c #505538 oben
+pinguinkegeln: #2f7fc0 #1c3f7a oben
 plaetzchenwirbel: #b8392f #4a1c14
 polarmix: #1c84c6 #0c3f68
 porzellanmaske: #a82428 #2a0c0c
@@ -57,6 +61,8 @@ riffretter: #e2502f #504638 oben
 rodelstern: #cf5a2f #123a6a oben
 sandschlund: #c4622a #4f240e
 schach3d: #2f7a5c #4a4743 oben
+schanzentag: #d0402e #1f5a98 oben
+schattentheater: #c0562a #481b11 oben
 schienenbaron: #d0432c #4a513a oben
 schneewalze: #3f86c8 #eff1f1 oben
 schollensprung: #d9643c #274a80
@@ -70,6 +76,7 @@ sturmsegler: #c8383a #c5cfd6 oben
 taxinight: #d9a512 #1a191c oben
 tiefgrund: #b0642f #5c2d15
 tiefschicht: #5c8f62 #24241b
+toepferscheibe: #b8602e #5a2c12 oben
 vice-legacy: #e0506a #443030 oben
 wabenpuck: #d99a12 #4a2c04 oben
 werbinich: #e0532f #16324a

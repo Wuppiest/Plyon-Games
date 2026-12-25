@@ -232,6 +232,30 @@
   ]
  },
  {
+  "id": "puzzle/bildhauer",
+  "title": "Bildhauer",
+  "category": "Puzzle",
+  "path": "games/puzzle/bildhauer.html",
+  "info": "In jedem Steinblock steckt eine Figur. Lies die Zahlen und schlag weg, was zu viel ist.",
+  "cover": "games/puzzle/bildhauer.webp",
+  "wide": "games/puzzle/bildhauer-breit.webp",
+  "logo": "games/puzzle/bildhauer-schrift.webp",
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte",
+   "modes": [
+    [
+     "gesamt",
+     "Alle Blöcke"
+    ]
+   ]
+  },
+  "color": "#4a8f6a",
+  "shade": "#2a5a40",
+  "top": true,
+  "added": "2026-12-25"
+ },
+ {
   "id": "karten/blackjack",
   "title": "Blackjack",
   "category": "Karten",
@@ -2441,6 +2465,30 @@
   ]
  },
  {
+  "id": "geschick/igelgolf",
+  "title": "Igelgolf",
+  "category": "Geschick",
+  "path": "games/geschick/igelgolf.html",
+  "info": "Minigolf, und der Ball ist ein Igel. 18 Bahnen durch Garten, Herbstwald und Schnee.",
+  "cover": "games/geschick/igelgolf.webp",
+  "wide": "games/geschick/igelgolf-breit.webp",
+  "logo": "games/geschick/igelgolf-schrift.webp",
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte",
+   "modes": [
+    [
+     "gesamt",
+     "Alle Bahnen"
+    ]
+   ]
+  },
+  "color": "#4f9a34",
+  "shade": "#5a2a10",
+  "top": true,
+  "added": "2026-12-25"
+ },
+ {
   "id": "arcade/ikarus",
   "title": "Ikarus",
   "category": "Action",
@@ -3204,6 +3252,30 @@
    "unit": "Punkte"
   },
   "added": "2026-12-24"
+ },
+ {
+  "id": "action/loeschzug",
+  "title": "Löschzug",
+  "category": "Action",
+  "path": "games/action/loeschzug.html",
+  "info": "Halt den Wasserstrahl aufs Feuer und hol die Katzen heil aus dem Haus.",
+  "cover": "games/action/loeschzug.webp",
+  "wide": "games/action/loeschzug-breit.webp",
+  "logo": "games/action/loeschzug-schrift.webp",
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte",
+   "modes": [
+    [
+     "gesamt",
+     "Alle Level"
+    ]
+   ]
+  },
+  "color": "#d2342a",
+  "shade": "#7a1410",
+  "top": true,
+  "added": "2026-12-25"
  },
  {
   "id": "geschick/manegenwurf",
@@ -4093,6 +4165,34 @@
   ]
  },
  {
+  "id": "geschick/pinguinkegeln",
+  "title": "Pinguinkegeln",
+  "category": "Geschick",
+  "path": "games/geschick/pinguinkegeln.html",
+  "info": "Eine Kegelbahn auf dem Eis, und die Kegel haben Schals an und ein bisschen Angst.",
+  "cover": "games/geschick/pinguinkegeln.webp",
+  "wide": "games/geschick/pinguinkegeln-breit.webp",
+  "logo": "games/geschick/pinguinkegeln-schrift.webp",
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte",
+   "modes": [
+    [
+     "partie",
+     "Zehn Runden"
+    ],
+    [
+     "party",
+     "Endlos"
+    ]
+   ]
+  },
+  "color": "#2f7fc0",
+  "shade": "#1c3f7a",
+  "top": true,
+  "added": "2026-12-25"
+ },
+ {
   "id": "puzzle/pixelbild",
   "title": "Pixelbild",
   "category": "Puzzle",
@@ -4687,6 +4787,42 @@
   "added": "2026-12-24"
  },
  {
+  "id": "geschick/schanzentag",
+  "title": "Schanzentag",
+  "category": "Geschick",
+  "path": "games/geschick/schanzentag.html",
+  "info": "Skispringen mit Absprung, Haltung und Landung auf drei Schanzen.",
+  "cover": "games/geschick/schanzentag.webp",
+  "wide": "games/geschick/schanzentag-breit.webp",
+  "logo": "games/geschick/schanzentag-schrift.webp",
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte",
+   "modes": [
+    [
+     "cup",
+     "Großer Cup"
+    ],
+    [
+     "dorf",
+     "Dorfschanze"
+    ],
+    [
+     "wald",
+     "Waldschanze"
+    ],
+    [
+     "adler",
+     "Adlerschanze"
+    ]
+   ]
+  },
+  "color": "#d0402e",
+  "shade": "#1f5a98",
+  "top": true,
+  "added": "2026-12-25"
+ },
+ {
   "id": "arcade/schattenlauf",
   "title": "Schattenlauf",
   "category": "Action",
@@ -4699,6 +4835,30 @@
    "unit": "Punkte"
   },
   "added": "2026-12-24"
+ },
+ {
+  "id": "puzzle/schattentheater",
+  "title": "Schattentheater",
+  "category": "Puzzle",
+  "path": "games/puzzle/schattentheater.html",
+  "info": "Dreh schwebenden Krimskrams, bis sein Schatten auf der Leinwand ein Tier ist.",
+  "cover": "games/puzzle/schattentheater.webp",
+  "wide": "games/puzzle/schattentheater-breit.webp",
+  "logo": "games/puzzle/schattentheater-schrift.webp",
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte",
+   "modes": [
+    [
+     "gesamt",
+     "Alle Schatten"
+    ]
+   ]
+  },
+  "color": "#c0562a",
+  "shade": "#481b11",
+  "top": true,
+  "added": "2026-12-25"
  },
  {
   "id": "simulation/schienenbaron",
@@ -5764,6 +5924,30 @@
    "unit": "Punkte"
   },
   "added": "2026-12-24"
+ },
+ {
+  "id": "geschick/toepferscheibe",
+  "title": "Töpferscheibe",
+  "category": "Geschick",
+  "path": "games/geschick/toepferscheibe.html",
+  "info": "Forme und bemale Vasen, Krüge und Schalen, bis die Kundschaft strahlt.",
+  "cover": "games/geschick/toepferscheibe.webp",
+  "wide": "games/geschick/toepferscheibe-breit.webp",
+  "logo": "games/geschick/toepferscheibe-schrift.webp",
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte",
+   "modes": [
+    [
+     "laden",
+     "Werkstatt"
+    ]
+   ]
+  },
+  "color": "#b8602e",
+  "shade": "#5a2c12",
+  "top": true,
+  "added": "2026-12-25"
  },
  {
   "id": "puzzle/trainswitch",

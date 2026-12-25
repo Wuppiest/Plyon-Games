@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="de">
+<head>
+<script src="../../assets/speicher.js"></script>
+<script src="../../assets/icons.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bildhauer</title>
+<link rel="stylesheet" href="../../assets/spiel.css">
+<script src="../../assets/three-128.js"></script>
+<script src="../../assets/welt.js"></script>
+<script src="../../assets/klang.js"></script>
+<script src="../../assets/spiel.js"></script>
+<script src="../../assets/solo.js"></script>
+<script src="../../assets/figuren.js"></script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+'use strict';
+const { G: F, bau, mat, natur, zufall, klemm, misch, lin, TAU } = Welt, PI = Math.PI;
+// Figuren aus Kästen: x y z X Y Z Farbe (alles mitgezählt), spätere übermalen frühere. y ist oben
+const FARBE = { b: '#8a5a34', o: '#e8862e', w: '#f6f0e2', s: '#3a3d46', r: '#d8412f', g: '#4fa04a', h: '#8fcf5a', y: '#f4c13a', u: '#3f8fd0', p: '#f29ab0', a: '#98a2ae', t: '#e0b07a', m: '#6b4426', c: '#62c4c0' };
+const FIGUREN = [
+  ['Stuhl', '0 1 0 2 1 2 b;0 0 0 0 0 0 m;2 0 0 2 0 0 m;0 0 2 0 0 2 m;2 0 2 2 0 2 m;0 2 0 2 3 0 b'],
+  ['Pilz', '1 0 1 1 1 1 w;0 2 0 2 2 2 r;1 3 1 1 3 1 r'],
+  ['Herz', '0 2 0 1 3 0 r;3 2 0 4 3 0 r;0 2 0 4 2 0 r;1 1 0 3 1 0 r;2 0 0 2 0 0 r'],
+  ['Blumentopf', '0 0 0 2 0 2 o;0 1 0 2 1 2 o;1 2 1 1 3 1 g;0 4 1 2 4 1 p;1 4 0 1 4 2 p;1 4 1 1 4 1 y;1 5 1 1 5 1 p'],
+  ['Ente', '0 0 0 3 1 2 y;0 2 1 0 2 1 y;3 2 0 3 3 2 y;4 2 1 4 2 1 o'],
+  ['Hund', '0 0 0 0 0 0 b;0 0 2 0 0 2 b;3 0 0 3 0 0 b;3 0 2 3 0 2 b;0 1 0 3 1 2 b;3 2 0 4 3 2 b;4 2 1 4 2 1 s;3 4 0 3 4 0 m;3 4 2 3 4 2 m;0 2 1 0 2 1 m'],
+  ['Haus', '0 0 0 3 1 3 w;0 2 0 3 2 3 r;1 3 0 2 3 3 r;0 3 1 0 3 1 a;1 0 3 1 1 3 m'],
+  ['Schiff', '0 1 0 4 1 2 r;1 0 0 3 0 2 r;2 2 1 2 4 1 m;1 3 1 1 4 1 w;3 3 1 3 3 1 w'],
+  ['Katze', '0 0 0 0 0 0 o;0 0 2 0 0 2 o;2 0 0 2 0 0 o;2 0 2 2 0 2 o;0 1 0 2 1 2 o;2 2 0 3 3 2 o;2 4 0 2 4 0 o;2 4 2 2 4 2 o;0 2 1 0 4 1 o;3 2 1 3 2 1 p'],
+  ['Baum', '2 0 2 2 1 2 m;0 2 0 4 2 4 g;1 3 1 3 3 3 g;2 4 2 2 4 2 h'],
+  ['Lokomotive', '0 0 0 0 0 0 s;0 0 2 0 0 2 s;2 0 0 2 0 0 s;2 0 2 2 0 2 s;4 0 0 4 0 0 s;4 0 2 4 0 2 s;0 1 0 4 1 2 r;0 2 0 1 3 2 u;0 4 0 1 4 2 s;4 2 1 4 3 1 s'],
+  ['Elefant', '0 0 0 0 1 0 a;0 0 2 0 1 2 a;3 0 0 3 1 0 a;3 0 2 3 1 2 a;0 2 0 3 3 2 a;4 2 0 4 4 2 a;3 4 0 4 4 2 a;5 0 1 5 3 1 a'],
+  ['Schildkröte', '0 0 0 0 0 0 h;0 0 4 0 0 4 h;4 0 0 4 0 0 h;4 0 4 4 0 4 h;0 1 0 4 1 4 g;1 2 1 3 2 3 g;5 1 2 5 2 2 h'],
+  ['Flugzeug', '0 1 2 5 1 2 w;5 1 2 5 1 2 r;3 1 0 4 1 4 u;0 1 1 0 1 3 u;0 2 2 0 3 2 u;3 0 2 3 0 2 s;4 2 2 4 2 2 c'],
+  ['Schneemann', '0 0 0 2 1 2 w;0 2 0 2 2 2 w;1 3 1 1 3 1 r;0 4 0 2 4 2 s;1 5 1 1 5 1 s;1 3 2 1 3 2 o'],
+  ['Dinosaurier', '1 0 0 1 0 0 g;1 0 2 1 0 2 g;3 0 0 3 0 0 g;3 0 2 3 0 2 g;1 1 0 3 2 2 g;0 1 1 0 1 1 g;4 2 1 4 4 1 g;5 4 1 5 4 1 h;2 3 1 2 3 1 y;1 3 1 1 3 1 y'],
+  ['Pokal', '1 0 1 3 0 3 m;2 1 2 2 1 2 y;1 2 1 3 4 3 y;0 3 2 0 4 2 y;4 3 2 4 4 2 y;2 5 2 2 5 2 r'],
+  ['Schloss', '0 0 0 4 1 4 a;0 2 0 0 3 0 a;4 2 0 4 3 0 a;0 2 4 0 3 4 a;4 2 4 4 3 4 a;0 4 0 0 4 0 u;4 4 0 4 4 0 u;0 4 4 0 4 4 u;4 4 4 4 4 4 u;1 2 1 3 2 3 w;2 3 2 2 4 2 r;2 0 4 2 1 4 m'],
+];
+/* Rätsel: Zahl an jeder Reihe = so viele Steine bleiben, Kreis = in zwei Gruppen, Kasten = in drei oder mehr. Alles reine Funktionen */
+function lies(t) { const Q = t.split(';').map(k => { const a = k.split(' '); return [...a.slice(0, 6).map(Number), a[6]]; }), B = Math.max(...Q.map(q => q[3])) + 1, H = Math.max(...Q.map(q => q[4])) + 1, D = Math.max(...Q.map(q => q[5])) + 1, z = Array(B * H * D).fill(null); for (const [x, y, d, X, Y, E, f] of Q) for (let k = d; k <= E; k++) for (let j = y; j <= Y; j++) for (let i = x; i <= X; i++) z[i + B * (j + H * k)] = f; return { B, H, D, z }; }
+function reihen(p) { const { B, H, D } = p, R = [], id = (x, y, z) => x + B * (y + H * z); for (let z = 0; z < D; z++) for (let y = 0; y < H; y++) R.push({ a: 0, c: Array.from({ length: B }, (_, i) => id(i, y, z)) }); for (let z = 0; z < D; z++) for (let x = 0; x < B; x++) R.push({ a: 1, c: Array.from({ length: H }, (_, i) => id(x, i, z)) }); for (let y = 0; y < H; y++) for (let x = 0; x < B; x++) R.push({ a: 2, c: Array.from({ length: D }, (_, i) => id(x, y, i)) }); for (const r of R) { const v = r.c.map(i => p.z[i] ? 1 : 0); r.n = v.reduce((a, b) => a + b, 0); r.g = Math.min(3, v.filter((q, i) => q && !v[i - 1]).length); r.zeig = true; } return R; }
+const MUSTER = {}; function muster(l, n, g) { const k = l * 1000 + n * 10 + g; if (MUSTER[k]) return MUSTER[k]; const L = []; for (let m = 0; m < 1 << l; m++) { let c = 0, q = 0; for (let i = 0; i < l; i++) if (m >> i & 1) { c++; if (!i || !(m >> i - 1 & 1)) q++; } if (c === n && (!n || Math.min(3, q) === g)) L.push(m); } return MUSTER[k] = L; }
+function loesbar(p, R) { const s = new Int8Array(p.z.length); let offen = s.length, neu = true; while (neu && offen) { neu = false; for (const r of R) { if (!r.zeig) continue; let ja = 0, nein = 0; r.c.forEach((i, k) => { if (s[i] === 1) ja |= 1 << k; if (s[i] === -1) nein |= 1 << k; }); const voll = (1 << r.c.length) - 1; if ((ja | nein) === voll) continue; let und = voll, oder = 0; for (const m of muster(r.c.length, r.n, r.g)) if ((m & ja) === ja && !(m & nein)) { und &= m; oder |= m; } r.c.forEach((i, k) => { if (s[i]) return; if (und >> k & 1) { s[i] = 1; offen--; neu = true; } else if (!(oder >> k & 1)) { s[i] = -1; offen--; neu = true; } }); } } return !offen; }
+function raetsel(n) { const p = lies(FIGUREN[n][1]), R = reihen(p), z = zufall(n * 17 + 3), voll = loesbar(p, R); if (voll) { const weg = n < 2 ? 0 : n < 6 ? .3 : .5, L = R.map((_, i) => i).sort(() => z() - .5); let k = R.length * weg | 0; for (const i of L) { if (k <= 0) break; if (R[i].n === 0 && z() < .6) continue; R[i].zeig = false; if (loesbar(p, R)) k--; else R[i].zeig = true; } } return { ...p, R, voll }; }
+
+const W = Welt.neu(document.getElementById('c'), { himmel: ['#6ab8e0', '#eef6ee', '#c8d8a8'], sonne: { farbe: '#fff2d4', kraft: 1.05, von: [-6, 11, 8], schein: .5 }, licht: ['#f4faff', '#a8a48a', .66], nebel: [30, 80], schatten: 9, fov: 40, breit: 30, wolken: { n: 7, hoehe: [16, 28], weit: [50, 74] } });
+const K = Klang({ tempo: 88, ton: 'C', art: 'dur', akkorde: [1, 3, 4, 5, 6, 4, 2, 5], stimme: 'harfe', begleitung: 'glocke', schlag: 'aus', keim: 61, ruhe: .5 });
+const bunt = mat('#ffffff', { bunt: true, rau: .85 }), laub = mat('#ffffff', { bunt: true, wind: .02 });
+{ const z = zufall(8), h = (x, q) => Math.max(0, Math.hypot(x, q) - 9) ** 1.4 * .04 - .02; W.netz(Welt.gelaende(100, 100, 50, 50, h, (x, y, q) => Math.sin(x * .7) * Math.sin(q * .6 + x * .2) > .3 ? '#9ccf6a' : '#86c057'), mat('#ffffff', { bunt: true, rau: 1, kante: .08 }), { wirft: false });
+  const platz = [[F.rohr(5.4, 5.5, .1, 40), ['#d8cdb8', '#f2e9d6'], [0, .02, 0]], ...[1.7, 3.1, 4.5].map(r => [F.ring(r, .03, 48), '#c4b69c', [0, .075, 0], [PI / 2, 0, 0]]), [F.rohr(2.1, 2.4, .5, 32), ['#a89c88', '#d8ccb6'], [0, .3, 0]], [F.rohr(1.95, 1.95, .16, 32), ['#c8bca6', '#f4ead8'], [0, .62, 0]]]; W.netz(bau(platz), bunt);
+  const b = W.viele(natur.kugelbaum(), laub, 22), bu = W.viele(natur.busch(), laub, 30), bl = W.viele(natur.blume('#ff8aa0'), laub, 50), bw = W.viele(natur.blume('#ffffff'), laub, 50); for (let i = 0; i < 22; i++) { const a = z() * TAU, r = 14 + z() * 16, x = Math.cos(a) * r, q = Math.sin(a) * r; b.da(x, h(x, q), q, a, 1.3 + z()); } for (let i = 0; i < 30; i++) { const a = z() * TAU, r = 8 + z() * 9, x = Math.cos(a) * r, q = Math.sin(a) * r; bu.da(x, h(x, q), q, a, .8 + z() * .7); } for (const v of [bl, bw]) for (let i = 0; i < 50; i++) { const a = z() * TAU, r = 6 + z() * 9, x = Math.cos(a) * r, q = Math.sin(a) * r; v.da(x, h(x, q), q, a, 1 + z() * .6); } for (const v of [b, bu, bl, bw]) v.fertig();
+  // fertige Statuen stehen im Park
+  const sockel = bau([[F.kasten(1.1, .9, 1.1, .08), ['#a89c88', '#e4d8c2'], [0, .45, 0]], [F.kasten(1.3, .16, 1.3, .05), '#f0e6d2', [0, .94, 0]]]), sv = W.viele(sockel, bunt, 10); for (let i = 0; i < 10; i++) { const a = PI + .25 + i / 9 * (PI - .5), x = Math.cos(a) * 7.6, q = Math.sin(a) * 7; sv.da(x, 0, q, -a + PI / 2); } sv.fertig(); }
+const figuren3 = new THREE.Group(); W.S.add(figuren3); const klotz = f => [F.kasten(1, 1, 1, .09), [FARBE[f], FARBE[f]]];
+const modell = p => bau(p.z.flatMap((f, i) => f ? [[...klotz(f), [i % p.B - (p.B - 1) / 2, (i / p.B | 0) % p.H + .5, (i / p.B / p.H | 0) - (p.D - 1) / 2]]] : []));
+function park() { for (const k of [...figuren3.children]) figuren3.remove(k); Object.keys(G.save.lv).slice(-10).forEach((n, i) => { const p = lies(FIGUREN[n][1]), a = PI + .25 + i / 9 * (PI - .5), m = W.netz(modell(p), bunt, { in: figuren3, ort: [Math.cos(a) * 7.6, 1.02, Math.sin(a) * 7] }); m.scale.setScalar(.24); m.rotation.y = -a - PI / 2; }); }
+const meister = Figur('biber', { schal: false, hut: 'kappe', hutFarbe: '#c8482f', gross: .9 }); W.S.add(meister);
+/* Der Stein: alle sichtbaren Flächen als ein Netz, Zahlen aus einem gemalten Bild */
+const ATL = Welt.kachel((s, g) => { const k = g / 8; s.fillStyle = '#ffffff'; s.fillRect(0, 0, g, g); for (let j = 0; j < 4; j++) for (let i = 0; i < 8; i++) { const x = i * k, y = j * k; s.fillStyle = '#e4e4e4'; s.fillRect(x, y, k, k); s.fillStyle = '#ffffff'; s.beginPath(); const e = k * .13, a = x + k * .035, b = y + k * .035, w = k * .93; s.moveTo(a + e, b); s.arcTo(a + w, b, a + w, b + w, e); s.arcTo(a + w, b + w, a, b + w, e); s.arcTo(a, b + w, a, b, e); s.arcTo(a, b, a + w, b, e); s.fill(); if (j === 3) continue; s.strokeStyle = s.fillStyle = '#2c3440'; s.lineWidth = k * .055; if (j === 1) { s.beginPath(); s.arc(x + k / 2, y + k / 2, k * .36, 0, TAU); s.stroke(); } if (j === 2) s.strokeRect(x + k * .15, y + k * .15, k * .7, k * .7); s.font = `800 ${k * (j ? .5 : .66)}px "Plyon Sans",system-ui,sans-serif`; s.textAlign = 'center'; s.textBaseline = 'middle'; s.fillText(String(i), x + k / 2, y + k * .54); } }, 1, 1024); ATL.minFilter = THREE.LinearMipmapLinearFilter;
+const steinM = new THREE.MeshStandardMaterial({ vertexColors: true, map: ATL, roughness: .85 }), stein = new THREE.Mesh(new THREE.BufferGeometry(), steinM), halter = new THREE.Group(); stein.castShadow = stein.receiveShadow = true; halter.add(stein); W.S.add(halter); const fertigM = new THREE.Mesh(new THREE.BufferGeometry(), bunt); fertigM.castShadow = true; halter.add(fertigM);
+let p = raetsel(0), da = [], marke = [], fertig = 0, yaw = .6, pitch = .42, vy = 0, fehler = 0, werkzeug = 'hammer', flaechen = [], skala = 1, schlag = 0, neu = true, uebrig = 0, zeigt = -1;
+const NORM = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]], ID = (x, y, z) => x < 0 || y < 0 || z < 0 || x >= p.B || y >= p.H || z >= p.D ? -1 : x + p.B * (y + p.H * z);
+function netz() {
+  const P = [], N = [], U = [], C = [], I = []; flaechen = []; const RZ = {}; for (const r of p.R) for (const i of r.c) RZ[i * 3 + r.a] = r; const co = new THREE.Color();
+  da.forEach((d, i) => { if (!d) return; const x = i % p.B, y = (i / p.B | 0) % p.H, z = i / p.B / p.H | 0; NORM.forEach((n, k) => { const j = ID(x + n[0], y + n[1], z + n[2]); if (j >= 0 && da[j]) return; const r = RZ[i * 3 + (k >> 1)], b = P.length / 3, cx = x - (p.B - 1) / 2, cy = y + .5, cz = z - (p.D - 1) / 2, re = k < 2 ? [0, 0, -n[0]] : [k === 5 ? -1 : 1, 0, 0], ob = k < 2 || k > 3 ? [0, 1, 0] : [0, 0, k === 2 ? -1 : 1], h = .5; const rest = r.c.every(q => !da[q] || marke[q]) && r.zeig, u = r.zeig ? r.n : 7, v = r.zeig ? [0, 0, 1, 2][r.g] : 3, [u0, v0] = [u / 8, 1 - (v + 1) / 4 * .5]; co.copy(lin(marke[i] === 2 ? '#f0907a' : marke[i] ? '#9ccaf0' : '#f2e6cc')); if (rest) co.multiplyScalar(.86);
+    for (const [a, c] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { P.push(cx + n[0] * .5 * .97 + re[0] * a * h + ob[0] * c * h, cy + n[1] * .5 * .97 + re[1] * a * h + ob[1] * c * h, cz + n[2] * .5 * .97 + re[2] * a * h + ob[2] * c * h); N.push(...n); U.push(u0 + (a + 1) / 16, v0 + (c + 1) / 16); C.push(co.r, co.g, co.b); } I.push(b, b + 1, b + 2, b, b + 2, b + 3); flaechen.push(i, i); }); });
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(N, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); g.setIndex(I); stein.geometry.dispose(); stein.geometry = g; neu = false;
+}
+const weltOrt = i => { const v = new THREE.Vector3(i % p.B - (p.B - 1) / 2, (i / p.B | 0) % p.H + .5, (i / p.B / p.H | 0) - (p.D - 1) / 2); return halter.localToWorld(v); };
+function weg(i, laut = true) { if (!da[i]) return; da[i] = 0; uebrig--; neu = true; const v = weltOrt(i); W.funken(v.x, v.y, v.z, { n: 9, farbe: ['#f2e6cc', '#d8c8a8', '#ffffff'], tempo: 2.6, hoch: 3, groesse: .2, form: 1 }); if (laut) { K.fx('stein', { hoch: .9 + Math.random() * .4 }); K.fx('holz', { hoch: 1.8, laut: .3 }); } G.S.wert('rest', uebrig); }
+function schlage(i, merk) {
+  if (fertig || !da[i]) return; if (merk || werkzeug === 'merken') { if (marke[i] === 2) return; marke[i] = marke[i] ? 0 : 1; neu = true; K.fx('klick'); return; } if (marke[i]) return K.fx('klick', { laut: .4 }); schlag = 1;
+  if (p.z[i]) { marke[i] = 2; neu = true; fehler++; K.fx('klirr'); W.wackeln(.4); G.S.ruf('Der gehört zur Figur!', 1.2); if (G.treffer()) G.verloren('Der Stein ist gesprungen', 'Zähl noch mal nach: Die Zahl sagt, wie viele Steine in der Reihe bleiben.'); return; }
+  weg(i); const r = p.R.filter(r => r.zeig && !r.n && r.c.includes(i))[0]; if (r) r.c.forEach((q, k) => { if (da[q]) G.nach(.05 * k + .04, () => weg(q, true)); }); G.nach(.6, pruefe); pruefe();
+}
+function pruefe() { if (uebrig || fertig || !G.lauf) return; fertig = .001; fertigM.geometry = modell(p); K.fx('gold'); K.fx('klatschen', { warte: .2 }); G.S.ruf(FIGUREN[G.nr][0] + '!', 2.2); W.konfetti(0, 4, 0, 90); const s = fehler === 0 ? 3 : fehler < 3 ? 2 : 1; G.punkte = Math.max(30, 80 + p.z.length * 2 - fehler * 40 - (G.zeit / 6 | 0)); G.nach(2.2, () => G.geschafft(s, `${FIGUREN[G.nr][0]} steht jetzt im Park. ${fehler ? `${fehler} ${fehler === 1 ? 'falscher Schlag' : 'falsche Schläge'}.` : 'Kein einziger falscher Schlag.'}`)); }
+const triff = z => { const { ray } = G.strahl(z.x, z.y), h = ray.intersectObject(stein)[0]; return h ? flaechen[h.faceIndex] : -1; };
+const zeigW = () => { const b = G.E.tasten.wz; b.querySelector('span').textContent = werkzeug === 'hammer' ? 'Hammer' : 'Merken'; b.style.background = werkzeug === 'hammer' ? '' : '#3f8fd0'; };
+const G = Solo({
+  titel: 'Bildhauer', farbe: '#4a8f6a', satz: 'In jedem Block steckt eine Figur. Lies die Zahlen, schlag weg, was zu viel ist, und stell deine Werke in den Park.', welt: W, klang: K, leben: 5, ohnePunkte: true, lebenBild: 'herz',
+  level: FIGUREN.map(() => ({})), welten: [['Kleine Steine', 0], ['Große Steine', 6], ['Meisterwerke', 12]],
+  tipps: [['tippen', 'Wegschlagen', 'Steine antippen, ziehen dreht den Block', 'Steine anklicken, ziehen dreht den Block'], ['ziel', 'Zahlen', 'So viele Steine bleiben in dieser Reihe. Im Kreis heißt: in zwei Gruppen', 'So viele Steine bleiben in dieser Reihe. Im Kreis heißt: in zwei Gruppen'], ['schild', 'Merken', 'Knopf umschalten und sichere Steine blau machen', 'Rechte Maustaste macht sichere Steine blau']],
+  eingabe: { tippen(z, ev) { if (!G.lauf) return; const i = triff(z); if (i >= 0) schlage(i, ev.button === 2); }, tasten: { wz: { name: 'Hammer', code: ['Space'], gross: true, immer: true, tu(an) { if (an) { werkzeug = werkzeug === 'hammer' ? 'merken' : 'hammer'; zeigW(); K.fx('klick'); } } } } },
+  werte: () => ({ rest: { bild: 'ziel', name: 'Noch wegschlagen', wert: 0 } }),
+  anfang() { const n = G.demo ? (Math.random() * 6 | 0) + 4 : G.nr; p = raetsel(n); zeigt = n; da = p.z.map(() => 1); marke = p.z.map(() => 0); uebrig = p.z.filter(q => !q).length; fertig = 0; fehler = 0; yaw = .6; pitch = .42; vy = 0; schlag = 0; werkzeug = 'hammer'; zeigW(); fertigM.geometry = new THREE.BufferGeometry(); skala = 3.5 / Math.max(p.B, p.H, p.D, 4); neu = true; park(); if (G.demo) { fertig = 1; fertigM.geometry = modell(p); } else { G.S.wert('rest', uebrig); G.S.unter(`Block ${G.nr + 1} von ${FIGUREN.length}`); if (G.nr === 0) G.S.hinweis('Reihen mit 0 kannst du ganz wegschlagen'); if (G.nr === 2) G.S.hinweis('Zahl im Kreis: Dazwischen ist eine Lücke'); } },
+  schritt(dt) { const e = G.E, z = e.zug; if (z) { const dx = z.dx * .0095, dy = z.dy * .008; if (Math.hypot(z.x - z.x0, z.y - z.y0) > 9) { z.dx = z.dy = 0; yaw += dx; pitch = klemm(pitch + dy, -.55, 1.35); vy = misch(vy, dx / dt, .3); } } else { yaw += (vy + e.x * 2.2) * dt; vy *= 1 - dt * 5; pitch = klemm(pitch + e.y * 1.4 * dt, -.55, 1.35); } },
+  bild(dt) {
+    if (neu) netz(); schlag = Math.max(0, schlag - dt * 4); if (fertig) { fertig += dt; if (G.demo) yaw = W.zeit * .4; else { yaw += dt * 2.4 * Math.min(1, fertig); pitch += (.35 - pitch) * dt * 3; } } const sichtbar = fertig > 0; stein.visible = !sichtbar; fertigM.visible = sichtbar; const huepf = sichtbar && !G.demo ? Math.abs(Math.sin(Math.min(fertig, 1.2) * PI)) * .5 : 0; halter.position.set(0, .8 + (1 - Math.min(1, fertig)) * .25 + p.H * skala / 2 + huepf, 0); halter.scale.setScalar(skala); halter.rotation.set(0, 0, 0); halter.rotateX(sichtbar ? 0 : pitch - .3); halter.rotateY(yaw); stein.position.y = fertigM.position.y = -p.H / 2;
+    const hk = innerHeight > innerWidth; meister.position.set(hk ? -1.9 : -3.6, .07, hk ? 2.6 : .9); meister.rotation.y = hk ? .5 : .8; meister.lebe(dt, { pose: sichtbar && !G.demo ? 'jubel' : schlag ? 'jubel' : G.demo ? 'winken' : 'steh' }); if (!sichtbar && pitch < .2) halter.position.y += (.2 - pitch) * 1.2;
+    W.folge(0, 1, 0); if (G.demo) return W.kamera(dt, [hk ? 0 : -1.4, 3.6, hk ? 11.5 : 8.6], [hk ? 0 : -1.9, hk ? .7 : 2, 0], 3); W.kamera(dt, [0, 4.1, hk ? 10.4 : 7.6], [0, hk ? 1.9 : 2.25, 0], 4);
+  },
+});
+document.addEventListener('contextmenu', e => e.preventDefault());
+</script>
+</body>
+</html>

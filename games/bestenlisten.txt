@@ -162,3 +162,10 @@ ameisenstaat: Punkte
 funkturm: Punkte
 gegenverkehr: Punkte
 boxenstopp: Punkte
+igelgolf: Punkte | gesamt=Alle Bahnen
+pinguinkegeln: Punkte | partie=Zehn Runden, party=Endlos
+schanzentag: Punkte | cup=Großer Cup, dorf=Dorfschanze, wald=Waldschanze, adler=Adlerschanze
+toepferscheibe: Punkte | laden=Werkstatt
+loeschzug: Punkte | gesamt=Alle Level
+schattentheater: Punkte | gesamt=Alle Schatten
+bildhauer: Punkte | gesamt=Alle Blöcke

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="de">
+<head>
+<script src="../../assets/speicher.js"></script>
+<script src="../../assets/icons.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Schattentheater</title>
+<link rel="stylesheet" href="../../assets/spiel.css">
+<script src="../../assets/three-128.js"></script>
+<script src="../../assets/welt.js"></script>
+<script src="../../assets/klang.js"></script>
+<script src="../../assets/spiel.js"></script>
+<script src="../../assets/solo.js"></script>
+<script src="../../assets/figuren.js"></script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+'use strict';
+const { G: F, bau, mat, natur, zufall, klemm, misch, TAU } = Welt, PI = Math.PI;
+// Teile einer Figur, x nach rechts, y nach oben: e x y rx ry [drehung] = Ellipse, k x1 y1 x2 y2 dicke = Stab mit runden Enden, p x,y x,y … = Fläche
+const FIGUREN = [
+  ['Hase', 'e -.1 -.5 .8 .6;e .75 .35 .45 .4;k .65 .6 .35 1.5 .16;k .9 .65 .85 1.6 .16;e -.95 -.4 .2 .2;k .4 -.9 .85 -1.05 .15;k -.4 -1 .05 -1.1 .17'],
+  ['Fisch', 'e .1 0 1 .55;p -.75,0 -1.55,.6 -1.4,0 -1.55,-.6;p -.1,.4 .3,1 .5,.4;p 0,-.4 .1,-.85 .45,-.4;p .95,.1 1.3,0 .95,-.12'],
+  ['Pilz', 'p -1.2,.1 -1.05,.7 -.6,1.15 0,1.3 .6,1.15 1.05,.7 1.2,.1;p -.35,.2 -.45,-1.1 .45,-1.1 .35,.2;k -1.1 -1.1 1.1 -1.1 .08;e .85 -.85 .2 .24'],
+  ['Schwan', 'e -.1 -.65 1.05 .5;p -.9,-.6 -1.55,.15 -.5,-.25;k .7 -.5 .95 .2 .15;k .95 .2 .65 .85 .14;k .65 .85 .95 1.2 .15;e 1.05 1.15 .26 .2;p 1.2,1.25 1.65,1.02 1.2,1.02'],
+  ['Katze', 'e 0 -.65 .55 .75;e .1 .45 .5 .42;p -.3,.65 -.32,1.2 .08,.8;p .18,.8 .55,1.2 .52,.62;k -.4 -1.2 -1.05 -.95 .11;k -1.05 -.95 -1.2 -.2 .1;k .3 -1.25 .6 -1.3 .13'],
+  ['Segelboot', 'p -1.3,-.6 -.9,-1.1 .9,-1.1 1.35,-.6;k 0 -.6 0 1.45 .06;p .12,1.35 .12,-.4 1.1,-.4;p -.12,1.1 -.12,-.4 -.95,-.4;p .02,1.45 .5,1.6 .02,1.72'],
+  ['Elefant', 'e -.4 .1 .95 .75;e .75 .5 .5 .5;k 1.15 .4 1.35 -.3 .16;k 1.35 -.3 1.55 -.75 .12;p -1.1,-.3 -1.1,-1.15 -.7,-1.15 -.65,-.3;p -.05,-.3 .02,-1.15 .42,-1.15 .4,-.2;e .5 .55 .32 .45;k -1.3 .2 -1.5 -.3 .05;k 1.05 .2 1.35 .15 .06'],
+  ['Schnecke', 'e -.2 .15 .75 .75;p -1.4,-.95 -1.1,-.65 .9,-.65 1.25,-.95;k .95 -.75 1.15 0 .17;k 1.15 0 1.05 .5 .05;k 1.2 0 1.45 .45 .05;e 1.05 .55 .09 .09;e 1.48 .5 .09 .09'],
+  ['Giraffe', 'e -.35 -.2 .75 .42;k .2 0 .75 1.15 .16;e .95 1.3 .32 .17 -.3;k .72 1.35 .66 1.65 .05;k .86 1.4 .84 1.7 .05;k -.85 -.4 -.9 -1.4 .1;k -.5 -.5 -.45 -1.4 .1;k 0 -.5 0 -1.4 .1;k .25 -.35 .35 -1.4 .1;k -1.05 -.1 -1.25 -.6 .05'],
+  ['Lokomotive', 'p -1.3,-.5 -1.3,1 -.4,1 -.4,-.5;p -1.45,.95 -1.45,1.15 -.25,1.15 -.25,.95;p -.5,-.5 -.5,.3 1.1,.3 1.1,-.5;p .6,.25 .52,.95 .98,.95 .9,.25;e .15 .35 .2 .22;e -.95 -.75 .4 .4;e -.05 -.85 .3 .3;e .7 -.85 .3 .3;p 1.05,-.5 1.5,-1.1 1,-1.1'],
+  ['Vogel', 'e 0 0 .75 .42 .15;e .75 .4 .32 .3;p 1,.48 1.45,.32 1,.25;p -.6,.05 -1.5,.25 -1.45,-.2;p -.35,.2 -.8,1.35 .4,.3;k -.05 -.35 -.1 -.9 .05;k .2 -.35 .2 -.9 .05;k -.8 -.98 1 -.95 .08'],
+  ['Teekanne', 'e -.05 -.15 .9 .7;k .75 -.3 1.25 .35 .13;p 1.05,.3 1.5,.55 1.42,.25;k -.8 .2 -1.3 .2 .09;k -1.3 .2 -1.35 -.3 .09;k -1.35 -.3 -.8 -.55 .09;e -.05 .55 .5 .17;e -.05 .78 .14 .14;p -.55,-.7 -.65,-.95 .55,-.95 .45,-.7'],
+  ['Fuchs', 'e -.2 -.45 .8 .4;e .75 .15 .42 .33;p 1,.25 1.5,0 .95,-.1;p .45,.35 .42,.95 .75,.45;p .72,.45 .92,.95 1,.35;k -.8 -.3 -1.3 .25 .22;e -1.42 .5 .2 .3 .4;k -.65 -.65 -.7 -1.2 .1;k -.25 -.7 -.2 -1.2 .1;k .3 -.65 .35 -1.2 .1'],
+  ['Eule', 'e 0 -.25 .72 .95;e 0 .75 .62 .5;p -.6,.95 -.62,1.5 -.15,1.15;p .15,1.15 .62,1.5 .6,.95;p -.65,.2 -1.05,-.9 -.45,-.8;p .65,.2 1.05,-.9 .45,-.8;k -1.3 -1.25 1.3 -1.25 .1;k -.25 -1.1 -.25 -1.3 .07;k .25 -1.1 .25 -1.3 .07'],
+  ['Krokodil', 'e -.35 -.3 .85 .32;p .3,-.1 1.6,.15 1.6,-.02 .35,-.3;p .3,-.3 1.55,-.38 1.5,-.52 .3,-.5;e .4 .02 .2 .18;p -1,-.15 -1.7,.35 -1.1,-.5;k -.8 -.5 -.95 -.95 .11;k .05 -.5 .1 -.95 .11;p -.8,0 -.65,.3 -.5,0;p -.4,0 -.25,.3 -.1,0;p .5,-.32 .58,-.18 .66,-.32'],
+  ['Palme', 'k .1 -1.2 -.1 -.3 .12;k -.1 -.3 .1 .6 .11;p .1,.6 -.6,1.05 -1.3,.5 -.6,.75;p .1,.65 -.3,1.4 -.95,1.35 -.35,1.15;p .1,.6 .6,1.35 1.2,1.15 .6,1.1;p .1,.55 .8,.9 1.4,.3 .75,.65;e -.05 .45 .14 .14;e .28 .45 .14 .14;p -1.1,-1.35 -.6,-1.1 .7,-1.1 1.2,-1.35'],
+  ['Igel', 'p -1.1,-.6 -1.25,0 -.95,-.02 -.95,.5 -.6,.35 -.45,.85 -.15,.55 .15,.9 .3,.5 .7,.65 .7,.1 .9,-.6;e .75 -.35 .45 .3;p 1.05,-.2 1.5,-.42 1.05,-.55;e 1.5 -.4 .09 .09;k -.6 -.7 -.6 -.95 .1;k .45 -.7 .5 -.95 .1'],
+  ['Burg', 'p -1.2,-1.1 -1.2,.6 -.6,.6 -.6,-1.1;p .6,-1.1 .6,.6 1.2,.6 1.2,-1.1;p -.7,-1.1 -.7,.1 -.3,.1 -.3,-.6 .3,-.6 .3,.1 .7,.1 .7,-1.1;p -1.35,.55 -.9,1.3 -.45,.55;p .45,.55 .9,1.3 1.35,.55;p -.25,.1 -.25,.8 .25,.8 .25,.1;k 0 .8 0 1.5 .04;p 0,1.5 .45,1.35 0,1.2'],
+  ['Pferd', 'e -.3 0 .75 .4;k .25 .15 .75 .8 .22;e .98 .92 .36 .2 -.55;p .62,.95 .7,1.35 .85,1.05;k -.85 -.2 -1 -1.2 .1;k -.5 -.25 -.35 -1.2 .1;k .1 -.25 0 -1.2 .1;k .3 -.2 .75 -.75 .1;k .75 -.75 .55 -1.1 .08;k -1 .15 -1.4 -.5 .12;p .15,.45 .4,1.05 .6,1.1 .45,.55'],
+  ['Drache', 'e -.2 -.35 .7 .42;k .3 -.2 .7 .45 .17;e .92 .65 .34 .2 -.15;p 1.15,.72 1.55,.55 1.1,.48;p .7,.8 .55,1.2 .9,.82;p -.5,-.1 -1.1,1.15 -.6,.9 -.35,1.3 -.05,.85 .3,1.05 .15,-.05;k -.8 -.45 -1.25 -.75 .14;k -1.25 -.75 -1.5 -.35 .09;p -1.65,-.35 -1.52,.05 -1.35,-.35;k -.5 -.7 -.55 -1.15 .11;k .1 -.7 .15 -1.15 .11'],
+];
+const SATZ = { Hase: 'Husch!', Fisch: 'Blubb.', Katze: 'Miau.', Eule: 'Schuhu.', Drache: 'Fauch!' };
+const W = Welt.neu(document.getElementById('c'), { himmel: ['#1a1410', '#2c211a', '#140f0c'], sonne: { farbe: '#ffd9a0', kraft: .85, von: [2, 5, 9], schein: 0 }, licht: ['#ffe2bc', '#4a3426', .42], nebel: [30, 60], schatten: 8, fov: 42, breit: 30, wolken: false });
+const K = Klang({ tempo: 72, ton: 'D', art: 'moll', akkorde: [1, 4, 6, 5, 1, 3, 4, 5], stimme: 'kalimba', begleitung: 'streicher', schlag: 'aus', keim: 52, ruhe: .5 });
+const bunt = mat('#ffffff', { bunt: true, rau: .7 }), papier = new THREE.MeshBasicMaterial({ color: Welt.lin('#ffe2ac') }), dunkel = new THREE.MeshBasicMaterial({ color: Welt.lin('#2a1a10'), side: THREE.DoubleSide }), WAND = -3.2, MY = 2.7;
+/* Bühne: Leinwand im Holzrahmen, Vorhang, Laternen, Kiste voller Zeug */
+{ const vor = [], z = zufall(3); vor.push([F.kasten(24, .3, 14, .02), ['#4a2e1c', '#7a5030'], [0, -.15, 0]], ...Array.from({ length: 14 }, (_, i) => [F.kasten(.03, .02, 14, .005), '#33200f', [-11 + i * 1.7, .01, 0]]), [F.kasten(24, 12, .3, .02), ['#2a1c14', '#4a3226'], [0, 5, -3.8]]);
+  const r = [[0, MY + 2.62, 6.6, .32], [0, MY - 2.36, 6.6, .32]]; for (const [x, y, b, h] of r) vor.push([F.kasten(b, h, .4, .08), ['#8a5426', '#d09048'], [x, y, WAND + .1]]); for (const x of [-3.2, 3.2]) vor.push([F.kasten(.32, 5.2, .4, .08), ['#8a5426', '#d09048'], [x, MY + .13, WAND + .1]], [F.kugel(.24, 12), '#f0c060', [x, MY + 2.9, WAND + .1]]);
+  for (const s of [-1, 1]) for (let i = 0; i < 7; i++) vor.push([F.rohr(.3, .36, 7.4, 12), ['#7a1c18', '#c83a2e'], [s * (3.75 + i * .5), 3.4, WAND + .25 + (i % 2) * .22]]); for (let i = 0; i < 13; i++) vor.push([F.halb(.62, 12), ['#c83a2e', '#8a221c'], [-6 + i, 6.6, WAND + .5], [PI, 0, 0], [1, 1.1, .5]]);
+  vor.push([F.kasten(1.7, .9, 1.1, .06), ['#6a4022', '#a86a38'], [-3.6, .45, -.9], [0, .4, 0]], [F.kasten(1.8, .16, 1.2, .05), ['#8a5a2c', '#c88a48'], [-3.6, .98, -1.25], [-.5, .4, 0]], ...Array.from({ length: 8 }, (_, i) => [[F.kugel(.18, 9), F.kasten(.26, .26, .26, .04), F.rohr(.06, .06, .7, 8), F.ring(.16, .05, 12)][i % 4], ['#d8562e', '#3f8fb8', '#e8b03a', '#5a9a58'][z() * 4 | 0], [-3.9 + z() * .7, 1 + z() * .12, -.95 + z() * .5], [z() * 3, z() * 3, 0]]));
+  W.netz(bau(vor), bunt); W.netz(F.kasten(6.3, 4.9, .04, .01), papier, { ort: [0, MY + .13, WAND], wirft: false, faengt: false }); for (const x of [-4.6, 4.6]) { W.netz(bau([[F.rohr(.02, .02, 2, 5), '#2a1a10', [0, 1.3, 0]], [F.rohr(.2, .26, .1, 12), '#5a3a1e', [0, .36, 0]], [F.rohr(.2, .26, .08, 12), '#5a3a1e', [0, -.32, 0]]]), bunt, { ort: [x, 5, -1.6] }); W.netz(bau([[F.kugel(.29, 14), ['#ff9a3a', '#ffe09a'], [0, 0, 0], [0, 0, 0], [1, 1.1, 1]]]), mat('#ffffff', { bunt: true, leucht: '#c8742a' }), { ort: [x, 5, -1.6], wirft: false }); } const l = W.netz(F.scheibe(3.4, 24).rotateX(PI / 2), Welt.schein('#ffd48a', .5), { ort: [0, MY, WAND + .04], wirft: false, faengt: false }); l.scale.set(1.1, .9, 1); }
+const mausi = Figur('maus', { schal: true, farbe: '#c83a2e', hut: 'zylinder', hutFarbe: '#2a2a34', gross: .72 }); W.S.add(mausi);
+/* Objekt: Teile schweben in zufälliger Tiefe, der Schatten ist dieselbe Form flach auf der Leinwand */
+const ding = new THREE.Group(), schatten = new THREE.Group(), flach = new THREE.Group(); ding.position.set(0, MY - .15, .4); flach.position.set(0, MY + .1, WAND + .07); flach.scale.set(1.12, 1.12, .001); flach.add(schatten); W.S.add(ding, flach); const FARBEN = ['#d8562e', '#e8b03a', '#3f8fb8', '#5a9a58', '#e8dcc4', '#b8703a', '#d87a9a'];
+function teile(n, keim) { const z = zufall(keim), L = FIGUREN[n][1].split(';').map(t => { const [a, ...r] = t.split(' '), tiefe = (z() - .5) * 2.7, f = FARBEN[z() * 7 | 0]; if (a === 'e') { const [x, y, rx, ry, d = 0] = r.map(Number); return [F.kugel(1, 18), [f, f], [x, y, tiefe], [0, 0, d], [rx, ry, .16 + z() * .4]]; } if (a === 'k') { const [x1, y1, x2, y2, d] = r.map(Number), l = Math.hypot(x2 - x1, y2 - y1); return [F.kapsel(d, l, 10), [f, f], [(x1 + x2) / 2, (y1 + y2) / 2, tiefe], [0, 0, Math.atan2(-(x2 - x1), y2 - y1)]]; } const t_ = .1 + z() * .35; return [F.prisma(r.map(p => p.split(',').map(Number)), t_), [f, f], [0, 0, tiefe - t_ / 2]]; }); return bau(L); }
+let nr = -1, yaw = 0, pitch = 0, vy = 0, vp = 0, fertig = 0, naehe = 0, letzt = 0, tippt = 0, druck = null;
+const wickel = a => { while (a > PI) a -= TAU; while (a < -PI) a += TAU; return a; }, abstand = () => { const p = Math.abs(wickel(pitch)); return Math.min(Math.hypot(wickel(yaw), p), Math.hypot(Math.abs(wickel(yaw - PI)), p)); };
+function hol(n, keim) { for (const g of [ding, schatten]) for (const k of [...g.children]) g.remove(k); const g = teile(n, keim); W.netz(g, bunt, { in: ding }); const s = W.netz(g, dunkel, { in: schatten, wirft: false, faengt: false }); s.frustumCulled = false; nr = n; fertig = 0; vy = vp = 0; dunkel.color.copy(Welt.lin('#2a1a10')); }
+const G = Solo({
+  titel: 'Schattentheater', farbe: '#c0562a', satz: 'Lauter Krimskrams, der in der Luft hängt. Dreh ihn so, dass sein Schatten auf der Leinwand plötzlich ein Tier ist.', welt: W, klang: K, level: FIGUREN.map((f, i) => ({ keim: i * 13 + 5 })), welten: [['Erster Akt', 0], ['Zweiter Akt', 7], ['Dritter Akt', 14]],
+  tipps: [['ziehen', 'Drehen', 'Finger ziehen, wohin du willst', 'Maus ziehen oder Pfeiltasten'], ['ziel', 'Wärmer', 'Je näher du bist, desto heller leuchtet die Leinwand', 'Je näher du bist, desto heller leuchtet die Leinwand'], ['uhr', 'Sterne', 'Je schneller, desto mehr', 'Je schneller, desto mehr']],
+  eingabe: { tasten: { tipp: { name: 'Tipp', code: ['KeyT'], immer: true, tu(an) { if (an && !fertig && G.lauf) { tippt++; G.zeit += 12; const s = Math.abs(wickel(yaw)) < PI / 2 ? 0 : PI; if (Math.abs(wickel(pitch)) > .25) pitch *= .25; else yaw = s + wickel(yaw - s) * .35; K.fx('glocke', { hoch: 1.3 }); G.S.ruf('Ein Stück näher', 1); } } } } },
+  werte: () => ({ zeit: { bild: 'uhr', name: 'Zeit', wert: '0 s' } }), ohnePunkte: true,
+  anfang() { const z = zufall(G.demo ? (Date.now() / 1000 | 0) : G.nr * 7 + 3); for (let i = 0; i < 3; i++) z(); hol(G.demo ? z() * 20 | 0 : G.nr, G.demo ? z() * 99 | 0 : G.L.keim); tippt = 0; do { yaw = (z() - .5) * TAU; pitch = (z() < .5 ? -1 : 1) * (.7 + z() * .6); } while (Math.abs(Math.sin(yaw)) < .55); if (!G.demo) { G.S.unter(`Schatten ${G.nr + 1} von ${FIGUREN.length}`); if (G.nr < 2) G.S.hinweis('Dreh, bis du etwas erkennst'); } },
+  schritt(dt) {
+    if (fertig) return; G.S.wert('zeit', Math.floor(G.zeit) + ' s'); const e = G.E, z = e.zug; if (druck) { yaw += druck[0] * dt; pitch += druck[1] * dt; } else if (z) { const kx = .0085, dx = z.dx * kx, dy = z.dy * kx; z.dx = z.dy = 0; yaw += dx; pitch += dy; vy = misch(vy, dx / dt, .3); vp = misch(vp, dy / dt, .3); } else { yaw += (vy + e.x * 1.6) * dt; pitch += (vp + e.y * 1.6) * dt; vy *= 1 - dt * 6; vp *= 1 - dt * 6; } const a = abstand(); naehe = klemm(1 - a / 1.1, 0, 1); if (a < .5 && letzt > a + .1) { letzt = a; K.ton(300 + (1 - a) * 500, .16, { form: 'sine', laut: .1 }); } if (a > letzt) letzt = a;
+    if (a < .11 && (!z || a < .05)) { fertig = .001; naehe = 1; G.S.hinweis(null); K.fx('gold'); K.fx('klatschen', { warte: .3 }); G.S.ruf(`${FIGUREN[nr][0]}! ${SATZ[FIGUREN[nr][0]] ?? ''}`, 2.4); W.konfetti(0, 4, -1, 70); const t = Math.floor(G.zeit), s = tippt > 1 ? 1 : t < 25 && !tippt ? 3 : t < 70 ? 2 : 1; G.punkte = Math.max(20, 220 - t * 3 - tippt * 30); G.nach(1.7, () => G.geschafft(s, `${FIGUREN[nr][0]} in ${t} Sekunden${tippt ? `, ${tippt} ${tippt === 1 ? 'Tipp' : 'Tipps'}` : ''}.`)); }
+  },
+  bild(dt) {
+    if (G.demo) { const t = W.zeit * .35 % (TAU / 2), a = Math.sin(t); yaw = a * a * 2.4; pitch = Math.sin(t * 2) * .6 * a; naehe = klemm(1 - abstand() / 1.1, 0, 1); }
+    if (fertig) { fertig += dt; const s = Math.abs(wickel(yaw)) < PI / 2 ? 0 : PI, k = Math.min(1, dt * 7); yaw += wickel(s - yaw) * k; pitch += wickel(-pitch) * k; }
+    ding.rotation.set(pitch, yaw, 0, 'XYZ'); schatten.rotation.copy(ding.rotation); const h = fertig ? Math.abs(Math.sin(fertig * 6)) * .16 : 0; ding.position.y = MY - .15 + Math.sin(W.zeit * 1.2) * .04; flach.position.y = MY + .1 + h; flach.rotation.z = fertig ? Math.sin(fertig * 6) * .08 : 0; if (fertig) dunkel.color.lerp(Welt.lin(FARBEN[nr % 3]), Math.min(1, dt * 3)); papier.color.setRGB(misch(.62, 1.05, naehe), misch(.46, .86, naehe), misch(.26, .5, naehe));
+    const hk = innerHeight > innerWidth; mausi.position.set(hk ? 1.6 : 3.7, 0, hk ? .9 : .2); mausi.rotation.y = hk ? -.5 : -.6; mausi.lebe(dt, { pose: fertig ? 'jubel' : naehe > .6 ? 'winken' : 'steh' }); ding.scale.setScalar(hk ? .52 : .46); ding.position.x = hk ? -.35 : -.0; ding.position.z = hk ? 1.6 : .9; ding.position.y -= hk ? 1.75 : 1.72;
+    W.folge(0, 1, 0); if (G.demo) return W.kamera(dt, [Math.sin(W.zeit * .15) * 1 - (hk ? 0 : 1), 3, hk ? 11.4 : 8.6], [hk ? 0 : -1.8, hk ? .9 : 2.1, -1], 3); W.kamera(dt, [0, 3, hk ? 9.6 : 7.6], [0, hk ? 1.9 : 2.25, -1.4], 4);
+  },
+});
+</script>
+</body>
+</html>

@@ -77,5 +77,12 @@
  "puzzle/wortballon": { "t": "Wort|ballon", "f": "baloo-2", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#ffffff", "c": "#d5303a", "s": "#1b4a86", "hm": 0.3, "nc": "#5aa6e6", "n": 0.35 },
  "zu-dritt/wuergranke": { "t": "Würg|ranke", "f": "grenze-gotisch", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "u", "a": "#c8f08a", "c": "#4f8a2c", "s": "#16240e", "hm": 0.2, "nc": "#0c160a" },
  "zu-zweit/zahnwerk": { "t": "Zahn|werk", "f": "cinzel-decorative", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "u", "a": "#ffd98a", "c": "#b06a22", "hm": 0.3, "n": 0.3, "over": 1, "nc": "#2a180c" },
- "puzzle/zimmerpirsch": { "t": "Zimmer|pirsch", "f": "grandstander", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#ffe27a", "c": "#2f8f5a", "s": "#1f2a4a" }
+ "puzzle/zimmerpirsch": { "t": "Zimmer|pirsch", "f": "grandstander", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#ffe27a", "c": "#2f8f5a", "s": "#1f2a4a" },
+ "geschick/igelgolf": { "t": "Igel|golf", "f": "sniglet", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#ffffff", "c": "#4f9a34", "s": "#5a2a10", "hm": 0.34 },
+ "geschick/pinguinkegeln": { "t": "Pinguin|kegeln", "f": "modak", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#ffffff", "c": "#2f7fc0", "s": "#1c3f7a", "hm": 0.32 },
+ "geschick/schanzentag": { "t": "Schanzen|tag", "f": "fugaz-one", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#ffffff", "c": "#d0402e", "s": "#1f5a98", "hm": 0.3 },
+ "geschick/toepferscheibe": { "t": "Töpfer|scheibe", "f": "emilys-candy", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#ffffff", "c": "#b8602e", "s": "#5a2c12", "hm": 0.3, "n": 0.35, "nc": "#5a2c12" },
+ "action/loeschzug": { "t": "Lösch|zug", "f": "sigmar-one", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#ffe27a", "c": "#d2342a", "s": "#7a1410", "hm": 0.32 },
+ "puzzle/schattentheater": { "t": "Schatten|theater", "f": "ribeye", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#ffd98a", "c": "#c0562a", "hm": 0.28, "n": 0.5, "nc": "#1a100a" },
+ "puzzle/bildhauer": { "t": "Bild|hauer", "f": "rammetto-one", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#ffffff", "c": "#4a8f6a", "s": "#2a5a40", "hm": 0.3 }
 }

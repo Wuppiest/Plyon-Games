@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="de">
+<head>
+<script src="../../assets/speicher.js"></script>
+<script src="../../assets/icons.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pinguinkegeln</title>
+<link rel="stylesheet" href="../../assets/spiel.css">
+<script src="../../assets/three-128.js"></script>
+<script src="../../assets/welt.js"></script>
+<script src="../../assets/klang.js"></script>
+<script src="../../assets/spiel.js"></script>
+<script src="../../assets/solo.js"></script>
+<script src="../../assets/figuren.js"></script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+'use strict';
+const { G: F, bau, mat, natur, zufall, klemm, misch, TAU } = Welt, PI = Math.PI;
+const W = Welt.neu(document.getElementById('c'), { himmel: ['#1c3f7a', '#ffc9a0', '#c4dcec'], sonne: { farbe: '#ffd9a8', kraft: 1.1, von: [-9, 9, 3], schein: 1 }, licht: ['#dcecff', '#7f9cc0', .66], nebel: [45, 120], schatten: 16, fov: 46, breit: 34, sterne: .35, wolken: { n: 7, hoehe: [20, 36], weit: [80, 130], farbe: '#ffd8c4' } });
+const K = Klang({ tempo: 116, ton: 'G', art: 'dur', akkorde: [1, 5, 6, 4, 1, 4, 5, 5], stimme: 'glocke', begleitung: 'zupf', schlag: 'leicht', swing: .25, keim: 19, ruhe: .3 });
+const bunt = mat('#ffffff', { bunt: true, rau: .85 }), blank = mat('#ffffff', { bunt: true, rau: .12, metall: .05 }), laub = mat('#ffffff', { bunt: true, wind: .02 });
+// Bahn: x von -B bis B, der Wurf startet bei z = 0, die Kegel stehen um z = -ZIEL
+const B = 2.3, ZIEL = 21, RK = .56, RP = .4;
+const FARBEN = ['#e8483a', '#f0a42a', '#3f9fd8', '#4fae5a', '#e87aa0', '#2fae9c', '#d86a2a', '#5a7ad0', '#c8b02a', '#c84a5a'];
+/* Landschaft */
+{ const z = zufall(4), h = (x, q) => { const a = Math.max(0, Math.abs(x) - 5.5); return -.35 + Math.min(9, a * a * .05) + (a > 0 ? Math.sin(x * .5 + q * .23) * Math.sin(q * .31) * Math.min(1.2, a * .16) : 0); };
+  W.netz(Welt.gelaende(120, 130, 70, 70, (x, y) => h(x, y - 20), (x, y, q, s) => s > .5 ? '#c8dcf0' : Math.sin(x * .6 + q * .4) > .5 ? '#ffffff' : '#eef6ff'), mat('#ffffff', { bunt: true, rau: .9, kante: .1 }), { ort: [0, 0, -20], wirft: false });
+  W.netz(bau([[F.kasten(B * 2 + .1, .3, 34, .03), ['#7fc0e0', '#c4ecfa'], [0, -.15, -11]], ...[-1, 1].flatMap(s => [[F.kasten(.5, .5, 34, .12), ['#a8cce4', '#ffffff'], [s * (B + .28), .02, -11]]]), ...Array.from({ length: 9 }, (_, i) => [F.kasten(.05, .02, 2.2, .005), '#ffffff', [((i * 37) % 9 - 4) * .5, .005, -2 - i * 2.9], [0, .5 - i * .13, 0]]), ...[-1.2, 0, 1.2].flatMap(x => [[F.prisma([[-.16, 0], [0, .42], [.16, 0]], .012).rotateX(-PI / 2), '#e8483a', [x, .012, -5.5 - (x ? 0 : .6)]]]), [F.kasten(B * 2, .02, .1, .005), '#e8483a', [0, .012, -1.2]]]), blank, { wirft: false });
+  const t = W.viele(natur.tanne(['#2f6a5a', '#6aa88a'], true), laub, 60); for (let i = 0; i < 60; i++) { const s = i % 2 ? 1 : -1, x = s * (7.5 + z() * 20), q = 6 - z() * 62; t.da(x, h(x, q) - .1, q, z() * TAU, 1.1 + z() * 1.5); } t.fertig(); const st = W.viele(natur.stein(3, ['#8aa8c4', '#e4f0fa']), bunt, 30); for (let i = 0; i < 30; i++) { const s = i % 2 ? 1 : -1, x = s * (4.2 + z() * 9), q = 5 - z() * 46; st.da(x, h(x, q), q, z() * TAU, .3 + z() * 1); } st.fertig();
+  const iglu = bau([[F.halb(1.7, 18), ['#d4e8f6', '#ffffff']], [F.rohr(.75, .75, 1.3, 16, true), '#e4f2fc', [0, .1, 1.7], [PI / 2, 0, 0]], [F.scheibe(.62, 16), '#2a4a6a', [0, .12, 2.36], [PI / 2, 0, 0]], ...[.35, .75, 1.1].map(y => [F.ring(Math.sqrt(1.7 ** 2 - y * y) + .005, .02, 26), '#a8cce0', [0, y, 0], [PI / 2, 0, 0]])]); W.netz(iglu, bunt, { ort: [-7.4, h(-7.4, -17) - .1, -17] }).rotation.y = 1; W.netz(iglu, bunt, { ort: [8, h(8, -24) - .1, -24] }).rotation.y = -.9;
+  const lamp = bau([[F.rohr(.05, .07, 2.6, 8), '#5a4434', [0, 1.3, 0]], [F.rohr(.03, .03, .8, 6), '#5a4434', [.35, 2.55, 0], [0, 0, PI / 2]]]), l = W.viele(lamp, bunt, 10), g = W.viele(bau([[F.kugel(.2, 12), ['#ffb04a', '#ffe8a8']]]), mat('#ffffff', { bunt: true, leucht: '#a86a1a' }), 10, { wirft: false }); for (let i = 0; i < 10; i++) { const s = i % 2 ? 1 : -1, q = -2 - (i >> 1) * 5.4; l.da(s * (B + 1.1), 0, q, s > 0 ? PI : 0); g.da(s * (B + 1.1 - .72), 2.36, q); } l.fertig(); g.fertig(); W.niederschlag({ n: 160, farbe: ['#ffffff'], tempo: [.3, -1.1, 0], weit: 16, hoehe: 11, groesse: .1, form: 0, schwung: .5, durch: .8 }); }
+/* Zuschauer */
+const FANS = [[-4.4, -8, 'fuchs'], [4.5, -6.5, 'baer'], [-4.6, -12, 'hase'], [4.6, -13, 'waschbaer'], [4.4, -18.5, 'eichhorn']].map(([x, z, a], i) => { const f = Figur(a, { schal: true, farbe: FARBEN[i], gross: .85 }); f.position.set(x, .02, z); f.rotation.y = x < 0 ? PI / 2 - .4 : -PI / 2 + .4; W.S.add(f); return f; });
+/* Kugel: Schneeball, der mit jedem Meter etwas wächst */
+const kugel = new THREE.Group(); W.netz(bau([[F.ico(1, 3), ['#d8eaf8', '#ffffff']], ...Array.from({ length: 16 }, (_, i) => { const y = 1 - i / 15 * 2, r = Math.sqrt(1 - y * y), a = i * 2.4; return [F.kugel(.2, 8), i % 4 ? '#f6fbff' : '#b8d4ea', [Math.cos(a) * r * .9, y * .9, Math.sin(a) * r * .9]]; })]), bunt, { in: kugel }); W.S.add(kugel); const spur = W.spur('#ffffff', 80, .6); W.S.add(spur.netz);
+const pfeil = W.viele(F.prisma([[-.2, -.12], [0, .06], [.2, -.12], [.2, .03], [0, .21], [-.2, .03]], .03).rotateX(-PI / 2), mat('#ffffff', { leucht: '#7a3a10' }), 14, { wirft: false });
+// Aufstellungen: [x, z] rund um die Mitte. Je Runde eine andere, die ersten sind klassisch
+const drei = Array.from({ length: 10 }, (_, i) => { const r = i < 1 ? 0 : i < 3 ? 1 : i < 6 ? 2 : 3, k = i - [0, 1, 3, 6][r]; return [(k - r / 2) * 1.08, -r * .95]; });
+const STELLUNG = { Dreieck: drei, Herz: [[0, .6], [-.7, -.1], [.7, -.1], [-1.3, -.9], [1.3, -.9], [-1.2, -1.8], [1.2, -1.8], [-.5, -2.1], [.5, -2.1], [0, -1.4]], Reihe: Array.from({ length: 10 }, (_, i) => [(i % 2 ? .28 : -.28), -i * .72 + .6]), Tor: [[-1.5, .5], [1.5, .5], [-1.5, -.4], [1.5, -.4], [-1.5, -1.3], [1.5, -1.3], [-1.5, -2.2], [1.5, -2.2], [-.55, -2.6], [.55, -2.6]], Kreis: Array.from({ length: 10 }, (_, i) => i ? [Math.sin(i / 9 * TAU) * 1.5, -1.3 + Math.cos(i / 9 * TAU) * 1.5] : [0, -1.3]), Pfeil: [[0, .8], [-.6, .1], [.6, .1], [-1.2, -.6], [1.2, -.6], [-1.8, -1.3], [1.8, -1.3], [0, -.6], [0, -1.4], [0, -2.2]], Zickzack: Array.from({ length: 10 }, (_, i) => [[-1.2, -.4, .4, 1.2, .4, -.4, -1.2, -.4, .4, 1.2][i], -i * .5 + .8]) };
+const FOLGE = ['Dreieck', 'Dreieck', 'Herz', 'Tor', 'Dreieck', 'Kreis', 'Reihe', 'Pfeil', 'Zickzack', 'Dreieck'];
+let peng = [], ball = null, phase = 'ziel', warte = 0, runde = 0, wurf = 0, wuerfe = [], art = '', gold = -1, kerze = [], jubel = 0, ziel = null, seite = 0, spin = 0;
+const P = Array.from({ length: 10 }, (_, i) => { const f = Figur('pinguin', { schal: true, farbe: FARBEN[i], gross: .62 }); W.S.add(f); return f; }), krone = W.netz(bau([[F.rohr(.24, .2, .14, 12, true), ['#e0a01a', '#ffe27a']], ...[0, 1, 2, 3, 4, 5].map(i => [F.kegel(.07, .2, 5), '#ffe27a', [Math.cos(i * 1.047) * .22, .15, Math.sin(i * 1.047) * .22]])]), mat('#ffffff', { bunt: true, beide: true, metall: .3, rau: .3, leucht: '#4a3000' }));
+function stelleAuf() { art = G.demo ? 'Dreieck' : G.modus === 'party' ? Object.keys(STELLUNG)[Math.random() * 7 | 0] : FOLGE[runde]; peng = STELLUNG[art].map(([x, z], i) => ({ i, x, z: -ZIEL + z, vx: 0, vz: 0, um: 0, kipp: 0, dx: 0, dz: 1, y: 0, vy: 0, w: 0, da: true, neu: 1 + i * .06, angst: 0 })); gold = runde % 3 === 2 || G.modus === 'party' ? Math.random() * 10 | 0 : -1; }
+function neuerBall() { phase = 'ziel'; ball = { x: 0, z: 0, vx: 0, vz: 0, r: .42, dreh: 0 }; spin = 0; spur.neu(); seite = 0; W.springe && 0; }
+function wirf(vx, v, dreh = 0) { if (phase !== 'ziel' || !G.lauf) return; phase = 'roll'; const m = klemm(v, 9, 21); ball.vz = -m; ball.vx = klemm(vx, -.35, .35) * m; spin = klemm(dreh, -1, 1); warte = 0; K.fx('wusch', { laut: 1.4 }); K.fx('schnee'); G.S.hinweis(null); W.funken(ball.x, .2, ball.z, { n: 16, farbe: '#ffffff', form: 0, tempo: 2.4, hoch: 2.4, groesse: .4 }); }
+const nochDa = () => peng.filter(p => p.da && !p.um).length;
+function stoss(p, vx, vz, k) { const l = Math.hypot(vx, vz) || 1; if (!p.um) { p.um = .001; p.dx = vx / l; p.dz = vz / l; p.vy = 1.4 + Math.random() * 1.6 + l * .12; G.lauf && K.fx('holz', { hoch: .9 + Math.random() * .7, laut: Math.min(1, .3 + l * .07) }); if (Math.random() < .4) K.fx('zaehl', { hoch: 1.6 + Math.random() * .6 }); W.funken(p.x, .5, p.z, { n: 6, farbe: '#ffffff', form: 0, tempo: 2.5, hoch: 2.5, groesse: .3 }); if (p.i === gold && G.lauf) { goldP += 20; G.plus(20, [p.x, 1.7, p.z], '#ffe27a', 1.3); K.fx('gold'); W.funken(p.x, 1.2, p.z, { n: 14, farbe: ['#ffe27a', '#ffffff'], form: 3, tempo: 3, hoch: 4, groesse: .3 }); } } p.vx += vx * k; p.vz += vz * k; p.w += (Math.random() - .5) * l * 1.3; }
+function werte() { // Punkte wie beim Bowling: Strike und Spare zählen die nächsten Würfe mit. In der Party zählt jeder Pinguin einfach
+  let s = 0, i = 0; for (let r = 0; r < 10 && i < wuerfe.length; r++) { if (wuerfe[i] === 10) { s += 10 + (wuerfe[i + 1] ?? 0) + (wuerfe[i + 2] ?? 0); i++; } else { const a = wuerfe[i] + (wuerfe[i + 1] ?? 0); s += a + (a === 10 ? wuerfe[i + 2] ?? 0 : 0); i += 2; } } return s;
+}
+let vorher = 0; function wertung() {
+  const um = vorher - nochDa(); wuerfe.push(um); const alle = nochDa() === 0; if (alle) { jubel = 2.4; W.konfetti(0, 2, -ZIEL, 90); W.wackeln(.5); K.fx('sieg'); K.fx('klatschen'); G.S.ruf(wurf === 0 ? 'Alle auf einmal!' : 'Abgeräumt!', 1.6); } else { G.S.ruf(um ? `${um} ${um === 1 ? 'Pinguin' : 'Pinguine'}` : 'Daneben', 1.3); K.fx(um > 5 ? 'gut' : um ? 'zaehl' : 'falsch'); }
+  if (G.modus === 'party') { G.plus(um * 10 + (alle ? wurf === 0 ? 60 : 30 : 0), [0, 2.6, -ZIEL], '#ffffff', 1.3); if (alle) { G.leben = Math.min(5, G.leben + (wurf === 0 ? 1 : 0)); G.S.wert('leben', G.leben); } } else { const p = werte(); G.punkte = p * 10 + goldP; G.S.wert('punkte', G.punkte.toLocaleString('de-DE')); if (um) W.schweb(0, 2.6, -ZIEL, '+' + um * 10, '#ffffff', 1.3); }
+  const letzte = G.modus !== 'party' && runde === 9, extra = letzte && (alle || extraW > 0); phase = 'warte';
+  if (letzte) { if (extraW > 0) extraW--; else if (alle) extraW = wurf === 0 ? 2 : 1; if (extraW > 0) { G.nach(1.5, () => { if (nochDa() === 0) stelleAuf(); wurf = 0; vorher = nochDa(); neuerBall(); zeigRunde('Extrawurf'); }); return; } if (wurf === 1 || alle || extraGab) { extraGab = false; return G.nach(1.6, schluss); } }
+  if (alle || wurf === 1) { if (G.modus === 'party' && !alle && G.treffer()) return G.nach(1.2, () => G.ende('Die Pinguine gewinnen', `Du hast ${runde} Runden geschafft.`)); G.nach(alle ? 2 : 1.4, () => { runde++; wurf = 0; stelleAuf(); vorher = 10; neuerBall(); zeigRunde(); if (art !== 'Dreieck') G.S.ruf(art, 1.3); }); } else G.nach(1.3, () => { wurf = 1; vorher = nochDa(); for (const p of peng) if (p.um) p.da = false; neuerBall(); zeigRunde(); });
+}
+let extraW = 0, extraGab = false, goldP = 0;
+function schluss() { const p = werte(); G.ende(p >= 200 ? 'Weltklasse' : p >= 130 ? 'Starke Partie' : p >= 80 ? 'Gut gekegelt' : 'Partie vorbei', `${wuerfe.filter(w => w === 10).length} Mal alle auf einmal.`); }
+const zeigRunde = t => { G.S.unter(t ?? (G.modus === 'party' ? `Runde ${runde + 1}` : `Runde ${runde + 1} von 10, ${wurf + 1}. Wurf`)); };
+const vomFinger = z => { const h = Math.min(innerHeight, 900), dx = z.x - z.x0, dy = z.y0 - z.y, t = Math.max(60, performance.now() - z.zeit) / 1000; if (dy < 36) return null; const v = 9 + klemm(dy / h / Math.min(t, .5) * 5.2, 0, 12); return [dx / dy, v]; };
+let bahnL = []; // Weg des Fingers für den Drall
+const G = Solo({
+  titel: 'Pinguinkegeln', farbe: '#2f7fc0', satz: 'Eine Kegelbahn auf dem Eis. Zehn Pinguine mit Schal warten auf deinen Schneeball und finden es insgeheim super.', welt: W, klang: K, leben: 3,
+  tipps: [['wischen', 'Werfen', 'Nach oben wischen, schneller heißt fester', 'Mit der Maus nach oben ziehen und loslassen'], ['drehen', 'Drall', 'Im Bogen wischen, dann rollt der Ball eine Kurve', 'Im Bogen ziehen, dann rollt der Ball eine Kurve'], ['pfeil', 'Zielen', 'Vor dem Wurf seitlich tippen verschiebt den Ball', 'A und D verschieben den Ball, Leertaste wirft gerade']],
+  modi: { partie: 'Zehn Runden', party: 'Endlos mit drei Leben' },
+  eingabe: { runter() { bahnL = []; }, hoch(z) { if (!z || phase !== 'ziel') return; const w = vomFinger(z); if (w) { let d = 0; if (bahnL.length > 3) { const a = bahnL[0], c = bahnL[bahnL.length - 1], m = bahnL[bahnL.length >> 1], l = Math.hypot(c[0] - a[0], c[1] - a[1]) || 1; d = -((c[0] - a[0]) * (m[1] - a[1]) - (c[1] - a[1]) * (m[0] - a[0])) / l / l * 6; } wirf(w[0] * .9 + d * .1, w[1], d); } else if (Math.hypot(z.x - z.x0, z.y - z.y0) < 14) ball.x = klemm(ball.x + (z.x < innerWidth / 2 ? -.35 : .35), -B + .5, B - .5); }, taste(c) { if (c === 'Space' && phase === 'ziel') wirf(0, 17); } },
+  werte: () => G.modus === 'party' ? {} : { leben: undefined },
+  anfang() { runde = wurf = 0; wuerfe = []; extraW = 0; goldP = 0; jubel = 0; stelleAuf(); vorher = 10; neuerBall(); if (!G.demo) { zeigRunde(); G.S.hinweis(G.S.finger ? 'Nach oben wischen' : 'Nach oben ziehen und loslassen'); } },
+  schritt(dt) {
+    if (phase === 'ziel') { ball.x = klemm(ball.x + G.E.x * 2.6 * dt, -B + .5, B - .5); const z = G.E.zug; if (z) { const l = bahnL[bahnL.length - 1]; if (!l || Math.hypot(z.x - l[0], z.y - l[1]) > 8) bahnL.push([z.x, z.y]); ziel = vomFinger(z); } else ziel = null; return; }
+    if (phase === 'roll' || phase === 'warte') physik(dt);
+    if (phase === 'roll') { warte += dt; const still = peng.every(p => !p.da || !p.um || Math.hypot(p.vx, p.vz) < .5 && p.um > .5); if ((ball.z < -ZIEL - 6 || warte > 6) && (still || warte > 6)) wertung(); }
+  },
+  immer(dt) { if (G.demo) { for (const p of peng) p.neu = Math.max(0, p.neu - dt * 2); } },
+  bild(dt) {
+    jubel = Math.max(0, jubel - dt); const b = ball, nah = phase === 'roll' ? klemm(1 - (b.z + ZIEL) / 14, 0, 1) : 0; kugel.visible = b.z > -ZIEL - 9; kugel.position.set(b.x, b.r, b.z); kugel.scale.setScalar(b.r); if (phase === 'roll') { kugel.rotation.x += b.vz * dt / b.r; kugel.rotation.z -= spin * dt * 3; spur.weiter(b.x, .025, b.z, b.r * 1.3); }
+    peng.forEach((p, i) => { const f = P[i]; f.visible = p.da; if (!p.da) return; p.neu = Math.max(0, p.neu - dt * 1.7); const fall = Math.min(1, p.neu); f.position.set(p.x, p.y + fall * fall * 6, p.z); f.rotation.set(0, 0, 0); if (p.um) { f.quaternion.setFromAxisAngle(new THREE.Vector3(p.dz, 0, -p.dx).normalize(), p.kipp); f.rotateY(p.w); f.position.y += Math.sin(p.kipp) * .22; } else { f.rotation.y = Math.sin(W.zeit * 1.3 + i) * .12; const a = nah * (p.um ? 0 : 1); f.position.x += Math.sin(W.zeit * 30 + i) * .03 * a; f.position.y += Math.max(0, Math.sin(W.zeit * 5 + i * 1.7)) * .06; } f.lebe(dt, { pose: p.um ? 'jubel' : nah > .3 ? 'jubel' : 'steh', luft: !!p.um && p.kipp < 1 }); if (i === gold) { krone.visible = true; krone.position.copy(f.position); krone.position.y += p.um ? -9 : 1.28 * .98; krone.rotation.y = f.rotation.y; } }); if (gold < 0 || !peng[gold]?.da) krone.visible = false;
+    FANS.forEach((f, i) => { f.position.y = .02 + (jubel > 0 ? Math.abs(Math.sin(W.zeit * 9 + i)) * .35 : 0); f.lebe(dt, { pose: jubel > 0 ? 'jubel' : i % 2 && Math.sin(W.zeit * .8 + i) > .5 ? 'winken' : 'steh' }); });
+    pfeil.neu(); if (phase === 'ziel' && !G.demo) { const vx = ziel ? klemm(ziel[0], -.35, .35) : 0, l = ziel ? ziel[1] / 2.4 : 3.6; for (let i = 0; i < 9; i++) { const d = .9 + i / 9 * l; pfeil.da(b.x + vx * d, .04, -d, Math.atan2(-vx, 1), 1.25 - i * .06, 0, 0, ziel ? '#ff8a3a' : '#ffffff'); } } pfeil.fertig();
+    if (G.demo) { const a = Math.sin(W.zeit * .15) * .5; W.folge(0, 0, -ZIEL); return W.kamera(dt, [Math.sin(a) * 7, 3, -ZIEL + Math.cos(a) * 8], [0, innerHeight > innerWidth ? -.6 : .6, -ZIEL - 1], 3); }
+    const hk = innerHeight > innerWidth, z = phase === 'ziel' ? 0 : Math.max(b.z, -ZIEL + 5.5); W.folge(0, 0, z - 8); if (phase === 'ziel') W.kamera(dt, [b.x * .5, hk ? 4.4 : 3.3, hk ? 6.2 : 5.9], [0, 0, hk ? -8.5 : -7], 5); else W.kamera(dt, [b.x * .3, hk ? 4.8 : 3.4, z + (hk ? 5.4 : 4.4)], [0, .3, Math.max(z - 7, -ZIEL - 1)], 6);
+  },
+});
+function physik(dt) {
+  const b = ball, D = dt / 2; for (let u = 0; u < 2; u++) {
+    if (phase === 'roll') { b.x += b.vx * D; b.z += b.vz * D; b.vx += spin * 5.2 * D * klemm(-b.z / 7, 0, 1.6); b.r = Math.min(RK + .12, b.r + D * .09); if (b.z > -ZIEL - 4 && Math.abs(b.x) > B - b.r * .6) { b.x = klemm(b.x, -B + b.r * .6, B - b.r * .6); b.vx *= -.45; spin *= .4; K.fx('schnee', { laut: .6 }); } }
+    for (const p of peng) { if (!p.da) continue; const dx = p.x - b.x, dz = p.z - b.z, d = Math.hypot(dx, dz), r = b.r + RP * .92; if (phase === 'roll' && d < r && d > 0) { const nx = dx / d, nz = dz / d, v = (b.vx - p.vx) * nx + (b.vz - p.vz) * nz; p.x = b.x + nx * r; p.z = b.z + nz * r; if (v > 0) { stoss(p, nx * v * 1.25, nz * v * 1.25, 1); b.vx -= nx * v * .16; b.vz -= nz * v * .16; W.wackeln(.18); } }
+      if (p.um) { p.x += p.vx * D; p.z += p.vz * D; const n = Math.max(0, 1 - D * 1.9); p.vx *= n; p.vz *= n; p.um += D; p.kipp = Math.min(PI / 2, p.kipp + D * 5); p.vy -= 12 * D; p.y = Math.max(0, p.y + p.vy * D); if (!p.y) p.vy = 0; const rand = B - .25; if (Math.abs(p.x) > rand && p.z > -ZIEL - 5) { p.x = Math.sign(p.x) * rand; p.vx *= -.6; } } }
+    for (let i = 0; i < 10; i++) for (let j = i + 1; j < 10; j++) { const p = peng[i], q = peng[j]; if (!p.da || !q.da || !p.um && !q.um) continue; const dx = q.x - p.x, dz = q.z - p.z, d = Math.hypot(dx, dz), r = RP * 2 * (p.um && q.um ? .8 : 1.02); if (d >= r || !d) continue; const nx = dx / d, nz = dz / d, v = (p.vx - q.vx) * nx + (p.vz - q.vz) * nz, h = (r - d) / 2; if (p.um) { p.x -= nx * h; p.z -= nz * h; } if (q.um) { q.x += nx * h; q.z += nz * h; } if (v > 1.9) { stoss(q, nx * v * .8, nz * v * .8, 1); stoss(p, -nx * v * .8, -nz * v * .8, 1); } }
+  }
+}
+</script>
+</body>
+</html>

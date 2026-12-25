@@ -78,4 +78,32 @@ Fertig heißt: gespielt und getestet (PC, Handy), Cover, Text in `games/infos.tx
 
 ## Plyon Games (3D, `welt.js`, `spiel.js`)
 
-- [ ] 21 Ideen kommen, wenn Arcade voll ist
+Alleine, mit `assets/solo.js`:
+
+- [x] geschick/igelgolf: Minigolf, und der Ball ist ein Igel
+- [x] geschick/pinguinkegeln: Kegelbahn auf dem Eis, die Kegel haben Schals und Angst
+- [x] geschick/toepferscheibe: Vasen mit dem Finger formen, bis die Kundschaft strahlt
+- [x] action/loeschzug: Mit dem Wasserstrahl Brände löschen und Katzen retten
+- [x] geschick/schanzentag: Skispringen, Absprung, Haltung, Landung
+- [x] puzzle/schattentheater: Wirres Zeug drehen, bis der Schatten ein Tier wird
+- [x] puzzle/bildhauer: Zahlen lesen, Würfel wegschlagen, Figur finden
+- [ ] puzzle/kofferraum: Alles muss ins Auto
+- [ ] action/abrissbirne: Häuser umwerfen, aber das Nachbarhaus bleibt stehen
+- [ ] action/sternenhueter: Auf einem winzigen Planeten Sternschnuppen fangen
+- [ ] rennen/achterbahn: Einmal Gas, der Rest ist Schwung
+- [ ] simulation/riffbecken: Ein Aquarium einrichten, füttern und Fische züchten
+
+Zu viert, mit `assets/party.js`:
+
+- [ ] zu-viert/schneckenspur: Schleim ziehen, Fläche einkreisen
+- [ ] zu-viert/stuhltanz: Musik aus, hinsetzen
+- [ ] zu-viert/krabbenkick: Fußball, nur seitwärts
+- [ ] zu-viert/seerosensturz: Frösche auf Seerosen, die nach jedem Hopser untergehen
+- [ ] zu-viert/knallpilz: Der Pilz knallt gleich, gib ihn weiter
+- [ ] zu-viert/papierregatta: Papierboote im Regenbach
+
+Brettspiele, mit `assets/tisch.js`:
+
+- [ ] zu-zweit/viererlei: Vier Gleiche in einer Reihe, aber der andere sucht dir den Stein aus
+- [ ] zu-zweit/murmelschub: Murmeln in Reihen vom Brett schieben
+- [ ] zu-zweit/kamelwette: Kamele stapeln sich im Rennen, und alle wetten

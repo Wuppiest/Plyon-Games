@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="de">
+<head>
+<script src="../../assets/speicher.js"></script>
+<script src="../../assets/icons.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Igelgolf</title>
+<link rel="stylesheet" href="../../assets/spiel.css">
+<script src="../../assets/three-128.js"></script>
+<script src="../../assets/welt.js"></script>
+<script src="../../assets/klang.js"></script>
+<script src="../../assets/spiel.js"></script>
+<script src="../../assets/solo.js"></script>
+<script src="../../assets/figuren.js"></script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+'use strict';
+const { G: F, bau, mat, natur, zufall, klemm, misch, TAU } = Welt, PI = Math.PI;
+// Bahnen: Leerzeichen = nichts, . Rasen, S Start, H Loch, s Sand, w Wasser, ^v<> Schräge, o Pilz (federt), n Hügel, u Kuhle, m Mühle (Tor geht auf und zu), x Schnecke (kriecht quer), b Turbo nach oben, e Erdbeere
+const BAHNEN = [
+  ['Gerade raus', 2, [' H ', ' . ', ' e ', ' . ', ' S ']],
+  ['Um die Ecke', 2, ['..H', '.e.', '.  ', '.  ', 'S  ']],
+  ['Pilzwache', 2, [' .H. ', ' ... ', '.eoe.', ' ... ', ' .S. ']],
+  ['Über den Hügel', 3, ['  H  ', ' ... ', ' .e. ', ' .n. ', ' ... ', ' .S. ']],
+  ['Zickzack', 3, ['H..  ', '  .e.', '  ...', '.e.  ', '...  ', '  S  ']],
+  ['Schneckentempo', 3, [' .H. ', '..e..', '..x..', '.....', ' e.. ', ' .S. ']],
+  ['Der Sandkasten', 3, [' .H. ', ' ... ', '.sss.', '.ses.', '.sss.', ' ... ', ' .S. ']],
+  ['Am Teich entlang', 3, ['..H..', '.www.', 'e.w.e', '.www.', '.....', '  S  ']],
+  ['Rutschpartie', 3, ['H>>. ', '. .v.', '.e.v.', '. .v.', '...e.', '  S  ']],
+  ['Muschelbucht', 4, ['.H...', '..ow.', '.ewwe', '.wwo.', '.....', ' .S. ']],
+  ['Treibsand', 4, ['  .H.', '  sss', 'e...o', 'sss  ', '.e.  ', '.S.  ']],
+  ['Inselhopser', 3, ['  H  ', ' ... ', 'wwbww', 'w.e.w', ' .b. ', ' .S. ']],
+  ['Alte Mühle', 3, [' .H. ', ' .e. ', ' .m. ', ' ... ', '.eoe.', ' .S. ']],
+  ['Doppeltor', 4, ['H..  ', '..m  ', ' .e. ', '  m..', '  .e.', '  .S.']],
+  ['Pilzwald', 3, ['..H..', '.o.o.', 'e.o.e', '.o.o.', '.....', ' .S. ']],
+  ['Berg und Tal', 4, [' .H. ', ' .u. ', '.e...', '..n..', '...e.', ' .n. ', ' .S. ']],
+  ['Strömung', 4, ['.H.  ', '>>>v.', ' e v.', '.v<<<', '.v e.', '.... ', ' S   ']],
+  ['Das große Finale', 5, ['..H..', '.wew.', '..m..', '.x...', 's.o.s', 'e.n.e', '.....', ' .S. ']],
+];
+const WELTEN = [
+  { rasen: ['#7cc653', '#8fd463'], rand: ['#a8602e', '#dc9a5c'], erde: ['#5f9a3c', '#6fae48', '#528a34'], himmel: ['#4aa6e4', '#dff2ea', '#a8cf80'], sonne: { farbe: '#fff0cc', kraft: 1.15, von: [-7, 13, 6], schein: .8 }, licht: ['#f2faff', '#7f9a5c', .62] },
+  { rasen: ['#5cc49a', '#74d4ac'], rand: ['#c8783c', '#f4c48a'], erde: ['#ecd29a', '#f4dfae', '#e0c284'], himmel: ['#2f9fdc', '#d8f4f6', '#f0dcae'], sonne: { farbe: '#fff4d8', kraft: 1.2, von: [8, 14, 5], schein: .9 }, licht: ['#f0fbff', '#c8a870', .64] },
+  { rasen: ['#a4b84a', '#b8ca5a'], rand: ['#7a3f24', '#b8703c'], erde: ['#c08a44', '#d09c50', '#a87636'], himmel: ['#e09a5c', '#ffe6c0', '#d0a060'], sonne: { farbe: '#ffd49a', kraft: 1.2, von: [-10, 9, 4], schein: 1 }, licht: ['#fff0dc', '#9a6a40', .62] },
+];
+const Z = 2, R = .26;
+/* Regeln: reine Funktionen, der Tester benutzt sie auch */
+function lies(l) { const H = l.length, B = Math.max(...l.map(r => r.length)), k = []; for (let y = 0; y < H; y++) for (let x = 0; x < B; x++) k.push(l[y][x] ?? ' '); const wo = c => k.flatMap((q, i) => q === c ? [[(i % B - (B - 1) / 2) * Z, ((i / B | 0) - (H - 1) / 2) * Z]] : []); return { B, H, k, start: wo('S')[0], loch: wo('H')[0], pilze: wo('o'), huegel: wo('n'), kuhlen: wo('u'), muehlen: wo('m'), schnecken: wo('x'), beeren: wo('e') }; }
+const feld = (b, x, z) => { const i = Math.round(x / Z + (b.B - 1) / 2), j = Math.round(z / Z + (b.H - 1) / 2); return i < 0 || j < 0 || i >= b.B || j >= b.H ? ' ' : b.k[j * b.B + i]; };
+const hoch = (b, x, z) => { let h = 0; for (const [a, c] of b.huegel) h += .62 * Math.exp(-((x - a) ** 2 + (z - c) ** 2) / .72); for (const [a, c] of b.kuhlen) h -= .42 * Math.exp(-((x - a) ** 2 + (z - c) ** 2) / .7); return h; };
+const schnecke = (s, t, i) => [s[0] + Math.sin(t * .9 + i) * 2.6, s[1]], torAuf = (t, i) => Math.sin(t * 1.5 + i * 2) > -.1;
+// Eine Sechzigstelsekunde. b = Bahn, q = Ball { x, z, vx, vz }, t = Zeit. Gibt zurück, was passiert ist
+function roll(b, q, t, D = 1 / 60) {
+  let was = null; for (let u = 0; u < 3; u++) { const d = D / 3, f = feld(b, q.x, q.z); q.x += q.vx * d; q.z += q.vz * d; const e = .06, gx = (hoch(b, q.x + e, q.z) - hoch(b, q.x - e, q.z)) / e / 2, gz = (hoch(b, q.x, q.z + e) - hoch(b, q.x, q.z - e)) / e / 2; q.vx -= gx * 9 * d; q.vz -= gz * 9 * d;
+    const s = { '>': [1, 0], '<': [-1, 0], '^': [0, -1], v: [0, 1] }[f]; if (s) { q.vx += s[0] * 7 * d; q.vz += s[1] * 7 * d; } if (f === 'b' && !(q.turbo > t)) { q.turbo = t + .8; q.vz = -10.5; q.vx *= .4; q.flug = .62; was = 'turbo'; } if (q.flug > 0) q.flug -= d;
+    const l = Math.hypot(q.vx, q.vz), br = (f === 's' ? 7.5 : 1.35) + l * (f === 's' ? 2 : .42); if (l > 0) { const n = Math.max(0, l - br * d) / l; q.vx *= n; q.vz *= n; }
+    // Banden: alle Felder ohne Boden rundherum
+    const ci = Math.round(q.x / Z + (b.B - 1) / 2), cj = Math.round(q.z / Z + (b.H - 1) / 2); for (let j = cj - 1; j <= cj + 1; j++) for (let i = ci - 1; i <= ci + 1; i++) { if (i >= 0 && j >= 0 && i < b.B && j < b.H && b.k[j * b.B + i] !== ' ') continue; const mx = (i - (b.B - 1) / 2) * Z, mz = (j - (b.H - 1) / 2) * Z, px = klemm(q.x, mx - 1, mx + 1), pz = klemm(q.z, mz - 1, mz + 1), dx = q.x - px, dz = q.z - pz, n = Math.hypot(dx, dz); if (n < R && n > 0) { q.x = px + dx / n * R; q.z = pz + dz / n * R; const v = (q.vx * dx + q.vz * dz) / n; if (v < 0) { q.vx -= dx / n * v * 1.78; q.vz -= dz / n * v * 1.78; if (v < -.6) was = was ?? ['bande', -v]; } } }
+    const stoss = (x, z, r, k, art) => { const dx = q.x - x, dz = q.z - z, n = Math.hypot(dx, dz); if (n < r + R && n > 0) { q.x = x + dx / n * (r + R); q.z = z + dz / n * (r + R); const v = (q.vx * dx + q.vz * dz) / n; if (v < 0) { const w = Math.max(-v * (1 + k), k > 1 ? 4.5 : 0); q.vx += dx / n * w; q.vz += dz / n * w; was = [art, -v, x, z]; } } };
+    for (const [x, z] of b.pilze) stoss(x, z, .5, 1.15, 'pilz'); b.schnecken.forEach((m, i) => { const [x, z] = schnecke(m, t, i); stoss(x, z, .55, .8, 'schnecke'); });
+    b.muehlen.forEach(([x, z], i) => { if (Math.abs(q.x - x) > 1.2) return; for (const s of [-1, 1]) stoss(x + s * .82, z, .24, .6, 'muehle'); if (!torAuf(t, i)) { const dz = q.z - z; if (Math.abs(dz) < R + .12) { const s = Math.sign(dz) || 1; q.z = z + s * (R + .13); if (q.vz * s < 0) q.vz *= -.7; was = ['muehle', 1]; } } });
+    if (f === 'w' && !(q.flug > 0)) return 'wasser'; const lx = b.loch[0] - q.x, lz = b.loch[1] - q.z, ld = Math.hypot(lx, lz), v = Math.hypot(q.vx, q.vz); if (ld < .3 && v < 6.2) return 'loch'; if (ld < .75 && v < 3.4) { q.vx += lx / ld * 5 * d; q.vz += lz / ld * 5 * d; }
+  }
+  return was;
+}
+const LEVEL = BAHNEN.map(([name, par, l]) => ({ name, par, ...lies(l) }));
+
+const W = Welt.neu(document.getElementById('c'), { ...WELTEN[0], nebel: [40, 110], fov: 44, breit: 34, schatten: 13, wolken: { n: 9, hoehe: [22, 44], weit: [80, 130] } });
+const K = Klang({ tempo: 104, ton: 'D', art: 'dur', akkorde: [1, 4, 1, 5, 6, 4, 2, 5], stimme: 'kalimba', begleitung: 'zupf', schlag: 'leicht', swing: .3, keim: 8, ruhe: .4 });
+const bunt = mat('#ffffff', { bunt: true, rau: .8 }), laub = mat('#ffffff', { bunt: true, wind: .03 }), nass = mat('#ffffff', { bunt: true, rau: .08, leucht: '#0a3a4a' });
+const WELT = new THREE.Group(); W.S.add(WELT); let welt = -1; const BAHN = new THREE.Group(); W.S.add(BAHN);
+const flecken = (x, z) => Math.sin(x * .7 + z * .3) * Math.sin(z * .5 - x * .2);
+function rundum(w) {
+  if (w === welt) return; welt = w; const o = WELTEN[w], z = zufall(w * 7 + 3); W.stimmung(o); for (const k of [...WELT.children]) WELT.remove(k); const h = (x, q) => { const a = Math.max(0, Math.hypot(x, q * .8) - 13); return -.75 + Math.min(6, a * a * .014) + flecken(x, q) * Math.min(.5, a * .06); };
+  W.netz(Welt.gelaende(130, 130, 70, 70, h, (x, y, q) => o.erde[flecken(x * 1.4, q) > .35 ? 1 : flecken(x * 1.4, q) < -.4 ? 2 : 0]), mat('#ffffff', { bunt: true, rau: 1, kante: .08 }), { in: WELT, wirft: false });
+  const viel = (geo, n, r0, r1, g0, g1, m = laub) => { const v = W.viele(geo, m, n, {}, WELT); for (let i = 0; i < n; i++) { const a = z() * TAU, r = r0 + z() * (r1 - r0), x = Math.cos(a) * r, q = Math.sin(a) * r * 1.25; v.da(x, h(x, q) - .05, q, z() * TAU, misch(g0, g1, z())); } v.fertig(); };
+  if (w === 0) { viel(natur.kugelbaum(), 26, 15, 34, 1.4, 2.6); viel(natur.busch(), 26, 11, 24, .8, 1.6); viel(natur.blume('#ff6f91'), 60, 9, 20, 1, 1.8); viel(natur.blume('#ffffff'), 60, 9, 20, 1, 1.7); viel(natur.blume('#ffb02e'), 40, 9, 18, 1, 1.8); viel(natur.stein(3), 14, 10, 22, .4, 1, bunt); }
+  if (w === 1) { viel(natur.palme(), 22, 13, 28, 1.1, 1.9); viel(natur.stein(5, ['#b89a78', '#e8d4b4']), 20, 10, 24, .4, 1.2, bunt); viel(bau([[F.kugel(.4, 10), ['#ff9a8a', '#ffd8cc'], [0, .1, 0], [0, 0, 0], [1, .5, .8]], ...[-2, -1, 0, 1, 2].map(i => [F.rohr(.03, .05, .5, 5), '#ffb8a8', [i * .1, .25, .1], [.5, 0, -i * .3]])]), 40, 9, 20, .5, 1.1, bunt); viel(bau([[F.rohr(.05, .05, 2.6, 7), '#f4f0e6', [0, 1.3, 0]], ...[0, 1, 2, 3, 4, 5, 6, 7].map(i => [F.kegel(1.35, .55, 8).toNonIndexed(), '#ff6a5a', [0, 2.55, 0], [0, i * .785, 0], [.999 - i * .001, 1, 1]]).slice(0, 1), [F.kugel(.1, 8), '#ffffff', [0, 2.9, 0]]]), 8, 11, 18, 1, 1.3, bunt); }
+  if (w === 2) { viel(natur.baum(['#b3431a', '#f7993a']), 18, 15, 34, 1.4, 2.6); viel(natur.kugelbaum(['#c98a1c', '#ffd24a']), 14, 15, 34, 1.4, 2.6); viel(natur.pilz(), 40, 9, 20, .6, 1.6, bunt); viel(natur.busch(['#8a4a22', '#e8a23a']), 24, 10, 24, .8, 1.5); viel(bau([[F.kugel(.55, 14), ['#c85a12', '#ff9a3a'], [0, .4, 0], [0, 0, 0], [1, .78, 1]], ...[0, 1, 2, 3].map(i => [F.ring(.36, .22, 14), ['#d0641a', '#ffa848'], [0, .4, 0], [0, i * .785, 0], [1, .82, .5]]), [F.rohr(.05, .08, .25, 6), '#5a7a2a', [0, .88, 0], [0, 0, .2]]]), 20, 9, 19, .7, 1.4, bunt); }
+  WELT.add(W.gras(700, r => { const a = r() * TAU, q = 9 + r() * 16, x = Math.cos(a) * q, zz = Math.sin(a) * q * 1.25; return [x, h(x, zz), zz]; }, w === 1 ? ['#8aa84a', '#d8e08a'] : w === 2 ? ['#a87a2c', '#f0c85a'] : ['#3f8a35', '#a6e05c'], .5).netz);
+}
+let b = LEVEL[0], ball = null, igel = [], q = null, schlaege = 0, ruht = true, steh = [0, 0], beeren = [], sammelt = 0, tore = [], schnecken = [], pilze = [], fahne = null, pfeil = [], zielt = null, zuletzt = 0, dreh = new THREE.Quaternion(), versunken = 0, sicht = null, hinweisWeg = false;
+const rolle = new THREE.Group(), steher = Figur('igel', { schal: false, gross: .62 }); W.S.add(rolle, steher);
+W.netz(bau([[F.kugel(R, 18), ['#c9a27a', '#e3c39c']], ...Array.from({ length: 70 }, (_, i) => { const y = 1 - i / 69 * 2, r = Math.sqrt(1 - y * y), a = i * 2.4, n = new THREE.Vector3(Math.cos(a) * r, y, Math.sin(a) * r), e = new THREE.Euler().setFromQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), n)); return [F.kegel(.055, .2, 5), i % 3 ? ['#6b4a32', '#d8b488'] : ['#4b3626', '#b08a62'], [n.x * R * 1.12, n.y * R * 1.12, n.z * R * 1.12], [e.x, e.y, e.z]]; })]), bunt, { in: rolle });
+const punkte = W.viele(F.kugel(.09, 8), mat('#ffffff', { leucht: '#8a8a8a' }), 16, { wirft: false }), schatten = W.netz(F.scheibe(.32, 20), new THREE.MeshBasicMaterial({ color: '#10240c', transparent: true, opacity: .3, depthWrite: false }), { wirft: false, faengt: false });
+function baue() {
+  b = G.L; rundum(Math.floor(G.nr / 6)); const o = WELTEN[welt], z = zufall(G.nr + 9); for (const k of [...BAHN.children]) BAHN.remove(k); tore = []; schnecken = []; pilze = []; beeren = [];
+  const kachel = W.viele(bau([[F.kasten(Z, .5, Z, .02), '#ffffff', [0, -.25, 0]]]), bunt, b.k.length, { faengt: true, wirft: false }, BAHN), rand = W.viele(bau([[F.kasten(Z + .3, .62, .22, .06), o.rand, [0, -.02, 0]]]), bunt, b.k.length * 4, { faengt: true }, BAHN), pf = W.viele(F.prisma([[-.45, -.3], [0, .1], [.45, -.3], [.45, .05], [0, .45], [-.45, .05]], .05).rotateX(-PI / 2), mat('#ffffff', { leucht: '#333333' }), b.k.length * 2, { wirft: false }, BAHN);
+  b.k.forEach((c, i) => { if (c === ' ') return; const x = (i % b.B - (b.B - 1) / 2) * Z, y = ((i / b.B | 0) - (b.H - 1) / 2) * Z, tief = c === 'w', huegel = b.huegel.concat(b.kuhlen).some(([a, q]) => Math.hypot(a - x, q - y) < Z * 1.6), f = c === 's' ? '#f0d48c' : '^v<>'.includes(c) ? '#4fb8d8' : c === 'b' ? '#ff9a4a' : o.rasen[(i % b.B + (i / b.B | 0)) % 2];
+    if (tief) { W.netz(bau([[F.kasten(Z, .1, Z, .02), ['#1a7ab0', '#4fc4e4'], [0, -.2, 0]]]), nass, { in: BAHN, ort: [x, 0, y], wirft: false }); W.netz(bau([[F.kasten(Z, .3, Z, .02), '#6a5a48', [0, -.4, 0]], ...[[-.5, .3], [.45, -.4]].slice(0, 1 + i % 2).map(([a, c]) => [F.rohr(.32, .32, .04, 14), ['#3f8a3a', '#74c25a'], [a, -.13, c]]), ...(i % 2 ? [[F.kugel(.1, 8), '#ff9ac0', [.45, -.06, -.4], [0, 0, 0], [1, .8, 1]]] : [])]), bunt, { in: BAHN, ort: [x, 0, y], wirft: false }); }
+    else if (huegel) W.netz(Welt.gelaende(Z, Z, 16, 16, (u, v) => hoch(b, x + u, y + v), () => o.rasen[(i % b.B + (i / b.B | 0)) % 2]), bunt, { in: BAHN, ort: [x, 0, y] }); else kachel.da(x, 0, y, 0, 1, 0, 0, f);
+    [[0, -1, 0], [1, 0, 1], [0, 1, 0], [-1, 0, 1]].forEach(([dx, dy, r]) => { const X = i % b.B + dx, Y = (i / b.B | 0) + dy; if (X >= 0 && Y >= 0 && X < b.B && Y < b.H && b.k[Y * b.B + X] !== ' ') return; rand.da(x + dx * 1.11, .1, y + dy * 1.11, r * PI / 2); });
+    if ('^v<>'.includes(c) || c === 'b') for (const s of [-.45, .45]) { const r = { '^': 0, b: 0, '<': PI / 2, v: PI, '>': -PI / 2 }[c]; pf.da(x - Math.sin(r) * s, .03, y - Math.cos(r) * s, r, .9, 0, 0, c === 'b' ? '#fff0c0' : '#dff8ff'); } }); kachel.fertig(); rand.fertig(); pf.fertig();
+  for (const [x, y] of b.pilze) { const g = new THREE.Group(); g.position.set(x, 0, y); W.netz(natur.pilz(), bunt, { in: g }).scale.setScalar(1.05); BAHN.add(g); pilze.push({ g, x, y, z: 0 }); }
+  b.schnecken.forEach(() => { const g = new THREE.Group(); W.netz(bau([[F.kapsel(.2, .9, 10), ['#c8a070', '#f0d4a8'], [0, .2, 0], [0, 0, PI / 2]], [F.kugel(.42, 14), ['#b8483a', '#f08a5a'], [-.12, .6, 0], [0, 0, 0], [1, 1, .7]], [F.ring(.24, .07, 18), '#ffd8a8', [-.12, .6, .26]], [F.kugel(.1, 8), '#ffd8a8', [-.12, .6, .3]], [F.kugel(.23, 12), ['#d8b080', '#f8dcb0'], [.6, .42, 0]], ...[-.1, .1].flatMap(s => [[F.rohr(.025, .03, .3, 5), '#e8c89a', [.66, .7, s]], [F.kugel(.07, 8), '#23262b', [.66, .87, s]]])]), bunt, { in: g }); BAHN.add(g); schnecken.push(g); });
+  b.muehlen.forEach(([x, y]) => { const g = new THREE.Group(), r = new THREE.Group(), t = new THREE.Group(); g.position.set(x, 0, y); W.netz(bau([...[-1, 1].map(s => [F.kasten(.5, 1.5, .8, .08), ['#d8c8b0', '#fbf4e4'], [s * .82, .75, 0]]), [F.kasten(2.1, .9, .9, .08), ['#e8dcc4', '#fffaf0'], [0, 1.75, 0]], [F.kegel(1.5, 1.1, 4), ['#b8402e', '#f0705a'], [0, 2.72, 0], [0, PI / 4, 0], [1, 1, .72]], [F.kasten(.34, .4, .05, .02), '#6aa8c8', [-.6, 1.8, .46]], [F.kasten(.34, .4, .05, .02), '#6aa8c8', [.6, 1.8, .46]]]), bunt, { in: g }); W.netz(bau([0, 1, 2, 3].flatMap(i => [[F.kasten(.09, 1.5, .06, .02), '#7a5230', [Math.sin(i * PI / 2) * .75, Math.cos(i * PI / 2) * .75, 0], [0, 0, -i * PI / 2]], [F.kasten(.36, 1, .03, .01), '#fff6e0', [Math.sin(i * PI / 2) * .92 + Math.cos(i * PI / 2) * .2, Math.cos(i * PI / 2) * .92 - Math.sin(i * PI / 2) * .2, 0], [0, 0, -i * PI / 2]]]).concat([[F.kugel(.13, 10), '#c8402e', [0, 0, .06]]])), bunt, { in: r }); r.position.set(0, 2.05, .62); W.netz(bau([...[-.36, -.12, .12, .36].map(s => [F.kasten(.17, .85, .1, .03), ['#8a5a34', '#c89058'], [s, .42, 0]]), [F.kasten(.98, .1, .14, .02), '#5a3a22', [0, .6, 0]]]), bunt, { in: t }); g.add(r, t); BAHN.add(g); tore.push({ r, t }); });
+  for (const [x, y] of b.beeren) { const g = new THREE.Group(); W.netz(bau([[F.dreh([[.0001, 0], [.12, .08], [.2, .26], [.16, .38], [.0001, .42]], 12), ['#d8203a', '#ff5a5a']], ...[0, 1, 2, 3, 4].map(i => [F.kugel(.09, 6), '#4fa840', [Math.cos(i * 1.257) * .1, .42, Math.sin(i * 1.257) * .1], [0, -i * 1.257, 0], [1.4, .3, .7]])]), mat('#ffffff', { bunt: true, rau: .3, leucht: '#3a0008' }), { in: g }); g.position.set(x, .3, y); BAHN.add(g); beeren.push({ g, x, y, da: true }); }
+  { const [x, y] = b.loch, g = fahne = new THREE.Group(); g.position.set(x, 0, y); W.netz(bau([[F.rohr(.33, .33, .02, 24), '#1a2016', [0, .012, 0]], [F.ring(.34, .035, 24), '#ffffff', [0, .02, 0], [PI / 2, 0, 0]]]), bunt, { in: g, wirft: false }); g.hoch = new THREE.Group(); W.netz(bau([[F.rohr(.025, .03, 1.9, 6), '#f4f0e6', [0, .95, 0]], [F.prisma([[0, 0], [.75, .22], [0, .46]], .03), ['#e0402e', '#ff7a5a'], [.02, 1.4, 0]]]), bunt, { in: g.hoch }); g.add(g.hoch); BAHN.add(g); }
+  q = { x: b.start[0], z: b.start[1], vx: 0, vz: 0 }; steh = [...b.start]; schlaege = 0; sammelt = 0; ruht = true; versunken = 0; zielt = null; sicht = null; zuletzt = 0;
+}
+const schlag = (vx, vz) => { if (!ruht || !G.lauf) return; const l = Math.hypot(vx, vz), m = Math.min(1, 13 / l); q.vx = vx * m; q.vz = vz * m; steh = [q.x, q.z]; ruht = false; zuletzt = 0; schlaege++; G.S.wert('schlag', schlaege); G.S.hinweis(null); hinweisWeg = true; K.fx('wusch', { laut: 1.3 }); K.fx('holz', { hoch: 1.4, laut: .7 }); W.funken(q.x, .15, q.z, { n: 8, farbe: ['#a8e070', '#ffffff'], tempo: 2, hoch: 2, groesse: .14 }); };
+const zieh = z => { const m = 13 / Math.min(230, innerHeight * .3), dx = z.x0 - z.x, dy = z.y0 - z.y, l = Math.hypot(dx, dy); if (l < 14) return null; const k = Math.min(13, l * m); return [dx / l * k, dy / l * k]; };
+const G = Solo({
+  titel: 'Igelgolf', farbe: '#4f9a34', satz: 'Minigolf, und der Ball ist ein Igel. Roll dich mit wenigen Schlägen ins Loch und nimm die Erdbeeren mit.', welt: W, klang: K,
+  tipps: [['ziehen', 'Schlagen', 'Irgendwo hinten ziehen wie bei einer Schleuder und loslassen', 'Mit der Maus nach hinten ziehen und loslassen'], ['stern', 'Sterne', 'Je weniger Schläge, desto mehr Sterne', 'Je weniger Schläge, desto mehr Sterne'], ['herz', 'Erdbeeren', 'Bringen Extrapunkte', 'Bringen Extrapunkte']],
+  level: LEVEL, welten: [['Garten', 0], ['Strand', 6], ['Herbstwald', 12]], eingabe: { hoch(z) { if (z && ruht && G.lauf) { const s = zieh(z); if (s) schlag(...s); } zielt = null; } },
+  werte: () => ({ schlag: { bild: 'ziel', name: 'Schläge', wert: 0 }, beere: { bild: 'herz', name: 'Erdbeeren', wert: '0/' + b.beeren.length } }),
+  anfang() { b = G.L; baue(); if (!G.demo) { G.S.wert('beere', '0/' + b.beeren.length); G.S.unter(`Bahn ${G.nr + 1}, Par ${b.par}`); if (G.nr < 2 && !hinweisWeg) G.S.hinweis(G.S.finger ? 'Finger nach hinten ziehen und loslassen' : 'Maus nach hinten ziehen und loslassen'); } },
+  schritt(dt) {
+    zielt = ruht && G.E.zug ? zieh(G.E.zug) : null; if (versunken > 0) { versunken -= dt; if (versunken <= 0) { q = { x: steh[0], z: steh[1], vx: 0, vz: 0 }; ruht = true; } return; } if (ruht) return;
+    const w = roll(b, q, G.zeit); q.h = q.flug > 0 ? Math.sin(q.flug / .62 * PI) * .9 : 0; const a = Array.isArray(w) ? w[0] : w; zuletzt += dt; if (a === 'bande') { K.fx('holz', { laut: Math.min(1, w[1] / 7), hoch: 1.2 }); W.funken(q.x, .2, q.z, { n: 3, farbe: '#fff0d0', tempo: 1.5, hoch: 1.5, groesse: .12 }); } if (a === 'pilz') { K.fx('feder', { hoch: 1.2 }); const p = pilze.find(p => p.x === w[2] && p.y === w[3]); if (p) p.z = 1; G.plus(5, [q.x, .8, q.z], '#ffd0c0'); } if (a === 'schnecke' || a === 'muehle') K.fx('platsch', { hoch: 1.5, laut: .6 }); if (a === 'turbo') { K.fx('zisch'); W.funken(q.x, .2, q.z, { n: 16, farbe: ['#ff9a4a', '#ffe0a0'], tempo: 3, hoch: 3, groesse: .2 }); }
+    for (const e of beeren) if (e.da && Math.hypot(e.x - q.x, e.y - q.z) < .55) { e.da = false; e.g.visible = false; sammelt++; G.S.wert('beere', `${sammelt}/${b.beeren.length}`); G.plus(25, [e.x, .9, e.y], '#ff9aa8'); K.fx('gold', { hoch: 1 + sammelt * .12 }); W.funken(e.x, .5, e.y, { n: 12, farbe: ['#ff5a5a', '#ffd0d0'], form: 3, tempo: 2.5, hoch: 3, groesse: .24 }); }
+    if (a === 'wasser') { K.fx('platsch'); W.funken(q.x, 0, q.z, { n: 26, farbe: ['#8adcf4', '#ffffff'], tempo: 2.6, hoch: 5, groesse: .2 }); G.S.ruf('Platsch! Noch mal von vorhin.'); versunken = .9; return; }
+    if (a === 'loch') { q.vx = q.vz = 0; q.x = b.loch[0]; q.z = b.loch[1]; q.drin = true; K.fx('plopp'); W.konfetti(q.x, 1, q.z, 70); const s = schlaege <= Math.max(1, b.par - 1) ? 3 : schlaege <= b.par + 1 ? 2 : 1; G.plus(Math.max(20, 100 + (b.par - schlaege) * 25), [q.x, 1.4, q.z], '#ffe27a', 1.3); G.S.ruf(schlaege === 1 ? 'Mit einem Schlag!' : schlaege < b.par ? 'Unter Par!' : schlaege === b.par ? 'Genau Par' : 'Drin!'); G.geschafft(s, `${schlaege} ${schlaege === 1 ? 'Schlag' : 'Schläge'}, Par ist ${b.par}. ${sammelt === b.beeren.length ? 'Alle Erdbeeren!' : `${sammelt} von ${b.beeren.length} Erdbeeren.`}`); return; }
+    if (Math.hypot(q.vx, q.vz) < .12 && !'^v<>'.includes(feld(b, q.x, q.z)) || zuletzt > 14) { q.vx = q.vz = 0; ruht = true; if (schlaege >= 12) G.verloren('Der Igel ist müde', 'Nach zwölf Schlägen ist Schluss. Versuch es noch mal.'); }
+  },
+  bild(dt) {
+    const t = G.demo ? W.zeit : G.zeit, l = Math.hypot(q.vx, q.vz), h = hoch(b, q.x, q.z) + (q.h ?? 0); rolle.visible = !ruht && !versunken && !q.drin && !G.demo || G.demo && false; steher.visible = ruht || !!q.drin; rolle.position.set(q.x, h + R, q.z); if (l > .05) rolle.quaternion.premultiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(q.vz / l, 0, -q.vx / l), l * dt / R));
+    schatten.position.set(q.x, hoch(b, q.x, q.z) + .02, q.z); schatten.visible = !versunken; if (steher.visible) { const zi = zielt, w = zi ? Math.atan2(zi[0], zi[1]) : q.drin ? 0 : Math.atan2(b.loch[0] - q.x, b.loch[1] - q.z); steher.position.set(q.x, h + (q.drin ? Math.abs(Math.sin(W.zeit * 6)) * .5 : 0), q.z); let d = w - steher.rotation.y; while (d > PI) d -= TAU; while (d < -PI) d += TAU; steher.rotation.y += d * Math.min(1, dt * 10); steher.scale.setScalar(zi ? .62 - Math.hypot(...zi) * .008 : .62); steher.lebe(dt, { pose: q.drin ? 'jubel' : 'steh' }); }
+    punkte.neu(); if (zielt) { const g = { x: q.x, z: q.z, vx: zielt[0], vz: zielt[1] }; for (let i = 0, k = 0; i < 90 && k < 14; i++) { const w = roll(b, g, G.zeit); if (w === 'wasser' || w === 'loch') break; if (i % 5 === 4) { punkte.da(g.x, hoch(b, g.x, g.z) + .14, g.z, 0, 1.15 - k * .06, 0, 0, Math.hypot(...zielt) > 10 ? '#ffb09a' : '#ffffff'); k++; } } } punkte.fertig();
+    for (const p of pilze) { p.z = Math.max(0, p.z - dt * 3); p.g.scale.set(1 + p.z * .25, 1 - p.z * .3, 1 + p.z * .25); } schnecken.forEach((g, i) => { const [x, z] = schnecke(b.schnecken[i], t, i), v = Math.cos(t * .9 + i); g.position.set(x, 0, z); g.rotation.y = v > 0 ? 0 : PI; g.scale.x = 1 + Math.sin(t * 7) * .06; }); tore.forEach((m, i) => { m.r.rotation.z = -t * 1.5; const z = torAuf(t, i) ? .95 : 0; m.t.position.y += (z - m.t.position.y) * Math.min(1, dt * 9); }); for (const e of beeren) { e.g.rotation.y = t * 1.6 + e.x; e.g.position.y = .28 + Math.sin(t * 2.4 + e.y) * .08; } { const n = Math.hypot(b.loch[0] - q.x, b.loch[1] - q.z) < 1.3 && !G.demo ? .8 : 0; fahne.hoch.position.y += (n - fahne.hoch.position.y) * Math.min(1, dt * 6); fahne.hoch.rotation.y = Math.sin(W.zeit * 1.4) * .3; }
+    if (G.demo) { const a = W.zeit * .12; W.folge(0, 0, 0); return W.kamera(dt, [Math.sin(a) * 11, 8.5, Math.cos(a) * 13], [0, -1, 0], 3); } if (!sicht || q.z < sicht.a || q.z > sicht.e || ruht && sicht.n !== schlaege || sicht.w !== innerWidth || sicht.h !== innerHeight) { const m = (b.H * Z) / 2 + .4, a = Math.max(-m, Math.min(q.z, b.loch[1]) - 1.6), e = Math.min(m, Math.max(q.z, b.loch[1]) + 1.6), x = b.B * Z / 2 + .3; sicht = { ...W.rahmen([[-x, .5, a], [x, .5, a], [-x, 0, e], [x, 0, e]], { neigung: innerHeight > innerWidth ? 1.02 : .9, oben: innerHeight > innerWidth ? 130 : 96, unten: innerHeight > innerWidth ? 90 : 40, links: 14, rechts: 14 }), a: a - .1, e: e + .1, n: schlaege, w: innerWidth, h: innerHeight }; }
+    W.folge(sicht.blick[0], 0, sicht.blick[2]); W.kamera(dt, sicht.ort, sicht.blick, 3.2);
+  },
+});
+</script>
+</body>
+</html>

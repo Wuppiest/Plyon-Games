@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="de">
+<head>
+<script src="../../assets/speicher.js"></script>
+<script src="../../assets/icons.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Schanzentag</title>
+<link rel="stylesheet" href="../../assets/spiel.css">
+<script src="../../assets/three-128.js"></script>
+<script src="../../assets/welt.js"></script>
+<script src="../../assets/klang.js"></script>
+<script src="../../assets/spiel.js"></script>
+<script src="../../assets/solo.js"></script>
+<script src="../../assets/figuren.js"></script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+'use strict';
+const { G: F, bau, mat, natur, zufall, klemm, misch, TAU } = Welt, PI = Math.PI;
+const W = Welt.neu(document.getElementById('c'), { himmel: ['#3f8fd8', '#e2f1fb', '#dfeaf4'], sonne: { farbe: '#fff4dc', kraft: 1.15, von: [-8, 13, 7], schein: .8 }, licht: ['#eaf4ff', '#9fb4cc', .62], nebel: [90, 260], schatten: 20, fov: 50, breit: 36, weit: 420, wolken: { n: 10, hoehe: [40, 70], weit: [150, 220] } });
+const K = Klang({ tempo: 128, ton: 'A', art: 'dur', akkorde: [1, 4, 5, 1, 6, 4, 5, 5], stimme: 'akkordeon', begleitung: 'bass', schlag: 'marsch', keim: 27, ruhe: .35 });
+const bunt = mat('#ffffff', { bunt: true, rau: .85 }), laub = mat('#ffffff', { bunt: true, wind: .02 }), lack = mat('#ffffff', { bunt: true, rau: .4 });
+/* Schanzen: Anlauf (Länge, Neigung), Tisch, Hang als Kurve. x ist die Weite nach vorn, gesprungen wird entlang -z */
+const SCHANZEN = {
+  dorf: { name: 'Dorfschanze', k: 75, anlauf: 46, v: 20.5, hang: .56, thema: 0 },
+  wald: { name: 'Waldschanze', k: 115, anlauf: 62, v: 24.5, hang: .6, thema: 1 },
+  adler: { name: 'Adlerschanze', k: 175, anlauf: 84, v: 30, hang: .62, thema: 2 },
+};
+const STIMMUNG = [
+  { himmel: ['#3f8fd8', '#e2f1fb', '#dfeaf4'], sonne: { farbe: '#fff4dc', kraft: 1.15, von: [-8, 13, 7], schein: .8 }, licht: ['#eaf4ff', '#9fb4cc', .62] },
+  { himmel: ['#5a78b8', '#ffd2a4', '#ecd8d4'], sonne: { farbe: '#ffcf96', kraft: 1.15, von: [-11, 8, 4], schein: 1 }, licht: ['#f4e8f0', '#a89ab0', .62] },
+  { himmel: ['#0e1f44', '#3a5a94', '#6a84b4'], sonne: { farbe: '#d8e6ff', kraft: .95, von: [7, 13, 6], schein: .5 }, licht: ['#b4c8f4', '#44587e', .72], sterne: 1 },
+];
+let s = SCHANZEN.dorf, PLATZ = null, gebaut = '';
+// Hang: y über der Weite d (0 = Schanzentisch). Erst Vorbau, dann steil, ab K flacher Auslauf
+const hangY = d => { const k = s.k; if (d < 0) return 2.4; const u = d / k, st = s.hang; let y = -3; const a = k * .22, e = k * 1.06, f = k * 1.5; if (d < a) return -.6 - st * d * d / (2 * a); y = -.6 - st * a / 2; if (d < e) return y - st * (d - a); y -= st * (e - a); if (d < f) { const t = d - e, L = f - e; return y - st * (t - t * t / (2 * L)); } return y - st * (f - e) / 2; };
+const neig = d => (hangY(d + .5) - hangY(d - .5));
+const anlaufY = d => { const a = -d; return 2.4 - .5 - .19 * a + (a > 7 ? 0 : 0) + (a > 6 ? .52 * (a - 6) + .19 * (a - 6) : 0) + .19 * Math.min(a, 6) + .1 * Math.min(a, 6); };
+/* Welt je Schanze */
+function baue(name) {
+  s = SCHANZEN[name]; if (gebaut === name) return; gebaut = name; if (PLATZ) W.S.remove(PLATZ); PLATZ = new THREE.Group(); W.S.add(PLATZ); W.stimmung(STIMMUNG[s.thema]); const z = zufall(name.length * 7 + s.k), L = s.k * 1.5 + 60, BR = 9;
+  const ende = hangY(s.k * 1.6), hoehe = (x, q) => { const d = -q, a = Math.max(0, Math.abs(x) - BR); const g = d < 0 ? hangY(0) - 1.5 - d * .18 : hangY(d); return g - .02 + (a > 0 ? Math.min(14, a * a * .02 + a * .12) + Math.sin(x * .3 + q * .12) * Math.sin(q * .19) * Math.min(1.6, a * .2) : 0) + (d < 0 ? (a > 0 ? 1.5 : 0) : 0); };
+  W.netz(Welt.gelaende(130, L + 90, 64, 150, (x, y) => hoehe(x, y - L / 2 + 30), (x, y, q, st) => Math.sin(x * .4 + q * .2) > .6 ? '#ffffff' : '#edf4fc'), mat('#ffffff', { bunt: true, rau: .95, kante: .1 }), { in: PLATZ, ort: [0, 0, -L / 2 + 30], wirft: false });
+  // Weitenlinien, K-Punkt rot
+  const linie = W.viele(bau([[F.kasten(BR * 1.7, .04, .16, .01), '#ffffff']]), bunt, 60, { wirft: false }, PLATZ), tafel = []; for (let d = 20; d < s.k * 1.4; d += 10) { const kp = d === Math.round(s.k / 10) * 10; linie.da(0, hangY(d) + .05, -d, 0, [1, 1, kp ? 4 : 1], -Math.atan(neig(d)) * -1, 0, kp ? '#e0402e' : '#5f8fc4'); if (d % 20 === 0 || kp) for (const x of [-1, 1]) { const t = W.schild(String(d), kp ? '#ff9a8a' : '#ffffff', 2.2); t.position.set(x * (BR + 1), hangY(d) + 1.8, -d); PLATZ.add(t); } } linie.fertig();
+  // Anlaufturm
+  const N = 24, A = s.anlauf, spurM = []; for (let i = 0; i < N; i++) { const d0 = -A * i / N, d1 = -A * (i + 1) / N, y0 = anlaufY(d0), y1 = anlaufY(d1), l = Math.hypot(d1 - d0, y1 - y0), w = Math.atan2(y1 - y0, d0 - d1); spurM.push([F.kasten(2.6, .3, l + .05, .02), ['#c8d8e8', '#ffffff'], [0, (y0 + y1) / 2 - .2, -(d0 + d1) / 2], [-w, 0, 0]], ...[-.42, .42].map(x => [F.kasten(.2, .04, l + .05, .005), '#7fa8d0', [x, (y0 + y1) / 2 - .03, -(d0 + d1) / 2], [-w, 0, 0]]), ...[-1.4, 1.4].map(x => [F.kasten(.12, .8, l + .05, .02), ['#c84030', '#ec7a5a'], [x, (y0 + y1) / 2 + .1, -(d0 + d1) / 2], [-w, 0, 0]])); if (i % 3 === 2) spurM.push(...[-1.2, 1.2].map(x => [F.kasten(.25, y1 + 40, .25, .03), ['#6a7684', '#aab6c4'], [x, (y1 - 40) / 2 - .4, -d1]]), [F.kasten(2.6, .16, .16, .02), '#8a96a4', [0, y1 - 3, -d1]]); }
+  spurM.push([F.kasten(2.9, 2.2, 1, .05), ['#a8401e', '#d86a3a'], [0, 1.25, .55]], [F.kasten(4.2, 3, 4, .15), ['#8a5a34', '#c8925c'], [0, anlaufY(-A) + 1.1, A + 2.2]], [F.kegel(3.6, 1.8, 4), ['#c84030', '#f07a5a'], [0, anlaufY(-A) + 3.5, A + 2.2], [0, PI / 4, 0]]); W.netz(bau(spurM), bunt, { in: PLATZ });
+  // Bäume, Fahnen, Zuschauer im Auslauf
+  const t = W.viele(natur.tanne(s.thema === 2 ? ['#1f4a4c', '#4f8a80'] : ['#2f6a4a', '#7ab088'], true), laub, 170, {}, PLATZ); for (let i = 0; i < 170; i++) { const v = i % 2 ? 1 : -1, x = v * (BR + 5 + z() * 34), q = 40 - z() * (L + 30); t.da(x, hoehe(x, q) - .2, q, z() * TAU, 1.6 + z() * 2.6); } t.fertig();
+  const fa = W.viele(bau([[F.rohr(.05, .06, 4.4, 6), '#e4e8ec', [0, 2.2, 0]], [F.kasten(1.3, .8, .04, .01), '#ffffff', [.68, 3.9, 0]]]), laub, 40, {}, PLATZ); for (let i = 0; i < 40; i++) { const x = (i % 2 ? 1 : -1) * (BR + .4), d = 6 + (i >> 1) * s.k * 1.5 / 20; fa.da(x, hangY(d), -d, 0, 1, 0, 0, ['#e0402e', '#f4b42a', '#3f9fd8', '#4fae5a'][i % 4]); } fa.fertig();
+  const leute = W.viele(bau([[F.kapsel(.34, .5, 8), '#ffffff', [0, .6, 0]], [F.kugel(.27, 10), ['#d8a878', '#f8d8b4'], [0, 1.3, 0]], [F.halb(.29, 10), '#ffffff', [0, 1.36, 0]], [F.kugel(.1, 6), '#ffffff', [0, 1.68, 0]]]), bunt, 220, {}, PLATZ); leute.L = []; for (let i = 0; i < 220; i++) { const v = i % 2 ? 1 : -1, x = v * (BR + 1.6 + (i % 4 >> 1) * 1.1 + z() * .5), d = s.k * (.72 + z() * .85); leute.L.push([x, hoehe(x, -d), -d, v > 0 ? -PI / 2 : PI / 2, .85 + z() * .3, ['#e0402e', '#f4b42a', '#3f9fd8', '#4fae5a', '#e87aa0', '#ffffff', '#2f5a9c'][z() * 7 | 0], z() * TAU]); } PLATZ.leute = leute;
+  // Häuser im Tal, Flutlicht bei der Nachtschanze
+  const haus = bau([[F.kasten(4, 2.6, 3.4, .1), ['#b07a4a', '#e0b078'], [0, 1.3, 0]], [F.prisma([[-2.6, 0], [0, 1.9], [2.6, 0]], 4), ['#e0ecf6', '#ffffff'], [0, 2.5, 0]], ...[-1, 1].map(x => [F.kasten(.7, .7, .06, .02), '#ffd86a', [x, 1.4, 1.74]]), [F.kasten(.8, 1.4, .06, .02), '#6a4426', [0, .7, 1.74]]]), hv = W.viele(haus, mat('#ffffff', { bunt: true, leucht: s.thema ? '#1c1408' : '#000000' }), 14, {}, PLATZ); for (let i = 0; i < 14; i++) { const x = (i % 2 ? 1 : -1) * (BR + 9 + z() * 24), d = s.k * 1.45 + z() * 44; hv.da(x, hoehe(x, -d) - .3, -d, z() * TAU, 1 + z() * .6); } hv.fertig();
+  if (s.thema === 2) { const m = W.viele(bau([[F.rohr(.12, .2, 15, 8), '#8a96a8', [0, 7.5, 0]], [F.kasten(2.6, 1.3, .3, .05), '#4a5668', [0, 15, 0]], ...[-.85, 0, .85].flatMap(x => [-.3, .3].map(y => [F.kugel(.3, 10), '#fff6d8', [x, 15 + y, .14], [0, 0, 0], [1, 1, .5]]))]), mat('#ffffff', { bunt: true, leucht: '#38342a' }), 10, {}, PLATZ); for (let i = 0; i < 10; i++) { const x = (i % 2 ? 1 : -1) * (BR + 4.5), d = (i >> 1) * s.k * .33; m.da(x, hoehe(x, -d) - .5, -d, i % 2 ? -PI / 2 : PI / 2); } m.fertig(); }
+}
+/* Springer */
+const TIERE = { fuchs: ['Fuchs', '#e0402e'], hase: ['Hase', '#3f9fd8'], pinguin: ['Pinguin', '#f4b42a'], baer: ['Bär', '#4fae5a'], igel: ['Igel', '#e87aa0'] };
+const spr = new THREE.Group(); let tier = null, wer = '', ski = null; W.S.add(spr); function springer(n) { if (wer === n) return; wer = n; if (tier) spr.remove(tier); tier = Figur(n, { schal: true, farbe: TIERE[n][1], hut: 'helm', hutFarbe: TIERE[n][1], gross: .82 }); spr.add(tier); if (!ski) { ski = [-1, 1].map(v => { const g = new THREE.Group(); W.netz(bau([[F.kasten(.17, .05, 2.9, .02), ['#c8301e', '#ff6a4a'], [0, 0, .1]], [F.kasten(.17, .05, .5, .02), '#ff6a4a', [0, .09, 1.72], [-.42, 0, 0]], [F.kasten(.18, .02, .6, .005), '#ffffff', [0, .03, .6]]]), lack, { in: g }); g.seite = v; spr.add(g); return g; }); } }
+let phase = 'oben', d = 0, y = 0, vx = 0, vy = 0, lage = 0, soll = 0, wind = 0, bonus = 0, haltung = 1, stilS = 0, stilN = 0, spr_t = 0, weite = 0, lauf = 0, durch = 0, summe = 0, gelandet = '', tele = false, jub = 0, kipp = 0, drueck = false, weiten = [];
+const maxS = () => G.modus === 'cup' ? 6 : 3;
+function neuerSprung() { phase = 'oben'; d = -s.anlauf + 1; y = anlaufY(d); vx = 0; vy = 0; lage = soll = 0; kipp = 0; spr_t = 0; stilS = stilN = 0; gelandet = ''; bonus = 0; wind = Math.round((Math.random() * 5 - 2) * 10) / 10; G.S.mess(null); if (G.demo) return; G.S.unter(`${s.name}, Sprung ${durch + 1} von ${maxS()}`); G.S.wert('wind', (wind > 0 ? '+' : '') + wind.toLocaleString('de-DE')); G.S.hinweis(G.S.finger ? 'Tippen zum Losfahren' : 'Leertaste oder Klick zum Losfahren'); }
+function druck() {
+  if (!G.lauf) return; if (phase === 'oben') { phase = 'anlauf'; vx = 2; K.fx('wusch'); K.fx('glocke', { hoch: 1.4 }); G.S.hinweis(durch ? null : 'Genau an der Kante abspringen'); }
+  else if (phase === 'anlauf') { if (d < -14) return; const ab = Math.abs(d + 1.2), g = klemm(1 - ab / 9, .1, 1); absprung(g); }
+  else if (phase === 'flug') { const h = y - hangY(d); if (h > 7.5) return; tele = true; const g = h < 1 ? 1 : h < 2.8 ? 3 : h < 5 ? 2 : 1; gelandet = g; G.S.hinweis(null); K.fx('zaehl', { hoch: g === 3 ? 1.8 : 1.2 }); G.S.ruf(g === 3 ? 'Saubere Landung' : g === 2 ? 'Landung' : h < 1 ? 'Knapp!' : 'Etwas früh', .9); }
+}
+function absprung(g) { phase = 'flug'; spr_t = 0; bonus = g; y = 2.4 - .5; d = Math.max(d, -.2); vy = 1.4 + g * 3.3; vx *= .94 + g * .07; tele = false; kipp = .3; K.fx('sprung', { laut: 1.3 }); K.fx('wusch', { laut: 1.4 }); W.funken(0, y, -d, { n: 24, farbe: '#ffffff', form: 0, tempo: 3, hoch: 2, groesse: .5 }); G.S.ruf(g > .9 ? 'Perfekter Absprung!' : g > .65 ? 'Guter Absprung' : g > .3 ? 'Etwas daneben' : 'Verschlafen', 1); if (g > .9) { K.fx('gold'); W.wackeln(.3); } G.S.hinweis(durch ? null : G.S.finger ? 'Finger hoch und runter: im grünen Bereich bleiben' : 'W und S oder Maus: im grünen Bereich bleiben'); }
+function landung() {
+  weite = Math.round(d * 2) / 2; const g = tele ? gelandet : 0, sturz = !g && Math.random() < .75 || haltung < .22; const stil = klemm((stilN ? stilS / stilN : 0) * 10 + (sturz ? 0 : g * 3) + (sturz ? 0 : 1), 0, 20); vy = 0; y = hangY(d); phase = sturz ? 'sturz' : 'aus'; W.funken(0, y + .2, -d, { n: 40, farbe: '#ffffff', form: 0, tempo: 5, hoch: 3.4, groesse: .7 }); K.fx(sturz ? 'schnee' : 'landen', { laut: 1.4 }); if (sturz) { W.wackeln(.8); K.fx('platsch'); } G.S.mess(null); G.S.hinweis(null);
+  const p = Math.max(0, Math.round(60 + (weite - s.k) * (90 / s.k) * 1.2 + stil * 3 - wind * 2)) * (sturz ? .5 : 1); summe += p; weiten.push(weite); save(); G.plus(p, [0, y + 3, -d], '#ffe27a', 1.4); G.S.ruf(`${weite.toLocaleString('de-DE')} Meter${sturz ? ', aber gestürzt' : ''}`, 2.2); if (!sturz) jub = weite >= s.k ? 4 : 2; if (weite >= s.k && !sturz) { W.konfetti(-3, y + 3, -d - 6, 60); W.konfetti(3, y + 3, -d - 6, 60); K.fx('klatschen'); K.fx('sieg'); } else if (!sturz) K.fx('klatschen', { laut: .7 }); G.S.wert('weite', weite.toLocaleString('de-DE') + ' m');
+  G.nach(3.6, () => { durch++; if (durch >= maxS()) return G.ende(sturz ? 'Letzter Sprung im Schnee' : 'Alle Sprünge durch', `Weitester Sprung: ${Math.max(...weiten).toLocaleString('de-DE')} Meter.`); if (G.modus === 'cup') { baue(['dorf', 'wald', 'adler'][durch >> 1]); W.springe(); } neuerSprung(); });
+}
+function save() { const r = G.save.weit ??= {}; if (weite > (r[gebaut] ?? 0)) { const alt = r[gebaut]; r[gebaut] = weite; G.sichern(); if (alt) G.nach(1.4, () => G.S.ruf('Neuer Schanzenrekord!', 1.6)); } }
+const G = Solo({
+  titel: 'Schanzentag', farbe: '#d0402e', satz: 'Skispringen mit Fuchs, Hase und Pinguin: anfahren, genau an der Kante abspringen, ruhig fliegen, sauber landen.', welt: W, klang: K,
+  tipps: [['tippen', 'Losfahren, Abspringen, Landen', 'Einfach antippen, dreimal im richtigen Moment', 'Leertaste oder Klick, dreimal im richtigen Moment'], ['ziehen', 'Fliegen', 'Finger hoch und runter hält die Lage', 'W und S oder die Maus halten die Lage'], ['ziel', 'Roter Strich', 'Dahinter gibt es richtig viele Punkte', 'Dahinter gibt es richtig viele Punkte']],
+  modi: { cup: 'Großer Cup', dorf: 'Dorfschanze', wald: 'Waldschanze', adler: 'Adlerschanze' }, modusKnopf: 'Schanze', modusText: { cup: 'Alle drei Schanzen, je zwei Sprünge', dorf: 'Klein und freundlich', wald: 'Abends im Winterwald', adler: 'Riesig, bei Flutlicht' },
+  eingabe: { runter() { if (phase !== 'flug' || y - hangY(d) < 7.5) druck(); }, tasten: { a: { name: 'Los', code: ['Space', 'Enter'], versteckt: true, tu(an) { if (an) druck(); } } } },
+  werte: () => ({ weite: { bild: 'ziel', name: 'Weite', wert: '0 m' }, wind: { bild: 'welle', name: 'Wind', wert: '0' } }),
+  mehr: () => [['Springer', waehle]],
+  anfang() { baue(G.demo ? ['dorf', 'wald', 'adler'][(G.save.n = (G.save.n ?? 0) + 1) % 3] : G.modus === 'cup' ? 'dorf' : G.modus); springer(G.save.tier ?? 'fuchs'); durch = 0; summe = 0; weiten = []; jub = 0; neuerSprung(); },
+  schritt(dt) {
+    const E = G.E; if (phase === 'anlauf') { const st = d < -6 ? .52 : .1; vx += (st * 9.6 * (s.v / Math.sqrt(2 * 9.6 * .47 * s.anlauf)) ** 2 - .02 * vx) * dt; vx = Math.min(vx, s.v); d += vx * dt; y = anlaufY(d); if (Math.random() < .5) W.funken((Math.random() - .5), y, -d + 1, { n: 1, farbe: '#ffffff', form: 0, tempo: .6, hoch: .8, groesse: .35 }); if (d > .6) { d = .6; absprung(.05); } }
+    else if (phase === 'flug') {
+      spr_t += dt; const boe = Math.sin(spr_t * 2.1 + wind) * .5 + Math.sin(spr_t * 3.7) * .32; if (E.zug) { const z = (E.zug.y0 - E.zug.y) / 130; soll = klemm(z, -1.2, 1.2); } else if (E.y) soll = klemm(soll - E.y * 2.6 * dt, -1.2, 1.2); else soll *= 1 - dt * .8; lage += ((soll + boe * (1.05 + s.k * .002)) - lage) * dt * 3.2; haltung = klemm(1 - Math.abs(lage) * 1.05, 0, 1); stilS += haltung; stilN++; G.S.mess(haltung, haltung > .6 ? '#5fd07a' : haltung > .3 ? '#ffc93a' : '#ff6a4a');
+      const auf = tele ? .1 : .1 + haltung * .36 + bonus * .05 + wind * .018; vy -= 9.6 * (1 - auf * klemm(vx / s.v, .5, 1.15)) * dt; vx -= vx * (.012 + (1 - haltung) * .11) * dt; d += vx * dt; y += vy * dt; const h = y - hangY(d); if (h < 7.5 && !tele && vy < 0) G.S.hinweis(G.S.finger ? 'Jetzt tippen zum Landen' : 'Jetzt Leertaste zum Landen'); if (h <= 0) landung();
+    } else if (phase === 'aus' || phase === 'sturz') { const n = neig(d); vx += (-n * 9 - (phase === 'sturz' ? 9 : 1.2) - (d > s.k * 1.45 ? 9 : 0)) * dt; vx = Math.max(0, vx); d = Math.min(d + vx * dt, s.k * 1.5 + 34); y = hangY(d); if (vx > 3 && Math.random() < .6) W.funken((Math.random() - .5) * .8, y + .1, -d + .8, { n: 2, farbe: '#ffffff', form: 0, tempo: 1.4, hoch: 1.6, groesse: .5 }); }
+  },
+  bild(dt) {
+    jub = Math.max(0, jub - dt); if (G.demo) { const t = W.zeit * .16 % 1; phase = 'flug'; d = s.k * (.1 + t * .8); y = hangY(d) + 1 + Math.sin(t * PI) * 7 + 1; vx = 20; vy = -6; lage = Math.sin(W.zeit * 2) * .1; tele = false; }
+    const flug = phase === 'flug', boden = phase === 'anlauf' || phase === 'oben', nk = boden ? (d < -6 ? -.48 : -.1) : flug ? klemm(vy / vx, -.9, .4) * .8 : Math.atan(neig(d)); kipp += ((flug ? 1 : 0) - kipp) * Math.min(1, dt * 6); spr.position.set(phase === 'aus' ? Math.sin(d * .06) * .6 : 0, y + .06, -d); spr.rotation.set(0, PI, 0); const tl = tele ? 1 : 0;
+    ski.forEach(k => { const v = k.seite; k.position.set(v * (.2 + kipp * (1 - tl) * .3), .02 - kipp * .1 * (1 - tl), kipp * (1 - tl) * .7 + (tl ? v * .35 : 0)); k.rotation.set(-nk - kipp * (1 - tl) * .22 + lage * .22 * kipp, v * kipp * (1 - tl) * .3, v * kipp * (1 - tl) * -.35); });
+    tier.position.set(0, boden && phase === 'anlauf' ? -.02 : .05, 0); tier.rotation.set(phase === 'anlauf' ? -nk + .55 : flug ? (1 - tl) * (1.02 + lage * .35) * kipp - nk * .4 : phase === 'sturz' ? W.zeit * Math.min(9, vx) % TAU : -nk * .6, 0, flug ? Math.sin(W.zeit * 9) * .02 : 0); tier.lebe(dt, { pose: phase === 'aus' && vx < 14 ? 'jubel' : tl || phase === 'sturz' ? 'jubel' : 'steh' });
+    const l = PLATZ.leute; l.neu(); l.L.forEach(q => l.da(q[0], q[1] + Math.max(0, Math.sin(W.zeit * (jub ? 9 : 2.4) + q[6])) * (jub ? .5 : .08), q[2], q[3], q[4], 0, 0, q[5])); l.fertig();
+    W.folge(0, y, -d - 3); const hk = innerHeight > innerWidth;
+    if (G.demo) return W.kamera(dt || .016, [Math.sin(W.zeit * .1) * 4 + 5, y + 2.6, -d + 7.5], [hk ? 0 : -2, y - (hk ? 2 : .4), -d - 6], 12);
+    if (phase === 'oben') W.kamera(dt, [3.4, y + 3, -d + 6.5], [0, y - 1, -d - 6], 3); else if (phase === 'anlauf') W.kamera(dt, [0, Math.max(y + 2, anlaufY(d - 6.4) + 2.5), -d + 6.4], [0, anlaufY(Math.min(-.5, d + 7)) + .4, -d - 7], 9); else if (flug) { const h = y - hangY(d); W.kamera(dt, [2.6, y + 2.8 + Math.min(2, h * .12), -d + (hk ? 9.4 : 8)], [0, y - 2.4, -d - 9], 7); } else W.kamera(dt, [-3.4, y + 3.2, -d - 8.5], [0, y + 1.2, -d], 3);
+  },
+});
+async function waehle() { const w = await G.S.karten({ titel: 'Wer springt?', karten: Object.entries(TIERE).map(([k, [n, f]]) => ({ name: n, text: { fuchs: 'Schlau und windschnittig', hase: 'Springt sowieso gern', pinguin: 'Endlich fliegen', baer: 'Mutiger als er aussieht', igel: 'Stachelt die Konkurrenz an' }[k], rechts: G.save.tier === k || !G.save.tier && k === 'fuchs' ? 'dabei' : '', wert: k })), knoepfe: [['Zurück', null]] }); if (w) { G.save.tier = w; G.sichern(); springer(w); } }
+</script>
+</body>
+</html>

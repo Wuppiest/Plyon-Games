@@ -3,7 +3,30 @@
 const brett=(spiel,leute,zuege,zurecht,h,q)=>({spiel,warte:2600,vor:`()=>{const T=Tisch.da;dispatchEvent(new MessageEvent('message',{data:{type:'plyon:settings',settings:{gegner:${leute-1}}}}));document.querySelector('.sp-start .haupt').click();let Z=T.R.anfang(${leute},T.wahl,7,0),k=0;for(;k<${zuege};k++){const z=T.H.denk(T.R,Z,Z.dran,'mittel',40),Y=T.R.zug(Z,Z.dran,z);if(T.R.ende(Y))break;Z=Y}Z.dran=0;Z.n=k;Z.z=null;T.test.setz(Z);for(const s of document.querySelectorAll('.sp-start'))s.remove();(${zurecht})(T)}`,h,q});
 // Kernschutz: Gegner von Hand hinstellen, [Art, x, z, Größe], dann steht alles still
 const kern=(spiel,ang,extra,G,h,q)=>{const vor=`()=>{document.querySelector('.sp-start').remove();Spiel.da.ohneStartbild();N.los();const Z=N.Z;Z.G=[];Z.pause=true;Z.schritt=()=>{};${extra};Z.ang=${ang};document.querySelectorAll('.sp-ruf,.sp-rufe').forEach(e=>e.remove())}`,bau=(l,k)=>`(G,W)=>{const Z=N.Z;Z.G=[];Z.kette=0;for(const [a,x,z,s] of ${JSON.stringify(l)}){const f=Z.kommt(a,x*40,z*40);f.r*=s??1;f.steht=true;f.phase=false}Z.ang=${ang};return ${JSON.stringify(k)}}`;return{spiel,warte:2600,vor,h:bau(G[0],h),q:bau(G[1],q)}};
+// Spiele mit solo.js: Level oder Modus starten, dann js ausführen. h und q bekommen das Spiel als G (Solo.da) und W
+const solo=(spiel,los,js,h,q)=>({spiel,warte:1500,vor:`()=>{const G=Solo.da;G.los(${los});G.S.hinweis(null);document.querySelectorAll('.sp-start').forEach(e=>e.remove());${js}}`,h:`(G,W)=>{G=Solo.da;${h}}`,q:`(G,W)=>{G=Solo.da;${q}}`});
 module.exports={
+ igelgolf:solo('geschick/igelgolf','14','',
+  "q.x=.3;q.z=2.2;ruht=true;const f=steher;G.lauf=false;f.rotation.y=.2;f.lebe=()=>{};Object.defineProperty(f.rotation,'y',{get:()=>.25,set(){}});return[[.9,1.3,4.7],[.25,.75,0]]",
+  "q.x=1.2;q.z=2.4;ruht=true;const f=steher;G.lauf=false;Object.defineProperty(f.rotation,'y',{get:()=>.1,set(){}});return[[.2,1.35,5.1],[-.1,.75,0]]"),
+ pinguinkegeln:solo('geschick/pinguinkegeln',"0,'partie'",'stelleAuf();',
+  "G.lauf=false;ball.z=-17.6;ball.x=.5;ball.r=.62;phase='roll';ball.vz=-3;[1,3].forEach((i,k)=>{const p=peng[i];p.um=.3;p.kipp=.7;p.y=.7;p.dx=k?-1:1;p.dz=-.4});return[[1,1.5,-13.6],[0,1.15,-21]]",
+  "G.lauf=false;ball.z=-17.3;ball.x=-.6;ball.r=.62;phase='roll';ball.vz=-3;return[[-2.6,1.6,-13.4],[-1.1,1.25,-21]]"),
+ schanzentag:solo('geschick/schanzentag',"0,'dorf'","phase='flug';d=22;y=hangY(22)+9;vx=20;vy=-3;kipp=1;",
+  "G.lauf=false;phase='flug';tele=true;d=22;y=hangY(22)+5;vx=20;vy=-3;lage=0;return[[1.3,y+.3,-d-5],[0,y+1,-d]]",
+  "G.lauf=false;phase='flug';tele=true;d=22;y=hangY(22)+5;vx=20;vy=-3;lage=0;return[[2.6,y+.3,-d-5.2],[1.7,y+1.1,-d]]"),
+ toepferscheibe:solo('geschick/toepferscheibe',"0,'laden'","auftrag=3;",
+  "G.lauf=false;soll=null;phase='demo';hoch=2.7;r=linie(FORMEN[2][2]);(0,eval)(\"f=r.map((_,i)=>i<5?'weiss':i<8?'blau':i<13?'gelb':i<16?'blau':'weiss')\");if(kunde)W.S.remove(kunde);kunde=Figur('hase',{schal:true,farbe:'#3f8fc8',gross:.95});W.S.add(kunde);kz=1;kl='jubel';return[[-.4,3.5,8],[.05,3.05,0]]",
+  "G.lauf=false;soll=null;phase='demo';hoch=2.7;r=linie(FORMEN[2][2]);(0,eval)(\"f=r.map((_,i)=>i<5?'weiss':i<8?'blau':i<13?'gelb':i<16?'blau':'weiss')\");if(kunde)W.S.remove(kunde);kunde=Figur('hase',{schal:true,farbe:'#3f8fc8',gross:.95});W.S.add(kunde);kz=1;kl='jubel';return[[-.6,3.1,6.8],[-.7,2.25,0]]"),
+ loeschzug:solo('action/loeschzug','2','',
+  "G.demo=true;fenster.forEach((w,i)=>{w.feuer=[1,4,9].includes(i)?.8:0});return[[-3.4,3,13],[-.5,4.2,0]]",
+  "G.demo=true;fenster.forEach((w,i)=>{w.feuer=[1,4,9].includes(i)?.8:0});return[[-6.2,3.6,13.4],[-3.1,3.7,0]]"),
+ schattentheater:solo('puzzle/schattentheater','0','',
+  "G.lauf=false;hol(0,5);yaw=.0;pitch=0;naehe=.9;return[[0,2.9,9.6],[.1,3.15,-1.5]]",
+  "G.lauf=false;hol(19,6);yaw=0;pitch=0;naehe=.9;return[[-2.4,2.6,6.4],[-2,2.45,-3]]"),
+ bildhauer:solo('puzzle/bildhauer','15',"for(let i=0;i<p.z.length;i++)da[i]=i%p.B<2&&((i/p.B|0)%p.H)<4||i%p.B<3&&((i/p.B|0)%p.H)<2?1:0;netz();fertigM.geometry=modell(p);stein.scale.setScalar(1.025);for(const k of [stein,fertigM])Object.defineProperty(k,'visible',{get:()=>true,set(){}});",
+  "G.lauf=false;yaw=-.62;pitch=.4;Object.defineProperty(meister.position,'x',{get:()=>-1.75,set(){}});return[[.2,3,8.6],[.05,2.35,0]]",
+  "G.lauf=false;yaw=-.62;pitch=.4;return[[-1.6,2.9,7.4],[-1.7,2.2,0]]"),
  schneewalze:{spiel:'zu-viert/schneewalze',t:3,
   h:(G,W)=>{const z=G.P[0].z;[[.2,0,1.75],[-3.6,4.6,1.25],[4.1,5.4,1.35],[-.6,11,1.1]].forEach(([x,d,r],i)=>{const p=G.P[i];p.x=x;p.z=z+d;p.r=r;p.y=hang(x,z+d)});return[[1.5,hang(0,z-7.5)+1.9,z-8.4],[.2,hang(0,z)+4.5,z+1]]},
   q:(G,W)=>{const z=G.P[0].z;[[-1.2,0,1.75],[-5.4,3.6,1.25],[3.2,4.4,1.35],[-7.2,9,1.1]].forEach(([x,d,r],i)=>{const p=G.P[i];p.x=x;p.z=z+d;p.r=r;p.y=hang(x,z+d)});return[[-1.6,hang(0,z-7.5)+1.6,z-7.8],[1.2,hang(0,z)+2.2,z+1]]}},

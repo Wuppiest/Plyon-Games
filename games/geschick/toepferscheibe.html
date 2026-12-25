@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="de">
+<head>
+<script src="../../assets/speicher.js"></script>
+<script src="../../assets/icons.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Töpferscheibe</title>
+<link rel="stylesheet" href="../../assets/spiel.css">
+<script src="../../assets/three-128.js"></script>
+<script src="../../assets/welt.js"></script>
+<script src="../../assets/klang.js"></script>
+<script src="../../assets/spiel.js"></script>
+<script src="../../assets/solo.js"></script>
+<script src="../../assets/figuren.js"></script>
+<style>.sp-mess{bottom:auto!important;top:calc(var(--o) + 78px)}@media (orientation:landscape){.sp-mess{top:calc(var(--o) + 44px)}}</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+'use strict';
+const { G: F, bau, mat, natur, zufall, klemm, misch, lin, TAU } = Welt, PI = Math.PI;
+const W = Welt.neu(document.getElementById('c'), { himmel: ['#e8c9a0', '#fbe6c6', '#b88a5a'], sonne: { farbe: '#ffe2b4', kraft: 1.05, von: [-6, 9, 8], schein: 0 }, licht: ['#fff2de', '#a87a52', .7], nebel: [40, 90], schatten: 9, fov: 40, breit: 30, wolken: false });
+const K = Klang({ tempo: 84, ton: 'F', art: 'dur', akkorde: [1, 6, 4, 5, 1, 3, 4, 5], stimme: 'zupf', begleitung: 'glocke', schlag: 'leicht', swing: .4, keim: 33, ruhe: .5 });
+const bunt = mat('#ffffff', { bunt: true, rau: .85 }), glas = mat('#ffffff', { bunt: true, rau: .25 }), laub = mat('#ffffff', { bunt: true, wind: .015 });
+const N = 26, SEG = 44, FUSS = 1.02; // Zeilen des Gefäßes, Ecken rundherum, Höhe der Scheibe
+const GLASUR = { ton: ['Ton', '#b8704a'], weiss: ['Weiß', '#f6efe2'], blau: ['Blau', '#2f7fb8'], gruen: ['Grün', '#4f9a5c'], gelb: ['Gelb', '#f0b43a'], rot: ['Rot', '#d2492f'] }, FB = Object.keys(GLASUR);
+/* Werkstatt */
+{ const w = [];
+  w.push([F.kasten(26, .4, 16, .02), ['#9a6a42', '#c8965e'], [0, -.2, -2]], ...Array.from({ length: 13 }, (_, i) => [F.kasten(.04, .02, 16, .005), '#7a4f2e', [-12 + i * 2, .01, -2]]), [F.kasten(26, 11, .4, .02), ['#e0c49c', '#f8e8cc'], [0, 5, -6.2]], [F.kasten(26, .5, .5, .06), '#a8744a', [0, .25, -5.9]]);
+  for (const x of [-6.6, 6.6]) w.push([F.kasten(3.4, 3.8, .2, .05), '#fffaf0', [x, 5, -5.98]], [F.kasten(3, 3.4, .1, .02), ['#8accec', '#d8f2f8'], [x, 5, -5.9]], [F.kasten(.12, 3.4, .16, .02), '#fffaf0', [x, 5, -5.85]], [F.kasten(3, .12, .16, .02), '#fffaf0', [x, 5.3, -5.85]], [F.kasten(3.8, .2, .6, .04), '#fffaf0', [x, 3.05, -5.8]], ...[-1, 0, 1].flatMap(k => [[F.rohr(.24, .18, .42, 12), ['#a8502e', '#d88a5a'], [x + k, 3.35, -5.75]], [F.kugel(.34, 9), ['#3f8a3a', '#8acb5a'], [x + k, 3.8, -5.75], [0, 0, 0], [1, .9, .8]], [F.kugel(.1, 7), k ? '#ffd23e' : '#ff7a8a', [x + k + .1, 4.08, -5.55]]]));
+  for (const y of [2.5, 4.15, 5.8]) w.push([F.kasten(7.2, .14, .9, .03), ['#8a5a34', '#c08a54'], [0, y, -5.6]], ...[-3, 3].map(x => [F.kasten(.14, .5, .7, .02), '#7a4c2a', [x, y - .28, -5.65], [.3, 0, 0]]));
+  w.push([F.kasten(2.6, 2.1, 1.5, .06), ['#8a5230', '#b87848'], [-6.2, 1.05, -3.2]], ...[-.8, 0, .8].map(x => [F.kugel(.42, 12), ['#a8603a', '#d08a5c'], [-6.2 + x, 2.35, -3.2], [0, x, 0], [1, .75, 1]]), [F.kasten(2.2, 3.2, 2, .12), ['#a84a30', '#d87a56'], [6.4, 1.6, -4]], [F.rohr(.35, .4, 7, 14), ['#8a3e28', '#c06a48'], [6.4, 6, -4.6]], [F.kasten(1.2, 1, .2, .08), '#4a2a1c', [6.4, 1.3, -3]], [F.rohr(.5, .4, .8, 16, false), ['#6a4a34', '#9a7250'], [-3.8, .4, -.6]], [F.scheibe(.46, 16), '#7ac0dc', [-3.8, .815, -.6]]);
+  W.netz(bau(w), bunt); W.netz(bau([[F.kasten(.9, .6, .06, .04), ['#ff7a2a', '#ffd24a'], [6.4, 1.25, -2.92]]]), mat('#ffffff', { bunt: true, leucht: '#c8581a' }), { wirft: false }); }
+const teller = new THREE.Group(); W.netz(bau([[F.rohr(1.75, 1.75, .16, 40), ['#5a5f66', '#aeb6be'], [0, FUSS - .08, 0]], [F.rohr(1.3, 1.5, .02, 40), '#c8ced4', [0, FUSS + .002, 0]], ...[0, 1, 2].map(i => [F.ring(.5 + i * .4, .012, 40), '#8a929a', [0, FUSS + .012, 0], [PI / 2, 0, 0]]), [F.kasten(.2, .03, .06, .01), '#e8b04a', [1.6, FUSS + .01, 0]]]), glas, { in: teller }); W.S.add(teller);
+W.netz(bau([[F.rohr(.3, .5, .95, 16), ['#5a3a24', '#8a5f3c'], [0, .47, 0]], [F.dreh([[2.05, .5], [2.2, .95], [2.12, 1.02], [2, .95], [1.85, .6], [1.85, .5]], 40), ['#8a5a34', '#c08a54']], ...[0, 1, 2, 3].map(i => [F.kasten(.22, .9, .22, .03), '#7a4c2a', [Math.cos(i * PI / 2 + .78) * 1.8, .3, Math.sin(i * PI / 2 + .78) * 1.8]])]), bunt);
+/* Das Gefäß: außen hoch, über den Rand, innen wieder runter */
+const zeilen = N * 2 + 1, geo = new THREE.BufferGeometry(), vp = new Float32Array(zeilen * (SEG + 1) * 3), vn = new Float32Array(vp.length), vc = new Float32Array(vp.length), ix = []; for (let i = 0; i < zeilen - 1; i++) for (let j = 0; j < SEG; j++) { const a = i * (SEG + 1) + j, b = a + SEG + 1; ix.push(a, b, a + 1, b, b + 1, a + 1); }
+for (const [n, a] of [['position', vp], ['normal', vn], ['color', vc]]) geo.setAttribute(n, new THREE.BufferAttribute(a, 3)); geo.setIndex(ix); const topfM = mat('#ffffff', { bunt: true, rau: .35, beide: true }), topf = new THREE.Mesh(geo, topfM); topf.castShadow = topf.receiveShadow = true; topf.frustumCulled = false; topf.position.y = FUSS; W.S.add(topf);
+const C = Object.fromEntries(FB.map(k => [k, lin(GLASUR[k][1])]));
+function forme(g, r, f, hoch, matt = 0) { // schreibt Radien und Farben ins Netz
+  const P = g.attributes.position.array, Nn = g.attributes.normal.array, Fc = g.attributes.color.array; for (let i = 0; i < zeilen; i++) { const aussen = i < N, q = aussen ? i : i === N ? N - 1 : zeilen - 1 - i, rr = i === N ? r[N - 1] - .05 : aussen ? r[q] : Math.max(.03, r[q] - .1), y = i === N ? hoch + .035 : aussen ? q / (N - 1) * hoch : Math.max(.1, q / (N - 1) * hoch), r1 = r[Math.min(N - 1, q + 1)], r0 = r[Math.max(0, q - 1)], st = (r1 - r0) / (2 * hoch / (N - 1)), l = Math.hypot(1, st), s = aussen ? 1 : -1, c = C[f[q]], hell = aussen ? 1 : .62;
+    for (let j = 0; j <= SEG; j++) { const a = j / SEG * TAU, k = (i * (SEG + 1) + j) * 3, ca = Math.cos(a), sa = Math.sin(a); P[k] = ca * rr; P[k + 1] = y; P[k + 2] = sa * rr; Nn[k] = i === N ? 0 : ca / l * s; Nn[k + 1] = i === N ? 1 : -st / l * s; Nn[k + 2] = i === N ? 0 : sa / l * s; const m = hell * (1 - (f[q] === 'ton' ? .07 * ((q * 7) % 3) / 2 : 0)); Fc[k] = c.r * m; Fc[k + 1] = c.g * m; Fc[k + 2] = c.b * m; } }
+  for (const n in g.attributes) g.attributes[n].needsUpdate = true; }
+/* Bestellungen: Umriss aus wenigen Stützpunkten [Höhe 0-1, Radius], dazu drei Farbbänder */
+const FORMEN = [['Becher', 1.7, [[0, .62], [.1, .66], [1, .78]]], ['Schale', 1.15, [[0, .5], [.2, .7], [.6, 1.2], [1, 1.45]]], ['Vase', 2.7, [[0, .5], [.3, .95], [.62, .72], [.85, .42], [1, .6]]], ['Krug', 2.4, [[0, .6], [.35, 1.12], [.7, .8], [.88, .55], [1, .66]]], ['Flasche', 2.9, [[0, .72], [.4, .85], [.6, .5], [.72, .28], [1, .32]]], ['Blumentopf', 1.7, [[0, .62], [.75, 1.02], [.78, 1.18], [1, 1.2]]], ['Sanduhr', 2.6, [[0, .9], [.5, .36], [1, .9]]], ['Kugelvase', 2.2, [[0, .45], [.2, .95], [.45, 1.2], [.7, .95], [.86, .45], [1, .5]]], ['Pokal', 2.5, [[0, .8], [.14, .4], [.35, .3], [.55, .8], [1, 1.1]]], ['Amphore', 3, [[0, .3], [.45, 1.05], [.72, .85], [.86, .42], [.94, .42], [1, .62]]], ['Kelch', 2.4, [[0, .75], [.1, .3], [.45, .26], [.62, .9], [1, .7]]], ['Bauchtopf', 2, [[0, .7], [.42, 1.32], [.84, .8], [1, .95]]]];
+const linie = p => Array.from({ length: N }, (_, i) => { const y = i / (N - 1); let k = 0; while (k < p.length - 2 && y > p[k + 1][0]) k++; const [a, ra] = p[k], [b, rb] = p[k + 1], t = klemm((y - a) / (b - a), 0, 1), r0 = p[Math.max(0, k - 1)], r3 = p[Math.min(p.length - 1, k + 2)], m0 = (rb - r0[1]) / 2, m1 = (r3[1] - ra) / 2; return klemm((2 * t ** 3 - 3 * t * t + 1) * ra + (t ** 3 - 2 * t * t + t) * m0 + (3 * t * t - 2 * t ** 3) * rb + (t ** 3 - t * t) * m1, .22, 1.6); });
+const KUNDEN = ['fuchs', 'hase', 'biber', 'dachs', 'frosch', 'maus', 'waschbaer', 'baer', 'igel', 'katze', 'ente', 'schaf'], WAS = ['', 'Oh je.', 'Na ja, geht so.', 'Das gefällt mir!', 'Wunderschön!'];
+let r = Array(N).fill(.8), f = Array(N).fill('ton'), hoch = 2, soll = null, sollF = null, phase = 'form', farbe = 'blau', auftrag = 0, frist = 60, zeitR = 60, zeigt = '', kunde = null, kz = 0, kl = 'steh', fliegt = 0, druck = null, bot = null, sprech = 0;
+const punkte = W.viele(F.kugel(.045, 8), new THREE.MeshBasicMaterial({ color: '#ffffff' }), N * 2, { wirft: false }), meister = Figur('dachs', { schal: false, hut: 'kopftuch', farbe: '#c8583a' }); meister.position.set(-1.95, 0, -1.7); meister.rotation.y = .5; W.S.add(meister);
+const regal = []; function zeigRegal() { for (const g of regal) W.S.remove(g); regal.length = 0; (G.save.regal ?? []).slice(-12).forEach((v, i) => { const g = new THREE.BufferGeometry(); for (const n of ['position', 'normal', 'color']) g.setAttribute(n, new THREE.BufferAttribute(new Float32Array(vp.length), 3)); g.setIndex(ix); forme(g, v.r, v.f, v.h); const m = new THREE.Mesh(g, topfM); m.castShadow = true; m.scale.setScalar(.42); m.position.set(-2.55 + (i % 4) * 1.7, [2.57, 4.22, 5.87][i / 4 | 0], -5.5); W.S.add(m); regal.push(m); }); }
+const formT = () => { let s = 0; for (let i = 0; i < N; i++) s += Math.min(1, Math.abs(r[i] - soll[i]) / .3); return 1 - s / N; }, farbT = () => f.filter((q, i) => q === sollF[i]).length / N;
+function bestellung() {
+  auftrag++; const leicht = auftrag < 4, w = leicht ? [0, 5, 2][auftrag - 1] : Math.random() * FORMEN.length | 0, [name, h, p] = FORMEN[w]; hoch = h; soll = linie(leicht ? p : p.map(([y, q]) => [y, klemm(q * (.88 + Math.random() * .24), .26, 1.5)])); const z = [...FB.slice(1)].sort(() => Math.random() - .5), a = 6 + Math.random() * 5 | 0, b = a + 6 + Math.random() * 5 | 0, bnd = auftrag < 2 ? 1 : auftrag < 4 ? 2 : 3; sollF = Array.from({ length: N }, (_, i) => bnd === 1 ? z[0] : bnd === 2 ? z[i < 13 ? 0 : 1] : z[i < a ? 0 : i < b ? 1 : 2]); if (auftrag > 6 && Math.random() < .5) sollF = sollF.map((q, i) => i >= b + 1 ? z[0] : q);
+  r = Array.from({ length: N }, () => .85); f = Array(N).fill('ton'); phase = 'form'; frist = zeitR = Math.max(26, 64 - auftrag * 2.6); G.S.unter(`Auftrag ${auftrag}: ${name}`); knoepfe(); const art = KUNDEN[(auftrag * 5 + (Math.random() * 3 | 0)) % KUNDEN.length]; if (kunde) W.S.remove(kunde); kunde = Figur(art, { schal: true, farbe: ['#e0523a', '#3f8fc8', '#f0b43a', '#5aa85a'][auftrag % 4], gross: .95 }); W.S.add(kunde); kz = 0; kl = 'winken'; K.fx('glocke', { hoch: 1.2 }); if (auftrag === 1) G.S.hinweis('Zieh den Ton bis an die Punkte');
+}
+function knoepfe() { for (const k of FB.slice(1)) G.E.tasten[k].hidden = phase !== 'farbe'; G.E.tasten.ok.hidden = phase === 'weg'; for (const k of FB.slice(1)) G.E.tasten[k].style.outline = k === farbe ? '3px solid #fff' : ''; }
+function weiter() {
+  if (!G.lauf) return; if (phase === 'form') { phase = 'farbe'; if (sollF) farbe = sollF[0]; K.fx('gut'); knoepfe(); W.funken(0, FUSS + hoch, 0, { n: 20, farbe: ['#ffe0a0', '#ffffff'], form: 3, tempo: 2.5, hoch: 3, groesse: .22 }); if (auftrag < 3) G.S.hinweis('Farbe wählen und übers Gefäß streichen'); return; }
+  if (phase !== 'farbe') return; phase = 'weg'; knoepfe(); G.S.hinweis(null); G.S.mess(null); K.fx('feuer'); fliegt = 0; (G.save.regal ??= []).push({ r: r.map(q => +q.toFixed(2)), f: [...f], h: hoch }); G.save.regal = G.save.regal.slice(-12); G.sichern();
+  if (G.modus === 'frei') { G.S.ruf('Steht jetzt im Regal'); return G.nach(1.5, () => { zeigRegal(); frisch(); }); }
+  const a = formT(), b = farbT(), g = a * .65 + b * .35, stufe = g > .93 ? 4 : g > .82 ? 3 : g > .66 ? 2 : 1; kl = stufe > 2 ? 'jubel' : stufe === 2 ? 'steh' : 'trauer'; G.nach(.7, () => { G.plus(g * 100 + (stufe > 2 ? zeitR * 1.2 : 0), [2.3, 3.3, 0], '#ffe27a', 1.3); G.S.ruf(WAS[stufe], 1.7); K.fx(stufe > 2 ? 'sieg' : stufe === 2 ? 'gut' : 'falsch'); if (stufe === 4) W.konfetti(0, 3.4, 0, 60); });
+  G.S.unter(`Form ${Math.round(a * 100)} %, Farbe ${Math.round(b * 100)} %`); if (stufe === 1 && G.treffer()) return G.nach(2, () => G.ende('Feierabend', `${auftrag - 1} Aufträge geschafft.`)); G.nach(2.5, () => { zeigRegal(); bestellung(); });
+}
+function frisch() { soll = sollF = null; hoch = 2.6; r = Array(N).fill(.85); f = Array(N).fill('ton'); phase = 'form'; knoepfe(); G.S.unter('Frei töpfern'); }
+const G = Solo({
+  titel: 'Töpferscheibe', farbe: '#b8602e', satz: 'Forme Vasen, Krüge und Schalen mit dem Finger, bemal sie und mach die Kundschaft glücklich. Deine Stücke stehen danach im Regal.', welt: W, klang: K, leben: 3,
+  tipps: [['ziehen', 'Formen', 'Den Rand mit dem Finger rein oder raus ziehen', 'Den Rand mit der Maus rein oder raus ziehen'], ['ziel', 'Punkte', 'Sie zeigen, wie das Gefäß werden soll', 'Sie zeigen, wie das Gefäß werden soll'], ['stern', 'Bemalen', 'Farbe wählen und drüberstreichen', 'Farbe wählen und drüberstreichen']],
+  modi: { laden: 'Werkstatt öffnen', frei: 'Frei töpfern' },
+  eingabe: { tasten: { ...Object.fromEntries(FB.slice(1).map((k, i) => [k, { name: GLASUR[k][0], code: ['Digit' + (i + 1)], immer: true, tu(an) { if (an && phase === 'farbe') { farbe = k; K.fx('klick'); knoepfe(); } } }])), ok: { name: 'Fertig', code: ['Enter', 'Space'], gross: true, immer: true, tu(an) { if (an) weiter(); } } } },
+  anfang() { zeigRegal(); auftrag = 0; kl = 'steh'; if (kunde) { W.S.remove(kunde); kunde = null; } for (const k of FB.slice(1)) { G.E.tasten[k].style.background = GLASUR[k][1]; G.E.tasten[k].style.color = k === 'weiss' || k === 'gelb' ? '#3a2a1a' : '#fff'; } if (G.demo) { [, hoch] = FORMEN[9]; soll = sollF = null; r = linie(FORMEN[9][2]); f = r.map((_, i) => i > 8 && i < 13 ? 'gelb' : i > 5 && i < 17 ? 'blau' : 'weiss'); phase = 'demo'; } else if (G.modus === 'frei') frisch(); else bestellung(); },
+  schritt(dt) {
+    if (phase === 'form' || phase === 'farbe') { if (soll) { zeitR -= dt; G.S.mess(zeitR / frist, zeitR > 12 ? '#6fbf5a' : '#ff7a4a'); if (zeitR <= 0) { if (phase === 'form') { phase = 'farbe'; } G.S.ruf('Zeit um'); weiter(); return; } }
+      const z = druck ?? (G.E.zug ? stelle(G.E.zug) : null); if (z) { const i0 = (z[1] - FUSS) / hoch * (N - 1); if (i0 > -2 && i0 < N + 1.5) { if (phase === 'form') { const ziel = klemm(Math.abs(z[0]), .22, 1.62), b = 1.9; for (let i = 0; i < N; i++) { const w = Math.exp(-((i - i0) ** 2) / (2 * b * b)), d = klemm(ziel - r[klemm(Math.round(i0), 0, N - 1)], -1, 1); r[i] = klemm(r[i] + d * w * dt * 5.5, .22, 1.62); } for (let i = 1; i < N - 1; i++) r[i] += ((r[i - 1] + r[i + 1]) / 2 - r[i]) * dt * 1.4; if (Math.random() < .12) { K.fx('schnee', { laut: .16, hoch: .7 }); W.funken(Math.sign(z[0]) * r[klemm(Math.round(i0), 0, N - 1)], z[1], .3, { n: 1, farbe: '#b8704a', tempo: 1.4, hoch: 1.4, groesse: .12 }); } } else { const i = Math.round(i0); for (let k = i - 1; k <= i + 1; k++) if (k >= 0 && k < N && f[k] !== farbe) { f[k] = farbe; K.fx('plopp', { laut: .3, hoch: 1 + k / N }); } } } }
+    }
+  },
+  bild(dt) {
+    const dreh = phase === 'weg' ? 2 : 7; teller.rotation.y += dreh * dt; topf.rotation.y = teller.rotation.y; if (phase === 'weg') fliegt += dt; topf.position.y = FUSS + (phase === 'weg' ? Math.max(0, fliegt - 1.6) ** 2 * 12 : 0); const w = phase === 'farbe' || phase === 'weg' || phase === 'demo'; topfM.roughness = w ? .22 : .5; forme(geo, r, f, hoch);
+    punkte.neu(); if (soll && (phase === 'form' || phase === 'farbe')) for (let i = 0; i < N; i++) { const y = FUSS + i / (N - 1) * hoch, gut = Math.abs(r[i] - soll[i]) < .07, c = phase === 'farbe' ? GLASUR[sollF[i]][1] : gut ? '#8aff7a' : '#ffffff', R = phase === 'farbe' ? Math.max(r[i], soll[i]) + .16 : soll[i]; for (const s of [-1, 1]) punkte.da(s * R, y, .16, 0, phase === 'farbe' ? 1.9 : gut ? .8 : 1.15, 0, 0, c); } punkte.fertig();
+    meister.rotation.y = .5 + Math.sin(W.zeit * .7) * .08; meister.lebe(dt, { pose: phase === 'weg' && kl !== 'trauer' ? 'jubel' : 'arbeit' }); if (kunde) { kz = Math.min(1, kz + dt * 1.6); const hk = innerHeight > innerWidth, x = misch(5.4, hk ? 1.75 : 2.9, 1 - (1 - kz) ** 2); kunde.position.set(x, 0, hk ? -1.9 : -.9); kunde.rotation.y = kz < 1 ? -PI / 2 : -.5; kunde.lebe(dt, { lauf: kz < 1 ? 1 : 0, pose: kl === 'winken' && G.zeit % 9 > 2.5 ? 'steh' : kl }); }
+    const hk = innerHeight > innerWidth; if (G.demo) { W.folge(0, 1, 0); return W.kamera(dt, [Math.sin(W.zeit * .2) * 1.6, 3.4, hk ? 9.6 : 7.4], [hk ? 0 : -1.4, hk ? 1 : 2, 0], 3); } W.folge(0, 1, 0); W.kamera(dt, [0, 3.3, hk ? 9.4 : 7.2], [0, hk ? 1.7 : 1.95, 0], 4);
+  },
+});
+const stelle = z => { const { o, d } = G.strahl(z.x, z.y), t = -o.z / d.z; return [o.x + d.x * t, o.y + d.y * t]; };
+</script>
+</body>
+</html>
