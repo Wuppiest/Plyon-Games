@@ -75,6 +75,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .sp-start .sp-btn:not(.haupt){background:rgb(255 255 255/.14);color:#fff;padding:0 16px}
 @media (orientation:landscape){.sp-start{align-items:flex-start;padding-left:max(var(--l),4vw);background:linear-gradient(to right,rgb(8 20 26/.93),rgb(8 20 26/.7) 34%,rgb(8 20 26/0) 66%)}.sp-schrift{width:min(34vw,430px);max-height:40vh}.sp-start>:not(.sp-schrift,h1){width:min(42vw,480px)}}
 @media (orientation:landscape) and (max-height:480px){.sp-start{gap:9px;padding-bottom:var(--u);padding-top:var(--o)}.sp-schrift{max-height:26vh}.sp-satz{font-size:15.5px}.sp-tipps{gap:5px;font-size:14.5px}.sp-start>:not(.sp-schrift,h1){width:min(54vw,480px)}}
+@media (orientation:landscape) and (min-width:900px){.sp-start>.sp-reihe{width:min(64vw,700px)}}
 @media (max-height:640px) and (orientation:portrait){.sp-schrift{max-height:20vh}.sp-tipps{font-size:15px;gap:6px}}
 
 /* Fenster: Pause, Frage, Tabelle */

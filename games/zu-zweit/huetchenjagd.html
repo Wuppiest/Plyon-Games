@@ -45,7 +45,7 @@ function Regeln(H) {
   function erwarte(Z, wer, ich, tief) { if (!tief || fertig(Z, 0) || fertig(Z, 1)) return gut(Z, ich); let sum = 0; for (let w = 1; w <= 6; w++) { const l = wege(Z, wer, w); if (!l.length) { sum += erwarte(Z, 1 - wer, ich, tief - 1); continue; } let b = wer === ich ? -1e9 : 1e9; for (const m of l) { const v = erwarte(nach(Z, wer, m), w === 6 ? wer : 1 - wer, ich, tief - 1); b = wer === ich ? Math.max(b, v) : Math.min(b, v); } sum += b; } return sum / 6; }
   return {
     breite: 9, tief: 1, FEDER, STERN, SCHILD, arm, feld, art, wege, fertig,
-    anfang(n, wahl, keim, start) { const a = +wahl.huete || 3, h = [0, ...Array(a - 1).fill(-1)]; return { dran: start, leute: n, k: keim, L: n === 3 ? 30 : 40, h: Array.from({ length: n }, () => [...h]), w: 0, v: 0, l: null, n: 0, zwang: wahl.schlagzwang === 'ja', extra: wahl.extra !== 'nein', out: Array(n).fill(false) }; },
+    anfang(n, wahl, keim, start) { const a = +wahl.huete || 3, h = [0, ...Array(a - 1).fill(-1)]; return { dran: start, leute: n, k: keim, L: n === 3 ? 30 : 40, h: Array.from({ length: n }, () => [...h]), w: 0, v: 0, l: null, n: 0, zwang: [true, 'ja'].includes(wahl.schlagzwang), extra: ![false, 'nein'].includes(wahl.extra), out: Array(n).fill(false) }; },
     zug(Z, s, z) {
       const Y = { ...Z, h: Z.h.map(h => [...h]), n: Z.n + 1 };
       if (z[0] === 'w') { if (Z.w) return null; const w = 1 + (H.wurf(Y) * 6 | 0), l = wege(Z, s, w); if (l.length > 1) { Y.w = w; Y.l = { w, m: null }; return Y; } const m = l[0] ?? null; Y.l = { w, m }; if (m) { ziehe(Y, s, m); naechster(Y, s, w, m); } else if (w !== 6 && steckt(Z, s) && Z.v < 2) Y.v = Z.v + 1; else naechster(Y, s, w, null); return Y; }

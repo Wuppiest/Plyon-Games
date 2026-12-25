@@ -95,18 +95,18 @@ Alleine, mit `assets/solo.js`:
 
 Zu viert, mit `assets/party.js`:
 
-- [x] zu-viert/schneckenspur: Schleim ziehen, Fläche einkreisen
-- [x] zu-viert/stuhltanz: Musik aus, hinsetzen
-- [x] zu-viert/krabbenkick: Fußball, nur seitwärts
-- [x] zu-viert/wackelfloss: Ein Floß, das mit jedem Schritt kippt
-- [x] zu-viert/knallpilz: Der Pilz knallt gleich, gib ihn weiter
-- [x] zu-viert/papierregatta: Papierboote im Regenbach
+- [x] zu-viert/schneckenspur: Schleim ziehen, Fläche einkreisen (Sonderrunden, Kräfte, Pokale)
+- [x] zu-viert/stuhltanz: Musik aus, hinsetzen (Sonderrunden, Kräfte, Pokale)
+- [x] zu-viert/krabbenkick: Fußball, nur seitwärts (Sonderrunden, Kräfte, Pokale)
+- [x] zu-viert/wackelfloss: Ein Floß, das mit jedem Schritt kippt (Sonderrunden, Kräfte, Pokale)
+- [x] zu-viert/knallpilz: Der Pilz knallt gleich, gib ihn weiter (Sonderrunden, Kräfte, Pokale)
+- [x] zu-viert/papierregatta: Papierboote im Regenbach (Sonderrunden, Kräfte, Pokale)
 
 Brettspiele, mit `assets/tisch.js`:
 
-- [x] zu-zweit/viererlei: Vier Gleiche in einer Reihe, aber der andere sucht dir den Stein aus
-- [x] zu-zweit/murmelschub: Murmeln in Reihen vom Brett schieben
-- [x] zu-viert/kamelwette: Kamele stapeln sich im Rennen, und alle wetten
+- [x] zu-zweit/viererlei: Vier Gleiche in einer Reihe, aber der andere sucht dir den Stein aus (Kniffe, Scherben, Reise)
+- [x] zu-zweit/murmelschub: Murmeln in Reihen vom Brett schieben (Gold, Löcher, Doppelzug, Reise)
+- [x] zu-viert/kamelwette: Kamele stapeln sich im Rennen, und alle wetten (Ereignisse, Möhre, Wirbelwind, Reise)
 
 ## Vertieft (Reise mit 18 Leveln, Bosse, Kräfte im endlosen Modus)
 

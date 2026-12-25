@@ -169,17 +169,17 @@ toepferscheibe: Punkte | laden=Endlos, gesamt=Alle Aufträge
 loeschzug: Punkte | endlos=Nachtschicht, gesamt=Alle Level
 schattentheater: Punkte | endlos=Lange Nacht, gesamt=Alle Schatten
 bildhauer: Punkte | gesamt=Alle Blöcke, endlos=Endlose Werkstatt
-sternenhueter: Punkte | lauf=Eine Nacht, gesamt=Alle Level
+sternenhueter: Punkte | lauf=Endlos, gesamt=Alle Level
 abrissbirne: Punkte | gesamt=Alle Aufträge, endlos=Abrissfirma
 kofferraum: Punkte | gesamt=Alle Fahrten, endlos=Taxi
 achterbahn: Punkte | gesamt=Alle Bahnen, endlos=Wanderrummel
 riffbecken: Punkte | riff=Sammelbuch
-schneckenspur: Punkte | runde=Beste Runde
-stuhltanz: Punkte | runde=Beste Runde
-krabbenkick: Punkte | runde=Beste Runde
-wackelfloss: Punkte | runde=Beste Runde
-knallpilz: Punkte | runde=Beste Runde
-papierregatta: Punkte | runde=Beste Runde
+schneckenspur: Punkte | runde=Beste Runde, gesamt=Alle Pokale
+stuhltanz: Punkte | runde=Beste Runde, gesamt=Alle Pokale
+krabbenkick: Punkte | runde=Beste Runde, gesamt=Alle Pokale
+wackelfloss: Punkte | runde=Beste Runde, gesamt=Alle Pokale
+knallpilz: Punkte | runde=Beste Runde, gesamt=Alle Pokale
+papierregatta: Punkte | runde=Beste Runde, gesamt=Alle Pokale
 viererlei: Siege in Folge | schwer=Schwere Bots, mittel=Mittlere Bots
 murmelschub: Siege in Folge | schwer=Schwere Bots, mittel=Mittlere Bots
 kamelwette: Siege in Folge | schwer=Schwere Bots, mittel=Mittlere Bots

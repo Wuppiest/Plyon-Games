@@ -2744,7 +2744,7 @@
   "title": "Kamelwette",
   "category": "Multiplayer",
   "path": "games/zu-viert/kamelwette.html",
-  "info": "Fünf Kamele rennen im Kreis und klettern aufeinander. Würfel, wette und bau Wasserstellen, bis eins im Ziel ist.",
+  "info": "Fünf Kamele rennen im Kreis und klettern aufeinander. Würfel, wette und bau Wasserstellen, während Sandsturm und Markttag die Regeln ändern. Zehn Stationen bis zum Sultan.",
   "cover": "games/zu-viert/kamelwette.webp",
   "wide": "games/zu-viert/kamelwette-breit.webp",
   "logo": "games/zu-viert/kamelwette-schrift.webp",
@@ -2771,6 +2771,68 @@
   "shade": "#5a2810",
   "top": true,
   "added": "2026-12-25",
+  "settings": {
+   "2": [
+    {
+     "key": "ereignis",
+     "name": "Ereignisse",
+     "values": [
+      true,
+      false
+     ],
+     "std": true
+    },
+    {
+     "key": "kniff",
+     "name": "Möhre und Wirbelwind",
+     "values": [
+      true,
+      false
+     ],
+     "std": true
+    }
+   ],
+   "3": [
+    {
+     "key": "ereignis",
+     "name": "Ereignisse",
+     "values": [
+      true,
+      false
+     ],
+     "std": true
+    },
+    {
+     "key": "kniff",
+     "name": "Möhre und Wirbelwind",
+     "values": [
+      true,
+      false
+     ],
+     "std": true
+    }
+   ],
+   "4": [
+    {
+     "key": "ereignis",
+     "name": "Ereignisse",
+     "values": [
+      true,
+      false
+     ],
+     "std": true
+    },
+    {
+     "key": "kniff",
+     "name": "Möhre und Wirbelwind",
+     "values": [
+      true,
+      false
+     ],
+     "std": true
+    }
+   ]
+  },
   "options": [
    {
     "key": "bot",
@@ -2791,6 +2853,24 @@
      3
     ],
     "std": 2
+   },
+   {
+    "key": "ereignis",
+    "name": "Ereignisse",
+    "values": [
+     true,
+     false
+    ],
+    "std": true
+   },
+   {
+    "key": "kniff",
+    "name": "Möhre und Wirbelwind",
+    "values": [
+     true,
+     false
+    ],
+    "std": true
    }
   ]
  },
@@ -3071,7 +3151,7 @@
   "title": "Knallpilz",
   "category": "Multiplayer",
   "path": "games/zu-viert/knallpilz.html",
-  "info": "Wer den Knallpilz hält, sammelt Punkte. Nur nicht dann, wenn er knallt.",
+  "info": "Wer den Knallpilz hält, sammelt Punkte. Nur nicht dann, wenn er knallt. Mit Kräften, Sonderrunden und acht Pokalen.",
   "cover": "games/zu-viert/knallpilz.webp",
   "wide": "games/zu-viert/knallpilz-breit.webp",
   "logo": "games/zu-viert/knallpilz-schrift.webp",
@@ -3088,6 +3168,10 @@
     [
      "runde",
      "Beste Runde"
+    ],
+    [
+     "gesamt",
+     "Alle Pokale"
     ]
    ]
   },
@@ -3211,7 +3295,7 @@
   "title": "Krabbenkick",
   "category": "Multiplayer",
   "path": "games/zu-viert/krabbenkick.html",
-  "info": "Strandfußball für vier Krabben mit vier Toren und immer mehr Bällen. Seitwärts seid ihr am schnellsten.",
+  "info": "Strandfußball für vier Krabben mit vier Toren und immer mehr Bällen. Seitwärts seid ihr am schnellsten, und jede Runde spielt sich anders.",
   "cover": "games/zu-viert/krabbenkick.webp",
   "wide": "games/zu-viert/krabbenkick-breit.webp",
   "logo": "games/zu-viert/krabbenkick-schrift.webp",
@@ -3228,6 +3312,10 @@
     [
      "runde",
      "Beste Runde"
+    ],
+    [
+     "gesamt",
+     "Alle Pokale"
     ]
    ]
   },
@@ -3887,7 +3975,7 @@
   "title": "Murmelschub",
   "category": "Multiplayer",
   "path": "games/zu-zweit/murmelschub.html",
-  "info": "Schieb die Murmeln des anderen vom Stein. Drei schieben zwei, zwei schieben eine, und wer am Rand steht, zittert.",
+  "info": "Schieb die Murmeln des anderen vom Stein. Drei schieben zwei, zwei schieben eine, und die goldene zählt doppelt. Zehn Stationen, manche mit Löchern im Stein.",
   "cover": "games/zu-zweit/murmelschub.webp",
   "wide": "games/zu-zweit/murmelschub-breit.webp",
   "logo": "games/zu-zweit/murmelschub-schrift.webp",
@@ -3916,13 +4004,50 @@
    "2": [
     {
      "key": "ziel",
-     "name": "Murmeln zum Sieg",
+     "name": "Punkte zum Sieg",
      "values": [
       3,
       4,
       6
      ],
      "std": 4
+    },
+    {
+     "key": "aufbau",
+     "name": "Aufstellung",
+     "values": [
+      "Blüten",
+      "Klassisch"
+     ],
+     "std": "Blüten"
+    },
+    {
+     "key": "loch",
+     "name": "Brunnen",
+     "values": [
+      0,
+      1,
+      2
+     ],
+     "std": 0
+    },
+    {
+     "key": "gold",
+     "name": "Goldene Murmeln",
+     "values": [
+      true,
+      false
+     ],
+     "std": true
+    },
+    {
+     "key": "kniff",
+     "name": "Doppelzug",
+     "values": [
+      true,
+      false
+     ],
+     "std": true
     }
    ]
   },
@@ -3939,13 +4064,50 @@
    },
    {
     "key": "ziel",
-    "name": "Murmeln zum Sieg",
+    "name": "Punkte zum Sieg",
     "values": [
      3,
      4,
      6
     ],
     "std": 4
+   },
+   {
+    "key": "aufbau",
+    "name": "Aufstellung",
+    "values": [
+     "Blüten",
+     "Klassisch"
+    ],
+    "std": "Blüten"
+   },
+   {
+    "key": "loch",
+    "name": "Brunnen",
+    "values": [
+     0,
+     1,
+     2
+    ],
+    "std": 0
+   },
+   {
+    "key": "gold",
+    "name": "Goldene Murmeln",
+    "values": [
+     true,
+     false
+    ],
+    "std": true
+   },
+   {
+    "key": "kniff",
+    "name": "Doppelzug",
+    "values": [
+     true,
+     false
+    ],
+    "std": true
    }
   ]
  },
@@ -4361,7 +4523,7 @@
   "title": "Papierregatta",
   "category": "Multiplayer",
   "path": "games/zu-viert/papierregatta.html",
-  "info": "Vier Papierboote im Rinnstein, und es regnet. Weich den Regenrinnen aus und trockne in der Sonne.",
+  "info": "Vier Papierboote im Rinnstein, und es regnet. Weich den Regenrinnen aus und trockne in der Sonne. Mit Strudeln, Hochwasser und acht Pokalen.",
   "cover": "games/zu-viert/papierregatta.webp",
   "wide": "games/zu-viert/papierregatta-breit.webp",
   "logo": "games/zu-viert/papierregatta-schrift.webp",
@@ -4378,6 +4540,10 @@
     [
      "runde",
      "Beste Runde"
+    ],
+    [
+     "gesamt",
+     "Alle Pokale"
     ]
    ]
   },
@@ -5535,7 +5701,7 @@
   "title": "Schneckenspur",
   "category": "Multiplayer",
   "path": "games/zu-viert/schneckenspur.html",
-  "info": "Vier Schnecken, ein Gartentisch. Zieh deine Schleimspur um möglichst viel Fläche und lass sie nicht zerreißen.",
+  "info": "Vier Schnecken, ein Gartentisch. Zieh deine Schleimspur um möglichst viel Fläche und lass sie nicht zerreißen. Mit Sonderrunden, Kräften und acht Pokalen.",
   "cover": "games/zu-viert/schneckenspur.webp",
   "wide": "games/zu-viert/schneckenspur-breit.webp",
   "logo": "games/zu-viert/schneckenspur-schrift.webp",
@@ -5552,6 +5718,10 @@
     [
      "runde",
      "Beste Runde"
+    ],
+    [
+     "gesamt",
+     "Alle Pokale"
     ]
    ]
   },
@@ -6402,7 +6572,7 @@
    "modes": [
     [
      "lauf",
-     "Eine Nacht"
+     "Endlos"
     ],
     [
      "gesamt",
@@ -6550,7 +6720,7 @@
   "title": "Stuhltanz",
   "category": "Multiplayer",
   "path": "games/zu-viert/stuhltanz.html",
-  "info": "Das Grammofon spielt, die Stühle tanzen mit. Wenn die Musik aussetzt, fehlt immer ein Platz.",
+  "info": "Das Grammofon spielt, die Stühle tanzen mit. Wenn die Musik aussetzt, fehlt immer ein Platz. Mit Kaktusstühlen, Glatteis und acht Pokalen.",
   "cover": "games/zu-viert/stuhltanz.webp",
   "wide": "games/zu-viert/stuhltanz-breit.webp",
   "logo": "games/zu-viert/stuhltanz-schrift.webp",
@@ -6567,6 +6737,10 @@
     [
      "runde",
      "Beste Runde"
+    ],
+    [
+     "gesamt",
+     "Alle Pokale"
     ]
    ]
   },
@@ -6886,7 +7060,7 @@
   "title": "Viererlei",
   "category": "Multiplayer",
   "path": "games/zu-zweit/viererlei.html",
-  "info": "16 Kuchen, keiner doppelt. Bau eine Reihe aus vier mit etwas Gemeinsamem, aber den nächsten Kuchen sucht immer der andere für dich aus.",
+  "info": "16 Kuchen, keiner doppelt. Bau eine Reihe aus vier mit etwas Gemeinsamem, aber den nächsten Kuchen sucht immer der andere für dich aus. Mit zwei Kniffen und zehn Stationen bis zur Tortenkönigin.",
   "cover": "games/zu-zweit/viererlei.webp",
   "wide": "games/zu-zweit/viererlei-breit.webp",
   "logo": "games/zu-zweit/viererlei-schrift.webp",
@@ -6914,6 +7088,16 @@
   "settings": {
    "2": [
     {
+     "key": "siege",
+     "name": "Runden zum Sieg",
+     "values": [
+      1,
+      2,
+      3
+     ],
+     "std": 1
+    },
+    {
      "key": "quadrat",
      "name": "Quadrate zählen auch",
      "values": [
@@ -6921,6 +7105,25 @@
       false
      ],
      "std": false
+    },
+    {
+     "key": "kaputt",
+     "name": "Kaputte Teller",
+     "values": [
+      0,
+      2,
+      3
+     ],
+     "std": 0
+    },
+    {
+     "key": "kniff",
+     "name": "Kniffe",
+     "values": [
+      true,
+      false
+     ],
+     "std": true
     }
    ]
   },
@@ -6936,6 +7139,16 @@
     "std": "mittel"
    },
    {
+    "key": "siege",
+    "name": "Runden zum Sieg",
+    "values": [
+     1,
+     2,
+     3
+    ],
+    "std": 1
+   },
+   {
     "key": "quadrat",
     "name": "Quadrate zählen auch",
     "values": [
@@ -6943,6 +7156,25 @@
      false
     ],
     "std": false
+   },
+   {
+    "key": "kaputt",
+    "name": "Kaputte Teller",
+    "values": [
+     0,
+     2,
+     3
+    ],
+    "std": 0
+   },
+   {
+    "key": "kniff",
+    "name": "Kniffe",
+    "values": [
+     true,
+     false
+    ],
+    "std": true
    }
   ]
  },
@@ -7016,7 +7248,7 @@
   "title": "Wackelfloß",
   "category": "Multiplayer",
   "path": "games/zu-viert/wackelfloss.html",
-  "info": "Obst fällt aufs Floß, und jeder Schritt lässt es kippen. Wer rutscht, landet beim Krokodil.",
+  "info": "Obst fällt aufs Floß, und jeder Schritt lässt es kippen. Wer rutscht, landet beim Krokodil. Mit Sturm, Riesenananas und acht Pokalen.",
   "cover": "games/zu-viert/wackelfloss.webp",
   "wide": "games/zu-viert/wackelfloss-breit.webp",
   "logo": "games/zu-viert/wackelfloss-schrift.webp",
@@ -7033,6 +7265,10 @@
     [
      "runde",
      "Beste Runde"
+    ],
+    [
+     "gesamt",
+     "Alle Pokale"
     ]
    ]
   },

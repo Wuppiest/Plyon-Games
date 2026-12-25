@@ -9,6 +9,9 @@
 //     knoepfe(Z, i) → [{ text, bild, tu, aus, an, haupt }], hilfe(Z, i) → was jetzt zu tun ist, schau(wert oder null) Vorschau unter dem Finger
 //     punkte(Z, i) → Zahl oder [Zahl, Text], oben(Z) → kleiner Text links oben, sieg(Z, i), bild(dt) })
 //   T.ziehe(z) eigener Zug, T.frisch() nach einem halben Zug Ziele und Knöpfe neu holen, T.meins ist man dran, T.ich eigener Platz, T.Z Stand, T.neuePartie() ruft beginn(Z)
+//     reise: [{ n: 'Am Teich', wer: 'Quirin' (oder eine Liste), t: 'Was hier anders ist', wahl: { loch: 'ja' }, stufe: 'leicht' }]     Stationen für alleine, jede mit eigenen Regeln,
+//       sterne(Z, i) → 1 bis 3 für einen Sieg, sternText: 'Drei Sterne gibt es, wenn …'
+//     stand: 2     hochzählen, wenn alte angefangene Partien nicht mehr zu den Regeln passen
 // Die Regeln laufen auch im Worker und dürfen nichts von außen benutzen:
 //   function Regeln(H) { return { anfang(n, wahl, keim, start), zug(Z, p, z) → neuer Stand oder null, ende(Z) → null oder { sieger, rang, grund },
 //     zuege(Z, p) → alle Züge, wert(Z, p) → wie gut es für p steht, sicht(Z, p) → Stand ohne Geheimnisse, bot(Z, p, stufe, ms) → eigener Bot, breite (so viele Züge schaut er sich an), tief (so weit denkt „mittel“) } }
@@ -44,16 +47,17 @@
 
   window.Tisch = o => {
     const W = o.welt, K = o.klang, G3 = window.THREE, H = Hilfe(), R = o.regeln(H), el = Spiel.el, { klemm } = Welt;
-    const T = { W, K, R, H, P: [], Z: null, ich: 0, phase: 'leer', demo: true, meins: false, wahl: { ...o.wahl }, test: { auto: false } };
+    const T = { W, K, R, H, P: [], Z: null, ich: 0, phase: 'leer', demo: true, meins: false, wahl: { ...o.wahl }, reise: null, test: { auto: false } };
     let lauf = 0, tweens = [], zeigt = false, netz = null, bot = 'mittel', schnell = 1, ziele = [], zeiger = -1, entschieden = false, reihe = [], arbeiter, auftrag = 0, ergebnis = null, erster = null, zuckt = 0;
     const post = m => { try { parent.postMessage(m, '*'); } catch { /* zu */ } }, neuerKeim = () => 1 + Math.random() * 2e9 | 0;
 
     /* Speichern: Siege je Bot-Stärke und die angefangene Partie */
     const name = decodeURIComponent(new URL(document.baseURI).pathname).replace(/^.*?\/games\//, '').replace(/(\/index)?\.html?$/i, ''), hol = t => { try { return JSON.parse(t) || {}; } catch { return {}; } };
     const D = (() => { let d = {}; try { d = hol(localStorage.getItem('save')); if (d.v === 2) return d; const alt = hol(window.plyonSpeicher?.('gegen-den-Bot/' + name.split('/').pop(), 'save')); d = alt.serie !== undefined || alt.best !== undefined ? alt : d; } catch { /* gesperrt */ } return { v: 2, serie: { mittel: d.serie | 0 }, beste: { mittel: d.best | 0 }, siege: {}, partie: null, naechster: 0 }; })();
+    D.reise ??= {}; for (const k of ['partie', 'partieR']) if (D[k] && D[k].stand !== o.stand) D[k] = null; let grund = { ...o.wahl }; const stark = () => T.reise === null ? bot : o.reise[T.reise].stufe, offen = i => !i || !!D.reise[i - 1];
     const sichern = () => { try { localStorage.setItem('save', JSON.stringify(D)); } catch { /* voll */ } };
 
-    const S = Spiel({ ...o, start: () => { K.musik(true); if (!netz) D.partie ? fortsetzen() : los(); }, pausenwahl: [['Regeln', regeln], ['Neue Partie', neu], ['Zum Menü', menue]], livewahl: [['Regeln', regeln]], aufgeben: () => post({ type: 'plyon:mp:resign' }) });
+    const S = Spiel({ ...o, start: () => { K.musik(true); if (!netz) D.partie || D.partieR ? fortsetzen() : o.reise ? reiseLos(naechste()) : los(); }, pausenwahl: [['Regeln', regeln], ['Neue Partie', () => T.reise === null ? neu() : reiseLos(T.reise)], ['Zum Menü', menue]], livewahl: [['Regeln', regeln]], aufgeben: () => post({ type: 'plyon:mp:resign' }) });
     const hilfe = el('p', { className: 'ti-hilfe', role: 'status' }), knopfBox = el('div', { className: 'ti-knoepfe' }), unten = el('div', { className: 'ti-unten weg' }, hilfe, knopfBox); S.box.append(unten);
 
     /* Bewegungen: laufen im Takt des Spiels, stehen in der Pause und sterben mit der alten Partie */
@@ -135,7 +139,7 @@
 
     /* Bots rechnen im Worker, damit nichts ruckelt */
     function denke(p) {
-      const m = lauf, id = ++auftrag, Z = T.Z, t0 = performance.now(), stufe = T.demo ? 'mittel' : T.test.stufe ?? bot, ms = T.test.auto ? 120 : stufe === 'schwer' ? 1100 : 500;
+      const m = lauf, id = ++auftrag, Z = T.Z, t0 = performance.now(), stufe = T.demo ? 'mittel' : T.test.stufe ?? stark(), ms = T.test.auto ? 120 : stufe === 'schwer' ? 1100 : 500;
       const fertig = z => { if (id !== auftrag || m !== lauf) return; auftrag++; const rest = T.test.auto ? .02 : (Z.z?.[0] === p ? .12 : T.demo ? .9 : .65) - (performance.now() - t0) / 1000; T.warte(rest).then(async () => { if (m !== lauf || T.Z !== Z) return; if (z === null || !await fuehre(p, z)) { const ersatz = R.zuege(Z, p).find(x => R.zug(Z, p, x)); if (ersatz !== undefined) fuehre(p, ersatz); } }); };
       const hier = () => setTimeout(() => { if (id === auftrag) fertig(H.denk(R, Z, p, stufe, 160)); }, 20);
       if (arbeiter === undefined) try { arbeiter = new Worker(URL.createObjectURL(new Blob([`const H=(${Hilfe})(),R=(${o.regeln})(H);onmessage=e=>{const[id,...a]=e.data;let z=null;try{z=H.denk(R,...a)}catch(f){z=undefined}postMessage([id,z])}`], { type: 'text/javascript' }))); } catch { arbeiter = null; }
@@ -143,7 +147,7 @@
     }
 
     /* Partien */
-    const leuteAllein = n => o.leute.slice(0, n).map(([name, farbe], i) => ({ i, name, farbe, ich: !i, art: i ? 'bot' : 'ich' }));
+    const wer = i => T.reise !== null && !T.demo && i ? [o.reise[T.reise].wer].flat()[i - 1] : 0, leuteAllein = n => o.leute.slice(0, n).map(([name, farbe], i) => ({ i, name: wer(i) || name, farbe, ich: !i, art: i ? 'bot' : 'ich' }));
     function neuerLauf() { lauf++; auftrag++; tweens = []; zeigt = false; schnell = 1; T.meins = false; reihe = []; ergebnis = null; gross = 0; setzZiele([]); S.zu(); knopfBox.replaceChildren(); }
     const zahl = () => { const [a, b] = o.spieler ?? [2, 2]; return klemm((T.wahl.gegner | 0 || a - 1) + 1, a, b); };
     function auf(P, Z, phase) { // Partie aufstellen und loslegen
@@ -151,32 +155,36 @@
       if (!T.demo) { S.leute(P.map((p, i) => ({ name: p.name, farbe: p.farbe, ich: p.ich && !T.zuZweit, punkte: punkt(Z, i)[0] }))); (Z.out ?? []).forEach((a, i) => S.aus(i, !!a)); }
       will.h = neigung(); will.z = 1; blick(); anzeige(); leiste(); passe();
     }
-    function los(zuZweit) { neuerLauf(); T.zuZweit = zuZweit === true; const n = T.zuZweit ? 2 : zahl(), start = T.zuZweit ? 0 : D.naechster % n; D.naechster = start + 1; let P = leuteAllein(n); if (T.zuZweit) P = P.map((p, i) => ({ ...p, name: `Spieler ${i + 1}`, ich: true, art: 'ich' })); auf(P, R.anfang(n, T.wahl, neuerKeim(), start), 'spiel'); merke(T.Z); K.musik(true); S.ruf(T.P[start].ich && !T.zuZweit ? 'Du fängst an' : `${T.P[start].name} fängt an`); weiter(); }
-    async function neu() { const q = D.partie; if (q && !q.zuZweit && q.Z.n > 3 && D.serie[q.bot] > 0) { if (!await S.frage({ titel: 'Neue Partie?', text: `Die angefangene zählt dann als verloren und deine ${D.serie[q.bot]} Siege in Folge sind weg.`, knoepfe: [['Neue Partie', true], ['Zurück', false, 'haupt']] })) return T.phase === 'spiel' ? undefined : menue(); D.serie[q.bot] = 0; } los(); }
-    function merke(Z) { D.partie = R.ende(Z) ? null : { Z, n: T.P.length, bot, zuZweit: T.zuZweit, wahl: T.wahl }; sichern(); }
-    function fortsetzen() { const q = D.partie; neuerLauf(); T.zuZweit = !!q.zuZweit; bot = q.bot ?? bot; T.wahl = { ...T.wahl, ...q.wahl }; let P = leuteAllein(q.n); if (T.zuZweit) P = P.map((p, i) => ({ ...p, name: `Spieler ${i + 1}`, ich: true, art: 'ich' })); auf(P, q.Z, 'spiel'); K.musik(true); weiter(); }
-    function vorfuehren() { neuerLauf(); T.zuZweit = false; const n = zahl(); auf(leuteAllein(n).map(p => ({ ...p, ich: false, art: 'bot' })), R.anfang(n, T.wahl, neuerKeim(), 0), 'demo'); weiter(); }
+    /* Reise: Stationen mit eigenen Regeln und Gegnern, dafür gibt es Sterne */
+    const naechste = () => { const i = o.reise.findIndex((_, k) => !D.reise[k]); return i < 0 ? o.reise.length - 1 : i; }, alleSterne = () => Object.values(D.reise).reduce((a, b) => a + b, 0);
+    async function reiseLos(i) { const q = o.reise[i]; neuerLauf(); T.reise = i; T.demo = false; T.wahl = { ...o.wahl, ...q.wahl }; await S.frage({ titel: q.n, text: q.t + (o.sternText ? ' ' + o.sternText : ''), knoepfe: [['Los', true, 'haupt']] }); los(false, i); }
+    async function reiseWahl() { const w = await S.karten({ titel: 'Reise', text: `${alleSterne()} von ${o.reise.length * 3} Sternen`, karten: o.reise.map((q, i) => ({ bild: offen(i) ? q.boss ? 'pokal' : 'ziel' : 'schloss', name: `${i + 1}. ${q.n}`, text: q.t, rechts: `${D.reise[i] ?? 0}/3`, wert: i, aus: !offen(i), boss: !!q.boss })), knoepfe: [['Zurück', null]] }); if (w !== null) { S.ohneStartbild(); reiseLos(w); } }
+    function los(zuZweit, station = null) { neuerLauf(); T.reise = station; if (station === null) T.wahl = { ...grund }; T.demo = false; T.zuZweit = zuZweit === true; const n = T.zuZweit ? 2 : zahl(), start = T.zuZweit ? 0 : D.naechster % n; D.naechster = start + 1; let P = leuteAllein(n); if (T.zuZweit) P = P.map((p, i) => ({ ...p, name: `Spieler ${i + 1}`, ich: true, art: 'ich' })); auf(P, R.anfang(n, T.wahl, neuerKeim(), start), 'spiel'); merke(T.Z); K.musik(true); S.ruf(T.P[start].ich && !T.zuZweit ? 'Du fängst an' : `${T.P[start].name} fängt an`); weiter(); }
+    async function neu() { const q = D.partie; if (q && !q.zuZweit && (q.reise ?? null) === null && q.Z.n > 3 && D.serie[q.bot] > 0) { if (!await S.frage({ titel: 'Neue Partie?', text: `Die angefangene zählt dann als verloren und deine ${D.serie[q.bot]} Siege in Folge sind weg.`, knoepfe: [['Neue Partie', true], ['Zurück', false, 'haupt']] })) return T.phase === 'spiel' ? undefined : menue(); D.serie[q.bot] = 0; } los(); }
+    function merke(Z) { D[T.reise === null ? 'partie' : 'partieR'] = R.ende(Z) ? null : { Z, n: T.P.length, bot, zuZweit: T.zuZweit, wahl: T.wahl, reise: T.reise, stand: o.stand }; sichern(); }
+    function fortsetzen() { const q = D.partie ?? D.partieR; neuerLauf(); T.zuZweit = !!q.zuZweit; bot = q.bot ?? bot; T.demo = false; T.reise = q.reise ?? null; T.wahl = { ...T.wahl, ...q.wahl }; let P = leuteAllein(q.n); if (T.zuZweit) P = P.map((p, i) => ({ ...p, name: `Spieler ${i + 1}`, ich: true, art: 'ich' })); auf(P, q.Z, 'spiel'); K.musik(true); weiter(); }
+    function vorfuehren() { neuerLauf(); T.zuZweit = false; T.reise = null; T.demo = true; T.wahl = { ...grund }; const n = zahl(); auf(leuteAllein(n).map(p => ({ ...p, ich: false, art: 'bot' })), R.anfang(n, T.wahl, neuerKeim(), 0), 'demo'); weiter(); }
     function menue() {
       vorfuehren(); K.stimmung(.35); const s = D.serie[bot] | 0, r = D.beste[bot] | 0, stand = s > 1 ? `${s} Siege in Folge gegen Bots (${bot})${r > s ? `, Rekord ${r}` : ''}` : r > 1 ? `Dein Rekord: ${r} Siege in Folge (${bot})` : '';
-      S.startbild({ knopf: D.partie ? 'Weiterspielen' : 'Los geht’s', stand, mehr: [...(D.partie ? [['Neue Partie', neu, true]] : []), ...((o.spieler?.[0] ?? 2) === 2 && !o.geheim ? [['Zu zweit hier', () => los(true), true]] : []), ...(o.anleitung ? [['Regeln', regeln]] : [])] });
+      S.startbild({ knopf: D.partie || D.partieR ? 'Weiterspielen' : o.reise && alleSterne() ? `Station ${naechste() + 1} spielen` : 'Los geht’s', stand: stand || (o.reise && alleSterne() ? `${alleSterne()} von ${o.reise.length * 3} Sternen` : ''), mehr: [...(D.partie ? [[o.reise ? 'Freies Spiel' : 'Neue Partie', neu, true]] : o.reise ? [['Freies Spiel', neu, true]] : []), ...(o.reise ? [['Reise', reiseWahl]] : []), ...((o.spieler?.[0] ?? 2) === 2 && !o.geheim ? [['Zu zweit hier', () => los(true), true]] : []), ...(o.anleitung ? [['Regeln', regeln]] : [])] });
     }
     function regeln() { return S.frage({ titel: 'So geht’s', extra: [el('ul', { className: 'ti-regeln' }, ...(o.anleitung ?? o.tipps.map(([b, t, f]) => [b, t, f])).map(([b, t, x]) => el('li', {}, Spiel.svg(b), el('span', {}, el('b', { textContent: t }), x))))], knoepfe: [['Alles klar', true, 'haupt']] }); }
 
     /* Ende */
     async function ende(e) {
       if (T.phase === 'ende') return; const vor = T.phase, m = lauf; T.phase = 'ende'; T.meins = false; setzZiele([]); leiste(); anzeige(); if (vor === 'demo') { await T.warte(4); if (m === lauf) vorfuehren(); return; }
-      const s = e.sieger, mein = T.zuZweit ? s !== null : s === T.ich; if (!netz && !T.zuZweit) { D.partie = null; if (mein) { D.siege[bot] = (D.siege[bot] | 0) + 1; D.serie[bot] = (D.serie[bot] | 0) + 1; D.beste[bot] = Math.max(D.beste[bot] | 0, D.serie[bot]); post({ type: 'plyon:score', score: D.serie[bot], mode: bot }); } else if (s !== null) D.serie[bot] = 0; }
+      const s = e.sieger, mein = T.zuZweit ? s !== null : s === T.ich; const st = T.reise, neuSt = st !== null && mein ? klemm(o.sterne?.(T.Z, T.ich) ?? 1, 1, 3) : 0; if (st !== null && !netz) { D.partieR = null; D.reise[st] = Math.max(D.reise[st] ?? 0, neuSt) || undefined; } else if (!netz && !T.zuZweit) { D.partie = null; if (mein) { D.siege[bot] = (D.siege[bot] | 0) + 1; D.serie[bot] = (D.serie[bot] | 0) + 1; D.beste[bot] = Math.max(D.beste[bot] | 0, D.serie[bot]); post({ type: 'plyon:score', score: D.serie[bot], mode: bot }); } else if (s !== null) D.serie[bot] = 0; }
       D.partie = netz ? D.partie : null; sichern(); K.fx(mein ? 'sieg' : s === null ? 'runde' : 'verloren'); if (mein) W.konfetti(mitte[0], mitte[1] + 5, mitte[2], 140);
       try { await o.sieg?.(T.Z, s); } catch (f) { setTimeout(() => { throw f; }); } await T.warte(.9); if (m !== lauf) return;
-      const titel = s === null ? 'Unentschieden' : T.zuZweit ? `${T.P[s].name} gewinnt` : mein ? 'Gewonnen!' : T.P.length > 2 ? `${T.P[s]?.name} gewinnt` : `${T.P[s]?.name} hat gewonnen`, serie = !netz && !T.zuZweit && mein && D.serie[bot] > 1 ? ` Das war dein ${D.serie[bot]}. Sieg in Folge.` : '';
-      S.tafel({ titel, text: ((e.grund ?? '') + serie).trim(), zeilen: T.P.map((p, i) => ({ name: p.name, farbe: p.farbe, ich: p.ich && !T.zuZweit, aus: p.aus, wert: punkt(T.Z, i)[0] })), unten: true, neuSortieren: false, knoepfe: netz ? [['Brett ansehen', null]] : [['Noch mal', 'neu', 'haupt'], ['Zum Menü', 'menue']] }).then(w => { if (m !== lauf) return; if (w === 'neu') los(T.zuZweit); if (w === 'menue') menue(); });
+      const titel = s === null ? 'Unentschieden' : T.zuZweit ? `${T.P[s].name} gewinnt` : mein ? 'Gewonnen!' : T.P.length > 2 ? `${T.P[s]?.name} gewinnt` : `${T.P[s]?.name} hat gewonnen`, serie = !netz && st === null && !T.zuZweit && mein && D.serie[bot] > 1 ? ` Das war dein ${D.serie[bot]}. Sieg in Folge.` : '';
+      S.tafel({ titel, text: ((e.grund ?? '') + serie + (neuSt ? ` ${neuSt} von 3 Sternen.` : '')).trim(), zeilen: T.P.map((p, i) => ({ name: p.name, farbe: p.farbe, ich: p.ich && !T.zuZweit, aus: p.aus, wert: punkt(T.Z, i)[0] })), unten: true, neuSortieren: false, knoepfe: netz ? [['Brett ansehen', null]] : [...(st !== null && st + 1 < o.reise.length && D.reise[st] ? [['Nächste Station', 'weiter', 'haupt']] : []), ['Noch mal', 'neu', st !== null && st + 1 < o.reise.length && D.reise[st] ? '' : 'haupt'], ['Zum Menü', 'menue']] }).then(w => { if (m !== lauf) return; if (w === 'weiter') reiseLos(st + 1); if (w === 'neu') st === null ? los(T.zuZweit) : reiseLos(st); if (w === 'menue') menue(); });
     }
 
     /* Netz: Der Server schickt immer den ganzen Stand, jeder Browser spielt den letzten Zug daraus vor */
     const gleich = (a, b) => JSON.stringify(a) === JSON.stringify(b);
     function sende(Z) { const e = R.ende(Z); post(e ? { type: 'plyon:mp:end', state: Z, winner: e.sieger, ranking: e.rang, reason: e.grund } : { type: 'plyon:mp:move', state: Z, turn: Z.dran }); }
     function starteNetz(d) {
-      entschieden = true; clearTimeout(frist); neuerLauf(); netz = { seat: d.seat | 0 }; S.live = true; T.zuZweit = false; Object.assign(T.wahl, d.settings ?? {}); const P = (d.names ?? []).map((name, i) => ({ i, name, farbe: o.leute[i][1], ich: i === netz.seat, art: i === netz.seat ? 'ich' : 'netz' }));
+      entschieden = true; clearTimeout(frist); neuerLauf(); T.reise = null; T.demo = false; netz = { seat: d.seat | 0 }; S.live = true; T.zuZweit = false; Object.assign(T.wahl, d.settings ?? {}); const P = (d.names ?? []).map((name, i) => ({ i, name, farbe: o.leute[i][1], ich: i === netz.seat, art: i === netz.seat ? 'ich' : 'netz' }));
       erster ??= R.anfang(P.length, T.wahl, d.keim ?? 1, d.turn | 0); const Z = d.state ? { ...d.state, ...(Number.isInteger(d.turn) && { dran: d.turn }) } : H.kopie(erster); auf(P, Z, 'spiel'); aus(d.out); if (d.status === 'done') ergebnis = d.result ?? null;
       if (d.state) S.ohneStartbild(); else S.startbild({ knopf: 'Los geht’s', mehr: o.anleitung ? [['Regeln', regeln]] : [] }); weiter();
     }
@@ -190,7 +198,7 @@
     function allein() { if (entschieden) return; entschieden = true; clearTimeout(frist); menue(); }
     addEventListener('message', e => {
       const d = e.data; if (!d || typeof d.type !== 'string') return;
-      if (d.type === 'plyon:settings') { const { bot: b, ...s } = d.settings ?? {}; if (b) bot = b; Object.assign(T.wahl, s); allein(); }
+      if (d.type === 'plyon:settings') { const { bot: b, ...s } = d.settings ?? {}; if (b) bot = b; Object.assign(grund, s); Object.assign(T.wahl, s); allein(); }
       else if (d.type === 'plyon:allein') allein(); else if (d.type === 'plyon:mp:start') starteNetz(d);
       else if (!netz) return; else if (d.type === 'plyon:mp:update') update(d); else if (d.type === 'plyon:mp:error') S.ruf(d.text ?? 'Der Zug ging nicht durch');
     });
@@ -203,7 +211,7 @@
       W.kamera(0, ort(kam.a, kam.h, ab * kam.z), mitte); W.folge(...mitte); malZiele(zeit); o.bild?.(dt, zeit); W.bild(dt);
     }
     const frist = setTimeout(allein, parent === window ? 0 : 1500);
-    T.test.weiter = () => { if (!zeigt) weiter(); }; T.test.setz = Z => { neuerLaufLeise(); T.Z = Z; o.stelle(Z); weiter(); }; Object.assign(T, { S, will, kam, post, menue, los, fortsetzen });
+    T.test.weiter = () => { if (!zeigt) weiter(); }; T.test.setz = Z => { neuerLaufLeise(); T.Z = Z; o.stelle(Z); weiter(); }; Object.assign(T, { reiseLos, D, S, will, kam, post, menue, los, fortsetzen });
     for (const [k, f] of Object.entries({ bot: () => bot, ziele: () => ziele, zeigt: () => zeigt, netz: () => netz, reihe: () => reihe })) Object.defineProperty(T, k, { get: f });
     setTimeout(() => { will.h = kam.h = neigung(); S.schleife({ schritt, bild }); if (parent !== window) post({ type: 'plyon:mp:ready' }); if (!T.Z) vorfuehren(); }, 0);
     window.Tisch.da = T; return T;

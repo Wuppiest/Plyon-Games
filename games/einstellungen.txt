@@ -43,5 +43,6 @@ krabbenkick: runden=Runden: 1, 3*, 5, 7
 wackelfloss: runden=Runden: 1, 3*, 5, 7
 knallpilz: runden=Runden: 1, 3*, 5, 7
 papierregatta: runden=Runden: 1, 3*, 5, 7
-murmelschub: ziel=Murmeln zum Sieg: 3, 4*, 6
-viererlei: quadrat=Quadrate zählen auch: ja, nein*
+murmelschub: ziel=Punkte zum Sieg: 3, 4*, 6; aufbau=Aufstellung: Blüten*, Klassisch; loch=Brunnen: 0*, 1, 2; gold=Goldene Murmeln: ja*, nein; kniff=Doppelzug: ja*, nein
+viererlei: siege=Runden zum Sieg: 1*, 2, 3; quadrat=Quadrate zählen auch: ja, nein*; kaputt=Kaputte Teller: 0*, 2, 3; kniff=Kniffe: ja*, nein
+kamelwette: ereignis=Ereignisse: ja*, nein; kniff=Möhre und Wirbelwind: ja*, nein
