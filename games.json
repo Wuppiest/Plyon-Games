@@ -4779,8 +4779,8 @@
    "unit": "Punkte",
    "modes": [
     [
-     "reise",
-     "Reise"
+     "lang",
+     "Lange Runde"
     ],
     [
      "kunst",
@@ -4788,7 +4788,7 @@
     ]
    ]
   },
-  "day": "reise",
+  "day": "lang",
   "added": "2026-12-24"
  },
  {

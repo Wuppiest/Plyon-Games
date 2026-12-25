@@ -98,7 +98,7 @@ halbe-halbe: Punkte | halb=Halbe-halbe, teil=Gerecht geteilt
 schaeferhund: Punkte
 mondrettung: Punkte
 kippblock: Punkte | ruhig=Kippelig, wild=Achterbahn
-planetengolf: Punkte | reise=Reise, kunst=Kunstschuss
+planetengolf: Punkte | lang=Lange Runde, kunst=Kunstschuss
 seeschlacht: Punkte
 kartenverlies: Punkte | ritter=Ritter, diebin=Diebin, hexe=Hexe
 gepaeckkontrolle: Punkte
