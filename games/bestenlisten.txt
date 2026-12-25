@@ -180,3 +180,6 @@ krabbenkick: Punkte | runde=Beste Runde
 wackelfloss: Punkte | runde=Beste Runde
 knallpilz: Punkte | runde=Beste Runde
 papierregatta: Punkte | runde=Beste Runde
+viererlei: Siege in Folge | schwer=Schwere Bots, mittel=Mittlere Bots
+murmelschub: Siege in Folge | schwer=Schwere Bots, mittel=Mittlere Bots
+kamelwette: Siege in Folge | schwer=Schwere Bots, mittel=Mittlere Bots

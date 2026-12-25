@@ -49,3 +49,6 @@ zu-viert/krabbenkick: bot=Bots: leicht, mittel*, schwer; runden=Runden: 1, 3*, 5
 zu-viert/wackelfloss: bot=Bots: leicht, mittel*, schwer; runden=Runden: 1, 3*, 5, 7
 zu-viert/knallpilz: bot=Bots: leicht, mittel*, schwer; runden=Runden: 1, 3*, 5, 7
 zu-viert/papierregatta: bot=Bots: leicht, mittel*, schwer; runden=Runden: 1, 3*, 5, 7
+zu-zweit/murmelschub: bot=Bot: leicht, mittel*, schwer; ziel=Murmeln zum Sieg: 3, 4*, 6
+zu-zweit/viererlei: bot=Bot: leicht, mittel*, schwer; quadrat=Quadrate zählen auch: ja, nein*
+zu-viert/kamelwette: bot=Bot: leicht, mittel*, schwer; gegner=Gegner: 1, 2*, 3

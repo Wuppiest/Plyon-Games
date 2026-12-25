@@ -33,6 +33,7 @@ hollow-toll: #a06d2a #100904
 huetchenjagd: #2f8f46 #635d4a oben
 igelgolf: #4f9a34 #5a2a10 oben
 kadaverkante: #b8301e #1c1014
+kamelwette: #c0602c #5a2810 oben
 kaminkehrer: #d9602f #4c2d24
 kernschutz: #c87a08 #3a5a14 oben
 kernschutz-2: #d99a1f #0b0a0a
@@ -49,6 +50,7 @@ lichtgaertner: #c98a12 #494f30 oben
 loeschzug: #d2342a #7a1410 oben
 manegenwurf: #c62f35 #7d1820 oben
 moosmarsch: #3f8f45 #1d3a24
+murmelschub: #b8483c #4a1a18 oben
 murmelwerk: #b8651c #5c2a0a oben
 nachtlandung: #a8702f #312012
 nachtzug-13: #8f3a2a #29120c
@@ -88,6 +90,7 @@ tiefgrund: #b0642f #5c2d15
 tiefschicht: #5c8f62 #24241b
 toepferscheibe: #b8602e #5a2c12 oben
 vice-legacy: #e0506a #443030 oben
+viererlei: #c8503a #6a2418 oben
 wabenpuck: #d99a12 #4a2c04 oben
 wackelfloss: #2f8a70 #174a3c oben
 werbinich: #e0532f #16324a

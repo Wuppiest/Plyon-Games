@@ -2689,6 +2689,61 @@
   ]
  },
  {
+  "id": "zu-viert/kamelwette",
+  "title": "Kamelwette",
+  "category": "Multiplayer",
+  "path": "games/zu-viert/kamelwette.html",
+  "info": "Fünf Kamele rennen im Kreis und klettern aufeinander. Würfel, wette und bau Wasserstellen, bis eins im Ziel ist.",
+  "cover": "games/zu-viert/kamelwette.webp",
+  "wide": "games/zu-viert/kamelwette-breit.webp",
+  "logo": "games/zu-viert/kamelwette-schrift.webp",
+  "online": {
+   "2": "games/zu-viert/kamelwette.html",
+   "3": "games/zu-viert/kamelwette.html",
+   "4": "games/zu-viert/kamelwette.html"
+  },
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Siege in Folge",
+   "modes": [
+    [
+     "schwer",
+     "Schwere Bots"
+    ],
+    [
+     "mittel",
+     "Mittlere Bots"
+    ]
+   ]
+  },
+  "color": "#c0602c",
+  "shade": "#5a2810",
+  "top": true,
+  "added": "2026-12-25",
+  "options": [
+   {
+    "key": "bot",
+    "name": "Bot",
+    "values": [
+     "leicht",
+     "mittel",
+     "schwer"
+    ],
+    "std": "mittel"
+   },
+   {
+    "key": "gegner",
+    "name": "Gegner",
+    "values": [
+     1,
+     2,
+     3
+    ],
+    "std": 2
+   }
+  ]
+ },
+ {
   "id": "zu-zweit/kaminkehrer",
   "title": "Kaminkehrer",
   "category": "Multiplayer",
@@ -3742,6 +3797,73 @@
    "unit": "Punkte"
   },
   "added": "2026-12-24"
+ },
+ {
+  "id": "zu-zweit/murmelschub",
+  "title": "Murmelschub",
+  "category": "Multiplayer",
+  "path": "games/zu-zweit/murmelschub.html",
+  "info": "Schieb die Murmeln des anderen vom Stein. Drei schieben zwei, zwei schieben eine, und wer am Rand steht, zittert.",
+  "cover": "games/zu-zweit/murmelschub.webp",
+  "wide": "games/zu-zweit/murmelschub-breit.webp",
+  "logo": "games/zu-zweit/murmelschub-schrift.webp",
+  "online": {
+   "2": "games/zu-zweit/murmelschub.html"
+  },
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Siege in Folge",
+   "modes": [
+    [
+     "schwer",
+     "Schwere Bots"
+    ],
+    [
+     "mittel",
+     "Mittlere Bots"
+    ]
+   ]
+  },
+  "color": "#b8483c",
+  "shade": "#4a1a18",
+  "top": true,
+  "added": "2026-12-25",
+  "settings": {
+   "2": [
+    {
+     "key": "ziel",
+     "name": "Murmeln zum Sieg",
+     "values": [
+      3,
+      4,
+      6
+     ],
+     "std": 4
+    }
+   ]
+  },
+  "options": [
+   {
+    "key": "bot",
+    "name": "Bot",
+    "values": [
+     "leicht",
+     "mittel",
+     "schwer"
+    ],
+    "std": "mittel"
+   },
+   {
+    "key": "ziel",
+    "name": "Murmeln zum Sieg",
+    "values": [
+     3,
+     4,
+     6
+    ],
+    "std": 4
+   }
+  ]
  },
  {
   "id": "geschick/murmelwerk",
@@ -6591,6 +6713,71 @@
   "shade": "#443030",
   "top": true,
   "added": "2026-12-21"
+ },
+ {
+  "id": "zu-zweit/viererlei",
+  "title": "Viererlei",
+  "category": "Multiplayer",
+  "path": "games/zu-zweit/viererlei.html",
+  "info": "16 Kuchen, keiner doppelt. Bau eine Reihe aus vier mit etwas Gemeinsamem, aber den nächsten Kuchen sucht immer der andere für dich aus.",
+  "cover": "games/zu-zweit/viererlei.webp",
+  "wide": "games/zu-zweit/viererlei-breit.webp",
+  "logo": "games/zu-zweit/viererlei-schrift.webp",
+  "online": {
+   "2": "games/zu-zweit/viererlei.html"
+  },
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Siege in Folge",
+   "modes": [
+    [
+     "schwer",
+     "Schwere Bots"
+    ],
+    [
+     "mittel",
+     "Mittlere Bots"
+    ]
+   ]
+  },
+  "color": "#c8503a",
+  "shade": "#6a2418",
+  "top": true,
+  "added": "2026-12-25",
+  "settings": {
+   "2": [
+    {
+     "key": "quadrat",
+     "name": "Quadrate zählen auch",
+     "values": [
+      true,
+      false
+     ],
+     "std": false
+    }
+   ]
+  },
+  "options": [
+   {
+    "key": "bot",
+    "name": "Bot",
+    "values": [
+     "leicht",
+     "mittel",
+     "schwer"
+    ],
+    "std": "mittel"
+   },
+   {
+    "key": "quadrat",
+    "name": "Quadrate zählen auch",
+    "values": [
+     true,
+     false
+    ],
+    "std": false
+   }
+  ]
  },
  {
   "id": "arcade/void",

@@ -104,6 +104,6 @@ Zu viert, mit `assets/party.js`:
 
 Brettspiele, mit `assets/tisch.js`:
 
-- [ ] zu-zweit/viererlei: Vier Gleiche in einer Reihe, aber der andere sucht dir den Stein aus
-- [ ] zu-zweit/murmelschub: Murmeln in Reihen vom Brett schieben
-- [ ] zu-zweit/kamelwette: Kamele stapeln sich im Rennen, und alle wetten
+- [x] zu-zweit/viererlei: Vier Gleiche in einer Reihe, aber der andere sucht dir den Stein aus
+- [x] zu-zweit/murmelschub: Murmeln in Reihen vom Brett schieben
+- [x] zu-viert/kamelwette: Kamele stapeln sich im Rennen, und alle wetten
