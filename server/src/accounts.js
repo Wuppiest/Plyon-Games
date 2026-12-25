@@ -118,7 +118,7 @@ export class Accounts {
       this.unrate(user);
       this.sql.exec('DELETE FROM reports WHERE comment IN (SELECT id FROM comments WHERE user = ?)', user);
       for (const t of ['comments', 'scores']) this.sql.exec(`DELETE FROM ${t} WHERE user = ?`, user);
-      this.s.daily.drop(user);
+      this.s.daily.drop(user); this.s.saves.drop(id);
       for (const t of ['sessions', 'pics']) this.sql.exec(`DELETE FROM ${t} WHERE account = ?`, id);
       this.sql.exec('DELETE FROM accounts WHERE id = ?', id);
     });

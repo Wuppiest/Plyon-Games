@@ -14,6 +14,13 @@ export function setGames(games) {
   data.favs = [...new Set(data.favs.map(i => data.byId.get(i)?.id ?? i))]; // Favoriten auf alte Fassungen mitnehmen
 }
 
+// Von einem anderen Gerät kam etwas Neues (staende.js). true: Favoriten oder "Weiterspielen" sehen jetzt anders aus
+export function reload() {
+  const was = JSON.stringify([data.favs, data.recent]);
+  data.favs = list('favs'); data.recent = list('recent'); if (data.games.length) setGames(data.games);
+  return JSON.stringify([data.favs, data.recent]) !== was;
+}
+
 /* Favoriten */
 export const isFav = g => data.favs.includes(g.id);
 export function toggleFav(g) {

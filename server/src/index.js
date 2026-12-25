@@ -3,6 +3,7 @@ import { Store } from './store.js';
 import { Room } from './room.js';
 import { Backup } from './backup.js';
 import { BIG } from './accounts.js';
+import { BODY } from './saves.js';
 import { CODE } from './util.js';
 import ADMIN from './admin.js';
 export { Backup, Room, Store };
@@ -49,14 +50,15 @@ export default {
     }
     let body = {};
     if (req.method === 'PUT' || req.method === 'POST') {
-      const max = url.pathname === '/api/account' ? BIG : MAX_BODY; // Profilbild
+      const max = url.pathname === '/api/account' ? BIG : /^\/api\/saves(\/(load|schnell))?$/.test(url.pathname) ? BODY : MAX_BODY; // Profilbild, Spielstände
       if (Number(req.headers.get('content-length')) > max) return send(413, { error: 'Zu lang' });
       const text = await req.text();
       if (text.length > max) return send(413, { error: 'Zu lang' });
       try { body = JSON.parse(text || '{}'); } catch { return send(400, { error: 'Kein gültiges JSON' }); }
       if (!body || typeof body !== 'object') return send(400, { error: 'Kein gültiges JSON' });
     }
-    const token = bearer(req);
+    // Beim Schließen der Seite kommt der Browser nicht mehr dazu, erst nach Erlaubnis zu fragen (CORS). Ohne eigene Kopfzeilen muss er das nicht, dann steht die Anmeldung im Text.
+    const token = url.pathname === '/api/saves/schnell' && /^s?[0-9a-f]{40,64}$/.test(body.token) ? body.token : bearer(req);
     try {
       const store = env.STORE.get(env.STORE.idFromName('main'), { locationHint: 'weur' });
       const [status, out] = await store.handle({

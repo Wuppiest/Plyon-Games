@@ -312,6 +312,9 @@ main{max-width:1180px;margin:auto;padding:12px 20px calc(64px + env(safe-area-in
 .board-me input:focus,.score-note input:focus{outline:0;border-color:var(--teal)}
 .score-note{position:absolute;z-index:2;top:12px;left:50%;translate:-50%;width:min(440px,calc(100% - 24px));padding:12px 16px;background:var(--panel);box-shadow:0 0 0 4px var(--ink),0 0 0 8px var(--line)}
 .score-note p{padding-right:34px}
+#stage:has(.stand-ask){background:var(--ink)}#stage:has(.stand-ask) iframe{visibility:hidden}
+.stand-ask{top:50%;translate:-50% -50%;padding:18px 18px 20px}.stand-ask h2{font-size:22px;line-height:1.2;margin:0 0 8px}.stand-ask p{padding:0}
+.score-note.stand-ask div{margin-top:16px}.stand-ask .btn{flex:1 1 160px;height:auto;padding:10px 12px;text-align:center;line-height:1.25}.stand-ask .btn :is(strong,small){display:block}.stand-ask .btn small{font-weight:400;font-size:15px}
 .note-close{position:absolute;right:0;top:0;width:44px;height:44px;border:0;background:none;color:var(--cream);font:700 24px/1 Figtree,sans-serif}
 .problem{z-index:3;max-height:calc(100% - 24px);overflow-y:auto;touch-action:pan-y}
 .problem label{display:block;font:500 20px/1.2 Pixel,monospace;padding-right:34px}

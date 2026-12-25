@@ -49,6 +49,7 @@ function connect() {
     if (m.t === 'state') { tries = 0; if (m.gone) told({ gone: m.gone }); keep(m); }
     else if (m.t === 'msg') heard(m.gid, m.m);
     else if (m.t === 'play' || m.t === 'read') { const { t, gid, ...news } = m, f = friendOf(gid); if (f) { Object.assign(f, news); changed(); } }
+    else if (m.t === 'save') dispatchEvent(new CustomEvent('plyon:save', { detail: m })); // ein anderes Gerät hat gespeichert (staende.js)
     else if (m.t === 'out') call('GET', 'account').catch(() => {}); // abgemeldet oder gesperrt: Dann räumt api.js auf
   };
   mine.onclose = () => { if (mine === ws) again(); };

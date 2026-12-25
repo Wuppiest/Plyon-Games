@@ -3,6 +3,7 @@ import { Accounts, COLS, SESSION, join, userOfAccount } from './accounts.js';
 import { Daily } from './daily.js';
 import { Friends } from './friends.js';
 import { ready, send } from './mail.js';
+import { Saves } from './saves.js';
 import { PROFILE } from './social.js';
 import { DAY, LINK, MIN, clean, fail, newCode, sha, userOf } from './util.js';
 
@@ -25,7 +26,7 @@ export class Store extends DurableObject {
       CREATE TABLE IF NOT EXISTS bugs (id INTEGER PRIMARY KEY AUTOINCREMENT, game TEXT, text TEXT, info TEXT, at INTEGER);
       CREATE TABLE IF NOT EXISTS limits (key TEXT PRIMARY KEY, n INTEGER, until INTEGER) WITHOUT ROWID;
       CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT) WITHOUT ROWID;`);
-    this.accounts = new Accounts(this); this.friends = new Friends(this); this.daily = new Daily(this);
+    this.accounts = new Accounts(this); this.friends = new Friends(this); this.daily = new Daily(this); this.saves = new Saves(this);
     this.sql.exec("INSERT OR IGNORE INTO meta VALUES ('salt', ?)", crypto.randomUUID() + crypto.randomUUID());
     this.salt = this.one("SELECT v FROM meta WHERE k = 'salt'").v;
     ctx.waitUntil(ctx.storage.getAlarm().then(a => a ?? ctx.storage.setAlarm(Date.now() + MIN)));
@@ -56,6 +57,7 @@ export class Store extends DurableObject {
     const me = await this.accounts.who(token), user = me ? userOfAccount(me.id) : await userOf(token);
     let m;
     if (method === 'GET' && /^friends(\/|$)/.test(path)) return this.friends.route(method, path.slice(8), body, me ?? fail(401, 'Du bist nicht mehr angemeldet'), query);
+    if (path === 'saves' || path.startsWith('saves/')) return this.saves.route(method, path.slice(5), body, query, me ?? fail(401, 'Du bist nicht mehr angemeldet'));
     if (method === 'GET' && path === 'game') { await this.known(query.id); return this.game(query.id, user, Number(query.before) || 0); }
     if (method === 'GET' && path === 'totals') return Object.fromEntries(this.sql.exec('SELECT game, sum, n FROM totals WHERE n > 0').toArray().map(t => [t.game, [average(t), t.n]]));
     if (method === 'GET' && path === 'scores') { const low = await this.board(query.id, query.mode ?? ''); return this.scores(query.id, query.mode ?? '', low, user); }

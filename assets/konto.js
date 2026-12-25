@@ -5,6 +5,8 @@ import { area } from './areas.js';
 import { popIn, popOut } from './bewegung.js';
 import { openLead } from './leitung.js';
 import { calm, el } from './parts.js';
+import { finish as saveAll, forget, saveNow, status as saved } from './staende.js';
+import { when } from './standfrage.js';
 
 const FIGURES = 'gipfelruf lichtgaertner kernschutz farbflut ofenmaus plaetzchenwirbel bibergraben dachsbau wuergranke pilzpost porzellanmaske schollensprung werbinich funkenbrecher kadaverkante'.split(' ');
 const PERSON = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.500" r="4"/><path d="M4.500 20.500c.8-4 3.700-6 7.500-6s6.700 2 7.500 6"/></svg>';
@@ -202,10 +204,20 @@ export function createAccount({ corner, shut }) {
     const row = (label, value, btn, go) => el('div', { className: 'konto-row' }, el('div', {}, el('span', { textContent: label }), el('strong', { textContent: value })), el('button', { type: 'button', className: 'btn small', textContent: btn, onclick: go }));
     const copy = async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText(a.gid); b.textContent = 'Kopiert'; } catch { b.textContent = 'Geht nicht'; } setTimeout(() => { b.textContent = 'ID kopieren'; }, 1600); };
     return [el('div', { className: 'konto-me' }, el('button', { type: 'button', className: 'konto-pic', ariaLabel: 'Profilbild ändern', onclick: () => show(picture, 1) }, face(a, 'big')), el('button', { type: 'button', className: 'link', textContent: 'Profilbild ändern', onclick: () => show(picture, 1) })),
-      row('Nutzername', a.nick, 'Nutzername ändern', () => show(newNick, 1)), row('E-Mail', a.email, 'E-Mail ändern', () => show(newMail, 1)), row('Passwort', '••••••••', 'Passwort ändern', () => show(newPass, 1)), row('Plyon ID', a.gid, 'ID kopieren', copy),
+      row('Nutzername', a.nick, 'Nutzername ändern', () => show(newNick, 1)), row('E-Mail', a.email, 'E-Mail ändern', () => show(newMail, 1)), row('Passwort', '••••••••', 'Passwort ändern', () => show(newPass, 1)), row('Plyon ID', a.gid, 'ID kopieren', copy), stand(row),
       ...(a.op ? [el('button', { type: 'button', className: 'btn konto-lead', textContent: 'Verwaltung öffnen', onclick: () => { close(); openLead(corner); } })] : []),
-      el('div', { className: 'konto-foot' }, el('button', { type: 'button', className: 'link', textContent: 'Abmelden', onclick: async () => { try { await call('POST', 'account/logout', {}); } catch (e) { console.warn(e.message); } signOut(); } }),
+      el('div', { className: 'konto-foot' }, el('button', { type: 'button', className: 'link', textContent: 'Abmelden', onclick: async e => { const b = e.currentTarget; b.disabled = true; b.textContent = 'Wird gesichert …'; await saveAll(); try { await call('POST', 'account/logout', {}); } catch (e) { console.warn(e.message); } signOut(); } }),
         ...(a.op ? [] : [el('button', { type: 'button', className: 'link', textContent: 'Account löschen', onclick: () => show(remove, 1) })]))];
+  }
+  // Spielstände im Account: Wann zuletzt abgeglichen? Bleibt aktuell, solange die Zeile zu sehen ist
+  function stand(row) {
+    const n = row('Spielstände', '', 'Jetzt sichern', () => saveNow().catch(() => {})), text = n.querySelector('strong'), btn = n.querySelector('button');
+    const draw = () => {
+      if (!n.isConnected && text.textContent) return removeEventListener('plyon:stand', draw);
+      const s = saved(); btn.disabled = s.busy;
+      text.textContent = s.busy ? 'Wird gesichert …' : s.error ? 'Gerade nicht gesichert' : s.at ? `Gesichert ${when(s.at)}` : 'Noch nicht gesichert';
+    };
+    draw(); addEventListener('plyon:stand', draw); return n;
   }
   const back = () => show(overview, -1), save = async body => { keepAccount(await call('PUT', 'account', body)); back(); };
   function newNick() {
@@ -226,7 +238,7 @@ export function createAccount({ corner, shut }) {
   }
   function remove() {
     const p = now();
-    return [head('Account löschen', back), note('Damit verschwinden auch deine Kommentare, Sterne und Rekorde. Das lässt sich nicht zurückholen.'), form([p], 'Endgültig löschen', async () => { await call('POST', 'account/delete', { password: p.input.value }); signOut(); })];
+    return [head('Account löschen', back), note('Damit verschwinden auch deine Kommentare, Sterne, Rekorde und die Spielstände im Account. Das lässt sich nicht zurückholen.'), form([p], 'Endgültig löschen', async () => { await call('POST', 'account/delete', { password: p.input.value }); forget(); signOut(); })];
   }
 
   /* Profilbild: eine Figur aus den Spielen oder ein eigenes Bild, quadratisch und klein gerechnet */

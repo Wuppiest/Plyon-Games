@@ -2,7 +2,7 @@
 import { LOCAL, call, me, write } from './api.js';
 import { area, sweep, wearArea } from './areas.js';
 import { rest, spotOf } from './bewegung.js';
-import { addTime, areaOf, data, map, options, played, setGames, toggleFav } from './data.js';
+import { addTime, areaOf, data, map, options, played, reload, setGames, toggleFav } from './data.js';
 import { play as nowPlaying } from './freunde.js';
 import { createHall } from './hall.js';
 import { insert } from './insert.js';
@@ -15,6 +15,8 @@ import { askProblem } from './problem.js';
 import { report } from './scores.js';
 import { createSocial } from './soziales.js';
 import { createTreff } from './treff.js';
+import { before, begin, end, idOf, lowBoards } from './staende.js';
+import { askStand } from './standfrage.js';
 import { daily, loadDaily } from './tag.js';
 
 const $ = id => document.getElementById(id);
@@ -200,7 +202,7 @@ document.addEventListener('visibilitychange', () => { if (current) clock(!docume
 addEventListener('pagehide', () => { if (current) clock(false); });
 function start(game, net) {
   if (current) clock(false);
-  current = game; nowPlaying(game?.id ?? ''); // sehen die Freunde
+  end(); current = game; nowPlaying(game?.id ?? ''); // sehen die Freunde
   $('player').hidden = !game;
   document.body.classList.toggle('playing', !!game);
   if (!game) {
@@ -208,17 +210,28 @@ function start(game, net) {
     if (document.fullscreenElement) document.exitFullscreen();
     return;
   }
-  played(game); clock(true); if (areaOf(game) === 'modern') favsChanged = true; // "Weiterspielen" und die Liste neu zeichnen
   $('player-title').textContent = game.title;
   paintFav($('player-fav'), game, area() === 'arcade' ? PIXEL_STAR : STAR);
   const src = (net || game.path).split('/').map(encodeURIComponent).join('/');
   const frame = el('iframe', { title: game.title, allow: 'fullscreen; autoplay; gamepad; accelerometer; gyroscope' });
-  loaded = new Promise(ok => { frame.onload = () => { if (!frame.src && !frame.srcdoc) return; frame.focus(); tame(frame); if (!net) tell(frame, game); ok(); }; });
-  if (game.mp && !net) loadAlone(frame, src); else frame.src = src;
+  let seen; loaded = new Promise(ok => { seen = ok; frame.onload = () => { if (!frame.src && !frame.srcdoc) return; frame.focus(); tame(frame); if (!net) tell(frame, game); ok(); }; });
   $('stage').replaceChildren(frame);
+  // Erst den neuesten Spielstand aus dem Account, dann das Spiel
+  const id = idOf(net || game.path);
+  before(id, two => { seen(); return askStand($('stage'), game, two); }).catch(console.error).then(() => {
+    if (!frame.isConnected) return;
+    begin(id); played(game); if (!document.hidden) clock(true); if (areaOf(game) === 'modern') favsChanged = true; // "Weiterspielen" und die Liste neu zeichnen
+    if (game.mp && !net) loadAlone(frame, src); else frame.src = src;
+  });
   if (net) online.attach(frame);
   fit();
 }
+lowBoards(id => !!data.byId.get(id)?.board?.low);
+// Favoriten oder zuletzt gespielt kamen von einem anderen Gerät
+addEventListener('plyon:stand', e => {
+  if (!e.detail.page || !reload() || !data.games.length) return;
+  if (current || starting || view().game || view().covered) favsChanged = true; else view().redraw();
+});
 // Finger oder Maus? Das Spiel fragt beim Start danach und zeigt Touch-Knöpfe nur bei Fingern (assets/speicher.js)
 const merkeFinger = an => { try { sessionStorage.setItem('plyon.finger', an ? '1' : '0'); } catch { /* gesperrt */ } };
 addEventListener('pointerdown', e => { if (e.isTrusted) merkeFinger(e.pointerType !== 'mouse'); }, true);

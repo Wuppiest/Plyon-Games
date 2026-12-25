@@ -421,6 +421,26 @@ test('Sterne, Kommentare, Meldungen, Admin, Räume', { timeout: 60_000 }, async 
   await leo.until(m => m.players?.[0]); leo.say({ t: 'leave' }); await new Promise(r => setTimeout(r, 150));
   assert.deepEqual((await call('GET', `rooms/${c2}`)).players, []); leo.ws.close();
 
+  // Spielstände: hochladen, anderes Gerät bekommt Bescheid, Streit entscheidet der Browser
+  const G1 = 'a'.repeat(16), G2 = 'b'.repeat(16), sv = {}; for (const n of ['Sina', 'Sven']) sv[n] = (await call('POST', 'account/register', { as: '', ip: '8.5.5.' + n.length + n.charCodeAt(1), body: { first: n, last: 'Test', email: n + '@stand.de', password: 'geheim-sv', nick: n } })).token;
+  const hoch = (as, device, ...l) => call('PUT', 'saves', { as, body: { device, list: l.map(([id, base, data]) => ({ id, base, data })) } }), was = async (as, q = '') => (await call('GET', 'saves' + q, { as })).list, hol = (as, ...ids) => call('POST', 'saves/load', { as, body: { ids } });
+  assert.deepEqual([(await call('GET', 'saves', { as: '' })).status, (await hoch('', G1, ['seite', 0, 'pX'])).status, (await hol('', 'seite')).status], [401, 401, 401]);
+  const zu = await offen(sv.Sina); await zu.until(m => m.t === 'state');
+  r = await hoch(sv.Sina, G1, ['seite', 0, 'p1'], ['zu-zweit/schach3d', 0, 'pschach']); const v1 = r.saved.seite; assert.ok(v1 > 1e12); assert.deepEqual(r.other, {});
+  const bescheid = await zu.until(m => m.t === 'save'); assert.deepEqual([bescheid.device, bescheid.ids], [G1, ['seite', 'zu-zweit/schach3d']]); zu.ws.close();
+  assert.deepEqual(await was(sv.Sina, '?id=seite'), { seite: [v1, G1] }); assert.equal(Object.keys(await was(sv.Sina)).length, 2); assert.deepEqual(await was(sv.Sven), {}); assert.deepEqual((await hol(sv.Sven, 'seite')).list, {});
+  r = await hoch(sv.Sina, G2, ['seite', 0, 'p2'], ['arcade/snake', 0, 'pneu']); assert.deepEqual([r.other.seite, Object.keys(r.saved)], [{ rev: v1, device: G1, data: 'p1' }, ['arcade/snake']]); // kennt die andere Fassung noch nicht
+  r = await hoch(sv.Sina, G2, ['seite', v1, 'p2']); assert.ok(r.saved.seite > v1); assert.equal((await hoch(sv.Sina, G1, ['seite', v1, 'p3'])).other.seite.data, 'p2');
+  assert.ok((await hoch(sv.Sina, G2, ['seite', 0, 'p4'])).saved.seite); assert.equal((await hol(sv.Sina, 'seite', 'gibts/nicht')).list.seite.data, 'p4'); // eigene ältere darf es ersetzen
+  for (const [id, base, data] of [['../x', 0, 'p'], ['', 0, 'p'], ['a/b', 'x', 'p'], ['a/b', 0, 'quatsch'], ['a/b', 0, 5]]) assert.equal((await hoch(sv.Sina, G1, [id, base, data])).status, 400, id);
+  assert.equal((await hoch(sv.Sina, 'x', ['a/b', 0, 'p'])).status, 400); assert.equal((await hoch(sv.Sina, G1, ['a/b', 0, 'p' + 'x'.repeat(1_000_000)])).status, 413); assert.equal((await hoch(sv.Sina, G1, ['a/b', 0, 'p' + 'x'.repeat(1_600_000)])).status, 413);
+  for (let i = 0; i < 9; i++) r = await hoch(sv.Sina, G1, ['gross/' + i, 0, 'p' + 'x'.repeat(900_000)]); assert.equal(r.status, 413); assert.match(r.error, /voll/); // Platz je Account
+  const eilig = await fetch(`${BASE}/api/saves/schnell`, { method: 'POST', headers: { origin: SITE }, body: JSON.stringify({ token: sv.Sven, device: G1, list: [{ id: 'arcade/snake', base: 0, data: 'peilig' }] }) }); assert.equal(eilig.status, 200); assert.equal((await hol(sv.Sven, 'arcade/snake')).list['arcade/snake'].data, 'peilig');
+  assert.equal((await fetch(`${BASE}/api/saves/schnell`, { method: 'POST', headers: { origin: SITE }, body: '{"token":"s0"}' })).status, 401);
+  r = await hol(sv.Sina, 'gross/0', 'gross/1', 'seite'); assert.deepEqual(Object.keys(r.list), ['gross/0']);
+  assert.equal(JSON.stringify(await call('GET', 'admin/backup', { as: KEY })).includes('gross/0'), false);
+  assert.equal((await call('POST', 'account/delete', { as: sv.Sina, body: { password: 'geheim-sv' } })).ok, true); assert.equal((await was(sv.Sina)), undefined);
+
   // Bremse gegen Spam: höchstens fünf in zehn Minuten je Anschluss
   const codes = []; for (let i = 0; i < 6; i++) codes.push((await write('Nr ' + i, { ip: '9.9.9.9' })).status);
   assert.deepEqual(codes, [200, 200, 200, 200, 200, 429]);
