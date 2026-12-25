@@ -162,13 +162,13 @@ ameisenstaat: Punkte
 funkturm: Punkte
 gegenverkehr: Punkte
 boxenstopp: Punkte
-igelgolf: Punkte | gesamt=Alle Bahnen
-pinguinkegeln: Punkte | partie=Zehn Runden, party=Endlos
-schanzentag: Punkte | cup=Großer Cup, dorf=Dorfschanze, wald=Waldschanze, adler=Adlerschanze
-toepferscheibe: Punkte | laden=Werkstatt
-loeschzug: Punkte | gesamt=Alle Level
-schattentheater: Punkte | gesamt=Alle Schatten
-bildhauer: Punkte | gesamt=Alle Blöcke
+igelgolf: Punkte | endlos=Endlos, gesamt=Alle Bahnen
+pinguinkegeln: Punkte | partie=Zehn Runden, party=Endlos, gesamt=Alle Level
+schanzentag: Punkte | cup=Großer Cup, dorf=Dorfschanze, wald=Waldschanze, adler=Adlerschanze, endlos=Tournee, gesamt=Alle Level
+toepferscheibe: Punkte | laden=Endlos, gesamt=Alle Aufträge
+loeschzug: Punkte | endlos=Nachtschicht, gesamt=Alle Level
+schattentheater: Punkte | endlos=Lange Nacht, gesamt=Alle Schatten
+bildhauer: Punkte | gesamt=Alle Blöcke, endlos=Endlose Werkstatt
 sternenhueter: Punkte | lauf=Eine Nacht
 abrissbirne: Punkte | gesamt=Alle Aufträge
 kofferraum: Punkte | gesamt=Alle Fahrten

@@ -70,7 +70,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .sp-tipps b{font-weight:680}
 .sp-reihe{display:flex;flex-wrap:wrap;max-width:560px;gap:10px;align-items:center;margin-top:4px}
 .sp-reihe .sp-btn.haupt{flex:1 1 210px;max-width:340px;min-height:56px;font-size:19px}
-@media (max-width:620px){.sp-reihe:has(.sp-btn:nth-child(3)) .sp-btn{flex:1 1 0;min-width:0}.sp-reihe:has(.sp-btn:nth-child(3)) .sp-btn.haupt{flex:1 0 100%;max-width:none}}
+@media (max-width:620px){.sp-reihe:has(.sp-btn:nth-child(3)) .sp-btn{flex:1 1 0;min-width:0}.sp-reihe:has(.sp-btn:nth-child(3)) .sp-btn.haupt{flex:1 0 100%;max-width:none}.sp-reihe:has(.sp-btn:nth-child(5)) .sp-btn:not(.haupt){flex:1 1 40%}}
 .sp-stand{font-weight:640;font-variant-numeric:tabular-nums}
 .sp-start .sp-btn:not(.haupt){background:rgb(255 255 255/.14);color:#fff;padding:0 16px}
 @media (orientation:landscape){.sp-start{align-items:flex-start;padding-left:max(var(--l),4vw);background:linear-gradient(to right,rgb(8 20 26/.93),rgb(8 20 26/.7) 34%,rgb(8 20 26/0) 66%)}.sp-schrift{width:min(34vw,430px);max-height:40vh}.sp-start>:not(.sp-schrift,h1){width:min(42vw,480px)}}
@@ -100,6 +100,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 .sp-karten.raster h3{grid-column:1/-1;margin:10px 0 0;font-size:15px;font-weight:680}
 .sp-karten.raster .sp-karte{display:flex;flex-direction:column;justify-content:center;gap:3px;min-height:60px;padding:6px 4px;text-align:center}
 .sp-karten.raster .sp-karte>svg{width:22px;height:22px;padding:0;background:none;color:var(--leise)}
+.sp-karten.raster .sp-karte.boss{box-shadow:inset 0 0 0 2px var(--c)}
 .sp-karten.raster b{font-size:19px;line-height:1.1}
 .sp-sterne{display:flex;justify-content:center;gap:10px;margin:4px 0 8px}
 .sp-sterne svg{width:64px;height:64px;color:#c9d2d8;fill:none}

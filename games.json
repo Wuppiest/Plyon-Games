@@ -290,7 +290,7 @@
   "title": "Bildhauer",
   "category": "Puzzle",
   "path": "games/puzzle/bildhauer.html",
-  "info": "In jedem Steinblock steckt eine Figur. Lies die Zahlen und schlag weg, was zu viel ist.",
+  "info": "In jedem Steinblock steckt eine Figur. Lies die Zahlen, schlag weg, was zu viel ist, und sei schneller als die Rivalen.",
   "cover": "games/puzzle/bildhauer.webp",
   "wide": "games/puzzle/bildhauer-breit.webp",
   "logo": "games/puzzle/bildhauer-schrift.webp",
@@ -301,6 +301,10 @@
     [
      "gesamt",
      "Alle Blöcke"
+    ],
+    [
+     "endlos",
+     "Endlose Werkstatt"
     ]
    ]
   },
@@ -2550,7 +2554,7 @@
   "title": "Igelgolf",
   "category": "Geschick",
   "path": "games/geschick/igelgolf.html",
-  "info": "Minigolf, und der Ball ist ein Igel. 18 Bahnen durch Garten, Herbstwald und Schnee.",
+  "info": "Minigolf, und der Ball ist ein Igel. 24 Bahnen durch Garten, Strand und Herbstwald, mit frechen Bossen.",
   "cover": "games/geschick/igelgolf.webp",
   "wide": "games/geschick/igelgolf-breit.webp",
   "logo": "games/geschick/igelgolf-schrift.webp",
@@ -2559,11 +2563,16 @@
    "unit": "Punkte",
    "modes": [
     [
+     "endlos",
+     "Endlos"
+    ],
+    [
      "gesamt",
      "Alle Bahnen"
     ]
    ]
   },
+  "day": "endlos",
   "color": "#4f9a34",
   "shade": "#5a2a10",
   "top": true,
@@ -3625,7 +3634,7 @@
   "title": "Löschzug",
   "category": "Action",
   "path": "games/action/loeschzug.html",
-  "info": "Halt den Wasserstrahl aufs Feuer und hol die Katzen heil aus dem Haus.",
+  "info": "Halt den Wasserstrahl aufs Feuer, hol die Katzen aus dem Haus und vertreib den Drachen vom Dach.",
   "cover": "games/action/loeschzug.webp",
   "wide": "games/action/loeschzug-breit.webp",
   "logo": "games/action/loeschzug-schrift.webp",
@@ -3634,11 +3643,16 @@
    "unit": "Punkte",
    "modes": [
     [
+     "endlos",
+     "Nachtschicht"
+    ],
+    [
      "gesamt",
      "Alle Level"
     ]
    ]
   },
+  "day": "endlos",
   "color": "#d2342a",
   "shade": "#7a1410",
   "top": true,
@@ -4717,7 +4731,7 @@
   "title": "Pinguinkegeln",
   "category": "Geschick",
   "path": "games/geschick/pinguinkegeln.html",
-  "info": "Eine Kegelbahn auf dem Eis, und die Kegel haben Schals an und ein bisschen Angst.",
+  "info": "Eine Kegelbahn auf dem Eis, und die Kegel haben Schals an und ein bisschen Angst. Am Ende jeder Welt wartet ein Boss.",
   "cover": "games/geschick/pinguinkegeln.webp",
   "wide": "games/geschick/pinguinkegeln-breit.webp",
   "logo": "games/geschick/pinguinkegeln-schrift.webp",
@@ -4732,6 +4746,10 @@
     [
      "party",
      "Endlos"
+    ],
+    [
+     "gesamt",
+     "Alle Level"
     ]
    ]
   },
@@ -5376,7 +5394,7 @@
   "title": "Schanzentag",
   "category": "Geschick",
   "path": "games/geschick/schanzentag.html",
-  "info": "Skispringen mit Absprung, Haltung und Landung auf drei Schanzen.",
+  "info": "Skispringen mit Ringen, Salto und Aufwind. Am Ende springst du gegen einen Drachen.",
   "cover": "games/geschick/schanzentag.webp",
   "wide": "games/geschick/schanzentag-breit.webp",
   "logo": "games/geschick/schanzentag-schrift.webp",
@@ -5399,6 +5417,14 @@
     [
      "adler",
      "Adlerschanze"
+    ],
+    [
+     "endlos",
+     "Tournee"
+    ],
+    [
+     "gesamt",
+     "Alle Level"
     ]
    ]
   },
@@ -5428,7 +5454,7 @@
   "title": "Schattentheater",
   "category": "Puzzle",
   "path": "games/puzzle/schattentheater.html",
-  "info": "Dreh schwebenden Krimskrams, bis sein Schatten auf der Leinwand ein Tier ist.",
+  "info": "Dreh schwebenden Krimskrams, bis sein Schatten ein Tier ist. Wer früh rät, spart Zeit.",
   "cover": "games/puzzle/schattentheater.webp",
   "wide": "games/puzzle/schattentheater-breit.webp",
   "logo": "games/puzzle/schattentheater-schrift.webp",
@@ -5437,11 +5463,16 @@
    "unit": "Punkte",
    "modes": [
     [
+     "endlos",
+     "Lange Nacht"
+    ],
+    [
      "gesamt",
      "Alle Schatten"
     ]
    ]
   },
+  "day": "endlos",
   "color": "#c0562a",
   "shade": "#481b11",
   "top": true,
@@ -6755,7 +6786,7 @@
   "title": "Töpferscheibe",
   "category": "Geschick",
   "path": "games/geschick/toepferscheibe.html",
-  "info": "Forme und bemale Vasen, Krüge und Schalen, bis die Kundschaft strahlt.",
+  "info": "Forme und bemale Vasen, Krüge und Schalen, hol sie rechtzeitig aus dem Ofen und pass auf die Katze auf.",
   "cover": "games/geschick/toepferscheibe.webp",
   "wide": "games/geschick/toepferscheibe-breit.webp",
   "logo": "games/geschick/toepferscheibe-schrift.webp",
@@ -6765,7 +6796,11 @@
    "modes": [
     [
      "laden",
-     "Werkstatt"
+     "Endlos"
+    ],
+    [
+     "gesamt",
+     "Alle Aufträge"
     ]
    ]
   },
