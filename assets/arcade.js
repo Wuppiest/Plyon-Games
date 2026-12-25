@@ -56,6 +56,7 @@ h1{font:500 clamp(26px,min(12.5vmin,calc(150vw/${Math.max(8, ...o.titel.split(' 
 #kraft i{grid-row:1/3;font:normal 34px/1 Figtree;text-align:center;color:var(--a)}#kraft b{font:700 17px/1.2 Figtree,sans-serif}#kraft small{font:500 14px/1.3 Figtree,sans-serif;color:var(--mute)}
 #habe{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-bottom:14px;font-size:14px;color:var(--mute)}
 #hinweis{position:absolute;z-index:2;left:50%;top:8px;translate:-50%;width:max-content;max-width:calc(100% - 16px);padding:7px 12px;background:rgb(5 7 15/.88);color:var(--cream);font-size:15px;line-height:1.35;text-align:center;text-wrap:balance;pointer-events:none;transition:opacity .25s}#hinweis.weg{opacity:0}
+#hinweis.zeile{position:static;translate:none;flex:none;display:grid;align-content:center;height:36px;max-width:none;padding:0 4px;background:none;font-size:14px;line-height:18px;overflow:hidden}#hinweis.zeile.ruhig{color:var(--mute)}
 @media (prefers-reduced-motion:reduce){#text .st .da{animation:none}}
 #pad{display:none;width:100%;gap:8px;padding:0 10px max(10px,env(safe-area-inset-bottom));justify-content:space-between;align-items:end;touch-action:none}
 #pad div{display:flex;gap:8px}
@@ -129,7 +130,7 @@ h1{font:500 clamp(26px,min(12.5vmin,calc(150vw/${Math.max(8, ...o.titel.split(' 
     // Reise: Level geschafft. Ohne Zahl entscheiden die Punkte (level.s) über die Sterne
     geschafft(sterne, t = '') { if (A.lauf !== 'spiel') return; const [a, b] = A.level?.s || [0, 0]; sieg = A.mitte(sterne ?? 1 + (punkte >= a) + (punkte >= b), 1, 3); A.lauf = 'aus'; endText = t; uhr = 60; A.klang('level'); A.funken(A.W / 2, A.H * .4, ['#ffd166', o.farbe || '#6fe8d5', '#fff'], 50, 4); for (const k of taste) loslassen(k); },
     ziel(ist, soll) { if (!A.level) return; werte.rekord && (werte.rekord.textContent = `${Math.min(ist, soll)}/${soll}`); },
-    hinweis(t, dauer = 280) { tipp.innerHTML = jeNachGeraet(t); tipp.className = t ? '' : 'weg'; tippUhr = dauer; },
+    hinweis(t, dauer = 280) { tippUhr = dauer; tippZeigen(t); },
     // Eine von drei Kräften aussuchen, das Spiel steht so lange still
     waehle(dann, titelText = 'Such dir was aus') {
       const L = Object.entries(o.kraefte || {}).filter(([k, v]) => (A.kraft[k] || 0) < (v.max ?? 1) && !(v.wenn && !v.wenn())), drei = []; while (L.length && drei.length < 3) drei.push(L.splice(Math.random() * L.length | 0, 1)[0]);
@@ -146,12 +147,16 @@ h1{font:500 clamp(26px,min(12.5vmin,calc(150vw/${Math.max(8, ...o.titel.split(' 
     pause() { if (A.lauf !== 'spiel') return; A.lauf = 'pause'; taste.clear(); zeigMenue('Pause', o.pausenText?.() ?? `Punkte: <b>${punkte}</b>`, 'Weiter'); modi.hidden = reise.hidden = true; zeigKraft(); },
   };
   const loslassen = k => { taste.delete(k); };
+  // Hinweis in einer eigenen Zeile über dem Feld, damit er nichts verdeckt. Danach steht dort ruhig die Aufgabe. Nur auf sehr flachen Bildschirmen liegt er kurz im Bild
+  let zeile = false;
+  function tippZeigen(t) { const l = !t && zeile && A.level; tipp.innerHTML = l ? `Level ${l.name}: ${jeNachGeraet(l.ziel || '')}` : jeNachGeraet(t); tipp.className = (zeile ? 'zeile ' : '') + (t ? '' : l ? 'ruhig' : 'weg'); }
 
   addEventListener('plyon:finger', () => groesse());
   function groesse() {
-    const padH = pad.children.length && matchMedia('(pointer:coarse)').matches && innerHeight > innerWidth ? 88 : 0, bw = innerWidth - 20, bh = innerHeight - 46 - 34 - padH - (o.wahlHoehe ? o.wahlHoehe + 14 : 0);
+    if (!feld.isConnected) return; const eigen = LEVEL.length > 0 && innerHeight >= 560; if (eigen !== zeile) { zeile = eigen; if (eigen) feld.before(tipp); else feld.append(tipp); tipp.classList.toggle('zeile', eigen); }
+    const padH = pad.children.length && matchMedia('(pointer:coarse)').matches && innerHeight > innerWidth ? 88 : 0, bw = innerWidth - 20, bh = innerHeight - 46 - 34 - padH - (o.wahlHoehe ? o.wahlHoehe + 14 : 0) - (zeile ? 46 : 0);
     if (A.lauf === 'menu' || !A.W) { let [w, h] = [o.w, o.h]; if (o.flaeche) { const [a, b] = o.form || [.62, 1.5], v = A.mitte(bw / bh, a, b); w = Math.round(Math.sqrt(o.flaeche * v) / 2) * 2; h = Math.round(w / v / 2) * 2; } if (w !== A.W || h !== A.H) { A.W = cv.width = w; A.H = cv.height = h; o.masse?.(); } }
-    const s = Math.min(bw / A.W, bh / A.H, o.maxMal || 4); feld.style.width = A.W * s + 'px'; feld.style.height = A.H * s + 'px'; kopf.style.width = Math.min(bw, Math.max(A.W * s, 340)) + 'px'; if (o.wahlHoehe) { wahl.style.width = Math.min(bw, Math.max(A.W * s + 8, 340), 640) + 'px'; wahl.style.height = o.wahlHoehe + 'px'; }
+    const s = Math.min(bw / A.W, bh / A.H, o.maxMal || 4); feld.style.width = A.W * s + 'px'; feld.style.height = A.H * s + 'px'; kopf.style.width = tipp.style.width = Math.min(bw, Math.max(A.W * s, 340)) + 'px'; if (!zeile) tipp.style.width = ''; if (o.wahlHoehe) { wahl.style.width = Math.min(bw, Math.max(A.W * s + 8, 340), 640) + 'px'; wahl.style.height = o.wahlHoehe + 'px'; }
   }
   function zeigMenue(t, x, k) { titel.textContent = t; text.innerHTML = x; los.textContent = k; menu.hidden = false; menu.scrollTop = 0; modi.hidden = !o.modi; reise.hidden = !LEVEL.length || modus !== 'reise'; kraft.hidden = habe.hidden = true; los.hidden = !k; }
   function zeigKraft() { const L = Object.entries(A.kraft); habe.hidden = !L.length; habe.replaceChildren(...L.map(([k, n]) => el('span', { textContent: `${o.kraefte[k].b || ''} ${o.kraefte[k].n}${n > 1 ? ' ' + n : ''}` }))); }
@@ -164,8 +169,8 @@ h1{font:500 clamp(26px,min(12.5vmin,calc(150vw/${Math.max(8, ...o.titel.split(' 
   const vorschau = () => { const l = LEVEL[nr]; if (modus === 'reise' && l && A.lauf === 'menu') { los.textContent = 'Spielen'; titel.textContent = o.titel; text.innerHTML = `<strong>Level ${l.name}:</strong> ${jeNachGeraet(l.ziel || '')}`; } };
   function neu() {
     punkte = 0; teile = []; spruch = []; ruettel = 0; blitz = null; A.jubel = false; A.t = 0; taste.clear(); Object.assign(A.zeiger, { da: false, neu: false, bewegt: -99 });
-    A.kraft = {}; A.level = modus === 'reise' ? LEVEL[nr] : null; A.nr = nr; sieg = 0; A.hinweis('', 0); if (werte.rekord) werte.rekord.previousSibling.textContent = A.level ? 'Ziel' : anzeige.rekord;
-    vorher = rekord(); A.zeig('punkte', 0); A.zeig('rekord', A.level ? A.level.name : vorher); o.start(modus);
+    A.kraft = {}; A.level = modus === 'reise' ? LEVEL[nr] : null; A.nr = nr; sieg = 0; if (werte.rekord) werte.rekord.previousSibling.textContent = A.level ? 'Ziel' : anzeige.rekord;
+    A.hinweis('', 0); vorher = rekord(); A.zeig('punkte', 0); A.zeig('rekord', A.level ? A.level.name : vorher); o.start(modus);
   }
   function beginne() {
     try { ac ??= new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch { /* kein Ton */ }
@@ -181,7 +186,7 @@ h1{font:500 clamp(26px,min(12.5vmin,calc(150vw/${Math.max(8, ...o.titel.split(' 
     A.t++;
     for (const p of teile) { p.x += p.vx; p.y += p.vy; p.vx *= .97; p.vy = p.vy * .97 + p.fall; p.z--; } teile = teile.filter(p => p.z > 0);
     for (const p of spruch) { p.y -= .35; p.z--; } spruch = spruch.filter(p => p.z > 0);
-    if (tippUhr > 0 && A.lauf === 'spiel' && !--tippUhr) tipp.className = 'weg'; if (ruettel > 0) ruettel--; if (blitz && --blitz.z <= 0) blitz = null;
+    if (tippUhr > 0 && A.lauf === 'spiel' && !--tippUhr) tippZeigen(''); if (ruettel > 0) ruettel--; if (blitz && --blitz.z <= 0) blitz = null;
     if (A.lauf === 'spiel') { o.schritt(); A.zeiger.neu = false; }
     else if (A.lauf === 'aus' && --uhr <= 0) { A.lauf = 'menu'; A.hinweis('', 0); if (A.level) return reiseEnde(); const r = rekord(); parent.postMessage({ type: 'plyon:score', score: punkte, mode: modus }, '*'); // Bestenliste, siehe games/bestenlisten.txt
       zeigMenue(o.endTitel?.(punkte) || (punkte > vorher ? 'Neuer Rekord!' : 'Vorbei'), `${endText ? endText + '<br>' : ''}Punkte: <b>${punkte}</b> &nbsp; Rekord: <b>${r}</b>`, 'Nochmal'); los.focus({ preventScroll: true }); }
