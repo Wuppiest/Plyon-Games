@@ -110,4 +110,4 @@ Brettspiele, mit `assets/tisch.js`:
 
 ## Vertieft (Reise mit 18 Leveln, Bosse, Kräfte im endlosen Modus)
 
-Fertig: gestern-ich, sprungtuch, mondrettung, bumerang, ikarus, zwoelf-uhr, perlentaucher, lavalampe, schattenlauf, pollenflug, kerzenwache, flohzirkus, tintenlinie
+Fertig: gestern-ich, sprungtuch, mondrettung, bumerang, ikarus, zwoelf-uhr, perlentaucher, lavalampe, schattenlauf, pollenflug, kerzenwache, flohzirkus, tintenlinie, blitzfaenger, strudel, sternenfischer, geisterbahn, ameisenstrasse, laserputzer, doppelgaenger, wellenreiter, tauziehen, liftboy, tablett, extrablatt, seiltanz, schluesseldienst.
