@@ -53,7 +53,7 @@ export function report(g, data, stage) {
   if (!hasBoard(g)) return;
   if (g.board.low) lows.add(g.id);
   adopt();
-  const { board } = g, mode = board.modes ? String(data.mode ?? '') : '', score = Math.round(data.score);
+  const { board } = g, has = m => board.modes.some(x => x[0] === m), sent = String(data.mode ?? ''), mode = board.modes ? has(sent) || !has('') ? sent : '' : '', score = Math.round(data.score);
   if (!(score >= 1 && score <= 1e9) || board.modes && !board.modes.some(m => m[0] === mode)) return;
   seen.set(g.id, mode);
   const old = mine()[`${g.id}|${mode}`], beats = o => !o || (board.low ? score < o.score : score > o.score), today = entryOf(g);
@@ -93,7 +93,7 @@ function note(g, mode, score, stage, record, heute) {
 }
 
 const rows = (board, list) => list.map((s, i) => el('li', { className: s.mine ? 'mine' : '' }, el('b', { textContent: i + 1 }), el('span', { textContent: s.name }), el('b', { textContent: show(board, s.score) })));
-const modeOf = (g, m) => g.board.modes?.length > 1 ? g.board.modes.find(x => x[0] === m)?.[1] ?? '' : '';
+const modeOf = (g, m) => g.board.modes?.find(x => x[0] === m)?.[1] ?? '';
 // Restzeit und was zählt, läuft mit
 function clock(g, d) {
   const p = el('p', { className: 'day-rest' }), name = modeOf(g, d.mode), paint = () => { p.textContent = [rest(), name && `es zählt „${name}“`].filter(Boolean).join(', '); };

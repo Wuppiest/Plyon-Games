@@ -11,42 +11,73 @@
 <body>
 <script>
 // Vom Mutterschiff runter zum Mond, Leute einsammeln, wieder hoch und andocken. Alles mit knappem Treibstoff.
-let ich, leute, plaetze, brocken, tag, leben, boden, geholt, mutter, landung, stern;
-const G = .017, SCHUB = .046, SEITE = .03, A = Arcade({
+let boss, schuesse, G, wind, kisten, ich, leute, plaetze, brocken, tag, leben, boden, geholt, mutter, landung, stern;
+const SCHUB = .046, SEITE = .03, A = Arcade({
   name: 'mondrettung', titel: 'Mondrettung', farbe: '#6fc8ff', flaeche: 86000, form: [.62, 1.3], pad: 'ArrowLeft ArrowRight | ArrowUp=Schub',
   hilfe: 'Lande weich auf den gelben Plätzen, lass die Astronauten einsteigen und dock oben am Mutterschiff wieder an. {Pfeil hoch gibt Schub, links und rechts lenken.|Rechts Schub, links lenken.} Zu schnell aufsetzen, und es knallt.',
   anzeige: { punkte: 'Punkte', tag: 'Einsatz', leben: 'Schiffe', rekord: 'Rekord' },
-  start() { tag = 0; leben = 3; A.zeig('leben', 3); neuerEinsatz(); },
+  sterne: 'Für 3 Sterne muss dein Schiff heil bleiben.', endlos: 'Jeder Einsatz wird schwerer',
+  reise: [
+    { n: 'Der Mond', level: [
+      { ziel: 'Hol den Astronauten', m: 1, l: 1, b: 60, br: 0, tipp: 'Bleib langsam! Unten weich aufsetzen, einsteigen lassen, oben wieder andocken.' }, { ziel: 'Hol beide Astronauten', m: 2, l: 1, b: 50, br: 0, tipp: 'Wer beide auf einmal holt, bekommt viel mehr Punkte.' },
+      { ziel: 'Hol alle drei', m: 3, l: 1, b: 44, br: 2, tipp: 'Neu: Brocken fliegen quer.' }, { ziel: 'Bring 2 Kisten runter', m: 2, l: 0, k: 2, b: 50, br: 0, tipp: 'Neu: Fracht am Seil. Sie schaukelt! Lass sie sanft auf einen gelben Platz ab.' },
+      { ziel: 'Hol vier Leute mit wenig Tank', m: 2, l: 2, b: 40, br: 1, tank: .6 }, { ziel: 'Bring 2 Kisten, hol 3 Leute', m: 3, l: 1, k: 2, b: 38, br: 3 }] },
+    { n: 'Der Mars', g: 1, level: [
+      { ziel: 'Hol beide Leute', m: 2, l: 1, b: 48, br: 0, g: 1.3, tipp: 'Der Mars zieht stärker. Fang früher an zu bremsen.' }, { ziel: 'Hol alle drei im Sandsturm', m: 3, l: 1, b: 44, br: 0, g: 1.25, w: .011, tipp: 'Neu: Der Sturm schiebt dich. Der Sand zeigt, wohin.' },
+      { ziel: 'Hol vier Leute vom Rover', m: 2, l: 2, b: 46, br: 1, g: 1.2, rover: 1, tipp: 'Neu: Der Rover fährt. Lande im selben Tempo.' }, { ziel: 'Bring 3 Kisten durch den Sturm', m: 2, l: 0, k: 3, b: 46, br: 0, g: 1.2, w: .008 },
+      { ziel: 'Hol fünf Leute', m: 3, l: 2, b: 40, br: 3, g: 1.25, w: .008, tank: .8 }, { ziel: 'Bring 3 Kisten, hol 4 Leute', m: 3, l: 2, k: 3, b: 38, br: 3, g: 1.2, rover: 1 }] },
+    { n: 'Der Eismond', g: 2, level: [
+      { ziel: 'Hol alle drei', m: 3, l: 1, b: 46, br: 0, g: .7, eis: 1, tipp: 'Neu: Eis! Nach dem Aufsetzen rutschst du noch ein Stück.' }, { ziel: 'Hol drei Leute unter Beschuss', m: 3, l: 1, b: 44, br: 0, g: .8, kan: 1, tipp: 'Neu: Eine alte Kanone. Der rote Strich zeigt, wohin sie gleich schießt.' },
+      { ziel: 'Bring 3 Kisten runter', m: 3, l: 0, k: 3, b: 40, br: 2, g: .75, eis: 1 }, { ziel: 'Hol fünf Leute', m: 3, l: 2, b: 40, br: 2, g: .8, kan: 1, eis: 1, tank: .8 },
+      { ziel: 'Bring 2 Kisten, hol 5 Leute', m: 3, l: 2, k: 2, b: 36, br: 3, g: .85, kan: 2, w: .006 }, { ziel: 'Wirf 4 Kisten auf die Eiskrake', m: 1, l: 0, k: 9, b: 40, br: 0, g: .8, chef: 4, tipp: 'Die Eiskrake spuckt Eis. Lass ihr die Kisten auf den Kopf fallen: Schaukel sie einfach dagegen.' }] },
+  ],
+  kraefte: {
+    tank: { n: 'Großer Tank', t: 'Der Treibstoff hält länger', b: '+', max: 3 }, beine: { n: 'Federbeine', t: 'Du darfst härter aufsetzen', b: '\u2193', max: 3 }, schild: { n: 'Schutzschild', t: 'Hält einen Treffer ab', b: 'O', max: 2 },
+    seil: { n: 'Fangarm', t: 'Astronauten springen schon, wenn du nah dran bist', b: '', max: 1 }, prall: { n: 'Prämie', t: 'Jede Rettung bringt ein Viertel mehr', b: '\u25c6', max: 4 }, herz: { n: 'Ersatzschiff', t: 'Ein Schiff mehr', b: '', max: 3 },
+  },
+  kraftNeu(k) { if (k === 'herz') { A.maxLeben = Math.max(3, ++leben); A.zeig('leben', leben); } },
+  start() { A.maxLeben = 3; schuesse = []; boss = null; mutter = null; tag = 0; leben = 3; A.zeig('leben', 3); neuerEinsatz(); },
   schritt() {
     mutter.x += mutter.v; if (mutter.x < 46 || mutter.x > A.W - 46) mutter.v *= -1;
     for (const b of brocken) { b.x += b.v; b.d += b.v * .03; if (b.x < -20) b.x = A.W + 18; if (b.x > A.W + 20) b.x = -18; }
+    wind = L().w ? Math.sin(A.t / 300) * L().w : 0; if (wind && A.t % 3 === 0) A.funken(wind > 0 ? 0 : A.W, A.zahl(40, A.H * .8), ['#d98a5a', '#a8603c'], 1, .1, 0);
+    for (const p of plaetze) if (p.rover) { p.x += p.v; if (p.x < p.x0 - 26 || p.x > p.x0 + 26) p.v *= -1; for (const l of leute) if (l.p === p && !l.drin) { l.x += p.v; l.x0 += p.v; } }
+    schiessen(); for (const s of schuesse) { s.x += s.vx; s.y += s.vy; s.z--; } schuesse = schuesse.filter(s => s.z > 0);
     if (ich.tot > 0) { if (!--ich.tot) { if (!leben) return; ansSchiff(); } return; }
     const schub = A.hoch || A.taste.has('Space'); ich.feuer = 0; ich.seite = 0;
-    if (ich.dock) { ich.x = mutter.x; ich.y = 38; ich.tank = Math.min(1, ich.tank + .012); if (ich.warte > 0) ich.warte--; else if (schub || A.runter || A.links || A.rechts) { ich.dock = false; ich.vx = mutter.v; ich.vy = .3; ich.los = 40; A.ton(180, .3, 'sawtooth', .06, 90); } return; }
+    if (ich.dock) { ich.x = mutter.x; ich.y = 38; ich.tank = Math.min(L().tank || 1, ich.tank + .012); if (kisten > 0 && !ich.kiste && !ich.last) { ich.kiste = { x: ich.x, y: ich.y + 26, vx: 0, vy: 0 }; } if (ich.kiste) { ich.kiste.x = ich.x; ich.kiste.y = ich.y + 26; } if (ich.warte > 0) ich.warte--; else if (schub || A.runter || A.links || A.rechts) { ich.dock = false; ich.vx = mutter.v; ich.vy = .3; ich.los = 40; A.ton(180, .3, 'sawtooth', .06, 90); } return; }
     if (ich.los > 0) ich.los--;
     if (ich.platz) {
-      const p = ich.platz, w = leute.find(l => l.p === p && !l.drin); if (w) { const d = ich.x - w.x; w.x += Math.sign(d) * .7; w.lauf = true; if (Math.abs(d) < 3) { w.drin = true; ich.last++; A.klang('extra'); A.sag(ich.x, ich.y - 20, 'An Bord', '#a5ec6a'); } }
+      const p = ich.platz; if (p.rover) ich.x += p.v; if (ich.rutsch) { ich.x += ich.rutsch; ich.rutsch *= .96; if (Math.abs(ich.x - p.x) > p.b / 2 + 4) { ich.platz = null; ich.rutsch = 0; ich.los = 6; return; } if (Math.abs(ich.rutsch) < .05) ich.rutsch = 0; }
+      const  w = leute.find(l => l.p === p && !l.drin); if (w) { const d = ich.x - w.x; w.x += Math.sign(d) * .7; w.lauf = true; if (Math.abs(d) < (A.kraft.seil ? 16 : 3)) { w.drin = true; ich.last++; A.klang('extra'); A.sag(ich.x, ich.y - 20, 'An Bord', '#a5ec6a'); } }
       if (schub && ich.tank > 0) { ich.vy = -.5; ich.platz = null; ich.los = 12; } else return;
     }
-    if (ich.tank > 0) { if (schub) { ich.vy -= SCHUB; ich.tank -= .0013; ich.feuer = 1; if (A.t % 5 === 0) A.rausch(.09, .09, 480); } if (A.links) { ich.vx -= SEITE; ich.tank -= .0004; ich.seite = 1; } if (A.rechts) { ich.vx += SEITE; ich.tank -= .0004; ich.seite = -1; } if (ich.tank < .22 && A.t % 40 === 0) A.ton(880, .08, 'square', .05); } else ich.tank = 0;
-    ich.vy += G; ich.vx *= .994; ich.x += ich.vx; ich.y += ich.vy; if (ich.x < 8) { ich.x = 8; ich.vx = .3; } if (ich.x > A.W - 8) { ich.x = A.W - 8; ich.vx = -.3; } if (ich.y < 12) { ich.y = 12; ich.vy = .2; }
+    if (ich.tank > 0) { if (schub) { ich.vy -= SCHUB; ich.tank -= .0013 * SPAR(); ich.feuer = 1; if (A.t % 5 === 0) A.rausch(.09, .09, 480); } if (A.links) { ich.vx -= SEITE; ich.tank -= .0004; ich.seite = 1; } if (A.rechts) { ich.vx += SEITE; ich.tank -= .0004; ich.seite = -1; } if (ich.tank < .22 && A.t % 40 === 0) A.ton(880, .08, 'square', .05); } else ich.tank = 0;
+    ich.vy += G * (1 + ich.last * .06); ich.vx += wind; ich.vx *= .994; ich.x += ich.vx; ich.y += ich.vy; if (ich.x < 8) { ich.x = 8; ich.vx = .3; } if (ich.x > A.W - 8) { ich.x = A.W - 8; ich.vx = -.3; } if (ich.y < 12) { ich.y = 12; ich.vy = .2; }
     if (ich.feuer) A.funken(ich.x, ich.y + 9, ['#ffd166', '#ff9a3d'], 1, 1, .06);
     if (stern && Math.hypot(stern.x - ich.x, stern.y - ich.y) < 15) { ich.tank = Math.min(1, ich.tank + .4); A.klang('extra'); A.plus(15, stern.x, stern.y - 10, '#6fe8d5'); A.sag(stern.x, stern.y + 8, 'Treibstoff', '#6fe8d5'); stern = null; }
-    for (const b of brocken) if (Math.hypot(b.x - ich.x, b.y - ich.y) < b.r + 6) return kaputt('Ein Brocken!');
+    for (const b of brocken) if (Math.hypot(b.x - ich.x, b.y - ich.y) < b.r + 6) { if (schild(b.x, b.y)) { b.x = -18; break; } return kaputt('Ein Brocken!'); }
+    for (const s of schuesse) if (Math.hypot(s.x - ich.x, s.y - ich.y) < 9) { s.z = 0; if (schild(s.x, s.y)) break; return kaputt('Getroffen!'); }
+    if (boss && Math.hypot(boss.x - ich.x, boss.y - ich.y) < 24) return kaputt('Zu nah an der Krake!');
+    if (ich.kiste && fracht()) return;
     if (!ich.los && Math.abs(ich.x - mutter.x) < 17 && ich.y < 46 && ich.y > 24) {
       if (Math.hypot(ich.vx - mutter.v, ich.vy) > 1.5) return kaputt('Zu schnell angedockt!'); ich.dock = true; ich.warte = 24; ich.vx = ich.vy = 0; A.ton(330, .1); A.ton(495, .14, 'square', .06, 0, .09);
-      if (ich.last) { const n = ich.last; geholt += n; ich.last = 0; A.plus(50 * n * n + Math.round(ich.tank * 40), mutter.x, 66, '#a5ec6a'); if (n > 1) A.sag(mutter.x, 82, `${n} auf einmal!`, '#ffd166'); A.klang('level'); if (leute.every(l => l.drin)) { A.sag(A.W / 2, A.H * .4, 'Alle gerettet!', '#a5ec6a', 18, 90); A.plus(100); if (tag % 3 === 0 && leben < 3) { leben++; A.zeig('leben', leben); } neuerEinsatz(); } } return;
+      if (ich.last) { const n = ich.last; geholt += n; ich.last = 0; A.plus(Math.round((50 * n * n + ich.tank * 40) * (1 + (A.kraft.prall || 0) * .25)), mutter.x, 66, '#a5ec6a'); if (n > 1) A.sag(mutter.x, 82, `${n} auf einmal!`, '#ffd166'); A.klang('level'); ziele(); if (A.lauf === 'spiel' && !A.level && leute.every(l => l.drin) && !kisten) { A.sag(A.W / 2, A.H * .4, 'Alle gerettet!', '#a5ec6a', 18, 90); A.plus(100); if (tag % 3 === 0 && leben < 3) { leben++; A.zeig('leben', leben); } neuerEinsatz(); } } return;
     }
     const p = plaetze.find(p => Math.abs(p.x - ich.x) < p.b / 2 + 3 && ich.y + 9 >= p.y && ich.y < p.y);
-    if (p) { const v = ich.vy; if (v > .85 || Math.abs(ich.vx) > .7) return kaputt(v > .85 ? 'Zu schnell!' : 'Zu schräg!'); ich.y = p.y - 9; ich.vx = ich.vy = 0; ich.platz = p; const sanft = v < .4; A.klang('treffer', 4); if (!p.war) { p.war = true; A.plus(sanft ? 25 : 10, ich.x, p.y - 24, sanft ? '#6fe8d5' : '#ffd166'); if (sanft) A.sag(ich.x, p.y - 38, 'Butterweich', '#6fe8d5'); } A.funken(ich.x, p.y, '#7d92cc', 10, 1.4); return; }
+    if (p) { const v = ich.vy; const F = 1 + (A.kraft.beine || 0) * .22, vx = ich.vx - (p.rover ? p.v : 0); if (v > .85 * F || Math.abs(vx) > .75 * F) return kaputt(v > .85 * F ? 'Zu schnell!' : 'Zu schräg!'); ich.rutsch = L().eis ? ich.vx * 1.6 : 0; ich.y = p.y - 9; ich.vx = ich.vy = 0; ich.platz = p; const sanft = v < .4; A.klang('treffer', 4); if (!p.war) { p.war = true; A.plus(sanft ? 25 : 10, ich.x, p.y - 24, sanft ? '#6fe8d5' : '#ffd166'); if (sanft) A.sag(ich.x, p.y - 38, 'Butterweich', '#6fe8d5'); } A.funken(ich.x, p.y, '#7d92cc', 10, 1.4); return; }
     if (ich.y + 7 > hoehe(ich.x)) kaputt('Bruchlandung!');
   },
   male(g) {
     const W = A.W, H = A.H; A.sterne(70); A.kreis(W * .8, H * .3, 21, '#2f7fe0'); A.kreis(W * .8 - 4, H * .3 - 4, 15, '#4f9fe8'); g.fillStyle = '#6cc04a'; g.fillRect(W * .8 - 13, H * .3 - 8, 11, 6); g.fillRect(W * .8 + 2, H * .3 + 2, 9, 8); g.fillStyle = '#fff'; g.fillRect(W * .8 - 6, H * .3 - 16, 10, 3); g.fillRect(W * .8 + 4, H * .3 - 6, 10, 2);
-    for (let x = 0; x < W; x += 2) { const y = hoehe(x); g.fillStyle = '#d5def2'; g.fillRect(x, y, 2, 2); g.fillStyle = '#8b97b8'; g.fillRect(x, y + 2, 2, 5); g.fillStyle = '#5b678c'; g.fillRect(x, y + 7, 2, H); } for (let i = 0; i < 16; i++) { const x = i * 47 % W, y = hoehe(x) + 16 + i * 29 % 40; g.fillStyle = '#4a5578'; g.fillRect(x, y, 11, 4); g.fillStyle = '#75819f'; g.fillRect(x + 1, y + 3, 9, 2); }
-    for (const p of plaetze) { g.fillStyle = '#05070f'; g.fillRect(p.x - p.b / 2 - 1, p.y - 1, p.b + 2, 6); g.fillStyle = '#ffd166'; g.fillRect(p.x - p.b / 2, p.y, p.b, 4); g.fillStyle = '#d9891f'; for (let i = 0; i < p.b; i += 8) g.fillRect(p.x - p.b / 2 + i, p.y + 1, 4, 3); if (A.t % 40 < 20) { g.fillStyle = '#ff5a5f'; g.fillRect(p.x - p.b / 2 - 1, p.y - 4, 3, 3); g.fillRect(p.x + p.b / 2 - 2, p.y - 4, 3, 3); } }
+    const FB = [['#d5def2', '#8b97b8', '#5b678c'], ['#ffc08a', '#d97a4a', '#8a4630'], ['#ffffff', '#a8dcf5', '#4f86b8']][A.level ? A.level.welt : (tag - 1) / 3 % 3 | 0];
+    for (let x = 0; x < W; x += 2) { const y = hoehe(x); g.fillStyle = FB[0]; g.fillRect(x, y, 2, 2); g.fillStyle = FB[1]; g.fillRect(x, y + 2, 2, 5); g.fillStyle = FB[2]; g.fillRect(x, y + 7, 2, H); } for (let i = 0; i < 16; i++) { const x = i * 47 % W, y = hoehe(x) + 16 + i * 29 % 40; g.globalAlpha = .3; g.fillStyle = '#05070f'; g.fillRect(x, y, 11, 4); g.fillStyle = '#fff'; g.fillRect(x + 1, y + 3, 9, 1); g.globalAlpha = 1; }
+    for (const p of plaetze) { if (p.rover) { A.kreis(p.x - p.b / 2 + 5, p.y + 7, 4, '#05070f'); A.kreis(p.x + p.b / 2 - 5, p.y + 7, 4, '#05070f'); A.kreis(p.x, p.y + 7, 4, '#05070f'); } if (p.kan) { const a = p.kan.a; A.kreis(p.kan.x, p.kan.y, 7, '#5b678c'); A.linie(p.kan.x, p.kan.y, p.kan.x + Math.cos(a) * 12, p.kan.y + Math.sin(a) * 12, '#d5def2', 3); if (p.kan.t < 50) for (let i = 14; i < 260; i += 9) { g.fillStyle = '#ff5a5f'; g.fillRect(p.kan.x + Math.cos(a) * i, p.kan.y + Math.sin(a) * i, 2, 2); } } g.fillStyle = '#05070f'; g.fillRect(p.x - p.b / 2 - 1, p.y - 1, p.b + 2, 6); g.fillStyle = '#ffd166'; g.fillRect(p.x - p.b / 2, p.y, p.b, 4); g.fillStyle = '#d9891f'; for (let i = 0; i < p.b; i += 8) g.fillRect(p.x - p.b / 2 + i, p.y + 1, 4, 3); if (A.t % 40 < 20) { g.fillStyle = '#ff5a5f'; g.fillRect(p.x - p.b / 2 - 1, p.y - 4, 3, 3); g.fillRect(p.x + p.b / 2 - 2, p.y - 4, 3, 3); } }
     for (const l of leute) if (!l.drin) { A.setz(B.astro, l.x, l.p.y - 7 - (l.lauf ? A.t >> 2 & 1 : Math.max(0, Math.sin(A.t / 9 + l.x) * 3)), 0, 1.6); if (!l.lauf && A.t % 90 < 40) A.schrift('Hier!', l.x, l.p.y - 24, '#f3e9d2', 11); }
     for (const b of brocken) { A.kreis(b.x, b.y, b.r, '#5b4a44'); A.kreis(b.x - 1, b.y - 1, b.r - 2, '#8a7268'); g.fillStyle = '#5b4a44'; g.fillRect(b.x + Math.cos(b.d) * b.r * .4 - 1, b.y + Math.sin(b.d) * b.r * .4 - 1, 3, 3); g.fillRect(b.x + Math.cos(b.d + 2.4) * b.r * .55 - 1, b.y + Math.sin(b.d + 2.4) * b.r * .55 - 1, 2, 2); }
+    for (const s of schuesse) { A.kreis(s.x, s.y, 4, s.eis ? '#6fc8ff' : '#ff5a5f'); A.kreis(s.x - 1, s.y - 1, 2, '#fff'); }
+    if (boss) { const b = boss, w = Math.sin(A.t / 14); for (const s of [-1, 1]) for (let i = 0; i < 9; i++) A.kreis(b.x + s * (14 + i * 4), b.y + 12 - Math.sin(i / 3 + A.t / 16) * 6 - i * 1.4, 5 - i * .4, i % 2 ? '#7a4fd0' : '#9a6cf0'); A.kreis(b.x, b.y, 17, '#5a35a8'); A.kreis(b.x, b.y - 2, 15, b.au > 0 ? '#ff9bb0' : '#8f63e0'); for (const s of [-6, 6]) { A.kreis(b.x + s, b.y - 3, 4, '#fff'); A.kreis(b.x + s + Math.sign(ich.x - b.x), b.y - 3 + Math.sign(ich.y - b.y), 2, '#0b1020'); } g.fillStyle = '#2b1650'; g.fillRect(b.x - 5, b.y + 6, 10, 3 + w); A.balken(W / 2 - 60, H - 12, 120, 5, b.hp / b.voll, '#b48cff'); }
+    if (ich.kiste && !(ich.tot > 0)) { const k = ich.kiste; A.linie(ich.x, ich.y + 8, k.x, k.y - 5, '#7d92cc'); A.setz(B.kiste, k.x, k.y, 0, 2); }
     if (stern) { A.ring(stern.x, stern.y, 10 + Math.sin(A.t / 8) * 2, '#2fb5a8'); A.setz(B.tank, stern.x, stern.y, 0, 2); }
     A.setz(B.mutter, mutter.x, 20, 0, 2); if (A.t % 30 < 15) { g.fillStyle = '#a5ec6a'; g.fillRect(mutter.x - 13, 27, 3, 2); g.fillRect(mutter.x + 11, 27, 3, 2); }
     if (!(ich.tot > 0)) { if (ich.feuer) { const h = 6 + A.t % 3 * 3; g.fillStyle = '#ff9a3d'; g.fillRect(ich.x - 3, ich.y + 7, 6, h); g.fillStyle = '#ffd166'; g.fillRect(ich.x - 1, ich.y + 7, 3, h - 3); } if (ich.seite) { g.fillStyle = '#d5def2'; g.fillRect(ich.x + (ich.seite > 0 ? 9 : -14), ich.y - 1, 5, 2); } A.setz(B.schiff, ich.x, ich.y, ich.vx * .12, 2); for (let i = 0; i < ich.last; i++) { g.fillStyle = '#a5ec6a'; g.fillRect(ich.x - 5 + i * 5, ich.y - 14, 3, 3); } }
@@ -55,19 +86,35 @@ const G = .017, SCHUB = .046, SEITE = .03, A = Arcade({
   },
 });
 const B = {
+  kiste: A.bild(['nnnnnn', 'nNnnNn', 'nnNNnn', 'nnNNnn', 'nNnnNn', 'nnnnnn']),
   schiff: A.bild(['...sss...', '..sbbbs..', '..sbwbs..', '.sssssss.', '.sSsrsSs.', '.sSsssSs.', '..SSSSS..', '.S.....S.', 'SS.....SS']), astro: A.bild(['.www.', 'wbbbw', 'wbbbw', '.www.', 'wwoww', 'wwwww', '.w.w.', '.S.S.']), tank: A.bild(['.tt.', 'tttt', 'twtT', 'tttT', 'tttT', '.TT.']),
   mutter: A.bild(['........ssssssss........', '......ssbbsbbsbbss......', '..ssssssssssssssssssss..', 'sssSssSssSssSssSssSssSss', '.SSSSSSSSSSSSSSSSSSSSSS.', '...SSSS..SSSSSS..SSSS...']),
 };
 const hoehe = x => { const i = A.mitte(x / A.W * (boden.length - 1), 0, boden.length - 1.001), k = i | 0; return boden[k] + (boden[k + 1] - boden[k]) * (i - k); };
-function ansSchiff() { ich = { x: mutter.x, y: 38, vx: 0, vy: 0, tank: 1, dock: true, warte: 20, last: 0, los: 0 }; }
+const L = () => A.level || {}, SPAR = () => 1 / (1 + (A.kraft.tank || 0) * .3);
+const schild = (x, y) => { if (!(A.kraft.schild > 0)) return false; A.kraft.schild--; A.klang('treffer', -3); A.funken(x, y, ['#6fc8ff', '#fff'], 26, 3); A.sag(ich.x, ich.y - 20, 'Schild!', '#6fc8ff'); return true; };
+function fracht() {
+  const k = ich.kiste; k.vy += G; k.vx = k.vx * .99 + wind; k.x += k.vx; k.y += k.vy; const a = k.x - ich.x, b = k.y - ich.y, d = Math.hypot(a, b) || 1; if (d > 26) { const z = d - 26; k.x -= a / d * z; k.y -= b / d * z; k.vx -= a / d * z * .9; k.vy -= b / d * z * .9; ich.vx += a / d * z * .05; ich.vy += b / d * z * .05; }
+  if (boss && Math.hypot(boss.x - k.x, boss.y - k.y) < 23) { ich.kiste = null; boss.hp--; boss.au = 30; kisten--; A.klang('boom'); A.ruettel(8); A.funken(k.x, k.y, ['#a88d66', '#b48cff', '#fff'], 34, 3); A.plus(60, k.x, k.y - 20); ich.vy -= .5; if (boss.hp <= 0) { A.plus(300, A.W / 2, A.H * .4); boss = null; A.geschafft(leben, 'Die Eiskrake taucht ab!'); return true; } return false; }
+  for (const b of brocken) if (Math.hypot(b.x - k.x, b.y - k.y) < b.r + 5) { ich.kiste = null; A.funken(k.x, k.y, '#a88d66', 24, 3); A.klang('boom'); A.sag(k.x, k.y, 'Kiste kaputt', '#ff9bb0'); return false; }
+  const p = plaetze.find(p => !boss && Math.abs(p.x - k.x) < p.b / 2 && k.y + 6 >= p.y && k.y < p.y + 2);
+  if (p) { if (k.vy > 1.5) { ich.kiste = null; A.funken(k.x, k.y, '#a88d66', 24, 3); A.klang('boom'); A.sag(k.x, k.y - 10, 'Zu hart!', '#ff9bb0'); return false; } ich.kiste = null; kisten--; A.klang('extra'); A.plus(60, k.x, k.y - 14, '#a5ec6a'); p.voll = (p.voll || 0) + 1; ziele(); return A.lauf !== 'spiel'; }
+  if (k.y + 5 > hoehe(k.x)) { k.y = hoehe(k.x) - 5; if (k.vy > 1.2) { ich.kiste = null; A.funken(k.x, k.y, '#a88d66', 24, 3); A.klang('boom'); A.sag(k.x, k.y - 10, 'Kiste kaputt', '#ff9bb0'); } k.vy = 0; k.vx *= .8; } return false;
+}
+function schiessen() {
+  if (boss) { if (boss.au > 0) boss.au--; if (--boss.t <= 0 && !ich.dock && !(ich.tot > 0)) { boss.t = 220 - (1 - boss.hp / boss.voll) * 70; const a = Math.atan2(ich.y - boss.y, ich.x - boss.x); for (const q of boss.hp < boss.voll / 2 ? [-.25, .25] : [0]) schuesse.push({ x: boss.x, y: boss.y - 14, vx: Math.cos(a + q) * 1.1, vy: Math.sin(a + q) * 1.1, z: 300, eis: 1 }); A.klang('schuss'); } }
+  for (const p of plaetze) if (p.kan) { const k = p.kan; if (k.t > 50 && !(ich.tot > 0)) k.a = Math.atan2(ich.y - k.y, ich.x - k.x); if (--k.t <= 0) { k.t = 210; if (ich.dock) continue; schuesse.push({ x: k.x, y: k.y, vx: Math.cos(k.a) * 1.35, vy: Math.sin(k.a) * 1.35, z: 260 }); A.klang('schuss'); } }
+}
+function ziele() { const l = A.level; if (!l || l.chef) return; const alle = leute.length + l.k0, da = geholt + l.k0 - kisten; A.ziel(da, alle); if (da >= alle) A.geschafft(leben, 'Alle Aufträge erledigt'); }
+function ansSchiff() { ich = { x: mutter.x, y: 38, vx: 0, vy: 0, tank: L().tank || 1, dock: true, warte: 20, last: 0, los: 0 }; }
 function kaputt(t) { leben--; A.zeig('leben', leben); A.klang('boom'); A.ruettel(16); A.blitz('#ff9a3d'); A.funken(ich.x, ich.y, ['#ff9a3d', '#ffd166', '#d5def2', '#ff5a5f'], 50, 4); A.sag(ich.x, ich.y - 22, t, '#ff9bb0', 14, 80); for (const l of leute) if (l.drin && ich.last > 0) { const n = leute.indexOf(l); if (l.runde === tag && !l.fertig) { l.drin = false; l.lauf = false; l.x = l.x0; } } ich.last = 0; ich.tot = 80; if (!leben) { A.klang('aus'); A.ende(`${geholtAlle + geholt} Astronauten gerettet`); } }
 let geholtAlle = 0;
 function neuerEinsatz() {
   if (tag) geholtAlle += geholt; else geholtAlle = 0; geholt = 0; tag++; A.zeig('tag', tag); const n = 17; boden = Array.from({ length: n }, (_, i) => A.H * (.83 + .06 * Math.sin(i * 1.7 + tag) + .05 * Math.sin(i * .6 + tag * 2)) - (Math.random() < .3 ? 16 : 0));
-  const m = Math.min(3, 1 + Math.ceil(tag / 2)); plaetze = Array.from({ length: m }, (_, i) => { const b = Math.max(26, 46 - tag * 2), x = A.W * (i + .5) / m + A.zahl(-14, 14), y = Math.min(...[-1, 0, 1].map(q => { const k = Math.round(x / A.W * (n - 1)) + q; return boden[A.mitte(k, 0, n - 1)]; })) - 2; for (let k = 0; k < n; k++) if (Math.abs(k / (n - 1) * A.W - x) < b / 2 + A.W / n) boden[k] = y + 3; return { x, y, b }; });
-  leute = plaetze.flatMap(p => Array.from({ length: tag > 3 && Math.random() < .5 ? 2 : 1 }, (_, i) => { const x = p.x + (i ? -1 : 1) * (p.b / 2 - 5); return { p, x, x0: x, runde: tag }; }));
-  brocken = Array.from({ length: Math.min(7, Math.max(0, tag - 1)) }, (_, i) => ({ x: A.zahl(0, A.W), y: A.H * (.24 + .42 * i / Math.min(7, tag)), r: A.ganz(6, 10), v: A.wahl([-1, 1]) * A.zahl(.3, .5 + tag * .05), d: 0 })); stern = tag > 1 ? { x: A.zahl(30, A.W - 30), y: A.zahl(A.H * .35, A.H * .6) } : null;
-  if (!mutter || tag === 1) mutter = { x: A.W / 2, v: .3 }; mutter.v = Math.sign(mutter.v) * Math.min(.8, .2 + tag * .06); if (tag === 1) ansSchiff(); else { ich.dock = true; ich.warte = 40; A.sag(A.W / 2, A.H * .5, 'Einsatz ' + tag, '#f3e9d2', 16, 80); }
+  const l = A.level; G = .017 * (l ? l.g || 1 : [1, 1.2, .8][(tag - 1) / 3 % 3 | 0]); kisten = l ? l.k || 0 : tag > 2 ? tag % 3 === 0 ? 2 : 1 : 0; if (l) l.k0 = kisten; schuesse = []; const m = l ? l.m : Math.min(3, 1 + Math.ceil(tag / 2)); plaetze = Array.from({ length: m }, (_, i) => { const b = l ? l.b : Math.max(28, 46 - tag * 2), x = A.W * (i + .5) / m + A.zahl(-14, 14), y = Math.min(...[-1, 0, 1].map(q => { const k = Math.round(x / A.W * (n - 1)) + q; return boden[A.mitte(k, 0, n - 1)]; })) - 2; for (let k = 0; k < n; k++) if (Math.abs(k / (n - 1) * A.W - x) < b / 2 + A.W / n) boden[k] = y + 3; return { x, y, b, x0: x, v: .28, rover: i === 0 && (l ? l.rover : tag > 4 && tag % 2 === 0), kan: i < (l ? l.kan || 0 : tag > 5 ? 1 : 0) ? { x: x + b / 2 + 14 > A.W - 8 ? x - b / 2 - 14 : x + b / 2 + 14, y: y - 4, a: -1.5, t: 120 + i * 90 } : null }; });
+  leute = plaetze.flatMap(p => Array.from({ length: l ? Math.max(0, l.l - (l.m * l.l > 5 && p === plaetze[0] ? 1 : 0)) : tag > 3 && Math.random() < .5 ? 2 : 1 }, (_, i) => { const x = p.x + (i ? -1 : 1) * (p.b / 2 - 5); return { p, x, x0: x, runde: tag }; }));
+  brocken = Array.from({ length: l ? l.br : Math.min(7, Math.max(0, tag - 1)) }, (_, i) => ({ x: A.zahl(0, A.W), y: A.H * (.24 + .42 * i / Math.min(7, tag)), r: A.ganz(6, 10), v: A.wahl([-1, 1]) * A.zahl(.3, .5 + tag * .05), d: 0 })); stern = l ? l.tank ? { x: A.W * .25, y: A.H * .5 } : null : tag > 1 ? { x: A.zahl(30, A.W - 30), y: A.zahl(A.H * .35, A.H * .6) } : null;
+  if (!mutter || tag === 1) mutter = { x: A.W / 2, v: .3 }; mutter.v = Math.sign(mutter.v) * Math.min(.8, .2 + tag * .06); if (l?.chef) { boss = { x: A.W / 2, y: A.H * .8 - 14, hp: l.chef, voll: l.chef, t: 200, au: 0 }; plaetze = []; boden = boden.map(() => A.H * .84); } if (l && !l.chef) A.ziel(0, leute.length + kisten); if (!l && tag > 1 && tag % 2 === 1) A.waehle(null, `Einsatz ${tag}`); if (tag === 1) ansSchiff(); else { ich.dock = true; ich.warte = 40; A.sag(A.W / 2, A.H * .5, 'Einsatz ' + tag, '#f3e9d2', 16, 80); }
 }
 </script>
 </body>

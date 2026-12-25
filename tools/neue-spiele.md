@@ -107,3 +107,7 @@ Brettspiele, mit `assets/tisch.js`:
 - [x] zu-zweit/viererlei: Vier Gleiche in einer Reihe, aber der andere sucht dir den Stein aus
 - [x] zu-zweit/murmelschub: Murmeln in Reihen vom Brett schieben
 - [x] zu-viert/kamelwette: Kamele stapeln sich im Rennen, und alle wetten
+
+## Vertieft (Reise mit 18 Leveln, Bosse, Kräfte im endlosen Modus)
+
+Fertig: gestern-ich, sprungtuch, mondrettung, bumerang, ikarus, zwoelf-uhr, perlentaucher, lavalampe, schattenlauf, pollenflug, kerzenwache, flohzirkus, tintenlinie

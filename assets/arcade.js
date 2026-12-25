@@ -1,8 +1,14 @@
 // Gerüst für kleine 2D-Spiele: Leinwand, Menü, Anzeige, Ton, Effekte, Steuerung, Rekord. Als Skript im <head> laden (nach icons.js).
 // const A = Arcade({ name, titel, farbe, hilfe, w, h (oder flaeche + form), modi, anzeige, pad, wahlHoehe + knopf (Antwortknöpfe unter dem Feld, A.knoepfe), start, schritt, male, taste, tipp, los })
 // hilfe: {Text am PC|Text am Handy} zeigt je nach Gerät das Passende.
+// reise: [{ n: 'Welt', t: 'ein Satz', level: [{ ziel: 'Rette 8 Leute', tipp: 'Neu: …', s: [Punkte für 2, für 3 Sterne], …eigene Werte }] }] gibt den Modus „Reise“ (steht im Menü vorn).
+//   Sterne: A.geschafft(leben) zählt Leben als Sterne, sonst Punkte aus s; sterne: 'Satz' erklärt es am Ende, wenn welche fehlen.
+//   Im Level steht A.level (sonst null), das Spiel zeigt mit A.ziel(ist, soll) den Stand und ruft A.geschafft(sterne?) oder A.ende(text). Der erste eigene Modus (sonst „Endlos“) zählt für die Bestenliste.
+// kraefte: { id: { n: 'Name', t: 'was sie macht', b: 'Zeichen', max: 3 } }: A.waehle(danach) hält an und lässt eine von dreien aussuchen, A.kraft.id sagt, wie oft man sie hat. kraftNeu(id) wird dabei aufgerufen.
 // Das Spiel rechnet immer 60 Schritte pro Sekunde, egal wie schnell der Bildschirm ist. Vorlage: games/arcade/mirror.html
 function Arcade(o) {
+  const LEVEL = (o.reise || []).flatMap((w, welt) => w.level.map((l, i) => ({ ...l, welt, name: `${welt + 1}-${i + 1}` }))), haupt = o.modi ? Object.keys(o.modi)[0] : LEVEL.length ? 'endlos' : '';
+  if (LEVEL.length) o.modi = { reise: ['Reise', `${LEVEL.length} Level mit Sternen`], ...(o.modi || { endlos: ['Endlos', o.endlos || 'Für die Bestenliste'] }) };
   const root = new URL('.', Arcade.src), el = (t, p = {}, ...k) => { const e = Object.assign(document.createElement(t), p); e.append(...k); return e; };
   const lies = (k, v) => { try { return localStorage.getItem(k) ?? v; } catch { return v; } }, merk = (k, v) => { try { localStorage.setItem(k, v); } catch { /* privat */ } };
   const ICON = {
@@ -40,6 +46,17 @@ h1{font:500 clamp(26px,min(12.5vmin,calc(150vw/${Math.max(8, ...o.titel.split(' 
 #modi [aria-pressed=true]{background:var(--a);color:var(--ink)}#modi [aria-pressed=true] small{color:#1b2238}
 #los{margin:6px 0;padding:17px 34px;font-size:22px;color:#2a1c08;background:var(--gold);box-shadow:inset 0 4px #f7d98a,inset 0 -4px #b7842f,0 0 0 4px var(--ink)}
 #los:active,#modi button:active,#kopf button:active{transform:translateY(3px)}
+#reise{margin:0 0 12px;padding:10px;background:#151d3b;box-shadow:0 0 0 3px var(--ink)}
+#reise header{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;margin-bottom:8px}#reise header button{height:44px;background:none;display:grid;place-items:center}#reise header button:disabled{opacity:.25}
+#reise header b{display:block;font:500 20px/1.1 Pixel,sans-serif;color:var(--a)}#reise header small{font-size:13px;color:var(--mute)}
+#reise>div{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}#reise>div button{min-height:46px;padding:4px 0 5px;font:700 17px/1.1 Figtree,sans-serif;background:#24305a;box-shadow:inset 0 -4px #151d3b}#reise>div button:disabled{opacity:.35}#reise>div [aria-pressed=true]{background:var(--a);color:var(--ink)}
+.st{display:flex;justify-content:center;gap:2px;margin-top:3px}.st i{width:9px;height:9px;background:#0b1020;clip-path:polygon(50% 0,65% 35%,100% 38%,74% 62%,82% 100%,50% 79%,18% 100%,26% 62%,0 38%,35% 35%)}.st .da{background:var(--gold)}[aria-pressed=true] .st i:not(.da){background:rgb(5 7 15/.35)}[aria-pressed=true] .st .da{background:#7a4b00}
+#text .st{gap:8px;margin:4px 0 12px}#text .st i{width:44px;height:44px;background:#24305a}#text .st .da{background:var(--gold);animation:stern .3s backwards steps(5)}#text .st i:nth-child(2){animation-delay:.18s}#text .st i:nth-child(3){animation-delay:.36s}@keyframes stern{from{scale:0}70%{scale:1.3}}
+#kraft{display:grid;gap:10px}#kraft button{display:grid;grid-template-columns:46px 1fr;gap:2px 12px;align-items:center;min-height:70px;padding:10px 14px;text-align:left;background:#24305a;box-shadow:inset 0 -4px #151d3b,0 0 0 3px var(--ink)}#kraft button:hover,#kraft button:focus-visible{background:#33427a}
+#kraft i{grid-row:1/3;font:normal 34px/1 Figtree;text-align:center;color:var(--a)}#kraft b{font:700 17px/1.2 Figtree,sans-serif}#kraft small{font:500 14px/1.3 Figtree,sans-serif;color:var(--mute)}
+#habe{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-bottom:14px;font-size:14px;color:var(--mute)}
+#hinweis{position:absolute;z-index:2;left:50%;top:8px;translate:-50%;width:max-content;max-width:calc(100% - 16px);padding:7px 12px;background:rgb(5 7 15/.88);color:var(--cream);font-size:15px;line-height:1.35;text-align:center;text-wrap:balance;pointer-events:none;transition:opacity .25s}#hinweis.weg{opacity:0}
+@media (prefers-reduced-motion:reduce){#text .st .da{animation:none}}
 #pad{display:none;width:100%;gap:8px;padding:0 10px max(10px,env(safe-area-inset-bottom));justify-content:space-between;align-items:end;touch-action:none}
 #pad div{display:flex;gap:8px}
 #pad button{width:clamp(44px,16.4vw,84px);height:64px;padding:0;font-size:clamp(14px,4.2vw,18px);display:grid;place-items:center;background:#24305a;box-shadow:inset 0 -5px #151d3b,0 0 0 4px var(--ink);touch-action:none}
@@ -57,20 +74,24 @@ h1{font:500 clamp(26px,min(12.5vmin,calc(150vw/${Math.max(8, ...o.titel.split(' 
   kopf.append(el('span', { className: 'luecke' }), knopfTon, knopfPause);
   const cv = el('canvas'), feld = el('div', { id: 'feld' }, cv), g = cv.getContext('2d'), pad = el('div', { id: 'pad' }), wahl = el('div', { id: 'wahl' });
   const titel = el('h1'), text = el('p', { id: 'text' }), modi = el('div', { id: 'modi' }), los = el('button', { id: 'los' });
-  const menu = el('div', { id: 'menu' }, el('div', {}, titel, text, modi, los));
+  const reise = el('div', { id: 'reise', hidden: true }), kraft = el('div', { id: 'kraft', hidden: true }), habe = el('div', { id: 'habe', hidden: true }), tipp = el('div', { id: 'hinweis', className: 'weg' }); feld.append(tipp);
+  const menu = el('div', { id: 'menu' }, el('div', {}, titel, text, habe, modi, reise, kraft, los));
 
-  let modus = lies(o.name + '_modus'), ton = lies('arcade_ton', '1') === '1', punkte = 0, teile = [], spruch = [], ruettel = 0, blitz = null, ac, letzte = 0, rest = 0, uhr = 0, endText = '', vorher = 0;
+  let modus = lies(o.name + '_modus'), ton = lies('arcade_ton', '1') === '1', punkte = 0, teile = [], spruch = [], ruettel = 0, blitz = null, ac, letzte = 0, rest = 0, uhr = 0, endText = '', vorher = 0, tippUhr = 0, danach = null, sieg = 0;
   if (o.modi && !(modus in o.modi)) modus = Object.keys(o.modi)[0];
-  const schluessel = () => o.name + '_best' + (o.modi && modus !== Object.keys(o.modi)[0] ? '_' + modus : ''), rekord = () => +lies(schluessel(), 0) || 0;
+  let geholt = []; try { geholt = JSON.parse(lies(o.name + '_reise', '[]')); } catch { /* kaputt */ }
+  let nr = Math.max(0, LEVEL.findIndex((_, i) => !geholt[i])), welt = LEVEL[nr]?.welt ?? 0;
+  const offen = i => i === 0 || !!geholt[i - 1] || !!geholt[i], sterneZeile = n => `<span class="st">${[1, 2, 3].map(i => `<i class="${i <= n ? 'da' : ''}"></i>`).join('')}</span>`;
+  const schluessel = () => o.name + '_best' + (o.modi && modus !== haupt ? '_' + modus : ''), rekord = () => +lies(schluessel(), 0) || 0;
   const taste = new Set(), an = (...c) => c.some(k => taste.has(k));
 
   const A = {
     g, spiel: o, W: 0, H: 0, t: 0, lauf: 'menu', taste, zeiger: { x: 0, y: 0, da: false, neu: false },
     get modus() { return modus; }, get links() { return an('ArrowLeft', 'KeyA'); }, get rechts() { return an('ArrowRight', 'KeyD'); }, get hoch() { return an('ArrowUp', 'KeyW'); }, get runter() { return an('ArrowDown', 'KeyS'); },
-    get punkte() { return punkte; }, get rekord() { return rekord(); },
+    level: null, kraft: {}, get punkte() { return punkte; }, get rekord() { return rekord(); },
     zahl: (a, b) => a + Math.random() * (b - a), ganz: (a, b) => a + Math.floor(Math.random() * (b - a + 1)), wahl: l => l[Math.random() * l.length | 0], mitte: (v, a, b) => Math.max(a, Math.min(b, v)),
     zeig(k, v) { const w = werte[k]; if (!w) return; if (k === 'leben') { const n = Math.max(v, A.maxLeben || 3); if (w.children.length !== n) w.replaceChildren(...Array.from({ length: n }, () => el('i'))); [...w.children].forEach((h, i) => { h.className = i < v ? 'da' : ''; }); } else if (w.textContent !== String(v)) w.textContent = v; },
-    plus(n, x, y, farbe) { punkte += n; A.zeig('punkte', punkte); if (punkte > rekord()) { merk(schluessel(), punkte); A.zeig('rekord', punkte); if (vorher > 0 && !A.jubel) { A.jubel = true; A.sag(A.W / 2, A.H * .3, 'Neuer Rekord!', '#ffd166', 16, 90); A.klang('level'); } } if (x !== undefined) A.sag(x, y, '+' + n, farbe); },
+    plus(n, x, y, farbe) { punkte += n; A.zeig('punkte', punkte); if (!A.level && punkte > rekord()) { merk(schluessel(), punkte); A.zeig('rekord', punkte); if (vorher > 0 && !A.jubel) { A.jubel = true; A.sag(A.W / 2, A.H * .3, 'Neuer Rekord!', '#ffd166', 16, 90); A.klang('level'); } } if (x !== undefined) A.sag(x, y, '+' + n, farbe); },
     ton(f, dauer = .1, art = 'square', laut = .07, zu = 0, spaet = 0) {
       if (!ton || !ac) return; const q = ac.createOscillator(), v = ac.createGain(), t = ac.currentTime + spaet;
       q.type = art; q.frequency.setValueAtTime(Math.max(20, f), t); if (zu) q.frequency.exponentialRampToValueAtTime(Math.max(20, zu), t + dauer); v.gain.setValueAtTime(laut, t); v.gain.exponentialRampToValueAtTime(.0001, t + dauer); q.connect(v).connect(ac.destination); q.start(t); q.stop(t + dauer);
@@ -104,8 +125,25 @@ h1{font:500 clamp(26px,min(12.5vmin,calc(150vw/${Math.max(8, ...o.titel.split(' 
     },
     schrift(t, x, y, farbe = '#f3e9d2', gross = 12, lage = 'center') { g.font = `700 ${gross}px Figtree,sans-serif`; g.textAlign = lage; g.textBaseline = 'middle'; g.fillStyle = '#05070f'; g.fillText(t, x + 1, y + 1); g.fillStyle = farbe; g.fillText(t, x, y); },
     sterne(n = 60, tempo = 0) { const W = A.W, H = A.H; for (let i = 0; i < n; i++) { const e = i % 3, z = Math.sin(i * 12.9898) * 43758.5453, q = Math.sin(i * 78.233) * 12543.123, x = (z - Math.floor(z)) * W, y = ((q - Math.floor(q)) * H + A.t * tempo * (e + 1) / 3) % H; g.fillStyle = ['#2c3b69', '#4f63a3', '#7d92cc'][e]; if (e < 2 || (A.t + i * 9) % 120 > 12) g.fillRect(x | 0, y | 0, 1, e === 2 && i % 2 ? 2 : 1); } },
-    ende(t = '') { if (A.lauf !== 'spiel') return; A.lauf = 'aus'; endText = t; uhr = 55; for (const k of taste) loslassen(k); },
-    pause() { if (A.lauf !== 'spiel') return; A.lauf = 'pause'; taste.clear(); zeigMenue('Pause', o.pausenText?.() ?? `Punkte: <b>${punkte}</b>`, 'Weiter'); modi.hidden = true; },
+    ende(t = '') { if (A.lauf !== 'spiel') return; A.lauf = 'aus'; endText = t; sieg = 0; uhr = 55; for (const k of taste) loslassen(k); },
+    // Reise: Level geschafft. Ohne Zahl entscheiden die Punkte (level.s) über die Sterne
+    geschafft(sterne, t = '') { if (A.lauf !== 'spiel') return; const [a, b] = A.level?.s || [0, 0]; sieg = A.mitte(sterne ?? 1 + (punkte >= a) + (punkte >= b), 1, 3); A.lauf = 'aus'; endText = t; uhr = 60; A.klang('level'); A.funken(A.W / 2, A.H * .4, ['#ffd166', o.farbe || '#6fe8d5', '#fff'], 50, 4); for (const k of taste) loslassen(k); },
+    ziel(ist, soll) { if (!A.level) return; werte.rekord && (werte.rekord.textContent = `${Math.min(ist, soll)}/${soll}`); },
+    hinweis(t, dauer = 280) { tipp.innerHTML = jeNachGeraet(t); tipp.className = t ? '' : 'weg'; tippUhr = dauer; },
+    // Eine von drei Kräften aussuchen, das Spiel steht so lange still
+    waehle(dann, titelText = 'Such dir was aus') {
+      const L = Object.entries(o.kraefte || {}).filter(([k, v]) => (A.kraft[k] || 0) < (v.max ?? 1) && !(v.wenn && !v.wenn())), drei = []; while (L.length && drei.length < 3) drei.push(L.splice(Math.random() * L.length | 0, 1)[0]);
+      if (!drei.length || A.lauf !== 'spiel') return dann?.();
+      const nimm = k => { A.kraft[k] = (A.kraft[k] || 0) + 1; o.kraftNeu?.(k); A.klang('extra'); A.lauf = 'spiel'; menu.hidden = true; letzte = performance.now(); rest = 0; danach = null; dann?.(); };
+      if (A.auto) return nimm(drei[0][0]); // Testlauf
+      A.lauf = 'wahl'; taste.clear(); A.zeiger.da = false; danach = drei.map(([k]) => () => nimm(k)); zeigMenue(titelText, '', ''); modi.hidden = reise.hidden = los.hidden = true; kraft.hidden = false; const seit = performance.now();
+      kraft.replaceChildren(...drei.map(([k, v]) => { const n = A.kraft[k] || 0, b = el('button', {}, el('i', { textContent: v.b || '' }), el('b', { textContent: v.n + (n ? ` ${n + 1}` : '') }), el('small', { textContent: v.t })); b.onclick = () => performance.now() - seit > 260 && nimm(k); return b; }));
+    },
+    test(m, i = 0) { modus = m; nr = i; welt = LEVEL[i]?.welt ?? 0; menu.hidden = true; neu(); A.lauf = 'spiel'; }, get sieg() { return A.lauf !== 'spiel' && sieg; }, anzahl: LEVEL.length, // für Tests
+    dunkel(x, y, r, farbe = 'rgba(3,8,20,.8)') { g.fillStyle = farbe; g.beginPath(); g.rect(0, 0, A.W, A.H); g.moveTo(x + r, y); g.arc(x, y, r, Math.PI * 2, 0, true); g.fill(); }, // alles dunkel bis auf einen Lichtkreis
+    balken(x, y, b, h, teil, farbe = '#ff5a5f') { g.fillStyle = '#05070f'; g.fillRect(x - 1, y - 1, b + 2, h + 2); g.fillStyle = '#2c3b69'; g.fillRect(x, y, b, h); g.fillStyle = farbe; g.fillRect(x, y, Math.round(b * A.mitte(teil, 0, 1)), h); },
+    hol: (k, v) => { try { return JSON.parse(lies(o.name + '_' + k, null)) ?? v; } catch { return v; } }, leg: (k, v) => merk(o.name + '_' + k, JSON.stringify(v)),
+    pause() { if (A.lauf !== 'spiel') return; A.lauf = 'pause'; taste.clear(); zeigMenue('Pause', o.pausenText?.() ?? `Punkte: <b>${punkte}</b>`, 'Weiter'); modi.hidden = reise.hidden = true; zeigKraft(); },
   };
   const loslassen = k => { taste.delete(k); };
 
@@ -115,28 +153,43 @@ h1{font:500 clamp(26px,min(12.5vmin,calc(150vw/${Math.max(8, ...o.titel.split(' 
     if (A.lauf === 'menu' || !A.W) { let [w, h] = [o.w, o.h]; if (o.flaeche) { const [a, b] = o.form || [.62, 1.5], v = A.mitte(bw / bh, a, b); w = Math.round(Math.sqrt(o.flaeche * v) / 2) * 2; h = Math.round(w / v / 2) * 2; } if (w !== A.W || h !== A.H) { A.W = cv.width = w; A.H = cv.height = h; o.masse?.(); } }
     const s = Math.min(bw / A.W, bh / A.H, o.maxMal || 4); feld.style.width = A.W * s + 'px'; feld.style.height = A.H * s + 'px'; kopf.style.width = Math.min(bw, Math.max(A.W * s, 340)) + 'px'; if (o.wahlHoehe) { wahl.style.width = Math.min(bw, Math.max(A.W * s + 8, 340), 640) + 'px'; wahl.style.height = o.wahlHoehe + 'px'; }
   }
-  function zeigMenue(t, x, k) { titel.textContent = t; text.innerHTML = x; los.textContent = k; menu.hidden = false; menu.scrollTop = 0; modi.hidden = !o.modi; }
+  function zeigMenue(t, x, k) { titel.textContent = t; text.innerHTML = x; los.textContent = k; menu.hidden = false; menu.scrollTop = 0; modi.hidden = !o.modi; reise.hidden = !LEVEL.length || modus !== 'reise'; kraft.hidden = habe.hidden = true; los.hidden = !k; }
+  function zeigKraft() { const L = Object.entries(A.kraft); habe.hidden = !L.length; habe.replaceChildren(...L.map(([k, n]) => el('span', { textContent: `${o.kraefte[k].b || ''} ${o.kraefte[k].n}${n > 1 ? ' ' + n : ''}` }))); }
+  function reiseZeigen() {
+    if (!LEVEL.length) return; const w = o.reise[welt], L = LEVEL.map((l, i) => [l, i]).filter(([l]) => l.welt === welt), summe = L.reduce((a, [, i]) => a + (geholt[i] | 0), 0), geh = d => { const b = el('button', { innerHTML: svg('links', d < 0 ? 0 : 180), ariaLabel: d < 0 ? 'Welt davor' : 'Nächste Welt', disabled: !o.reise[welt + d] }); b.onclick = () => { welt += d; reiseZeigen(); }; return b; };
+    reise.replaceChildren(el('header', {}, geh(-1), el('div', {}, el('b', { textContent: w.n }), el('small', { textContent: `${summe} von ${L.length * 3} Sternen` })), geh(1)),
+      el('div', {}, ...L.map(([, i], j) => { const b = el('button', { textContent: j + 1, ariaPressed: i === nr, disabled: !offen(i), ariaLabel: `Level ${LEVEL[i].name}, ${geholt[i] | 0} Sterne` }); b.insertAdjacentHTML('beforeend', sterneZeile(geholt[i] | 0)); b.onclick = () => { nr = i; reiseZeigen(); vorschau(); if (A.lauf === 'menu') neu(); }; return b; })));
+    reise.hidden = modus !== 'reise';
+  }
+  const vorschau = () => { const l = LEVEL[nr]; if (modus === 'reise' && l && A.lauf === 'menu') { los.textContent = 'Spielen'; titel.textContent = o.titel; text.innerHTML = `<strong>Level ${l.name}:</strong> ${jeNachGeraet(l.ziel || '')}`; } };
   function neu() {
     punkte = 0; teile = []; spruch = []; ruettel = 0; blitz = null; A.jubel = false; A.t = 0; taste.clear(); Object.assign(A.zeiger, { da: false, neu: false, bewegt: -99 });
-    vorher = rekord(); A.zeig('punkte', 0); A.zeig('rekord', vorher); o.start(modus);
+    A.kraft = {}; A.level = modus === 'reise' ? LEVEL[nr] : null; A.nr = nr; sieg = 0; A.hinweis('', 0); if (werte.rekord) werte.rekord.previousSibling.textContent = A.level ? 'Ziel' : anzeige.rekord;
+    vorher = rekord(); A.zeig('punkte', 0); A.zeig('rekord', A.level ? A.level.name : vorher); o.start(modus);
   }
   function beginne() {
     try { ac ??= new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch { /* kein Ton */ }
-    if (A.lauf === 'pause') A.lauf = 'spiel'; else if (A.lauf === 'menu') { groesse(); neu(); A.lauf = 'spiel'; o.los?.(); } else return;
+    if (A.lauf === 'pause') A.lauf = 'spiel'; else if (A.lauf === 'menu') { groesse(); if (sieg && LEVEL[nr + 1] && modus === 'reise') { nr++; welt = LEVEL[nr].welt; } neu(); A.lauf = 'spiel'; if (A.level) A.hinweis(A.level.tipp || A.level.ziel || '', A.level.tipp ? 420 : 200); o.los?.(); } else return;
     menu.hidden = true; los.blur(); A.ton(440, .08); letzte = performance.now(); rest = 0;
   }
   function modiZeigen() {
-    if (o.modi) modi.replaceChildren(...Object.entries(o.modi).map(([k, [n, t]]) => { const b = el('button', { textContent: n, ariaPressed: k === modus }); if (t) b.append(el('small', { textContent: t })); b.onclick = () => { modus = k; merk(o.name + '_modus', k); modiZeigen(); neu(); }; return b; }));
+    if (o.modi) modi.replaceChildren(...Object.entries(o.modi).map(([k, [n, t]]) => { const b = el('button', { textContent: n, ariaPressed: k === modus }); if (t) b.append(el('small', { textContent: t })); b.onclick = () => { modus = k; merk(o.name + '_modus', k); sieg = 0; modiZeigen(); if (k === 'reise') vorschau(); else { titel.textContent = o.titel; text.innerHTML = jeNachGeraet(o.hilfe); } neu(); }; return b; }));
+    reiseZeigen();
     knopfTon.innerHTML = svg(ton ? 'ton' : 'stumm'); knopfTon.ariaPressed = ton;
   }
   function schritt() {
     A.t++;
     for (const p of teile) { p.x += p.vx; p.y += p.vy; p.vx *= .97; p.vy = p.vy * .97 + p.fall; p.z--; } teile = teile.filter(p => p.z > 0);
     for (const p of spruch) { p.y -= .35; p.z--; } spruch = spruch.filter(p => p.z > 0);
-    if (ruettel > 0) ruettel--; if (blitz && --blitz.z <= 0) blitz = null;
+    if (tippUhr > 0 && A.lauf === 'spiel' && !--tippUhr) tipp.className = 'weg'; if (ruettel > 0) ruettel--; if (blitz && --blitz.z <= 0) blitz = null;
     if (A.lauf === 'spiel') { o.schritt(); A.zeiger.neu = false; }
-    else if (A.lauf === 'aus' && --uhr <= 0) { A.lauf = 'menu'; const r = rekord(); parent.postMessage({ type: 'plyon:score', score: punkte, mode: modus }, '*'); // Bestenliste, siehe games/bestenlisten.txt
+    else if (A.lauf === 'aus' && --uhr <= 0) { A.lauf = 'menu'; A.hinweis('', 0); if (A.level) return reiseEnde(); const r = rekord(); parent.postMessage({ type: 'plyon:score', score: punkte, mode: modus }, '*'); // Bestenliste, siehe games/bestenlisten.txt
       zeigMenue(o.endTitel?.(punkte) || (punkte > vorher ? 'Neuer Rekord!' : 'Vorbei'), `${endText ? endText + '<br>' : ''}Punkte: <b>${punkte}</b> &nbsp; Rekord: <b>${r}</b>`, 'Nochmal'); los.focus({ preventScroll: true }); }
+  }
+  function reiseEnde() {
+    const alt = geholt[nr] | 0; if (sieg > alt) { geholt[nr] = sieg; for (let i = 0; i < nr; i++) geholt[i] ??= 0; merk(o.name + '_reise', JSON.stringify(geholt)); }
+    const letztes = sieg && !LEVEL[nr + 1], l = LEVEL[nr]; reiseZeigen();
+    zeigMenue(sieg ? letztes ? 'Reise geschafft!' : 'Geschafft!' : 'Fast!', (sieg ? sterneZeile(sieg) : '') + `${endText ? endText + '<br>' : ''}${sieg ? sieg < 3 && l.s ? `Punkte: <b>${punkte}</b>, für ${sieg + 1} Sterne brauchst du ${l.s[sieg - 1]}` : `Punkte: <b>${punkte}</b>${sieg < 3 && o.sterne ? '<br>' + o.sterne : ''}` : `Level ${l.name}: ${jeNachGeraet(l.ziel || '')}`}`, sieg && !letztes ? 'Weiter' : 'Noch mal'); los.focus({ preventScroll: true });
   }
   function zeichne() {
     g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; g.fillStyle = o.grund || '#0b1020'; g.fillRect(0, 0, A.W, A.H);
@@ -159,6 +212,7 @@ h1{font:500 clamp(26px,min(12.5vmin,calc(150vw/${Math.max(8, ...o.titel.split(' 
     if (['Space', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.code)) { if (e.code !== 'Space' || A.lauf === 'spiel' || document.activeElement === document.body) e.preventDefault(); }
     if (e.repeat) return;
     if (['Escape', 'KeyP', 'KeyH'].includes(e.code)) return A.lauf === 'pause' ? beginne() : A.pause();
+    if (A.lauf === 'wahl') { const z = /^(?:Digit|Numpad)([1-3])$/.exec(e.code); if (z) danach?.[z[1] - 1]?.(); return; }
     if (A.lauf !== 'spiel') { if ((e.code === 'Space' || e.code === 'Enter') && !menu.hidden && document.activeElement?.tagName !== 'BUTTON') beginne(); return; }
     druecke(e.code);
   });
@@ -178,7 +232,7 @@ h1{font:500 clamp(26px,min(12.5vmin,calc(150vw/${Math.max(8, ...o.titel.split(' 
   los.onclick = beginne; knopfPause.onclick = () => A.pause(); knopfTon.onclick = () => { ton = !ton; merk('arcade_ton', ton ? '1' : '0'); modiZeigen(); knopfTon.blur(); };
   addEventListener('resize', groesse);
   // Erst wenn das Spiel fertig geladen ist (das Skript steht unter dem Aufruf)
-  const fertig = () => { document.title = o.titel; document.body.append(kopf, feld, ...(o.wahlHoehe ? [wahl] : []), pad, menu); groesse(); modiZeigen(); neu(); zeigMenue(o.titel, jeNachGeraet(o.hilfe), 'Spielen'); requestAnimationFrame(t => { letzte = t; bildlauf(t); }); };
+  const fertig = () => { document.title = o.titel; document.body.append(kopf, feld, ...(o.wahlHoehe ? [wahl] : []), pad, menu); groesse(); modiZeigen(); neu(); zeigMenue(o.titel, jeNachGeraet(o.hilfe), 'Spielen'); if (nr) vorschau(); requestAnimationFrame(t => { letzte = t; bildlauf(t); }); };
   setTimeout(fertig); return A;
 }
 Arcade.src = document.currentScript.src;
