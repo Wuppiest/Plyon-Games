@@ -95,12 +95,12 @@ Alleine, mit `assets/solo.js`:
 
 Zu viert, mit `assets/party.js`:
 
-- [ ] zu-viert/schneckenspur: Schleim ziehen, Fläche einkreisen
-- [ ] zu-viert/stuhltanz: Musik aus, hinsetzen
-- [ ] zu-viert/krabbenkick: Fußball, nur seitwärts
-- [ ] zu-viert/seerosensturz: Frösche auf Seerosen, die nach jedem Hopser untergehen
-- [ ] zu-viert/knallpilz: Der Pilz knallt gleich, gib ihn weiter
-- [ ] zu-viert/papierregatta: Papierboote im Regenbach
+- [x] zu-viert/schneckenspur: Schleim ziehen, Fläche einkreisen
+- [x] zu-viert/stuhltanz: Musik aus, hinsetzen
+- [x] zu-viert/krabbenkick: Fußball, nur seitwärts
+- [x] zu-viert/wackelfloss: Ein Floß, das mit jedem Schritt kippt
+- [x] zu-viert/knallpilz: Der Pilz knallt gleich, gib ihn weiter
+- [x] zu-viert/papierregatta: Papierboote im Regenbach
 
 Brettspiele, mit `assets/tisch.js`:
 

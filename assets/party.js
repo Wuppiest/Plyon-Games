@@ -19,7 +19,7 @@ window.Party = o => {
   const neuerKeim = () => 1 + Math.random() * 2e9 | 0, plaetze = () => G.P.length, aktiv = p => !p.aus;
 
   function besetze(liste) { // liste: [{ name, farbe, ich, art }]
-    for (const p of G.P) o.weg?.(p);
+    for (const p of G.P) { o.weg?.(p); if (p.modell) W.S.remove(p.modell); }
     G.P = liste.map((p, i) => ({ i, punkte: 0, aus: false, fertig: false, E: p.art === 'ich' ? E : kopf(), netzweg: [], versatz: 9, stark: 0, ...p })); G.ich = G.P.find(p => p.ich); G.blick = G.ich?.i ?? 0; summen = G.P.map(() => 0);
     G.P.forEach((p, i) => { p.stark = Math.max(.08, Math.min(1, ({ leicht: .28, mittel: .58, schwer: .9 }[bot] ?? .58) + [0, .06, -.07, 0][i % 4])); }); o.besetzt?.(G.P);
   }

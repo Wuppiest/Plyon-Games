@@ -43,3 +43,9 @@ horror/tiefschicht: schwierigkeit=Schwierigkeit: leicht, normal*, schwer; frist=
 puzzle/wortballon: schwierigkeit=Schwierigkeit: leicht, normal*, schwer; fehler=Sandsäcke: 5, 8*, 12; zeitjagd=Sekunden bei der Zeitjagd: 60, 120*, 180; hilfen=Hilfen: ja*, nein
 zu-viert/skizzo: bot=Bot: leicht, mittel*, schwer; gegner=Gegner: 1, 2, 3*; runden=Runden: 1, 2, 3*, 5; zeit=Sekunden zum Malen: 40, 60, 80*, 120; thema=Wörter: Alle*, Tiere, Essen, Schule, Zuhause, Natur, Sport, Technik, Fantasie; stufe=Schwierigkeit: Leicht, Normal*, Schwer
 geschick/fabelfutter: blut=Blut: ja*, nein
+zu-viert/schneckenspur: bot=Bots: leicht, mittel*, schwer; runden=Runden: 1, 3*, 5, 7
+zu-viert/stuhltanz: bot=Bots: leicht, mittel*, schwer; runden=Runden: 1, 3*, 5, 7
+zu-viert/krabbenkick: bot=Bots: leicht, mittel*, schwer; runden=Runden: 1, 3*, 5, 7
+zu-viert/wackelfloss: bot=Bots: leicht, mittel*, schwer; runden=Runden: 1, 3*, 5, 7
+zu-viert/knallpilz: bot=Bots: leicht, mittel*, schwer; runden=Runden: 1, 3*, 5, 7
+zu-viert/papierregatta: bot=Bots: leicht, mittel*, schwer; runden=Runden: 1, 3*, 5, 7
