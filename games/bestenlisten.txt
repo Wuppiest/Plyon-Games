@@ -169,10 +169,10 @@ toepferscheibe: Punkte | laden=Endlos, gesamt=Alle Aufträge
 loeschzug: Punkte | endlos=Nachtschicht, gesamt=Alle Level
 schattentheater: Punkte | endlos=Lange Nacht, gesamt=Alle Schatten
 bildhauer: Punkte | gesamt=Alle Blöcke, endlos=Endlose Werkstatt
-sternenhueter: Punkte | lauf=Eine Nacht
-abrissbirne: Punkte | gesamt=Alle Aufträge
-kofferraum: Punkte | gesamt=Alle Fahrten
-achterbahn: Punkte | gesamt=Alle Bahnen
+sternenhueter: Punkte | lauf=Eine Nacht, gesamt=Alle Level
+abrissbirne: Punkte | gesamt=Alle Aufträge, endlos=Abrissfirma
+kofferraum: Punkte | gesamt=Alle Fahrten, endlos=Taxi
+achterbahn: Punkte | gesamt=Alle Bahnen, endlos=Wanderrummel
 riffbecken: Punkte | riff=Sammelbuch
 schneckenspur: Punkte | runde=Beste Runde
 stuhltanz: Punkte | runde=Beste Runde

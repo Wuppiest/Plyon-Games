@@ -4,7 +4,7 @@
   "title": "Abrissbirne",
   "category": "Action",
   "path": "games/action/abrissbirne.html",
-  "info": "Hol Schwung und mach das alte Haus platt. Der Nachbar daneben darf nichts abkriegen.",
+  "info": "Hol Schwung mit der Kugel und mach das alte Haus platt, bis hin zur Burg auf Rädern. Das Haus vom Nachbarn bleibt stehen.",
   "cover": "games/action/abrissbirne.webp",
   "wide": "games/action/abrissbirne-breit.webp",
   "logo": "games/action/abrissbirne-schrift.webp",
@@ -15,6 +15,10 @@
     [
      "gesamt",
      "Alle Aufträge"
+    ],
+    [
+     "endlos",
+     "Abrissfirma"
     ]
    ]
   },
@@ -28,7 +32,7 @@
   "title": "Achterbahn",
   "category": "Rennen",
   "path": "games/rennen/achterbahn.html",
-  "info": "Zieh die Berge der Achterbahn selbst zurecht und gib genau einmal Gas. Den Rest macht der Schwung.",
+  "info": "Bau die Berge zurecht und gib genau einmal Gas. Mit Loopings, Blitzer und Wettfahrt gegen den Zeppelin.",
   "cover": "games/rennen/achterbahn.webp",
   "wide": "games/rennen/achterbahn-breit.webp",
   "logo": "games/rennen/achterbahn-schrift.webp",
@@ -39,6 +43,10 @@
     [
      "gesamt",
      "Alle Bahnen"
+    ],
+    [
+     "endlos",
+     "Wanderrummel"
     ]
    ]
   },
@@ -3158,7 +3166,7 @@
   "title": "Kofferraum",
   "category": "Puzzle",
   "path": "games/puzzle/kofferraum.html",
-  "info": "Koffer, Kühlbox, Gitarre, Teddy: Alles muss ins Auto, und die Klappe muss zugehen.",
+  "info": "Alles muss ins Auto. Schweres nach unten, nichts auf die Torte, und Hund und Katze bitte nicht nebeneinander.",
   "cover": "games/puzzle/kofferraum.webp",
   "wide": "games/puzzle/kofferraum-breit.webp",
   "logo": "games/puzzle/kofferraum-schrift.webp",
@@ -3169,6 +3177,10 @@
     [
      "gesamt",
      "Alle Fahrten"
+    ],
+    [
+     "endlos",
+     "Taxi"
     ]
    ]
   },
@@ -6380,7 +6392,7 @@
   "title": "Sternenhüter",
   "category": "Action",
   "path": "games/action/sternenhueter.html",
-  "info": "Lauf einmal um deinen winzigen Planeten und fang die Sternschnuppen, bevor sie verglühen.",
+  "info": "Vier winzige Planeten im Sternschnuppenregen. Fang die Sterne und nimm es mit Krähe, Sandwurm und Drache auf.",
   "cover": "games/action/sternenhueter.webp",
   "wide": "games/action/sternenhueter-breit.webp",
   "logo": "games/action/sternenhueter-schrift.webp",
@@ -6391,6 +6403,10 @@
     [
      "lauf",
      "Eine Nacht"
+    ],
+    [
+     "gesamt",
+     "Alle Level"
     ]
    ]
   },
