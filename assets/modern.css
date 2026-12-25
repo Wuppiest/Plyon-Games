@@ -102,6 +102,22 @@ svg.icon{display:block;width:22px;height:22px;flex:none;fill:none;stroke:current
 .feature-bar{display:flex;align-items:center;justify-content:space-between;gap:20px 40px;padding:20px var(--r) 20px var(--l)}
 .feature-bar p{max-width:58ch;font-size:18px;line-height:1.45;text-wrap:pretty}
 .go{display:flex;gap:12px;flex:none}
+.feature-text>.link{display:block;margin-bottom:6px}
+/* Spiel des Tages: links worum es geht, rechts die ersten Plätze */
+.day.feature-bar{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,420px);align-items:start;padding-top:26px}
+.day h2{margin-bottom:8px}
+.day .go{margin-top:20px}
+.day-board ol{margin-top:8px}
+.day-rest,.day-last,.day-me{font-size:16px;color:var(--mute)}
+.feature-bar :is(.day-rest,.day-last,.day-me){font-size:16px}
+.day-rest{font-weight:600;color:var(--ink)}
+.day-me,.day-last{margin-top:10px}
+.day-board .link{font-size:inherit;padding:0;min-height:0}
+.board .free span{color:var(--mute)}
+.day-tabs{display:flex;gap:4px;margin-top:10px;padding:4px;border-radius:10px;background:var(--soft)}
+.day-tabs button{flex:1;min-height:40px;border:0;border-radius:7px;background:none;font-weight:600;color:var(--mute)}
+.day-tabs [aria-pressed=true]{background:var(--page);color:var(--ink);box-shadow:0 1px 2px rgb(8 24 30/.22)}
+.score-note p :is(small,span){display:block}.score-note small{margin-top:3px;color:var(--mute);font-size:15px}
 
 /* Reihen */
 .strip{padding-top:32px}
@@ -300,6 +316,7 @@ svg.icon{display:block;width:22px;height:22px;flex:none;fill:none;stroke:current
   .launch-wait{left:5cqw;bottom:3cqh}
   .feature-bar{flex-direction:column;align-items:stretch;gap:16px;padding-top:16px;padding-bottom:4px}
   .feature-bar p{font-size:17px}
+  .day.feature-bar{display:flex;align-items:stretch;gap:18px}
   .feature-bar .btn{flex:1 1 0;padding:0 12px}
   .strip{padding-top:26px}
   .strip h2{padding-bottom:10px}

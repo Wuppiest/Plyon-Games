@@ -36,7 +36,7 @@ function postamt() {
 }
 
 test('Sterne, Kommentare, Meldungen, Admin, Räume', { timeout: 60_000 }, async t => {
-  const list = createServer((_, r) => r.end('[{"id":"arcade/snake","board":{"unit":"Punkte","modes":[["a","A"],["b","B"]]}},{"id":"geschick/climbup","board":{"unit":"Zeit","low":true}},{"id":"puzzle/memory"},{"id":"zu-zweit/duell","online":{"2":"a.html","3":"b.html"}}]')).listen(0);
+  const list = createServer((_, r) => r.end('[{"id":"arcade/snake","arcade":true,"day":"a","board":{"unit":"Punkte","modes":[["a","A"],["b","B"]]}},{"id":"geschick/climbup","board":{"unit":"Zeit","low":true},"day":""},{"id":"puzzle/memory"},{"id":"zu-zweit/duell","online":{"2":"a.html","3":"b.html"}}]')).listen(0);
   const amt = postamt(); await new Promise(ok => amt.net.on('listening', ok));
   const dev = spawn('npx', ['wrangler', 'dev', '--port', PORT, '--persist-to', mkdtempSync(join(tmpdir(), 'plyon-')), '--show-interactive-dev-session=false',
     '--var', `SITE:${SITE}`, '--var', `GAMES_URL:http://127.0.0.1:${list.address().port}/`, '--var', `ADMIN_KEY:${KEY}`, '--var', 'MAIL_USER:plyon@test.de', '--var', 'MAIL_PASS:abcd efgh ijkl mnop', '--var', `MAIL_HOST:127.0.0.1:${amt.net.address().port}`], { detached: true, stdio: 'ignore', env: { ...process.env, WRANGLER_SEND_METRICS: 'false', CI: '1' } });
@@ -136,6 +136,19 @@ test('Sterne, Kommentare, Meldungen, Admin, Räume', { timeout: 60_000 }, async 
   const time = (n, u) => call('POST', 'scores', { as: konto[u], body: { id: 'geschick/climbup', score: n } });
   await time(9000, 'a'); await time(7000, 'b'); r = await time(8000, 'a'); assert.deepEqual([r.top.map(s => s.score), r.me], [[7000, 8000], { score: 8000, rank: 2 }]);
   r = await call('DELETE', 'scores?id=geschick%2Fclimbup', { as: konto.a }); assert.deepEqual([r.top.length, r.me], [1, null]);
+
+  // Spiel des Tages: je Bereich eins, eigene Liste für heute
+  const heute = (await call('GET', 'daily', { as: '' }));
+  assert.deepEqual([heute.areas.arcade, heute.areas.modern.id], [{ id: 'arcade/snake', mode: 'a', count: 0, top: [], me: null, last: null }, 'geschick/climbup']);
+  assert.ok(heute.left > 0 && heute.left <= 25 * 36e5); assert.match(heute.day, /^20\d\d-\d\d-\d\d$/);
+  const tag = (n, o = {}) => call('POST', 'daily', { as: konto.a, ...o, body: { id: 'arcade/snake', mode: 'a', day: heute.day, score: n, ...o.body } });
+  assert.equal((await tag(5, { as: user('a') })).status, 401);
+  assert.deepEqual([(await tag(30)).me, (await tag(20)).me, (await tag(40, { as: konto.b })).top.map(s => s.name)], [{ score: 30, rank: 1 }, { score: 30, rank: 1 }, ['Tom', 'Mia_2']]);
+  for (const [b, s] of [[{ score: 0 }, 400], [{ score: '9' }, 400], [{ mode: 'b' }, 400], [{ day: '2020-01-01' }, 409], [{ id: 'puzzle/memory' }, 409]]) assert.equal((await tag(5, { body: b })).status, s, JSON.stringify(b));
+  await tag(9000, { body: { id: 'geschick/climbup', mode: '' } }); r = await tag(7000, { as: konto.b, body: { id: 'geschick/climbup', mode: '' } });
+  assert.deepEqual([r.top.map(s => s.score), r.me.rank], [[7000, 9000], 1]);
+  r = await call('DELETE', 'daily?id=geschick%2Fclimbup', { as: konto.b }); assert.deepEqual([r.count, r.me], [1, null]);
+  assert.deepEqual((await call('GET', 'daily', { as: konto.a })).areas.arcade.me, { score: 30, rank: 2 });
 
   // Sicherung: Gelöschtes lässt sich zurückholen, Neues bleibt
   r = await call('POST', 'admin/backups', { as: KEY, origin: BASE });

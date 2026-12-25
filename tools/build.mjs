@@ -77,6 +77,9 @@ export function scan(root, dates) {
   const boardFile = join(root, 'games/bestenlisten.txt'), boards = new Map((existsSync(boardFile) ? readFileSync(boardFile, 'utf8').split('\n') : [])
     .map(l => l.match(/^([^#:\s]+):\s*([^|]+?)\s*(?:\|\s*(.+))?$/)).filter(Boolean).map(([, id, unit, modes]) => [id, { unit, ...(unit === 'Zeit' && { low: true }),
       ...(modes && { modes: modes.split(',').map(m => { const i = m.indexOf('='); return [m.slice(0, i).trim(), m.slice(i + 1).trim()]; }) }) }]));
+  // Spiel des Tages, siehe Kopf der Datei
+  const dayFile = join(root, 'games/tag.txt'), notDaily = new Set();
+  for (const l of existsSync(dayFile) ? readFileSync(dayFile, 'utf8').split('\n') : []) for (const n of l.match(/^nicht:(.+)/)?.[1].split(',') ?? []) notDaily.add(n.trim());
   const rules = readRules('games/einstellungen.txt'), solo = readRules('games/optionen.txt');
   const of = (map, path) => { const id = path.replace(/^games\//, '').replace(/(\/index)?\.html?$/i, ''); return map.get(id) ?? map.get(id.split('/').pop()); };
   // { Spielerzahl: Einstellungen }, passend zu "online"
@@ -161,6 +164,7 @@ export function scan(root, dates) {
     if (studio) g.studio = studio;
     const board = boards.get(g.id) ?? boards.get(g.id.split('/').pop());
     if (board) g.board = board;
+    if (board && board.unit !== 'Siege in Folge' && !g.keys && !notDaily.has(g.id) && !notDaily.has(g.id.split('/').pop())) g.day = board.modes?.[0][0] ?? ''; // Modus, der beim Spiel des Tages zählt
     if (!g.arcade) Object.assign(g, paints.get(g.id) ?? paints.get(g.id.split('/').pop()));
     if (dates) g.added = [g.path, ...[g.id, ...(g.also ?? [])].map(id => `games/${id}.html`)].map(p => dates.get(p)).filter(Boolean).sort()[0] ?? new Date().toISOString().slice(0, 10);
     if (g.online) Object.assign(g, settings(g.online));
@@ -168,6 +172,7 @@ export function scan(root, dates) {
     if (own) g.options = own;
   }
   for (const n of inArcade) if (!games.some(g => g.id === n || g.id.split('/').pop() === n)) warnings.push(`games/arcade.txt: "${n}" gibt es nicht`);
+  for (const n of notDaily) if (!games.some(g => g.id === n || g.id.split('/').pop() === n)) warnings.push(`games/tag.txt: "${n}" gibt es nicht`);
   for (const n of boards.keys()) if (!games.some(g => g.id === n || g.id.split('/').pop() === n)) warnings.push(`games/bestenlisten.txt: "${n}" gibt es nicht`);
   games.sort((a, b) => a.title.localeCompare(b.title, 'de', { numeric: true }));
   return { games, warnings };

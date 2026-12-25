@@ -4,6 +4,8 @@ import { boxFace, chip, createDetail } from './box.js';
 import { count, data, fold, fresh, inArea, loved, matches, toggleFav } from './data.js';
 import { PIXEL_STAR, calm, el, paintFav, touch } from './parts.js';
 import { drawCabinet, startScene } from './scene.js';
+import { dayBoard } from './scores.js';
+import { daily } from './tag.js';
 
 const $ = id => document.getElementById(id);
 const COLORS = ['#f0716a', '#5fb8f0', '#77cf6e', '#eab04a', '#ab95f5', '#f58f4f', '#4fcdb9', '#ee86bb', '#b9c65a', '#9fb0d6', '#d88f6a', '#5fd3e6', '#d98be8', '#e6d36a'];
@@ -55,6 +57,18 @@ export function createHall({ go, onPlay, onOther, onType, onRated, onClose, busy
     s.dataset.name = name;
     return s;
   }
+  // Spiel des Tages: Box links, daneben die Tafel mit den ersten Plätzen
+  function today() {
+    const g = games.find(x => x.id === daily('arcade')?.id), board = g && dayBoard('arcade', id => data.byId.get(id), old => go('#box=' + encodeURIComponent(old.id)));
+    if (!board) return null;
+    const s = el('section', { className: 'shelf day' }, el('h2', { textContent: 'Spiel des Tages' }), el('div', { className: 'day-in' }, el('ul', { className: 'row' }, box(g)),
+      el('div', { className: 'day-side' }, el('h3', { textContent: g.title }), el('p', { className: 'day-info', textContent: g.info ?? '' }), board, el('button', { className: 'btn gold', textContent: 'Spielen', onclick: e => onPlay(g, s.querySelector('.box') ?? e.currentTarget) }))));
+    s.dataset.name = 'Spiel des Tages'; return s;
+  }
+  addEventListener('plyon:tag', () => {
+    const old = root.querySelector('.shelf.day'), now = !category && !$('search').value.trim() && games.length && today();
+    if (old && now) old.replaceWith(now); else if (old || now) redraw();
+  });
   function message(title, text, ...btns) {
     return el('div', { className: 'empty' }, el('strong', { textContent: title }), text, ...(btns.length ? [el('br'), ...btns] : []));
   }
@@ -69,6 +83,7 @@ export function createHall({ go, onPlay, onOther, onType, onRated, onClose, busy
     else if (q) out.push(shelf(hits.find(g => g.studio && fold(g.studio) === q)?.studio ?? 'Treffer', hits), ...over.map(b => el('div', { className: 'empty' }, b)));
     else {
       if (!category) {
+        const day = today(); if (day) out.push(day);
         const mine = [...new Set([...data.favs, ...data.recent.slice(0, 6)].map(i => data.byId.get(i)))].filter(g => games.includes(g));
         if (mine.length) out.push(shelf('Dein Regal', mine, { note: 'Favoriten und zuletzt gespielt', strip: true }));
         const neu = fresh(games), best = loved(games);

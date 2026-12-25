@@ -1,6 +1,7 @@
 // Bestenlisten (games/bestenlisten.txt). Spiele melden am Ende { type: 'plyon:score', score, mode } an die Seite.
 // Mit Plyon Account gehen Rekorde von alleine unter dem Nutzernamen in die Liste, bis man sich austrägt. Ohne Account bleiben sie auf dem Gerät.
 import { LOCAL, askLogin, call as ask, me, read, write } from './api.js';
+import { daily, enter, entryOf, loadDaily, quit, rest } from './tag.js';
 
 const call = (method, path, body) => ask(method, path, body, 'Die Bestenliste ist gerade nicht erreichbar. Versuch es später noch mal.');
 const query = (g, mode) => `scores?id=${encodeURIComponent(g.id)}&mode=${encodeURIComponent(mode)}`;
@@ -55,12 +56,13 @@ export function report(g, data, stage) {
   const { board } = g, mode = board.modes ? String(data.mode ?? '') : '', score = Math.round(data.score);
   if (!(score >= 1 && score <= 1e9) || board.modes && !board.modes.some(m => m[0] === mode)) return;
   seen.set(g.id, mode);
-  const old = mine()[`${g.id}|${mode}`];
-  if (old && (board.low ? score >= old.score : score <= old.score)) return;
-  keep(g, mode, { score, sent: false });
-  note(g, mode, score, stage);
+  const old = mine()[`${g.id}|${mode}`], beats = o => !o || (board.low ? score < o.score : score > o.score), today = entryOf(g);
+  const record = beats(old), heute = !!today && today.mode === mode && beats(today.me);
+  if (record) keep(g, mode, { score, sent: false });
+  if (record || heute) note(g, mode, score, stage, record, heute);
 }
-function note(g, mode, score, stage) {
+// record: neuer eigener Rekord, heute: bestes Ergebnis beim Spiel des Tages
+function note(g, mode, score, stage, record, heute) {
   stage.querySelector('.score-note')?.remove();
   let timer = 0;
   const text = el('p', { role: 'status' }), close = el('button', { type: 'button', className: 'note-close', textContent: '×', ariaLabel: 'Schließen' }), box = el('form', { className: 'score-note' }, close, text);
@@ -69,8 +71,10 @@ function note(g, mode, score, stage) {
   const go = async () => {
     text.textContent = 'Wird eingetragen …';
     try {
-      const { me: place } = await send(g, mode, score);
-      box.replaceChildren(close, text); text.textContent = `Platz ${place.rank} in der Bestenliste: ${words(g.board, place.score)}`; later(5000);
+      const day = heute ? await enter(g, score) : null, place = record ? (await send(g, mode, score)).me : null;
+      if (!day && !place) return back();
+      const lines = [...(day ? [`Platz ${day.me.rank} beim Spiel des Tages: ${words(g.board, day.me.score)}`] : []), ...(place ? [day ? `Auch dein Rekord, Platz ${place.rank} in der Bestenliste` : `Platz ${place.rank} in der Bestenliste: ${words(g.board, place.score)}`] : [])];
+      box.replaceChildren(close, text); text.replaceChildren(...lines.map((t, i) => el(i ? 'small' : 'span', { textContent: t }))); later(day ? 6500 : 5000);
     } catch (e) { text.textContent = e.message; if (!box.contains(row)) box.append(row); }
   };
   const btn = el('button', { className: 'btn small gold', textContent: me() ? 'Eintragen' : 'Anmelden' }), row = el('div', {}, btn);
@@ -84,8 +88,25 @@ function note(g, mode, score, stage) {
   addEventListener('plyon:konto', onAccount);
   stage.append(box);
   if (joined()) return void go();
-  text.textContent = `Dein Rekord: ${words(g.board, score)}. ${me() ? 'In die Bestenliste? Deinen Nutzernamen sehen alle.' : 'Mit Plyon Account kommst du damit in die Bestenliste.'}`;
+  text.textContent = `${record ? 'Dein Rekord' : 'Beim Spiel des Tages'}: ${words(g.board, score)}. ${me() ? 'In die Bestenliste? Deinen Nutzernamen sehen alle.' : 'Mit Plyon Account kommst du damit in die Bestenliste.'}`;
   box.append(row);
+}
+
+const rows = (board, list) => list.map((s, i) => el('li', { className: s.mine ? 'mine' : '' }, el('b', { textContent: i + 1 }), el('span', { textContent: s.name }), el('b', { textContent: show(board, s.score) })));
+const modeOf = (g, m) => g.board.modes?.length > 1 ? g.board.modes.find(x => x[0] === m)?.[1] ?? '' : '';
+// Restzeit und was zählt, läuft mit
+function clock(g, d) {
+  const p = el('p', { className: 'day-rest' }), name = modeOf(g, d.mode), paint = () => { p.textContent = [rest(), name && `es zählt „${name}“`].filter(Boolean).join(', '); };
+  const t = setInterval(() => { if (p.isConnected) paint(); else clearInterval(t); }, 20_000);
+  paint(); return p;
+}
+// Spiel des Tages auf der Startseite: Restzeit, die ersten Plätze und der Sieger von gestern. find(id) gibt das Spiel, onGame(game) öffnet es.
+export function dayBoard(area, find, onGame, most = 3) {
+  const d = daily(area), g = d && find(d.id); if (!g || !g.board) return null;
+  const { board } = g, y = d.last, old = y && find(y.id), free = [...Array(Math.max(0, most - d.top.length))].map((_, i) => el('li', { className: 'free' }, el('b', { textContent: d.top.length + i + 1 }), el('span', { textContent: i || d.top.length ? 'Noch frei' : 'Hol dir Platz 1' }), el('b')));
+  return el('div', { className: 'day-board board' }, clock(g, d), el('ol', {}, ...rows(board, d.top.slice(0, most)), ...free),
+    ...(d.me && d.me.rank > most ? [el('p', { className: 'day-me', textContent: `Du bist auf Platz ${d.me.rank} von ${d.count}: ${words(board, d.me.score)}` })] : []),
+    ...(old?.board ? [el('p', { className: 'day-last' }, 'Gestern: ', el('button', { type: 'button', className: 'link', textContent: old.title, onclick: () => onGame(old) }), y.mine ? `. Du hast gewonnen, mit ${words(old.board, y.score)}.` : `. Gewonnen hat ${y.name} mit ${words(old.board, y.score)}.`)] : []));
 }
 
 // Abschnitt in der Spielebox. refresh() lädt neu, zum Beispiel nach einer Runde.
@@ -93,13 +114,21 @@ export function section(g) {
   const { board } = g, list = el('ol'), below = el('div', { className: 'board-me' }), status = el('p', { className: 'status', role: 'status' });
   const pick = board.modes && el('select', { id: 'board-mode', onchange: () => refresh() }, ...board.modes.map(([value, textContent]) => el('option', { value, textContent })));
   const mode = () => pick ? pick.value : '';
-  let turn = 0;
-  async function run(job) {
+  let turn = 0, heute = !!entryOf(g);
+  const tabs = heute && el('div', { className: 'day-tabs', role: 'group', ariaLabel: 'Zeitraum' }, ...[['Heute', true], ['Insgesamt', false]].map(([textContent, on]) => el('button', { type: 'button', textContent, onclick: () => { heute = on; refresh(); } })));
+  async function run(job, done = paint) {
     const now = ++turn; status.textContent = '';
-    try { const r = await job(); if (now === turn) paint(r); } catch (e) { if (now === turn) status.textContent = e.message; }
+    try { const r = await job(); if (now === turn) done(r); } catch (e) { if (now === turn) status.textContent = e.message; }
+  }
+  function paintDay() {
+    const d = entryOf(g); if (!d) { heute = false; tabs.remove(); return void refresh(); }
+    list.replaceChildren(...rows(board, d.top));
+    below.replaceChildren(clock(g, d), ...(d.top.length ? [] : [el('p', { textContent: 'Heute steht hier noch keiner. Hol dir Platz 1!' })]),
+      ...(d.me && !d.top.some(s => s.mine) ? [el('p', { textContent: `Du bist auf Platz ${d.me.rank}: ${words(board, d.me.score)}` })] : []),
+      ...(d.me ? [el('button', { type: 'button', className: 'link', textContent: 'Mich austragen', onclick: () => run(() => quit(g), paintDay) })] : []));
   }
   function paint({ top, me: place }) {
-    list.replaceChildren(...top.map((s, i) => el('li', { className: s.mine ? 'mine' : '' }, el('b', { textContent: i + 1 }), el('span', { textContent: s.name }), el('b', { textContent: show(board, s.score) }))));
+    list.replaceChildren(...rows(board, top));
     if (board.low) lows.add(g.id);
     adopt();
     const own = mine()[`${g.id}|${mode()}`], m = mode();
@@ -117,9 +146,12 @@ export function section(g) {
   }
   function refresh() {
     list.replaceChildren(); below.replaceChildren();
+    if (tabs) for (const [i, b] of [...tabs.children].entries()) b.setAttribute('aria-pressed', !i === heute);
+    if (pick) pick.parentNode.hidden = heute;
+    if (heute) { paintDay(); return run(loadDaily, paintDay); }
     return run(() => call('GET', query(g, mode())));
   }
-  const root = el('section', { className: 'board' }, el('h3', { textContent: 'Bestenliste' }), ...(pick ? [el('div', { className: 'lobby-opt' }, el('label', { htmlFor: 'board-mode', textContent: 'Modus' }), pick)] : []),
+  const root = el('section', { className: 'board' }, el('h3', { textContent: 'Bestenliste' }), ...(tabs ? [tabs] : []), ...(pick ? [el('div', { className: 'lobby-opt' }, el('label', { htmlFor: 'board-mode', textContent: 'Modus' }), pick)] : []),
     list, below, status);
   root.refresh = () => { if (pick && seen.has(g.id)) pick.value = seen.get(g.id); return refresh(); };
   root.refresh();

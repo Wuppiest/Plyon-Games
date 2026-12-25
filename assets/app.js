@@ -15,6 +15,7 @@ import { askProblem } from './problem.js';
 import { report } from './scores.js';
 import { createSocial } from './soziales.js';
 import { createTreff } from './treff.js';
+import { daily, loadDaily } from './tag.js';
 
 const $ = id => document.getElementById(id);
 const HOME = { modern: '', arcade: '#arcade' }, NAME = { modern: 'Plyon Games', arcade: 'Plyon Games Arcade' };
@@ -301,12 +302,14 @@ view().enter();
 // Abgemeldet, gesperrt oder gelöscht, auch von woanders: Alles, was läuft, hört auf, und die Anmeldung steht wieder da
 addEventListener('plyon:konto', () => { if (!page.classList.contains('zu')) { if (shut()) location.reload(); } else if (!shut()) { if (document.startViewTransition && !calm.matches) document.startViewTransition(gate); else gate(); } });
 gate();
+const today = loadDaily();
 try {
   const res = await fetch('games.json', { cache: 'no-cache' });
   if (!res.ok) throw new Error(res.status);
   setGames(await res.json());
   const rate = all => data.games.forEach(g => { g.rated = all?.[g.id]; }), seen = () => JSON.stringify(data.games.map(g => g.rated));
   rate(map('totals'));
+  if (!daily('modern')) await Promise.race([today, new Promise(ok => setTimeout(ok, 900))]); // Spiel des Tages, sonst kommt es nach
   views.arcade.setup(); views.modern.setup();
   // Die Durchschnitte kommen vom Server. Bis dahin gelten die vom letzten Besuch.
   if (!LOCAL) call('GET', 'totals').then(all => { const old = seen(); write('plyon.totals', all); rate(all); if (seen() !== old) for (const v of Object.values(views)) if (!v.game) v.redraw(); }, e => console.warn(e.message));

@@ -3,7 +3,8 @@ import { LOCAL } from './api.js';
 import { rise } from './bewegung.js';
 import { count, data, duration, fold, fresh, inArea, isFav, lastPlayed, loved, matches, score, timeOf, toggleFav } from './data.js';
 import { STAR, calm, el, paintFav, players, reviews, settings, stars, touch } from './parts.js';
-import { hasBoard, section } from './scores.js';
+import { dayBoard, hasBoard, section } from './scores.js';
+import { daily } from './tag.js';
 
 const $ = id => document.getElementById(id), page = document.documentElement;
 const HOP = [{ transform: ['none', 'scale(1.3)', 'none'] }, { duration: 260, easing: 'ease-out' }];
@@ -95,13 +96,19 @@ export function createLibrary({ go, onPlay, onOther, onType, onRated, onHome }) 
 
   /* Übersicht */
   const other = not => { const l = games.filter(g => g !== not && !(touch.matches && g.keys)); return l[Math.random() * l.length | 0] ?? not; };
+  // Spiel des Tages, steht oben, bis jemand ein anderes sehen will
+  const today = () => games.find(g => g.id === daily('modern')?.id) ?? null;
+  let turned = false;
   function feature(g, turn) {
     pick = g;
     const pic = link(g, 'feature-pic', wide(g)); pic.setAttribute('aria-label', g.title);
     const play = el('button', { className: 'btn gold', innerHTML: `${icon('play')}<span>Spielen</span>`, onclick: () => onPlay(g, pic) });
-    const next = el('button', { className: 'btn', innerHTML: `${icon('dice')}<span>Anderes Spiel</span>`, onclick: () => { feature(other(g), true); $('feature').querySelectorAll('button')[1].focus({ preventScroll: true }); } });
+    const next = el('button', { className: 'btn', innerHTML: `${icon('dice')}<span>Anderes Spiel</span>`, onclick: () => { turned = true; feature(other(g), true); $('feature').querySelector('.next').focus({ preventScroll: true }); } });
+    next.classList.add('next');
+    const day = today(), head = g === day ? el('h2', { textContent: 'Spiel des Tages' }) : day ? el('button', { type: 'button', className: 'link', textContent: 'Zum Spiel des Tages', onclick: () => { turned = false; feature(day, true); } }) : '';
+    const board = g === day ? dayBoard('modern', id => data.byId.get(id), old => go(hash(old))) : null;
     const old = $('feature').querySelector('.feature-pic .wide')?.cloneNode(true);
-    $('feature').replaceChildren(pic, el('div', { className: 'feature-bar' }, el('p', { textContent: g.info || 'Zu diesem Spiel gibt es noch keine Beschreibung.' }), el('div', { className: 'go' }, play, next)));
+    $('feature').replaceChildren(pic, el('div', { className: board ? 'feature-bar day' : 'feature-bar' }, el('div', { className: 'feature-text' }, head, el('p', { textContent: g.info || 'Zu diesem Spiel gibt es noch keine Beschreibung.' }), ...(board ? [el('div', { className: 'go' }, play, next)] : [])), board ?? el('div', { className: 'go' }, play, next)));
     if (!open) wear(g);
     if (turn && old && !calm.matches) { // das neue Bild schiebt sich über das alte
       old.classList.add('old'); pic.prepend(old);
@@ -111,6 +118,7 @@ export function createLibrary({ go, onPlay, onOther, onType, onRated, onHome }) 
       now.querySelector('.letters')?.animate({ transform: ['translateX(120px)', 'none'], opacity: [0, 1] }, { duration: 520, delay: 180, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' });
     }
   }
+  addEventListener('plyon:tag', () => { const g = today(); if (!games.length || !g || turned && pick !== g) return; if (pick === g || root.hidden || open) feature(g); else feature(g, true); });
   const sorts = {
     name: [() => 0], neu: [(a, b) => (b.added ?? '').localeCompare(a.added ?? '')], sterne: [(a, b) => score(b) - score(a)],
     zuletzt: [(a, b) => (timeOf(b)?.[1] ?? 0) - (timeOf(a)?.[1] ?? 0)],
@@ -198,7 +206,7 @@ export function createLibrary({ go, onPlay, onOther, onType, onRated, onHome }) 
       games = inArea('modern');
       $('tabs').replaceChildren(...['', ...cats()].map(c => { const b = el('button', { textContent: c || 'Alle', onclick: () => { category = c; grid(); deal(); b.scrollIntoView({ block: 'nearest', inline: 'center' }); } }); b.dataset.cat = c; return b; }));
       field.placeholder = `${games.length} Spiele durchsuchen`;
-      if (games.length) feature(other(null)); else $('feature').hidden = true;
+      if (games.length) feature(today() ?? other(null)); else $('feature').hidden = true;
       side(); rows(); grid();
     },
     enter() { root.hidden = false; if (stale) redraw(); if (!open && pick) wear(pick); },

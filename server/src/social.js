@@ -101,7 +101,7 @@ export class Social {
     const p = this.own(who.id), user = userOfAccount(who.id), best = [];
     for (const s of this.sql.exec('SELECT game, mode, pts, at FROM scores WHERE user = ? ORDER BY at DESC LIMIT 40', user).toArray())
       best.push({ game: s.game, mode: s.mode, score: Math.abs(s.pts), at: s.at, rank: 1 + this.one(`SELECT COUNT(*) n FROM scores s ${join('s')} WHERE s.game = ? AND s.mode = ? AND COALESCE(a.ban, 0) <= ${Date.now()} AND (s.pts > ? OR (s.pts = ? AND s.at < ?))`, s.game, s.mode, s.pts, s.pts, s.at).n });
-    return { gid: who.gid, nick: who.nick, since: who.at, about: p.about, favs: list(p.favs), last: list(p.last), best: best.sort((x, y) => x.rank - y.rank || y.at - x.at).slice(0, 6), ...(who.id === me.id && { hide: !!p.hide }) };
+    return { gid: who.gid, nick: who.nick, since: who.at, about: p.about, favs: list(p.favs), last: list(p.last), best: best.sort((x, y) => x.rank - y.rank || y.at - x.at).slice(0, 6), wins: this.s.daily.wins(who.id), ...(who.id === me.id && { hide: !!p.hide }) };
   }
   async edit(me, body) {
     this.s.limit(`pe:${me.id}`, 60, 60 * MIN);

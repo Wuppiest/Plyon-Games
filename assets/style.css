@@ -109,6 +109,23 @@ main{max-width:1180px;margin:auto;padding:12px 20px calc(64px + env(safe-area-in
 .empty{margin-top:56px;text-align:center;color:var(--mute)}
 .empty strong{display:block;font:500 28px Pixel,monospace;color:var(--cream);margin-bottom:6px}
 .empty .btn{margin-top:22px;color:var(--cream)}
+/* Spiel des Tages: Tafel an der Wand */
+.day-in{display:flex;gap:28px;align-items:center;margin-top:14px;padding:22px 26px;background:var(--panel);box-shadow:0 0 0 4px var(--ink),0 0 0 8px var(--line)}
+.day-in .row{flex:0 0 176px;grid-template-columns:1fr}
+.day-side{flex:1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,1fr);gap:10px 32px}
+.day-side h3{font:500 26px/1.15 Pixel,monospace;align-self:end}
+.day-info{grid-column:1;color:var(--mute);line-height:1.5}
+.day-side .day-board{grid-column:2;grid-row:1/4}
+.day-side .btn{justify-self:start;min-width:150px;min-height:48px;margin:6px 4px 4px}
+.day-board.board{margin:0;padding:0;border:0}
+.day-rest{font:500 19px/1.3 Pixel,monospace;color:var(--gold)}
+.day-me,.day-last{margin-top:10px;color:var(--mute);font-size:15px}
+.day-board .link{font-size:inherit;padding:0;min-height:0}
+.board .free span{color:var(--mute)}
+.day-tabs{display:flex;gap:12px;margin:14px 4px 6px}
+.day-tabs button{flex:1;min-height:40px;border:0;background:#0d1328;color:var(--mute);font:500 18px/1 Pixel,monospace;box-shadow:0 0 0 4px var(--line)}
+.day-tabs [aria-pressed=true]{background:var(--teal);color:#08201c}
+.score-note p :is(small,span){display:block}.score-note small{margin-top:3px;color:var(--mute);font-size:15px}
 
 /* Spiel */
 .player-bar{display:flex;align-items:center;gap:16px;background:var(--panel);border-bottom:4px solid var(--line);padding:calc(8px + env(safe-area-inset-top)) 12px 8px}
@@ -139,6 +156,9 @@ main{max-width:1180px;margin:auto;padding:12px 20px calc(64px + env(safe-area-in
   .shelf{margin-top:24px}
   .shelf h2{font-size:26px;padding:0 16px}
   .more{display:block;margin-left:auto;align-self:center;border:0;background:none;padding:0 0 0 12px;min-height:44px;font:600 15px Figtree,sans-serif;color:var(--teal);white-space:nowrap}
+  .day-in{flex-direction:column;align-items:stretch;gap:16px;margin:14px 20px 8px;padding:16px}
+  .day-side{display:flex;flex-direction:column;gap:12px}.day-side h3{align-self:start}.day-side .day-board{order:1}.day-side .btn{order:2;align-self:stretch;margin:4px}
+  .day-in .row.row{flex:none;margin:0!important;padding:0 8px!important;grid-template-columns:1fr!important}
   .shelf:not(.strip) .row{margin:0 12px;padding:0;grid-template-columns:repeat(auto-fill,minmax(136px,1fr))}
   .strip .row{grid-template-columns:none;grid-template-rows:var(--h);grid-auto-flow:column;grid-auto-columns:142px;padding:0 11px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scroll-padding-left:11px;scrollbar-width:none}
   .strip .row::-webkit-scrollbar{display:none}

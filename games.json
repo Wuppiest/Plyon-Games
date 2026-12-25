@@ -126,6 +126,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-24"
  },
  {
@@ -140,6 +141,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-24"
  },
  {
@@ -154,6 +156,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-24"
  },
  {
@@ -182,6 +185,7 @@
     ]
    ]
   },
+  "day": "klein",
   "added": "2026-12-21"
  },
  {
@@ -196,6 +200,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-24"
  },
  {
@@ -210,6 +215,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-21"
  },
  {
@@ -399,6 +405,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-24"
  },
  {
@@ -451,6 +458,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-24"
  },
  {
@@ -478,6 +486,7 @@
     ]
    ]
   },
+  "day": "runde",
   "color": "#137fa8",
   "shade": "#80ccd4",
   "top": true,
@@ -559,6 +568,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-21"
  },
  {
@@ -573,6 +583,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-24"
  },
  {
@@ -587,6 +598,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-24"
  },
  {
@@ -601,6 +613,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-24"
  },
  {
@@ -625,6 +638,7 @@
     ]
    ]
   },
+  "day": "schnell",
   "added": "2026-12-21"
  },
  {
@@ -875,6 +889,7 @@
     ]
    ]
   },
+  "day": "runde",
   "color": "#c9481c",
   "shade": "#6a361d",
   "added": "2026-12-21",
@@ -955,6 +970,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-24"
  },
  {
@@ -969,6 +985,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-24"
  },
  {
@@ -1023,6 +1040,7 @@
     ]
    ]
   },
+  "day": "klassisch",
   "added": "2026-12-21"
  },
  {
@@ -1081,6 +1099,7 @@
     ]
    ]
   },
+  "day": "arena",
   "color": "#2b8fd0",
   "shade": "#343133",
   "added": "2026-12-21"
@@ -1210,6 +1229,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-24"
  },
  {
@@ -1344,6 +1364,7 @@
     ]
    ]
   },
+  "day": "endlos",
   "color": "#df2468",
   "shade": "#b0b696",
   "top": true,
@@ -1361,6 +1382,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-24"
  },
  {
@@ -1399,6 +1421,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-24"
  },
  {
@@ -1442,6 +1465,7 @@
     ]
    ]
   },
+  "day": "3",
   "added": "2026-12-21"
  },
  {
@@ -1579,6 +1603,7 @@
     ]
    ]
   },
+  "day": "tag",
   "added": "2026-12-24"
  },
  {
@@ -1611,6 +1636,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-24"
  },
  {
@@ -1727,6 +1753,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-24"
  },
  {
@@ -1741,6 +1768,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-24"
  },
  {
@@ -1755,6 +1783,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-24"
  },
  {
@@ -1769,6 +1798,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-24"
  },
  {
@@ -2101,6 +2131,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-24"
  },
  {
@@ -2228,6 +2259,7 @@
     ]
    ]
   },
+  "day": "halb",
   "added": "2026-12-24"
  },
  {
@@ -2255,6 +2287,7 @@
     ]
    ]
   },
+  "day": "runde",
   "color": "#c4341f",
   "shade": "#ddd1a8",
   "added": "2026-12-21",
@@ -2548,6 +2581,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-24"
  },
  {
@@ -2871,6 +2905,7 @@
     ]
    ]
   },
+  "day": "ritter",
   "added": "2026-12-24"
  },
  {
@@ -2885,6 +2920,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-24"
  },
  {
@@ -2900,6 +2936,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "color": "#c87a08",
   "shade": "#3a5a14",
   "top": true,
@@ -2918,6 +2955,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "color": "#d99a1f",
   "shade": "#0b0a0a",
   "added": "2026-12-21"
@@ -2935,6 +2973,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "color": "#0f7f9c",
   "shade": "#08161e",
   "top": true,
@@ -2952,6 +2991,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-24"
  },
  {
@@ -2966,6 +3006,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-24"
  },
  {
@@ -2990,6 +3031,7 @@
     ]
    ]
   },
+  "day": "ruhig",
   "added": "2026-12-24"
  },
  {
@@ -3004,6 +3046,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-24"
  },
  {
@@ -3031,6 +3074,7 @@
     ]
    ]
   },
+  "day": "runde",
   "color": "#d2452e",
   "shade": "#5a1410",
   "top": true,
@@ -3166,6 +3210,7 @@
     ]
    ]
   },
+  "day": "runde",
   "color": "#d84a34",
   "shade": "#8a2418",
   "top": true,
@@ -3271,6 +3316,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-24"
  },
  {
@@ -3340,6 +3386,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-24"
  },
  {
@@ -3434,6 +3481,7 @@
     ]
    ]
   },
+  "day": "runde",
   "color": "#3a8f4a",
   "shade": "#2f3817",
   "added": "2026-12-21",
@@ -3514,6 +3562,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-24"
  },
  {
@@ -3535,6 +3584,7 @@
     ]
    ]
   },
+  "day": "nacht",
   "color": "#c98a12",
   "shade": "#494f30",
   "top": true,
@@ -3552,6 +3602,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-24"
  },
  {
@@ -3566,6 +3617,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-24"
  },
  {
@@ -3611,6 +3663,7 @@
     ]
    ]
   },
+  "day": "gala",
   "color": "#c62f35",
   "shade": "#7d1820",
   "top": true,
@@ -3628,6 +3681,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-24"
  },
  {
@@ -3664,6 +3718,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-24"
  },
  {
@@ -3678,6 +3733,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-21"
  },
  {
@@ -3692,6 +3748,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-24"
  },
  {
@@ -3796,6 +3853,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-24"
  },
  {
@@ -3884,6 +3942,7 @@
     ]
    ]
   },
+  "day": "endlos",
   "color": "#b8651c",
   "shade": "#5c2a0a",
   "top": true,
@@ -3901,6 +3960,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-24"
  },
  {
@@ -3929,6 +3989,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-24"
  },
  {
@@ -4075,6 +4136,7 @@
     ]
    ]
   },
+  "day": "reise",
   "added": "2026-12-21"
  },
  {
@@ -4108,6 +4170,7 @@
     ]
    ]
   },
+  "day": "w0",
   "color": "#3f9ed0",
   "shade": "#1c5c80",
   "top": true,
@@ -4138,6 +4201,7 @@
     ]
    ]
   },
+  "day": "runde",
   "color": "#c4571b",
   "shade": "#513f1f",
   "top": true,
@@ -4220,6 +4284,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "color": "#c8553a",
   "shade": "#5a2413",
   "top": true,
@@ -4237,6 +4302,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-21"
  },
  {
@@ -4261,6 +4327,7 @@
     ]
    ]
   },
+  "day": "segler",
   "added": "2026-12-24"
  },
  {
@@ -4288,6 +4355,7 @@
     ]
    ]
   },
+  "day": "runde",
   "color": "#2f7f94",
   "shade": "#1c4654",
   "top": true,
@@ -4369,6 +4437,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-24"
  },
  {
@@ -4393,6 +4462,7 @@
     ]
    ]
   },
+  "day": "frei",
   "added": "2026-12-24"
  },
  {
@@ -4521,6 +4591,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-24"
  },
  {
@@ -4535,6 +4606,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-24"
  },
  {
@@ -4663,6 +4735,7 @@
     ]
    ]
   },
+  "day": "partie",
   "color": "#2f7fc0",
   "shade": "#1c3f7a",
   "top": true,
@@ -4690,6 +4763,7 @@
     ]
    ]
   },
+  "day": "klein",
   "added": "2026-12-24"
  },
  {
@@ -4714,6 +4788,7 @@
     ]
    ]
   },
+  "day": "reise",
   "added": "2026-12-24"
  },
  {
@@ -4729,6 +4804,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "color": "#b8392f",
   "shade": "#4a1c14",
   "added": "2026-12-21"
@@ -4745,6 +4821,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-24"
  },
  {
@@ -4861,6 +4938,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-24"
  },
  {
@@ -4960,6 +5038,7 @@
   "board": {
    "unit": "Fliegen"
   },
+  "day": "",
   "color": "#2f9f72",
   "shade": "#adbf97",
   "top": true,
@@ -4981,6 +5060,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-21"
  },
  {
@@ -4995,6 +5075,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-24"
  },
  {
@@ -5051,6 +5132,7 @@
     ]
    ]
   },
+  "day": "flut",
   "color": "#e2502f",
   "shade": "#504638",
   "top": true,
@@ -5068,6 +5150,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-21"
  },
  {
@@ -5105,6 +5188,7 @@
     ]
    ]
   },
+  "day": "0",
   "color": "#cf5a2f",
   "shade": "#123a6a",
   "top": true,
@@ -5284,6 +5368,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-24"
  },
  {
@@ -5317,6 +5402,7 @@
     ]
    ]
   },
+  "day": "cup",
   "color": "#d0402e",
   "shade": "#1f5a98",
   "top": true,
@@ -5334,6 +5420,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-24"
  },
  {
@@ -5379,6 +5466,7 @@
     ]
    ]
   },
+  "day": "tag",
   "color": "#d0432c",
   "shade": "#4a513a",
   "top": true,
@@ -5396,6 +5484,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-24"
  },
  {
@@ -5423,6 +5512,7 @@
     ]
    ]
   },
+  "day": "runde",
   "color": "#c4502c",
   "shade": "#7a2a14",
   "top": true,
@@ -5517,6 +5607,7 @@
     ]
    ]
   },
+  "day": "runde",
   "color": "#3f86c8",
   "shade": "#eff1f1",
   "top": true,
@@ -5711,6 +5802,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-24"
  },
  {
@@ -5725,6 +5817,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-24"
  },
  {
@@ -5739,6 +5832,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-21"
  },
  {
@@ -5792,6 +5886,7 @@
     ]
    ]
   },
+  "day": "lehrling",
   "added": "2026-12-21"
  },
  {
@@ -6084,6 +6179,7 @@
   "board": {
    "unit": "Gold"
   },
+  "day": "",
   "added": "2026-12-21"
  },
  {
@@ -6116,6 +6212,7 @@
     ]
    ]
   },
+  "day": "klassisch",
   "added": "2026-12-21"
  },
  {
@@ -6130,6 +6227,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-21"
  },
  {
@@ -6144,6 +6242,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-24"
  },
  {
@@ -6182,6 +6281,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-24"
  },
  {
@@ -6196,6 +6296,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-21"
  },
  {
@@ -6210,6 +6311,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-21"
  },
  {
@@ -6224,6 +6326,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-24"
  },
  {
@@ -6238,6 +6341,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-24"
  },
  {
@@ -6259,6 +6363,7 @@
     ]
    ]
   },
+  "day": "lauf",
   "color": "#d89a1c",
   "shade": "#0d151d",
   "top": true,
@@ -6276,6 +6381,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-24"
  },
  {
@@ -6417,6 +6523,7 @@
     ]
    ]
   },
+  "day": "runde",
   "color": "#c8503a",
   "shade": "#5a2414",
   "top": true,
@@ -6516,6 +6623,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-24"
  },
  {
@@ -6530,6 +6638,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-24"
  },
  {
@@ -6545,6 +6654,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "color": "#d9a512",
   "shade": "#1a191c",
   "top": true,
@@ -6562,6 +6672,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-21"
  },
  {
@@ -6597,6 +6708,7 @@
     ]
    ]
   },
+  "day": "tag",
   "color": "#5c8f62",
   "shade": "#24241b",
   "added": "2026-12-21",
@@ -6635,6 +6747,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-24"
  },
  {
@@ -6656,6 +6769,7 @@
     ]
    ]
   },
+  "day": "laden",
   "color": "#b8602e",
   "shade": "#5a2c12",
   "top": true,
@@ -6683,6 +6797,7 @@
     ]
    ]
   },
+  "day": "schicht",
   "added": "2026-12-21"
  },
  {
@@ -6697,6 +6812,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-24"
  },
  {
@@ -6791,6 +6907,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-21"
  },
  {
@@ -6815,6 +6932,7 @@
     ]
    ]
   },
+  "day": "zeit",
   "added": "2026-12-21"
  },
  {
@@ -6836,6 +6954,7 @@
     ]
    ]
   },
+  "day": "zeit",
   "color": "#d99a12",
   "shade": "#4a2c04",
   "top": true,
@@ -6866,6 +6985,7 @@
     ]
    ]
   },
+  "day": "runde",
   "color": "#2f8a70",
   "shade": "#174a3c",
   "top": true,
@@ -6947,6 +7067,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-24"
  },
  {
@@ -6961,6 +7082,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-24"
  },
  {
@@ -7066,6 +7188,7 @@
     ]
    ]
   },
+  "day": "0",
   "color": "#c0392f",
   "shade": "#402f23",
   "top": true,
@@ -7105,6 +7228,7 @@
     ]
    ]
   },
+  "day": "rallye",
   "color": "#cf4534",
   "shade": "#616459",
   "top": true,
@@ -7144,6 +7268,7 @@
     ]
    ]
   },
+  "day": "zeit",
   "color": "#d5303a",
   "shade": "#1b4a86",
   "top": true,
@@ -7202,6 +7327,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-24"
  },
  {
@@ -7420,6 +7546,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-24"
  },
  {
@@ -7441,6 +7568,7 @@
     ]
    ]
   },
+  "day": "nacht",
   "color": "#2f8f5a",
   "shade": "#1f2a4a",
   "top": true,
@@ -7458,6 +7586,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-24"
  },
  {
@@ -7472,6 +7601,7 @@
   "board": {
    "unit": "Punkte"
   },
+  "day": "",
   "added": "2026-12-24"
  }
 ]

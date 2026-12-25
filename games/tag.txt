@@ -1,0 +1,6 @@
+# Spiel des Tages: Jeden Tag lost der Server je Bereich eins aus. Mit dabei sind von alleine alle Spiele mit Bestenliste,
+# außer „Siege in Folge“ und Spiele, die nur mit Tastatur gehen. Es zählt der erste Modus aus bestenlisten.txt.
+# "nicht: name, name" nimmt Spiele heraus: wenn der Modus erst freigespielt werden muss, Punkte sich über viele Runden sammeln oder eine Runde sehr lange dauert.
+nicht: igelgolf, loeschzug, schattentheater, bildhauer, abrissbirne, kofferraum, achterbahn, riffbecken
+nicht: funkenbrecher, flimmerflure, sporenstube, erntetakt, sturmsegler, kometenkurier, kronenfeste, blutbasar, fabelfutter
+nicht: climbup, gipfelruf
