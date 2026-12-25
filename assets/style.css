@@ -412,3 +412,17 @@ main{max-width:1180px;margin:auto;padding:12px 20px calc(64px + env(safe-area-in
 @media (min-width:760px){.treff::after{background:var(--panel)}.treff-side{--under:var(--panel)}}
 @media (min-width:1180px){.treff-info:not(.own){border-left:4px solid var(--line)}}
 .treff-play strong{font:500 20px/1.3 Pixel,monospace}.treff-play .btn{margin:4px}
+
+/* Herausforderungen */
+.duel-bar{background:#0d1328;color:var(--cream);border-bottom:4px solid var(--line);font:500 18px/1.2 Pixel,monospace}
+.duel-bar i{background:#1c4a52;transition-timing-function:steps(4)}.duel-bar b{font:600 15px/1.2 Figtree,system-ui,sans-serif;color:var(--gold)}.duel-bar.ahead i{background:#245c33}.duel-bar.ahead b{color:var(--cream)}
+.duel-box{background:var(--panel);color:var(--cream);box-shadow:0 0 0 4px var(--line),0 0 0 8px var(--ink)}
+.duel-ask{padding:24px}
+.duel-box h2{font:500 26px/1.1 Pixel,monospace}.duel-box small{color:var(--mute);font-size:14px}
+.duel-pick{gap:16px;padding:4px}.duel-pick button{background:#0d1328;color:var(--cream);box-shadow:0 0 0 4px var(--line)}.duel-pick b{font-size:19px}
+.duel-pick [aria-pressed=true]{background:var(--teal);color:#08201c}.duel-pick [aria-pressed=true] small{color:inherit}
+.duel-card{background:#202a4d;box-shadow:0 0 0 4px var(--line);margin:4px}.duel-res strong{font:500 21px/1.2 Pixel,monospace}:is(.duel-card,.duel-res) strong{color:var(--cream)}
+.duel-card p,.duel-res p{color:var(--mute)}.duel-res.won strong{color:var(--gold)}.duel-acts{padding:4px}.treff-duels{margin-bottom:12px}
+.board-dare{padding:0 4px}
+#fordern svg{display:none}
+@media (max-width:760px),(max-height:480px) and (orientation:landscape){#fordern span{display:none}#fordern svg{display:block}#fordern{padding:0 8px}}

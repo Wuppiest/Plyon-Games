@@ -1812,7 +1812,7 @@ const Game = (() => {
     G.modus = 'ende'; Ton.verloren(); Ton.atmoStop(); entsperren(); save.glimmer += G.glimmer; save.glimmerGesamt += G.glimmer; if (G.endlos > 0) melde(G.endlos);
     const erg = { gewonnen: false, i: G.i, endlos: G.endlos, grund: G.grund, glimmer: G.glimmer, gesammelt: G.gesammelt, von: items.splitter.length }; erg.abz = pruefeAbzeichen(); speichern(); UI.hudAn(false); UI.erwischt(false); UI.gefahr(0, false, null, 0); UI.ende(erg);
   }
-  const melde = n => { try { parent.postMessage({ type: 'plyon:score', score: n, mode: 'endlos' }, '*'); } catch (e) { /* läuft alleine */ } };
+  window.plyonDuell?.(() => G.endlos >= 0 ? { score: G.endlos, mode: 'endlos' } : null); const melde = n => { try { parent.postMessage({ type: 'plyon:score', score: n, mode: 'endlos' }, '*'); } catch (e) { /* läuft alleine */ } };
   function ziele() { if (G.tuerOffen) return { x: G.lv.exit.wx, z: G.lv.exit.wz }; let best = null, bd = 1e9; for (const s of items.splitter) if (s.da) { const d = (s.x - S.x) ** 2 + (s.z - S.z) ** 2; if (d < bd) { bd = d; best = s; } } return best; }
 
   // ---------- Eingabe: Finger, Maus, Tasten ----------

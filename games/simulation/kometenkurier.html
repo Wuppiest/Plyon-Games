@@ -1605,7 +1605,7 @@ function finishLevel() {
   };
 }
 function nextLevelOf(s, l) { if (l + 1 < LEVELS_PER_SYS) return lvUnlocked(save, s, l + 1) ? [s, l + 1] : null; return s + 1 < SYSTEMS.length && lvUnlocked(save, s + 1, 0) ? [s + 1, 0] : null; }
-function finishEndless() {
+window.plyonDuell?.(() => cur.endless ? { score: G.delivered } : null); function finishEndless() {
   const n = G.delivered, st = save.st, rek = n > (st.bestEndless || 0), v = frei(), lohn = n * 4 + G.bonus, F = FAIL[G.reason] || FAIL.time; if (rek) st.bestEndless = n; parent.postMessage({ type: 'plyon:score', score: n }, '*'); st.del += n; save.funken += lohn; const mehr = neues(v); checkBadges(); persist();
   danach = () => fenster(rek && n ? 'Neuer Rekord!' : F.title, G.reason === 'time' ? 'Deine Schicht ist um.' : F.text, `<div class="lohn"><div>${n}<small>${n === 1 ? 'Paket' : 'Pakete'}</small></div><div>${st.bestEndless || 0}<small>Rekord</small></div><div>${g('funke')} ${lohn}<small>Funken</small></div></div><p class="tip" style="margin:12px 0">${F.tip}</p>${mehr}`, [['Karte', () => toMap()], ['Nochmal', restart, 'los']]);
 }

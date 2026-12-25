@@ -1954,7 +1954,7 @@ const Game = (() => {
     persist();
     UI.result(info);
   }
-  function gameOver(msg, tip, wer) {
+  window.plyonDuell?.(() => run && run.endless ? { score: Math.max(0, run.wave - 1) } : null); function gameOver(msg, tip, wer) {
     const info = { win: false, arena: G.arena, endless: run.endless, wave: run.wave, kills: run.kills, funken: run.funken, msg, tip, wer, boss: bossNr(), von: wellen(), tag: run.tag, hits: run.hits, rekord: run.wave - 1 > (save.endlessBest || 0) };
     if (run.endless) parent.postMessage({ type: 'plyon:score', score: run.wave - 1 }, '*');
     if (run.endless && run.wave - 1 > (save.endlessBest || 0)) save.endlessBest = run.wave - 1;

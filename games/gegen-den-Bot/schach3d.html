@@ -1609,7 +1609,7 @@ var Grafik = (function () {
   }
   // Partie ist vorbei: Statistik zählen (genau einmal), Speicherstand löschen, Ende zeigen
   function partieEnde(G) { zaehle(G); zeigeEnde(G); }
-  function zaehle(G) {
+  window.plyonDuell?.(() => ({ score: (META.reihe || {})[P.stufe] || 0, mode: P.stufe })); function zaehle(G) {
     var e = endeText(G);
     if (!G.gezaehlt && e) {
       G.gezaehlt = true; G.status = 'done';

@@ -1,6 +1,9 @@
 // Bestenlisten (games/bestenlisten.txt). Spiele melden am Ende { type: 'plyon:score', score, mode } an die Seite.
 // Mit Plyon Account gehen Rekorde von alleine unter dem Nutzernamen in die Liste, bis man sich austrägt. Ohne Account bleiben sie auf dem Gerät.
+import { move } from './bewegung.js';
 import { LOCAL, askLogin, call as ask, me, read, write } from './api.js';
+import { data } from './data.js';
+import { askFriend, canAsk, fair, round } from './duell.js';
 import { daily, enter, entryOf, loadDaily, quit, rest } from './tag.js';
 
 const call = (method, path, body) => ask(method, path, body, 'Die Bestenliste ist gerade nicht erreichbar. Versuch es später noch mal.');
@@ -28,7 +31,7 @@ export function show(board, score) {
   const s = Math.floor(score / 1000), two = n => String(n).padStart(2, '0');
   return `${s >= 3600 ? Math.floor(s / 3600) + ':' : ''}${s >= 3600 ? two(Math.floor(s / 60) % 60) : Math.floor(s / 60)}:${two(s % 60)},${two(Math.floor(score % 1000 / 10))}`;
 }
-const words = (board, score) => `${show(board, score)}${board.low || score === 1 ? '' : ' ' + board.unit}`;
+export const words = (board, score) => `${show(board, score)}${board.low || score === 1 ? '' : ' ' + board.unit}`;
 async function send(g, mode, score) {
   const r = await call('POST', 'scores', { id: g.id, mode, score });
   write('plyon.board', true); keep(g, mode, { score, sent: true });
@@ -48,6 +51,24 @@ addEventListener('plyon:konto', async () => {
   }
 });
 
+// Eigene Rekorde, mit denen man jemanden herausfordern kann
+export const records = () => { adopt(); return Object.entries(mine()).map(([k, v]) => { const [id, mode = ''] = k.split('|'); return { game: data.byId.get(id), mode, score: v.score }; }).filter(r => fair(r.game, r.mode)); };
+// Knopf in der Spielleiste: Mit der letzten Runde oder dem Rekord einen Freund herausfordern. Er kommt nach der ersten Runde.
+let last = null;
+const dareButton = () => document.getElementById('fordern');
+export function noDare() { last = null; dareButton().hidden = true; }
+function dare(g, mode, score) {
+  if (!fair(g, mode) || !canAsk()) return;
+  last = { g, mode, score }; const b = dareButton(), fresh = b.hidden;
+  b.hidden = false; b.onclick = openDare; if (fresh) move(b, { transform: ['scale(0)', 'scale(1.15)', 'none'] }, 320);
+}
+function openDare() {
+  if (!last) return;
+  const { g, mode, score } = last, best = mine()[`${g.id}|${mode}`]?.score ?? score;
+  document.querySelector('.score-note')?.remove();
+  askFriend(g, best === score ? [{ mode, score, label: 'Dein Rekord' }] : [{ mode, score: best, label: 'Dein Rekord' }, { mode, score, label: 'Runde eben' }]);
+}
+
 // Punkte aus dem laufenden Spiel. stage: die Bühne, damit der Hinweis auch im Vollbild zu sehen ist.
 export function report(g, data, stage) {
   if (!hasBoard(g)) return;
@@ -59,23 +80,30 @@ export function report(g, data, stage) {
   const old = mine()[`${g.id}|${mode}`], beats = o => !o || (board.low ? score < o.score : score > o.score), today = entryOf(g);
   const record = beats(old), heute = !!today && today.mode === mode && beats(today.me);
   if (record) keep(g, mode, { score, sent: false });
-  if (record || heute) note(g, mode, score, stage, record, heute);
+  dare(g, mode, score);
+  const hits = round(g, mode, score);
+  if (record || heute || hits.length) note(g, mode, score, stage, record, heute, hits);
 }
-// record: neuer eigener Rekord, heute: bestes Ergebnis beim Spiel des Tages
-function note(g, mode, score, stage, record, heute) {
+// record: neuer eigener Rekord, heute: bestes Ergebnis beim Spiel des Tages, hits: damit geschlagene Herausforderungen
+function note(g, mode, score, stage, record, heute, hits) {
   stage.querySelector('.score-note')?.remove();
   let timer = 0;
   const text = el('p', { role: 'status' }), close = el('button', { type: 'button', className: 'note-close', textContent: '×', ariaLabel: 'Schließen' }), box = el('form', { className: 'score-note' }, close, text);
   const back = () => { box.remove(); stage.querySelector('iframe')?.focus(); }, later = ms => { clearTimeout(timer); timer = setTimeout(() => { if (box.contains(document.activeElement)) back(); else box.remove(); }, ms); };
   close.onclick = back;
+  let won = [];
+  const beaten = async () => { for (const h of hits.splice(0)) { const ok = await h.done; won.push(`${h.nick} geschlagen!`, ok === false ? 'Kommt an, sobald du wieder online bist' : `${show(g.board, score)} zu ${show(g.board, h.d.score)}`); } };
+  const fill = lines => text.replaceChildren(...[...won, ...lines].map((t, i) => el(i ? 'small' : 'span', { textContent: t })));
+  const more = () => { if (record && fair(g, mode) && canAsk()) box.append(el('div', {}, el('button', { type: 'button', className: 'btn small', textContent: 'Freund herausfordern', onclick: openDare }))); };
   const go = async () => {
     text.textContent = 'Wird eingetragen …';
     try {
+      await beaten();
       const day = heute ? await enter(g, score) : null, place = record ? (await send(g, mode, score)).me : null;
-      if (!day && !place) return back();
+      if (!day && !place && !won.length) return back();
       const lines = [...(day ? [`Platz ${day.me.rank} beim Spiel des Tages: ${words(g.board, day.me.score)}`] : []), ...(place ? [day ? `Auch dein Rekord, Platz ${place.rank} in der Bestenliste` : `Platz ${place.rank} in der Bestenliste: ${words(g.board, place.score)}`] : [])];
-      box.replaceChildren(close, text); text.replaceChildren(...lines.map((t, i) => el(i ? 'small' : 'span', { textContent: t }))); later(day ? 6500 : 5000);
-    } catch (e) { text.textContent = e.message; if (!box.contains(row)) box.append(row); }
+      box.replaceChildren(close, text); fill(lines); more(); later(day || won.length || record ? 6500 : 5000);
+    } catch (e) { fill([e.message]); if (!box.contains(row)) box.append(row); }
   };
   const btn = el('button', { className: 'btn small gold', textContent: me() ? 'Eintragen' : 'Anmelden' }), row = el('div', {}, btn);
   box.onsubmit = e => {
@@ -87,8 +115,9 @@ function note(g, mode, score, stage, record, heute) {
   const onAccount = () => { if (!box.isConnected) return removeEventListener('plyon:konto', onAccount); btn.textContent = me() ? 'Eintragen' : 'Anmelden'; if (me() && row.isConnected) { adopt(); go(); } };
   addEventListener('plyon:konto', onAccount);
   stage.append(box);
-  if (joined()) return void go();
-  text.textContent = `${record ? 'Dein Rekord' : 'Beim Spiel des Tages'}: ${words(g.board, score)}. ${me() ? 'In die Bestenliste? Deinen Nutzernamen sehen alle.' : 'Mit Plyon Account kommst du damit in die Bestenliste.'}`;
+  if (joined() || !record && !heute) return void go();
+  const ask = `${record ? 'Dein Rekord' : 'Beim Spiel des Tages'}: ${words(g.board, score)}. ${me() ? 'In die Bestenliste? Deinen Nutzernamen sehen alle.' : 'Mit Plyon Account kommst du damit in die Bestenliste.'}`;
+  fill([ask]); beaten().then(() => box.contains(row) && fill([ask]));
   box.append(row);
 }
 
@@ -127,6 +156,7 @@ export function section(g) {
       ...(d.me && !d.top.some(s => s.mine) ? [el('p', { textContent: `Du bist auf Platz ${d.me.rank}: ${words(board, d.me.score)}` })] : []),
       ...(d.me ? [el('button', { type: 'button', className: 'link', textContent: 'Mich austragen', onclick: () => run(() => quit(g), paintDay) })] : []));
   }
+  const challenge = (m, score) => { if (score && fair(g, m) && canAsk()) below.append(el('div', { className: 'board-dare' }, el('button', { type: 'button', className: 'btn small', textContent: 'Freund herausfordern', onclick: () => askFriend(g, [{ mode: m, score, label: 'Dein Rekord' }]) }))); };
   function paint({ top, me: place }) {
     list.replaceChildren(...rows(board, top));
     if (board.low) lows.add(g.id);
@@ -135,6 +165,7 @@ export function section(g) {
     below.replaceChildren();
     if (!top.length) below.append(el('p', { textContent: 'Hier steht noch keiner. Hol dir Platz 1!' }));
     if (place && !top.some(s => s.mine)) below.append(el('p', { textContent: `Du bist auf Platz ${place.rank}: ${words(board, place.score)}` }));
+    challenge(m, place?.score ?? own?.score);
     if (place) below.append(el('button', { type: 'button', className: 'link', textContent: 'Mich austragen', onclick: () => run(async () => {
       const r = await call('DELETE', query(g, m)); write('plyon.board', false); if (own) keep(g, m, { ...own, sent: false }); return r;
     }) }));

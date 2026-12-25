@@ -3,6 +3,7 @@
 import { me } from './api.js';
 import { ghost, move, out, popIn, popOut } from './bewegung.js';
 import { data } from './data.js';
+import { lineFor } from './duell.js';
 import { accept, ask, drop as unfriend, friendOf, friends, loaded, picOf, refresh, uninvite } from './freunde.js';
 import { face } from './konto.js';
 import { el } from './parts.js';
@@ -12,9 +13,9 @@ export const friendFace = (f, className) => face({ nick: f.nick, pic: picOf(f) }
 const titleOf = id => data.byId.get(id)?.title ?? 'ein Spiel';
 // Eine Zeile zum Freund: Neues zuerst, dann was er spielt, sonst die letzte Nachricht
 export function lineOf(f) {
-  if (f.unread && f.chat) return f.chat.text;
+  if (f.unread && f.chat) return lineFor(f.chat, f.nick);
   if (f.play) return `spielt ${titleOf(f.play)}`;
-  if (f.chat) return `${f.chat.mine ? 'Du: ' : ''}${f.chat.text}`;
+  if (f.chat) return lineFor(f.chat, f.nick);
   return f.on ? 'online' : 'offline';
 }
 
@@ -154,13 +155,13 @@ export function createSocial({ button, onJoin, room, onOpen, sees }) {
   addEventListener('plyon:nachricht', ({ detail: { gid, m } }) => {
     const f = friendOf(gid);
     if (!m || m.mine || !f || note?.dataset.id || sees(gid)) return;
-    const play = document.body.classList.contains('playing'), text = [...m.text.replace(/\n/g, ' ')], words = el('p', { role: 'status' }, el('strong', { textContent: f.nick }), el('span', { textContent: text.length > 90 ? text.slice(0, 88).join('') + ' …' : text.join('') }));
+    const play = document.body.classList.contains('playing'), text = [...lineFor(m, f.nick).replace(/\n/g, ' ')], words = el('p', { role: 'status' }, el('strong', { textContent: f.nick }), el('span', { textContent: text.length > 90 ? text.slice(0, 88).join('') + ' …' : text.join('') }));
     hush();
     note = play ? el('div', { className: 'soz-note msg pass' }, friendFace(f), words) : el('button', { type: 'button', className: 'soz-note msg', onclick: e => { const spot = e.currentTarget.getBoundingClientRect(); hush(); close(); onOpen(gid, spot); } }, friendFace(f), words);
-    drop(); gone = setTimeout(hush, 5000);
+    note.dataset.von = gid; drop(); gone = setTimeout(hush, 5000);
   });
   document.addEventListener('fullscreenchange', () => { if (note) (document.fullscreenElement ?? document.body).append(note); });
-  addEventListener('plyon:freunde', paint);
+  addEventListener('plyon:freunde', () => { paint(); if (note?.dataset.von && !friendOf(note.dataset.von)?.unread) hush(); }); // schon gelesen
   addEventListener('plyon:konto', paint);
   paint();
 }

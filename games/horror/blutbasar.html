@@ -693,7 +693,7 @@ function drawCine(t,dt){
   W3.kamera(dt,[400,2,8*nah],[400,1.9,0],99);if(c.t>2.5){cx.fillStyle=`rgba(${SET.blut?'90,0,8':'0,0,0'},${clamp((c.t-2.5)*.8,0,.8)})`;cx.fillRect(-20,-20,W+40,H+40)}
   if(c.t>3.7&&!c.done){c.done=true;resultScreen(false,`Der Schlitzer war <b>${C.vendors[C.killer].name}</b>. Und jetzt bist du das nächste Opfer.`)}}
 }
-function winCase(){
+window.plyonDuell?.(() => C && C.mode === 'endless' ? { score: S._endN || 0 } : null); function winCase(){
  const left=C.hoursMax-C.hour;let st=1;if(C.extra===0&&C.wrong===0)st++;if(left>=2)st++;
  const gold=40+st*15+C.d*4;S.gold+=gold;
  let extra='';

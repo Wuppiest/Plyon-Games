@@ -1481,7 +1481,7 @@ function loseTips() {
   if (!tips.length) tips.push(['schild', 'Vorne Knappen und Speerträger, dahinter Bogenschützen: So halten sie am längsten.']); return tips.slice(0, 3);
 }
 let lastResult = null;
-function endBattle() {
+window.plyonDuell?.(() => B && B.endless ? { score: B.wave, mode: 'welle' } : null); function endBattle() {
   const win = B.over === 1, i = battleTerr, st = B.stats, vorher = totalStars(), r = B.gate[0] / B.gateMax[0]; treasTick(); let gold = 0, html = '', ziele = [], first = false, rekord = false; S.st.kills += st.kills; S.st.lost += st.lost; S.st.ramHits += st.ramHits; S.st.abilKills += st.abilKills;
   if (B.endless) { gold = st.endGold; rekord = B.wave > S.st.best; if (rekord) S.st.best = B.wave; parent.postMessage({ type: 'plyon:score', score: B.wave, mode: 'welle' }, '*'); }
   else if (win) { first = !S.owned.includes(i); ziele = zieleFor(i, r, B.t); const n = ziele.filter(Boolean).length, alt = S.stars[i] || 0; gold = goldReward(i, first) + Math.max(0, n - alt) * starBonus(i); if (first) S.owned.push(i); S.stars[i] = Math.max(alt, n); S.st.wins++; if (r >= .999) S.st.flawless++; }

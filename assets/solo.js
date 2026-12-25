@@ -16,9 +16,9 @@
 window.Solo = o => {
   const W = o.welt, K = o.klang, T = window.THREE, LV = o.level, MO = Object.entries(o.modi ?? { lauf: 'Los geht’s' }), REISE = LV && o.modi ? 'reise' : MO[0][0], KR = o.kraefte ?? {}, HE = Object.entries(o.helfer ?? {}), post = m => { try { parent.postMessage(m, '*'); } catch { /* zu */ } };
   const lies = () => { try { return JSON.parse(localStorage.getItem('stand')) ?? {}; } catch { return {}; } }, save = { best: {}, lv: {}, ...lies() };
-  const S = Spiel({ ...o, start: () => los(LV ? naechstes() : 0, REISE), pausenwahl: [['Neu starten', () => los(LV && G.modus !== REISE ? 0 : G.nr, G.modus)], ['Zum Menü', () => menue()]] }), E = S.eingabe(o.eingabe);
+  const S = Spiel({ ...o, start: () => duell ? los(0, duell) : los(LV ? naechstes() : 0, REISE), pausenwahl: [['Neu starten', () => los(LV && G.modus !== REISE ? 0 : G.nr, G.modus)], ['Zum Menü', () => menue()]] }), E = S.eingabe(o.eingabe);
   const G = { S, E, W, K, save, punkte: 0, leben: 0, zeit: 0, nr: 0, L: LV?.[0], modus: REISE, lauf: false, demo: true, bot: null, kraft: {}, helfer: '', basis: 0, versuche: 0, waehle: waehleKraft, sichern, plus, treffer, nach, ende, geschafft, verloren, boden, strahl, menue, los };
-  let uhren = [], id = 0;
+  let uhren = [], id = 0, duell = '', steht = false; // duell: Modus, in dem ein Freund herausgefordert hat
   function sichern() { try { localStorage.setItem('stand', JSON.stringify(save)); } catch { /* gesperrt */ } }
   const naechstes = () => { const i = LV.findIndex((_, k) => !save.lv[k]?.s); return i < 0 ? 0 : i; }, frei = i => !i || !!save.lv[i - 1]?.s || !!save.lv[i]?.s, sterne = () => Object.values(save.lv).reduce((a, q) => a + (q.s ?? 0), 0);
   const ohneLeer = w => Object.fromEntries(Object.entries(w).filter(([, v]) => v));
@@ -40,8 +40,8 @@ window.Solo = o => {
   }
   function menue() {
     stelle(true, LV ? naechstes() : 0, REISE); E.zeig(false); S.weg(); const n = LV ? naechstes() : 0, best = save.best[MO[0][0]], lang = MO.length > (LV ? 2 : 3), auswahl = [o.modusKnopf ?? 'Auswählen', async () => { const w = await S.karten({ titel: o.modusKnopf ?? 'Auswählen', karten: MO.map(([k, t]) => ({ name: t, text: o.modusText?.[k] ?? '', rechts: save.best[k] ? `Rekord ${save.best[k].toLocaleString('de-DE')}` : '', wert: k })), knoepfe: [['Zurück', null]] }); if (w) los(0, w); }];
-    S.startbild({ knopf: LV ? (sterne() ? `Level ${n + 1} spielen` : 'Los geht’s') : MO.length > 1 ? MO[0][1] : 'Los geht’s', stand: o.stand?.(G) ?? (LV ? (sterne() ? `${sterne()} von ${LV.length * 3} Sternen` : `${LV.length} Level`) : best ? `Dein Rekord: ${best.toLocaleString('de-DE')}` : ''),
-      mehr: [...(LV ? [['Level wählen', waehle]] : []), ...(lang ? [auswahl] : o.modi ? MO.slice(LV ? 0 : 1).map(([k, t]) => [t, () => los(0, k), true]) : []), ...(HE.length ? [['Helfer', waehleHelfer]] : []), ...(o.mehr?.(G) ?? [])] });
+    S.startbild({ knopf: duell ? o.modi?.[duell] ?? 'Los geht’s' : LV ? (sterne() ? `Level ${n + 1} spielen` : 'Los geht’s') : MO.length > 1 ? MO[0][1] : 'Los geht’s', stand: o.stand?.(G) ?? (LV ? (sterne() ? `${sterne()} von ${LV.length * 3} Sternen` : `${LV.length} Level`) : best ? `Dein Rekord: ${best.toLocaleString('de-DE')}` : ''),
+      mehr: [...(LV ? [['Level wählen', waehle]] : []), ...(lang ? [auswahl] : o.modi ? (LV || duell ? MO : MO.slice(1)).filter(([k]) => k !== duell).map(([k, t]) => [t, () => los(0, k), true]) : []), ...(HE.length ? [['Helfer', waehleHelfer]] : []), ...(o.mehr?.(G) ?? [])] });
   }
   async function waehle() {
     const karten = []; LV.forEach((l, i) => { const w = o.welten?.find(q => q[1] === i); if (w) karten.push({ titel: w[0] }); karten.push({ name: String(i + 1), boss: l.boss, sterne: save.lv[i]?.s ?? 0, wert: i, aus: !frei(i) }); });
@@ -64,5 +64,6 @@ window.Solo = o => {
     schritt: takt,
     bild(dt) { o.bild(dt); W.bild(dt); },
   });
-  Solo.da = G; setTimeout(() => { menue(); lauf(); }, 0); return G;
+  window.plyonDuell?.(() => G.demo ? null : { score: G.basis + G.punkte, mode: G.modus }, m => { if (!MO.some(([k]) => k === m) || steht && !G.demo) return; duell = m; if (steht) menue(); });
+  Solo.da = G; setTimeout(() => { menue(); steht = true; lauf(); }, 0); return G;
 };

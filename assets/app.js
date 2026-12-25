@@ -3,6 +3,7 @@ import { LOCAL, call, me, write } from './api.js';
 import { area, sweep, wearArea } from './areas.js';
 import { rest, spotOf } from './bewegung.js';
 import { addTime, areaOf, data, map, options, played, reload, setGames, toggleFav } from './data.js';
+import { createBar } from './duell.js';
 import { play as nowPlaying } from './freunde.js';
 import { createHall } from './hall.js';
 import { insert } from './insert.js';
@@ -12,7 +13,7 @@ import { createLibrary, wear, wide } from './library.js';
 import { createOnline, readCode } from './online.js';
 import { PIXEL_STAR, STAR, calm, el, paintFav, touch } from './parts.js';
 import { askProblem } from './problem.js';
-import { report } from './scores.js';
+import { noDare, report } from './scores.js';
 import { createSocial } from './soziales.js';
 import { createTreff } from './treff.js';
 import { before, begin, end, idOf, lowBoards } from './staende.js';
@@ -196,25 +197,26 @@ async function route(from, name) {
 }
 
 /* Spiel */
+const duel = createBar($('duel')); // was bei einer Herausforderung noch fehlt
 let since = 0; // Spielzeit zählt nur, solange die Seite zu sehen ist
 function clock(on) { if (since && current) addTime(current, (Date.now() - since) / 1000); since = on ? Date.now() : 0; }
 document.addEventListener('visibilitychange', () => { if (current) clock(!document.hidden); });
 addEventListener('pagehide', () => { if (current) clock(false); });
 function start(game, net) {
   if (current) clock(false);
-  end(); current = game; nowPlaying(game?.id ?? ''); // sehen die Freunde
+  end(); noDare(); current = game; nowPlaying(game?.id ?? ''); // sehen die Freunde
   $('player').hidden = !game;
   document.body.classList.toggle('playing', !!game);
   if (!game) {
-    $('stage').replaceChildren();
+    duel.stop(); $('stage').replaceChildren();
     if (document.fullscreenElement) document.exitFullscreen();
     return;
   }
-  $('player-title').textContent = game.title;
+  $('player-title').textContent = game.title; duel.start(game, net);
   paintFav($('player-fav'), game, area() === 'arcade' ? PIXEL_STAR : STAR);
   const src = (net || game.path).split('/').map(encodeURIComponent).join('/');
   const frame = el('iframe', { title: game.title, allow: 'fullscreen; autoplay; gamepad; accelerometer; gyroscope' });
-  let seen; loaded = new Promise(ok => { seen = ok; frame.onload = () => { if (!frame.src && !frame.srcdoc) return; frame.focus(); tame(frame); if (!net) tell(frame, game); ok(); }; });
+  let seen; loaded = new Promise(ok => { seen = ok; frame.onload = () => { if (!frame.src && !frame.srcdoc) return; frame.focus(); tame(frame); if (!net) { tell(frame, game); duel.tell(frame); } ok(); }; });
   $('stage').replaceChildren(frame);
   // Erst den neuesten Spielstand aus dem Account, dann das Spiel
   const id = idOf(net || game.path);
@@ -242,9 +244,9 @@ function tell(frame, game) { if (game.options) frame.contentWindow?.postMessage(
 addEventListener('message', e => {
   const frame = $('stage').firstChild;
   if (!frame || e.source !== frame.contentWindow || !current || online.code) return;
-  if (e.data?.type === 'plyon:ready') tell(frame, current);
+  if (e.data?.type === 'plyon:ready') { tell(frame, current); duel.tell(frame); }
   // Spiele mit assets/party.js fragen nach einer Partie unter Freunden: Hier spielt man alleine
-  if (e.data?.type === 'plyon:mp:ready') { tell(frame, current); frame.contentWindow.postMessage({ type: 'plyon:allein' }, '*'); }
+  if (e.data?.type === 'plyon:mp:ready') { tell(frame, current); frame.contentWindow.postMessage({ type: 'plyon:allein' }, '*'); duel.tell(frame); }
   if (e.data?.type === 'plyon:score' || e.data?.type === 'plyon-highscore') report(current, e.data, $('stage'));
 });
 // Kleine Bühne: Das Spiel bekommt trotzdem seine Mindestgröße (plyon:size, sonst 430 px Höhe) und wird

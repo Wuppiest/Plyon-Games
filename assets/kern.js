@@ -147,6 +147,7 @@
         const b = Z.G.find(f => f.F.boss); CHEF.style.display = b && modus === 'spiel' ? 'block' : 'none'; if (b) { CHEF.firstChild.textContent = b.F.name; const i = CHEF.lastChild.firstChild; i.style.width = Math.max(0, b.hp / b.max * 100) + '%'; i.style.background = b.F.farbe; } if (blick) W.kamera(dt, blick.ort, blick.blick); W.bild(dt);
       },
     });
+    window.plyonDuell?.(() => modus === 'spiel' ? { score: Z.pkt, mode: '' } : null);
     menue(); return { S, E, get Z() { return Z; }, los, menue, test: { bot() { return bot(Z); } } };
   }
 })();

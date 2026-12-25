@@ -1385,7 +1385,7 @@ function gastBauen(ti) {
       (ziel && k < 24 ? '<button class="knopf haupt" data-a="tuer' + (k + 1) + '">Türchen ' + (k + 1) + '</button><div class="reihe"><button class="knopf klein" data-a="tag' + k + '">Noch mal</button><button class="knopf klein" data-a="kalender">Kalender</button></div>' : '<button class="knopf haupt" data-a="tag' + k + '">Noch mal</button><div class="reihe"><button class="knopf klein" data-a="ausbau">Ausbau</button><button class="knopf klein" data-a="kalender">Kalender</button></div>'));
     if (ziel) Ton.neu();
   }
-  function ergebnis() {
+  window.plyonDuell?.(() => ({ score: Math.max(0, Math.round(R.punkte)) })); function ergebnis() {
     state = 'menu';
     aufraeumen();
     $('hud').classList.remove('an'); if (R.tag) return tagEnde();

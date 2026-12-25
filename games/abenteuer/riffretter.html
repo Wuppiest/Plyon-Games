@@ -1903,7 +1903,7 @@ function flutNach(t) {
   t.x = q.x; t.y = q.y; t.z = q.z; t.platz = q;
 }
 const S0 = () => G.S;
-function flutEnde() {
+window.plyonDuell?.(() => G.idx === FLUT.i ? { score: G.st.trash, mode: 'flut' } : null); function flutEnde() {
   const st = G.st, n = st.trash, rek = n > (SAVE.flut || 0);
   if (rek) SAVE.flut = n;
   const lohn = st.pearls + n; SAVE.perlen += lohn; SAVE.st.perlen += lohn; SAVE.st.muell += n; SAVE.st.zeit += st.time;

@@ -1,6 +1,7 @@
-// Soziales: Chat unter Freunden und Profile. Gehört zu friends.js, eine Datenbank für alles.
+// Soziales: Chat unter Freunden und Profile, Herausforderungen stehen in duels.js. Gehört zu friends.js, eine Datenbank für alles.
 // Nachrichten sehen nur die beiden, die sich schreiben. Die Betreiber sehen nur, was jemand meldet.
 import { join, userOfAccount } from './accounts.js';
+import { Duels } from './duels.js';
 import { DAY, LINK, MIN, clean, fail } from './util.js';
 
 const PAGE = 40, KEEP = 500, FAVS = 4, LAST = 4; // so viele Nachrichten je Freundschaft bleiben stehen
@@ -11,11 +12,14 @@ const two = (x, y) => x < y ? [x, y] : [y, x]; // jede Freundschaft hat eine Rei
 export class Social {
   constructor(friends) {
     this.f = friends; this.s = friends.s; this.sql = friends.sql;
-    this.sql.exec(`CREATE TABLE IF NOT EXISTS chat (id INTEGER PRIMARY KEY AUTOINCREMENT, a INTEGER, b INTEGER, sender INTEGER, text TEXT, at INTEGER);
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS chat (id INTEGER PRIMARY KEY AUTOINCREMENT, a INTEGER, b INTEGER, sender INTEGER, text TEXT, at INTEGER, duel INTEGER, res INTEGER);
       CREATE INDEX IF NOT EXISTS chat_pair ON chat (a, b, id);
       CREATE TABLE IF NOT EXISTS chatread (me INTEGER, other INTEGER, upto INTEGER, PRIMARY KEY (me, other)) WITHOUT ROWID;
       CREATE TABLE IF NOT EXISTS chatreports (id INTEGER PRIMARY KEY AUTOINCREMENT, message INTEGER, giver INTEGER, account INTEGER, text TEXT, before TEXT, at INTEGER, UNIQUE (giver, message));
       CREATE TABLE IF NOT EXISTS profiles (account INTEGER PRIMARY KEY, about TEXT DEFAULT '', favs TEXT DEFAULT '[]', last TEXT DEFAULT '[]', hide INTEGER DEFAULT 0);`);
+    for (const c of ['duel', 'res']) try { this.sql.exec(`ALTER TABLE chat ADD COLUMN ${c} INTEGER`); } catch { /* gibt es schon */ }
+    this.sql.exec('CREATE INDEX IF NOT EXISTS chat_duel ON chat (duel) WHERE duel IS NOT NULL');
+    this.duels = new Duels(this);
   }
   one(...a) { return this.s.one(...a); }
   own(id) { return this.one('SELECT about, favs, last, hide FROM profiles WHERE account = ?', id) ?? { about: '', favs: '[]', last: '[]', hide: 0 }; }
@@ -30,13 +34,21 @@ export class Social {
 
   /* Chat. Für die Freundesliste: letzte Nachricht und wie viele noch ungelesen sind */
   brief(me, other) {
-    const [a, b] = two(me, other), m = this.one('SELECT id, sender, text, at FROM chat WHERE a = ? AND b = ? ORDER BY id DESC LIMIT 1', a, b);
+    const [a, b] = two(me, other), m = this.one('SELECT * FROM chat WHERE a = ? AND b = ? ORDER BY id DESC LIMIT 1', a, b);
     if (!m) return { chat: null, unread: 0 };
     const upto = this.one('SELECT upto FROM chatread WHERE me = ? AND other = ?', me, other)?.upto ?? 0;
     return { chat: { ...this.view(m, me), text: [...m.text.replace(/\n/g, ' ')].slice(0, 80).join('') },
-      unread: m.id > upto ? this.one('SELECT COUNT(*) n FROM (SELECT 1 FROM chat WHERE a = ? AND b = ? AND id > ? AND sender = ? LIMIT 99)', a, b, upto, other).n : 0 };
+      unread: m.id > upto ? this.one('SELECT COUNT(*) n FROM (SELECT 1 FROM chat WHERE a = ? AND b = ? AND id > ? AND sender <> ? LIMIT 99)', a, b, upto, me).n : 0 };
   }
-  view(m, me) { return { id: m.id, mine: m.sender === me, text: m.text, at: m.at }; }
+  // duel: Karte zu einer Herausforderung, res: ihr Ergebnis
+  view(m, me) { return { id: m.id, mine: m.sender === me, text: m.text, at: m.at, ...(m.duel && { duel: this.duels.view(m.duel, me), ...(m.res && { res: true }) }) }; }
+  // Nachricht speichern und beiden schicken. sender 0: kommt von der Seite
+  post(x, y, sender, text, duel = null, res = null) {
+    const [a, b] = two(x, y), m = this.one('INSERT INTO chat (a, b, sender, text, at, duel, res) VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING *', a, b, sender, text, Date.now(), duel, res), gid = id => this.one('SELECT gid FROM accounts WHERE id = ?', id)?.gid;
+    if (m.id % 25 === 0) this.sql.exec('DELETE FROM chat WHERE a = ? AND b = ? AND id <= (SELECT id FROM chat WHERE a = ? AND b = ? ORDER BY id DESC LIMIT 1 OFFSET ?)', a, b, a, b, KEEP);
+    for (const [me, other] of [[y, x], [x, y]]) this.f.tell([me], { t: 'msg', gid: gid(other), m: this.view(m, me) });
+    return m;
+  }
   read(me, other, upto) {
     if (!Number.isInteger(upto) || upto < 1) return;
     const [a, b] = two(me.id, other.id), top = this.one('SELECT MAX(id) m FROM chat WHERE a = ? AND b = ?', a, b).m ?? 0;
@@ -46,9 +58,11 @@ export class Social {
   // Freundschaft vorbei: Der Chat verschwindet mit
   end(x, y) {
     this.sql.exec('DELETE FROM chat WHERE a = ? AND b = ?', ...two(x, y));
+    this.duels.end(x, y);
     this.sql.exec('DELETE FROM chatread WHERE (me = ? AND other = ?) OR (me = ? AND other = ?)', x, y, y, x);
   }
   drop(id) {
+    this.duels.drop(id);
     this.sql.exec('DELETE FROM chat WHERE a = ? OR b = ?', id, id); this.sql.exec('DELETE FROM chatread WHERE me = ? OR other = ?', id, id);
     this.sql.exec('DELETE FROM chatreports WHERE giver = ? OR account = ?', id, id); this.sql.exec('DELETE FROM profiles WHERE account = ?', id);
   }
@@ -73,23 +87,23 @@ export class Social {
       if (!text || [...text].length > 500) fail(400, 'Bitte 1 bis 500 Zeichen schreiben');
       if (LINK.test(text)) fail(400, 'Links sind hier nicht erlaubt');
       s.limit(`cm:${me.id}`, 40, MIN); s.limit('chat', 12_000, DAY);
-      const [a, b] = two(me.id, other.id), m = this.one('INSERT INTO chat (a, b, sender, text, at) VALUES (?, ?, ?, ?, ?) RETURNING *', a, b, me.id, text, Date.now());
-      if (m.id % 25 === 0) this.sql.exec('DELETE FROM chat WHERE a = ? AND b = ? AND id <= (SELECT id FROM chat WHERE a = ? AND b = ? ORDER BY id DESC LIMIT 1 OFFSET ?)', a, b, a, b, KEEP);
-      this.f.tell([other.id], { t: 'msg', gid: me.gid, m: this.view(m, other.id) }); this.f.tell([me.id], { t: 'msg', gid: other.gid, m: this.view(m, me.id) });
-      return this.view(m, me.id);
+      return this.view(this.post(me.id, other.id, me.id, text), me.id);
     }
+    if (/^duel(\/|$)/.test(path)) return this.duels.route(method, path, body, me);
     const id = Number(path.match(/^chat\/(\d{1,15})(?:\/report)?$/)?.[1]), m = id && this.one('SELECT * FROM chat WHERE id = ? AND (a = ? OR b = ?)', id, me.id, me.id);
     if (!m) fail(404, 'Diese Nachricht gibt es nicht mehr');
     const other = m.a === me.id ? m.b : m.a;
     if (method === 'DELETE' && !path.endsWith('report')) {
       if (m.sender !== me.id) fail(403, 'Löschen kannst du nur deine eigenen Nachrichten');
+      if (m.duel && !m.res) this.sql.exec('DELETE FROM duels WHERE id = ? AND won = 0', m.duel); // zurückgezogen
       this.sql.exec('DELETE FROM chat WHERE id = ?', id); this.f.push([me.id, other], null, { gone: id });
       return { ok: true };
     }
     if (method === 'POST' && path.endsWith('report')) { // Mit der Nachricht gehen die zehn davor mit, sonst versteht man sie nicht
       if (m.sender === me.id) fail(400, 'Das ist deine eigene Nachricht');
+      if (m.duel) fail(400, 'Herausforderungen kann man nicht melden');
       s.limit(`cr:${me.id}`, 10, 60 * MIN); s.limit('chatmeldungen', 200, DAY);
-      const before = this.sql.exec('SELECT sender, text, at FROM chat WHERE a = ? AND b = ? AND id < ? ORDER BY id DESC LIMIT 10', m.a, m.b, id).toArray().reverse();
+      const before = this.sql.exec('SELECT sender, text, at FROM chat WHERE a = ? AND b = ? AND id < ? AND duel IS NULL ORDER BY id DESC LIMIT 10', m.a, m.b, id).toArray().reverse();
       this.sql.exec('INSERT OR IGNORE INTO chatreports (message, giver, account, text, before, at) VALUES (?, ?, ?, ?, ?, ?)', id, me.id, m.sender, m.text, JSON.stringify(before.map(x => [x.sender === m.sender ? 1 : 0, x.text, x.at])), Date.now());
       return { ok: true };
     }

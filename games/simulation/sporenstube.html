@@ -1354,7 +1354,7 @@ const Game = (() => {
     if (G.ende) return; G.ende = true; G.state = 'ende'; const sterne = sterneFuer(G.st.taler, G.max), alt = save.sterne[G.d - 1] || 0; if (sterne > alt) save.sterne[G.d - 1] = sterne; save.taler += G.st.taler; save.gesamt += G.st.taler;
     const neu = abzeichenPruefen(); speichern(); UI.ergebnis(G, sterne, alt, neu);
   }
-  function nachtEnde() {
+  window.plyonDuell?.(() => G.nacht && !G.ende ? { score: G.st.bedient, mode: 'nacht' } : null); function nachtEnde() {
     if (G.ende) return; G.ende = true; G.state = 'ende'; const n = G.st.bedient, alt = save.nacht || 0, lohn = Math.round(G.st.taler / 2); save.nacht = Math.max(alt, n); save.taler += lohn; save.gesamt += lohn; const neu = abzeichenPruefen(); speichern();
     if (n) try { parent.postMessage({ type: 'plyon:score', score: n, mode: 'nacht' }, '*'); } catch (e) { /* ohne Seite drumherum */ } UI.nachtErgebnis(G, n, alt, lohn, neu);
   }

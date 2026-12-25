@@ -38,6 +38,37 @@ button{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:tran
   .stage{padding-left:0}
 }
 
+/* Herausforderung (duell.js): Leiste zwischen Spielleiste und Spiel, das Feld dahinter füllt sich mit den Punkten. Quer am Handy steht sie unter den Knöpfen. */
+.duel-bar{position:relative;isolation:isolate;overflow:hidden;flex:none;display:flex;justify-content:space-between;gap:14px;align-items:center;min-height:34px;padding:4px calc(16px + env(safe-area-inset-right)) 4px calc(16px + env(safe-area-inset-left));line-height:1.25}
+.duel-bar i{position:absolute;z-index:-1;inset:0;transform:scaleX(0);transform-origin:0 0;transition:transform .2s}
+.duel-bar span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.duel-bar b{flex:none;max-width:62%;text-align:right;font-variant-numeric:tabular-nums}
+@media (max-height:480px) and (orientation:landscape){
+  .player:has(.duel-bar:not([hidden])){display:grid;grid-template:minmax(0,1fr) auto/auto minmax(0,1fr)}
+  .player:has(.duel-bar:not([hidden])) .stage{grid-area:1/2/3/3}
+  .duel-bar{width:0;min-width:100%;flex-direction:column;justify-content:center;padding:6px 3px 6px calc(3px + env(safe-area-inset-left));font-size:12px!important}
+  .duel-bar span{display:none}.duel-bar b{max-width:100%;text-align:center;overflow-wrap:anywhere}
+}
+/* Fenster "Freund herausfordern", liegt auch über dem Spiel */
+.duel-ask{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:16px;background:rgb(6 10 14/.6)}
+.duel-box{position:relative;width:min(420px,100%);max-height:calc(100dvh - 32px);overflow:hidden auto;overscroll-behavior:contain;touch-action:pan-y;padding:20px 22px 18px}
+.duel-box:focus{outline:0}.duel-box h2{padding-right:40px}
+.duel-what{margin:12px 0 8px;line-height:1.4;overflow-wrap:anywhere}
+.duel-pick{display:flex;gap:10px;margin-top:14px}
+.duel-pick button{flex:1;min-width:0;min-height:58px;padding:6px 10px;border:0;display:grid;gap:2px;place-content:center;text-align:center}
+.duel-box .btn.small{min-width:84px}
+.board-dare{margin-top:12px}.board-dare+*{margin-top:12px}
+/* Karte im Chat */
+.treff-log .duel.res{align-items:center;margin:14px 0 6px}
+.duel-card{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;width:min(400px,94%);padding:14px 16px}
+.duel-text{flex:1 1 190px;min-width:0;overflow-wrap:anywhere;line-height:1.35}.duel-text :is(strong,small){display:block}
+.duel-acts{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.duel-card .status{flex:1 1 100%;margin:0}:is(.duel-card,.duel-res) .status:empty{display:none}
+.duel-card.over{opacity:.62}
+.duel-res{display:grid;justify-items:center;gap:4px;max-width:min(400px,94%);text-align:center;line-height:1.35;overflow-wrap:anywhere}
+.duel-res .btn{margin-top:8px}
+.treff-games li button>span:not(.treff-art){flex:1;min-width:0}.treff-games li :is(strong,small){overflow-wrap:anywhere}.treff-games li span>:is(strong,small){display:block}
+
 /* Wechsel zwischen den Bereichen, siehe areas.js */
 .sweep{position:fixed;left:0;top:0;width:100%;height:100%;z-index:30;background:#eef2f2;image-rendering:pixelated}
 
@@ -239,7 +270,7 @@ html:has(.treff){overflow:hidden}
 [data-tab=chat]>.treff-info,[data-tab=info]>.treff-chat{display:none!important}
 .treff-play{flex:none;display:flex;align-items:center;gap:12px;min-height:58px;padding:8px 16px}
 .treff-play p{flex:1;min-width:0;line-height:1.3;overflow-wrap:anywhere}.treff-play strong{display:block}
-.treff-play>.btn:only-child{flex:1}
+.treff-play>.btn:not(p~.btn){flex:1;padding-left:10px;padding-right:10px}
 .typing .treff-play:not([data-key=pick]){display:none}
 .picks>:is(.treff-log,.treff-write){display:none}
 .treff-pick.treff-games{flex:1;min-height:0;display:flex;flex-direction:column;margin:0;padding:2px 16px 0}
@@ -295,7 +326,7 @@ html:has(.treff){overflow:hidden}
   .treff-main>section:last-child{padding-bottom:32px}
   .treff-with{padding:0 24px 8px}.treff-with .konto-back{display:none}
   .treff-log,.treff-write,.treff-play,.treff-pick.treff-games{padding-left:24px;padding-right:24px}
-  .treff-play>.btn:only-child{flex:none}
+  .treff-play>.btn:not(p~.btn){flex:none;padding-left:18px;padding-right:18px}
   .treff.one .treff-main>.treff-info{padding-left:32px;padding-right:32px}
 }
 @media (min-width:1180px){

@@ -48,6 +48,7 @@
   window.Tisch = o => {
     const W = o.welt, K = o.klang, G3 = window.THREE, H = Hilfe(), R = o.regeln(H), el = Spiel.el, { klemm } = Welt;
     const T = { W, K, R, H, P: [], Z: null, ich: 0, phase: 'leer', demo: true, meins: false, wahl: { ...o.wahl }, reise: null, test: { auto: false } };
+    let duell = ''; // Ein Freund hat herausgefordert: gegen diese Bots zählt es
     let lauf = 0, tweens = [], zeigt = false, netz = null, bot = 'mittel', schnell = 1, ziele = [], zeiger = -1, entschieden = false, reihe = [], arbeiter, auftrag = 0, ergebnis = null, erster = null, zuckt = 0;
     const post = m => { try { parent.postMessage(m, '*'); } catch { /* zu */ } }, neuerKeim = () => 1 + Math.random() * 2e9 | 0;
 
@@ -57,7 +58,7 @@
     D.reise ??= {}; for (const k of ['partie', 'partieR']) if (D[k] && D[k].stand !== o.stand) D[k] = null; let grund = { ...o.wahl }; const stark = () => T.reise === null ? bot : o.reise[T.reise].stufe, offen = i => !i || !!D.reise[i - 1];
     const sichern = () => { try { localStorage.setItem('save', JSON.stringify(D)); } catch { /* voll */ } };
 
-    const S = Spiel({ ...o, start: () => { K.musik(true); if (!netz) D.partie || D.partieR ? fortsetzen() : o.reise ? reiseLos(naechste()) : los(); }, pausenwahl: [['Regeln', regeln], ['Neue Partie', () => T.reise === null ? neu() : reiseLos(T.reise)], ['Zum Menü', menue]], livewahl: [['Regeln', regeln]], aufgeben: () => post({ type: 'plyon:mp:resign' }) });
+    const S = Spiel({ ...o, start: () => { K.musik(true); if (!netz) duell ? D.partie?.bot === duell && !D.partie.zuZweit ? fortsetzen() : neu() : D.partie || D.partieR ? fortsetzen() : o.reise ? reiseLos(naechste()) : los(); }, pausenwahl: [['Regeln', regeln], ['Neue Partie', () => T.reise === null ? neu() : reiseLos(T.reise)], ['Zum Menü', menue]], livewahl: [['Regeln', regeln]], aufgeben: () => post({ type: 'plyon:mp:resign' }) });
     const hilfe = el('p', { className: 'ti-hilfe', role: 'status' }), knopfBox = el('div', { className: 'ti-knoepfe' }), unten = el('div', { className: 'ti-unten weg' }, hilfe, knopfBox); S.box.append(unten);
 
     /* Bewegungen: laufen im Takt des Spiels, stehen in der Pause und sterben mit der alten Partie */
@@ -166,6 +167,7 @@
     function vorfuehren() { neuerLauf(); T.zuZweit = false; T.reise = null; T.demo = true; T.wahl = { ...grund }; const n = zahl(); auf(leuteAllein(n).map(p => ({ ...p, ich: false, art: 'bot' })), R.anfang(n, T.wahl, neuerKeim(), 0), 'demo'); weiter(); }
     function menue() {
       vorfuehren(); K.stimmung(.35); const s = D.serie[bot] | 0, r = D.beste[bot] | 0, stand = s > 1 ? `${s} Siege in Folge gegen Bots (${bot})${r > s ? `, Rekord ${r}` : ''}` : r > 1 ? `Dein Rekord: ${r} Siege in Folge (${bot})` : '';
+      if (duell) return S.startbild({ knopf: D.partie?.bot === duell && !D.partie.zuZweit ? 'Weiterspielen' : 'Freies Spiel', stand: stand || `Gegen Bots (${bot})`, mehr: [['Zum Menü', () => { duell = ''; menue(); }]] });
       S.startbild({ knopf: D.partie || D.partieR ? 'Weiterspielen' : o.reise && alleSterne() ? `Station ${naechste() + 1} spielen` : 'Los geht’s', stand: stand || (o.reise && alleSterne() ? `${alleSterne()} von ${o.reise.length * 3} Sternen` : ''), mehr: [...(D.partie ? [[o.reise ? 'Freies Spiel' : 'Neue Partie', neu, true]] : o.reise ? [['Freies Spiel', neu, true]] : []), ...(o.reise ? [['Reise', reiseWahl]] : []), ...((o.spieler?.[0] ?? 2) === 2 && !o.geheim ? [['Zu zweit hier', () => los(true), true]] : []), ...(o.anleitung ? [['Regeln', regeln]] : [])] });
     }
     function regeln() { return S.frage({ titel: 'So geht’s', extra: [el('ul', { className: 'ti-regeln' }, ...(o.anleitung ?? o.tipps.map(([b, t, f]) => [b, t, f])).map(([b, t, x]) => el('li', {}, Spiel.svg(b), el('span', {}, el('b', { textContent: t }), x))))], knoepfe: [['Alles klar', true, 'haupt']] }); }
@@ -195,10 +197,11 @@
     }
     function vonServer() { while (reihe.length > 2) T.Z = reihe.shift(); const s = reihe.shift(), a = T.Z; if (s.n === (a.n | 0) + 1 && s.z) return fuehre(s.z[0], s.z[1], s); neuerLaufLeise(); T.Z = s; o.stelle(s); weiter(); }
     function neuerLaufLeise() { lauf++; auftrag++; tweens = []; zeigt = false; T.meins = false; setzZiele([]); if (T.phase === 'ende') T.phase = 'spiel'; }
+    window.plyonDuell?.(() => T.demo || netz ? null : { score: D.serie[bot] | 0, mode: T.reise !== null ? 'reise' : T.zuZweit ? 'zuzweit' : bot }, m => { if (!['leicht', 'mittel', 'schwer'].includes(m) || netz || !T.demo && T.Z) return; bot = duell = m; if (entschieden) menue(); });
     function allein() { if (entschieden) return; entschieden = true; clearTimeout(frist); menue(); }
     addEventListener('message', e => {
       const d = e.data; if (!d || typeof d.type !== 'string') return;
-      if (d.type === 'plyon:settings') { const { bot: b, ...s } = d.settings ?? {}; if (b) bot = b; Object.assign(grund, s); Object.assign(T.wahl, s); allein(); }
+      if (d.type === 'plyon:settings') { const { bot: b, ...s } = d.settings ?? {}; if (b) bot = duell || b; Object.assign(grund, s); Object.assign(T.wahl, s); allein(); }
       else if (d.type === 'plyon:allein') allein(); else if (d.type === 'plyon:mp:start') starteNetz(d);
       else if (!netz) return; else if (d.type === 'plyon:mp:update') update(d); else if (d.type === 'plyon:mp:error') S.ruf(d.text ?? 'Der Zug ging nicht durch');
     });

@@ -447,3 +447,14 @@ svg.icon{display:block;width:22px;height:22px;flex:none;fill:none;stroke:current
 @media (min-width:760px){.treff::after{background:var(--soft)}.treff-side{--under:var(--soft)}.treff-side .face{background:#fff}.treff-side [aria-current] .face{background:var(--soft)}.treff-side .btn{background:color-mix(in oklab,var(--soft),var(--ink) 9%)}}
 @media (min-width:1180px){.treff-info:not(.own){border-left:1px solid var(--line)}}
 .treff-play{border-bottom:1px solid var(--line)}.treff-play strong{font-weight:640}
+
+/* Herausforderungen */
+.duel-bar{background:var(--deep);color:#fff;border-top:1px solid rgb(255 255 255/.12);font-size:15px}
+.duel-bar i{background:color-mix(in oklab,var(--deep),#fff 24%)}.duel-bar b{font-weight:640}.duel-bar.ahead i{background:#2c7a4b}
+.duel-box{border-radius:14px;background:var(--page);color:var(--ink);box-shadow:0 24px 48px -12px rgb(8 24 30/.6)}
+.duel-box h2{font-size:21px}.duel-box small{color:var(--mute);font-size:14px}
+.duel-pick button{border-radius:9px;background:var(--soft)}.duel-pick b{font-weight:640}
+.duel-pick [aria-pressed=true]{background:var(--ink);color:#fff}.duel-pick [aria-pressed=true] small{color:inherit}
+.duel-card{border-radius:14px;background:#fff;box-shadow:0 0 0 1px var(--line)}.duel-card strong,.duel-res strong{font-weight:640}
+.duel-card p,.duel-res p{color:var(--mute)}.treff-duels{margin-bottom:12px}
+@media (max-width:760px){#fordern span{display:none}}

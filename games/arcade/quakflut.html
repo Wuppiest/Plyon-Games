@@ -173,7 +173,7 @@ async function weiter() {
   }
   await gabe(`${T.name} geschafft!`, 'Such dir etwas aus:'); L.herz = Math.min(L.max, L.herz + 1); L.raum++; storch.visible = false; teich();
 }
-async function ende(titel, sieg) {
+window.plyonDuell?.(() => !demo && phase !== 'menue' ? { score: L.gesamt + (T.gezaehlt ? 0 : T.fang) } : null); async function ende(titel, sieg) {
   if (phase === 'menue') return; phase = 'aus'; S.tempo = 1; E.zeig(false); S.hinweis(null); const n = L.gesamt + (T.gezaehlt ? 0 : T.fang), rosen = n + (L.raum - 1) * 5 + (L.wahl ? 20 : 0), neu = n > SAVE.best; SAVE.best = Math.max(SAVE.best, n); SAVE.lilien += rosen; SAVE.run = null; sichern(); parent.postMessage({ type: 'plyon:score', score: n }, '*');
   if (neu && n && !sieg) K.fx('sieg'); storch.visible = false;
   const w = await S.karten({ titel, text: `${n} Fliegen gefangen${neu && n ? ', dein bester Lauf' : ''}. Dafür gibt es ${rosen} Seerosen, du hast jetzt ${SAVE.lilien}.`, karten: [{ bild: 'drehen', name: 'Noch mal', text: 'Direkt ein neuer Lauf', wert: 'neu' }, { bild: 'plus', name: 'Werkstatt', text: WERK.some(([id, , , , p]) => SAVE.up[id] < p.length && SAVE.lilien >= p[SAVE.up[id]]) ? 'Du kannst dir etwas leisten' : 'Seerosen ausgeben', wert: 'werk' }], knoepfe: [['Zum Menü', null]] });

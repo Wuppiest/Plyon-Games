@@ -238,6 +238,8 @@ h1{font:500 clamp(26px,min(12.5vmin,calc(150vw/${Math.max(8, ...o.titel.split(' 
   addEventListener('resize', groesse);
   // Erst wenn das Spiel fertig geladen ist (das Skript steht unter dem Aufruf)
   const fertig = () => { document.title = o.titel; document.body.append(kopf, feld, ...(o.wahlHoehe ? [wahl] : []), pad, menu); groesse(); modiZeigen(); neu(); zeigMenue(o.titel, jeNachGeraet(o.hilfe), 'Spielen'); if (nr) vorschau(); requestAnimationFrame(t => { letzte = t; bildlauf(t); }); };
-  setTimeout(fertig); return A;
+  setTimeout(fertig);
+  window.plyonDuell?.(() => A.lauf === 'spiel' || A.lauf === 'aus' ? { score: punkte, mode: modus } : null, m => { if (A.lauf !== 'menu' || !o.modi) return; m = m in o.modi ? m : haupt; modus = m; if (menu.isConnected) { modiZeigen(); titel.textContent = o.titel; text.innerHTML = jeNachGeraet(o.hilfe); reise.hidden = m !== 'reise'; neu(); } });
+  return A;
 }
 Arcade.src = document.currentScript.src;

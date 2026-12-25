@@ -1860,7 +1860,7 @@ const NACHT_MAX = 60;
 function nachtStart() { NW = { nr: 0, punkte: 0, zeit: 45, lichter: maxLights(), beeren: 0 }; nachtWeiter(); }
 function nachtWeiter() { NW.nr++; NW.def = nachtFeld(NW.nr); NW.zeit = Math.min(NACHT_MAX, NW.zeit + (NW.nr > 1 ? Math.max(7, 15 - NW.nr) : 0)); startLevel(23 + NW.nr); G.P.lights = NW.lichter; }
 function nachtPlus(p, s, o) { NW.punkte += p; NW.zeit = Math.min(NACHT_MAX, NW.zeit + s * Math.max(0.4, 1 - NW.nr * 0.05)); }
-function nachtEnde(warum) {
+window.plyonDuell?.(() => NW ? { score: NW.punkte, mode: 'nacht' } : null); function nachtEnde(warum) {
   if (G.mode !== 'play') return; G.mode = 'result'; fx('fail'); const p = NW.punkte, neu = p > (save.nacht || 0); if (neu) save.nacht = p; save.beeren += NW.beeren; save.st.beeren += NW.beeren; saveNow(); if (p > 0) parent.postMessage({ type: 'plyon:score', score: p, mode: 'nacht' }, '*');
   setTimeout(() => { if (G.mode !== 'result' || !NW) return; if (document.pointerLockElement) document.exitPointerLock(); hideScreens(); $('nTitel').textContent = p + ' Punkte'; $('nText').textContent = (warum === 'zeit' ? 'Dein Licht ist ausgegangen. ' : 'Dein letzter Lichtfunke ist weg. ') + (NW.nr === 1 ? 'Du bist auf der ersten Insel geblieben. ' : 'Du bist bis Insel ' + NW.nr + ' gekommen. ') + (neu ? 'So weit warst du noch nie!' : 'Dein Rekord sind ' + save.nacht + ' Punkte.'); show('sNacht', false); checkBadges(); }, 800);
 }

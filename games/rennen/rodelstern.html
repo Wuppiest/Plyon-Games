@@ -1315,7 +1315,7 @@ class Pool {
     }
     Ton.gleiten(P.v, P.air);
   }
-  function ziel_() {
+  window.plyonDuell?.(() => state === 'run' ? { score: Math.round(R.punkte), mode: String(ci) } : null); function ziel_() {
     state = 'ende'; endT = 2.6;
     R.zeit = runT; R.platz = platz(); R.platzB = [1500, 900, 400, 0][R.platz - 1];
     R.bonus = Math.max(0, Math.round((PAR - R.zeit) * 20));

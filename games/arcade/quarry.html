@@ -223,7 +223,7 @@ function moveBall(b) {
   // Nie ganz flach fliegen und nicht ewig zwischen Stahl hängen
   if (Math.abs(b.vy) < .22 || b.dull > 12) { const a = Math.atan2(b.vy || .3, b.vx) + (Math.random() - .5) * .8; b.vx = Math.cos(a); b.vy = Math.sin(a); if (Math.abs(b.vy) < .22) b.vy = b.vy < 0 ? -.35 : .35; const l = Math.hypot(b.vx, b.vy); b.vx /= l; b.vy /= l; b.dull = 0; }
 }
-function update() {
+window.plyonDuell?.(() => state !== 'start' ? { score: score } : null); function update() {
   tickN++;
   bits = bits.filter(p => --p.life > 0); for (const p of bits) { p.x += p.vx; p.y += p.vy; p.vy += .18; }
   pops = pops.filter(p => --p.life > 0); for (const p of pops) p.y -= .6;

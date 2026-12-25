@@ -313,8 +313,26 @@ test('Sterne, Kommentare, Meldungen, Admin, Räume', { timeout: 60_000 }, async 
   assert.equal((await adm('GET', 'chats')).list.length, 1); await adm('DELETE', 'chats/' + r[0].id); assert.equal((await adm('GET', 'chats')).list.length, 0);
   for (let i = 0; i < 40; i++) r = await schreib(F.u.t, F.v.gid, 'Nummer ' + i); assert.equal(r.status, 429);
   r = await chat(F.v.t, F.u.gid); assert.deepEqual([r.list.length, r.more], [40, false]); r = await adm('GET', 'backup'); assert.equal('chat' in r, false); assert.deepEqual(r.profiles.find(p => p.about).about, 'Neu');
+  // Herausfordern: nur Freunde, nur Spiele mit Bestenliste, gleich viel reicht nicht
+  const duell = (as, body, path = '') => fr(as, '/duel' + path, body), stark = { gid: F.v.gid, game: 'arcade/snake', mode: 'a', score: 100 };
+  assert.deepEqual([(await duell(F.w.t, stark)).status, (await duell(F.u.t, { ...stark, game: 'gibt/es-nicht' })).status, (await duell(F.u.t, { ...stark, score: 1.5 })).status, (await duell(F.u.t, { ...stark, mode: 'quatsch' })).status], [403, 404, 400, 400]);
+  let du = await duell(F.u.t, stark); assert.deepEqual([du.mine, du.score, du.got, du.won, du.rev], [true, 100, null, null, false]); assert.equal((await duell(F.u.t, stark)).status, 409);
+  kam = await veit.until(m => m.t === 'msg' && m.m.duel); assert.deepEqual([kam.gid, kam.m.mine, kam.m.duel.mine, kam.m.duel.score, kam.m.res], [F.u.gid, false, false, 100, undefined]);
+  r = await sicht(F.v.t); assert.deepEqual([r.duels.length, r.duels[0].gid, r.duels[0].id, r.friends[0].unread > 0], [1, F.u.gid, du.id, true]);
+  assert.deepEqual([(await duell(F.u.t, { score: 500 }, '/' + du.id)).status, (await duell(F.w.t, { score: 500 }, '/' + du.id)).status, (await duell(F.v.t, {}, `/${du.id}/again`)).status, (await fr(F.v.t, `/chat/${kam.m.id}/report`, {})).status], [403, 404, 400, 400]);
+  await duell(F.v.t, { score: 80 }, '/' + du.id); kam = await ute.until(m => m.t === 'duel' && m.d.got === 80); assert.equal(kam.d.won, null);
+  await setz(F.v.t, { hide: true }); assert.equal((await sicht(F.u.t)).duels[0].got, null); await setz(F.v.t, { hide: false });
+  assert.deepEqual([(await duell(F.v.t, { score: 60 }, '/' + du.id)).got, (await duell(F.v.t, { score: 100 }, '/' + du.id)).won], [80, null]);
+  r = await duell(F.v.t, { score: 130 }, '/' + du.id); assert.deepEqual([r.won, r.got, r.how], [true, 130, '']); kam = await ute.until(m => m.t === 'msg' && m.m.res); assert.deepEqual([kam.m.mine, kam.m.duel.won, kam.m.duel.got], [false, false, 130]);
+  assert.equal((await duell(F.v.t, { score: 999 }, '/' + du.id)).got, 130); assert.equal((await sicht(F.u.t)).duels.length, 0);
+  // Revanche: nur der Verlierer, nur einmal, gegen die neuen Punkte. Aufgeben zählt als verloren
+  assert.equal((await duell(F.v.t, {}, `/${du.id}/again`)).status, 400); const rev = await duell(F.u.t, {}, `/${du.id}/again`); assert.deepEqual([rev.mine, rev.score, rev.rev], [false, 130, true]); assert.equal((await duell(F.u.t, {}, `/${du.id}/again`)).status, 409);
+  r = await duell(F.u.t, {}, `/${rev.id}/stop`); assert.deepEqual([r.won, r.how], [false, 'auf']);
+  // Zurückziehen: Karte löschen
+  du = await duell(F.u.t, stark); const karte = (await chat(F.u.t, F.v.gid)).list.at(-1); assert.equal(karte.duel.id, du.id); await fr(F.u.t, `/chat/${karte.id}`, 0, 'DELETE'); await veit.until(m => m.gone === karte.id && !m.duels.length); assert.equal((await duell(F.v.t, { score: 500 }, '/' + du.id)).status, 404);
+  await duell(F.u.t, stark); assert.equal('duels' in (await adm('GET', 'backup')), false);
   // Freund weg: Chat weg
-  await fr(F.v.t, '/' + F.u.gid, 0, 'DELETE'); assert.equal((await chat(F.v.t, F.u.gid)).status, 403); await fr(F.v.t, '', { gid: F.u.gid }); await fr(F.u.t, '/accept', { gid: F.v.gid }); assert.equal((await chat(F.v.t, F.u.gid)).list.length, 0);
+  await fr(F.v.t, '/' + F.u.gid, 0, 'DELETE'); assert.equal((await chat(F.v.t, F.u.gid)).status, 403); await fr(F.v.t, '', { gid: F.u.gid }); await fr(F.u.t, '/accept', { gid: F.v.gid }); assert.equal((await chat(F.v.t, F.u.gid)).list.length, 0); assert.equal((await sicht(F.v.t)).duels.length, 0);
   await ute.until(m => m.t === 'state' && m.friends[0]?.on && !m.friends[0].chat);
   // Verbindung weg: offline. Sicherung nimmt Freunde mit. Account weg: Freund weg
   veit.ws.close(); await ute.until(m => m.friends[0].on === false); assert.equal((await adm('GET', 'backup')).friends.length, 1);

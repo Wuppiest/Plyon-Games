@@ -1838,7 +1838,7 @@ const Game = (() => {
     speichern(); Snd.motorStop(); Snd.sfx('sieg');
     UI.ende(G.ende);
   }
-  function verloren(grund) {
+  window.plyonDuell?.(() => G.A.typ === 'rallye' ? { score: G.ring, mode: 'rallye' } : null); function verloren(grund) {
     if (G.modus !== 'spiel') return;
     G.modus = 'ende';
     if (G.A.typ === 'rallye') { const lohn = G.ring * 2, rekord = G.ring > (save.rallye || 0); save.krist += lohn; if (rekord) save.rallye = G.ring; if (G.ring) parent.postMessage({ type: 'plyon:score', score: G.ring, mode: 'rallye' }, '*'); G.ende = { ok: false, rallye: true, ringe: G.ring, rekord, lohn, grund, zeit: G.t, kristNeu: G.kristNeu, abz: abzeichenPruefen() }; speichern(); Snd.motorStop(); Snd.sfx(rekord && G.ring ? 'sieg' : 'verloren'); UI.ende(G.ende); return; }

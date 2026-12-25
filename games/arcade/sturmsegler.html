@@ -1066,7 +1066,7 @@ function checkBadges(){
   turbo50:S.stats.turbos>=50,up1:UPS.some(u=>S.up[u.id]>0),upmax:UPS.every(u=>S.up[u.id]>=u.max),ships:S.ships.length>=SHIPS.length,colors:S.colors.length>=6,end2k:S.endless>=2000,end6k:S.endless>=6000,st60:ts>=60,st120:ts>=120,perf10:c3>=10};
  let n=0;for(const b of BADGES)if(ok[b.id]&&!S.badges.includes(b.id)){S.badges.push(b.id);S.cr+=25;n++;setTimeout(()=>{toast('<span class="ti">'+b.ic+'</span><div>Abzeichen: '+b.n+'<br><small>+25 Kristalle</small></div>');SFX.badge();},400+n*700);}
 }
-function finish(won){
+window.plyonDuell?.(() => G && G.endless ? { score: Math.floor(G.meters) } : null); function finish(won){
  const r={won,w:G.w,l:G.l,endless:G.endless,boss:G.boss,cr:G.cr,crTot:G.crTot,hits:G.hits,last:G.lastHit,meters:Math.floor(G.meters),stars:0,bonus:0,rec:false};
  mode='result';showHud(false);
  if(G.endless){parent.postMessage({ type: 'plyon:score', score: r.meters }, '*');if(r.meters>S.endless){S.endless=r.meters;r.rec=true;}}

@@ -2066,7 +2066,7 @@ var V = (function () {
   }
 
   // ---------- Partie-Ende, Statistik ----------
-  function partieEnde(aufgegeben) {
+  window.plyonDuell?.(() => ({ score: (SP.serien[G.stufe] || { n: 0 }).n, mode: G.stufe })); function partieEnde(aufgegeben) {
     if (G.endeGezeigt) return; G.endeGezeigt = true; G.vorbei = true; G.P = null; G.B = null; G.busy = false; G.denkt = false;
     var sieg = !aufgegeben && G.S.ende && G.S.ende.w === G.seat;
     if (G.fahrt >= 0) { fahrtEnde(sieg, aufgegeben); return; }

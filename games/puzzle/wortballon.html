@@ -647,7 +647,7 @@ function weiter() { if (PANIK || !G) return; PAUSE = false; spielBlatt(); }
 function aufhoeren() {
   const q = G; PAUSE = false; if (q.count) { if (q.mode === 'zeit') { S.stats.bestZeit = Math.max(S.stats.bestZeit, q.count); melde(q.count, 'zeit'); } if (q.mode === 'endlos') { S.stats.bestEndlos = Math.max(S.stats.bestEndlos, q.count); melde(q.count, 'endlos'); } checkBadges(); save(); } q.aus = true; q.mode === 'reise' ? insel(q.island) : startBlatt();
 }
-const melde = (score, mode) => parent.postMessage({ type: 'plyon:score', score, mode }, '*');
+window.plyonDuell?.(() => G && !G.aus ? { score: G.count, mode: G.mode } : null); const melde = (score, mode) => parent.postMessage({ type: 'plyon:score', score, mode }, '*');
 function ton() { K.setz({ ton: S.sound, musik: S.musik }); }
 function applyKbd() { document.body.dataset.kbd = S.sel.kbd; }
 

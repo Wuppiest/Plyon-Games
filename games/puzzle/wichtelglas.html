@@ -542,7 +542,7 @@ function starteRunde(paket) {
   starteLevel(0);
   if (AUTO) autoNaechst = 1.2;
 }
-function rundeEnde(alle) {
+window.plyonDuell?.(() => spiel && spiel.laeuft ? { score: spiel.punkte, mode: String(spiel.paket) } : null); function rundeEnde(alle) {
   if (!spiel.laeuft) return;
   spiel.laeuft = false; $('#hud').classList.remove('an');
   const p = spiel.punkte, alt = save.rekord[spiel.paket];

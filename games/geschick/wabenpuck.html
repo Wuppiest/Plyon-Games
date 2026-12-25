@@ -244,7 +244,7 @@ async function geschafft(ass) {
   const mehr = i + 1 < BAHNEN.length, w = await S.frage({ unten: true, titel: ass ? 'Mit einem Schlag!' : st === 3 ? 'Perfekt!' : 'Im Topf!', extra: [S.sterne(st)], text: [`${schlaege} ${schlaege === 1 ? 'Schlag' : 'Schläge'}, die Vorgabe ist ${par}.`, neu ? `Neuer Puck: ${neu[0]}!` : '', lang ? 'Ab jetzt reicht die Ziellinie weiter.' : ''].filter(Boolean).join(' '), knoepfe: [...(mehr ? [['Nächste Bahn', 'weiter', 'haupt']] : []), ['Noch mal', 'neu', mehr ? '' : 'haupt'], ['Zum Menü', null]] });
   if (w === 'weiter') spiele(i + 1); else if (w === 'neu') noch(); else menue();
 }
-async function zeitUm() {
+window.plyonDuell?.(() => rennen ? { score: rennen.punkte, mode: 'zeit' } : null); async function zeitUm() {
   phase = 'aus'; E.zeig(false); K.fx('glocke'); const n = rennen.punkte, neu = n > SAVE.rekord; SAVE.rekord = Math.max(n, SAVE.rekord); sichern(); parent.postMessage({ type: 'plyon:score', score: n, mode: 'zeit' }, '*'); if (!await kurz(.6)) return; K.fx(neu ? 'sieg' : 'runde');
   const w = await S.frage({ titel: neu ? 'Neuer Rekord!' : 'Zeit um!', text: `${n} Punkte mit ${rennen.zahl} ${rennen.zahl === 1 ? 'Topf' : 'Töpfen'}.${neu ? '' : ` Dein Rekord ist ${SAVE.rekord}.`}`, knoepfe: [['Noch mal', 'neu', 'haupt'], ['Zum Menü', null]] }); if (w) starteRennen(); else menue();
 }

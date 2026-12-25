@@ -53,7 +53,7 @@ export class Friends {
     return {
       friends: list.filter(r => r.ok).map(r => ({ ...who(r), on: on.has(r.id), play: on.get(r.id) ?? '', was: this.social.was(r.id), ...this.social.brief(id, r.id) })),
       asks: list.filter(r => !r.ok && r.asker !== id).map(who), asked: list.filter(r => !r.ok && r.asker === id).map(r => ({ gid: r.gid, nick: r.nick })),
-      invites: inv('guest', 'giver').map(r => ({ ...who(r), code: r.room, game: r.game, at: r.at })), invited: inv('giver', 'guest').map(r => ({ gid: r.gid, code: r.room })),
+      invites: inv('guest', 'giver').map(r => ({ ...who(r), code: r.room, game: r.game, at: r.at })), invited: inv('giver', 'guest').map(r => ({ gid: r.gid, code: r.room })), duels: this.social.duels.open(id),
     };
   }
   accept() {
@@ -119,14 +119,14 @@ export class Friends {
   }
   // Jede Stunde: alte Einladungen weg und Verbindungen, die sich nie angemeldet haben
   tidy() {
-    this.sql.exec('DELETE FROM invites WHERE at <= ?', Date.now() - VALID);
+    this.sql.exec('DELETE FROM invites WHERE at <= ?', Date.now() - VALID); this.social.duels.tidy();
     for (const ws of this.ctx.getWebSockets()) { const a = ws.deserializeAttachment(); if (!a?.id && Date.now() - (a?.at ?? 0) > MIN) this.shut(ws); }
   }
 
   async route(method, path, body, me, query = {}) {
     const { s } = this, tell = other => { this.push([me.id, other]); return this.state(me.id); };
     if (method === 'GET' && !path) return this.state(me.id);
-    if (/^(profile|chat)(\/|$)/.test(path)) return this.social.route(method, path, body, query, me);
+    if (/^(profile|chat|duel)(\/|$)/.test(path)) return this.social.route(method, path, body, query, me);
     if (method === 'POST' && path === 'uninvite') { // Gast sagt ab, oder der Host startet oder macht den Raum zu
       const rows = this.sql.exec('DELETE FROM invites WHERE room = ? AND (guest = ? OR giver = ?) RETURNING guest, giver', String(body.code), me.id, me.id).toArray();
       if (rows.length) this.push(rows.flatMap(r => [r.guest, r.giver]));

@@ -1066,7 +1066,7 @@ function spielUpdate(dt) {
   return { speed: L.speed, beat };
 }
 
-function ende(geschafft) {
+window.plyonDuell?.(() => G.def.endlos ? { score: G.score } : null); function ende(geschafft) {
   if (G.mode !== 'play') return;
   G.mode = 'ende';
   G.held = [null, null, null];

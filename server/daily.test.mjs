@@ -42,3 +42,18 @@ test('Auslosen und Abrechnen', async t => {
   games.delete(n.areas.arcade.id); const neu = await get(); assert.notEqual(neu.areas.arcade.id, n.areas.arcade.id); assert.equal(neu.areas.modern.id, n.areas.modern.id);
   assert.equal(neu.areas.modern.last, null); d.drop('acc:1'); assert.equal(d.wins(1), 0);
 });
+
+test('Herausforderungen laufen nach drei Tagen ab', async t => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.parse('2026-12-24T12:00:00Z') });
+  const db = new DatabaseSync(':memory:'), sql = { exec(q, ...a) { if (!a.length && !/^\s*SELECT/.test(q)) { db.exec(q); return { toArray: () => [] }; } const r = db.prepare(q).all(...a).map(x => ({ ...x })); return { toArray: () => r }; } };
+  // So sah die Tabelle vor den Herausforderungen aus: Die neuen Spalten müssen dazukommen, alte Nachrichten bleiben
+  db.exec("CREATE TABLE accounts (id INTEGER PRIMARY KEY, gid TEXT); INSERT INTO accounts VALUES (1, 'eins'), (2, 'zwei'); CREATE TABLE chat (id INTEGER PRIMARY KEY AUTOINCREMENT, a INTEGER, b INTEGER, sender INTEGER, text TEXT, at INTEGER); INSERT INTO chat (a, b, sender, text, at) VALUES (1, 2, 1, 'alt', 1)");
+  const { Social } = await import('./src/social.js'), raus = [], store = { sql, one: (q, ...a) => sql.exec(q, ...a).toArray()[0], limit() {} };
+  const s = new Social({ s: store, sql, tell: (ids, m) => raus.push([...ids, m]) }), d = s.duels; new Social({ s: store, sql, tell() {} });
+  const alt = db.prepare('SELECT * FROM chat').all(); assert.deepEqual([alt.length, alt[0].text, alt[0].duel], [1, 'alt', null]);
+  d.start('x/zeit', '', true, 1, 2, -5000, 1); d.tidy(); assert.equal(d.open(2).length, 1); assert.deepEqual([d.open(2)[0].score, d.open(2)[0].mine], [5000, false]);
+  t.mock.timers.setTime(Date.parse('2026-12-27T12:00:01Z')); raus.length = 0; d.tidy();
+  assert.equal(d.open(2).length, 0); const zu = id => raus.find(([x, m]) => x === id && m.t === 'msg')[1].m;
+  assert.deepEqual([zu(1).res, zu(1).duel.won, zu(1).duel.how, zu(2).duel.won, zu(2).mine], [true, true, 'zeit', false, false]);
+  d.tidy(); assert.equal(db.prepare('SELECT COUNT(*) n FROM duels').get().n, 1); db.exec('DELETE FROM chat'); d.tidy(); assert.equal(db.prepare('SELECT COUNT(*) n FROM duels').get().n, 0);
+});

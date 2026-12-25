@@ -714,7 +714,7 @@ function loseLife(){
   bullets=bullets.filter(function(b){return b.owner==="player";});
   return true;
 }
-function endGame(){
+window.plyonDuell?.(() => state === 'playing' ? { score: score } : null); function endGame(){
   if(state==="gameover")return;
   state="gameover";mouseDown=false;parent.postMessage({ type: 'plyon:score', score: score }, '*');
   var neu=score>best;if(neu){best=score;try{localStorage.setItem("void_best",best);}catch(e){}}

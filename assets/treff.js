@@ -4,10 +4,11 @@ import { me } from './api.js';
 import { area } from './areas.js';
 import { ghost, grow, move, out, rise, shrink } from './bewegung.js';
 import { data, fold, isFav, lastPlayed } from './data.js';
-import { drop, friendOf, friends, loaded, messages, profile, refresh, reportMessage, saveProfile, seen, uninvite, unsend, write } from './freunde.js';
+import { card, listLine } from './duell.js';
+import { challenge, drop, friendOf, friends, loaded, messages, profile, refresh, reportMessage, saveProfile, seen, uninvite, unsend, write } from './freunde.js';
 import { face } from './konto.js';
 import { el } from './parts.js';
-import { show as points } from './scores.js';
+import { records, show as points, words } from './scores.js';
 import { friendFace, lineOf, openSocial } from './soziales.js';
 
 const FAVS = 4, WIDE = matchMedia('(min-width:1180px)'), TWO = matchMedia('(min-width:760px)');
@@ -69,7 +70,9 @@ export function createTreff({ go, onList, onClose, art, tint, onTogether, onJoin
     const key = (b, k) => { b.dataset.key = k; return b; };
     const cards = live.map(f => { const g = game(f.play); return el('li', { className: 'treff-card' }, key(el('button', { type: 'button', className: 'treff-pic', ariaLabel: `${g.title} ansehen`, onclick: () => toGame(g) }, picture(g)), 'p' + f.gid),
       el('div', {}, friendFace(f), el('p', {}, el('strong', { textContent: f.nick }), `spielt ${g.title}`)), el('div', { className: 'treff-acts' }, key(button('Auch spielen', () => toGame(g), 'btn small gold'), 'a' + f.gid), key(button('Schreiben', () => go('#soziales=' + f.gid)), 's' + f.gid))); });
-    main.replaceChildren(el('section', { className: 'treff-now' }, el('h2', { textContent: 'Gerade am Spielen' }), cards.length ? el('ul', {}, ...cards) : note('Gerade spielt niemand von deinen Freunden.')),
+    const duels = s.duels.filter(d => game(d.game) && friendOf(d.gid)).sort((a, b) => a.mine - b.mine).slice(0, 8);
+    main.replaceChildren(...(duels.length ? [el('section', { className: 'treff-duels' }, el('h2', { textContent: 'Herausforderungen' }), el('ul', { className: 'treff-rows' }, ...duels.map(d => el('li', {}, key(el('button', { type: 'button', onclick: () => go('#soziales=' + d.gid) }, picture(game(d.game), 'small'), el('span', {}, el('strong', { textContent: game(d.game).title }), el('small', { textContent: listLine(d, friendOf(d.gid).nick) }))), 'd' + d.id)))))] : []),
+      el('section', { className: 'treff-now' }, el('h2', { textContent: 'Gerade am Spielen' }), cards.length ? el('ul', {}, ...cards) : note('Gerade spielt niemand von deinen Freunden.')),
       ...(past.length ? [el('section', { className: 'treff-past' }, el('h3', { textContent: 'Zuletzt gespielt' }), el('ul', { className: 'treff-rows' }, ...past.map(f => gameRow(game(f.was[0]), `${f.nick}, ${lastPlayed([0, f.was[1]]).toLowerCase()}`))))] : []));
     if (kept) main.querySelector(`[data-key="${kept}"]`)?.focus({ preventScroll: true });
   }
@@ -104,19 +107,20 @@ export function createTreff({ go, onList, onClose, art, tint, onTogether, onJoin
   }
   /* Zusammen spielen: Leiste über dem Chat. Hat der Freund schon eingeladen, steht dort seine Einladung. */
   function offer(f) {
-    const i = !pick && friends().invites.find(x => x.gid === f.gid), key = i ? i.code : pick ? 'pick' : 'open';
+    const i = !pick && friends().invites.find(x => x.gid === f.gid), key = i ? i.code : pick ? 'pick' : 'open', duel = pick?.classList.contains('duel');
     if (bar.dataset.key === key) return;
     const held = bar.contains(document.activeElement); bar.dataset.key = key;
     bar.replaceChildren(...(i ? [el('p', {}, el('strong', { textContent: game(i.game)?.title ?? 'Ein Spiel' }), `${f.nick} wartet auf dich`), button('Beitreten', () => { uninvite(i.code).catch(e => console.warn(e.message)); onJoin(i.code); }, 'btn small gold')]
-      : pick ? [el('p', {}, el('strong', { textContent: 'Was wollt ihr spielen?' })), button('Abbrechen', choose)] : [button('Zusammen spielen', choose)]));
+      : pick ? [el('p', {}, el('strong', { textContent: duel ? 'Mit welchem Rekord?' : 'Was wollt ihr spielen?' })), button('Abbrechen', () => choose())] : [button('Zusammen spielen', () => choose()), button('Herausfordern', () => choose(true))]));
     if (held) bar.querySelector('button').focus({ preventScroll: true });
   }
-  // Auf und zu: Spiele, die zu zweit online gehen. Vorne steht, was der Freund gerade spielt, dann Favoriten und zuletzt Gespieltes.
-  function choose() {
+  // Auf und zu: Spiele, die zu zweit online gehen. Vorne steht, was der Freund gerade spielt, dann Favoriten und zuletzt Gespieltes. duel: eigene Rekorde, die der Freund schlagen soll
+  function choose(duel) {
     const f = friendOf(who); if (!f) return;
     const chat = bar.parentNode;
     if (pick) { pick.remove(); pick = null; chat.classList.remove('picks'); offer(f); bottom(); rise([bar, log, chat.lastChild], { y: -24, ms: 260, gap: 0 }); return; }
     const find = el('input', { type: 'search', placeholder: 'Spiel suchen', ariaLabel: 'Spiel suchen', autocomplete: 'off' }), hits = el('ul'), said = el('p', { className: 'status', role: 'status' }), t = turn;
+    if (duel === true) return pickRecord(f, find, hits, said, chat);
     const last = g => { const n = data.recent.indexOf(g.id); return n < 0 ? 99 : n; }, all = data.games.filter(g => g.online?.[2]).sort((a, b) => (b.id === f.play) - (a.id === f.play) || isFav(b) - isFav(a) || last(a) - last(b) || a.title.localeCompare(b.title, 'de'));
     const list = () => {
       const q = fold(find.value.trim()), found = all.filter(g => fold(g.title).includes(q));
@@ -128,6 +132,21 @@ export function createTreff({ go, onList, onClose, art, tint, onTogether, onJoin
     find.oninput = list; list();
     pick = el('div', { className: 'treff-pick treff-games' }, find, said, hits); chat.classList.add('picks'); bar.after(pick); offer(f); rise([bar, find, ...hits.children], { y: 24, gap: 28 });
     if (matchMedia('(hover:hover) and (pointer:fine)').matches) find.focus({ preventScroll: true });
+  }
+  function pickRecord(f, find, hits, said, chat) {
+    const last = g => { const n = data.recent.indexOf(g.id); return n < 0 ? 99 : n; }, all = records().sort((a, b) => last(a.game) - last(b.game) || a.game.title.localeCompare(b.game.title, 'de'));
+    const list = () => {
+      const q = fold(find.value.trim()), found = all.filter(r => fold(r.game.title).includes(q));
+      hits.replaceChildren(...(found.length ? found.map(({ game: g, mode, score }) => {
+        const label = g.board.modes?.length > 1 ? g.board.modes.find(m => m[0] === mode)?.[1] : '', runs = friends().duels.some(d => d.gid === f.gid && d.mine && d.game === g.id && d.mode === mode);
+        return el('li', {}, el('button', { type: 'button', disabled: runs, onclick: async () => {
+          hits.inert = true; said.textContent = '';
+          try { await challenge(f.gid, g.id, mode, score); if (pick) choose(); } catch (e) { hits.inert = false; said.textContent = e.message; }
+        } }, picture(g, 'small'), el('span', {}, el('strong', { textContent: g.title }), el('small', { textContent: `${words(g.board, score)}${label ? `, ${label}` : ''}${runs ? ', läuft schon' : ''}` }))));
+      }) : [el('li', {}, note(all.length ? 'Dazu hast du keinen Rekord.' : 'Spiel erst eine Runde in einem Spiel mit Bestenliste. Dann kannst du deinen Rekord hier verschicken.'))]));
+    };
+    find.oninput = list; list();
+    pick = el('div', { className: 'treff-pick treff-games duel' }, ...(all.length ? [find] : []), said, hits); chat.classList.add('picks'); bar.after(pick); offer(f); rise([bar, find, ...hits.children], { y: 24, gap: 28 });
   }
   const chatSeen = () => !!root && !!who && who !== 'ich' && !document.hidden && (tab === 'chat' || WIDE.matches);
   function look() { if (chatSeen() && msgs.length) seen(who); }
@@ -157,6 +176,7 @@ export function createTreff({ go, onList, onClose, art, tint, onTogether, onJoin
   }
   // Antippen zeigt Uhrzeit und was man damit machen kann
   function bubble(m, first, open) {
+    if ('duel' in m) return el('li', { className: `duel${m.res ? ' res' : m.mine ? ' mine' : ''} first` }, card(m, friendOf(who) ?? { gid: who, nick: 'Dein Freund' }, { picture: g => picture(g, 'small'), onPlay: g => go('#spiel=' + encodeURIComponent(g.id)) }));
     const li = el('li', { className: `${m.mine ? 'mine' : ''}${first ? ' first' : ''}` }), b = el('button', { type: 'button', className: 'treff-msg', onclick: () => { const is = li.classList.contains('open'); for (const o of log.querySelectorAll('.open')) shut(o); if (!is) expand(); } }, m.text);
     const shut = o => { o.classList.remove('open'); o.querySelector('.treff-more')?.remove(); o.firstChild.setAttribute('aria-expanded', 'false'); };
     const expand = () => {
@@ -171,8 +191,9 @@ export function createTreff({ go, onList, onClose, art, tint, onTogether, onJoin
     b.setAttribute('aria-expanded', 'false'); li.append(b); if (open) expand();
     return li;
   }
-  addEventListener('plyon:nachricht', ({ detail: { gid, m, gone } }) => {
+  addEventListener('plyon:nachricht', ({ detail: { gid, m, gone, d } }) => {
     if (!root || !who || who === 'ich') return;
+    if (d) { if (gid === who && msgs.some(x => x.duel?.id === d.id)) { const top = log.scrollTop; msgs = msgs.map(x => x.duel?.id === d.id ? { ...x, duel: d } : x); draw(); log.scrollTop = top; } return; }
     if (gone) { if (msgs.some(x => x.id === gone)) { const top = log.scrollTop; msgs = msgs.filter(x => x.id !== gone); draw(); log.scrollTop = top; } return; }
     if (gid !== who || !msgs.length && friendOf(gid).unread > 1 || msgs.some(x => x.id === m.id)) return;
     const near = log.scrollHeight - log.scrollTop - log.clientHeight < 160;

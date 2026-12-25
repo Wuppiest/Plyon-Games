@@ -263,7 +263,7 @@ function fatal(msg) {
   e.innerHTML = msg;
   e.classList.remove('hidden');
 }
-function showError(err) { console.error(err); const b = document.getElementById('errBar'); b.textContent = 'Fehler: ' + (err && err.message ? err.message : err); b.classList.remove('hidden'); setTimeout(() => b.classList.add('hidden'), 6000); }
+window.plyonDuell?.(() => ({ score: totalCans })); function showError(err) { console.error(err); const b = document.getElementById('errBar'); b.textContent = 'Fehler: ' + (err && err.message ? err.message : err); b.classList.remove('hidden'); setTimeout(() => b.classList.add('hidden'), 6000); }
 window.addEventListener('error', (e) => showError(e.error || e.message));
 if (!window.THREE) { fatal('Das Spiel konnte nicht geladen werden. Lade die Seite neu.'); throw new Error('three.js fehlt'); }
 

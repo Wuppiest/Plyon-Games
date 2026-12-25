@@ -121,3 +121,16 @@
   }, true);
   addEventListener('keydown', e => { if (e.isTrusted && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target?.tagName ?? '')) setz(false); }, true);
 })();
+
+// Hat ein Freund herausgefordert, zeigt die Seite im Spiel, was noch fehlt (assets/duell.js). plyonDuell(stand, waehle):
+// stand() gibt { score, mode } der laufenden Runde oder null, waehle(modus) stellt den Modus ein, um den es geht. Gefragt wird nur, wenn gerade eine Herausforderung läuft.
+(() => {
+  const seite = window.parent; let stand = null, waehle = null, an = null, war = '';
+  window.plyonDuell = (s, w) => { stand = s; waehle = w; if (an?.los) { an.los = false; w?.(an.mode); } };
+  if (!seite || seite === window) return;
+  addEventListener('message', e => {
+    if (e.source !== seite || e.data?.type !== 'plyon:duell') return;
+    if (!an) setInterval(() => { let n = null; try { n = stand?.(); } catch { /* Spiel noch nicht so weit */ } if (!n || !(n.score >= 0) || war === n.mode + '|' + n.score) return; war = n.mode + '|' + n.score; seite.postMessage({ type: 'plyon:punkte', score: n.score, mode: n.mode ?? '' }, '*'); }, 200);
+    an = e.data; war = ''; if (an.los && waehle) { an.los = false; waehle(an.mode); }
+  });
+})();

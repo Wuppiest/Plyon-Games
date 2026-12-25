@@ -180,6 +180,7 @@ window.Party = o => {
     if (b) (G.demo && o.demoKamera ? o.demoKamera : o.kamera)(b, dt); o.danach?.(dt); W.bild(dt);
   }
   const frist = setTimeout(allein, parent === window ? 0 : 1500);
+  window.plyonDuell?.(() => G.phase === 'lauf' && !netz && G.ich ? { score: Math.max(0, Math.round(G.ich.punkte)), mode: 'runde' } : null);
   setTimeout(() => { demo(); S.schleife({ schritt, bild }); if (parent !== window) post({ type: 'plyon:mp:ready' }); }, 0);
   window.addEventListener('pagehide', () => clearTimeout(frist)); G.test = { pokalLos, gib, save, menue, ende, auswerten, zuEnde, runde: (r, k = neuerKeim(), a) => runde(r, k, undefined, a), get netz() { return netz; }, get leit() { return leit; }, get summen() { return summen; }, set summen(v) { summen = v; }, setz: t => { G.t = t; } }; Party.da = G;
   return G;

@@ -1926,7 +1926,7 @@ function endLevel(win) {
   if (barMode !== 'main') setBar('main');
   endTimer = setTimeout(() => showEnd(win), 1100);
 }
-function showEnd(win) {
+window.plyonDuell?.(() => sim && sim.endless ? { score: sim.wave, mode: 'w' + sim.def.w } : null); function showEnd(win) {
   const s = sim, L = s.L, def = s.def;
   let title, stars = '', body = '', btns = '';
   if (s.endless) {
