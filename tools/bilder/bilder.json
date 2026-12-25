@@ -87,5 +87,7 @@
  "puzzle/bildhauer": { "t": "Bild|hauer", "f": "rammetto-one", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#ffffff", "c": "#4a8f6a", "s": "#2a5a40", "hm": 0.3 },
  "action/sternenhueter": { "t": "Sternen|hüter", "f": "chelsea-market", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#ffe28a", "c": "#d89a1c", "hm": 0.3 },
  "action/abrissbirne": { "t": "Abriss|birne", "f": "bowlby-one-sc", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#ffcc3e", "c": "#d8881c", "s": "#3a2a14", "hm": 0.3 },
- "puzzle/kofferraum": { "t": "Koffer|raum", "f": "knewave", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#ffffff", "c": "#2f86b8", "s": "#1c4a6a", "hm": 0.32 }
+ "puzzle/kofferraum": { "t": "Koffer|raum", "f": "knewave", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#ffffff", "c": "#2f86b8", "s": "#1c4a6a", "hm": 0.32 },
+ "rennen/achterbahn": { "t": "Achter|bahn", "f": "bungee-inline", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#ffffff", "c": "#d8412f", "s": "#8a1c12", "hm": 0.3 },
+ "simulation/riffbecken": { "t": "Riff|becken", "f": "bubblegum-sans", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#ffffff", "c": "#1f8fb8", "s": "#0d4a66", "hm": 0.32 }
 }

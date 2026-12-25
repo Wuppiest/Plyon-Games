@@ -188,3 +188,5 @@ bildhauer: In jedem Steinblock steckt eine Figur. Lies die Zahlen und schlag weg
 sternenhueter: Lauf einmal um deinen winzigen Planeten und fang die Sternschnuppen, bevor sie verglühen.
 abrissbirne: Hol Schwung und mach das alte Haus platt. Der Nachbar daneben darf nichts abkriegen.
 kofferraum: Koffer, Kühlbox, Gitarre, Teddy: Alles muss ins Auto, und die Klappe muss zugehen.
+achterbahn: Zieh die Berge der Achterbahn selbst zurecht und gib genau einmal Gas. Den Rest macht der Schwung.
+riffbecken: Dein eigenes Aquarium: füttern, putzen, einrichten und Fische züchten, die es noch nie gab.

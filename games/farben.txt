@@ -2,6 +2,7 @@
 # Die Seite nimmt die erste Farbe an, die zweite liegt auf dem breiten Bild hinter dem Schriftzug.
 # "oben": Der Schriftzug steht oben auf dem Cover, das Multiplayer-Schild kommt dann nach unten. Ohne Zeile wählt die Seite selbst eine Farbe.
 abrissbirne: #d8881c #3a2a14 oben
+achterbahn: #d8412f #8a1c12 oben
 ambossgrund: #d9601f #403130 oben
 bibergraben: #4fa83c #494f27 oben
 bildhauer: #4a8f6a #2a5a40 oben
@@ -59,6 +60,7 @@ plaetzchenwirbel: #b8392f #4a1c14
 polarmix: #1c84c6 #0c3f68
 porzellanmaske: #a82428 #2a0c0c
 quakflut: #2f9f72 #adbf97 oben
+riffbecken: #1f8fb8 #0d4a66 oben
 riffretter: #e2502f #504638 oben
 rodelstern: #cf5a2f #123a6a oben
 sandschlund: #c4622a #4f240e

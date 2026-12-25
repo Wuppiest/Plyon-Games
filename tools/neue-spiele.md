@@ -90,8 +90,8 @@ Alleine, mit `assets/solo.js`:
 - [x] puzzle/kofferraum: Alles muss ins Auto
 - [x] action/abrissbirne: Häuser umwerfen, aber das Nachbarhaus bleibt stehen
 - [x] action/sternenhueter: Auf einem winzigen Planeten Sternschnuppen fangen
-- [ ] rennen/achterbahn: Einmal Gas, der Rest ist Schwung
-- [ ] simulation/riffbecken: Ein Aquarium einrichten, füttern und Fische züchten
+- [x] rennen/achterbahn: Einmal Gas, der Rest ist Schwung
+- [x] simulation/riffbecken: Ein Aquarium einrichten, füttern und Fische züchten
 
 Zu viert, mit `assets/party.js`:
 

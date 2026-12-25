@@ -24,6 +24,30 @@
   "added": "2026-12-25"
  },
  {
+  "id": "rennen/achterbahn",
+  "title": "Achterbahn",
+  "category": "Rennen",
+  "path": "games/rennen/achterbahn.html",
+  "info": "Zieh die Berge der Achterbahn selbst zurecht und gib genau einmal Gas. Den Rest macht der Schwung.",
+  "cover": "games/rennen/achterbahn.webp",
+  "wide": "games/rennen/achterbahn-breit.webp",
+  "logo": "games/rennen/achterbahn-schrift.webp",
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte",
+   "modes": [
+    [
+     "gesamt",
+     "Alle Bahnen"
+    ]
+   ]
+  },
+  "color": "#d8412f",
+  "shade": "#8a1c12",
+  "top": true,
+  "added": "2026-12-25"
+ },
+ {
   "id": "zu-zweit/ambossgrund",
   "title": "Ambossgrund",
   "category": "Multiplayer",
@@ -4579,6 +4603,30 @@
   "arcade": true,
   "studio": "Phion Studios",
   "added": "2026-12-21"
+ },
+ {
+  "id": "simulation/riffbecken",
+  "title": "Riffbecken",
+  "category": "Simulation",
+  "path": "games/simulation/riffbecken.html",
+  "info": "Dein eigenes Aquarium: füttern, putzen, einrichten und Fische züchten, die es noch nie gab.",
+  "cover": "games/simulation/riffbecken.webp",
+  "wide": "games/simulation/riffbecken-breit.webp",
+  "logo": "games/simulation/riffbecken-schrift.webp",
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte",
+   "modes": [
+    [
+     "riff",
+     "Sammelbuch"
+    ]
+   ]
+  },
+  "color": "#1f8fb8",
+  "shade": "#0d4a66",
+  "top": true,
+  "added": "2026-12-25"
  },
  {
   "id": "abenteuer/riffretter",
