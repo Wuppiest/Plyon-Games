@@ -1,5 +1,29 @@
 [
  {
+  "id": "action/abrissbirne",
+  "title": "Abrissbirne",
+  "category": "Action",
+  "path": "games/action/abrissbirne.html",
+  "info": "Hol Schwung und mach das alte Haus platt. Der Nachbar daneben darf nichts abkriegen.",
+  "cover": "games/action/abrissbirne.webp",
+  "wide": "games/action/abrissbirne-breit.webp",
+  "logo": "games/action/abrissbirne-schrift.webp",
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte",
+   "modes": [
+    [
+     "gesamt",
+     "Alle Aufträge"
+    ]
+   ]
+  },
+  "color": "#d8881c",
+  "shade": "#3a2a14",
+  "top": true,
+  "added": "2026-12-25"
+ },
+ {
   "id": "zu-zweit/ambossgrund",
   "title": "Ambossgrund",
   "category": "Multiplayer",
@@ -2904,6 +2928,30 @@
   "added": "2026-12-24"
  },
  {
+  "id": "puzzle/kofferraum",
+  "title": "Kofferraum",
+  "category": "Puzzle",
+  "path": "games/puzzle/kofferraum.html",
+  "info": "Koffer, Kühlbox, Gitarre, Teddy: Alles muss ins Auto, und die Klappe muss zugehen.",
+  "cover": "games/puzzle/kofferraum.webp",
+  "wide": "games/puzzle/kofferraum-breit.webp",
+  "logo": "games/puzzle/kofferraum-schrift.webp",
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte",
+   "modes": [
+    [
+     "gesamt",
+     "Alle Fahrten"
+    ]
+   ]
+  },
+  "color": "#2f86b8",
+  "shade": "#1c4a6a",
+  "top": true,
+  "added": "2026-12-25"
+ },
+ {
   "id": "simulation/kometenkurier",
   "title": "Kometenkurier",
   "category": "Simulation",
@@ -5645,6 +5693,30 @@
    "unit": "Punkte"
   },
   "added": "2026-12-24"
+ },
+ {
+  "id": "action/sternenhueter",
+  "title": "Sternenhüter",
+  "category": "Action",
+  "path": "games/action/sternenhueter.html",
+  "info": "Lauf einmal um deinen winzigen Planeten und fang die Sternschnuppen, bevor sie verglühen.",
+  "cover": "games/action/sternenhueter.webp",
+  "wide": "games/action/sternenhueter-breit.webp",
+  "logo": "games/action/sternenhueter-schrift.webp",
+  "studio": "Phion Studios",
+  "board": {
+   "unit": "Punkte",
+   "modes": [
+    [
+     "lauf",
+     "Eine Nacht"
+    ]
+   ]
+  },
+  "color": "#d89a1c",
+  "shade": "#0d151d",
+  "top": true,
+  "added": "2026-12-25"
  },
  {
   "id": "arcade/strudel",

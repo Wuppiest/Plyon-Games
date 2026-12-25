@@ -84,5 +84,8 @@
  "geschick/toepferscheibe": { "t": "Töpfer|scheibe", "f": "emilys-candy", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#ffffff", "c": "#b8602e", "s": "#5a2c12", "hm": 0.3, "n": 0.35, "nc": "#5a2c12" },
  "action/loeschzug": { "t": "Lösch|zug", "f": "sigmar-one", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#ffe27a", "c": "#d2342a", "s": "#7a1410", "hm": 0.32 },
  "puzzle/schattentheater": { "t": "Schatten|theater", "f": "ribeye", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#ffd98a", "c": "#c0562a", "hm": 0.28, "n": 0.5, "nc": "#1a100a" },
- "puzzle/bildhauer": { "t": "Bild|hauer", "f": "rammetto-one", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#ffffff", "c": "#4a8f6a", "s": "#2a5a40", "hm": 0.3 }
+ "puzzle/bildhauer": { "t": "Bild|hauer", "f": "rammetto-one", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#ffffff", "c": "#4a8f6a", "s": "#2a5a40", "hm": 0.3 },
+ "action/sternenhueter": { "t": "Sternen|hüter", "f": "chelsea-market", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#ffe28a", "c": "#d89a1c", "hm": 0.3 },
+ "action/abrissbirne": { "t": "Abriss|birne", "f": "bowlby-one-sc", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#ffcc3e", "c": "#d8881c", "s": "#3a2a14", "hm": 0.3 },
+ "puzzle/kofferraum": { "t": "Koffer|raum", "f": "knewave", "h": [0.5, 0.5, 1], "q": [0.5, 0.5, 1], "p": "o", "a": "#ffffff", "c": "#2f86b8", "s": "#1c4a6a", "hm": 0.32 }
 }

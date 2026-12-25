@@ -1,6 +1,7 @@
 # Farben der Spiele im hellen Bereich: "name: Farbe Schatten", geschrieben von tools/bilder/bau.cjs.
 # Die Seite nimmt die erste Farbe an, die zweite liegt auf dem breiten Bild hinter dem Schriftzug.
 # "oben": Der Schriftzug steht oben auf dem Cover, das Multiplayer-Schild kommt dann nach unten. Ohne Zeile wählt die Seite selbst eine Farbe.
+abrissbirne: #d8881c #3a2a14 oben
 ambossgrund: #d9601f #403130 oben
 bibergraben: #4fa83c #494f27 oben
 bildhauer: #4a8f6a #2a5a40 oben
@@ -35,6 +36,7 @@ kaminkehrer: #d9602f #4c2d24
 kernschutz: #c87a08 #3a5a14 oben
 kernschutz-2: #d99a1f #0b0a0a
 kernschutz-3: #0f7f9c #08161e oben
+kofferraum: #2f86b8 #1c4a6a oben
 kometenkurier: #d9762b #0c1a3d
 kronenfeste: #2f6fd6 #17407f oben
 laternenfest: #b8433a #343c48 oben
@@ -71,6 +73,7 @@ shopping-drifters: #2f62c8 #e8e3d9
 shovel-sand: #cf7434 #e4ccac oben
 skizzo: #23806e #0f3b34
 sporenstube: #2b9c97 #2c3b39 oben
+sternenhueter: #d89a1c #0d151d oben
 strudelstadt: #0f8f98 #475d52 oben
 sturmsegler: #c8383a #c5cfd6 oben
 taxinight: #d9a512 #1a191c oben

@@ -38,17 +38,18 @@ window.Solo = o => {
   }
   function halt() { if (!G.lauf) return false; G.lauf = false; E.zeig(false); S.hinweis(null); S.mess(null); return true; }
   function ende(titel, text = '') {
-    if (!halt()) return; const alt = save.best[G.modus] ?? 0, neu = G.punkte > alt; if (neu) { save.best[G.modus] = G.punkte; sichern(); } if (G.punkte > 0) post({ type: 'plyon:score', score: G.punkte, mode: G.modus }); K.fx(neu && alt ? 'sieg' : 'aus');
+    if (!halt()) return; const alt = save.best[G.modus] ?? 0, neu = G.punkte > alt; if (neu) { save.best[G.modus] = G.punkte; sichern(); } if (G.punkte > 0) post({ type: 'plyon:score', score: G.punkte, mode: G.modus }); K.fx(neu && alt ? 'sieg' : 'verloren');
     nach(1.1, async () => { const w = await S.frage({ titel, text: `${text ? text + ' ' : ''}${G.punkte.toLocaleString('de-DE')} Punkte.${neu ? alt ? ' Das ist ein neuer Rekord!' : '' : ` Dein Rekord: ${Math.max(alt, G.punkte).toLocaleString('de-DE')}.`}`, knoepfe: [['Noch mal', 1, 'haupt'], ['Zum Menü', 0]] }); if (w) los(G.nr, G.modus); else menue(); });
   }
   function geschafft(s, text = '') {
     if (!halt()) return; const q = save.lv[G.nr] ?? {}, nr = G.nr; save.lv[nr] = { s: Math.max(q.s ?? 0, s), p: Math.max(q.p ?? 0, G.punkte) }; const gesamt = Object.values(save.lv).reduce((a, x) => a + (x.p ?? 0), 0); save.best.gesamt = gesamt; sichern(); post({ type: 'plyon:score', score: gesamt, mode: 'gesamt' }); K.fx('sieg');
     nach(1.2, async () => { const letzte = nr + 1 >= LV.length, w = await S.frage({ titel: ['', 'Geschafft!', 'Stark!', 'Perfekt!'][s] || 'Geschafft!', text: text || (letzte ? 'Das war das letzte Level.' : ''), extra: [S.sterne(s)], knoepfe: [...(letzte ? [] : [['Weiter', 1, 'haupt']]), ['Noch mal', 0, letzte ? 'haupt' : ''], ['Zum Menü', 2]] }); if (w === 2) menue(); else los(nr + w); });
   }
-  function verloren(titel = 'Das war nichts', text = '') { if (!halt()) return; K.fx('aus'); nach(1, async () => { const w = await S.frage({ titel, text, knoepfe: [['Noch mal', 1, 'haupt'], ['Zum Menü', 0]] }); if (w) los(G.nr, G.modus); else menue(); }); }
+  function verloren(titel = 'Das war nichts', text = '') { if (!halt()) return; K.fx('verloren'); nach(1, async () => { const w = await S.frage({ titel, text, knoepfe: [['Noch mal', 1, 'haupt'], ['Zum Menü', 0]] }); if (w) los(G.nr, G.modus); else menue(); }); }
 
+  const takt = G.takt = dt => { for (const u of [...uhren]) if ((u.t -= dt) <= 0) { uhren.splice(uhren.indexOf(u), 1); if (u.id === id) u.fn(); } E.lies(); if (G.lauf) { G.zeit += dt; G.bot?.(G, dt); o.schritt?.(dt); } o.immer?.(dt); };
   const lauf = () => S.schleife({
-    schritt(dt) { for (const u of [...uhren]) if ((u.t -= dt) <= 0) { uhren.splice(uhren.indexOf(u), 1); if (u.id === id) u.fn(); } E.lies(); if (G.lauf) { G.zeit += dt; G.bot?.(G, dt); o.schritt?.(dt); } o.immer?.(dt); },
+    schritt: takt,
     bild(dt) { o.bild(dt); W.bild(dt); },
   });
   Solo.da = G; setTimeout(() => { menue(); lauf(); }, 0); return G;

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="de">
+<head>
+<script src="../../assets/speicher.js"></script>
+<script src="../../assets/icons.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Abrissbirne</title>
+<link rel="stylesheet" href="../../assets/spiel.css">
+<script src="../../assets/three-128.js"></script>
+<script src="../../assets/welt.js"></script>
+<script src="../../assets/klang.js"></script>
+<script src="../../assets/spiel.js"></script>
+<script src="../../assets/solo.js"></script>
+<script src="../../assets/figuren.js"></script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script>
+'use strict';
+const { G: F, bau, mat, natur, zufall, klemm, misch, TAU } = Welt, PI = Math.PI;
+const W = Welt.neu(document.getElementById('c'), { himmel: ['#4f9cd8', '#f0ecd8', '#d0c0a0'], sonne: { farbe: '#fff0cc', kraft: 1.1, von: [-8, 14, 12], schein: .5 }, licht: ['#eef6ff', '#a89a80', .64], nebel: [60, 150], schatten: 16, fov: 38, breit: 40, wolken: { n: 8, hoehe: [20, 38], weit: [80, 120] } });
+const K = Klang({ tempo: 118, ton: 'A', art: 'mixo', akkorde: [1, 4, 1, 5, 1, 4, 5, 1], stimme: 'akkordeon', begleitung: 'bass', schlag: 'marsch', keim: 23, ruhe: .25 });
+const bunt = mat('#ffffff', { bunt: true, rau: .85 }), lack = mat('#ffffff', { bunt: true, rau: .35 }), laub = mat('#ffffff', { bunt: true, wind: .02 });
+// Eine Zeile je Stockwerk, unten ist der Boden. klein = muss weg, GROSS = Nachbarhaus, bleibt stehen
+// w Wand, f Fenster, t Tür, d Dach, l r Dachschrägen, b Beton, s Stahl, g Gasflasche, o Goldkiste
+const LEVEL = [
+  { name: 'Die alte Laube', zeit: 25, k: '....ldr....|....wfw....|....wtw....' },
+  { name: 'Reihenhaus', zeit: 32, k: '...lddr....|...wffw.LR.|...wffw.WF.|...wtww.TW.' },
+  { name: 'Schmaler Turm', zeit: 35, k: '....lr.....|....wf.....|....fw.....|LR..wf.....|WF..fw..LDR|TW..tw..WTW' },
+  { name: 'Goldgräber', zeit: 35, k: '..lddddr...|..wfoofw...|..wfwwfw.LR|..wwtwow.WT' },
+  { name: 'Betonkern', zeit: 45, k: '...ldddr...|...wfbfw...|...wfbfw...|LR.wfbfw.LR|FT.wtbww.TF' },
+  { name: 'Gasflaschen', zeit: 35, k: '..lddddr...|..wfwwfw...|..wgffgw.LR|..wwggww.WF|..wtwwfw.TW' },
+  { name: 'Eingeklemmt', zeit: 50, k: 'LR.lddr.LDR|WF.wffw.WFW|FW.wffw.FWF|WF.wbbw.WFW|TW.wttw.WTW' },
+  { name: 'Brücke', zeit: 45, k: 'lr.....lr..|wf.....fw..|wfsssssfwLR|wf.....fwWF|wt.....twTW' },
+  { name: 'Stahlträger', zeit: 55, k: '...lddddr..|...wffffw..|LR.wssssw..|WF.wffffw..|FW.wsffsw..|TW.wsttsw..' },
+  { name: 'Tresorhaus', zeit: 60, k: '..ldddddr..|..wfffffw..|..wfbbbfw..|..wfbobfwLR|..wfbbbfwWF|..wwwtwwwTW' },
+  { name: 'Über dem Kiosk', zeit: 60, k: '.lddddddr..|.wffwwffw..|.wgffffgw..|.wbbbbbbw..|.b.LDDR.b..|.b.WTFW.b..' },
+  { name: 'Doppelturm', zeit: 65, k: 'lr......lr.|wf......fw.|fw..LR..wf.|wbddddddbw.|fw..WF..wf.|wf..FW..fw.|tw..TW..wt.' },
+  { name: 'Pulverfass', zeit: 55, k: '..lddddddr.|..wfgffgfw.|..bbbbbbbb.|L.wfgffgfw.|W.wffooffwR|T.bbbttbbbT' },
+  { name: 'Hotel Beton', zeit: 80, k: '..lddddddr.|..wfffffff.|L.bssbbssbR|W.wfgffgfwW|F.wffbbffwF|W.bffooffbW|T.bwwttwwbT' },
+];
+const TYP = { w: 3, f: 1.4, t: 2, d: 1.8, l: 1.4, r: 1.4, b: 9, s: 17, g: 1, o: 2 }, FARBEN = [['#c86a4a', '#e8906a'], ['#d8a85a', '#f4cc84'], ['#7ca4b8', '#a8ccdc'], ['#b8806a', '#dca890'], ['#98a878', '#c0d09c']], ZI = 1.9; // Haustiefe
+/* Baustelle: Straße, Zaun, Stadt, Kranbrücke */
+{ const z = zufall(4), v = [[F.kasten(120, .3, 60, .02), ['#a89468', '#c4b080'], [0, -.16, -12]], [F.kasten(120, .32, 5, .02), ['#4a4e54', '#6c7278'], [0, -.13, 6.2]], [F.kasten(120, .36, .4, .03), '#d8d2c6', [0, -.1, 3.6]], ...Array.from({ length: 20 }, (_, i) => [F.kasten(1.8, .03, .18, .005), '#f4f0e4', [-38 + i * 4, .04, 6.2]])]; for (let i = 0; i < 34; i++) v.push([F.kasten(1.5, 1.5, .1, .02), i % 2 ? ['#d8d2c6', '#f4f0e6'] : ['#c85a2a', '#f08a4a'], [-26 + i * 1.6, .75, -5.4]]); for (let i = 0; i < 22; i++) { const x = -44 + i * 4.2 + z(), h = 6 + z() * 10, f = ['#b8c8d4', '#d4c4b0', '#c0ccb8', '#d8b8a8'][z() * 4 | 0]; v.push([F.kasten(3.6, h, 3, .05), [f, '#f0ece0'], [x, h / 2, -19 - z() * 7]]); for (let j = 0; j < h / 1.6 - 1; j++) for (const q of [-1, 0, 1]) v.push([F.kasten(.6, .8, .1, .01), '#7a98ac', [x + q * 1.05, 1.4 + j * 1.6, -17.4]]); }
+  for (let i = 0; i < 6; i++) v.push([F.stein ? F.ico(.5 + z() * .5, 0) : F.kugel(.5, 6), ['#8a7a5c', '#b8a884'], [(z() - .5) * 26, .1, -3.4 - z()], [z() * 3, z() * 3, 0]]); W.netz(bau(v), bunt); const b = W.viele(natur.kugelbaum(), laub, 12); for (let i = 0; i < 12; i++) b.da(-32 + i * 5.8 + z() * 2, 0, -9 - z() * 4, z() * TAU, 1.3 + z() * .8); b.fertig(); }
+const bruecke = new THREE.Group(); W.S.add(bruecke); W.netz(bau([...[-.5, .5].map(z => [F.kasten(60, .3, .22, .03), ['#d89a1c', '#ffcc3e'], [0, .55, z]]), ...Array.from({ length: 40 }, (_, i) => [F.kasten(.12, .12, 1.2, .01), '#c88a14', [-29 + i * 1.5, .55, 0], [0, i % 2 ? .6 : -.6, 0]])]), lack, { in: bruecke });
+const katze = new THREE.Group(); bruecke.add(katze); W.netz(bau([[F.kasten(1.9, .3, 1.5, .05), ['#3a4048', '#5a626c'], [0, .26, 0]], [F.kasten(1.5, .16, 1.3, .04), ['#c88a14', '#ffcc3e'], [0, -1.18, 0]], [F.kasten(1.5, .62, .1, .03), ['#d89a1c', '#ffcc3e'], [0, -.82, .6]], ...[-1, 1].flatMap(x => [-1, 1].map(z => [F.kasten(.1, 1.3, .1, .02), '#c88a14', [x * .7, -.5, z * .6]])), [F.rohr(.3, .3, .3, 16), '#3a4048', [0, -1.35, 0], [PI / 2, 0, 0]]]), lack, { in: katze });
+const fahrer = Figur('biber', { hut: 'helm', hutFarbe: '#ffb01a', schal: false, gross: .62 }); fahrer.position.set(0, -1.12, 0); katze.add(fahrer);
+const kugel = W.netz(bau([[F.kugel(.78, 26), ['#1c2026', '#5a626e']], [F.ring(.79, .04, 30), '#ffb01a', [0, 0, 0], [PI / 2, 0, 0]], [F.rohr(.14, .2, .3, 12), '#8a929c', [0, .84, 0]]]), mat('#ffffff', { bunt: true, rau: .3, metall: .5 })), glied = W.viele(bau([[F.ring(.1, .035, 10), '#8a929c', [0, 0, 0], [0, 0, 0], [1, 1.5, 1]]]), lack, 70);
+/* Bausteine: ein Netz je Art, jede Farbe über die Instanz */
+const seite = z => [[F.kasten(1.56, 1.06, .1, .02), '#ffffff', [0, 0, z]]], geoWand = [[F.kasten(.99, .99, ZI, .03), ['#e4e4e4', '#ffffff']], ...[-.24, .24].map(y => [F.kasten(1, .035, ZI + .02, .004), '#c4c4c4', [0, y, 0]]), ...[[-.2, .37], [.25, .37], [0, 0], [.4, 0], [-.35, 0], [-.2, -.37], [.25, -.37]].map(([x, y]) => [F.kasten(.03, .24, ZI + .02, .004), '#c4c4c4', [x, y, 0]])];
+const NETZE = {
+  w: [geoWand, bunt], f: [[[F.kasten(.99, .99, ZI, .03), ['#e4e4e4', '#ffffff']], [F.kasten(.74, .74, ZI + .06, .03), '#ffffff'], [F.kasten(.6, .6, ZI + .1, .02), ['#4a7a98', '#9ad0e8']], [F.kasten(.05, .6, ZI + .13, .01), '#ffffff'], [F.kasten(.86, .08, ZI + .24, .02), '#ffffff', [0, -.4, 0]]], bunt], t: [[[F.kasten(.99, .99, ZI, .03), ['#e4e4e4', '#ffffff']], [F.kasten(.62, .86, ZI + .06, .03), ['#5a3418', '#9a6234'], [0, -.06, 0]], [F.kugel(.05, 6), '#ffd23e', [.2, -.06, ZI / 2 + .05]]], bunt],
+  d: [[[F.kasten(1, .99, ZI + .3, .04), ['#d4d4d4', '#ffffff']], ...[-.3, 0, .3].map(y => [F.kasten(1.01, .05, ZI + .34, .01), '#b0b0b0', [0, y, 0]])], bunt], l: [[[F.prisma([[-.62, -.5], [.5, .5], [.5, -.5]], ZI + .3), ['#d4d4d4', '#ffffff'], [0, 0, -(ZI + .3) / 2]]], bunt], r: [[[F.prisma([[-.5, -.5], [-.5, .5], [.62, -.5]], ZI + .3), ['#d4d4d4', '#ffffff'], [0, 0, -(ZI + .3) / 2]]], bunt],
+  b: [[[F.kasten(1, 1, ZI, .05), ['#80868c', '#b4babf']], ...[[-.3, .3], [.3, .3], [-.3, -.3], [.3, -.3]].map(([x, y]) => [F.rohr(.05, .05, ZI + .04, 8), '#5a6066', [x, y, 0], [PI / 2, 0, 0]])], bunt], s: [[[F.kasten(1, .22, ZI, .03), ['#a83a1c', '#d8603a'], [0, .39, 0]], [F.kasten(1, .22, ZI, .03), ['#a83a1c', '#d8603a'], [0, -.39, 0]], [F.kasten(.2, .7, ZI - .2, .03), ['#8a2c14', '#c04a28']], [F.kasten(.86, .1, ZI - .3, .02), '#c04a28', [0, 0, 0], [0, 0, .7]]], lack],
+  g: [[...[-.55, .15].flatMap(z => [[F.rohr(.36, .36, .74, 16), ['#c8281c', '#ff6a4a'], [0, -.1, z + .2]], [F.halb(.36, 14), '#ff6a4a', [0, .27, z + .2]], [F.rohr(.1, .1, .16, 10), '#e8ecf0', [0, .5, z + .2]]])], lack], o: [[[F.kasten(.86, .6, 1.3, .06), ['#c8860e', '#ffd84a'], [0, -.18, 0]], [F.kasten(.92, .24, 1.36, .08), ['#e8a81e', '#fff08a'], [0, .22, 0]], [F.kasten(.2, .24, 1.42, .03), '#8a5a10', [0, .06, 0]]], lack],
+}, VI = {}; for (const [k, [g, m]] of Object.entries(NETZE)) VI[k] = W.viele(bau(g), m, 150);
+const brocken = W.viele(bau([[F.ico(.24, 0), ['#d8d8d8', '#ffffff']]]), bunt, 120), nadel = W.netz(bau([[F.kasten(24, .05, .05, .01), '#ffffff']]), bunt); nadel.visible = false;
+let L = LEVEL[0], steine = [], lose = [], brok = [], px = 0, pxZ = 0, lang = 5, langZ = 5, kx = 0, ky = 4, kvx = 0, kvy = 0, PY = 9, HM = 4, gesamt = 1, fallZeit = 0, gold = 0, zugT = 0, ruhe = 0, letzterHit = 0, ziel = null, breite = 11;
+function baue() {
+  const Z = L.k.split('|'), H = Z.length, B = Z[0].length; steine = []; lose = []; brok = []; breite = B; HM = H; const z = zufall(G.nr * 9 + 2), f0 = FARBEN[G.nr % 5]; Z.forEach((r, j) => [...r.padEnd(B, '.')].forEach((c, i) => { if (c === '.') return; const k = c.toLowerCase(), nb = c !== k, dach = 'dlr'.includes(k), farb = nb ? dach ? '#4a80a8' : '#f4ecd8' : dach ? ['#b8402c', '#4a6a5a', '#8a4a34'][G.nr % 3] : 'wft'.includes(k) ? f0[1] : '#ffffff'; steine.push({ i, j: H - 1 - j, k, nb, hp: TYP[k] * (nb ? 2 : 1), farb: new THREE.Color(farb), rz: 0, wa: 0 }); })); gesamt = steine.filter(s => !s.nb).length; PY = H + 4.4; bruecke.position.y = PY + 1.3; gold = 0;
+  const frei = L.k.split('|').every(r => r[0] === '.' && r[1] === '.'); px = pxZ = kx = frei ? -B / 2 + .4 : 0; lang = langZ = frei ? PY - Math.min(H - .5, 3) : 2.6; ky = PY - lang; kvx = kvy = 0;
+}
+const ORT = s => [s.i - (breite - 1) / 2, s.j + .5], FELD = (i, j) => steine.find(s => s.i === i && s.j === j);
+function statik() { // Wer nur seitlich hängt, hält höchstens zwei Felder weit
+  const last = new Map(), Q = []; for (const s of steine) if (s.j === 0) { last.set(s, 0); Q.push(s); } const nach = { }; for (const s of steine) nach[s.i + ',' + s.j] = s; while (Q.length) { const s = Q.shift(), a = last.get(s); for (const [dx, dy, w] of [[0, 1, 0], [1, 0, 1], [-1, 0, 1], [0, -1, 1]]) { const q = nach[(s.i + dx) + ',' + (s.j + dy)]; if (!q || q.nb !== s.nb) continue; const n = a + w * ('sb'.includes(s.k) ? .5 : 1); if (n <= 2.6 && n < (last.get(q) ?? 9)) { last.set(q, n); Q.push(q); } } }
+  const weg = steine.filter(s => !last.has(s)); for (const s of weg) loese(s, (Math.random() - .5) * .8, -.5); if (weg.length > 2) { K.fx('stein', { hoch: .6 }); W.wackeln(.3); }
+}
+function loese(s, vx, vy) { const k = steine.indexOf(s); if (k < 0) return; steine.splice(k, 1); const [x, y] = ORT(s); lose.push({ ...s, x, y, z: 0, vx, vy, vz: (Math.random() - .5) * 1.4 + .3, dr: (Math.random() - .5) * 3 + vx * .3, dx: (Math.random() - .5) * 2, rx: 0, alt: 0 }); if (s.nb) { if (fallZeit) return; G.S.ruf('Der Nachbar!', 1.3); K.fx('falsch'); if (G.lauf && G.treffer()) G.verloren('Der Nachbar ist sauer', 'Sein Haus darf nichts abbekommen. Hol weniger Schwung oder komm von der anderen Seite.'); } else fortschritt(); }
+function staub(x, y, n, f) { W.funken(x, y, 1, { n, farbe: ['#e4dccc', '#c8bca4'], form: 0, tempo: 1.6, hoch: 1.4, fall: -.4, leben: 1.1, groesse: .9, wachs: 1.6, durch: .55 }); for (let i = 0; i < n / 2; i++) brok.push({ x, y, z: Math.random() * .8, vx: (Math.random() - .5) * 7, vy: Math.random() * 6, vz: 1 + Math.random() * 3, r: Math.random() * 6, t: 0, f, s: .5 + Math.random() }); if (brok.length > 120) brok.splice(0, brok.length - 120); }
+function schade(s, d, vx, vy) {
+  s.hp -= d; s.wa = 1; const [x, y] = ORT(s); if (s.hp > 0) { K.fx(s.k === 's' ? 'metall' : 'stein', { hoch: 1.1, laut: .6 }); s.farb = s.farb.clone().multiplyScalar(.93); W.funken(x, y, 1, { n: 5, farbe: s.k === 's' ? '#ffd84a' : '#d8d0c0', tempo: 3, hoch: 2, groesse: .15 }); return false; }
+  if (s.k === 'g') { const i = steine.indexOf(s); if (i >= 0) steine.splice(i, 1); fortschritt(); K.fx('knall'); W.wackeln(1); W.funken(x, y, 1, { n: 40, farbe: ['#ff7a2a', '#ffd84a', '#fff4c0'], form: 0, tempo: 7, hoch: 5, fall: 2, leben: .8, groesse: 1.2, wachs: 1 }); for (const q of [...steine]) { const [a, b] = ORT(q), e = Math.hypot(a - x, b - y); if (e < 2.3) G.nach(.03 + e * .05, () => { if (steine.includes(q)) schade(q, 8 / (e + .3), (a - x) * 3, (b - y) * 3 + 3); G.nach(.02, statik); }); } kvx += (kx - x) * 3; return true; }
+  if (s.k === 'o') { gold++; G.plus(100, [x, y + .6, 1.4], '#ffd84a', 1.3); K.fx('gold'); W.funken(x, y, 1, { n: 20, farbe: ['#ffd84a', '#fff4b0'], tempo: 4, hoch: 5, groesse: .25, form: 1 }); } else if (!s.nb) G.plus({ w: 5, f: 5, t: 5, d: 5, l: 5, r: 5, b: 15, s: 25 }[s.k]); K.fx(s.k === 'f' ? 'glas' : s.k === 's' ? 'metall' : 'knack'); K.fx('stein', { hoch: .7 }); staub(x, y, 8, s.farb); loese(s, vx * .55, vy * .4 + 1); return true;
+}
+function fortschritt() { const r = steine.filter(s => !s.nb).length, a = 1 - r / gesamt; G.S.wert('rest', Math.round(a * 100) + ' %'); if (a >= .995 && G.lauf && !fallZeit) fallZeit = 1.6; }
+const G = Solo({
+  titel: 'Abrissbirne', farbe: '#d8881c', satz: 'Hol Schwung mit der Kugel und mach das alte Haus platt. Der Nachbar daneben darf nichts abkriegen.', welt: W, klang: K, level: LEVEL, welten: [['Kleine Aufträge', 0], ['Große Aufträge', 7]], leben: 4, lebenBild: 'herz',
+  tipps: [['ziehen', 'Schwingen', 'Finger hin und her ziehen, der Kran fährt mit', 'Maus gedrückt hin und her ziehen oder Pfeiltasten'], ['wischen', 'Höhe', 'Rauf und runter ziehen macht die Kette kürzer oder länger', 'Rauf und runter ziehen macht die Kette kürzer oder länger'], ['herz', 'Nachbar', 'Bei vier kaputten Steinen am hellen Haus ist Schluss', 'Bei vier kaputten Steinen am hellen Haus ist Schluss']],
+  eingabe: {}, werte: () => ({ rest: { bild: 'blitz', name: 'Abgerissen', wert: '0 %' }, zeit: { bild: 'uhr', name: 'Zeit', wert: '0 s' } }),
+  anfang() { L = G.demo ? LEVEL[1] : G.L; baue(); fallZeit = 0; ziel = null; zugT = 0; if (!G.demo && G.nr === 0) G.S.hinweis('Zieh hin und her, bis die Kugel schwingt'); },
+  schritt(dt) {
+    const e = G.E, z = e.zug; if (ziel) { pxZ = ziel[0]; langZ = ziel[1]; } else if (z) { const m = 2 * Math.tan(W.K.fov * PI / 360) * W.K.position.z / innerHeight; pxZ += z.dx * m * 1.5; langZ += z.dy * m * 1.5; z.dx = z.dy = 0; } pxZ += e.x * 11 * dt; langZ += e.y * 9 * dt; const rand = breite / 2 + 2.6; pxZ = klemm(pxZ, -rand, rand); langZ = klemm(langZ, 2.4, PY - .8); if (Math.abs(kvx) > 5) G.S.hinweis(null); G.S.wert('zeit', Math.floor(G.zeit) + ' s');
+    if (fallZeit) { fallZeit -= dt; if (fallZeit <= 0) { fallZeit = -1; const s = G.leben === 4 && G.zeit < L.zeit + 3 ? 3 : G.leben >= 3 && G.zeit < L.zeit * 2 ? 2 : 1; const b = Math.max(0, Math.round((L.zeit * 2 - G.zeit) * 5)) + G.leben * 50; G.plus(b); G.geschafft(s, `${Math.round(G.zeit)} Sekunden, ${G.leben === 4 ? 'der Nachbar hat nichts gemerkt' : 'der Nachbar hat Kratzer'}.${gold ? ` ${gold} ${gold === 1 ? 'Goldkiste' : 'Goldkisten'}.` : ''} Für drei Sterne: unter ${L.zeit + 3} Sekunden ohne Kratzer.`); } }
+  },
+  immer(dt) {
+    if (G.still) return;
+    if (G.demo) { pxZ = -breite / 2 - .6 + Math.sin(W.zeit * 1.25) * 1.1; langZ = 6.4; } px += klemm(pxZ - px, -13 * dt, 13 * dt); lang += klemm(langZ - lang, -7 * dt, 17 * dt); const alt = [kx, ky]; kvy -= 19 * dt; kx += kvx * dt; ky += kvy * dt; let dx = kx - px, dy = ky - PY, d = Math.hypot(dx, dy); if (d > lang) { dx /= d; dy /= d; kx = px + dx * lang; ky = PY + dy * lang; } kvx = (kx - alt[0]) / dt; kvy = (ky - alt[1]) / dt; kvx *= 1 - dt * .1; kvy *= 1 - dt * .1; const sp = Math.hypot(kvx, kvy); if (sp > 24) { kvx *= 24 / sp; kvy *= 24 / sp; } if (ky < .8) { ky = .8; kvy = Math.max(0, kvy); }
+    letzterHit -= dt; let bruch = false; for (const s of [...steine]) { if (!steine.includes(s)) continue; const [x, y] = ORT(s), nx = klemm(kx, x - .5, x + .5), ny = klemm(ky, y - .5, y + .5); let ax = kx - nx, ay = ky - ny, a = Math.hypot(ax, ay); if (a >= .78) continue; if (a < 1e-4) { ax = kx - x || .01; ay = ky - y; a = Math.hypot(ax, ay); } ax /= a; ay /= a; const vn = -(kvx * ax + kvy * ay); if (vn > 1.2 && G.lauf) { const vor = s.hp; if (schade(s, vn * (vn > 5 ? .72 : .4), kvx, kvy)) { bruch = true; const verlust = Math.min(.5, vor * .035 + .05); kvx *= 1 - verlust; kvy *= 1 - verlust; W.wackeln(.15 + vn * .02); continue; } } if (vn > 0) { kvx += ax * vn * 1.25; kvy += ay * vn * 1.25; } const t = .78 - Math.min(.78, Math.hypot(kx - nx, ky - ny)); kx += ax * Math.min(t, .12); ky += ay * Math.min(t, .12); } if (bruch) statik();
+    for (const l of [...lose]) { l.alt += dt; if (l.ruht) { if (l.alt > 2.2) { l.s = (l.s ?? 1) - dt * 1.6; if (l.s <= 0) lose.splice(lose.indexOf(l), 1); } continue; } l.vy -= 19 * dt; l.x += l.vx * dt; l.y += l.vy * dt; l.z += l.vz * dt; l.rz += l.dr * dt; l.rx += l.dx * dt; const f = l.k === 'x' ? null : FELD(Math.round(l.x + (breite - 1) / 2), Math.floor(l.y - .35)); if (f && l.alt > .05 && Math.abs(l.z) < 1.2) { const c = Math.hypot(l.vx, l.vy); if (G.lauf && c > 5 && !l.schlug) { l.schlug = true; schade(f, c * (f.nb ? .07 : .16), l.vx * .3, 0); G.nach(.02, statik); } l.vy = Math.abs(l.vy) * .2; l.vx += (Math.random() - .5) * 2; l.vz += 2.4; } if (l.y < .5) { if (l.vy < -4) { staub(l.x, .3, 4, l.farb); if (letzterHit < 0) { K.fx('stein', { hoch: .8 + Math.random() * .4, laut: .5 }); letzterHit = .07; } } l.y = .5; if (Math.abs(l.vy) < 2.4) { l.ruht = true; l.alt = Math.random(); l.rz = Math.round(l.rz / (PI / 2)) * PI / 2; l.rx = Math.round(l.rx / (PI / 2)) * PI / 2; } l.vy *= -.25; l.vx *= .5; l.vz *= .5; l.dr *= .3; l.dx *= .3; } }
+    for (const b of brok) { b.t += dt; b.vy -= 19 * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.z += b.vz * dt; b.r += dt * 5; if (b.y < .12) { b.y = .12; b.vy *= -.3; b.vx *= .6; b.vz *= .6; } } brok = brok.filter(b => b.t < 2.4); for (const s of steine) s.wa = Math.max(0, s.wa - dt * 5);
+  },
+  bild(dt) {
+    for (const k in VI) VI[k].neu(); for (const s of steine) { const [x, y] = ORT(s); VI[s.k].da(x + Math.sin(W.zeit * 60) * s.wa * .04, y, 0, 0, 1, 0, 0, s.farb); } for (const l of lose) VI[l.k].da(l.x, l.y, l.z, 0, l.s ?? 1, l.rx, l.rz, l.farb); for (const k in VI) VI[k].fertig(); brocken.neu(); for (const b of brok) brocken.da(b.x, b.y, b.z, b.r, b.s * Math.min(1, (2.4 - b.t) * 2), b.r, 0, b.f); brocken.fertig();
+    kugel.position.set(kx, ky, 0); const w = Math.atan2(kx - px, PY - ky); kugel.rotation.z = w; katze.position.x = px; fahrer.lebe(dt, { pose: fallZeit > 0 || G.demo ? 'winken' : 'arbeit' }); glied.neu(); const n = Math.max(2, Math.round((lang - .9) / .24)); for (let i = 0; i <= n; i++) { const t = i / n * (1 - .95 / lang); glied.da(px + (kx - px) * t, PY + (ky - PY) * t, 0, i % 2 ? PI / 2 : 0, 1, 0, 0); } glied.fertig();
+    const hk = innerHeight > innerWidth, t = Math.tan(W.K.fov * PI / 360), hoch = PY + 2.2, D = Math.max((breite / 2 + 1.9) / (t * W.K.aspect), (hoch / 2 + .6) / t) + 1; W.folge(0, 2, 0); if (G.demo) return W.kamera(dt, [hk ? 0 : -3, hoch * .5, hk ? D * 1.06 : D * .8], [hk ? 0 : -3.6, hk ? hoch * .22 : hoch * .46, 0], 3); W.kamera(dt, [0, hoch * .56, D], [0, hoch / 2 - (hk ? .4 : .2), 0], 4);
+  },
+});
+</script>
+</body>
+</html>

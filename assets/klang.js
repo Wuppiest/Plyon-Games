@@ -3,7 +3,7 @@
 //   K.fx('muenze', { hoch: 1.2, laut: .8, links: -.3 })   K.ton(440, .2, { form: 'sine', laut: .2, nach: 880, warte: .1 })
 //   K.musik(true / false)  K.lied({…}) wechselt das Stück  K.stimmung(0 bis 1) mehr oder weniger Schlagzeug
 //   K.an = { ton: true, musik: true } setzt assets/spiel.js aus den Einstellungen. Ohne spiel.js: K.wach() beim ersten Tippen.
-// art: dur, moll, dorisch, mixo, harmonisch   stimme: zupf, glocke, floete, kalimba, orgel, streicher, akkordeon
+// art: dur, moll, dorisch, mixo, harmonisch   stimme: zupf, glocke, floete, kalimba, orgel, streicher, akkordeon, harfe, bass (begleitung genauso)
 // schlag: aus, leicht, tanz, marsch, trommeln, puls   takt: 4 oder 3   ruhe: 0 bis 1 (weniger Töne)
 window.Klang = (lied = {}) => {
   let AC = null, haupt, mG, fG, hall, rausch, saite, uhr = 0, schritt = 0, naechst = 0, stueck = null, neuesStueck = null, spielt = false, panik = false, kraft = .5;
@@ -119,6 +119,8 @@ window.Klang = (lied = {}) => {
     return { tempo, takt, n, akkorde, stufe, teile, arp, stimme, begleitung, schlag, swing, art };
   }
   const STIMME = {
+    bass: (t, m, d, l, p) => { o(t, hz(m - 12), d * .8 + .1, { form: 'triangle', laut: l * 1.5, anstieg: .012, tief: 900, wohin: mG, links: p * .4 }); o(t, hz(m), d * .5, { laut: l * .35, wohin: mG, links: p * .4 }); },
+    harfe: (t, m, d, l, p) => { z(t, hz(m), Math.max(1.1, d * 2), { laut: l, wohin: mG, links: p, hallen: .5 }); o(t, hz(m) * 2, .5, { laut: l * .16, wohin: mG, links: -p, hallen: .5 }); },
     zupf: (t, m, d, l, p) => z(t, hz(m), Math.max(.5, d), { laut: l * 1.25, wohin: mG, links: p, hallen: .3 }),
     kalimba: (t, m, d, l, p) => { o(t, hz(m), .7, { laut: l * .9, wohin: mG, links: p, hallen: .35 }); o(t, hz(m) * 3.98, .1, { laut: l * .25, wohin: mG, links: p }); },
     glocke: (t, m, d, l, p) => { o(t, hz(m), 1.1, { laut: l * .7, wohin: mG, links: p, hallen: .5 }); o(t, hz(m) * 2.76, .4, { laut: l * .2, wohin: mG, links: p, hallen: .5 }); },

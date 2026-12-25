@@ -87,9 +87,9 @@ Alleine, mit `assets/solo.js`:
 - [x] geschick/schanzentag: Skispringen, Absprung, Haltung, Landung
 - [x] puzzle/schattentheater: Wirres Zeug drehen, bis der Schatten ein Tier wird
 - [x] puzzle/bildhauer: Zahlen lesen, Würfel wegschlagen, Figur finden
-- [ ] puzzle/kofferraum: Alles muss ins Auto
-- [ ] action/abrissbirne: Häuser umwerfen, aber das Nachbarhaus bleibt stehen
-- [ ] action/sternenhueter: Auf einem winzigen Planeten Sternschnuppen fangen
+- [x] puzzle/kofferraum: Alles muss ins Auto
+- [x] action/abrissbirne: Häuser umwerfen, aber das Nachbarhaus bleibt stehen
+- [x] action/sternenhueter: Auf einem winzigen Planeten Sternschnuppen fangen
 - [ ] rennen/achterbahn: Einmal Gas, der Rest ist Schwung
 - [ ] simulation/riffbecken: Ein Aquarium einrichten, füttern und Fische züchten
 

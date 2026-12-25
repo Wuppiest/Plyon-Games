@@ -169,3 +169,6 @@ toepferscheibe: Punkte | laden=Werkstatt
 loeschzug: Punkte | gesamt=Alle Level
 schattentheater: Punkte | gesamt=Alle Schatten
 bildhauer: Punkte | gesamt=Alle Blöcke
+sternenhueter: Punkte | lauf=Eine Nacht
+abrissbirne: Punkte | gesamt=Alle Aufträge
+kofferraum: Punkte | gesamt=Alle Fahrten
