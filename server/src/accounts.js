@@ -74,7 +74,7 @@ export class Accounts {
   // Wer steckt hinter diesem Schlüssel? null, wenn niemand (mehr) angemeldet ist
   async who(token) {
     if (!SESSION.test(token)) return null;
-    const hash = await sha(token), now = Date.now(), a = this.one('SELECT a.*, s.until FROM sessions s JOIN accounts a ON a.id = s.account WHERE s.hash = ? AND s.until > ?', hash, now);
+    const hash = await sha(token), now = Date.now(), a = this.one('SELECT a.*, s.until, s.hash AS session FROM sessions s JOIN accounts a ON a.id = s.account WHERE s.hash = ? AND s.until > ?', hash, now);
     if (!a || a.ban > now) return null;
     if (now - a.seen > DAY / 4) { this.sql.exec('UPDATE accounts SET seen = ? WHERE id = ?', now, a.id); this.sql.exec('UPDATE sessions SET until = ? WHERE hash = ?', now + STAY, hash); }
     return a;

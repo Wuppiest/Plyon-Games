@@ -1,11 +1,12 @@
 // Soziales: Knopf oben links mit Pop-up. Reiter "Freunde" (wer ist online, Einladungen) und "Anfragen" (offene und neue). Unten geht es zur großen Seite (treff.js).
 // Dazu die Meldung, wenn dich jemand in einen Raum einlädt oder dir schreibt.
-import { me } from './api.js';
+import { me, read, write } from './api.js';
 import { ghost, move, out, popIn, popOut } from './bewegung.js';
 import { data } from './data.js';
 import { lineFor } from './duell.js';
 import { accept, ask, drop as unfriend, friendOf, friends, loaded, picOf, refresh, uninvite } from './freunde.js';
 import { face } from './konto.js';
+import { bells } from './meldungen.js';
 import { el } from './parts.js';
 
 export const openSocial = tab => dispatchEvent(new CustomEvent('plyon:soziales', { detail: tab }));
@@ -99,9 +100,16 @@ export function createSocial({ button, onJoin, room, onOpen, sees }) {
     return [
       ...(s.invites.length ? [el('h3', { textContent: 'Einladungen' }), el('ul', { className: 'soz-list' }, ...s.invites.map(i => person(i, data.byId.get(i.game)?.title ?? 'Ein Spiel', pair(
         el('button', { type: 'button', className: 'btn small gold', textContent: 'Beitreten', onclick: () => join(i) }), act('Ablehnen', () => uninvite(i.code)))))), ...(all.length ? [el('h3', { textContent: 'Freunde' })] : [])] : []),
-      ...(all.length ? [el('p', { className: 'soz-count', textContent: on ? `${on} von ${all.length} online` : 'Gerade ist niemand online' }), el('ul', { className: 'soz-list' }, ...all.map(friend))]
+      ...(all.length ? [el('p', { className: 'soz-count', textContent: on ? `${on} von ${all.length} online` : 'Gerade ist niemand online' }), el('ul', { className: 'soz-list' }, ...all.map(friend)), ...bell()]
         : [el('div', { className: 'soz-none' }, el('p', { textContent: 'Hier stehen deine Freunde. Füg den ersten mit seiner Plyon ID hinzu.' }), el('button', { type: 'button', className: 'btn gold', textContent: 'Freund hinzufügen', onclick: () => { turn('asks'); body.querySelector('input').focus({ preventScroll: true }); } }))]),
     ];
+  }
+  // Einmal anbieten: Benachrichtigungen, wenn Plyon Games zu ist
+  function bell() {
+    if (!['aus', 'app'].includes(bells()) || read('plyon.bescheid') === false) return [];
+    return [el('div', { className: 'soz-bell' }, el('p', { textContent: 'Willst du auch Bescheid bekommen, wenn Plyon Games zu ist?' }), pair(
+      el('button', { type: 'button', className: 'btn small gold', textContent: 'Einschalten', onclick: () => { close(); dispatchEvent(new Event('plyon:bescheid')); } }),
+      el('button', { type: 'button', className: 'btn small', textContent: 'Nein danke', onclick: () => { write('plyon.bescheid', false); draw(); body.focus({ preventScroll: true }); } })))];
   }
   // Antippen öffnet den Chat
   function friend(f) {
@@ -163,5 +171,6 @@ export function createSocial({ button, onJoin, room, onOpen, sees }) {
   document.addEventListener('fullscreenchange', () => { if (note) (document.fullscreenElement ?? document.body).append(note); });
   addEventListener('plyon:freunde', () => { paint(); if (note?.dataset.von && !friendOf(note.dataset.von)?.unread) hush(); }); // schon gelesen
   addEventListener('plyon:konto', paint);
+  addEventListener('plyon:meldungen', paint);
   paint();
 }

@@ -1,5 +1,6 @@
-// Freunde: Anfragen über die Plyon ID, wer gerade online ist und was er spielt, Einladungen in Räume. Chat und Profile stehen in social.js. Gehört zum Store, eine Datenbank für alles.
+// Freunde: Anfragen über die Plyon ID, wer gerade online ist und was er spielt, Einladungen in Räume. Chat und Profile stehen in social.js, Benachrichtigungen aufs Handy in push.js. Gehört zum Store, eine Datenbank für alles.
 // Jede offene Seite hält eine Verbindung. Der Server schickt darüber immer den ganzen Stand, sobald sich für jemanden etwas ändert.
+import { Push } from './push.js';
 import { Social } from './social.js';
 import { CODE, DAY, MIN, fail } from './util.js';
 
@@ -15,7 +16,7 @@ export class Friends {
       CREATE INDEX IF NOT EXISTS friends_b ON friends (b);
       CREATE TABLE IF NOT EXISTS invites (room TEXT, guest INTEGER, giver INTEGER, game TEXT, at INTEGER, PRIMARY KEY (room, guest)) WITHOUT ROWID;`);
     this.ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong')); // weckt den Server nicht auf
-    this.social = new Social(this);
+    this.bell = new Push(this); this.social = new Social(this);
   }
   one(...a) { return this.s.one(...a); }
   pair(x, y) { return this.one('SELECT a, b, ok FROM friends WHERE (a = ? AND b = ?) OR (a = ? AND b = ?)', x, y, y, x); }
@@ -23,13 +24,18 @@ export class Friends {
 
   /* Verbindungen. except: geht gerade zu. Ergebnis: Account -> Spiel, das er gerade spielt, sonst '' */
   present(except) {
-    const on = new Map(), now = Date.now();
+    const on = new Map();
     for (const ws of this.ctx.getWebSockets()) {
       const { id, at, play } = ws.deserializeAttachment() ?? {};
-      if (id && ws !== except && ws.readyState === 1 && now - Math.max(at, this.ctx.getWebSocketAutoResponseTimestamp(ws)?.getTime() ?? 0) < FRESH) on.set(id, play || on.get(id) || '');
+      if (id && ws !== except && ws.readyState === 1 && this.fresh(ws, at)) on.set(id, play || on.get(id) || '');
     }
     return on;
   }
+  // Hat er die Seite gerade vor sich? Der Browser sagt Bescheid, wenn sie im Hintergrund ist oder lange nichts passiert (freunde.js)
+  looks(id) {
+    return this.ctx.getWebSockets().some(ws => { const a = ws.deserializeAttachment(); return a?.id === id && !a.away && ws.readyState === 1 && this.fresh(ws, a.at); });
+  }
+  fresh(ws, at) { return Date.now() - Math.max(at, this.ctx.getWebSocketAutoResponseTimestamp(ws)?.getTime() ?? 0) < FRESH; }
   // Kleine Nachricht an alle offenen Seiten dieser Accounts
   tell(ids, m) {
     const want = new Set(ids), text = JSON.stringify(m);
@@ -69,10 +75,11 @@ export class Friends {
       const a = await this.s.accounts.who(String(m.token));
       if (!a) return this.shut(ws);
       const before = this.present(ws).has(a.id);
-      ws.serializeAttachment({ id: a.id, gid: a.gid, at: now });
+      ws.serializeAttachment({ id: a.id, gid: a.gid, at: now, ...(m.away && { away: 1 }) });
       this.push(before ? [a.id] : [a.id, ...this.circle(a.id)]);
       if (m.play) await this.play(ws, m.play);
     } else if (m?.t === 'play') await this.play(ws, m.game);
+    else if (m?.t === 'away') { const a = ws.deserializeAttachment(); if (a?.id) ws.serializeAttachment({ ...a, away: m.on ? 1 : 0 }); }
     else if (m?.t === 'read') {
       const { id } = ws.deserializeAttachment() ?? {}, other = id && this.one('SELECT id, gid FROM accounts WHERE gid = ?', String(m.gid));
       if (other && this.pair(id, other.id)?.ok) this.social.read({ id }, other, m.id);
@@ -114,12 +121,12 @@ export class Friends {
   out(id) { for (const ws of this.ctx.getWebSockets()) if (ws.deserializeAttachment()?.id === id) this.shut(ws); }
   drop(id) {
     const old = this.sql.exec('SELECT a, b FROM friends WHERE a = ? OR b = ?', id, id).toArray().flatMap(r => [r.a, r.b]).filter(x => x !== id);
-    this.sql.exec('DELETE FROM friends WHERE a = ? OR b = ?', id, id); this.sql.exec('DELETE FROM invites WHERE guest = ? OR giver = ?', id, id); this.social.drop(id);
+    this.sql.exec('DELETE FROM friends WHERE a = ? OR b = ?', id, id); this.sql.exec('DELETE FROM invites WHERE guest = ? OR giver = ?', id, id); this.social.drop(id); this.bell.drop(id);
     this.out(id); return old;
   }
   // Jede Stunde: alte Einladungen weg und Verbindungen, die sich nie angemeldet haben
   tidy() {
-    this.sql.exec('DELETE FROM invites WHERE at <= ?', Date.now() - VALID); this.social.duels.tidy();
+    this.sql.exec('DELETE FROM invites WHERE at <= ?', Date.now() - VALID); this.social.duels.tidy(); this.bell.tidy();
     for (const ws of this.ctx.getWebSockets()) { const a = ws.deserializeAttachment(); if (!a?.id && Date.now() - (a?.at ?? 0) > MIN) this.shut(ws); }
   }
 
@@ -127,6 +134,7 @@ export class Friends {
     const { s } = this, tell = other => { this.push([me.id, other]); return this.state(me.id); };
     if (method === 'GET' && !path) return this.state(me.id);
     if (/^(profile|chat|duel)(\/|$)/.test(path)) return this.social.route(method, path, body, query, me);
+    if (/^push(\/|$)/.test(path)) return this.bell.route(method, path, body, me);
     if (method === 'POST' && path === 'uninvite') { // Gast sagt ab, oder der Host startet oder macht den Raum zu
       const rows = this.sql.exec('DELETE FROM invites WHERE room = ? AND (guest = ? OR giver = ?) RETURNING guest, giver', String(body.code), me.id, me.id).toArray();
       if (rows.length) this.push(rows.flatMap(r => [r.guest, r.giver]));
@@ -145,23 +153,25 @@ export class Friends {
       return tell(other.id);
     }
     if (method !== 'POST') fail(404, 'Nicht gefunden');
+    const mate = () => this.bell.tell(other.id, 'ask', () => ({ title: me.nick, body: 'ist jetzt dein Freund', tag: `anfrage-${me.gid}`, hash: `#soziales=${me.gid}` }));
     if (!path) {
       if (other.id === me.id) fail(400, 'Das ist deine eigene Plyon ID');
       if (p?.ok) fail(409, `${other.nick} ist schon dein Freund`);
       if (p?.a === me.id) fail(409, `Du hast ${other.nick} schon gefragt`);
       const n = (q, id) => this.one(`SELECT COUNT(*) n FROM friends WHERE ${q}`, ...Array(q.split('?').length - 1).fill(id)).n;
       if (n('ok = 1 AND (a = ? OR b = ?)', me.id) >= MOST || n('ok = 0 AND a = ?', me.id) >= OPEN) fail(409, 'Mehr Freunde oder offene Anfragen gehen gerade nicht');
-      if (p) yes(); // beide haben gefragt
+      if (p) { yes(); mate(); } // beide haben gefragt
       else {
         if (n('ok = 0 AND b = ?', other.id) >= 100) fail(409, `${other.nick} hat gerade zu viele offene Anfragen`);
         s.limit(`fb:${me.id}:${other.id}`, 3, DAY); // wer ablehnt, soll nicht dauernd wieder gefragt werden
         this.sql.exec('INSERT INTO friends VALUES (?, ?, 0, ?)', me.id, other.id, Date.now());
+        this.bell.tell(other.id, 'ask', () => ({ title: me.nick, body: 'möchte dein Freund sein', tag: `anfrage-${me.gid}`, hash: '#anfragen' }));
       }
       return tell(other.id);
     }
     if (path === 'accept') {
       if (!p || p.ok || p.a === me.id) fail(404, 'Diese Anfrage gibt es nicht mehr');
-      yes(); return tell(other.id);
+      yes(); mate(); return tell(other.id);
     }
     if (path === 'invite') {
       if (!p?.ok) fail(403, 'Einladen kannst du nur Freunde');
@@ -172,6 +182,7 @@ export class Friends {
       if (!room.host) fail(403, 'Einladen kann nur der Host');
       if (room.full) fail(409, 'Der Raum ist schon voll');
       this.sql.exec('INSERT OR REPLACE INTO invites VALUES (?, ?, ?, ?, ?)', body.code, other.id, me.id, room.game, Date.now());
+      this.bell.tell(other.id, 'room', games => ({ title: me.nick, body: `lädt dich ein: ${games.get(room.game)?.title ?? 'ein Spiel'}`, tag: `raum-${me.gid}`, hash: `#raum=${body.code}` }));
       return tell(other.id);
     }
     fail(404, 'Nicht gefunden');

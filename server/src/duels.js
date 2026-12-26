@@ -30,6 +30,15 @@ export class Duels {
     if (d) for (const [me, other] of [[d.a, d.b], [d.b, d.a]]) this.c.f.tell([me], { t: 'duel', gid: gid(other), d: this.view(d, me) });
     return d;
   }
+  // Dieselbe Zeile wie lineFor() in assets/duell.js, für die Benachrichtigung
+  line(id, me, res, games) {
+    const d = this.view(id, me), g = games.get(d?.game), title = g?.title ?? 'einem Spiel';
+    if (!d) return 'Herausforderung';
+    if (res) return `${d.won ? 'Du hast' : 'hat'} gewonnen: ${g?.title ?? 'Herausforderung'}`;
+    if (d.rev) return `will Revanche in ${title}`;
+    const s = Math.floor(d.score / 1000), two = n => String(n).padStart(2, '0'), time = `${s >= 3600 ? `${Math.floor(s / 3600)}:${two(Math.floor(s / 60) % 60)}` : Math.floor(s / 60)}:${two(s % 60)},${two(Math.floor(d.score % 1000 / 10))}`;
+    return g?.board?.low ? `Schlag meine Zeit ${time} in ${title}` : `Schlag meine ${String(d.score).replace(/\B(?=(\d{3})+$)/g, '.')} ${g?.board?.unit ?? 'Punkte'} in ${title}`;
+  }
   // from: wer die Karte schickt, bei einer Revanche ist das b
   start(game, mode, low, a, b, pa, from, rev) {
     if (this.one('SELECT 1 x FROM duels WHERE won = 0 AND a = ? AND b = ? AND game = ? AND mode = ?', a, b, game, mode)) fail(409, 'Diese Herausforderung läuft schon');

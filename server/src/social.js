@@ -46,7 +46,10 @@ export class Social {
   post(x, y, sender, text, duel = null, res = null) {
     const [a, b] = two(x, y), m = this.one('INSERT INTO chat (a, b, sender, text, at, duel, res) VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING *', a, b, sender, text, Date.now(), duel, res), gid = id => this.one('SELECT gid FROM accounts WHERE id = ?', id)?.gid;
     if (m.id % 25 === 0) this.sql.exec('DELETE FROM chat WHERE a = ? AND b = ? AND id <= (SELECT id FROM chat WHERE a = ? AND b = ? ORDER BY id DESC LIMIT 1 OFFSET ?)', a, b, a, b, KEEP);
-    for (const [me, other] of [[y, x], [x, y]]) this.f.tell([me], { t: 'msg', gid: gid(other), m: this.view(m, me) });
+    for (const [me, other] of [[y, x], [x, y]]) {
+      this.f.tell([me], { t: 'msg', gid: gid(other), m: this.view(m, me) });
+      if (me !== sender) this.f.bell.tell(me, duel ? 'duel' : 'msg', games => ({ title: this.one('SELECT nick FROM accounts WHERE id = ?', other)?.nick ?? 'Plyon Games', body: duel ? this.duels.line(duel, me, res, games) : text, tag: `chat-${gid(other)}`, hash: `#soziales=${gid(other)}` }));
+    }
     return m;
   }
   read(me, other, upto) {

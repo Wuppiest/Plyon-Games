@@ -14,7 +14,8 @@ import { createOnline, readCode } from './online.js';
 import { PIXEL_STAR, STAR, calm, el, paintFav, touch } from './parts.js';
 import { askProblem } from './problem.js';
 import { noDare, report } from './scores.js';
-import { createSocial } from './soziales.js';
+import { createSocial, openSocial } from './soziales.js';
+import { onTap } from './meldungen.js';
 import { createTreff } from './treff.js';
 import { before, begin, end, idOf, lowBoards } from './staende.js';
 import { askStand } from './standfrage.js';
@@ -145,8 +146,18 @@ function leave() {
   return leaving = run.updateCallbackDone.catch(e => { console.error(e); start(null); }).finally(() => { leaving = null; });
 }
 
+// Von einer Benachrichtigung aus (sw.js): in den Chat, in den Raum oder zu den Anfragen
+function lead(hash) {
+  if (starting) return;
+  if (hash === '#anfragen') return openSocial('asks');
+  const [, kind, id] = hash.match(/^#(raum|soziales)=([\w-]+)$/) ?? [];
+  if (kind === 'raum') enterRoom(id); else if (kind) openTreff(id);
+}
+onTap(lead);
+
 async function route(from, name) {
   if (shut()) return;
+  if (location.hash === '#anfragen') { history.replaceState(history.state, '', home()); setTimeout(openSocial, 0, 'asks'); }
   const social = !LOCAL && location.hash.match(/^#soziales(?:=(ich|\d{4}-\d{4}))?$/);
   if (social) {
     const under = online.open && !current; // der Warteraum geht gerade darüber weg

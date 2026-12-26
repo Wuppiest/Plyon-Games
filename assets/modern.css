@@ -403,7 +403,8 @@ svg.icon{display:block;width:22px;height:22px;flex:none;fill:none;stroke:current
 .zu .konto{position:relative;inset:auto;margin:auto;width:min(430px,100%);transform-origin:50% 50%}
 .zu .konto-page{padding:28px 28px 30px}
 .zu .konto-head{padding-right:0}
-.konto-row+.konto-row{border-top:1px solid var(--line)}
+.konto-row+.konto-row,.konto-check+.konto-check,.soz-bell{border-top:1px solid var(--line)}
+.konto .konto-check{font-weight:450}.konto-check input{accent-color:var(--shade)}
 .konto-row strong{font-weight:600}
 .konto-grid button{border-radius:50%;background:var(--soft)}
 .konto-grid .own{font-weight:600;background:var(--ink);color:#fff}

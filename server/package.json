@@ -2,6 +2,6 @@
   "name": "plyon-server",
   "private": true,
   "type": "module",
-  "scripts": { "dev": "wrangler dev", "test": "node --test test.mjs daily.test.mjs" },
+  "scripts": { "dev": "wrangler dev", "test": "node --test test.mjs daily.test.mjs push.test.mjs" },
   "devDependencies": { "wrangler": "4.176.2" }
 }

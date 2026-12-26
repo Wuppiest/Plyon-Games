@@ -4,6 +4,7 @@ import { call, keepAccount, me, signIn, signOut } from './api.js';
 import { area } from './areas.js';
 import { popIn, popOut } from './bewegung.js';
 import { openLead } from './leitung.js';
+import { APPLE, KINDS, bells, choose, probe, turnOff, turnOn, wants } from './meldungen.js';
 import { calm, el } from './parts.js';
 import { finish as saveAll, forget, saveNow, status as saved } from './staende.js';
 import { when } from './standfrage.js';
@@ -204,7 +205,7 @@ export function createAccount({ corner, shut }) {
     const row = (label, value, btn, go) => el('div', { className: 'konto-row' }, el('div', {}, el('span', { textContent: label }), el('strong', { textContent: value })), el('button', { type: 'button', className: 'btn small', textContent: btn, onclick: go }));
     const copy = async e => { const b = e.currentTarget; try { await navigator.clipboard.writeText(a.gid); b.textContent = 'Kopiert'; } catch { b.textContent = 'Geht nicht'; } setTimeout(() => { b.textContent = 'ID kopieren'; }, 1600); };
     return [el('div', { className: 'konto-me' }, el('button', { type: 'button', className: 'konto-pic', ariaLabel: 'Profilbild ändern', onclick: () => show(picture, 1) }, face(a, 'big')), el('button', { type: 'button', className: 'link', textContent: 'Profilbild ändern', onclick: () => show(picture, 1) })),
-      row('Nutzername', a.nick, 'Nutzername ändern', () => show(newNick, 1)), row('E-Mail', a.email, 'E-Mail ändern', () => show(newMail, 1)), row('Passwort', '••••••••', 'Passwort ändern', () => show(newPass, 1)), row('Plyon ID', a.gid, 'ID kopieren', copy), stand(row),
+      row('Nutzername', a.nick, 'Nutzername ändern', () => show(newNick, 1)), row('E-Mail', a.email, 'E-Mail ändern', () => show(newMail, 1)), row('Passwort', '••••••••', 'Passwort ändern', () => show(newPass, 1)), row('Plyon ID', a.gid, 'ID kopieren', copy), stand(row), row('Benachrichtigungen', bells() === 'an' ? 'An' : 'Aus', 'Einstellen', () => show(alerts, 1)),
       ...(a.op ? [el('button', { type: 'button', className: 'btn konto-lead', textContent: 'Verwaltung öffnen', onclick: () => { close(); openLead(corner); } })] : []),
       el('div', { className: 'konto-foot' }, el('button', { type: 'button', className: 'link', textContent: 'Abmelden', onclick: async e => { const b = e.currentTarget; b.disabled = true; b.textContent = 'Wird gesichert …'; await saveAll(); try { await call('POST', 'account/logout', {}); } catch (e) { console.warn(e.message); } signOut(); } }),
         ...(a.op ? [] : [el('button', { type: 'button', className: 'link', textContent: 'Account löschen', onclick: () => show(remove, 1) })]))];
@@ -218,6 +219,25 @@ export function createAccount({ corner, shut }) {
       text.textContent = s.busy ? 'Wird gesichert …' : s.error ? 'Gerade nicht gesichert' : s.at ? `Gesichert ${when(s.at)}` : 'Noch nicht gesichert';
     };
     draw(); addEventListener('plyon:stand', draw); return n;
+  }
+  // Benachrichtigungen auf diesem Gerät, wenn Plyon Games zu ist (meldungen.js)
+  function alerts() {
+    const said = el('p', { className: 'status', role: 'status' }), state = bells(), top = head('Benachrichtigungen', back);
+    const say = (text, good) => { said.textContent = text; said.classList.toggle('good', !!good); };
+    // stay: Die Seite bleibt, sonst zeigt sie danach den neuen Stand
+    const act = (label, className, job, stay) => { const b = el('button', { type: 'button', className, textContent: label, onclick: async () => {
+      b.disabled = true; say('');
+      try { await job(); if (!stay && page === alerts) return show(alerts); } catch (e) { if (page === alerts && bells() !== state) return show(alerts); say(e.message); }
+      b.disabled = false;
+    } }); return b; };
+    if (state === 'app') return [top, note('Auf iPhone und iPad geht das nur, wenn Plyon Games auf deinem Home-Bildschirm liegt. Das dauert keine Minute:'), el('ol', { className: 'konto-how' }, ...['Tipp in Safari auf Teilen, das Quadrat mit dem Pfeil nach oben. Siehst du es nicht, steckt es hinter den drei Punkten.', 'Wähl „Zum Home-Bildschirm“ und dann „Hinzufügen“.', 'Öffne Plyon Games vom Home-Bildschirm und melde dich dort einmal an. Deine Spielstände kommen mit.', 'Tipp wieder oben rechts auf dein Bild und schalte die Benachrichtigungen ein.'].map(t => el('li', { textContent: t })))];
+    if (state === 'nie') return [top, note(APPLE ? 'Die Software auf deinem iPhone oder iPad ist dafür zu alt. Ab Version 16.4 klappt es, das Update findest du in den Einstellungen unter Allgemein, Softwareupdate.' : 'Dieser Browser kann das leider nicht, oder du bist im privaten Modus. Nimm eine neue Version von Chrome, Edge, Firefox oder Safari.')];
+    if (state === 'gesperrt') return [top, note(APPLE ? 'Benachrichtigungen von Plyon Games sind auf diesem Gerät verboten. Erlaube sie in den Einstellungen unter Mitteilungen, Plyon Games. Danach schaltest du sie hier ein.' : 'Dein Browser blockiert Benachrichtigungen von Plyon Games. Tipp oben neben der Adresse auf das Symbol für die Website-Einstellungen, erlaube sie dort und lad die Seite neu.')];
+    if (state === 'aus') return [top, note('Du bekommst Bescheid, wenn dir jemand schreibt, dich herausfordert oder zum Spielen einlädt, auch wenn Plyon Games zu ist.'), said, act('Einschalten', 'btn gold konto-wide', turnOn)];
+    return [top, note('Auf diesem Gerät an. Solange du Plyon Games vor dir hast, kommt keine.'), ...KINDS.map(([kind, label]) => {
+      const box = el('input', { type: 'checkbox', checked: wants(kind), onchange: async () => { box.disabled = true; say(''); try { await choose(kind, box.checked); say('Gespeichert.', true); } catch (e) { box.checked = !box.checked; say(e.message); } box.disabled = false; } });
+      return el('label', { className: 'konto-check' }, el('span', { textContent: label }), box);
+    }), said, act('Probe schicken', 'btn konto-wide', async () => { await probe(); say('Ist unterwegs. Kommt nichts an, schau nach, ob dein Gerät auf „Nicht stören“ steht.', true); }, true), el('div', { className: 'konto-foot mid' }, act('Ausschalten', 'link', turnOff))];
   }
   const back = () => show(overview, -1), save = async body => { keepAccount(await call('PUT', 'account', body)); back(); };
   function newNick() {
@@ -277,6 +297,7 @@ export function createAccount({ corner, shut }) {
     else if (panel && (is !== was || page === overview) && !panel.stage.classList.contains('moving')) show(overview);
     was = is;
   });
+  addEventListener('plyon:bescheid', () => { if (!me()) return; open(); show(alerts); });
   addEventListener('plyon:anmelden', () => { open(); asked = true; });
   paint(); renew();
 }

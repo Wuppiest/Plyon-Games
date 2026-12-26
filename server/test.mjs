@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { createServer as createNet } from 'node:net';
+import { createDecipheriv, createECDH, createPublicKey, hkdfSync, randomBytes, verify } from 'node:crypto';
 import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -35,12 +36,32 @@ function postamt() {
   return p;
 }
 
+// Nachgebauter Push-Dienst: prüft den Ausweis und entschlüsselt wie ein Browser
+function glocke() {
+  const g = { kam: [], status: 201 }, un = s => Buffer.from(s, 'base64url');
+  g.net = createServer((q, r) => {
+    const parts = []; q.on('data', d => parts.push(d)).on('end', () => {
+      const [, jwt, k] = q.headers.authorization.match(/^vapid t=(.+), k=(.+)$/), [h, c, sig] = jwt.split('.'), claim = JSON.parse(un(c)), key = un(k);
+      const pub = createPublicKey({ format: 'jwk', key: { kty: 'EC', crv: 'P-256', x: key.subarray(1, 33).toString('base64url'), y: key.subarray(33).toString('base64url') } });
+      const good = verify('sha256', Buffer.from(`${h}.${c}`), { key: pub, dsaEncoding: 'ieee-p1363' }, un(sig)) && claim.aud === `http://${g.host}` && claim.exp > Date.now() / 1000 && claim.exp < Date.now() / 1000 + 86400 && !!claim.sub;
+      const d = g.dev[q.url.slice(1)], b = Buffer.concat(parts), salt = b.subarray(0, 16), from = b.subarray(21, 86), data = b.subarray(86);
+      const secret = Buffer.from(hkdfSync('sha256', d.ecdh.computeSecret(from), d.auth, Buffer.concat([Buffer.from('WebPush: info\0'), d.ecdh.getPublicKey(), from]), 32));
+      const x = createDecipheriv('aes-128-gcm', Buffer.from(hkdfSync('sha256', secret, salt, 'Content-Encoding: aes128gcm\0', 16)), Buffer.from(hkdfSync('sha256', secret, salt, 'Content-Encoding: nonce\0', 12)));
+      x.setAuthTag(data.subarray(-16)); const text = Buffer.concat([x.update(data.subarray(0, -16)), x.final()]);
+      g.kam.push({ to: q.url.slice(1), key: k, good, ttl: Number(q.headers.ttl), ...JSON.parse(text.subarray(0, -1)) }); r.writeHead(g.status).end();
+    });
+  }).listen(0, '127.0.0.1');
+  g.dev = {}; g.neu = n => { const ecdh = createECDH('prime256v1'); ecdh.generateKeys(); const auth = randomBytes(16); g.dev[n] = { ecdh, auth }; return { endpoint: `http://${g.host}/${n}`, p256dh: ecdh.getPublicKey('base64url'), auth: auth.toString('base64url') }; };
+  g.until = async n => { for (let i = 0; i < 100 && g.kam.length < n; i++) await new Promise(r => setTimeout(r, 30)); assert.equal(g.kam.length, n, JSON.stringify(g.kam)); return g.kam.at(-1); };
+  return g;
+}
+
 test('Sterne, Kommentare, Meldungen, Admin, Räume', { timeout: 60_000 }, async t => {
   const list = createServer((_, r) => r.end('[{"id":"arcade/snake","arcade":true,"day":"a","board":{"unit":"Punkte","modes":[["a","A"],["b","B"]]}},{"id":"geschick/climbup","board":{"unit":"Zeit","low":true},"day":""},{"id":"puzzle/memory"},{"id":"zu-zweit/duell","online":{"2":"a.html","3":"b.html"}}]')).listen(0);
-  const amt = postamt(); await new Promise(ok => amt.net.on('listening', ok));
+  const amt = postamt(), bell = glocke(); await Promise.all([amt, bell].map(x => new Promise(ok => x.net.on('listening', ok)))); bell.host = `127.0.0.1:${bell.net.address().port}`;
   const dev = spawn('npx', ['wrangler', 'dev', '--port', PORT, '--persist-to', mkdtempSync(join(tmpdir(), 'plyon-')), '--show-interactive-dev-session=false',
-    '--var', `SITE:${SITE}`, '--var', `GAMES_URL:http://127.0.0.1:${list.address().port}/`, '--var', `ADMIN_KEY:${KEY}`, '--var', 'MAIL_USER:plyon@test.de', '--var', 'MAIL_PASS:abcd efgh ijkl mnop', '--var', `MAIL_HOST:127.0.0.1:${amt.net.address().port}`], { detached: true, stdio: 'ignore', env: { ...process.env, WRANGLER_SEND_METRICS: 'false', CI: '1' } });
-  t.after(() => { try { process.kill(-dev.pid); } catch { /* schon weg */ } list.close(); amt.net.close(); });
+    '--var', `SITE:${SITE}`, '--var', `GAMES_URL:http://127.0.0.1:${list.address().port}/`, '--var', `ADMIN_KEY:${KEY}`, '--var', 'MAIL_USER:plyon@test.de', '--var', 'MAIL_PASS:abcd efgh ijkl mnop', '--var', `PUSH_HOST:${bell.host}`, '--var', `MAIL_HOST:127.0.0.1:${amt.net.address().port}`], { detached: true, stdio: 'ignore', env: { ...process.env, WRANGLER_SEND_METRICS: 'false', CI: '1' } });
+  t.after(() => { try { process.kill(-dev.pid); } catch { /* schon weg */ } list.close(); amt.net.close(); bell.net.close(); });
   for (let i = 0; ; i++) { try { await fetch(BASE); break; } catch { if (i > 100) throw new Error('Server startet nicht'); await new Promise(r => setTimeout(r, 300)); } }
 
   const call = async (method, path, { as = user('a'), ip = '1.1.1.1', body, origin = SITE } = {}) => {
@@ -458,6 +479,32 @@ test('Sterne, Kommentare, Meldungen, Admin, Räume', { timeout: 60_000 }, async 
   r = await hol(sv.Sina, 'gross/0', 'gross/1', 'seite'); assert.deepEqual(Object.keys(r.list), ['gross/0']);
   assert.equal(JSON.stringify(await call('GET', 'admin/backup', { as: KEY })).includes('gross/0'), false);
   assert.equal((await call('POST', 'account/delete', { as: sv.Sina, body: { password: 'geheim-sv' } })).ok, true); assert.equal((await was(sv.Sina)), undefined);
+
+  // Benachrichtigungen: nur wenn die Seite nicht zu sehen ist, nur was man will, und nach dem Abmelden nichts mehr
+  const P = {}; for (const [k, nick] of [['p', 'Pia'], ['q', 'Quin']]) { const x = await call('POST', 'account/register', { as: '', ip: '8.6.6.' + k.charCodeAt(0), body: { first: nick, last: 'Geheim', email: `${k}@push.de`, password: 'geheim-' + k, nick } }); P[k] = { t: x.token, gid: x.account.gid }; }
+  const push = (method, as, body, path = '') => call(method, 'friends/push' + path, { as, body }), handy = bell.neu('handy');
+  r = await push('GET', P.q.t); assert.equal(r.endpoint, ''); const vapid = r.key; assert.equal(Buffer.from(vapid, 'base64url').length, 65); assert.equal((await push('GET', '')).status, 401);
+  for (const bad of ['https://boese.test/x', 'http://fcm.googleapis.com/x', 'https://fcm.googleapis.com:8443/x', 'https://x@fcm.googleapis.com/x', 'https://fcm.googleapis.com.boese.test/x', 'quatsch', 5]) assert.equal((await push('PUT', P.q.t, { ...handy, endpoint: bad })).status, 400, bad);
+  assert.equal((await push('PUT', P.q.t, { ...handy, p256dh: 'AAAA' })).status, 400); assert.equal((await push('PUT', P.q.t, { ...handy, p256dh: Buffer.concat([Buffer.from([4]), Buffer.alloc(64, 7)]).toString('base64url') })).status, 400);
+  assert.equal((await push('POST', P.q.t, {}, '/test')).status, 409);
+  assert.deepEqual(await push('PUT', P.q.t, { ...handy, off: ['room', 'quatsch'] }), { status: 200, cors: SITE, key: vapid, endpoint: handy.endpoint });
+  await push('POST', P.q.t, {}, '/test'); let m = await bell.until(1); assert.deepEqual([m.good, m.key, m.title, m.tag], [true, vapid, 'Plyon Games', 'probe']);
+  await fr(P.p.t, '', { gid: P.q.gid }); m = await bell.until(2); assert.deepEqual([m.title, m.body, m.hash], ['Pia', 'möchte dein Freund sein', '#anfragen']);
+  await fr(P.q.t, '/accept', { gid: P.p.gid }); await fr(P.p.t, '/chat', { gid: P.q.gid, text: 'Hallo\n' + 'ä'.repeat(400) }); m = await bell.until(3);
+  assert.deepEqual([m.title, m.body.slice(0, 8), [...m.body].length, m.tag, m.hash, m.ttl], ['Pia', 'Hallo ää', 200, `chat-${P.p.gid}`, `#soziales=${P.p.gid}`, 259200]); assert.equal(/Geheim|push\.de/.test(JSON.stringify(bell.kam)), false);
+  await fr(P.p.t, '/duel', { gid: P.q.gid, game: 'arcade/snake', mode: 'a', score: 1234567 }); m = await bell.until(4); assert.equal(m.body, 'Schlag meine 1.234.567 Punkte in einem Spiel');
+  // Seite offen und zu sehen: keine Meldung. Im Hintergrund wieder schon. Eigene Nachrichten nie.
+  const da2 = await offen(P.q.t); await da2.until(m => m.t === 'state'); await fr(P.p.t, '/chat', { gid: P.q.gid, text: 'siehst du' }); await da2.until(m => m.t === 'msg'); await new Promise(k => setTimeout(k, 300)); assert.equal(bell.kam.length, 4);
+  da2.ws.send('{"t":"away","on":true}'); await new Promise(k => setTimeout(k, 100)); await fr(P.p.t, '/chat', { gid: P.q.gid, text: 'jetzt' }); assert.equal((await bell.until(5)).body, 'jetzt');
+  da2.ws.send('{"t":"away","on":false}'); await new Promise(k => setTimeout(k, 100)); await fr(P.p.t, '/chat', { gid: P.q.gid, text: 'wieder da' }); await new Promise(k => setTimeout(k, 300)); assert.equal(bell.kam.length, 5); da2.ws.close(); await new Promise(k => setTimeout(k, 200));
+  await push('PUT', P.q.t, { ...handy, off: ['msg'] }); await fr(P.p.t, '/chat', { gid: P.q.gid, text: 'still' }); await new Promise(k => setTimeout(k, 300)); assert.equal(bell.kam.length, 5);
+  // Zweites Gerät, dann meldet sich dort jemand anderes an: Die Adresse gehört immer nur einem
+  const q2 = (await call('POST', 'account/login', { as: '', ip: '8.6.6.9', body: { email: 'q@push.de', password: 'geheim-q' } })).token; await push('PUT', q2, { ...bell.neu('tablet') }); await fr(P.p.t, '/chat', { gid: P.q.gid, text: 'zwei' }); assert.equal((await bell.until(6)).to, 'tablet');
+  await push('PUT', P.p.t, handy); assert.equal((await push('GET', P.q.t)).endpoint, ''); await push('DELETE', P.p.t); assert.equal((await push('GET', P.p.t)).endpoint, '');
+  await call('POST', 'account/logout', { as: q2, body: {} }); await fr(P.p.t, '/chat', { gid: P.q.gid, text: 'weg' }); await new Promise(k => setTimeout(k, 300)); assert.equal(bell.kam.length, 6);
+  await push('PUT', P.q.t, handy); bell.status = 500; assert.equal((await push('POST', P.q.t, {}, '/test')).status, 502); assert.ok((await push('GET', P.q.t)).endpoint);
+  bell.status = 410; assert.equal((await push('POST', P.q.t, {}, '/test')).status, 410); assert.equal((await push('GET', P.q.t)).endpoint, ''); // Browser hat die Adresse aufgegeben
+  assert.equal(/vapid|p256dh/.test(JSON.stringify(await call('GET', 'admin/backup', { as: KEY }))), false);
 
   // Bremse gegen Spam: höchstens fünf in zehn Minuten je Anschluss
   const codes = []; for (let i = 0; i < 6; i++) codes.push((await write('Nr ' + i, { ip: '9.9.9.9' })).status);

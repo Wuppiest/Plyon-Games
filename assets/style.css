@@ -361,7 +361,8 @@ main{max-width:1180px;margin:auto;padding:12px 20px calc(64px + env(safe-area-in
 .konto-page .btn.gold,.konto-pick .btn{min-height:52px;font-size:22px;color:var(--cream)}.konto-page .btn.gold{color:#2a1c08}
 .konto-pick{gap:20px;padding:0 4px 4px}.konto form>.btn{width:calc(100% - 8px);margin:8px 4px 4px}
 .konto-row .btn{font-size:16px;padding:0 10px}
-.konto-row+.konto-row{border-top:2px solid var(--line)}
+.konto-row+.konto-row,.konto-check+.konto-check,.soz-bell{border-top:2px solid var(--line)}
+.konto .konto-check{font:inherit}.konto-check input{accent-color:var(--teal)}.konto-page .konto-wide{width:calc(100% - 8px);margin:18px 4px 6px}
 .konto-row strong{font-weight:600}
 .konto-code i{background:#070b17;box-shadow:inset 0 0 0 4px var(--line)}
 .konto-code i{font:500 30px/1 Pixel,monospace;color:var(--cream)}.konto-code .on{box-shadow:inset 0 0 0 4px var(--teal)}

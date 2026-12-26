@@ -21,7 +21,7 @@ const told = detail => dispatchEvent(new CustomEvent('plyon:nachricht', { detail
 const say = m => { if (ws?.readyState === 1) ws.send(JSON.stringify(m)); };
 export const friendOf = gid => state.friends.find(f => f.gid === gid);
 // Was gerade läuft, sehen die Freunde. '' = nichts
-export function play(id) { if (game === id) return; game = id; say({ t: 'play', game }); }
+export function play(id) { if (game === id) return; game = id; stirred = Date.now(); look(); say({ t: 'play', game }); }
 export const messages = (gid, before = '') => call('GET', `friends/chat?gid=${gid}&before=${before}`);
 export const write = async (gid, text) => { const m = await call('POST', 'friends/chat', { gid, text }); heard(gid, m); };
 export const unsend = id => call('DELETE', `friends/chat/${id}`);
@@ -47,11 +47,18 @@ export const giveUp = async (gid, id) => duel(gid, await call('POST', `friends/d
 export const rematch = async (gid, id) => duel(gid, await call('POST', `friends/duel/${id}/again`, {}));
 export const uninvite = code => run('POST', '/uninvite', { code });
 
+// Schaut gerade jemand auf die Seite? Im Hintergrund oder wenn fünf Minuten nichts passiert (außer im Spiel), schickt der Server Benachrichtigungen aufs Handy (meldungen.js)
+let stirred = Date.now(), away = false;
+const gone = () => document.hidden || !game && Date.now() - stirred > 300_000;
+function look() { const is = gone(); if (is !== away) { away = is; say({ t: 'away', on: away }); } }
+for (const t of ['pointerdown', 'pointermove', 'keydown', 'scroll']) addEventListener(t, () => { stirred = Date.now(); if (away) look(); }, { capture: true, passive: true });
+document.addEventListener('visibilitychange', () => { stirred = Date.now(); look(); });
+
 function connect() {
   clearTimeout(timer);
   const mine = ws = socket('friends/ws');
   pong = true;
-  mine.onopen = () => mine.send(JSON.stringify({ t: 'hi', token: read('plyon.session'), play: game }));
+  mine.onopen = () => { away = gone(); mine.send(JSON.stringify({ t: 'hi', token: read('plyon.session'), play: game, away })); };
   mine.onmessage = e => {
     if (mine !== ws) return;
     pong = true;
@@ -65,7 +72,7 @@ function connect() {
     else if (m.t === 'out') call('GET', 'account').catch(() => {}); // abgemeldet oder gesperrt: Dann räumt api.js auf
   };
   mine.onclose = () => { if (mine === ws) again(); };
-  clearInterval(beat); beat = setInterval(ping, 40_000);
+  clearInterval(beat); beat = setInterval(() => { look(); ping(); }, 40_000);
 }
 function again() { stop(); timer = setTimeout(connect, Math.min(60_000, 1000 * 2 ** tries++) * (.8 + Math.random() * .4)); }
 function stop() { const old = ws; ws = null; clearInterval(beat); clearTimeout(timer); old?.close(); }

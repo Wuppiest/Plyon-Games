@@ -183,7 +183,7 @@ export class Store extends DurableObject {
   async list(max = MIN) {
     if (!this.ids || Date.now() - this.idsAt > max) {
       const res = await fetch(this.env.GAMES_URL, { signal: AbortSignal.timeout(5000) }).catch(() => null);
-      if (res?.ok) { this.ids = new Map((await res.json()).map(g => [g.id, { online: Object.keys(g.online ?? {}).map(Number), board: g.board, area: g.arcade ? 'arcade' : 'modern', day: g.day }])); }
+      if (res?.ok) { this.ids = new Map((await res.json()).map(g => [g.id, { title: g.title, online: Object.keys(g.online ?? {}).map(Number), board: g.board, area: g.arcade ? 'arcade' : 'modern', day: g.day }])); }
       else if (!this.ids) fail(503, 'Spieleliste nicht erreichbar');
       this.idsAt = Date.now();
     }
