@@ -84,9 +84,10 @@ export class Daily {
   }
 
   show(d, user, all) {
-    const rows = this.sql.exec(`SELECT a.nick AS name, s.pts, s.user = ? AS mine FROM daily s ${join('s')} WHERE s.day = ? AND s.game = ? AND a.id IS NOT NULL AND ${this.free()} ORDER BY s.pts DESC, s.at`, user || '-', d.day, d.game).toArray();
-    const at = rows.findIndex(r => r.mine), score = r => Math.abs(r.pts);
-    const out = { id: d.game, mode: d.mode, count: rows.length, top: rows.slice(0, TOP).map(r => ({ name: r.name, score: score(r), mine: !!r.mine })), me: at < 0 ? null : { score: score(rows[at]), rank: at + 1 } };
+    const rows = this.sql.exec(`SELECT a.nick AS name, s.user, s.pts, s.user = ? AS mine FROM daily s ${join('s')} WHERE s.day = ? AND s.game = ? AND a.id IS NOT NULL AND ${this.free()} ORDER BY s.pts DESC, s.at`, user || '-', d.day, d.game).toArray();
+    const score = r => Math.abs(r.pts), users = this.s.friends.users(user), mates = users && new Set(JSON.parse(users));
+    const list = l => { const at = l.findIndex(r => r.mine); return { count: l.length, top: l.slice(0, TOP).map(r => ({ name: r.name, score: score(r), mine: !!r.mine })), me: at < 0 ? null : { score: score(l[at]), rank: at + 1 } }; };
+    const out = { id: d.game, mode: d.mode, ...list(rows), ...(mates && { friends: list(rows.filter(r => mates.has(r.user))) }) };
     if (!all) return out;
     const y = this.s.one(`SELECT s.game, s.mode, s.pts, a.nick AS name, s.user = ? AS mine FROM (SELECT *, winner AS user FROM days WHERE day = ? AND area = ?) s ${join('s')} WHERE a.id IS NOT NULL AND ${this.free()}`, user || '-', before(d.day), d.area);
     return { ...out, last: y ? { id: y.game, mode: y.mode, name: y.name, score: score(y), mine: !!y.mine } : null };

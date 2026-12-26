@@ -4,6 +4,7 @@ import { move } from './bewegung.js';
 import { LOCAL, askLogin, call as ask, me, read, write } from './api.js';
 import { data } from './data.js';
 import { askFriend, canAsk, fair, round } from './duell.js';
+import { friends, loaded } from './freunde.js';
 import { daily, enter, entryOf, loadDaily, quit, rest } from './tag.js';
 
 const call = (method, path, body) => ask(method, path, body, 'Die Bestenliste ist gerade nicht erreichbar. Versuch es später noch mal.');
@@ -22,6 +23,8 @@ function adopt() {
   if (write(place(), own)) localStorage.removeItem('plyon.best');
 }
 const joined = () => !!me() && read('plyon.board') !== false;
+const onlyMates = () => !!me() && read('plyon.kreis') === true; // Bestenlisten nur mit Freunden, gilt für alle Spiele
+const NONE = { count: 0, top: [], me: null };
 const seen = new Map(); // zuletzt gespielter Modus je Spiel
 export const hasBoard = g => !!g.board && !LOCAL;
 
@@ -99,9 +102,9 @@ function note(g, mode, score, stage, record, heute, hits) {
     text.textContent = 'Wird eingetragen …';
     try {
       await beaten();
-      const day = heute ? await enter(g, score) : null, place = record ? (await send(g, mode, score)).me : null;
+      const day = heute ? await enter(g, score) : null, r = record ? await send(g, mode, score) : null, place = r?.me, mates = (r ?? day)?.friends;
       if (!day && !place && !won.length) return back();
-      const lines = [...(day ? [`Platz ${day.me.rank} beim Spiel des Tages: ${words(g.board, day.me.score)}`] : []), ...(place ? [day ? `Auch dein Rekord, Platz ${place.rank} in der Bestenliste` : `Platz ${place.rank} in der Bestenliste: ${words(g.board, place.score)}`] : [])];
+      const lines = [...(day ? [`Platz ${day.me.rank} beim Spiel des Tages: ${words(g.board, day.me.score)}`] : []), ...(place ? [day ? `Auch dein Rekord, Platz ${place.rank} in der Bestenliste` : `Platz ${place.rank} in der Bestenliste: ${words(g.board, place.score)}`] : []), ...(mates?.me && mates.count > 1 ? [`Bei deinen Freunden Platz ${mates.me.rank} von ${mates.count}`] : [])];
       box.replaceChildren(close, text); fill(lines); more(); later(day || won.length || record ? 6500 : 5000);
     } catch (e) { fill([e.message]); if (!box.contains(row)) box.append(row); }
   };
@@ -143,27 +146,35 @@ export function section(g) {
   const { board } = g, list = el('ol'), below = el('div', { className: 'board-me' }), status = el('p', { className: 'status', role: 'status' });
   const pick = board.modes && el('select', { id: 'board-mode', onchange: () => refresh() }, ...board.modes.map(([value, textContent]) => el('option', { value, textContent })));
   const mode = () => pick ? pick.value : '';
-  let turn = 0, heute = !!entryOf(g);
-  const tabs = heute && el('div', { className: 'day-tabs', role: 'group', ariaLabel: 'Zeitraum' }, ...[['Heute', true], ['Insgesamt', false]].map(([textContent, on]) => el('button', { type: 'button', textContent, onclick: () => { heute = on; refresh(); } })));
+  let turn = 0, heute = !!entryOf(g), last = null; // last: Antwort vom Server, darin stehen alle und die Freunde
+  const two = (ariaLabel, names, set) => el('div', { className: 'day-tabs', role: 'group', ariaLabel }, ...names.map(([textContent, on]) => el('button', { type: 'button', textContent, onclick: () => set(on) })));
+  const tabs = heute && two('Zeitraum', [['Heute', true], ['Insgesamt', false]], on => { heute = on; refresh(); }), who = two('Wer', [['Alle', false], ['Freunde', true]], on => { write('plyon.kreis', on); mark(); if (heute) paintDay(); else if (last) paint(last); else refresh(); });
+  // Was in einer leeren Liste steht
+  const lone = () => loaded() && !friends().friends.length;
+  const empty = (top, text) => !onlyMates() ? top.length ? [] : [el('p', { textContent: text })]
+    : lone() ? [el('p', { textContent: 'Hier vergleichst du dich nur mit deinen Freunden. Füg jemanden über die Plyon ID hinzu.' }), el('div', { className: 'board-dare' }, el('button', { type: 'button', className: 'btn small', textContent: 'Freund hinzufügen', onclick: () => dispatchEvent(new CustomEvent('plyon:soziales', { detail: 'asks' })) }))]
+      : top.some(s => !s.mine) ? [] : [el('p', { textContent: top.length ? 'Von deinen Freunden steht hier noch keiner.' : 'Von euch steht hier noch keiner. Hol dir Platz 1!' })];
   async function run(job, done = paint) {
     const now = ++turn; status.textContent = '';
     try { const r = await job(); if (now === turn) done(r); } catch (e) { if (now === turn) status.textContent = e.message; }
   }
   function paintDay() {
     const d = entryOf(g); if (!d) { heute = false; tabs.remove(); return void refresh(); }
-    list.replaceChildren(...rows(board, d.top));
-    below.replaceChildren(clock(g, d), ...(d.top.length ? [] : [el('p', { textContent: 'Heute steht hier noch keiner. Hol dir Platz 1!' })]),
-      ...(d.me && !d.top.some(s => s.mine) ? [el('p', { textContent: `Du bist auf Platz ${d.me.rank}: ${words(board, d.me.score)}` })] : []),
+    const { top, me: place } = onlyMates() ? d.friends ?? NONE : d;
+    list.replaceChildren(...rows(board, top));
+    below.replaceChildren(clock(g, d), ...empty(top, 'Heute steht hier noch keiner. Hol dir Platz 1!'),
+      ...(place && !top.some(s => s.mine) ? [el('p', { textContent: `Du bist auf Platz ${place.rank}: ${words(board, place.score)}` })] : []),
       ...(d.me ? [el('button', { type: 'button', className: 'link', textContent: 'Mich austragen', onclick: () => run(() => quit(g), paintDay) })] : []));
   }
   const challenge = (m, score) => { if (score && fair(g, m) && canAsk()) below.append(el('div', { className: 'board-dare' }, el('button', { type: 'button', className: 'btn small', textContent: 'Freund herausfordern', onclick: () => askFriend(g, [{ mode: m, score, label: 'Dein Rekord' }]) }))); };
-  function paint({ top, me: place }) {
+  function paint(r) {
+    last = r;
+    const { top, me: place } = onlyMates() ? r.friends ?? NONE : r;
     list.replaceChildren(...rows(board, top));
     if (board.low) lows.add(g.id);
     adopt();
     const own = mine()[`${g.id}|${mode()}`], m = mode();
-    below.replaceChildren();
-    if (!top.length) below.append(el('p', { textContent: 'Hier steht noch keiner. Hol dir Platz 1!' }));
+    below.replaceChildren(...empty(top, 'Hier steht noch keiner. Hol dir Platz 1!'));
     if (place && !top.some(s => s.mine)) below.append(el('p', { textContent: `Du bist auf Platz ${place.rank}: ${words(board, place.score)}` }));
     challenge(m, place?.score ?? own?.score);
     if (place) below.append(el('button', { type: 'button', className: 'link', textContent: 'Mich austragen', onclick: () => run(async () => {
@@ -175,18 +186,26 @@ export function section(g) {
         el('p', { textContent: `Dein Rekord: ${words(board, own.score)}. ${a ? 'Deinen Nutzernamen sehen alle.' : 'Zum Eintragen brauchst du einen Plyon Account.'}` }), el('div', {}, el('button', { className: 'btn small', textContent: a ? 'Eintragen' : 'Anmelden' }))));
     }
   }
+  function mark() {
+    if (tabs) for (const [i, b] of [...tabs.children].entries()) b.setAttribute('aria-pressed', !i === heute);
+    who.hidden = !me();
+    for (const [i, b] of [...who.children].entries()) b.setAttribute('aria-pressed', !!i === onlyMates());
+  }
   function refresh() {
     list.replaceChildren(); below.replaceChildren();
-    if (tabs) for (const [i, b] of [...tabs.children].entries()) b.setAttribute('aria-pressed', !i === heute);
+    last = null; mark();
     if (pick) pick.parentNode.hidden = heute;
     if (heute) { paintDay(); return run(loadDaily, paintDay); }
     return run(() => call('GET', query(g, mode())));
   }
-  const root = el('section', { className: 'board' }, el('h3', { textContent: 'Bestenliste' }), ...(tabs ? [tabs] : []), ...(pick ? [el('div', { className: 'lobby-opt' }, el('label', { htmlFor: 'board-mode', textContent: 'Modus' }), pick)] : []),
+  const root = el('section', { className: 'board' }, el('h3', { textContent: 'Bestenliste' }), who, ...(tabs ? [tabs] : []), ...(pick ? [el('div', { className: 'lobby-opt' }, el('label', { htmlFor: 'board-mode', textContent: 'Modus' }), pick)] : []),
     list, below, status);
   root.refresh = () => { if (pick && seen.has(g.id)) pick.value = seen.get(g.id); return refresh(); };
   root.refresh();
   const onAccount = () => { if (!root.isConnected) return removeEventListener('plyon:konto', onAccount); refresh(); };
   addEventListener('plyon:konto', onAccount);
+  let many = friends().friends.length; // neuer Freund: steht gleich mit drin
+  const onFriends = () => { if (!root.isConnected) return removeEventListener('plyon:freunde', onFriends); const n = friends().friends.length; if (n !== many) { many = n; if (onlyMates()) refresh(); } };
+  addEventListener('plyon:freunde', onFriends);
   return root;
 }

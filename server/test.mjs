@@ -292,6 +292,16 @@ test('Sterne, Kommentare, Meldungen, Admin, Räume', { timeout: 60_000 }, async 
   // Beide fragen einander: gleich Freunde. Ablehnen und zurückziehen gehen über dieselbe Adresse
   await fr(F.w.t, '', { gid: F.u.gid }); r = await fr(F.u.t, '', { gid: F.w.gid }); assert.deepEqual(r.friends.map(f => [f.nick, f.on]), [['Veit', true], ['Wim', false]]);
   r = await fr(F.u.t, '/' + F.w.gid, 0, 'DELETE'); assert.equal(r.friends.length, 1); assert.equal((await sicht(F.w.t)).friends.length, 0);
+  // Bestenliste nur mit Freunden: ich und sie, mit eigenen Plätzen. Fremde stehen nur bei allen.
+  const punkte = (as, n, id = 'arcade/snake', mode = 'a') => call('POST', 'scores', { as, ip: '8.3.4.4', body: { id, mode, score: n } }), liste = as => call('GET', 'scores?id=arcade%2Fsnake&mode=a', { as });
+  await punkte(F.w.t, 70); await punkte(F.v.t, 60); r = await punkte(F.u.t, 5);
+  assert.deepEqual(r.friends, { count: 2, top: [{ name: 'Veit', score: 60, mine: false }, { name: 'Ute', score: 5, mine: true }], me: { score: 5, rank: 2 } }); assert.ok(r.me.rank > 10); assert.equal(r.top.some(s => s.name === 'Ute'), false);
+  assert.deepEqual([(await liste(F.w.t)).friends.top.map(s => s.name), 'friends' in await liste('')], [['Wim'], false]);
+  await punkte(F.v.t, 9000, 'geschick/climbup', ''); r = await punkte(F.u.t, 8000, 'geschick/climbup', ''); assert.deepEqual(r.friends.top.map(s => [s.name, s.score]), [['Ute', 8000], ['Veit', 9000]]); // Zeiten: weniger ist besser
+  const tags = (as, n) => call('POST', 'daily', { as, body: { id: 'arcade/snake', mode: 'a', day: heute.day, score: n } }); await tags(F.w.t, 3); await tags(F.v.t, 1); r = await tags(F.u.t, 2);
+  assert.deepEqual([r.friends.top.map(s => s.name), r.friends.me, r.count > r.friends.count], [['Ute', 'Veit'], { score: 2, rank: 1 }, true]); assert.equal('friends' in (await call('GET', 'daily', { as: '' })).areas.arcade, false);
+  for (const k of ['u', 'v', 'w']) { await call('DELETE', 'scores?id=arcade%2Fsnake&mode=a', { as: F[k].t }); await call('DELETE', 'scores?id=geschick%2Fclimbup', { as: F[k].t }); await call('DELETE', 'daily?id=arcade%2Fsnake', { as: F[k].t }); }
+  assert.deepEqual((await liste(F.u.t)).friends, { count: 0, top: [], me: null });
   // Einladen darf nur der Host, und nur Freunde
   const raum = (await call('POST', 'rooms', { body: { id: 'zu-zweit/duell', n: 2 } })).code, lade = (as, gid, key, code = raum) => fr(as, '/invite', { gid, code, key });
   assert.equal((await lade(F.u.t, F.v.gid, user('a'))).status, 403); // noch sitzt niemand im Raum

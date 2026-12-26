@@ -1,5 +1,6 @@
 // Freunde: Anfragen über die Plyon ID, wer gerade online ist und was er spielt, Einladungen in Räume. Chat und Profile stehen in social.js, Benachrichtigungen aufs Handy in push.js. Gehört zum Store, eine Datenbank für alles.
 // Jede offene Seite hält eine Verbindung. Der Server schickt darüber immer den ganzen Stand, sobald sich für jemanden etwas ändert.
+import { userOfAccount } from './accounts.js';
 import { Push } from './push.js';
 import { Social } from './social.js';
 import { CODE, DAY, MIN, fail } from './util.js';
@@ -21,6 +22,9 @@ export class Friends {
   one(...a) { return this.s.one(...a); }
   pair(x, y) { return this.one('SELECT a, b, ok FROM friends WHERE (a = ? AND b = ?) OR (a = ? AND b = ?)', x, y, y, x); }
   circle(id) { return this.sql.exec('SELECT CASE WHEN a = ? THEN b ELSE a END AS id FROM friends WHERE ok = 1 AND (a = ? OR b = ?)', id, id, id).toArray().map(r => r.id); }
+
+  // Ich und meine Freunde als JSON, so wie sie in den Bestenlisten stehen (acc:<id>). '' ohne Account
+  users(user) { const id = Number(user?.match(/^acc:(\d+)$/)?.[1]); return id ? JSON.stringify([id, ...this.circle(id)].map(userOfAccount)) : ''; }
 
   /* Verbindungen. except: geht gerade zu. Ergebnis: Account -> Spiel, das er gerade spielt, sonst '' */
   present(except) {

@@ -160,13 +160,15 @@ export class Store extends DurableObject {
     if (typeof mode !== 'string' || !has(g)) fail(400, 'Dafür gibt es keine Bestenliste');
     return !!g.board.low;
   }
-  // Die ersten zehn und der eigene Platz
+  // Die ersten zehn und der eigene Platz. friends: dasselbe nur unter Freunden, dort zählt auch der Platz nur unter ihnen
   scores(id, mode, low, user) {
     const free = `COALESCE(a.ban, 0) <= ${Date.now()}`; // Gesperrte zählen so lange nicht mit
     const top = this.sql.exec(`SELECT COALESCE(a.nick, s.name) AS name, s.pts, s.user = ? AS mine FROM scores s ${join('s')} WHERE s.game = ? AND s.mode = ? AND ${free} ORDER BY s.pts DESC, s.at LIMIT 10`, user || '-', id, mode).toArray();
-    const me = user && this.one('SELECT pts, at FROM scores WHERE game = ? AND mode = ? AND user = ?', id, mode, user), value = p => low ? -p : p;
+    const me = user && this.one('SELECT pts, at FROM scores WHERE game = ? AND mode = ? AND user = ?', id, mode, user), value = p => low ? -p : p, users = this.friends.users(user);
+    const mates = users && this.sql.exec(`SELECT a.nick AS name, s.pts, s.user = ? AS mine FROM scores s ${join('s')} WHERE s.game = ? AND s.mode = ? AND s.user IN (SELECT value FROM json_each(?)) AND ${free} ORDER BY s.pts DESC, s.at`, user, id, mode, users).toArray(), at = mates && mates.findIndex(s => s.mine);
     return { top: top.map(s => ({ name: s.name, score: value(s.pts), mine: !!s.mine })), me: me ? { score: value(me.pts),
-      rank: 1 + this.one(`SELECT COUNT(*) n FROM scores s ${join('s')} WHERE s.game = ? AND s.mode = ? AND ${free} AND (s.pts > ? OR (s.pts = ? AND s.at < ?))`, id, mode, me.pts, me.pts, me.at).n } : null };
+      rank: 1 + this.one(`SELECT COUNT(*) n FROM scores s ${join('s')} WHERE s.game = ? AND s.mode = ? AND ${free} AND (s.pts > ? OR (s.pts = ? AND s.at < ?))`, id, mode, me.pts, me.pts, me.at).n } : null,
+      ...(mates && { friends: { count: mates.length, top: mates.slice(0, 10).map(s => ({ name: s.name, score: value(s.pts), mine: !!s.mine })), me: at < 0 ? null : { score: value(mates[at].pts), rank: at + 1 } } }) };
   }
   remove(id) { this.sql.exec('DELETE FROM reports WHERE comment = ?', id); this.sql.exec('DELETE FROM comments WHERE id = ?', id); }
 

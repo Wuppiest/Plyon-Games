@@ -19,7 +19,7 @@ test('Auslosen und Abrechnen', async t => {
   const db = new DatabaseSync(':memory:'), sql = { exec(q, ...a) { if (q.trim().startsWith('CREATE') || !a.length && !/^\s*SELECT/.test(q)) { db.exec(q); return { toArray: () => [] }; } const r = db.prepare(q).all(...a).map(x => ({ ...x })); return { toArray: () => r }; } };
   db.exec("CREATE TABLE accounts (id INTEGER PRIMARY KEY, nick TEXT, ban INTEGER DEFAULT 0); INSERT INTO accounts (id, nick) VALUES (1, 'Ada'), (2, 'Bo'), (3, 'Cy')");
   const games = new Map([...'abcdef'].map(x => ['m/' + x, { board: { unit: 'Zeit', low: true }, area: 'modern', day: '' }]).concat([...'xyz'].map(x => ['a/' + x, { board: { unit: 'Punkte' }, area: 'arcade', day: 'k' }]), [['a/nie', { board: {}, area: 'arcade' }]]));
-  const store = { sql, one: (q, ...a) => sql.exec(q, ...a).toArray()[0], list: async () => games, limit() {} }, d = new Daily(store);
+  const store = { sql, one: (q, ...a) => sql.exec(q, ...a).toArray()[0], list: async () => games, limit() {}, friends: { users: () => '' } }, d = new Daily(store);
   const get = (u = '') => d.route('GET', {}, {}, null, u, 'w'), post = (u, id, score, mode = '') => get().then(n => d.route('POST', { id, score, mode, day: n.day }, {}, () => {}, 'acc:' + u, 'w'));
 
   let n = await get(); const first = n.areas.modern.id;
