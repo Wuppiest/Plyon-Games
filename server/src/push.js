@@ -4,7 +4,8 @@
 import { DAY, MIN, fail } from './util.js';
 
 export const KINDS = ['msg', 'duel', 'room', 'ask'];
-const HOSTS = /^(fcm\.googleapis\.com|[\w-]+\.push\.apple\.com|updates\.push\.services\.mozilla\.com|[\w-]+\.notify\.windows\.com)$/;
+// jmt17.google.com geben manche Chrome-Versionen statt fcm.googleapis.com aus
+const HOSTS = /^(fcm\.googleapis\.com|jmt17\.google\.com|[\w-]+\.push\.apple\.com|updates\.push\.services\.mozilla\.com|[\w-]+\.notify\.windows\.com)$/;
 const utf = new TextEncoder(), P256 = { name: 'ECDH', namedCurve: 'P-256' };
 export const b64 = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 export const bytes = s => Uint8Array.from(atob(String(s).replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
